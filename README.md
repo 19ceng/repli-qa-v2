@@ -26,8 +26,8 @@ Ve tüm bunları **YZM301 Test & Eval Disiplini** ile birleştirir: **25 soruluk
    Örnek: `odev/220101042-hackertubes/`
 4. Kendi PR'ını aç! `.github/workflows/validate-pr.yml` seni deterministik olarak değerlendirecek, PR altına **otomatik geri bildirim yorumu** bırakacak ve tüm sert kapıları geçtiğinde merge sürecini tetikleyecektir.
 
-> **Referans Örnek:** `odev/000000000-hackertubes-ornek/` klasörünü inceleyerek geçerli bir teslim yapısını görebilirsin.  
-> **Başlangıç Klip Arşivi (İsteğe Bağlı):** [xtatistix/akademi-lab](https://github.com/xtatistix/akademi-lab) (100 klip, 13 kategori, transkriptler ve bekleme döngüsü).
+> **Referans Teslim Şablonu:** `odev/000000000-hackertubes-ornek/` klasörünü inceleyerek geçerli bir PR yapısını görebilirsin.  
+> **Çalışan Klip & Bekleme Döngüsü Örneği (`akademi-lab`):** [`examples/akademi-lab/`](examples/akademi-lab/) (100 klip, 13 kategori, transkriptler ve bekleme döngüsü — `python3 -m http.server 8000` ile hemen deneyebilirsin).
 
 ---
 
@@ -42,3 +42,4 @@ Ve tüm bunları **YZM301 Test & Eval Disiplini** ile birleştirir: **25 soruluk
 | [CHANGELOG.md](CHANGELOG.md) | Sürüm ve değişiklik günlüğü |
 | [LEADERBOARD.md](LEADERBOARD.md) | CI/CD tarafından otomatik güncellenen deterministik ön-değerlendirme tablosu |
 | [odev/README.md](odev/README.md) | Klasör adlandırma kuralları, zorunlu dosyalar ve örnek sıra dışı fikirler |
+| [examples/akademi-lab/](examples/akademi-lab/README.md) | 100 kliplik çalışan bekleme döngüsü + katalog referans örneği |
