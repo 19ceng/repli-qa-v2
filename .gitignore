@@ -1,0 +1,25 @@
+# Ortam değişkenleri ve gizli anahtarlar (ASLA commit etme!)
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Node / Web
+node_modules/
+dist/
+.next/
+.vite/
+
+# İşletim sistemi & Editör
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

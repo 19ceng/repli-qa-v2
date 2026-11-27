@@ -1,0 +1,68 @@
+name: Validate & Auto-Feedback PR
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  evaluate-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run deterministic PR evaluation
+        id: eval
+        continue-on-error: true
+        run: |
+          python3 .github/scripts/evaluate_pr.py \
+            --base "${{ github.event.pull_request.base.sha }}" \
+            --head "${{ github.event.pull_request.head.sha }}" \
+            --report pr_feedback.md \
+            --json eval_summary.json
+
+      - name: Post or update PR feedback comment
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync('pr_feedback.md', 'utf8');
+            const marker = '<!-- repli-qa-ci-feedback -->';
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+
+            const comments = await github.rest.issues.listComments({ owner, repo, issue_number });
+            const existing = comments.data.find(c => c.body && c.body.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }
+
+      - name: Auto-merge eligible PR (deterministic green gate)
+        if: steps.eval.outcome == 'success' && github.event.pull_request.draft == false
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ELIGIBLE=$(python3 -c "import json; print(str(json.load(open('eval_summary.json')).get('auto_merge_eligible', False)).lower())")
+          if [ "$ELIGIBLE" = "true" ]; then
+            echo "PR tüm deterministik kapıları geçti (skor >= 60). Otomatik merge deneniyor..."
+            gh pr merge "${{ github.event.pull_request.number }}" --squash --auto || \
+              gh pr merge "${{ github.event.pull_request.number }}" --squash || \
+              echo "::notice::Auto-merge repo ayarlarından etkin değilse yönetici onayıyla tek tıkla merge edilebilir."
+          fi
+
+      - name: Fail job on hard gate violation
+        if: steps.eval.outcome != 'success'
+        run: |
+          echo "::error::PR sert kapı kontrollerinden geçemedi. PR yorumundaki geri bildirimi inceleyin."
+          exit 1
