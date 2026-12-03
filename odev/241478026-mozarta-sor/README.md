@@ -25,8 +25,7 @@ npm run eval
 
 ## Demo
 
-- 60–90 saniyelik yerel demo: [demo.mp4](./demo.mp4)
-- Classroom'a gönderilecek video bağlantısı: videoyu sınıfın istediği alana yükleyip bağlantıyı bu satıra ekle.
+- Classroom'a yükleyeceğin 60–90 saniyelik ekran kaydının paylaşım bağlantısını buraya ekle.
 
 ## Kayıt ve lisans bilgisi
 
@@ -40,3 +39,4 @@ Bekleme sesi, bu klasörde üretilen özgün ve altı saniyelik kısa bir WAV d�
 - Ajanın ilk oynatıcı uygulamasında `preload="none"` iken `canplay` olayını beklediğini ve ses yüklemesini başlatmadığını yakaladım; `play()` çağrısını kaynak atamasının hemen arkasına aldım ve yerel tarayıcıda ses zamanının ilerlediğini doğruladım.
 - İlk teslim kopyasında kural yönlendiricisi ve test altyapısı yoktu; `SPEC.md`, 25 girdilik altın set, şema kontrolleri ve rapor koşucusunu ekledim.
 - Kaynak kayıtları için gerçek performans, icracı ve lisans bilgilerini Commons dosya sayfalarıyla karşılaştırıp uygulamadaki atıfları düzenledim.
+
