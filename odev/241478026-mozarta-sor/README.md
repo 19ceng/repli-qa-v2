@@ -25,7 +25,7 @@ npm run eval
 
 ## Demo
 
-- Classroom'a yükleyeceğin 60–90 saniyelik ekran kaydının paylaşım bağlantısını buraya ekle.
+- Demo video: [Mozarta Sor tanıtım videosu](https://youtu.be/fQqCkfijkso)
 
 ## Kayıt ve lisans bilgisi
 
@@ -39,4 +39,5 @@ Bekleme sesi, bu klasörde üretilen özgün ve altı saniyelik kısa bir WAV d�
 - Ajanın ilk oynatıcı uygulamasında `preload="none"` iken `canplay` olayını beklediğini ve ses yüklemesini başlatmadığını yakaladım; `play()` çağrısını kaynak atamasının hemen arkasına aldım ve yerel tarayıcıda ses zamanının ilerlediğini doğruladım.
 - İlk teslim kopyasında kural yönlendiricisi ve test altyapısı yoktu; `SPEC.md`, 25 girdilik altın set, şema kontrolleri ve rapor koşucusunu ekledim.
 - Kaynak kayıtları için gerçek performans, icracı ve lisans bilgilerini Commons dosya sayfalarıyla karşılaştırıp uygulamadaki atıfları düzenledim.
+
 
