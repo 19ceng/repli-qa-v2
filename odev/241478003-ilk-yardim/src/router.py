@@ -37,7 +37,7 @@ REQUIRED_FIELDS = {
     "latency_ms": (int, float),
 }
 
-DEFAULT_GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+DEFAULT_GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
 LLM_TIMEOUT_MS = int(os.environ.get("ROUTER_TIMEOUT_MS", "2000"))
 LAST_TOKEN_USAGE: dict[str, int] = {"input_tokens": 0, "output_tokens": 0}
 
