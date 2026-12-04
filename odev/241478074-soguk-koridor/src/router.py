@@ -20,6 +20,8 @@ MIN_LEN, MAX_LEN = 2, 400
 RULE_MIN_SCORE = 3.0      # SPEC §4: kural katmanının karar vermesi için en düşük skor
 RULE_MIN_MARGIN = 1.5     # SPEC §4: birinci ile ikinci aday arasındaki en düşük fark
 LLM_TIMEOUT_S = 2.5       # SPEC §5: gecikme bütçesi
+# SPEC §4: dışarıya yalnız üç katman adı çıkar; ayrıntı "stage" alanında kalır.
+STAGE_TO_LAYER = {"bos": "fallback", "kapi": "fallback", "kural": "keyword", "llm": "llm", "fallback": "fallback"}
 
 # ---------------------------------------------------------------- normalizasyon
 
@@ -127,17 +129,30 @@ class Router:
         self._pool = ThreadPoolExecutor(max_workers=4) if llm else None
 
     # -- yardımcılar
-    def _result(self, clip_id: str, confidence: float, reason: str, layer: str, t0: float) -> dict:
+    def _result(self, clip_id: str, confidence: float, reason: str, stage: str, t0: float,
+                usage: dict | None = None) -> dict:
+        """Tek çıkış noktası: cevap nesnesi YALNIZ seçim bilgisi taşır (SPEC §4, üretim yasağı).
+
+        Oynatılacak aralık/kart metni burada yok; istemci clip_id ile catalog.json'dan okur.
+        """
         clip = self.catalog.clips[clip_id]
+        usage = usage or {}
+        try:
+            confidence = float(confidence)
+        except (TypeError, ValueError):
+            confidence = 0.5
         return {
             "clip_id": clip_id,
             "category": clip["category"],
-            "confidence": round(max(0.0, min(1.0, float(confidence))), 2),
-            "reason": reason,
-            "fallback": bool(clip.get("system")),
             "severity": clip.get("severity", "-"),
-            "layer": layer,
+            "confidence": round(max(0.0, min(1.0, confidence)), 2),
+            "reason": str(reason)[:240],
+            "fallback": bool(clip.get("system")),
+            "layer": STAGE_TO_LAYER[stage],
+            "stage": stage,
             "latency_ms": round((time.perf_counter() - t0) * 1000, 2),
+            "tokens": {"prompt": int(usage.get("prompt", 0)), "completion": int(usage.get("completion", 0))},
+            "cost_usd": float(usage.get("cost_usd", 0.0)),
         }
 
     def score(self, norm_text: str) -> list[tuple[str, float, list[str]]]:
@@ -188,8 +203,9 @@ class Router:
 
         if self.use_cache and norm in self._cache:
             hit = dict(self._cache[norm])
-            hit.update(layer="onbellek", reason=f"Aynı soru daha önce soruldu → {hit['reason']}",
-                       latency_ms=round((time.perf_counter() - t0) * 1000, 2))
+            hit.update(stage="onbellek", reason=f"Aynı soru daha önce soruldu → {hit['reason']}",
+                       latency_ms=round((time.perf_counter() - t0) * 1000, 2),
+                       tokens={"prompt": 0, "completion": 0}, cost_usd=0.0)
             return hit
 
         result = self._decide(raw, norm, t0)

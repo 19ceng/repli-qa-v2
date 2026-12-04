@@ -15,9 +15,9 @@ sys.path.insert(0, str(ROOT / "src"))
 from router import Catalog, Router, guard_check, normalize, phrase_in  # noqa: E402
 from llm import parse_json_object  # noqa: E402
 
-CONTRACT = {"clip_id": str, "category": str, "confidence": float, "reason": str,
-            "fallback": bool, "severity": str, "layer": str, "latency_ms": float}
-LAYERS = {"bos", "kapi", "onbellek", "kural", "llm", "fallback"}
+CONTRACT = {"clip_id": str, "category": str, "confidence": float, "reason": str, "fallback": bool,
+            "severity": str, "layer": str, "stage": str, "latency_ms": float, "tokens": dict, "cost_usd": float}
+LAYERS = {"keyword", "llm", "fallback"}
 
 
 class FakeLLM:
@@ -101,7 +101,7 @@ class TestLLMLayer(unittest.TestCase):
     def test_rule_layer_skips_llm_when_confident(self):
         llm = FakeLLM(answer={"clip_id": "KAV_BILESENLER"})
         out = Router(llm=llm).route("RAID degraded oldu")
-        self.assertEqual((out["clip_id"], out["layer"], llm.calls), ("DON_DISK_ARIZA", "kural", 0))
+        self.assertEqual((out["clip_id"], out["layer"], llm.calls), ("DON_DISK_ARIZA", "keyword", 0))
 
     def test_valid_llm_answer_is_used(self):
         out = Router(llm=FakeLLM(answer={"clip_id": "GUC_YEDEK", "confidence": 0.7, "reason": "kök neden"})).route(self.AMBIGUOUS)
@@ -165,7 +165,7 @@ class TestRepeatability(unittest.TestCase):
         first = router.route("BGP oturumu düştü")
         again = router.route("  bgp OTURUMU düştü!! ")
         self.assertEqual(first["clip_id"], again["clip_id"])
-        self.assertEqual(again["layer"], "onbellek")
+        self.assertEqual(again["stage"], "onbellek")
 
     def test_cache_does_not_store_attacks(self):
         router = Router()
