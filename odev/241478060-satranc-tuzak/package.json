@@ -8,9 +8,7 @@
     "dev": "node tools/dev.mjs",
     "test": "node --test tests/",
     "eval": "node eval.mjs",
-    "build": "node tools/build_catalog.mjs",
-    "eval:diff": "node eval_diff.mjs",
-    "route": "node src/cli.mjs"
+    "build": "node tools/build_catalog.mjs"
   },
   "devDependencies": {
     "chess.js": "^1.0.0"
