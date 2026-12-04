@@ -53,3 +53,12 @@ test("HTTP hatası ve bozuk JSON hata fırlatır (karar motoru bunu fallback'e �
 test("anahtar yoksa seçici oluşturulmaz (null): LLM katmanı kapalı", () => {
   assert.equal(makeSelector({ key: "", model: "m" }), null);
 });
+
+test("gecikme ayarı: düşünme kapalı, menüde klip başına en fazla 4 etiket", async () => {
+  const f = fakeFetch(okReply('{"clip_id":"COBAN_MATI_01","reason":"x"}'));
+  const long = [{ clip_id: "X_01", title: "X", tags: ["a1", "a2", "a3", "a4", "a5", "a6"] }];
+  await makeSelector({ key: "test", model: "m", fetchImpl: f })("soru", long);
+  assert.deepEqual(f.body.reasoning, { enabled: false });
+  const text = JSON.stringify(f.body.messages);
+  assert.ok(text.includes("a4") && !text.includes("a5"));
+});

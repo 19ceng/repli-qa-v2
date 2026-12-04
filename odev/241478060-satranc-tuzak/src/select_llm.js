@@ -3,7 +3,7 @@
 "use strict";
 
 const ENDPOINT = "https://openrouter.ai/api/v1/chat/completions";
-const DEFAULT_MODEL = "baidu/ernie-5.5-flash-preview:free"; // ücretsiz, JSON şeması destekli; 4 Aralık canlı denemede doğru seçti
+const DEFAULT_MODEL = "baidu/ernie-5.5-flash-preview:free"; // ücretsiz, JSON şeması destekli; 5 Aralık ölçümü: düşünme kapalıyken 28 klipte ~1,7 sn
 
 const SYSTEM =
   "Sen bir satranç klip seçicisisin. Cevap yazmazsın, açıklama üretmezsin. " +
@@ -12,12 +12,13 @@ const SYSTEM =
 
 function buildBody(query, menu, model) {
   const ids = menu.map((c) => c.clip_id);
-  const list = menu.map((c) => `${c.clip_id} | ${c.title} | ${(c.tags || []).join(", ")}`).join("\n");
+  const list = menu.map((c) => `${c.clip_id} | ${c.title} | ${(c.tags || []).slice(0, 4).join(", ")}`).join("\n");
   return {
     model,
     temperature: 0,
     max_tokens: 300,
     usage: { include: true },
+    reasoning: { enabled: false },
     messages: [
       { role: "system", content: SYSTEM },
       { role: "user", content: `Klipler (clip_id | başlık | etiketler):\n${list}\n\nSoru: ${query}` }
