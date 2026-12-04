@@ -1,0 +1,1 @@
+test_empty_input_skips_llm testi 9225a49 commit'inde kırmızı değildi; boş girdi kontrolü Kod Morgu'dan uyarlanan router.py'de zaten vardı. Bu, eski commit'lere geçip pytest çalıştırılarak fark edildi. Telafi olarak 500 karakter sınırı davranışı gerçek bir kırmızı→yeşil döngüsüyle eklendi.
