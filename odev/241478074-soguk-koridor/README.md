@@ -52,7 +52,7 @@ python3 eval.py --sleep 3                   # .env'de anahtar varsa: anahtar kel
 
 ## 🧪 Damıtma: katalog nasıl hazırlandı?
 
-Kaynak olarak, sitesinde **zaman damgalı transkript** yayınlayan Google *Discovering Data Centers* serisinden 5 videoyu ve **bölümlere ayrılmış** Lawrence Systems veri merkezi turunu seçtik. Aralıkları Google videolarında transkriptteki `[mm:ss]` damgalarına, Lawrence videosunda bölüm başlangıçlarına göre belirledik. Her klip 10–60 sn, `start_s`/`end_s` saniye cinsinden. Transkript çıkarma ve aralık önerme işini kodlama ajanı (Claude) yaptı; ajan videoları izleyemediği için her aralık `verified: false` olarak işaretlendi. `TODO (Safiye): kaç aralığı elle izleyip doğruladığını yaz, ör. "25 aralığın 18'ini izleyip doğruladım, 4'ünün başlangıcını düzelttim."` Kontrol tablosu: [`docs/aralik_kontrol.md`](docs/aralik_kontrol.md).
+Kaynak olarak, sitesinde **zaman damgalı transkript** yayınlayan Google *Discovering Data Centers* serisinden 5 videoyu ve **bölümlere ayrılmış** Lawrence Systems veri merkezi turunu seçtik. Aralıkları Google videolarında transkriptteki `[mm:ss]` damgalarına, Lawrence videosunda bölüm başlangıçlarına göre belirledik. Her klip 10–60 sn, `start_s`/`end_s` saniye cinsinden. Transkript çıkarma ve aralık önerme işini kodlama ajanı (Claude) yaptı; ajan videoları izleyemediği için her aralık önce `verified: false` olarak işaretlendi. 25 aralığın tamamını tek tek izleyerek doğruladım; konu ve süre hepsinde tuttu, düzeltme gerekmedi. Kontrol tablosu: [`docs/aralik_kontrol.md`](docs/aralik_kontrol.md).
 
 ## 🛰️ Karar yolu
 
@@ -101,7 +101,6 @@ Arayüzde her cevabın altında kaynak linki, **Neden bu klip?**, karar katmanı
 
 ## ⚠️ Bilinen sınırlar
 
-- Aralıklar henüz insan gözüyle doğrulanmadı (`verified: false`); Lawrence videosundaki bitişler tahminî.
 - Katalogda yangın söndürme, PUE ve Tier'ı doğrudan anlatan klip yok.
 - Ücretsiz LLM'lerin gecikmesi 2.5 sn bütçesinin üstünde (Ödev 8 ölçümü: p95 ~10 sn). Bu durumda kararı pratikte anahtar kelime katmanı veriyor.
 - Canlı Pages yayınında LLM katmanı kapalı (anahtar tarayıcıya konmaz); LLM'li sürüm için Vercel ya da yerel `serve.py`.

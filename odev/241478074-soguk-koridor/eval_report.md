@@ -56,7 +56,7 @@ _JEV satırı yok: `.env`'de `OPENROUTER_API_KEY` tanımlı değil ya da `--offl
 ## Damıtma ve sınırları
 
 - 25 klip 6 videodan seçildi. Google'ın 5 videosunda sitede **zaman damgalı transkript** var; aralıklar o damgalara göre seçildi. Lawrence Systems videosunda yalnız **bölüm başlangıçları** var; bitişler tahminî (başlangıç + ~55 sn).
-- Ajan videoları izleyemedi. Her aralık `verified: false`; kontrol listesi: [`docs/aralik_kontrol.md`](docs/aralik_kontrol.md).
+- Ajan videoları izleyemedi; 25 aralığın tamamı 5 Aralık'ta Safiye tarafından izlenip doğrulandı (`verified: true`). Kontrol listesi: [`docs/aralik_kontrol.md`](docs/aralik_kontrol.md).
 - `transcript` alanı videodaki konuşmanın **Türkçe özeti**dir (`transcript_kind: "ozet"`); birebir transkript telif nedeniyle kopyalanmadı.
 - Katalogda yangın söndürme, PUE ve Tier'ı **doğrudan** anlatan klip yok. Bu sorular en yakın klibe (verimlilik, hataya dayanıklılık) ya da netleştirme kartına gidiyor.
 

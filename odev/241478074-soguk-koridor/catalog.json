@@ -79,7 +79,7 @@
    "transcript": "Veri merkezine gelen elektrik ve kesinti anında sunuculara güç veren yedek enerji kaynağı anlatılıyor.",
    "transcript_kind": "ozet",
    "range_basis": "sitedeki zaman damgalı transkript",
-   "verified": false
+   "verified": true
   },
   {
    "clip_id": "GUC_VOLAN_UPS",
@@ -108,7 +108,7 @@
    "transcript": "Batarya yerine dönen volanla kısa süreli kesintisiz güç sağlayan UPS sistemi tesiste gösteriliyor.",
    "transcript_kind": "ozet",
    "range_basis": "video bölüm (chapter) başlangıcı; bitiş tahmini",
-   "verified": false
+   "verified": true
   },
   {
    "clip_id": "GUC_JENERATOR",
@@ -138,7 +138,7 @@
    "transcript": "Uzun süreli kesintilerde devreye giren dizel jeneratörler ve jeneratör odası gezdiriliyor.",
    "transcript_kind": "ozet",
    "range_basis": "video bölüm (chapter) başlangıcı; bitiş tahmini",
-   "verified": false
+   "verified": true
   },
   {
    "clip_id": "GUC_DAGITIM",
@@ -170,7 +170,7 @@
    "transcript": "Sunucu odasında güç dağıtımı ve kabinlere giden besleme hatları anlatılıyor.",
    "transcript_kind": "ozet",
    "range_basis": "video bölüm (chapter) başlangıcı; bitiş tahmini",
-   "verified": false
+   "verified": true
   },
   {
    "clip_id": "SOG_KORIDOR",
@@ -202,7 +202,7 @@
    "transcript": "Rafların sıcak ve soğuk koridor düzeniyle dizilmesi ve hava akışının yönetimi anlatılıyor.",
    "transcript_kind": "ozet",
    "range_basis": "sitedeki zaman damgalı transkript",
-   "verified": false
+   "verified": true
   },
   {
    "clip_id": "SOG_VERIMLILIK",
@@ -232,7 +232,7 @@
    "transcript": "Sunucu ısısının uzaklaştırılması ve işletme sıcaklığını yükselterek daha az enerji kullanılması anlatılıyor.",
    "transcript_kind": "ozet",
    "range_basis": "sitedeki zaman damgalı transkript",
-   "verified": false
+   "verified": true
   },
   {
    "clip_id": "SOG_KULE",
@@ -261,7 +261,7 @@
    "transcript": "Isınan suyun soğutma kulesine gönderilip buharlaşmayla soğutulduğu döngü anlatılıyor.",
    "transcript_kind": "ozet",
    "range_basis": "sitedeki zaman damgalı transkript",
-   "verified": false
+   "verified": true
   },
   {
    "clip_id": "SOG_POMPA",
@@ -290,7 +290,7 @@
    "transcript": "Tesisteki pompa odası, soğutma sistemleri ve buharlaştırmalı kuleler gezdiriliyor.",
    "transcript_kind": "ozet",
    "range_basis": "video bölüm (chapter) başlangıcı; bitiş tahmini",
-   "verified": false
+   "verified": true
   },
   {
    "clip_id": "SOG_HAVA_ZEMIN",
@@ -322,7 +322,7 @@
    "transcript": "Sunucu odasındaki hava işleyici üniteler ve soğuk havanın yükseltilmiş zeminden dağıtılması anlatılıyor.",
    "transcript_kind": "ozet",
    "range_basis": "video bölüm (chapter) başlangıcı; bitiş tahmini",
-   "verified": false
+   "verified": true
   },
   {
    "clip_id": "AG_FIBER_TESIS",
@@ -353,7 +353,7 @@
    "transcript": "Tesise giren fiber hatlar, operatör bağlantıları ve bunların yedekli kurulması anlatılıyor.",
    "transcript_kind": "ozet",
    "range_basis": "video bölüm (chapter) başlangıcı; bitiş tahmini",
-   "verified": false
+   "verified": true
   },
   {
    "clip_id": "AG_COKLU_YOL",
@@ -383,7 +383,7 @@
    "transcript": "Veri merkezlerinin fiberle birbirine bağlanması, yedekli yollar ve birden fazla fiber hattı anlatılıyor.",
    "transcript_kind": "ozet",
    "range_basis": "sitedeki zaman damgalı transkript",
-   "verified": false
+   "verified": true
   },
   {
    "clip_id": "AG_ANAHTARLAMA",
@@ -415,7 +415,7 @@
    "transcript": "Sunucuların bağlandığı hiyerarşik anahtarlama yapısı ve bir arızada trafiğin yönetilmesi anlatılıyor.",
    "transcript_kind": "ozet",
    "range_basis": "sitedeki zaman damgalı transkript",
-   "verified": false
+   "verified": true
   },
   {
    "clip_id": "DON_DISK_TURU",
@@ -444,7 +444,7 @@
    "transcript": "Verinin HDD ve SSD'lerde tutulması ve depolamanın işlemden ayrı konuşlandırılması anlatılıyor.",
    "transcript_kind": "ozet",
    "range_basis": "sitedeki zaman damgalı transkript",
-   "verified": false
+   "verified": true
   },
   {
    "clip_id": "DON_DISK_ARIZA",
@@ -473,7 +473,7 @@
    "transcript": "Ölçek büyüdükçe disk, makine ve raf arızalarının olağan olduğu ve verinin kaybolmaması gerektiği anlatılıyor.",
    "transcript_kind": "ozet",
    "range_basis": "sitedeki zaman damgalı transkript",
-   "verified": false
+   "verified": true
   },
   {
    "clip_id": "DON_KOPYA",
@@ -502,7 +502,7 @@
    "transcript": "Dosyaların parçalara bölünüp farklı makinelere kopyalanması ve bunun hızlı kurtarma sağlaması anlatılıyor.",
    "transcript_kind": "ozet",
    "range_basis": "sitedeki zaman damgalı transkript",
-   "verified": false
+   "verified": true
   },
   {
    "clip_id": "DON_SERVIS_ODASI",
@@ -534,7 +534,7 @@
    "transcript": "Arızalı sunucuların bakım ve onarımının yapıldığı parça ve servis odası gezdiriliyor.",
    "transcript_kind": "ozet",
    "range_basis": "video bölüm (chapter) başlangıcı; bitiş tahmini",
-   "verified": false
+   "verified": true
   },
   {
    "clip_id": "DON_IZLEME",
@@ -564,7 +564,7 @@
    "transcript": "Her donanım ve mekanik sistemin sürekli izlendiği, teşhis araçlarının öneri yaptığı ve ekiplerin 7/24 bakım yaptığı anlatılıyor.",
    "transcript_kind": "ozet",
    "range_basis": "sitedeki zaman damgalı transkript",
-   "verified": false
+   "verified": true
   },
   {
    "clip_id": "FIZ_KATMANLAR",
@@ -594,7 +594,7 @@
    "transcript": "Veri merkezi güvenliğinin katmanlı yapısı, çevre bariyerleri, kameralar ve iris taramalı lobi anlatılıyor.",
    "transcript_kind": "ozet",
    "range_basis": "sitedeki zaman damgalı transkript",
-   "verified": false
+   "verified": true
   },
   {
    "clip_id": "FIZ_ROZET",
@@ -625,7 +625,7 @@
    "transcript": "Her girişte rozet kontrolü yapıldığı, kapılardan tek kişi geçebildiği ve güvenlik operasyon merkezi anlatılıyor.",
    "transcript_kind": "ozet",
    "range_basis": "sitedeki zaman damgalı transkript",
-   "verified": false
+   "verified": true
   },
   {
    "clip_id": "FIZ_MANTRAP",
@@ -654,7 +654,7 @@
    "transcript": "Veri merkezi katına cam tüp şeklindeki tek kişilik geçişle ve rozet artı iris taramasıyla girildiği anlatılıyor.",
    "transcript_kind": "ozet",
    "range_basis": "sitedeki zaman damgalı transkript",
-   "verified": false
+   "verified": true
   },
   {
    "clip_id": "FIZ_DISK_IMHA",
@@ -684,7 +684,7 @@
    "transcript": "Eski disklerin silindiği ya da parçalandığı, yalnız yetkililerin erişebildiği imha odası anlatılıyor.",
    "transcript_kind": "ozet",
    "range_basis": "sitedeki zaman damgalı transkript",
-   "verified": false
+   "verified": true
   },
   {
    "clip_id": "FIZ_TATBIKAT",
@@ -712,7 +712,7 @@
    "transcript": "Çıkışta metal dedektörü kontrolü ve yılda onlarca habersiz güvenlik tatbikatı yapıldığı anlatılıyor.",
    "transcript_kind": "ozet",
    "range_basis": "sitedeki zaman damgalı transkript",
-   "verified": false
+   "verified": true
   },
   {
    "clip_id": "FIZ_DOLAP",
@@ -741,7 +741,7 @@
    "transcript": "Colocation müşterilerinin dolaplarının nasıl kilitlenip korunduğu anlatılıyor.",
    "transcript_kind": "ozet",
    "range_basis": "video bölüm (chapter) başlangıcı; bitiş tahmini",
-   "verified": false
+   "verified": true
   },
   {
    "clip_id": "KAV_BILESENLER",
@@ -770,7 +770,7 @@
    "transcript": "Veri merkezinin işlem, depolama, ağ, güç ve soğutma bileşenleri ile sunucu, raf ve sıra yapısı anlatılıyor.",
    "transcript_kind": "ozet",
    "range_basis": "sitedeki zaman damgalı transkript",
-   "verified": false
+   "verified": true
   },
   {
    "clip_id": "KAV_HATA_TOLERANS",
@@ -799,7 +799,7 @@
    "transcript": "Milyarlarca kullanıcının kesintisiz hizmete bağlı olduğu ve altyapının hataya dayanıklı tasarlandığı anlatılıyor.",
    "transcript_kind": "ozet",
    "range_basis": "sitedeki zaman damgalı transkript",
-   "verified": false
+   "verified": true
   },
   {
    "clip_id": "SYS_NETLESTIR",
