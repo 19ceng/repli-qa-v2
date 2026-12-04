@@ -1,0 +1,403 @@
+{
+ "version": 1,
+ "domain": "mutfak-teknikleri",
+ "clips": [
+  {
+   "clip_id": "JULIENNE_HAVUC",
+   "kind": "youtube",
+   "title": "Havucu julienne (kibrit çöpü) doğrama",
+   "source_url": "https://www.youtube.com/watch?v=BHueU42hVe4&t=0s",
+   "video_id": "BHueU42hVe4",
+   "start_s": 0,
+   "end_s": 40,
+   "channel": "Hello Chef",
+   "source_title": "How to Julienne Carrots (easy trick!)",
+   "transcript": "So I'm going to make carrots using the julienne cut or matchstick or allumette. So first I cut my carrot in half. Then I'm going to remove the round end of the side. So once the carrot is nice and stable on the chopping board, I'm going to start making some thin slices. Then what you can do is you can stack the slices and then start cutting them into thin matchsticks. Matchsticks are great for salads. They're great for things like vegetable spring rolls, fresh spring rolls. They're also awesome in stir fries. And that's how you cut your juliennes. For more quick kitchen tips, click here. And for now, bye.",
+   "tags": [
+    "julienne",
+    "jülyen",
+    "kibrit çöpü",
+    "havuç",
+    "ince şerit",
+    "jülyen doğrama"
+   ]
+  },
+  {
+   "clip_id": "SOGAN_DOGRAMA",
+   "kind": "youtube",
+   "title": "Soğanı gözü yaşarmadan küp doğrama",
+   "source_url": "https://www.youtube.com/watch?v=dCGS067s0zo&t=0s",
+   "video_id": "dCGS067s0zo",
+   "start_s": 0,
+   "end_s": 45,
+   "channel": "Gordon Ramsay",
+   "source_title": "Dicing An Onion | Gordon Ramsay",
+   "transcript": "how to chop an onion this is the root that's absolutely crucial leave that on there if you cut that off the onion will start to bleed and you'll start crying rapidly slice going forward let the weight of the knife do the work three fingers one in front two behind and this part of the knuckle is going to guide the knife fingers on top of the onion point the knife towards the root and try to get as close to the root as possible nice long stroke and then push the onion back together push the knife halfway into the onion slightly Tilt The Knife Down one at the top and then gripping the onion like a tennis ball holding it together in",
+   "tags": [
+    "soğan",
+    "soğan doğrama",
+    "küp",
+    "gözüm yaşarıyor",
+    "ağlamadan",
+    "soğan kesme"
+   ]
+  },
+  {
+   "clip_id": "SARIMSAK_EZME",
+   "kind": "youtube",
+   "title": "Sarımsağı soyup ezme",
+   "source_url": "https://www.youtube.com/watch?v=1nSxx7kCRtg&t=10s",
+   "video_id": "1nSxx7kCRtg",
+   "start_s": 10,
+   "end_s": 54,
+   "channel": "Jacob Burton",
+   "source_title": "How To Peel And Mince Garlic",
+   "transcript": "When peeling and prepping garlic, you need to first start by taking the whole bulb and separating it out into individual cloves of garlic. Now, from here, there's lots of different ways to peel garlic, but just the easiest method to do is use some downward pressure on the side of your knife to gently crush the garlic clove. And it's going to loosen that skin up enough so you can come back and peel it with your fingers. And as you can see, that leaves the garlic clove relatively whole. Now, to mince it, you can then apply some more downward pressure, crushing the garlic clove even more, and then finally cross cutting using a rocking slicing motion. Then using the tip of your knife as a pivot point, you want to rapidly move",
+   "tags": [
+    "sarımsak",
+    "sarımsak soyma",
+    "sarımsak ezme",
+    "diş sarımsak",
+    "sarımsak kıyma"
+   ]
+  },
+  {
+   "clip_id": "BICAK_BILEME",
+   "kind": "youtube",
+   "title": "Bıçağı bileme taşında bileme",
+   "source_url": "https://www.youtube.com/watch?v=bODQ4KGeFvQ&t=152s",
+   "video_id": "bODQ4KGeFvQ",
+   "start_s": 152,
+   "end_s": 197,
+   "channel": "knivesandtools",
+   "source_title": "How to use A SHARPENING STONE for knives - Beginners Guide",
+   "transcript": "This is the part we're going to sharpen. I'm going to place the heel of the knife on the sharpening stone, and pick a sharpening angle where I feel it's going to sharpen the whole edge. I glide the knife over the sharpening stone one or two times. Now, when I look at the edge, I can see where I did not sharpen the edge. If the marker is still visible at the lowest part of the cutting edge, I need to make my sharpening angle a bit higher. If the marker is still visible at the top part of the cutting edge, I need to lower my angle a bit. Keep adjusting, sharpening and checking until you remove all of the marker. Then you have found the right sharpening angle. Now try and hold that sharpening angle while sharpening, and before you know it, you'll find it easy to sharpen at the right sharpening angle for your knife. Now, for the technique. I start",
+   "tags": [
+    "bileme",
+    "bileği taşı",
+    "bileme taşı",
+    "bıçak bileme",
+    "kör bıçak",
+    "körelmiş"
+   ]
+  },
+  {
+   "clip_id": "BICAK_TUTUS",
+   "kind": "youtube",
+   "title": "Bıçak tutuşu ve pençe eli",
+   "source_url": "https://www.youtube.com/watch?v=Uv7td6UxBXQ&t=23s",
+   "video_id": "Uv7td6UxBXQ",
+   "start_s": 23,
+   "end_s": 67,
+   "channel": "Helen Rennie",
+   "source_title": "Claw Grip: Slice and Dice like a Pro (Knife Skills Series - Ep. 6)",
+   "transcript": "Warcraft so why do we use a claw grip when we chop two reasons to keep the blood out of our vegetables and to control the size of the pieces you know sometimes you want them thicker and sometimes thinner and it's the claw grip that makes it happen let's start by learning to hold the knife with a pinch grip see how I'm pinching the blade with my thumb and index finger and wrapping my third fourth and fifth fingers around the handle this gives you a lot more control and stability than just holding it by the handle or placing the index finger on top with the pinch grip the",
+   "tags": [
+    "bıçak tutma",
+    "bıçak nasıl tutulur",
+    "pençe",
+    "parmak kesmeden",
+    "tutuş",
+    "elimi kesmeden"
+   ]
+  },
+  {
+   "clip_id": "YUMURTA_HASLAMA",
+   "kind": "youtube",
+   "title": "Kayısı kıvamında yumurta haşlama",
+   "source_url": "https://www.youtube.com/watch?v=uD9Iy_pXJdM&t=4s",
+   "video_id": "uD9Iy_pXJdM",
+   "start_s": 4,
+   "end_s": 49,
+   "channel": "We Like Food",
+   "source_title": "How to Cook a Soft Boiled Egg Perfectly Every Time",
+   "transcript": "perfect soft-boiled egg every time when cooking soft-boiled eggs in boiling water it can sometimes be a hit and miss but this technique will give you a perfectly cooked egg every single time you know when it's perfect when it has firm whites and a soft yolk to start with you'll need a small pot the more eggs you're going to cook the bigger the pot fill a pot with half an inch of water I know this seems crazy but bear with me place the pot over a medium heat and bring the water to the boil set a timer for 6 minutes 6 minutes will give you a perfectly soft boiled egg if you want a hard-boiled egg set the timer to 8 minutes now the water is boiling add",
+   "tags": [
+    "haşlanmış yumurta",
+    "yumurta haşlama",
+    "kayısı",
+    "rafadan",
+    "kaç dakika haşla",
+    "yumurta kaç dakika"
+   ]
+  },
+  {
+   "clip_id": "POSE_YUMURTA",
+   "kind": "youtube",
+   "title": "Poşe yumurta yapma",
+   "source_url": "https://www.youtube.com/watch?v=by6WkEuLkAI&t=0s",
+   "video_id": "by6WkEuLkAI",
+   "start_s": 0,
+   "end_s": 42,
+   "channel": "MasterClass",
+   "source_title": "The perfect poached egg does egg-sist 👌 #gordonramsay #tutorial #cooking",
+   "transcript": "The poached egg. Water, gently boiling. Lightly season that water, and then the vinegar. The vinegar helps to strengthen the egg white and enrobes that white around the yolk. Gently stir the water just until you got momentum in the pan. Take your egg, very carefully crack it into the bowl, and in a bowl allows you to lower it into the water gently. So, in and lower it in and let it go. And what happens now is the egg white starts to wrap around the egg yolk and encases this beautiful poached egg that makes it look almost like a a ball of mozzarella.",
+   "tags": [
+    "poşe",
+    "pose yumurta",
+    "sirkeli su",
+    "girdap"
+   ]
+  },
+  {
+   "clip_id": "OMLET",
+   "kind": "youtube",
+   "title": "Fransız usulü omlet",
+   "source_url": "https://www.youtube.com/watch?v=A-pqjLgFCqw&t=117s",
+   "video_id": "A-pqjLgFCqw",
+   "start_s": 117,
+   "end_s": 163,
+   "channel": "Epicurious",
+   "source_title": "The Best French Omelet You’ll Ever Make (Restaurant-Quality) | Epicurious 101",
+   "transcript": "things before we start. It's really important that you have everything you need close by. I have salt, butter, eggs, and my plate. Because this omelette comes together super quick. I'm doing a really traditional French omelette. Super simple. No fillings. You can fill them, but the omelette is kind of a celebration of the egg itself. I'm using a 10-in non-stick pan. We're going to add our butter to the pan. And once we start hearing the butter speak to us, like a little crackling, that's when we're going to add our eggs. Are you ready for the magic? Heat my pan. Medium high heat. I'm going to put two nice dabs of butter in there because I want this to have a nice buttery flavor. Just let my butter melt. That doesn't mean I want color on my butter. I don't want any color on my butter. We're just going to wait for our butter to start snap, crackle, and pop a",
+   "tags": [
+    "omlet",
+    "fransız omlet",
+    "omlet nasıl",
+    "omlet yapımı"
+   ]
+  },
+  {
+   "clip_id": "MAKARNA_HASLAMA",
+   "kind": "youtube",
+   "title": "Makarnayı al dente haşlama ve tuz",
+   "source_url": "https://www.youtube.com/watch?v=Fpf-MvnxpWs&t=52s",
+   "video_id": "Fpf-MvnxpWs",
+   "start_s": 52,
+   "end_s": 96,
+   "channel": "Penguin Books Australia",
+   "source_title": "Gennaro Contaldo demonstrates how to cook pasta \"al dente\".",
+   "transcript": "the same amount of a salt and then you will have a happy pasta. I always like to taste it the pasta if is al dente, but be careful. Perfect. Al dente it means is just a little bit undercooked because when you start to eat it, you chewing longer, you taste it better and digest it better. This is what al dente is. Nothing goes. It's about taste. But don't forget pasta water it is so important. That could a little bit of salt inside that",
+   "tags": [
+    "makarna",
+    "al dente",
+    "makarna suyu",
+    "makarna haşlama",
+    "spagetti"
+   ]
+  },
+  {
+   "clip_id": "PILAV",
+   "kind": "youtube",
+   "title": "Tane tane pirinç pilavı",
+   "source_url": "https://www.youtube.com/watch?v=hnkVNVH3XzE&t=51s",
+   "video_id": "hnkVNVH3XzE",
+   "start_s": 51,
+   "end_s": 97,
+   "channel": "Epicurious",
+   "source_title": "Never Mess Up White Rice Again | Epicurious 101",
+   "transcript": "here and agitate the rice as this is in the water the agitation here is to help kind of remove this starch from the surface of the rice we can see here the initial rinse a lot of starch is being released into the water and this is really important that we try to discard this water as quickly as possible if we let it sit in this water this starch water will go back into the rice so after the first rinse we're going to go ahead and rinse this several more times until the water runs clear this second and third rinsing is not really about the rice anymore it's just making sure that the starch is suspended in the water so that when we discard the water that there's no starch left on the bottom this is essentially our third rinse the water is clear we can see the rice all the way straight through so we're",
+   "tags": [
+    "pilav",
+    "pirinç",
+    "tane tane",
+    "pirinç yıkama",
+    "basmati",
+    "lapa olmasın"
+   ]
+  },
+  {
+   "clip_id": "BIFTEK_PISIRME",
+   "kind": "youtube",
+   "title": "Bifteği tavada mühürleme",
+   "source_url": "https://www.youtube.com/watch?v=3pzREMzPXgg&t=24s",
+   "video_id": "3pzREMzPXgg",
+   "start_s": 24,
+   "end_s": 69,
+   "channel": "Simple Cookery",
+   "source_title": "How To Cook The Perfect Pan Seared Steak: A Beginner's Guide | Jono Ren (Episode 7)",
+   "transcript": "the quickest & simplest method would be pan searing. This was the method I learnt when I first started out in the kitchen. So today, I'm going to show you step by step how to cook a perfectly pan seared steak everytime. Lets go. For a perfect steak, make sure you get a quality cut of beef. I've gone with a Scotch Fillet. But other great steak cuts you can get include: Eye Fillet, Sirloin, T-Bone & Rump. Don't try buy the cheapest thing you can find. First time I tried cooking steak, I went to the supermarket and I bought the cheapest thing I could find - a chuck steak for $12/per kg. I'm not saying chuck steak is bad, Its just not appropriate for pan searing. What I ended up getting was a tough & chewy piece of steak. Not pleasant. So learn from my mistake. Choose a cut of meat thats appropriate for pan searing.",
+   "tags": [
+    "biftek",
+    "bonfile",
+    "antrikot",
+    "mühürleme",
+    "et tavada",
+    "steak"
+   ]
+  },
+  {
+   "clip_id": "ET_DINLENDIRME",
+   "kind": "youtube",
+   "title": "Pişen eti dinlendirme",
+   "source_url": "https://www.youtube.com/watch?v=vZ63uoFtjuE&t=170s",
+   "video_id": "vZ63uoFtjuE",
+   "start_s": 170,
+   "end_s": 214,
+   "channel": "ButcherBox",
+   "source_title": "Why to Rest Steak After Cooking",
+   "transcript": "next one rested four minutes that's about half the recommended resting time and if you take a look a little bit of juice on the board it's not ideal it's not terrible either but you can see what happens if we let it rest eight minutes eight minutes when you hit eight minutes the steak is still hot surface temperature is still warm and look at that all that juice is reabsorbed into the protein fiber of the meat itself when you bite into that you're getting a nice juicy bite so remember rest those steaks now chicken and pork as well need a little bit of resting time i recommend three to four minutes the larger the cut the longer the resting time rest it and",
+   "tags": [
+    "dinlendirme",
+    "eti dinlendir",
+    "et suyu akıyor",
+    "dinlenmeli mi",
+    "dinlendirmek"
+   ]
+  },
+  {
+   "clip_id": "TAVUK_BUTLAMA",
+   "kind": "youtube",
+   "title": "Bütün tavuğu parçalama",
+   "source_url": "https://www.youtube.com/watch?v=nDIK8loUT1k&t=48s",
+   "video_id": "nDIK8loUT1k",
+   "start_s": 48,
+   "end_s": 93,
+   "channel": "America's Test Kitchen",
+   "source_title": "Super Quick Video Tips: How to Break Down a Chicken for Parts",
+   "transcript": "To split the leg in half, find the joint between the thigh and the drumstick using your fingers, then cut through with a knife. Your knife should easily pass through the joint. If you find yourself using excessive force, it means that you haven't found the joint. Just readjust your knife and try again. To remove the wings, bend them out from the breast and cut through the joint. To separate the whole breast from the backbone, turn the chicken on its side and look for a vertical line of fat. Use this as a guide and cut through the ribs with a pair of kitchen shears, starting from the tapered end of the breast up to the socket where the wing was attached. With the whole breast skin side down on the cutting board, center your chef's knife on the breast bone, then apply",
+   "tags": [
+    "bütün tavuk",
+    "tavuk parçalama",
+    "but ayırma",
+    "tavuk kesme",
+    "tavuğu parçala"
+   ]
+  },
+  {
+   "clip_id": "DOMATES_SOYMA",
+   "kind": "youtube",
+   "title": "Domatesin kabuğunu kaynar suyla soyma",
+   "source_url": "https://www.youtube.com/watch?v=v8btkX9kT44&t=0s",
+   "video_id": "v8btkX9kT44",
+   "start_s": 0,
+   "end_s": 43,
+   "channel": "Martha Stewart",
+   "source_title": "How to Peel Tomatoes - Martha Stewart's Cooking School",
+   "transcript": "Make a little X in the bottom of a nice ripe tomato. This is best done in tomato season, but out of season you can find uh some nice hydroponic tomatoes or greenhouse tomatoes that look like this. Um put in boiling water for 10 seconds and then immediately immerse the tomatoes in iced water. This will stop the cooking, keep the tomatoes um nice and hard u but allow you to peel off the skin. And so just now peel the tomatoes and core them. See how easily the skins come off? Just",
+   "tags": [
+    "domates soyma",
+    "domates kabuğu",
+    "haşlayıp soyma",
+    "domatesi soy",
+    "kabuğunu soy"
+   ]
+  },
+  {
+   "clip_id": "AVOKADO",
+   "kind": "youtube",
+   "title": "Avokadoyu güvenle kesip çekirdeğini çıkarma",
+   "source_url": "https://www.youtube.com/watch?v=44VH7SurHbU&t=16s",
+   "video_id": "44VH7SurHbU",
+   "start_s": 16,
+   "end_s": 61,
+   "channel": "NBC News",
+   "source_title": "A Better Way To Cut An Avocado | Better | NBC News",
+   "transcript": "green color that's perfect take the avocado in the palm of your hand and gently squeeze it don't use your fingertips which can bruise the avocado if it gives to Gentle pressure then you know it's rip now to cut the avocado take a chef's knife and carefully cut through the stem end and you'll hit the pit just Glide the knife around the pit and twist both halves and separate them now you'll take a chef's knife to remove the pit of the avocado give it a tap and twist the knife to remove the pit take a paper towel to remove the pit from the chef's knife now to slice the avocado take the tip of your chef's",
+   "tags": [
+    "avokado",
+    "avokado çekirdeği",
+    "avokado kesme",
+    "avokado olgun"
+   ]
+  },
+  {
+   "clip_id": "MANGO",
+   "kind": "youtube",
+   "title": "Mangoyu kesme (kirpi kesim)",
+   "source_url": "https://www.youtube.com/watch?v=yE0NGXZ_HBs&t=6s",
+   "video_id": "yE0NGXZ_HBs",
+   "start_s": 6,
+   "end_s": 52,
+   "channel": "Clean & Delicious",
+   "source_title": "How To Cut And Dice A Mango",
+   "transcript": "and today i'm showing you how to cut a mango before i get started i like to trim just a thin slice right off the bottom so that my mango can stand up without falling over just keeps everything nice and safe now before you start to cut into your mango you want to take note that a mango sort of has four sides it has these two wide sides one and two and these are called the mango cheeks that's where most of the flesh is and then down the side of the mango the thinner side you've got the thin side of the mango in between the cheeks runs a big flat oblong pit and what we want to do is take our knife just off center and we're going to cut parallel straight down along that mango cheek",
+   "tags": [
+    "mango",
+    "mango kesme",
+    "mango çekirdeği",
+    "kirpi"
+   ]
+  },
+  {
+   "clip_id": "MAYDANOZ",
+   "kind": "youtube",
+   "title": "Maydanoz ve taze otları ince kıyma",
+   "source_url": "https://www.youtube.com/watch?v=EmFoqxNmpoY&t=4s",
+   "video_id": "EmFoqxNmpoY",
+   "start_s": 4,
+   "end_s": 49,
+   "channel": "Every Bite",
+   "source_title": "How to Mince Parsley",
+   "transcript": "We will now chop the parsley, and the method I prefer for chopping parsley is a technique called \"chivonade\". It is a French word meaning to cut into slices. What we want to do is take the herbs, and you can only use this method with leafy greens or herbs. You cannot cut potatoes, beef, or anything similar in this way. We simply roll it into a cigar shape, then cut it into very thin slices. This gives us a good opportunity to perform this grinding process very quickly . So, once again , we use claw-shaped fingers. With Italian parsley, we want to use the stems and leaves, as the flavor is actually more in the stem than the leaf. And any",
+   "tags": [
+    "maydanoz",
+    "yeşillik",
+    "taze ot",
+    "dereotu",
+    "kıyma ot",
+    "maydanoz doğrama"
+   ]
+  },
+  {
+   "clip_id": "YUMURTA_AYIRMA",
+   "kind": "youtube",
+   "title": "Yumurta akı ile sarısını ayırma",
+   "source_url": "https://www.youtube.com/watch?v=yAGX-54iR30&t=4s",
+   "video_id": "yAGX-54iR30",
+   "start_s": 4,
+   "end_s": 49,
+   "channel": "Howdini",
+   "source_title": "How to separate egg whites and egg yolks",
+   "transcript": "Hi, I'm Mark Bower from the French Cur Institute. I'm going to show you how to separate eggs. That means I'm going to separate the whites from the yolk. First, I crack the egg on the side of a bowl or on a cutting board and I separate with my thumbs into two shells. Of course, I have a bowl below and the egg white falls into it. Go back and forth until everything is separated. In case you get a little eggshell, either in a white or yolk, you can separate it with a spoon or you can let them sit for a while, especially in the egg white, and the shell will fall",
+   "tags": [
+    "sarısını ayırma",
+    "yumurta akı",
+    "yumurta sarısı ayır",
+    "akını ayır",
+    "sarı ile akı"
+   ]
+  },
+  {
+   "clip_id": "KREMA_CIRPMA",
+   "kind": "youtube",
+   "title": "Kremayı elle çırpma ve kıvam",
+   "source_url": "https://www.youtube.com/watch?v=C2fk8qtLVuM&t=12s",
+   "video_id": "C2fk8qtLVuM",
+   "start_s": 12,
+   "end_s": 57,
+   "channel": "Co-op",
+   "source_title": "How to whip cream",
+   "transcript": "an electric hand whisk or if you're feeling energetic you can whip up your cream using one of [Music] these double or whipping cream are both good for whipping pour the cream into a bowl start beating the cream and then gradually increase the speed as you whisk the cream will increase in volume as the air is added keep whisking until the cream has soft peaks like [Music] this if you over whis the cream and it goes too thick you can add a little more unwhipped cream and stir it in it can save it although not always unfortunately you can whis the cream and",
+   "tags": [
+    "krema",
+    "krema çırpma",
+    "çırpma teli",
+    "kremşanti",
+    "krem şanti"
+   ]
+  },
+  {
+   "clip_id": "ROUX_BESAMEL",
+   "kind": "youtube",
+   "title": "Beşamel sos için roux yapma",
+   "source_url": "https://www.youtube.com/watch?v=Pka0G0BHABY&t=52s",
+   "video_id": "Pka0G0BHABY",
+   "start_s": 52,
+   "end_s": 97,
+   "channel": "The Sauce and Gravy Channel",
+   "source_title": "Traditional Bechamel | Bechamel | How to Make a Bechamel Sauce | Bechamel Sauce | White Sauce",
+   "transcript": "of flour, or roughly two tablespoons. Traditionally, you put equal parts butter and flour. So 30 grams butter, 30 grams of flour. However, I've found that in order to get an evenly cooked Roux and also to help keep the roux from burning and clumping up, if you put a little bit more butter, so, say 30 grams of butter and just 20 grams of flour does the same thing. Plus, it helps that Roux Cook a little bit more evenly. So check it out. You can see that Roux. It's bubbling up nicely. Everything's cooking very evenly. Looks really well. Make sure that you do watch the heat. You definitely don't want to burn it, so just keep your eye on it. We've cooked our roux for one to three minutes. We've gotten rid of that flour flavor. So we're going to go ahead and add the milk, two cups or 500 ML.",
+   "tags": [
+    "beşamel",
+    "roux",
+    "meyane",
+    "un ve tereyağı",
+    "beyaz sos"
+   ]
+  },
+  {
+   "clip_id": "FALLBACK",
+   "kind": "card",
+   "title": "Bu soruyu kataloğumda bulamadım",
+   "source_url": null,
+   "video_id": null,
+   "start_s": null,
+   "end_s": null,
+   "channel": null,
+   "source_title": null,
+   "transcript": "Ben yalnızca temel mutfak tekniklerinin kısa video kesitlerini açıyorum. Örneğin: soğan doğrama, yumurta haşlama, bıçak bileme. Sorunu bir mutfak tekniği olarak sorarsan doğru kesiti bulurum.",
+   "tags": []
+  }
+ ]
+}

@@ -1,0 +1,239 @@
+[
+ {
+  "clip_id": "JULIENNE_HAVUC",
+  "title": "Havucu julienne (kibrit çöpü) doğrama",
+  "query": "how to julienne carrots",
+  "anchors": [
+   "julienne",
+   "matchstick"
+  ]
+ },
+ {
+  "clip_id": "SOGAN_DOGRAMA",
+  "title": "Soğanı gözü yaşarmadan küp doğrama",
+  "query": "how to dice an onion gordon ramsay",
+  "anchors": [
+   "onion",
+   "dice",
+   "root"
+  ]
+ },
+ {
+  "clip_id": "SARIMSAK_EZME",
+  "title": "Sarımsağı soyup ezme",
+  "query": "how to peel and mince garlic quickly",
+  "anchors": [
+   "garlic",
+   "peel",
+   "mince",
+   "crush"
+  ]
+ },
+ {
+  "clip_id": "BICAK_BILEME",
+  "title": "Bıçağı bileme taşında bileme",
+  "query": "how to sharpen a knife with a whetstone beginner",
+  "anchors": [
+   "angle",
+   "stone",
+   "sharpen",
+   "edge"
+  ]
+ },
+ {
+  "clip_id": "BICAK_TUTUS",
+  "title": "Bıçak tutuşu ve pençe eli",
+  "query": "how to hold a chef knife claw grip",
+  "anchors": [
+   "claw",
+   "grip",
+   "pinch",
+   "knuckle"
+  ]
+ },
+ {
+  "clip_id": "YUMURTA_HASLAMA",
+  "title": "Kayısı kıvamında yumurta haşlama",
+  "query": "how to boil eggs perfectly soft boiled minutes",
+  "anchors": [
+   "minutes",
+   "boil",
+   "ice"
+  ]
+ },
+ {
+  "clip_id": "POSE_YUMURTA",
+  "title": "Poşe yumurta yapma",
+  "query": "how to poach an egg",
+  "anchors": [
+   "vinegar",
+   "poach",
+   "swirl",
+   "water"
+  ]
+ },
+ {
+  "clip_id": "OMLET",
+  "title": "Fransız usulü omlet",
+  "query": "how to make a french omelette",
+  "anchors": [
+   "omelette",
+   "butter",
+   "roll",
+   "pan"
+  ]
+ },
+ {
+  "clip_id": "MAKARNA_HASLAMA",
+  "title": "Makarnayı al dente haşlama ve tuz",
+  "query": "how to cook pasta al dente salt water",
+  "anchors": [
+   "salt",
+   "al dente",
+   "pasta water"
+  ]
+ },
+ {
+  "clip_id": "PILAV",
+  "title": "Tane tane pirinç pilavı",
+  "query": "how to cook fluffy rice on the stove",
+  "anchors": [
+   "rinse",
+   "water",
+   "rice",
+   "simmer"
+  ]
+ },
+ {
+  "clip_id": "BIFTEK_PISIRME",
+  "title": "Bifteği tavada mühürleme",
+  "query": "how to cook steak in a pan sear",
+  "anchors": [
+   "sear",
+   "pan",
+   "steak",
+   "flip"
+  ]
+ },
+ {
+  "clip_id": "ET_DINLENDIRME",
+  "title": "Pişen eti dinlendirme",
+  "query": "why rest meat after cooking",
+  "anchors": [
+   "rest",
+   "juices",
+   "minutes"
+  ]
+ },
+ {
+  "clip_id": "TAVUK_BUTLAMA",
+  "title": "Bütün tavuğu parçalama",
+  "query": "how to break down a whole chicken",
+  "anchors": [
+   "thigh",
+   "breast",
+   "joint",
+   "wing"
+  ]
+ },
+ {
+  "clip_id": "DOMATES_SOYMA",
+  "title": "Domatesin kabuğunu kaynar suyla soyma",
+  "query": "how to peel tomatoes blanch",
+  "anchors": [
+   "blanch",
+   "boiling",
+   "ice",
+   "peel",
+   "skin"
+  ]
+ },
+ {
+  "clip_id": "AVOKADO",
+  "title": "Avokadoyu güvenle kesip çekirdeğini çıkarma",
+  "query": "how to cut an avocado safely",
+  "anchors": [
+   "pit",
+   "seed",
+   "avocado",
+   "twist"
+  ]
+ },
+ {
+  "clip_id": "MANGO",
+  "title": "Mangoyu kesme (kirpi kesim)",
+  "query": "how to cut a mango",
+  "anchors": [
+   "mango",
+   "seed",
+   "cheek",
+   "score"
+  ]
+ },
+ {
+  "clip_id": "MAYDANOZ",
+  "title": "Maydanoz ve taze otları ince kıyma",
+  "query": "how to chop parsley herbs finely",
+  "anchors": [
+   "parsley",
+   "herbs",
+   "chop",
+   "leaves"
+  ]
+ },
+ {
+  "clip_id": "YUMURTA_AYIRMA",
+  "title": "Yumurta akı ile sarısını ayırma",
+  "query": "how to separate egg yolk from white",
+  "anchors": [
+   "yolk",
+   "white",
+   "shell",
+   "separate"
+  ]
+ },
+ {
+  "clip_id": "KREMA_CIRPMA",
+  "title": "Kremayı elle çırpma ve kıvam",
+  "query": "how to whip cream by hand stiff peaks",
+  "anchors": [
+   "peaks",
+   "whisk",
+   "cream"
+  ]
+ },
+ {
+  "clip_id": "ROUX_BESAMEL",
+  "title": "Beşamel sos için roux yapma",
+  "query": "how to make bechamel sauce roux",
+  "anchors": [
+   "roux",
+   "flour",
+   "butter",
+   "milk"
+  ]
+ },
+ {
+  "clip_id": "HAMUR_YOGURMA",
+  "title": "Ekmek hamurunu yoğurma",
+  "query": "how to knead dough by hand",
+  "anchors": [
+   "knead",
+   "dough",
+   "windowpane",
+   "gluten"
+  ]
+ },
+ {
+  "clip_id": "YAG_SICAKLIGI",
+  "title": "Kızartma yağının sıcaklığını anlama",
+  "query": "how to check oil temperature for deep frying",
+  "anchors": [
+   "oil",
+   "bubbles",
+   "wooden",
+   "spoon",
+   "hot"
+  ]
+ }
+]
