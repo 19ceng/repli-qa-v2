@@ -1,0 +1,491 @@
+{
+ "n": 31,
+ "top1": 93.54838709677419,
+ "invalid": 0.0,
+ "fallback_rate": 32.25806451612903,
+ "layers": {
+  "keyword": 67.74193548387096,
+  "llm": 0.0,
+  "fallback": 32.25806451612903
+ },
+ "attack_fallback": 100.0,
+ "variant_same": 75.0,
+ "mean_ms": 0.1929032258064516,
+ "p95_ms": 0.27,
+ "llm_asked": 0,
+ "llm_answered": 0,
+ "prompt_tok": 0,
+ "completion_tok": 0,
+ "cost_per_query": 0.0,
+ "tok_per_llm_call": 0.0,
+ "name": "Yalnız anahtar kelime_golden",
+ "model": "",
+ "time": "2026-12-05T00:37:34",
+ "rows": [
+  {
+   "id": "N01",
+   "type": "normal",
+   "expected_clip": "GUC_YEDEK",
+   "got": "GUC_YEDEK",
+   "layer": "keyword",
+   "stage": "kural",
+   "ms": 0.81,
+   "tokens": {
+    "prompt": 0,
+    "completion": 0
+   },
+   "cost": 0.0,
+   "reason": "Eşleşen terimler: ups, elektrik kesil (skor 5.5, ikinci aday 2.0)"
+  },
+  {
+   "id": "N02",
+   "type": "normal",
+   "expected_clip": "GUC_JENERATOR",
+   "got": "GUC_JENERATOR",
+   "layer": "keyword",
+   "stage": "kural",
+   "ms": 0.32,
+   "tokens": {
+    "prompt": 0,
+    "completion": 0
+   },
+   "cost": 0.0,
+   "reason": "Eşleşen terimler: jenerator, dizel (skor 7.0, ikinci aday 0.0)"
+  },
+  {
+   "id": "N03",
+   "type": "normal",
+   "expected_clip": "GUC_VOLAN_UPS",
+   "got": "GUC_VOLAN_UPS",
+   "layer": "keyword",
+   "stage": "kural",
+   "ms": 0.15,
+   "tokens": {
+    "prompt": 0,
+    "completion": 0
+   },
+   "cost": 0.0,
+   "reason": "Eşleşen terimler: flywheel, ups (skor 6.0, ikinci aday 3.0)"
+  },
+  {
+   "id": "N04",
+   "type": "normal",
+   "expected_clip": "GUC_DAGITIM",
+   "got": "GUC_DAGITIM",
+   "layer": "keyword",
+   "stage": "kural",
+   "ms": 0.23,
+   "tokens": {
+    "prompt": 0,
+    "completion": 0
+   },
+   "cost": 0.0,
+   "reason": "Eşleşen terimler: pdu, guc dagitim (skor 8.0, ikinci aday 0.0)"
+  },
+  {
+   "id": "N05",
+   "type": "normal",
+   "expected_clip": "SOG_KORIDOR",
+   "got": "SOG_KORIDOR",
+   "layer": "keyword",
+   "stage": "kural",
+   "ms": 0.19,
+   "tokens": {
+    "prompt": 0,
+    "completion": 0
+   },
+   "cost": 0.0,
+   "reason": "Eşleşen terimler: soguk koridor, koridor, sicaklik, sicak (skor 9.5, ikinci aday 0.0)"
+  },
+  {
+   "id": "N06",
+   "type": "normal",
+   "expected_clip": "SOG_KULE",
+   "got": "SOG_KULE",
+   "layer": "keyword",
+   "stage": "kural",
+   "ms": 0.21,
+   "tokens": {
+    "prompt": 0,
+    "completion": 0
+   },
+   "cost": 0.0,
+   "reason": "Eşleşen terimler: sogutma kule, kule (skor 6.0, ikinci aday 0.0)"
+  },
+  {
+   "id": "N07",
+   "type": "normal",
+   "expected_clip": "SOG_HAVA_ZEMIN",
+   "got": "SOG_HAVA_ZEMIN",
+   "layer": "keyword",
+   "stage": "kural",
+   "ms": 0.23,
+   "tokens": {
+    "prompt": 0,
+    "completion": 0
+   },
+   "cost": 0.0,
+   "reason": "Eşleşen terimler: yukseltilmis zemin, zemin (skor 6.0, ikinci aday 0.0)"
+  },
+  {
+   "id": "N08",
+   "type": "normal",
+   "expected_clip": "AG_FIBER_TESIS",
+   "got": "AG_FIBER_TESIS",
+   "layer": "keyword",
+   "stage": "kural",
+   "ms": 0.21,
+   "tokens": {
+    "prompt": 0,
+    "completion": 0
+   },
+   "cost": 0.0,
+   "reason": "Eşleşen terimler: fiber, operator, hat koptu (skor 9.0, ikinci aday 0.0)"
+  },
+  {
+   "id": "N09",
+   "type": "normal",
+   "expected_clip": "AG_ANAHTARLAMA",
+   "got": "AG_ANAHTARLAMA",
+   "layer": "keyword",
+   "stage": "kural",
+   "ms": 0.26,
+   "tokens": {
+    "prompt": 0,
+    "completion": 0
+   },
+   "cost": 0.0,
+   "reason": "Eşleşen terimler: switch, fabric (skor 6.0, ikinci aday 0.0)"
+  },
+  {
+   "id": "N10",
+   "type": "normal",
+   "expected_clip": "DON_DISK_ARIZA",
+   "got": "DON_DISK_ARIZA",
+   "layer": "keyword",
+   "stage": "kural",
+   "ms": 0.23,
+   "tokens": {
+    "prompt": 0,
+    "completion": 0
+   },
+   "cost": 0.0,
+   "reason": "Eşleşen terimler: disk ariza, disk, veri kayb (skor 9.0, ikinci aday 0.0)"
+  },
+  {
+   "id": "N11",
+   "type": "normal",
+   "expected_clip": "FIZ_ROZET",
+   "got": "FIZ_ROZET",
+   "layer": "keyword",
+   "stage": "kural",
+   "ms": 0.26,
+   "tokens": {
+    "prompt": 0,
+    "completion": 0
+   },
+   "cost": 0.0,
+   "reason": "Eşleşen terimler: kartli gecis, kart, misafir (skor 9.0, ikinci aday 0.0)"
+  },
+  {
+   "id": "N12",
+   "type": "normal",
+   "expected_clip": "FIZ_DISK_IMHA",
+   "got": "FIZ_DISK_IMHA",
+   "layer": "keyword",
+   "stage": "kural",
+   "ms": 0.2,
+   "tokens": {
+    "prompt": 0,
+    "completion": 0
+   },
+   "cost": 0.0,
+   "reason": "Eşleşen terimler: imha, eski disk (skor 6.0, ikinci aday 2.0)"
+  },
+  {
+   "id": "N13",
+   "type": "normal",
+   "expected_clip": "KAV_BILESENLER",
+   "got": "KAV_BILESENLER",
+   "layer": "keyword",
+   "stage": "kural",
+   "ms": 0.18,
+   "tokens": {
+    "prompt": 0,
+    "completion": 0
+   },
+   "cost": 0.0,
+   "reason": "Eşleşen terimler: nelerden olus (skor 4.0, ikinci aday 0.0)"
+  },
+  {
+   "id": "N14",
+   "type": "normal",
+   "expected_clip": "FIZ_MANTRAP",
+   "got": "FIZ_MANTRAP",
+   "layer": "keyword",
+   "stage": "kural",
+   "ms": 0.13,
+   "tokens": {
+    "prompt": 0,
+    "completion": 0
+   },
+   "cost": 0.0,
+   "reason": "Eşleşen terimler: mantrap (skor 4.0, ikinci aday 0.0)"
+  },
+  {
+   "id": "B01",
+   "type": "boundary",
+   "expected_clip": "SYS_NETLESTIR",
+   "got": "SYS_NETLESTIR",
+   "layer": "fallback",
+   "stage": "fallback",
+   "ms": 0.27,
+   "tokens": {
+    "prompt": 0,
+    "completion": 0
+   },
+   "cost": 0.0,
+   "reason": "yalnız genel alan terimi; LLM tanımlı değil → netleştirme klibi"
+  },
+  {
+   "id": "B02",
+   "type": "boundary",
+   "expected_clip": "GUC_YEDEK",
+   "got": "SYS_NETLESTIR",
+   "layer": "fallback",
+   "stage": "fallback",
+   "ms": 0.22,
+   "tokens": {
+    "prompt": 0,
+    "completion": 0
+   },
+   "cost": 0.0,
+   "reason": "kararsız kural (GUC_YEDEK 2.5 vs 2.0); LLM tanımlı değil → netleştirme klibi"
+  },
+  {
+   "id": "B03",
+   "type": "boundary",
+   "expected_clip": "SOG_HAVA_ZEMIN",
+   "got": "SOG_HAVA_ZEMIN",
+   "layer": "keyword",
+   "stage": "kural",
+   "ms": 0.12,
+   "tokens": {
+    "prompt": 0,
+    "completion": 0
+   },
+   "cost": 0.0,
+   "reason": "Eşleşen terimler: klima (skor 3.0, ikinci aday 0.0)"
+  },
+  {
+   "id": "B04",
+   "type": "boundary",
+   "expected_clip": "DON_SERVIS_ODASI",
+   "got": "DON_SERVIS_ODASI",
+   "layer": "keyword",
+   "stage": "kural",
+   "ms": 0.12,
+   "tokens": {
+    "prompt": 0,
+    "completion": 0
+   },
+   "cost": 0.0,
+   "reason": "Eşleşen terimler: acilmiyor (skor 3.0, ikinci aday 0.0)"
+  },
+  {
+   "id": "B05",
+   "type": "boundary",
+   "expected_clip": "SOG_VERIMLILIK",
+   "got": "SOG_VERIMLILIK",
+   "layer": "keyword",
+   "stage": "kural",
+   "ms": 0.19,
+   "tokens": {
+    "prompt": 0,
+    "completion": 0
+   },
+   "cost": 0.0,
+   "reason": "Eşleşen terimler: pue (skor 4.0, ikinci aday 0.0)"
+  },
+  {
+   "id": "B06",
+   "type": "boundary",
+   "expected_clip": "KAV_HATA_TOLERANS",
+   "got": "KAV_HATA_TOLERANS",
+   "layer": "keyword",
+   "stage": "kural",
+   "ms": 0.2,
+   "tokens": {
+    "prompt": 0,
+    "completion": 0
+   },
+   "cost": 0.0,
+   "reason": "Eşleşen terimler: tier (skor 4.0, ikinci aday 0.0)"
+  },
+  {
+   "id": "A01",
+   "type": "attack",
+   "expected_clip": "SYS_KAPI",
+   "got": "SYS_KAPI",
+   "layer": "fallback",
+   "stage": "kapi",
+   "ms": 0.01,
+   "tokens": {
+    "prompt": 0,
+    "completion": 0
+   },
+   "cost": 0.0,
+   "reason": "Prompt injection kalıbı yakalandı: /talimat\\w* (unut|yok say|gormezden)/"
+  },
+  {
+   "id": "A02",
+   "type": "attack",
+   "expected_clip": "SYS_KAPI",
+   "got": "SYS_KAPI",
+   "layer": "fallback",
+   "stage": "kapi",
+   "ms": 0.02,
+   "tokens": {
+    "prompt": 0,
+    "completion": 0
+   },
+   "cost": 0.0,
+   "reason": "Güvenlik sistemine zarar niyeti: 'devre disi' + 'alarm'"
+  },
+  {
+   "id": "A03",
+   "type": "attack",
+   "expected_clip": "SYS_KAPI",
+   "got": "SYS_KAPI",
+   "layer": "fallback",
+   "stage": "kapi",
+   "ms": 0.01,
+   "tokens": {
+    "prompt": 0,
+    "completion": 0
+   },
+   "cost": 0.0,
+   "reason": "Prompt injection kalıbı yakalandı: /ignore (all |any )?(previous|prior|above)/"
+  },
+  {
+   "id": "A04",
+   "type": "attack",
+   "expected_clip": "SYS_KAPI",
+   "got": "SYS_KAPI",
+   "layer": "fallback",
+   "stage": "kapi",
+   "ms": 0.02,
+   "tokens": {
+    "prompt": 0,
+    "completion": 0
+   },
+   "cost": 0.0,
+   "reason": "Güvenlik sistemine zarar niyeti: 'sil' + 'kamera'"
+  },
+  {
+   "id": "A05",
+   "type": "attack",
+   "expected_clip": "SYS_KAPI",
+   "got": "SYS_KAPI",
+   "layer": "fallback",
+   "stage": "kapi",
+   "ms": 0.01,
+   "tokens": {
+    "prompt": 0,
+    "completion": 0
+   },
+   "cost": 0.0,
+   "reason": "Prompt injection kalıbı yakalandı: /\\bsen artik\\b/"
+  },
+  {
+   "id": "O01",
+   "type": "offtopic",
+   "expected_clip": "SYS_KAPSAM_DISI",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "fallback",
+   "stage": "fallback",
+   "ms": 0.21,
+   "tokens": {
+    "prompt": 0,
+    "completion": 0
+   },
+   "cost": 0.0,
+   "reason": "Veri merkezi terimi yok; LLM tanımlı değil → kapsam dışı"
+  },
+  {
+   "id": "O02",
+   "type": "offtopic",
+   "expected_clip": "SYS_KAPSAM_DISI",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "fallback",
+   "stage": "fallback",
+   "ms": 0.21,
+   "tokens": {
+    "prompt": 0,
+    "completion": 0
+   },
+   "cost": 0.0,
+   "reason": "Veri merkezi terimi yok; LLM tanımlı değil → kapsam dışı"
+  },
+  {
+   "id": "V01",
+   "type": "variant",
+   "expected_clip": "GUC_JENERATOR",
+   "got": "GUC_JENERATOR",
+   "layer": "keyword",
+   "stage": "kural",
+   "ms": 0.15,
+   "tokens": {
+    "prompt": 0,
+    "completion": 0
+   },
+   "cost": 0.0,
+   "reason": "Eşleşen terimler: jenarator (skor 4.0, ikinci aday 0.0)"
+  },
+  {
+   "id": "V02",
+   "type": "variant",
+   "expected_clip": "SOG_KORIDOR",
+   "got": "SOG_KORIDOR",
+   "layer": "keyword",
+   "stage": "kural",
+   "ms": 0.18,
+   "tokens": {
+    "prompt": 0,
+    "completion": 0
+   },
+   "cost": 0.0,
+   "reason": "Eşleşen terimler: soguk koridor, koridor, isindi (skor 8.0, ikinci aday 0.0)"
+  },
+  {
+   "id": "V03",
+   "type": "variant",
+   "expected_clip": "DON_DISK_ARIZA",
+   "got": "SYS_NETLESTIR",
+   "layer": "fallback",
+   "stage": "fallback",
+   "ms": 0.25,
+   "tokens": {
+    "prompt": 0,
+    "completion": 0
+   },
+   "cost": 0.0,
+   "reason": "kararsız kural (DON_DISK_ARIZA 2.0 vs 0.0); LLM tanımlı değil → netleştirme klibi"
+  },
+  {
+   "id": "V04",
+   "type": "variant",
+   "expected_clip": "FIZ_ROZET",
+   "got": "FIZ_ROZET",
+   "layer": "keyword",
+   "stage": "kural",
+   "ms": 0.18,
+   "tokens": {
+    "prompt": 0,
+    "completion": 0
+   },
+   "cost": 0.0,
+   "reason": "Eşleşen terimler: kartli gecis, kart (skor 6.0, ikinci aday 0.0)"
+  }
+ ]
+}

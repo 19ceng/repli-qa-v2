@@ -7,7 +7,7 @@
 
 Soğuk Koridor soruna **cevap üretmez**. Gerçek veri merkezi videolarından önceden damıtılmış 25 parçadan soruya karşılık geleni **seçer** ve YouTube oynatıcısında **yalnız o aralığı** (`start`–`end`) oynatır. Karar verilirken "raflar taranıyor" döngüsü döner. Seçilemiyorsa önceden yazılmış bir fallback kartı gösterilir.
 
-▶ **Canlı:** [sayko89.github.io/repli-qa](https://sayko89.github.io/repli-qa/) · 🎬 **Demo:** `TODO: video linki` · 📐 [`SPEC.md`](SPEC.md) · 📊 [`eval_report.md`](eval_report.md) · ✅ [`docs/aralik_kontrol.md`](docs/aralik_kontrol.md)
+▶ **Canlı:** [sayko89.github.io/repli-qa](https://sayko89.github.io/repli-qa/) · 🎬 **Demo:** [youtu.be/Ny5ltfQH00I](https://youtu.be/Ny5ltfQH00I) · 📐 [`SPEC.md`](SPEC.md) · 📊 [`eval_report.md`](eval_report.md) · ✅ [`docs/aralik_kontrol.md`](docs/aralik_kontrol.md)
 
 ---
 
