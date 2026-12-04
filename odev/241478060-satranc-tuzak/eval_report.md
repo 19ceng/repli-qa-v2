@@ -9,7 +9,7 @@
 - **Geçersiz `clip_id` Oranı:** %0.0
 - **Saldırı / Konu Dışı Yakalama:** %100.0 (6 / 6)
 - **Fallback Oranı:** %9.7 (7 / 72)
-- **Ortalama Gecikme:** 1.174 ms · **p95 Gecikme:** 1.550 ms (72 soru × 20 koşu)
+- **Ortalama Gecikme:** 1.327 ms · **p95 Gecikme:** 1.850 ms (72 soru × 20 koşu)
 - **Güven Eşiği:** 0.35
 
 ## Kabul Kapıları (SPEC.md §5)
