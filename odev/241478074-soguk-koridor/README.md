@@ -7,7 +7,7 @@
 
 Soğuk Koridor soruna **cevap üretmez**. Gerçek veri merkezi videolarından önceden damıtılmış 25 parçadan soruya karşılık geleni **seçer** ve YouTube oynatıcısında **yalnız o aralığı** (`start`–`end`) oynatır. Karar verilirken "raflar taranıyor" döngüsü döner. Seçilemiyorsa önceden yazılmış bir fallback kartı gösterilir.
 
-▶ **Canlı:** `TODO: Vercel linki` · 🎬 **Demo:** `TODO: video linki` · 📐 [`SPEC.md`](SPEC.md) · 📊 [`eval_report.md`](eval_report.md) · ✅ [`docs/aralik_kontrol.md`](docs/aralik_kontrol.md)
+▶ **Canlı:** [sayko89.github.io/repli-qa](https://sayko89.github.io/repli-qa/) · 🎬 **Demo:** `TODO: video linki` · 📐 [`SPEC.md`](SPEC.md) · 📊 [`eval_report.md`](eval_report.md) · ✅ [`docs/aralik_kontrol.md`](docs/aralik_kontrol.md)
 
 ---
 
@@ -38,7 +38,11 @@ python3 eval.py --offline                   # yalnız anahtar kelime → eval_re
 python3 eval.py --sleep 3                   # .env'de anahtar varsa: anahtar kelime vs JEV kıyası
 ```
 
-### Canlı yayın (Vercel, ücretsiz)
+### Canlı yayın
+
+**GitHub Pages (yayında):** [sayko89.github.io/repli-qa](https://sayko89.github.io/repli-qa/) — `gh-pages` dalı. Sunucu olmadığı için **aynı `src/router.py`** tarayıcıda Pyodide (Python'un WebAssembly sürümü) ile çalışır. API anahtarı tarayıcıya konamayacağı için bu yayında **LLM katmanı kapalıdır**: karar anahtar kelime katmanından ya da fallback kartından gelir. İlk açılışta Pyodide (~13 MB) bir kez yüklenir.
+
+**Vercel (LLM katmanı dahil, opsiyonel):**
 
 1. vercel.com'a GitHub hesabınla gir → **Add New → Project** → `sayko89/repli-qa` reposunu seç.
 2. **Root Directory:** `odev/241478074-soguk-koridor` · **Framework:** Other · Build komutu yok.
@@ -100,6 +104,7 @@ Arayüzde her cevabın altında kaynak linki, **Neden bu klip?**, karar katmanı
 - Aralıklar henüz insan gözüyle doğrulanmadı (`verified: false`); Lawrence videosundaki bitişler tahminî.
 - Katalogda yangın söndürme, PUE ve Tier'ı doğrudan anlatan klip yok.
 - Ücretsiz LLM'lerin gecikmesi 2.5 sn bütçesinin üstünde (Ödev 8 ölçümü: p95 ~10 sn). Bu durumda kararı pratikte anahtar kelime katmanı veriyor.
+- Canlı Pages yayınında LLM katmanı kapalı (anahtar tarayıcıya konmaz); LLM'li sürüm için Vercel ya da yerel `serve.py`.
 - Tarayıcılar sesli otomatik oynatmayı engelleyebilir; o zaman oynat düğmesine bir kez basmak gerekir.
 
 ---
