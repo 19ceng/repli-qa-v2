@@ -62,7 +62,7 @@
     "end_s": 91,
     "title": "Yanıkta İlk Yardım",
     "transcript": "Yanık bölge en az 20 dakika yumuşak akan soğuk çeşme suyu altında tutulur, yüzük ve bilezik çıkarılır, su toplamış yerler patlatılmaz, merhem veya ilaç sürülmez, 112'den yardım istenir.",
-    "tags": ["yanık", "haşlanma", "soğuk su", "su toplaması", "alev yanığı"],
+    "tags": ["yanık", "yaktım", "yandı", "yandım", "haşlandı", "haşlanma", "kaynar su", "sıcak su", "ütü", "ocak", "soğuk su", "su toplaması", "alev yanığı"],
     "verified": true
   },
   {
@@ -172,7 +172,7 @@
     "end_s": 176,
     "title": "Güneş ve Sıcak Çarpmalarında İlk Yardım",
     "transcript": "Kişi gölge ve serin bir ortama alınır, giysileri çıkarılır, ıslak havlu veya bezle vücut sıcaklığı düşürülür; bilinci yerindeyse küçük yudumlarla tuzlu su içirilir, bilinç kaybında 112 aranır.",
-    "tags": ["güneş çarpması", "sıcak çarpması", "yüksek ateş", "serinletme", "gölge"],
+    "tags": ["güneş çarpması", "sıcak çarpması", "güneş", "sıcak hava", "bunaldı", "yüksek ateş", "serinletme", "gölge"],
     "verified": true
   },
   {

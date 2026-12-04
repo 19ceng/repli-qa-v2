@@ -144,7 +144,7 @@ def _make_response(
     }
 
 
-TITLE_STOPWORDS = {"yardim", "aninda", "durumunda", "ilkyardim", "belirtileri", "nedir", "nasil"}
+TITLE_STOPWORDS = {"yardim", "aninda", "durumunda", "ilkyardim", "belirtileri", "nedir", "nasil", "sicak"}
 BABY_TERMS = ("bebek", "bebegim", "yenidogan", "0-1 yas", "1 yas")
 ADULT_ONLY_IDS = {"HEIMLICH_YETISKIN_01", "CPR_YETISKIN_01"}
 
@@ -306,19 +306,21 @@ def route(
             fut = pool.submit(caller, raw, candidates)
             llm_res = fut.result(timeout=max(0.1, timeout_ms / 1000.0))
     except Exception as exc:
+        err_label = f"HTTP {exc.code}" if isinstance(exc, urllib.error.HTTPError) else type(exc).__name__
+        print(f"[router] LLM hatası: {err_label} - {exc}", file=sys.stderr)
         if kw_scores:
             best_cid = kw_scores[0][1]
             return _make_response(
                 best_cid,
                 0.45,
-                f"LLM başarısız ({type(exc).__name__}); zayıf kural adayı seçildi ({best_cid}).",
+                f"LLM başarısız ({err_label}); zayıf kural adayı seçildi ({best_cid}).",
                 "keyword",
                 t0,
             )
         return _make_response(
             FALLBACK_ID,
             0.5,
-            f"LLM başarısız ({type(exc).__name__}); güvenli 112 fallback.",
+            f"LLM başarısız ({err_label}); güvenli 112 fallback.",
             "fallback",
             t0,
         )
