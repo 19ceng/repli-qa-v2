@@ -204,7 +204,28 @@ function safeResult(res, why) {
            reason: why || "Sunucu yanıtı sözleşmeye uymadı; istemci fallback'i." };
 }
 
+// Statik yayın (GitHub Pages): sunucu yoksa AYNI src/router.py tarayıcıda Pyodide ile çalışır.
+// Bu modda LLM katmanı kapalıdır (API anahtarı tarayıcıya konamaz); karar yalnız anahtar kelime katmanından gelir.
+let py = null;
+async function loadBrowserRouter() {
+  await new Promise((ok, fail) => {
+    const s = document.createElement("script");
+    s.src = "pyodide/pyodide.js"; s.onload = ok; s.onerror = fail; document.head.appendChild(s);
+  });
+  py = await loadPyodide({ indexURL: new URL("pyodide/", location.href).href });
+  py.FS.mkdirTree("/app/src");
+  py.FS.writeFile("/app/src/router.py", await (await fetch("src/router.py")).text());
+  py.FS.writeFile("/app/catalog.json", await (await fetch("catalog.json")).text());
+  py.runPython("import sys, json\nsys.path.insert(0, '/app/src')\nfrom router import Router\nR = Router()");
+}
+
+function routeInBrowser(query) {
+  py.globals.set("q", query);
+  return safeResult(JSON.parse(py.runPython("json.dumps(R.route(q), ensure_ascii=False)")));
+}
+
 async function askRouter(query) {
+  if (py) return routeInBrowser(query);
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), CLIENT_TIMEOUT_MS);
   try {
@@ -283,7 +304,14 @@ $("samples").addEventListener("click", (e) => {
     const s = await (await fetch("api/route")).json();
     $("mode").textContent = s.llm ? `mod: kural + ${s.model}` : "mod: yalnız kural";
     $("mode").classList.add("live");
-  } catch { $("mode").textContent = "mod: sunucu yok"; $("mode").classList.add("err"); }
+  } catch {
+    $("mode").textContent = "mod: tarayıcıda yükleniyor…"; $("send").disabled = true;
+    try {
+      await loadBrowserRouter();
+      $("mode").textContent = "mod: tarayıcıda (Pyodide) · yalnız anahtar kelime"; $("mode").classList.add("live");
+    } catch { $("mode").textContent = "mod: yönlendirici yok"; $("mode").classList.add("err"); }
+    $("send").disabled = false;
+  }
 })();
 </script>
 </body>
