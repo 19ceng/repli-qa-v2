@@ -34,13 +34,13 @@ Aday kanallar (kesin liste ve her klibin orijinal linki `catalog.json` içindedi
 | Katman | Dosya | Sorumluluk |
 |---|---|---|
 | Katalog | `catalog.json` | Damıtılmış klipler: `clip_id`, `source_url`, `video_id`, `start_s`, `end_s`, `title`, `transcript`, `tags`, `category`, `channel`, `lang`, isteğe bağlı `board_id` |
-| Aşama 1 | `src/decide.js` | Deterministik ön katman: boş girdi, çok uzun girdi (> 500 karakter), saldırı/prompt injection ve açık anahtar kelime eşleşmeleri. LLM'e gitmeden, milisaniyeler içinde. |
-| Aşama 2 | `src/llm.mjs` | Hafif LLM seçici (OpenRouter, ücretsiz model). İstem **yalnızca** soruyu ve katalogdaki `clip_id + title + tags` listesini içerir. Çıktı JSON şemasıyla, `clip_id` alanı katalog ID'lerinden oluşan bir **enum** ile kısıtlanır. |
+| Aşama 1 | `src/decide.js` + `src/text.js` | Deterministik ön katman: boş girdi, çok uzun girdi (> 500 karakter), saldırı/prompt injection ve açık anahtar kelime eşleşmeleri. LLM'e gitmeden, milisaniyeler içinde. Yalnızca kategori kelimesi eşleşirse ya da en iyi iki klip eşit puan alırsa karar vermez, LLM'e bırakır. |
+| Aşama 2 | `src/select_llm.js` | Hafif LLM seçici (OpenRouter, ücretsiz model). İstem **yalnızca** soruyu ve katalogdaki `clip_id + title + tags` listesini içerir. Çıktı JSON şemasıyla, `clip_id` alanı katalog ID'lerinden oluşan bir **enum** ile kısıtlanır. |
 | Fallback | `src/decide.js` | API hatası, zaman aşımı (3 sn), bozuk JSON veya katalog dışı `clip_id` → `FALLBACK_01` klibi. Sistem asla çökmez. |
-| Sunucu | `api/route.js` (Vercel) | Aşama 1 → gerekirse Aşama 2. API anahtarı yalnızca burada, Vercel ortam değişkeninde durur; istemciye gömülmez. |
+| Sunucu | `api/route.js` (Vercel) | Aşama 1 → gerekirse Aşama 2. API anahtarı yalnızca burada, Vercel ortam değişkeninde durur; istemciye gömülmez. IP başına dakikada 20 istek, günde en fazla 40 LLM çağrısı (ücretsiz katman ~50/gün); aşılırsa fallback. Yerelde aynı dosya `tools/dev.mjs` ile çalışır. |
 | Arayüz | `index.html` | Soru kutusu, bekleme döngüsü, seçilen aralığın gömülü oynatıcıda oynaması; altında kaynak linki, "Neden bu klip?", karar katmanı ve gecikme. |
 | Tahta (ek) | `tools/traps.json` → `src/board.js` | Önceden doğrulanmış tuzak animasyonları; klibin `board_id` alanı varsa video yanında izlenebilir. |
-| Eval | `eval.mjs` | Altın set üzerinde Top-1, geçersiz ID, fallback oranı, katman dağılımı, ortalama/p95 gecikme, token ve sorgu başına maliyet. |
+| Eval | `eval.mjs` | Altın set üzerinde iki yönlendirici (yalnızca anahtar kelime / JEV): Top-1, geçersiz ID, fallback oranı, katman dağılımı, ortalama/p95 gecikme, token ve sorgu başına maliyet → `eval_report.md`. |
 
 ## 4. Kesin JSON çıktı sözleşmesi
 
@@ -97,3 +97,6 @@ Her biri için `git log` geçmişinde önce kırmızı test commit'i, sonra kodu
 ## Değişiklik günlüğü
 
 - 4 Aralık 2026: v2 sözleşmesi yazıldı (Ödev 8'in SPEC'i animasyonlu tahta içindi, bu sürüm video aralıkları içindir).
+- 5 Aralık 2026: Katalog 27 klip + fallback olarak damıtıldı (2 Türkçe, 25 İngilizce; 19'u yan tahtaya bağlı). Eşikler değişmedi.
+- 5 Aralık 2026: Aşama 1'e iki kural eklendi (önce kırmızı test): yalnızca kategori kelimesi ("gambit") bir klip seçtirmez; en iyi iki klip eşitse karar LLM'e kalır. Gerekçe: gerçek katalogda "uzaylı gambiti" Evans'a, "sicilya savunması" Çoban savunmasına gidiyordu.
+- 5 Aralık 2026: LLM seçicide düşünme kapatıldı ve menüde klip başına 4 etiket gönderiliyor. Gerekçe: 28 klipli menüyle ücretsiz model 3,5 sn sürüp 3 sn zaman aşımına takılıyordu; ayardan sonra ~1,7 sn. Zaman aşımı 3 sn olarak kaldı.

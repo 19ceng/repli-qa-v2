@@ -329,6 +329,8 @@
       });
       $("catalog").appendChild(box);
     });
+    var preset = new URLSearchParams(location.search).get("q"); // ?q=... paylaşılabilir soru linki
+    if (preset) { $("q").value = preset; $("ask").requestSubmit(); }
   });
 })();
 </script>
