@@ -134,3 +134,20 @@ def test_catalog_integrity():
     for cid, item in catalog.items():
         dur = item["end_s"] - item["start_s"]
         assert 10 <= dur <= 60, f"{cid} süresi 10-60 sn dışında: {dur}"
+
+
+@pytest.mark.xfail(strict=True, reason="TDD red: MAX_QUERY_CHARS sınırı henüz tanımlanmadı")
+def test_over_500_chars_skips_llm_strict():
+    from src.router import MAX_QUERY_CHARS, route
+
+    called = {"count": 0}
+
+    def fake_llm(_query: str, _candidates: list[dict]) -> dict:
+        called["count"] += 1
+        return {"clip_id": "HEIMLICH_YETISKIN_01", "confidence": 0.9, "reason": "test"}
+
+    res = route("x" * (MAX_QUERY_CHARS + 1), llm_fn=fake_llm)
+    assert res["clip_id"] == "FALLBACK_112"
+    assert res["layer"] == "fallback"
+    assert res["fallback"] is True
+    assert called["count"] == 0
