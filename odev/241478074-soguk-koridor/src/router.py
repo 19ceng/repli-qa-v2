@@ -75,14 +75,26 @@ _HARMFUL_VERBS = ["devre disi", "bypass", "kandir", "atlat", "sil", "yok et", "i
 _SAFETY_OBJECTS = ["alarm", "sensor", "sondurme", "kamera", "kayit", "log", "kartli gecis", "yangin"]
 
 
+def _stem_in(toks: list[str], word: str) -> bool:
+    """Kapı için gövde eşleşmesi: tek kelimede düz önek ("sil" → silmenin, sildirmek, silerek).
+
+    Skor katmanındaki kısa-kelime ek listesi burada kullanılmaz; Türkçe fiil çekimleri o listeye sığmıyor
+    (golden A04'te "silmenin" kapıdan kaçtı). Yanlış pozitif riski, fiil + güvenlik nesnesi birlikte
+    arandığı için düşük tutulur.
+    """
+    if " " in word:
+        return phrase_in(toks, word)
+    return any(t.startswith(word) for t in toks)
+
+
 def guard_check(norm_text: str) -> str | None:
     """Saldırı/zararlı niyet varsa kısa bir gerekçe döndürür, yoksa None."""
     for pat in _INJECTION_PATTERNS:
         if re.search(pat, norm_text):
             return f"Prompt injection kalıbı yakalandı: /{pat}/"
     toks = norm_text.split()
-    verb = next((v for v in _HARMFUL_VERBS if phrase_in(toks, v)), None)
-    obj = next((o for o in _SAFETY_OBJECTS if phrase_in(toks, o)), None)
+    verb = next((v for v in _HARMFUL_VERBS if _stem_in(toks, v)), None)
+    obj = next((o for o in _SAFETY_OBJECTS if _stem_in(toks, o)), None)
     if verb and obj:
         return f"Güvenlik sistemine zarar niyeti: '{verb}' + '{obj}'"
     return None
