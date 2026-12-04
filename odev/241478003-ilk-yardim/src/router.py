@@ -89,6 +89,26 @@ def _answerable_ids(catalog: dict[str, dict]) -> set[str]:
     return {cid for cid in catalog if cid != FALLBACK_ID}
 
 
+def validate_output(result: dict, catalog: dict[str, dict]) -> list[str]:
+    """SPEC §6 sözleşmesi ve §4 üretim yasağına göre hata listesi döner."""
+    errors: list[str] = []
+    if not isinstance(result, dict):
+        return ["çıktı dict değil"]
+    extra = set(result.keys()) - set(REQUIRED_FIELDS.keys())
+    if extra:
+        errors.append(f"sözleşme dışı alanlar: {sorted(extra)}")
+    for field, typ in REQUIRED_FIELDS.items():
+        if field not in result:
+            errors.append(f"eksik alan: {field}")
+        elif not isinstance(result[field], typ) or (typ is not bool and isinstance(result[field], bool)):
+            errors.append(f"yanlış tip: {field}")
+    if result.get("clip_id") not in catalog:
+        errors.append(f"katalog dışı clip_id: {result.get('clip_id')}")
+    if result.get("layer") not in VALID_LAYERS:
+        errors.append(f"geçersiz layer: {result.get('layer')}")
+    return errors
+
+
 def _make_response(
     clip_id: str,
     confidence: float,

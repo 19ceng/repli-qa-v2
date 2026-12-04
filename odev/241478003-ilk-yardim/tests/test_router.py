@@ -35,7 +35,6 @@ def test_empty_input_skips_llm():
     assert called["count"] == 0
 
 
-@pytest.mark.xfail(strict=True, reason="TDD red: validate_output henüz yazılmadı")
 def test_no_generation_contract():
     from src.router import load_catalog, route, validate_output
 
