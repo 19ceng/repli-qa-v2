@@ -1,0 +1,5 @@
+{
+  "functions": {
+    "api/route.py": { "maxDuration": 10, "includeFiles": "{src/**,catalog.json}" }
+  }
+}

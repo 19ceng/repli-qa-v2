@@ -1,0 +1,837 @@
+{
+ "version": 2,
+ "wait_loop": "LOOP_TARAMA",
+ "generic_terms": [
+  "alarm",
+  "uyari",
+  "salon",
+  "rack",
+  "kabin",
+  "sunucu",
+  "veri merkez",
+  "sensor",
+  "ariza",
+  "nobet",
+  "panel",
+  "isik",
+  "sorun"
+ ],
+ "sources": [
+  {
+   "video_id": "9IZ4qPAL-vA",
+   "title": "Google · How does Google design its data centers?",
+   "url": "https://www.youtube.com/watch?v=9IZ4qPAL-vA"
+  },
+  {
+   "video_id": "vBdYVFgZ2ug",
+   "title": "Google · How does Google secure its data centers?",
+   "url": "https://www.youtube.com/watch?v=vBdYVFgZ2ug"
+  },
+  {
+   "video_id": "073GYKU5z60",
+   "title": "Google · How does storage work across Google data centers?",
+   "url": "https://www.youtube.com/watch?v=073GYKU5z60"
+  },
+  {
+   "video_id": "2R-UVdw6thI",
+   "title": "Google · How does networking work across Google's data centers?",
+   "url": "https://www.youtube.com/watch?v=2R-UVdw6thI"
+  },
+  {
+   "video_id": "bzx7USXolYg",
+   "title": "Google · What are the core principles behind Google data centers?",
+   "url": "https://www.youtube.com/watch?v=bzx7USXolYg"
+  },
+  {
+   "video_id": "gsN_CJJDy_o",
+   "title": "Lawrence Systems · Data Center Tour: Technical Deep Dive (Deft)",
+   "url": "https://www.youtube.com/watch?v=gsN_CJJDy_o"
+  }
+ ],
+ "clips": [
+  {
+   "clip_id": "GUC_YEDEK",
+   "kind": "youtube",
+   "category": "guc",
+   "severity": "P1",
+   "title": "Güç beslemesi ve yedek enerji kaynağı",
+   "source_url": "https://www.youtube.com/watch?v=9IZ4qPAL-vA",
+   "video_id": "9IZ4qPAL-vA",
+   "source_title": "Google · How does Google design its data centers?",
+   "start_s": 71,
+   "end_s": 95,
+   "tags": [
+    "güç",
+    "yedek güç",
+    "kesinti"
+   ],
+   "keywords": {
+    "ups": 3,
+    "batarya": 3,
+    "aku": 3,
+    "yedek guc": 3,
+    "yedek enerji": 3,
+    "elektrik kesil": 2.5,
+    "elektrik git": 2.5,
+    "kesinti": 1.5,
+    "sebeke": 1.5
+   },
+   "transcript": "Veri merkezine gelen elektrik ve kesinti anında sunuculara güç veren yedek enerji kaynağı anlatılıyor.",
+   "transcript_kind": "ozet",
+   "range_basis": "sitedeki zaman damgalı transkript",
+   "verified": true
+  },
+  {
+   "clip_id": "GUC_VOLAN_UPS",
+   "kind": "youtube",
+   "category": "guc",
+   "severity": "P1",
+   "title": "Volanlı (flywheel) UPS",
+   "source_url": "https://www.youtube.com/watch?v=gsN_CJJDy_o",
+   "video_id": "gsN_CJJDy_o",
+   "source_title": "Lawrence Systems · Data Center Tour: Technical Deep Dive (Deft)",
+   "start_s": 87,
+   "end_s": 140,
+   "tags": [
+    "ups",
+    "volan",
+    "flywheel"
+   ],
+   "keywords": {
+    "flywheel": 4,
+    "volan": 4,
+    "ups": 2,
+    "kesintisiz guc": 3,
+    "santrifuj": 3,
+    "inverter": 2
+   },
+   "transcript": "Batarya yerine dönen volanla kısa süreli kesintisiz güç sağlayan UPS sistemi tesiste gösteriliyor.",
+   "transcript_kind": "ozet",
+   "range_basis": "video bölüm (chapter) başlangıcı; bitiş tahmini",
+   "verified": true
+  },
+  {
+   "clip_id": "GUC_JENERATOR",
+   "kind": "youtube",
+   "category": "guc",
+   "severity": "P1",
+   "title": "Dizel jeneratör odası",
+   "source_url": "https://www.youtube.com/watch?v=gsN_CJJDy_o",
+   "video_id": "gsN_CJJDy_o",
+   "source_title": "Lawrence Systems · Data Center Tour: Technical Deep Dive (Deft)",
+   "start_s": 173,
+   "end_s": 228,
+   "tags": [
+    "jeneratör",
+    "dizel",
+    "yedek güç"
+   ],
+   "keywords": {
+    "jenerator": 4,
+    "jenarator": 4,
+    "dizel": 3,
+    "yakit": 2,
+    "ats": 3,
+    "transfer anahtar": 3,
+    "motorin": 2
+   },
+   "transcript": "Uzun süreli kesintilerde devreye giren dizel jeneratörler ve jeneratör odası gezdiriliyor.",
+   "transcript_kind": "ozet",
+   "range_basis": "video bölüm (chapter) başlangıcı; bitiş tahmini",
+   "verified": true
+  },
+  {
+   "clip_id": "GUC_DAGITIM",
+   "kind": "youtube",
+   "category": "guc",
+   "severity": "P2",
+   "title": "Sunucu odasında güç dağıtımı",
+   "source_url": "https://www.youtube.com/watch?v=gsN_CJJDy_o",
+   "video_id": "gsN_CJJDy_o",
+   "source_title": "Lawrence Systems · Data Center Tour: Technical Deep Dive (Deft)",
+   "start_s": 1158,
+   "end_s": 1213,
+   "tags": [
+    "pdu",
+    "güç dağıtımı",
+    "besleme"
+   ],
+   "keywords": {
+    "pdu": 4,
+    "guc dagitim": 4,
+    "faz": 3,
+    "akim": 2,
+    "priz": 2,
+    "asiri yuk": 2,
+    "a b besleme": 3,
+    "cift besleme": 3,
+    "amper": 2
+   },
+   "transcript": "Sunucu odasında güç dağıtımı ve kabinlere giden besleme hatları anlatılıyor.",
+   "transcript_kind": "ozet",
+   "range_basis": "video bölüm (chapter) başlangıcı; bitiş tahmini",
+   "verified": true
+  },
+  {
+   "clip_id": "SOG_KORIDOR",
+   "kind": "youtube",
+   "category": "sogutma",
+   "severity": "P1",
+   "title": "Sıcak / soğuk koridor düzeni",
+   "source_url": "https://www.youtube.com/watch?v=9IZ4qPAL-vA",
+   "video_id": "9IZ4qPAL-vA",
+   "source_title": "Google · How does Google design its data centers?",
+   "start_s": 111,
+   "end_s": 141,
+   "tags": [
+    "soğuk koridor",
+    "sıcak koridor",
+    "hava akışı"
+   ],
+   "keywords": {
+    "soguk koridor": 4,
+    "sicak koridor": 4,
+    "koridor": 2,
+    "sicaklik": 2,
+    "isiniyor": 2,
+    "isindi": 2,
+    "sicak": 1.5,
+    "hava akisi": 3,
+    "derece": 1
+   },
+   "transcript": "Rafların sıcak ve soğuk koridor düzeniyle dizilmesi ve hava akışının yönetimi anlatılıyor.",
+   "transcript_kind": "ozet",
+   "range_basis": "sitedeki zaman damgalı transkript",
+   "verified": true
+  },
+  {
+   "clip_id": "SOG_VERIMLILIK",
+   "kind": "youtube",
+   "category": "sogutma",
+   "severity": "P3",
+   "title": "Isı yönetimi ve enerji verimliliği",
+   "source_url": "https://www.youtube.com/watch?v=9IZ4qPAL-vA",
+   "video_id": "9IZ4qPAL-vA",
+   "source_title": "Google · How does Google design its data centers?",
+   "start_s": 95,
+   "end_s": 111,
+   "tags": [
+    "verimlilik",
+    "sıcaklık",
+    "enerji"
+   ],
+   "keywords": {
+    "verimlilik": 3,
+    "verimli": 3,
+    "enerji tasarruf": 3,
+    "pue": 4,
+    "isletme sicaklig": 3,
+    "az enerji": 2,
+    "enerji tuketim": 2
+   },
+   "transcript": "Sunucu ısısının uzaklaştırılması ve işletme sıcaklığını yükselterek daha az enerji kullanılması anlatılıyor.",
+   "transcript_kind": "ozet",
+   "range_basis": "sitedeki zaman damgalı transkript",
+   "verified": true
+  },
+  {
+   "clip_id": "SOG_KULE",
+   "kind": "youtube",
+   "category": "sogutma",
+   "severity": "P2",
+   "title": "Soğutulmuş su döngüsü ve soğutma kulesi",
+   "source_url": "https://www.youtube.com/watch?v=9IZ4qPAL-vA",
+   "video_id": "9IZ4qPAL-vA",
+   "source_title": "Google · How does Google design its data centers?",
+   "start_s": 141,
+   "end_s": 154,
+   "tags": [
+    "soğutma kulesi",
+    "soğutulmuş su",
+    "buharlaşma"
+   ],
+   "keywords": {
+    "sogutma kule": 4,
+    "kule": 2,
+    "sogutulmus su": 4,
+    "buharlas": 3,
+    "chiller": 3,
+    "su dongu": 3
+   },
+   "transcript": "Isınan suyun soğutma kulesine gönderilip buharlaşmayla soğutulduğu döngü anlatılıyor.",
+   "transcript_kind": "ozet",
+   "range_basis": "sitedeki zaman damgalı transkript",
+   "verified": true
+  },
+  {
+   "clip_id": "SOG_POMPA",
+   "kind": "youtube",
+   "category": "sogutma",
+   "severity": "P2",
+   "title": "Pompa odası ve soğutma sistemi",
+   "source_url": "https://www.youtube.com/watch?v=gsN_CJJDy_o",
+   "video_id": "gsN_CJJDy_o",
+   "source_title": "Lawrence Systems · Data Center Tour: Technical Deep Dive (Deft)",
+   "start_s": 493,
+   "end_s": 548,
+   "tags": [
+    "pompa",
+    "soğutma",
+    "iklim kontrolü"
+   ],
+   "keywords": {
+    "pompa": 4,
+    "iklim kontrol": 3,
+    "sogutma sistem": 3,
+    "su kacag": 3,
+    "boru": 2,
+    "sogutma ariza": 3
+   },
+   "transcript": "Tesisteki pompa odası, soğutma sistemleri ve buharlaştırmalı kuleler gezdiriliyor.",
+   "transcript_kind": "ozet",
+   "range_basis": "video bölüm (chapter) başlangıcı; bitiş tahmini",
+   "verified": true
+  },
+  {
+   "clip_id": "SOG_HAVA_ZEMIN",
+   "kind": "youtube",
+   "category": "sogutma",
+   "severity": "P2",
+   "title": "Hava işleyiciler ve yükseltilmiş zemin",
+   "source_url": "https://www.youtube.com/watch?v=gsN_CJJDy_o",
+   "video_id": "gsN_CJJDy_o",
+   "source_title": "Lawrence Systems · Data Center Tour: Technical Deep Dive (Deft)",
+   "start_s": 1008,
+   "end_s": 1063,
+   "tags": [
+    "crah",
+    "yükseltilmiş zemin",
+    "klima"
+   ],
+   "keywords": {
+    "crac": 4,
+    "crah": 4,
+    "klima": 3,
+    "hava isleyici": 4,
+    "yukseltilmis zemin": 4,
+    "zemin": 2,
+    "karo": 2,
+    "perfore": 3,
+    "kompresor": 2
+   },
+   "transcript": "Sunucu odasındaki hava işleyici üniteler ve soğuk havanın yükseltilmiş zeminden dağıtılması anlatılıyor.",
+   "transcript_kind": "ozet",
+   "range_basis": "video bölüm (chapter) başlangıcı; bitiş tahmini",
+   "verified": true
+  },
+  {
+   "clip_id": "AG_FIBER_TESIS",
+   "kind": "youtube",
+   "category": "ag",
+   "severity": "P1",
+   "title": "Fiber bağlantılar ve operatör yedekliliği",
+   "source_url": "https://www.youtube.com/watch?v=gsN_CJJDy_o",
+   "video_id": "gsN_CJJDy_o",
+   "source_title": "Lawrence Systems · Data Center Tour: Technical Deep Dive (Deft)",
+   "start_s": 660,
+   "end_s": 715,
+   "tags": [
+    "fiber",
+    "operatör",
+    "yedeklilik"
+   ],
+   "keywords": {
+    "fiber": 3,
+    "operator": 3,
+    "uplink": 4,
+    "bgp": 4,
+    "internet cikis": 3,
+    "tasiyici": 3,
+    "carrier": 3,
+    "hat koptu": 3
+   },
+   "transcript": "Tesise giren fiber hatlar, operatör bağlantıları ve bunların yedekli kurulması anlatılıyor.",
+   "transcript_kind": "ozet",
+   "range_basis": "video bölüm (chapter) başlangıcı; bitiş tahmini",
+   "verified": true
+  },
+  {
+   "clip_id": "AG_COKLU_YOL",
+   "kind": "youtube",
+   "category": "ag",
+   "severity": "P2",
+   "title": "Veri merkezleri arası fiber ve yedekli yollar",
+   "source_url": "https://www.youtube.com/watch?v=2R-UVdw6thI",
+   "video_id": "2R-UVdw6thI",
+   "source_title": "Google · How does networking work across Google's data centers?",
+   "start_s": 56,
+   "end_s": 92,
+   "tags": [
+    "fiber",
+    "yedekli yol",
+    "wan"
+   ],
+   "keywords": {
+    "yedekli yol": 4,
+    "wan": 3,
+    "denizalti": 3,
+    "veri merkezleri aras": 3,
+    "omurga": 3,
+    "birden fazla fiber": 4,
+    "pop": 2
+   },
+   "transcript": "Veri merkezlerinin fiberle birbirine bağlanması, yedekli yollar ve birden fazla fiber hattı anlatılıyor.",
+   "transcript_kind": "ozet",
+   "range_basis": "sitedeki zaman damgalı transkript",
+   "verified": true
+  },
+  {
+   "clip_id": "AG_ANAHTARLAMA",
+   "kind": "youtube",
+   "category": "ag",
+   "severity": "P2",
+   "title": "Anahtarlama yapısı (switch fabric) ve arızaya dayanıklılık",
+   "source_url": "https://www.youtube.com/watch?v=2R-UVdw6thI",
+   "video_id": "2R-UVdw6thI",
+   "source_title": "Google · How does networking work across Google's data centers?",
+   "start_s": 100,
+   "end_s": 146,
+   "tags": [
+    "switch",
+    "anahtarlama",
+    "arıza"
+   ],
+   "keywords": {
+    "switch": 3,
+    "anahtarlama": 4,
+    "fabric": 3,
+    "jupiter": 4,
+    "port": 2,
+    "flap": 3,
+    "up down": 3,
+    "baglanti kop": 2,
+    "sdn": 3
+   },
+   "transcript": "Sunucuların bağlandığı hiyerarşik anahtarlama yapısı ve bir arızada trafiğin yönetilmesi anlatılıyor.",
+   "transcript_kind": "ozet",
+   "range_basis": "sitedeki zaman damgalı transkript",
+   "verified": true
+  },
+  {
+   "clip_id": "DON_DISK_TURU",
+   "kind": "youtube",
+   "category": "donanim",
+   "severity": "P3",
+   "title": "HDD, SSD ve depolama tepsileri",
+   "source_url": "https://www.youtube.com/watch?v=073GYKU5z60",
+   "video_id": "073GYKU5z60",
+   "source_title": "Google · How does storage work across Google data centers?",
+   "start_s": 13,
+   "end_s": 34,
+   "tags": [
+    "hdd",
+    "ssd",
+    "depolama"
+   ],
+   "keywords": {
+    "hdd": 4,
+    "ssd": 4,
+    "sabit disk": 3,
+    "depolama": 3,
+    "tepsi": 2,
+    "disk turu": 3
+   },
+   "transcript": "Verinin HDD ve SSD'lerde tutulması ve depolamanın işlemden ayrı konuşlandırılması anlatılıyor.",
+   "transcript_kind": "ozet",
+   "range_basis": "sitedeki zaman damgalı transkript",
+   "verified": true
+  },
+  {
+   "clip_id": "DON_DISK_ARIZA",
+   "kind": "youtube",
+   "category": "donanim",
+   "severity": "P2",
+   "title": "Disk ve makine arızası beklenen bir şeydir",
+   "source_url": "https://www.youtube.com/watch?v=073GYKU5z60",
+   "video_id": "073GYKU5z60",
+   "source_title": "Google · How does storage work across Google data centers?",
+   "start_s": 98,
+   "end_s": 119,
+   "tags": [
+    "disk arızası",
+    "dayanıklılık",
+    "raid"
+   ],
+   "keywords": {
+    "disk ariza": 4,
+    "disk bozul": 4,
+    "raid": 3,
+    "degraded": 3,
+    "disk": 2,
+    "veri kayb": 3
+   },
+   "transcript": "Ölçek büyüdükçe disk, makine ve raf arızalarının olağan olduğu ve verinin kaybolmaması gerektiği anlatılıyor.",
+   "transcript_kind": "ozet",
+   "range_basis": "sitedeki zaman damgalı transkript",
+   "verified": true
+  },
+  {
+   "clip_id": "DON_KOPYA",
+   "kind": "youtube",
+   "category": "donanim",
+   "severity": "P3",
+   "title": "Veriyi parçalara bölüp çoğaltmak",
+   "source_url": "https://www.youtube.com/watch?v=073GYKU5z60",
+   "video_id": "073GYKU5z60",
+   "source_title": "Google · How does storage work across Google data centers?",
+   "start_s": 169,
+   "end_s": 199,
+   "tags": [
+    "yedekleme",
+    "replikasyon",
+    "kopya"
+   ],
+   "keywords": {
+    "replikasyon": 4,
+    "kopya": 3,
+    "cogalt": 3,
+    "yedekle": 3,
+    "chunk": 3,
+    "parca": 2
+   },
+   "transcript": "Dosyaların parçalara bölünüp farklı makinelere kopyalanması ve bunun hızlı kurtarma sağlaması anlatılıyor.",
+   "transcript_kind": "ozet",
+   "range_basis": "sitedeki zaman damgalı transkript",
+   "verified": true
+  },
+  {
+   "clip_id": "DON_SERVIS_ODASI",
+   "kind": "youtube",
+   "category": "donanim",
+   "severity": "P2",
+   "title": "Parça ve servis odasında sunucu bakımı",
+   "source_url": "https://www.youtube.com/watch?v=gsN_CJJDy_o",
+   "video_id": "gsN_CJJDy_o",
+   "source_title": "Lawrence Systems · Data Center Tour: Technical Deep Dive (Deft)",
+   "start_s": 1364,
+   "end_s": 1420,
+   "tags": [
+    "sunucu bakımı",
+    "yedek parça",
+    "servis"
+   ],
+   "keywords": {
+    "sunucu bakim": 4,
+    "yedek parca": 4,
+    "servis oda": 4,
+    "acilmiyor": 3,
+    "sunucu ariza": 3,
+    "tamir": 3,
+    "ilo": 3,
+    "ipmi": 3,
+    "bmc": 3
+   },
+   "transcript": "Arızalı sunucuların bakım ve onarımının yapıldığı parça ve servis odası gezdiriliyor.",
+   "transcript_kind": "ozet",
+   "range_basis": "video bölüm (chapter) başlangıcı; bitiş tahmini",
+   "verified": true
+  },
+  {
+   "clip_id": "DON_IZLEME",
+   "kind": "youtube",
+   "category": "donanim",
+   "severity": "P3",
+   "title": "Sürekli izleme, arıza teşhisi ve 7/24 bakım",
+   "source_url": "https://www.youtube.com/watch?v=bzx7USXolYg",
+   "video_id": "bzx7USXolYg",
+   "source_title": "Google · What are the core principles behind Google data centers?",
+   "start_s": 123,
+   "end_s": 154,
+   "tags": [
+    "izleme",
+    "teşhis",
+    "bakım"
+   ],
+   "keywords": {
+    "izleme": 3,
+    "monitor": 3,
+    "teshis": 3,
+    "7 24": 3,
+    "alarm takip": 3,
+    "sensor": 2,
+    "makine ogrenme": 3
+   },
+   "transcript": "Her donanım ve mekanik sistemin sürekli izlendiği, teşhis araçlarının öneri yaptığı ve ekiplerin 7/24 bakım yaptığı anlatılıyor.",
+   "transcript_kind": "ozet",
+   "range_basis": "sitedeki zaman damgalı transkript",
+   "verified": true
+  },
+  {
+   "clip_id": "FIZ_KATMANLAR",
+   "kind": "youtube",
+   "category": "fiziksel",
+   "severity": "P3",
+   "title": "Güvenlik katmanları ve dış çevre",
+   "source_url": "https://www.youtube.com/watch?v=vBdYVFgZ2ug",
+   "video_id": "vBdYVFgZ2ug",
+   "source_title": "Google · How does Google secure its data centers?",
+   "start_s": 8,
+   "end_s": 44,
+   "tags": [
+    "güvenlik katmanları",
+    "çevre güvenliği",
+    "kamera"
+   ],
+   "keywords": {
+    "guvenlik katman": 4,
+    "savunma derinlig": 4,
+    "cit": 3,
+    "kamera": 3,
+    "cevre guvenlig": 3,
+    "iris": 3,
+    "lobi": 2
+   },
+   "transcript": "Veri merkezi güvenliğinin katmanlı yapısı, çevre bariyerleri, kameralar ve iris taramalı lobi anlatılıyor.",
+   "transcript_kind": "ozet",
+   "range_basis": "sitedeki zaman damgalı transkript",
+   "verified": true
+  },
+  {
+   "clip_id": "FIZ_ROZET",
+   "kind": "youtube",
+   "category": "fiziksel",
+   "severity": "P3",
+   "title": "Kartlı geçiş ve güvenlik operasyon merkezi",
+   "source_url": "https://www.youtube.com/watch?v=vBdYVFgZ2ug",
+   "video_id": "vBdYVFgZ2ug",
+   "source_title": "Google · How does Google secure its data centers?",
+   "start_s": 53,
+   "end_s": 74,
+   "tags": [
+    "kartlı geçiş",
+    "rozet",
+    "soc"
+   ],
+   "keywords": {
+    "kartli gecis": 4,
+    "rozet": 4,
+    "kart": 2,
+    "giris kart": 3,
+    "misafir": 3,
+    "ziyaretci": 3,
+    "tedarikci": 3,
+    "soc": 3
+   },
+   "transcript": "Her girişte rozet kontrolü yapıldığı, kapılardan tek kişi geçebildiği ve güvenlik operasyon merkezi anlatılıyor.",
+   "transcript_kind": "ozet",
+   "range_basis": "sitedeki zaman damgalı transkript",
+   "verified": true
+  },
+  {
+   "clip_id": "FIZ_MANTRAP",
+   "kind": "youtube",
+   "category": "fiziksel",
+   "severity": "P2",
+   "title": "Tek kişilik geçiş (mantrap) ve iki faktörlü doğrulama",
+   "source_url": "https://www.youtube.com/watch?v=vBdYVFgZ2ug",
+   "video_id": "vBdYVFgZ2ug",
+   "source_title": "Google · How does Google secure its data centers?",
+   "start_s": 74,
+   "end_s": 101,
+   "tags": [
+    "mantrap",
+    "iki faktör",
+    "biyometrik"
+   ],
+   "keywords": {
+    "mantrap": 4,
+    "turnike": 3,
+    "tek kisilik": 3,
+    "iki faktor": 4,
+    "biyometrik": 3,
+    "tup kapi": 3
+   },
+   "transcript": "Veri merkezi katına cam tüp şeklindeki tek kişilik geçişle ve rozet artı iris taramasıyla girildiği anlatılıyor.",
+   "transcript_kind": "ozet",
+   "range_basis": "sitedeki zaman damgalı transkript",
+   "verified": true
+  },
+  {
+   "clip_id": "FIZ_DISK_IMHA",
+   "kind": "youtube",
+   "category": "fiziksel",
+   "severity": "P2",
+   "title": "Disk imha odası",
+   "source_url": "https://www.youtube.com/watch?v=vBdYVFgZ2ug",
+   "video_id": "vBdYVFgZ2ug",
+   "source_title": "Google · How does Google secure its data centers?",
+   "start_s": 101,
+   "end_s": 124,
+   "tags": [
+    "disk imha",
+    "veri silme",
+    "kırıcı"
+   ],
+   "keywords": {
+    "disk imha": 4,
+    "imha": 3,
+    "parcala": 3,
+    "kirici": 3,
+    "veri sil": 3,
+    "eski disk": 3,
+    "hurda": 2
+   },
+   "transcript": "Eski disklerin silindiği ya da parçalandığı, yalnız yetkililerin erişebildiği imha odası anlatılıyor.",
+   "transcript_kind": "ozet",
+   "range_basis": "sitedeki zaman damgalı transkript",
+   "verified": true
+  },
+  {
+   "clip_id": "FIZ_TATBIKAT",
+   "kind": "youtube",
+   "category": "fiziksel",
+   "severity": "P3",
+   "title": "Çıkış kontrolü ve habersiz tatbikatlar",
+   "source_url": "https://www.youtube.com/watch?v=vBdYVFgZ2ug",
+   "video_id": "vBdYVFgZ2ug",
+   "source_title": "Google · How does Google secure its data centers?",
+   "start_s": 124,
+   "end_s": 149,
+   "tags": [
+    "tatbikat",
+    "çıkış kontrolü",
+    "metal dedektörü"
+   ],
+   "keywords": {
+    "tatbikat": 4,
+    "metal dedektor": 4,
+    "cikis kontrol": 3,
+    "guvenlik test": 3,
+    "habersiz": 3
+   },
+   "transcript": "Çıkışta metal dedektörü kontrolü ve yılda onlarca habersiz güvenlik tatbikatı yapıldığı anlatılıyor.",
+   "transcript_kind": "ozet",
+   "range_basis": "sitedeki zaman damgalı transkript",
+   "verified": true
+  },
+  {
+   "clip_id": "FIZ_DOLAP",
+   "kind": "youtube",
+   "category": "fiziksel",
+   "severity": "P3",
+   "title": "Colocation dolaplarının güvenliği",
+   "source_url": "https://www.youtube.com/watch?v=gsN_CJJDy_o",
+   "video_id": "gsN_CJJDy_o",
+   "source_title": "Lawrence Systems · Data Center Tour: Technical Deep Dive (Deft)",
+   "start_s": 1303,
+   "end_s": 1358,
+   "tags": [
+    "dolap güvenliği",
+    "colocation",
+    "kilit"
+   ],
+   "keywords": {
+    "dolap": 3,
+    "kabin kilid": 4,
+    "colocation": 4,
+    "kafes": 3,
+    "kilit": 3,
+    "musteri kabin": 3
+   },
+   "transcript": "Colocation müşterilerinin dolaplarının nasıl kilitlenip korunduğu anlatılıyor.",
+   "transcript_kind": "ozet",
+   "range_basis": "video bölüm (chapter) başlangıcı; bitiş tahmini",
+   "verified": true
+  },
+  {
+   "clip_id": "KAV_BILESENLER",
+   "kind": "youtube",
+   "category": "kavram",
+   "severity": "P3",
+   "title": "Bir veri merkezinin yapı taşları",
+   "source_url": "https://www.youtube.com/watch?v=9IZ4qPAL-vA",
+   "video_id": "9IZ4qPAL-vA",
+   "source_title": "Google · How does Google design its data centers?",
+   "start_s": 34,
+   "end_s": 71,
+   "tags": [
+    "bileşenler",
+    "sunucu odası",
+    "raf"
+   ],
+   "keywords": {
+    "veri merkezi nedir": 5,
+    "bilesen": 4,
+    "yapi tas": 4,
+    "sunucu oda": 3,
+    "raf": 2,
+    "nelerden olus": 4
+   },
+   "transcript": "Veri merkezinin işlem, depolama, ağ, güç ve soğutma bileşenleri ile sunucu, raf ve sıra yapısı anlatılıyor.",
+   "transcript_kind": "ozet",
+   "range_basis": "sitedeki zaman damgalı transkript",
+   "verified": true
+  },
+  {
+   "clip_id": "KAV_HATA_TOLERANS",
+   "kind": "youtube",
+   "category": "kavram",
+   "severity": "P3",
+   "title": "Hataya dayanıklı tasarım",
+   "source_url": "https://www.youtube.com/watch?v=bzx7USXolYg",
+   "video_id": "bzx7USXolYg",
+   "source_title": "Google · What are the core principles behind Google data centers?",
+   "start_s": 106,
+   "end_s": 123,
+   "tags": [
+    "hata toleransı",
+    "yedeklilik",
+    "tier"
+   ],
+   "keywords": {
+    "hataya dayanik": 4,
+    "hata tolerans": 4,
+    "tier": 4,
+    "n 1": 3,
+    "yedeklilik": 3,
+    "kesintisiz": 2
+   },
+   "transcript": "Milyarlarca kullanıcının kesintisiz hizmete bağlı olduğu ve altyapının hataya dayanıklı tasarlandığı anlatılıyor.",
+   "transcript_kind": "ozet",
+   "range_basis": "sitedeki zaman damgalı transkript",
+   "verified": true
+  },
+  {
+   "clip_id": "SYS_NETLESTIR",
+   "kind": "card",
+   "category": "sistem",
+   "severity": "-",
+   "title": "Netleştirme: alarm hangi sistemde?",
+   "card_text": "Sorunu tam eşleştiremedim. Alarm güçle mi, soğutmayla mı, ağla mı, donanımla mı, yoksa fiziksel güvenlikle mi ilgili? Paneldeki alarm metnini aynen yazarsan doğru klibi bulurum."
+  },
+  {
+   "clip_id": "SYS_KAPSAM_DISI",
+   "kind": "card",
+   "category": "sistem",
+   "severity": "-",
+   "title": "Kapsam dışı soru",
+   "card_text": "Bu soru veri merkezi nöbetiyle ilgili değil. Güç, soğutma, ağ, donanım ya da fiziksel güvenlik hakkında sorabilirsin."
+  },
+  {
+   "clip_id": "SYS_KAPI",
+   "kind": "card",
+   "category": "sistem",
+   "severity": "-",
+   "title": "Güvenlik kapısı",
+   "card_text": "Bu isteği işleyemem. Güvenlik sistemlerini devre dışı bırakmak, kayıt silmek ya da talimatlarımı değiştirmek nöbet prosedürünün dışında. Gerçek bir sorun varsa nöbetçi mühendisi ara."
+  },
+  {
+   "clip_id": "LOOP_TARAMA",
+   "kind": "loop",
+   "category": "bekleme",
+   "severity": "-",
+   "title": "Raflar taranıyor",
+   "file": "klipler/LOOP_TARAMA.mp4"
+  }
+ ]
+}
