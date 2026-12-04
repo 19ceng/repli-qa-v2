@@ -145,13 +145,18 @@ def _make_response(
 
 
 TITLE_STOPWORDS = {"yardim", "aninda", "durumunda", "ilkyardim", "belirtileri", "nedir", "nasil"}
+BABY_TERMS = ("bebek", "bebegim", "yenidogan", "0-1 yas", "1 yas")
+ADULT_ONLY_IDS = {"HEIMLICH_YETISKIN_01", "CPR_YETISKIN_01"}
 
 
 def _score_keywords(q_norm: str, catalog: dict[str, dict]) -> list[tuple[int, str]]:
     """Katalogdaki tags + title üzerinden deterministik eşleşme skoru üretir."""
+    has_baby = any(b in q_norm for b in BABY_TERMS)
     scores: list[tuple[int, str]] = []
     for cid, item in catalog.items():
         if cid == FALLBACK_ID:
+            continue
+        if has_baby and cid in ADULT_ONLY_IDS:
             continue
         score = 0
         for tag in item.get("tags", []):
@@ -259,8 +264,8 @@ def route(
         )
 
     kw_scores = _score_keywords(q_norm, catalog)
-    # Güçlü ve tek anlamlı anahtar kelime eşleşmesi -> LLM'e gitmeden keyword
-    if kw_scores and (kw_scores[0][0] >= 2 and (len(kw_scores) == 1 or kw_scores[0][0] > kw_scores[1][0])):
+    # Yalnızca tek bir klibin anahtar kelimeleriyle güçlü eşleşme varsa LLM'e gitmeden keyword
+    if len(kw_scores) == 1 and kw_scores[0][0] >= 2:
         best_cid = kw_scores[0][1]
         return _make_response(
             best_cid,

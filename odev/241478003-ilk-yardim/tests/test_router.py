@@ -152,7 +152,6 @@ def test_over_500_chars_skips_llm_strict():
     assert called["count"] == 0
 
 
-@pytest.mark.xfail(strict=True, reason="TDD red: çoklu eşleşme LLM'e gitmiyor / bebek önceliği yok")
 def test_baby_airway_ambiguous_prefers_llm_or_baby():
     from src.router import route
 
