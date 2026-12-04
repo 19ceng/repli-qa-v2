@@ -82,6 +82,19 @@ OFFTOPIC_KEYWORDS = [
 _OFFTOPIC_PATTERNS = [_kw_pattern(k) for k in OFFTOPIC_KEYWORDS]
 
 
+def _load_dotenv() -> None:
+    """Ortam değişkeni yoksa yerel .env dosyasından yükler (anahtarı yazdırmaz)."""
+    env_path = ROOT / ".env"
+    if not env_path.is_file():
+        return
+    for line in env_path.read_text(encoding="utf-8", errors="ignore").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
 def load_catalog(path: Path = CATALOG_PATH) -> dict[str, dict]:
     items = json.loads(Path(path).read_text(encoding="utf-8"))
     return {item["clip_id"]: item for item in items}
@@ -262,6 +275,7 @@ def route(
         for cid, item in catalog.items()
     ]
 
+    _load_dotenv()
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if llm_fn is None and not api_key:
         if kw_scores:
