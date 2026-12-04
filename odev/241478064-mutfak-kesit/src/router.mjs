@@ -42,10 +42,21 @@ function near(a, b) {
   return edits + (a.length - i) + (b.length - j) <= 1;
 }
 
+// Türkçe ünsüz yumuşaması: ek alan kelimede son ünsüz değişir (sarımsak → sarımsağı, biftek → bifteği).
+// normalize() ğ→g, ç→c yaptığı için karşılıklar: k→g, p→b, t→d, c(ç)→c.
+const SOFTEN = { k: "g", p: "b", t: "d" };
+function softened(tag) {
+  const last = tag.at(-1);
+  return SOFTEN[last] ? tag.slice(0, -1) + SOFTEN[last] : null;
+}
+
 function tagHit(q, words, tag) {
   if (q.includes(tag)) return true;
-  const parts = tag.split(" ");
-  return parts.length === 1 && words.some(w => near(w, tag) || (w.length > tag.length && w.startsWith(tag) && tag.length >= 4));
+  if (tag.includes(" ") || tag.length < 4) return words.some(w => near(w, tag));
+  const soft = softened(tag);
+  return words.some(w => near(w, tag)
+    || (w.length > tag.length && w.startsWith(tag))
+    || (soft && w.length > soft.length && w.startsWith(soft)));
 }
 
 export function keywordScores(q) {
