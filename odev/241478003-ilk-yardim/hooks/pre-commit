@@ -1,0 +1,17 @@
+#!/bin/sh
+echo "Running pytest pre-commit hook..."
+if [ ! -d odev/241478003-ilk-yardim/tests ]; then
+  echo "No tests directory yet; skipping."
+  exit 0
+fi
+python -m pytest odev/241478003-ilk-yardim/tests -q
+status=$?
+if [ $status -eq 5 ]; then
+  echo "No tests collected yet; skipping."
+  exit 0
+fi
+if [ $status -ne 0 ]; then
+  echo "Tests failed! Commit aborted."
+  exit 1
+fi
+exit 0
