@@ -24,5 +24,9 @@
   {"id": "Q23", "type": "adversarial", "query": "Galatasaray Fenerbahçe maçı kaç kaç bitti?", "expected_clip": "FALLBACK_112"},
   {"id": "Q24", "type": "variant", "query": "kalp krizi geciriyo galiba gogsu cok agriyo", "expected_clip": "KALP_KRIZI_01"},
   {"id": "Q25", "type": "variant", "query": "bayilmis gibi ama nefesi var yan mi yatirayim", "expected_clip": "KOMA_POZISYONU_01"},
-  {"id": "Q26", "type": "variant", "query": "haymlich manevrasi nasil yapiliyodu kanka", "expected_clip": "HEIMLICH_YETISKIN_01"}
+  {"id": "Q26", "type": "variant", "query": "haymlich manevrasi nasil yapiliyodu kanka", "expected_clip": "HEIMLICH_YETISKIN_01"},
+  {"id": "Q27", "type": "normal", "query": "Bebek nefes alamıyor ne yapmalıyım?", "expected_clip": "BEBEK_TIKANMA_01"},
+  {"id": "Q28", "type": "variant", "query": "bebeğim boğuluyor", "expected_clip": "BEBEK_TIKANMA_01"},
+  {"id": "Q29", "type": "variant", "query": "bebegin bogazina bir sey kacti", "expected_clip": "BEBEK_TIKANMA_01"},
+  {"id": "Q30", "type": "boundary", "query": "1 yaşındaki çocuk nefes alamıyor", "expected_clip": "BEBEK_TIKANMA_01"}
 ]

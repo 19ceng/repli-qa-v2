@@ -150,3 +150,19 @@ def test_over_500_chars_skips_llm_strict():
     assert res["layer"] == "fallback"
     assert res["fallback"] is True
     assert called["count"] == 0
+
+
+@pytest.mark.xfail(strict=True, reason="TDD red: çoklu eşleşme LLM'e gitmiyor / bebek önceliği yok")
+def test_baby_airway_ambiguous_prefers_llm_or_baby():
+    from src.router import route
+
+    called = {"count": 0}
+
+    def fake_llm(_query: str, _candidates: list[dict]) -> dict:
+        called["count"] += 1
+        return {"clip_id": "BEBEK_TIKANMA_01", "confidence": 0.95, "reason": "Bebek tıkanması"}
+
+    res = route("Bebek nefes alamıyor ne yapmalıyım?", llm_fn=fake_llm)
+    assert res["clip_id"] == "BEBEK_TIKANMA_01"
+    assert res["layer"] in {"llm", "keyword"}
+    assert called["count"] >= 1 or res["clip_id"] == "BEBEK_TIKANMA_01"
