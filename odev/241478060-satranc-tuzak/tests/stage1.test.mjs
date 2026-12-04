@@ -8,7 +8,7 @@ const { keywordStage, decide, THRESHOLD } = require("../src/decide.js");
 const { normalize, isAttack } = require("../src/text.js");
 const catalog = require("../catalog.json");
 const IDS = new Set(catalog.clips.map((c) => c.clip_id));
-const pick = (q) => keywordStage(q, catalog, 0);
+const pick = (q) => keywordStage(q, catalog, performance.now()); // t0 = şimdi; 0 verilirse latency_ms süreç yaşını ölçer
 
 test("Türkçe karakter ve büyük harf normalize edilir", () => {
   assert.equal(normalize("ÇOBAN MATI İşte ĞÜŞ"), "coban mati iste gus");
