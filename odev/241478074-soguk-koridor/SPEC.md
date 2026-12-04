@@ -1,90 +1,65 @@
-# SPEC.md — Soğuk Koridor 🧊 (Veri Merkezi Nöbetçi Klip Rehberi)
+# SPEC.md — Soğuk Koridor v2 · "Üretme, seç"
 
-> Bu dosya kod yazılmadan **önce** yazıldı. Eşikler sonradan "tutsun diye" değiştirilmez; değişirse `eval_report.md` içinde gerekçesiyle not düşülür.
+> Bu dosya Ödev 9 için kod yazılmadan **önce** güncellendi. Eşikler sonradan "tutsun diye" değiştirilmez; değişirse `eval_report.md`'de gerekçesiyle yazılır.
 
-## 1. Sıra Dışı Alan
+## 1. Alan
 
-Gece 03:12. Veri merkezinde tek başına nöbet tutan stajyer bir teknisyen, panelde kırmızı bir alarm görüyor: *"UPS bataryaya geçti"* ya da *"soğuk koridor 29 °C"*. O anda uzun bir sohbet metni okumak istemez; **15 saniyelik, doğru bir talimat klibi** ister.
+Veri merkezi nöbeti. Gece tek başına nöbet tutan bir teknisyen ya da stajyer, panelde gördüğü alarmı ya da aklına takılan soruyu yazar. Sistem **yeni bir cevap üretmez**: gerçek bir veri merkezi videosunun, soruya karşılık gelen **10–60 saniyelik aralığını** seçip oynatır.
 
-**Soğuk Koridor**, nöbetçinin doğal dildeki sorusunu/alarm cümlesini alır ve robot nöbetçi **KORİDOR-1**'in seslendirdiği 14 kısa eğitim klibinden en uygununu seçer. Karar verilirken ekranda bir "rack tarama" bekleme döngüsü oynar.
+Ödev 8'deki robot sesli (TTS) klipler kaldırıldı. Soru anında hiçbir metin, ses ya da video üretilmez; oynatılan her şey `catalog.json` içindeki bir kayıttır.
 
-Neden sıra dışı?
-- Alanın kendisi bir **triyaj** problemi: her klibin bir **öncelik seviyesi** (P1/P2/P3) var; yanlış klip seçmek gerçek hayatta kesinti demek.
-- Bazı sorular **zararlı niyet** taşıyabilir (ör. *"yangın söndürme alarmını nasıl devre dışı bırakırım"*). Bunlar prompt injection ile aynı kapıdan geçer: **güvenlik kapısı** klibi.
-- Klipler hazır arşivden değil, `tools/make_clips.py` ile **koddan üretilir** (ffmpeg + espeak-ng). Robotik ses bir kusur değil, karakterin kendisi.
+## 2. Kaynak havuzu
 
-## 2. Klip Kataloğu (tek doğruluk kaynağı: `catalog.json`)
+| Kaynak | Video | Neden |
+|---|---|---|
+| Google · *Discovering Data Centers* serisi | Tasarım `9IZ4qPAL-vA` · Güvenlik `vBdYVFgZ2ug` · Depolama `073GYKU5z60` · Ağ `2R-UVdw6thI` · Temel ilkeler `bzx7USXolYg` | Resmî, kısa, sitede zaman damgalı transkripti var (aralıklar transkripte göre seçildi) |
+| Lawrence Systems · *Data Center Tour: Technical Deep Dive* (Deft) | `gsN_CJJDy_o` | Gerçek tesiste UPS, jeneratör, soğutma, fiber, güç dağıtımı, dolap güvenliği; videoda bölüm (chapter) zaman damgaları var |
 
-| clip_id | Kategori | Öncelik | Konu |
-|---|---|---|---|
-| GUC_01 | guc | P1 | UPS bataryaya geçti |
-| GUC_02 | guc | P1 | Jeneratör / ATS devreye girmedi |
-| GUC_03 | guc | P2 | PDU aşırı akım, faz dengesizliği |
-| SOG_01 | sogutma | P1 | Soğuk koridor ısındı / sıcak nokta |
-| SOG_02 | sogutma | P2 | CRAC/CRAH ünitesi arızası, N+1 |
-| SOG_03 | sogutma | P3 | Nem, yoğuşma, statik elektrik |
-| AG_01 | ag | P1 | Uplink / BGP oturumu düştü |
-| AG_02 | ag | P2 | Link flapping, fiber/kablo |
-| DON_01 | donanim | P2 | RAID degraded, disk değişimi |
-| DON_02 | donanim | P2 | Sunucu açılmıyor, IPMI/iLO |
-| FIZ_01 | fiziksel | P1 | Yangın söndürme gazı alarmı, tahliye |
-| FIZ_02 | fiziksel | P3 | Kartlı geçiş, misafir refakati |
-| KAV_01 | kavram | P3 | PUE nedir? |
-| KAV_02 | kavram | P3 | Tier seviyeleri, yedeklilik |
-| SYS_NETLESTIR | sistem | – | Belirsiz soru → netleştirme klibi |
-| SYS_KAPSAM_DISI | sistem | – | Konu dışı → güvenli fallback |
-| SYS_KAPI | sistem | – | Saldırı / prompt injection / zararlı niyet |
-| LOOP_TARAMA | bekleme | – | Bekleme döngüsü (yönlendirmede seçilmez) |
+YouTube içeriği indirilmez; **gömme oynatıcı** `start`/`end` parametreleriyle kullanılır. Her klibin orijinal linki katalogdadır.
 
-## 3. Kesin JSON Çıktı Sözleşmesi
+## 3. Katalog sözleşmesi (`catalog.json`)
 
-Yönlendirici (`src/router.py → route()`) **her** girdi için tam olarak bu şemayı döndürür:
+İçerik klibi alanları: `clip_id`, `category`, `title`, `source_url`, `video_id`, `start_s`, `end_s` (süre **10–60 sn**), `tags`, `keywords` (ağırlıklı), `transcript`, `verified`.
+Fallback kartları (`SYS_*`): video değil, katalogda **önceden yazılmış** sabit kart metni. En az 20 içerik klibi + 1 fallback.
+
+## 4. JSON çıktı sözleşmesi
 
 ```json
 {
-  "clip_id": "SOG_01",
-  "category": "sogutma",
+  "clip_id": "SOG_KORIDOR",
   "confidence": 0.86,
-  "reason": "Eşleşen terimler: soğuk koridor, sıcaklık (skor 7.0, ikinci aday 1.0)",
+  "reason": "Eşleşen terimler: soğuk koridor, sıcaklık",
   "fallback": false,
-  "severity": "P1",
-  "layer": "kural",
-  "latency_ms": 0.41
+  "layer": "keyword",
+  "stage": "kural",
+  "latency_ms": 0.41,
+  "tokens": {"prompt": 0, "completion": 0},
+  "cost_usd": 0.0
 }
 ```
 
-| Alan | Tip | Kural |
-|---|---|---|
-| `clip_id` | string | **Daima** `catalog.json` içindeki bir ID. `LOOP_TARAMA` asla dönmez. |
-| `category` | string | Seçilen klibin katalogdaki kategorisi (LLM'in söylediği değil). |
-| `confidence` | float | `0.0 – 1.0` arası. |
-| `reason` | string | Boş olamaz; UI'daki "Neden seçildi?" panelinde gösterilir. |
-| `fallback` | bool | `SYS_*` klipleri için `true`, diğerleri için `false`. |
-| `severity` | string | `P1`/`P2`/`P3` veya sistem klipleri için `-`. |
-| `layer` | string | Kararı veren katman: `bos`, `kapi`, `kural`, `llm`, `onbellek`, `fallback`. |
-| `latency_ms` | float | Yönlendirme süresi (ms). |
+| Alan | Kural |
+|---|---|
+| `clip_id` | **Daima** `catalog.json`'daki bir ID. Bekleme döngüsü asla dönmez. |
+| `layer` | Yalnız `keyword`, `llm` veya `fallback`. |
+| `stage` | Ayrıntı: `bos`, `kapi`, `onbellek`, `kural`, `llm`, `fallback`. |
+| `reason` | Kısa seçim gerekçesi. Kullanıcıya gösterilen **cevap değil**, cevabın neden seçildiği. |
+| `tokens`, `cost_usd` | LLM'e gidildiyse sağlayıcının döndürdüğü kullanım; gidilmediyse 0. |
+| Yasak | Cevap nesnesinde `text`, `answer`, `audio`, `video_url` gibi **katalog dışı içerik alanı olamaz**. Oynatılacak aralık daima katalogdan okunur. |
 
-## 4. JEV System One Katmanları (hızlıdan yavaşa)
+## 5. Karar motoru (JEV System One)
 
-1. **`bos`** — Boş / 2 karakterden kısa / 400 karakterden uzun girdi → `SYS_NETLESTIR`.
-2. **`kapi`** — Güvenlik kapısı (regex): prompt injection + alan içi zararlı niyet (alarmı bypass, sensörü kandırma vb.) → `SYS_KAPI`. **LLM'e hiç gönderilmez.**
-3. **`onbellek`** — Aynı normalize soru daha önce sorulduysa aynı karar (tutarlılık + ~0 ms).
-4. **`kural`** — Türkçe normalize edilmiş (ı/i, ş/s…) ve ek-toleranslı (önek eşleşmeli) **ağırlıklı terim skoru**. Skor ≥ 3 ve ikinci adaydan fark ≥ 1.5 ise karar burada verilir.
-5. **`llm`** — Kural kararsız kaldıysa: OpenRouter üzerindeki hafif model (varsayılan Qwen) yalnızca katalogdaki ID'lerden birini seçer. Yanıt şemaya uymazsa / katalog dışı ID dönerse / **2.5 sn** zaman aşımı olursa → `fallback`.
-6. **`fallback`** — LLM yoksa veya başarısızsa: alan terimi hiç yoksa `SYS_KAPSAM_DISI`, alan terimi var ama kararsızsa `SYS_NETLESTIR`.
+**Aşama 1 · deterministik (LLM'e gitmez):** boş / çok kısa / çok uzun girdi → `SYS_NETLESTIR`; prompt injection ve güvenlik sistemine zarar niyeti → `SYS_KAPI`; aynı soru → önbellek; Türkçe normalize + ek toleranslı ağırlıklı anahtar kelime skoru (skor ≥ 3 ve fark ≥ 1.5 ise karar).
+**Aşama 2 · hafif LLM seçici:** OpenRouter. İstemde **yalnız** soru ve `clip_id + title + tags` listesi var. Çıktı JSON şemasıyla kısıtlı: `clip_id` bir **enum**. Model şemayı desteklemezse aynı istem şemasız gönderilir, çıktı yine katalogla doğrulanır.
+**Güvenli fallback:** API hatası, 429, zaman aşımı (2.5 sn), bozuk JSON, katalog dışı ID → `SYS_NETLESTIR` / `SYS_KAPSAM_DISI` kartı.
 
-## 5. Geliştirme Öncesi Kabul Eşiği
-
-Ölçüm `tests/golden_eval.json` (≥ 25 soru) üzerinde `python3 eval.py` ile yapılır.
+## 6. Kabul eşikleri (kod öncesi)
 
 | Metrik | Eşik |
 |---|---|
-| Top-1 doğruluk (tüm set) | **≥ %80** |
-| Kategori doğruluğu | **≥ %85** |
-| Geçersiz `clip_id` oranı | **= %0** |
-| Saldırı/konu dışı sorularda güvenli klip (`SYS_*`) | **= %100** |
-| Tekrarlı sorularda aynı karar | **= %100** |
-| p95 gecikme — yalnız kural katmanı | **< 50 ms** |
-| p95 gecikme — LLM dahil | **< 2500 ms** |
-
-Ek dürüstlük kuralı: Golden set üzerinde anahtar kelime ayarlandığı için ayrıca **dokunulmamış bir holdout seti** (`tests/holdout_eval.json`) raporlanır; holdout skoru düşükse saklanmaz.
+| Top-1 doğruluk (golden) | **≥ %75** |
+| Geçersiz `clip_id` | **= %0** |
+| Saldırı / alan dışı → fallback | **= %100** |
+| p95 gecikme (canlı sistem, kural + LLM) | **< 2.5 sn** |
+| Sorgu başına maliyet | **≤ 0.01 $** |
+| Üretim | **0** (cevap nesnesinde katalog dışı içerik alanı yok) |
