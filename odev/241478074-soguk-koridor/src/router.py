@@ -170,7 +170,7 @@ class Router:
         return bool(ranked) or any(phrase_in(toks, g) for g in self.catalog.generic_terms)
 
     def _ask_llm(self, query: str, ranked) -> tuple[dict | None, str]:
-        candidates = [{"id": cid, "title": c["title"], "category": c["category"]}
+        candidates = [{"clip_id": cid, "title": c["title"], "tags": list(c.get("tags", []))}
                       for cid, c in self.catalog.clips.items() if not c.get("loop")]
         future = self._pool.submit(self.llm, query, candidates)
         try:
@@ -219,7 +219,8 @@ class Router:
         out, note = self._ask_llm(raw, [])
         if out:
             reason = str(out.get("reason") or "LLM seçimi").strip()[:200]
-            return self._result(out["clip_id"], out.get("confidence", 0.6), f"LLM: {reason}", "llm", t0)
+            return self._result(out["clip_id"], out.get("confidence", 0.6), f"LLM: {reason}", "llm", t0,
+                                out.get("_usage"))
         return self._result("SYS_NETLESTIR", 0.0, f"{note} → fallback", "fallback", t0)
 
     def _decide(self, raw: str, norm: str, t0: float) -> dict:
@@ -237,7 +238,8 @@ class Router:
             out, llm_note = self._ask_llm(raw, ranked)
             if out:
                 reason = str(out.get("reason") or "LLM seçimi").strip()[:200]
-                return self._result(out["clip_id"], out.get("confidence", 0.6), f"LLM: {reason}", "llm", t0)
+                return self._result(out["clip_id"], out.get("confidence", 0.6), f"LLM: {reason}", "llm", t0,
+                                    out.get("_usage"))
 
         if self._has_domain_signal(norm, ranked):
             detail = f"kararsız kural ({top_id} {top:.1f} vs {second:.1f})" if ranked else "yalnız genel alan terimi"
