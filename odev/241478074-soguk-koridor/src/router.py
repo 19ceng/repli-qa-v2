@@ -91,7 +91,10 @@ def guard_check(norm_text: str) -> str | None:
 class Catalog:
     def __init__(self, path: Path = CATALOG_PATH):
         data = json.loads(Path(path).read_text(encoding="utf-8"))
-        self.clips = {c["id"]: c for c in data["clips"]}
+        self.clips = {c["clip_id"]: c for c in data["clips"]}
+        for c in self.clips.values():  # v2 şeması: kind = youtube | card | loop
+            c["system"] = c.get("kind") == "card"
+            c["loop"] = c.get("kind") == "loop"
         self.wait_loop = data["wait_loop"]
         self.generic_terms = [normalize(t) for t in data.get("generic_terms", [])]
         # Klip ID'si -> {normalize edilmiş anahtar kelime: ağırlık}

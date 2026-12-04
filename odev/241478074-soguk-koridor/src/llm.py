@@ -53,7 +53,7 @@ def parse_json_object(text: str) -> dict:
             continue
         if isinstance(obj, dict) and "clip_id" in obj:
             return obj
-    ids = set(re.findall(r"\b(?:GUC|SOG|AG|DON|FIZ|KAV)_\d{2}\b|\bSYS_[A-Z_]+\b", text))
+    ids = set(re.findall(r"\b(?:GUC|SOG|AG|DON|FIZ|KAV|SYS)_[A-Z0-9_]+\b", text))
     if len(ids) == 1:
         return {"clip_id": ids.pop(), "confidence": 0.5, "reason": "düz metin yanıttan ID ayrıştırıldı"}
     raise ValueError(f"Yanıtta JSON nesnesi yok: {text.strip()[:80]!r}")
