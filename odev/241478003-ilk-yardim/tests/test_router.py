@@ -6,7 +6,6 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 
-@pytest.mark.xfail(strict=True, reason="TDD red: router henüz yazılmadı")
 def test_out_of_catalog_clip_id_falls_back():
     from src.router import route
 
