@@ -136,7 +136,6 @@ def test_catalog_integrity():
         assert 10 <= dur <= 60, f"{cid} süresi 10-60 sn dışında: {dur}"
 
 
-@pytest.mark.xfail(strict=True, reason="TDD red: MAX_QUERY_CHARS sınırı henüz tanımlanmadı")
 def test_over_500_chars_skips_llm_strict():
     from src.router import MAX_QUERY_CHARS, route
 

@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CATALOG_PATH = ROOT / "catalog.json"
 
 FALLBACK_ID = "FALLBACK_112"
+MAX_QUERY_CHARS = 500
 VALID_LAYERS = {"keyword", "llm", "fallback"}
 REQUIRED_FIELDS = {
     "clip_id": str,
@@ -211,7 +212,7 @@ def route(
     valid_ids = _answerable_ids(catalog)
 
     raw = (query or "").strip()
-    if len(raw) < 2 or len(raw) > 500:
+    if len(raw) < 2 or len(raw) > MAX_QUERY_CHARS:
         return _make_response(
             FALLBACK_ID,
             1.0,
