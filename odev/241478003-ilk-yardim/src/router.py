@@ -39,6 +39,7 @@ REQUIRED_FIELDS = {
 
 DEFAULT_GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
 LLM_TIMEOUT_MS = int(os.environ.get("ROUTER_TIMEOUT_MS", "2000"))
+LAST_TOKEN_USAGE: dict[str, int] = {"input_tokens": 0, "output_tokens": 0}
 
 _FOLD = str.maketrans("çğıöşüâîû", "cgiosuaiu")
 
@@ -197,6 +198,9 @@ def call_gemini_flash(
     )
     with urllib.request.urlopen(req, timeout=max(0.1, timeout_ms / 1000.0)) as resp:
         body = json.loads(resp.read().decode("utf-8"))
+    usage = body.get("usageMetadata", {})
+    LAST_TOKEN_USAGE["input_tokens"] = int(usage.get("promptTokenCount", 0))
+    LAST_TOKEN_USAGE["output_tokens"] = int(usage.get("candidatesTokenCount", 0))
     text = body["candidates"][0]["content"]["parts"][0]["text"]
     return json.loads(text)
 
