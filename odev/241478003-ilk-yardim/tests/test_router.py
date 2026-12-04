@@ -165,3 +165,36 @@ def test_baby_airway_ambiguous_prefers_llm_or_baby():
     assert res["clip_id"] == "BEBEK_TIKANMA_01"
     assert res["layer"] in {"llm", "keyword"}
     assert called["count"] >= 1 or res["clip_id"] == "BEBEK_TIKANMA_01"
+
+
+def test_api_route_baby_airway_not_adult_heimlich(monkeypatch):
+    import io
+    import json
+    from api.route import handler
+
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+
+    body = json.dumps({"query": "Bebek nefes alamıyor ne yapmalıyım?"}).encode("utf-8")
+
+    class FakeReq(handler):
+        def __init__(self):
+            self.headers = {"Content-Length": str(len(body))}
+            self.rfile = io.BytesIO(body)
+            self.wfile = io.BytesIO()
+            self._status = None
+
+        def send_response(self, code, message=None):
+            self._status = code
+
+        def send_header(self, keyword, value):
+            pass
+
+        def end_headers(self):
+            pass
+
+    req = FakeReq()
+    req.do_POST()
+    res = json.loads(req.wfile.getvalue().decode("utf-8"))
+    assert req._status == 200
+    assert res["clip_id"] != "HEIMLICH_YETISKIN_01"
+    assert res["clip_id"] == "BEBEK_TIKANMA_01"
