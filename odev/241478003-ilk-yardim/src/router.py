@@ -129,6 +129,9 @@ def _make_response(
     }
 
 
+TITLE_STOPWORDS = {"yardim", "aninda", "durumunda", "ilkyardim", "belirtileri", "nedir", "nasil"}
+
+
 def _score_keywords(q_norm: str, catalog: dict[str, dict]) -> list[tuple[int, str]]:
     """Katalogdaki tags + title üzerinden deterministik eşleşme skoru üretir."""
     scores: list[tuple[int, str]] = []
@@ -141,7 +144,7 @@ def _score_keywords(q_norm: str, catalog: dict[str, dict]) -> list[tuple[int, st
                 score += 2 if len(tag.split()) > 1 else 1
         title_norm = normalize(item.get("title", ""))
         for word in title_norm.split():
-            if len(word) >= 5 and _kw_pattern(word).search(q_norm):
+            if len(word) >= 5 and word not in TITLE_STOPWORDS and _kw_pattern(word).search(q_norm):
                 score += 1
         if score > 0:
             scores.append((score, cid))
