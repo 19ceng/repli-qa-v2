@@ -197,8 +197,7 @@
     "isindi": 2,
     "sicak": 1.5,
     "hava akisi": 3,
-    "derece": 1,
-    "kabin on": 3
+    "derece": 1
    },
    "transcript": "Rafların sıcak ve soğuk koridor düzeniyle dizilmesi ve hava akışının yönetimi anlatılıyor.",
    "transcript_kind": "ozet",
@@ -469,7 +468,6 @@
     "raid": 3,
     "degraded": 3,
     "disk": 2,
-    "turuncu isik": 3,
     "veri kayb": 3
    },
    "transcript": "Ölçek büyüdükçe disk, makine ve raf arızalarının olağan olduğu ve verinin kaybolmaması gerektiği anlatılıyor.",
