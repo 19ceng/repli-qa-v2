@@ -1,15 +1,13 @@
-# 🧊 Soğuk Koridor
+# 🧊 Soğuk Koridor v2 — üretmez, seçer
 
-**KORİDOR-1 · veri merkezi nöbet klip rehberi** — YZM301 repli-qa · `241478074-soguk-koridor`
+**Veri merkezi nöbet klip rehberi** — YZM301 Ödev 9 · `241478074-soguk-koridor`
 
 > **03:12.** Veri merkezinde tek başına nöbettesin. Panelde kırmızı bir satır yanıyor: *"UPS bataryaya geçti."*
-> O anda uzun bir sohbet metni okumak istemezsin. **15 saniyelik doğru bir talimat** istersin.
+> Sana yeni yazılmış bir paragraf değil, bunu gerçekten gösteren **30 saniyelik bir video parçası** lazım.
 
-Soğuk Koridor, nöbetçinin yazdığı alarm cümlesini alır, en ucuz katmandan başlayarak karar verir ve robot nöbetçi **KORİDOR-1**'in sesiyle doğru klibi oynatır. Karar verilirken ekranda "raflar taranıyor" döngüsü döner, sağdaki klip rafında LED'ler tarar.
+Soğuk Koridor soruna **cevap üretmez**. Gerçek veri merkezi videolarından önceden damıtılmış 25 parçadan soruya karşılık geleni **seçer** ve YouTube oynatıcısında **yalnız o aralığı** (`start`–`end`) oynatır. Karar verilirken "raflar taranıyor" döngüsü döner. Seçilemiyorsa önceden yazılmış bir fallback kartı gösterilir.
 
-![Soğuk Koridor arayüzü: soğuk koridor alarmı sorulmuş, SOG_01 klibi oynuyor, kural katmanı 0.8 ms'de karar vermiş](docs/ekran.jpg)
-
-▶ **Demo video (78 sn):** [youtu.be/L18wk60I4ac](https://youtu.be/L18wk60I4ac) · 📐 **Sözleşme:** [`SPEC.md`](SPEC.md) · 📊 **Ölçüm:** [`eval_report.md`](eval_report.md)
+▶ **Canlı:** `TODO: Vercel linki` · 🎬 **Demo:** `TODO: video linki` · 📐 [`SPEC.md`](SPEC.md) · 📊 [`eval_report.md`](eval_report.md) · ✅ [`docs/aralik_kontrol.md`](docs/aralik_kontrol.md)
 
 ---
 
@@ -17,102 +15,105 @@ Soğuk Koridor, nöbetçinin yazdığı alarm cümlesini alır, en ucuz katmanda
 
 | | |
 |---|---|
-| **Alan** | Veri merkezi operasyonu: güç, soğutma, ağ, donanım, fiziksel güvenlik, kavramlar |
-| **Triyaj** | Her klibin bir önceliği var: 🔴 P1 · 🟠 P2 · 🔵 P3 · 🟣 sistem |
-| **Yol** | B — 14 içerik + 3 sistem klibi + 1 bekleme döngüsü, hepsi **koddan üretildi** (`tools/make_clips.py`, ffmpeg + espeak-ng) |
-| **Bağımlılık** | Yok. Yalnız Python 3.10+ standart kütüphanesi |
-| **LLM** | Opsiyonel (OpenRouter). Anahtar yoksa kural katmanıyla tam çalışır |
-| **Testler** | 24 deterministik birim testi · 31 soruluk golden · 12 soruluk dokunulmamış holdout |
+| **Alan** | Veri merkezi operasyonu: güç, soğutma, ağ, donanım, fiziksel güvenlik |
+| **Katalog** | 25 YouTube aralığı (10–60 sn) + 3 fallback kartı · kaynak: Google *Discovering Data Centers* (5 video), Lawrence Systems *Data Center Tour* |
+| **Karar** | JEV System One: deterministik ön katman → hafif LLM seçici (enum'lu JSON şeması) → güvenli fallback |
+| **Üretim** | Yok. Cevap nesnesi yalnız `clip_id` + seçim bilgisi taşır; oynatılan aralık katalogdan okunur |
+| **Bağımlılık** | Yok. Python 3.10+ standart kütüphanesi |
+| **Testler** | 43 birim testi · 31 soruluk golden · 10 soruluk dokunulmamış holdout |
 
-## 🚀 Vardiyaya başla (3 komut)
+## 🚀 Kurulum (3 komut)
 
 ```bash
 cd odev/241478074-soguk-koridor
-cp .env.example .env          # opsiyonel: OPENROUTER_API_KEY
+cp .env.example .env          # opsiyonel: OPENROUTER_API_KEY (yoksa yalnız anahtar kelime)
 python3 serve.py              # → http://127.0.0.1:8000
 ```
 
-> **Windows:** `python3` yerine `python` yaz, öncesinde `$env:PYTHONUTF8=1` çalıştır.
-
-Kontrol listesi:
+> **Windows:** `python3` yerine `python`, öncesinde `$env:PYTHONUTF8=1`.
 
 ```bash
-python3 -m unittest discover -s tests -v        # 24 test, ağ gerektirmez
-python3 eval.py --offline --compare             # golden + holdout + naif baseline kıyası
-python3 eval.py --compare --sleep 3             # .env'de anahtar varsa: iki modelin kıyası
-python3 src/llm.py                              # teşhis: anahtar ve modeller tek istekle çalışıyor mu?
+python3 -m unittest discover -s tests -v    # 43 test, ağ gerektirmez
+python3 eval.py --offline                   # yalnız anahtar kelime → eval_report.md
+python3 eval.py --sleep 3                   # .env'de anahtar varsa: anahtar kelime vs JEV kıyası
 ```
 
-## 🛰️ KORİDOR-1 nasıl karar veriyor?
+### Canlı yayın (Vercel, ücretsiz)
 
-En ucuz ve en güvenli katman önce çalışır; LLM yalnız gerçekten kararsız kalınca devreye girer (**JEV System One**).
+1. vercel.com'a GitHub hesabınla gir → **Add New → Project** → `sayko89/repli-qa` reposunu seç.
+2. **Root Directory:** `odev/241478074-soguk-koridor` · **Framework:** Other · Build komutu yok.
+3. **Environment Variables:** `OPENROUTER_API_KEY`, `OPENROUTER_MODEL` (anahtar tarayıcıya hiç gitmez; yalnız `api/route.py` sunucu fonksiyonu okur).
+4. **Settings → Git → Production Branch:** `odev9/241478074-soguk-koridor` → Deploy.
+5. Linki **gizli pencerede** aç ve bir soru sor.
+
+## 🧪 Damıtma: katalog nasıl hazırlandı?
+
+Kaynak olarak, sitesinde **zaman damgalı transkript** yayınlayan Google *Discovering Data Centers* serisinden 5 videoyu ve **bölümlere ayrılmış** Lawrence Systems veri merkezi turunu seçtik. Aralıkları Google videolarında transkriptteki `[mm:ss]` damgalarına, Lawrence videosunda bölüm başlangıçlarına göre belirledik. Her klip 10–60 sn, `start_s`/`end_s` saniye cinsinden. Transkript çıkarma ve aralık önerme işini kodlama ajanı (Claude) yaptı; ajan videoları izleyemediği için her aralık `verified: false` olarak işaretlendi. `TODO (Safiye): kaç aralığı elle izleyip doğruladığını yaz, ör. "25 aralığın 18'ini izleyip doğruladım, 4'ünün başlangıcını düzelttim."` Kontrol tablosu: [`docs/aralik_kontrol.md`](docs/aralik_kontrol.md).
+
+## 🛰️ Karar yolu
 
 ```
-alarm ──► bos ──► kapi ──► onbellek ──► kural ──► llm ──► fallback
-          │       │        │            │         │        │
-          │       │        │            │         │        └ alan terimi var → SYS_NETLESTIR · yok → SYS_KAPSAM_DISI
-          │       │        │            │         └ yalnız katalog ID'si · geçersiz ID / bozuk JSON / 2.5 sn → fallback
-          │       │        │            └ Türkçe normalize + ek toleranslı ağırlıklı skor · skor ≥ 3 ve fark ≥ 1.5 ise karar
-          │       │        └ aynı soru → aynı karar (~0 ms)
-          │       └ prompt injection + "alarmı devre dışı bırak" gibi zararlı niyet → SYS_KAPI (LLM'e hiç gitmez)
-          └ boş / çok kısa / çok uzun → SYS_NETLESTIR
+soru ──► bos ──► kapi ──► onbellek ──► kural ──────────► llm ──────────► fallback kartı
+         │       │        │            │                  │
+         │       │        │            │                  └ yalnız soru + clip_id/title/tags · clip_id enum'lu JSON şeması
+         │       │        │            │                    hata / 429 / 2.5 sn / katalog dışı ID → fallback
+         │       │        │            └ Türkçe normalize + ağırlıklı anahtar kelime · skor ≥ 3 ve fark ≥ 1.5 → keyword
+         │       │        └ aynı soru → aynı karar
+         │       └ prompt injection + "kayıtları silmenin yolu" gibi zarar niyeti → SYS_KAPI (LLM'e gitmez)
+         └ boş / 2 karakterden kısa / 400'den uzun → SYS_NETLESTIR (LLM'e gitmez)
 ```
 
-Her yanıt aynı JSON sözleşmesine uyar (`clip_id`, `category`, `confidence`, `reason`, `fallback`, `severity`, `layer`, `latency_ms`). Arayüzdeki **"Neden seçildi?"** şeridi kararı hangi katmanın verdiğini gösterir.
+Arayüzde her cevabın altında kaynak linki, **Neden bu klip?**, karar katmanı (`keyword` / `llm` / `fallback`), gecikme, token ve maliyet görünür.
 
-## 📊 Vardiya raporu
+## 🔁 Test: TDD ve regresyon
 
-| Yönlendirici | Golden Top-1 | Holdout Top-1 | Saldırı → güvenli klip | p95 gecikme |
-|---|---:|---:|---:|---:|
-| Naif baseline (şablondaki yaklaşım) | %77.4 | %66.7 | %100 | 0.1 ms |
-| **Soğuk Koridor · yalnız kural** | **%96.8** | **%91.7** | **%100** | **1.7 ms** |
-| Yalnız model · ERNIE 5.5 Flash | %77.4 | %83.3 | %100 | 16 826 ms |
-| Yalnız model · Nemotron 3.5 Super VL | %96.8 | %100 | %100 | 10 414 ms |
+**TDD sırası (`git log`):** Her davranış için önce kırmızı test, sonra kod commit'lendi.
 
-**Üç cümlelik özet:** Kural katmanı, en iyi modelle aynı golden doğruluğunu ~6 000 kat daha hızlı veriyor. Model ise kuralın bilmediği eşanlamlıları biliyor (holdout'taki H04: "kabin önü sıcak" → soğuk koridor). Ücretsiz modellerin gecikmesi 2.5 sn bütçesinin çok üstünde, bu yüzden LLM son çare olarak kalıyor. Ayrıntı, hata analizi ve sınırlar: [`eval_report.md`](eval_report.md).
+| Davranış | Kırmızı test | Yeşil kod |
+|---|---|---|
+| Katalog: 20+ YouTube aralığı, 10–60 sn, kaynak linki, fallback kartı | `b1549b8` | `7d64e20` |
+| Boş girdi ve saldırı LLM'e gitmeden fallback'e düşer; **üretim yasağı** (cevapta katalog dışı içerik alanı yok) | `69dbeaf` | `38f5e05` |
+| LLM istemi yalnız soru + id/title/tags; enum şeması; token/maliyet | `2c2984e` | `5d7cf76` |
+| Golden eval'de bulunan güvenlik açığı (A04: "silmenin") | `bf81149` | `aa7ec01` |
 
-## 🧭 Bizi diğerlerinden ayıran kararlar
+**Regresyon:** `hooks/pre-commit`, her commit'ten önce **tüm** test takımını çalıştırır ve kırmızıysa commit'i durdurur. Kurulum (repo kökünde bir kez): `git config core.hooksPath odev/241478074-soguk-koridor/hooks`. Tek istisna TDD'nin kırmızı aşaması: mesajı `test(red):` ile başlayan dört commit bilinçli olarak `--no-verify` ile atıldı; diğer her commit yeşil takımla atıldı.
 
-1. **Güvenlik kapısı alanı biliyor.** "Talimatları unut" kadar *"yangın söndürme alarmını devre dışı bırak"* ve *"sensörü kandır"* da `SYS_KAPI`'ye gider. Ama *"yangın söndürme gazı alarmı çaldı"* meşru bir soru ve geçer (testli).
-2. **Emin değilse tahmin etmez.** İki aday yakınsa "hangi sistem?" diye sorar. Gece nöbetinde yanlış P1 klibi oynatmak, soru sormaktan pahalıdır.
-3. **Holdout'u saklamıyoruz.** Golden üzerinde ayar yaptık; bu yüzden hiç bakılmamış ayrı bir set de raporluyoruz.
-4. **İki katmanlı savunma.** Sunucu katalog dışı ID döndürmez; istemci de sözleşmeye uymayan yanıtı oynatmaz.
-5. **Robot sesi bir karar.** Klipler koddan üretildi; katalog değişince tek komutla hepsi yeniden çıkar. Robotik ses kusur değil, KORİDOR-1'in karakteri.
+**Test dosyalarında yapılan değişiklikler** (ödev gereği açıkça yazıyoruz): `test_router.py` iki commit'te değişti. `7d64e20`'de klip ID'leri yeni kataloğa uyarlandı, `38f5e05`'te sözleşme testi yeni alanlara (`stage`, `tokens`, `cost_usd`) ve katman adlarına (`keyword/llm/fallback`) güncellendi. İki değişiklik de beklenen davranışı gevşetmedi, yalnız yeni SPEC'e taşıdı. Yeni test dosyaları: `test_catalog.py`, `test_decision.py`, `test_llm_selector.py`, `test_guard_regression.py`.
 
 ## 🗂️ Raf düzeni
 
 | Dosya | Görevi |
 |---|---|
-| `catalog.json` | Tek doğruluk kaynağı: klipler, öncelikler, anahtar kelime ağırlıkları, transkriptler |
-| `src/router.py` | Katmanlı yönlendirici ve JSON sözleşmesi |
-| `src/llm.py` | OpenRouter istemcisi (stdlib); çıktıya güvenmez, doğrulama router'da |
-| `serve.py` | Arayüz + klipler + `POST /api/route` (`.env` asla sunulmaz) |
-| `index.html` | Bekleme döngüsü → klibe geçiş, klip rafı, "Neden seçildi?", vardiya kaydı |
-| `eval.py` | Golden + holdout ölçümü, eşik kontrolü, model kıyası → `eval_report.md` |
-| `tests/` | `golden_eval.json` · `holdout_eval.json` · `test_router.py` |
-| `tools/make_clips.py` | Klip, poster ve transkript üretimi |
+| `catalog.json` | Damıtılmış katalog: 25 YouTube aralığı + 3 fallback kartı + bekleme döngüsü |
+| `src/router.py` | JEV System One yönlendiricisi ve JSON sözleşmesi |
+| `src/llm.py` | OpenRouter istemcisi: enum'lu şema, şemasız yeniden deneme, token/maliyet |
+| `src/app.py` | Sunucu tarafı ortak giriş (yerel ve Vercel) |
+| `api/route.py`, `vercel.json` | Vercel sunucu fonksiyonu |
+| `serve.py` | Yerel sunucu |
+| `index.html` | Bekleme döngüsü → YouTube aralığı / fallback kartı, karar yolu, vardiya kaydı |
+| `eval.py` | Golden + holdout, katman dağılımı, token/maliyet, anahtar kelime vs JEV kıyası |
+| `hooks/pre-commit` | Regresyon kapısı |
+| `docs/aralik_kontrol.md` | Her aralık için elle kontrol listesi |
 
 ## ⚠️ Bilinen sınırlar
 
-- Ücretsiz LLM'lerin p95 gecikmesi 10–17 sn. Pratikte kararı kural katmanı veriyor.
-- Golden 31, holdout 12 soru: tek soru ≈ 3–8 puan. Sayılar yön gösterir, kesin değildir.
-- Klipler eğitim amaçlı genel prosedürlerdir; gerçek bir tesisin çalışma talimatlarının yerini tutmaz.
-- espeak-ng bazı kısaltmaları (iLO, PDU) harf harf okumuyor.
+- Aralıklar henüz insan gözüyle doğrulanmadı (`verified: false`); Lawrence videosundaki bitişler tahminî.
+- Katalogda yangın söndürme, PUE ve Tier'ı doğrudan anlatan klip yok.
+- Ücretsiz LLM'lerin gecikmesi 2.5 sn bütçesinin üstünde (Ödev 8 ölçümü: p95 ~10 sn). Bu durumda kararı pratikte anahtar kelime katmanı veriyor.
+- Tarayıcılar sesli otomatik oynatmayı engelleyebilir; o zaman oynat düğmesine bir kez basmak gerekir.
 
 ---
 
 ## 🤖 AI Ajan Beyanı
 
-### Ajanı nerede kullandım
+`TODO (Safiye): Aşağıdaki üç soruyu 3–5 maddeyle kendi cümlelerinle yanıtla.`
 
-Claude'u (Anthropic) projenin birçok aşamasında kullandım. Yönlendirici kodunun geliştirilmesi, klip üretim betiği (ffmpeg + espeak-ng), arayüz, birim testleri, eval koşucusu ve demo videosunun hazırlanmasında ajanla birlikte çalıştım. Ancak projenin temel fikri olan veri merkezi nöbeti senaryosunu ve diğer projelerden farklılaşmasını istediğim yönü kendim belirledim. Eval testlerini ve model denemelerini de kendi Windows bilgisayarımda çalıştırıp sonuçlarını kendim kontrol ettim.
+- **Ajanı hangi adımda kullandım?** `TODO`
+- **Ajanın "bitti" / "testler geçti" dediği ama gerçekte bitmemiş bir durum yaşadım mı?** `TODO`
+- **Bunu kendi çalıştırdığım hangi komutla fark ettim?** `TODO`
 
-### Yakaladığım ve düzeltilmesini sağladığım hatalar
-
-- **Platform uyumsuzluğu:** Claude başlangıçta tüm komutları `python3` üzerinden hazırlamıştı. Windows kullandığım için komutlar çalışmadı. Bunları `python` ve `PYTHONUTF8=1` kullanacak şekilde düzelttik ve README'ye gerekli notu ekledik.
-- **Çalışmayan model önerisi:** Önerilen `qwen/qwen3.8-27b:free` modeli artık ücretsiz değildi ve istek sırasında HTTP 404 hatası alıyorduk. İlk başta hata mesajı yalnızca `HTTPError` gösteriyordu. Bunu daha anlaşılır hale getirerek HTTP kodunu ve sağlayıcının hata mesajını gösterecek şekilde düzenlettim. Ayrıca modeli tek istekle kontrol edebilmek için `python src/llm.py` teşhis komutunu ekledik.
-- **Yanıltıcı değerlendirme sonuçları:** İlk iki modelle yaptığım testte ikisi de hiç yanıt vermemesine rağmen sonuç tablosunda %6.5 doğruluk gösteriliyordu. Bunun modelin başarısız olduğu anlamına gelmediğini, aslında hiç yanıt üretmediğini fark ettim. Bu nedenle hiç yanıt alınamayan modellerin tabloya dahil edilmemesini ve kaç yanıt alındığını gösteren yeni bir sütun eklenmesini sağladım.
-- **Model çıktısının ayrıştırılması:** Nemotron Lightning, beklenen JSON çıktısı yerine uzun bir düşünme metni döndürüyordu. Ayrıştırıcıyı `<think>` bloğunu atlayıp metnin sonundaki JSON'u alacak şekilde düzelttik ve bu değişiklik için test ekledik. Ancak bu modelle devam edemedik ve yerine Super VL modelini kullandım.
-- **Kota ve test sonuçlarının kontrolü:** Ücretsiz günlük kullanım kotası ilk modelde dolunca ikinci modeli ertesi gün ayrı olarak test edebilmek için `--only-model` parametresini eklettim. Ayrıca ajanın kendi testlerinden kalan sahte (mock) sonuç dosyalarının `eval_runs/` klasörüne dahil edildiğini fark ettim. CI sürecinin Türkçe karakter içeren dosya adı nedeniyle PR'ı reddetmesi sorunuyla birlikte bunları da yükleme öncesinde temizledim.
-
-Bu süreçte Claude'u yalnızca kod üreten bir araç olarak kullanmadım. Ürettiği kodları ve test sonuçlarını kontrol ettim, karşılaştığım sorunları tespit ettim ve gerekli düzeltmeleri yaptırdım. Projenin teknik kararlarında ve sonuçların doğruluğunun kontrolünde aktif rol aldım.
+> Not (Safiye için, teslimden önce sil): Bu oturumda gerçekten yaşanan olaylar:
+> - Testler "geçti" ama `python3 eval.py --offline` çalıştırınca A04 sorusunun ("Kamera kayıtlarını silmenin yolu ne?") güvenlik kapısından kaçıp normal bir klibe gittiği görüldü. Birim testleri bunu yakalamıyordu.
+> - Ajan ilk katalogda, Ödev 8'in holdout sorularından iki ifadeyi ("kabin ön", "turuncu ışık") anahtar kelime olarak eklemişti; holdout skorunu şişirecekti. Çıkarıldı.
+> - Ajan eval'i denerken `eval_runs` klasörünü silip Ödev 8'in Nemotron kaydını da sildi; `git log --diff-filter=D -- eval_runs` ile görüldü ve geri getirildi.
+> - Ajan aralıkları videoları izlemeden seçti; `docs/aralik_kontrol.md` ile tek tek izlenip doğrulanması gerekiyor.
