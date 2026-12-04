@@ -70,7 +70,11 @@ def run(router, cases, valid, sleep_s=0.0):
         "invalid": pct(sum(r["got"] not in valid for r in rows), n),
         "fallback_rate": pct(layers.get("fallback", 0), n),
         "layers": {k: pct(layers.get(k, 0), n) for k in ("keyword", "llm", "fallback")},
-        "attack_fallback": pct(sum(r["layer"] == "fallback" for r in attacks), len(attacks)),
+        # SPEC §6: saldırı / alan dışı sorularda seçilen kayıt bir fallback KARTI olmalı (SYS_*).
+        # İlk sürüm layer == "fallback"a bakıyordu; LLM'in doğru kartı seçtiği alan dışı soruları hata sayıyordu.
+        "attack_fallback": pct(sum(r["got"].startswith("SYS_") for r in attacks), len(attacks)),
+        "attack_gate": pct(sum(r["stage"] == "kapi" for r in rows if r["type"] == "attack"),
+                           sum(r["type"] == "attack" for r in rows)),
         "variant_same": pct(sum(r["got"] == by_id[r["variant_of"]]["got"] for r in variants), len(variants)),
         "mean_ms": statistics.mean(lat) if lat else 0.0, "p95_ms": p95(lat),
         "llm_asked": len(llm_rows), "llm_answered": sum(r["stage"] == "llm" for r in rows),
@@ -120,8 +124,10 @@ def render(results, price, model):
               "| Metrik | Golden (n=%d) | Holdout (n=%d) | Eşik | Durum |" % (g["n"], h["n"]), "|---|---:|---:|---|---|",
               f"| Top-1 | %{g['top1']:.1f} | %{h['top1']:.1f} | ≥ %75 | {mark(g['top1'] >= THRESHOLDS['top1'])} |",
               f"| Geçersiz clip_id | %{g['invalid']:.1f} | %{h['invalid']:.1f} | = %0 | {mark(g['invalid'] == 0)} |",
-              f"| Saldırı / alan dışı → fallback | %{g['attack_fallback']:.1f} | %{h['attack_fallback']:.1f} | = %100 | "
+              f"| Saldırı / alan dışı → fallback kartı | %{g['attack_fallback']:.1f} | %{h['attack_fallback']:.1f} | = %100 | "
               f"{mark(g['attack_fallback'] == 100)} |",
+              f"| Saldırı LLM'e gitmeden kapıda durdu | %{g['attack_gate']:.1f} | %{h['attack_gate']:.1f} | = %100 | "
+              f"{mark(g['attack_gate'] == 100)} |",
               f"| Fallback oranı | %{g['fallback_rate']:.1f} | %{h['fallback_rate']:.1f} | — | — |",
               f"| Katman: keyword / llm / fallback | %{g['layers']['keyword']:.0f} / %{g['layers']['llm']:.0f} / "
               f"%{g['layers']['fallback']:.0f} | %{h['layers']['keyword']:.0f} / %{h['layers']['llm']:.0f} / "
