@@ -4,10 +4,10 @@
 # başarısız testlere izin verilir (testin önce kırmızı olduğu git log'da görünsün diye).
 DIR="odev/241478064-mutfak-kesit"
 git diff --cached --name-only | grep -q "^$DIR/" || exit 0
-if (cd "$DIR" && node --test tests/ >/dev/null 2>&1); then
+if (cd "$DIR" && npm test --silent >/dev/null 2>&1); then
   echo "[regresyon] test takımı yeşil"; exit 0
 fi
 if head -1 "$1" | grep -q '^test(red):'; then
   echo "[regresyon] TDD kırmızı adımı: başarısız testlere bu commit için izin verildi"; exit 0
 fi
-echo "[regresyon] test takımı KIRMIZI — commit engellendi (cd $DIR && node --test tests/)"; exit 1
+echo "[regresyon] test takımı KIRMIZI — commit engellendi (cd $DIR && npm test)"; exit 1
