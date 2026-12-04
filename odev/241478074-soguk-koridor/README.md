@@ -102,7 +102,7 @@ Arayüzde her cevabın altında kaynak linki, **Neden bu klip?**, karar katmanı
 ## ⚠️ Bilinen sınırlar
 
 - Katalogda yangın söndürme, PUE ve Tier'ı doğrudan anlatan klip yok.
-- Ücretsiz LLM'lerin gecikmesi 2.5 sn bütçesinin üstünde (Ödev 8 ölçümü: p95 ~10 sn). Bu durumda kararı pratikte anahtar kelime katmanı veriyor.
+- Ücretsiz LLM 2.5 sn bütçesine dayanıyor: 5 Aralık koşusunda (ERNIE) golden p95 2 262 ms, holdout p95 2 520 ms; LLM'e giden 8 sorunun 3'ü timeout/hata ile güvenli karta düştü.
 - Canlı Pages yayınında LLM katmanı kapalı (anahtar tarayıcıya konmaz); LLM'li sürüm için Vercel ya da yerel `serve.py`.
 - Tarayıcılar sesli otomatik oynatmayı engelleyebilir; o zaman oynat düğmesine bir kez basmak gerekir.
 
