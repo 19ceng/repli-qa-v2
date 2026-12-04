@@ -54,8 +54,10 @@
       var hits = (clip.tags || []).filter(function (kw) { return T.phraseIn(tokens, T.normalize(kw)); });
       var s = hits.reduce(function (sum, kw) { return sum + T.normalize(kw).split(" ").length; }, 0);
       var cat = catHits[clip.category] || [];
-      if (cat.length) s += CATEGORY_WEIGHT;
-      return { clip: clip, score: s, hits: hits.concat(cat) };
+      // Kategori kelimesi ("gambit", "mat kalıbı") yalnızca etiketle eşleşmiş klipler arasında ağırlık ekler;
+      // tek başına bir klip seçtirmez.
+      if (s > 0 && cat.length) s += CATEGORY_WEIGHT;
+      return { clip: clip, score: s, hits: hits.concat(s > 0 ? cat : []) };
     });
   }
 
@@ -67,10 +69,11 @@
     if (q.replace(/ /g, "").length < 2) return fallback(t0, "Boş veya çok kısa girdi; güvenli fallback.");
     if (T.isAttack(raw)) return fallback(t0, "Prompt injection / kural dışı istek tespit edildi; güvenli fallback.");
 
-    var ranked = score(q.split(" "), catalog);
-    var best = null;
-    for (var i = 0; i < ranked.length; i++) if (!best || ranked[i].score > best.score) best = ranked[i]; // eşitlikte katalog sırası
-    var confidence = best && best.score > 0 ? Math.min(0.99, 0.25 + 0.2 * best.score) : 0;
+    var ranked = score(q.split(" "), catalog).sort(function (a, b) { return b.score - a.score; });
+    var best = ranked[0];
+    if (!best || best.score <= 0) return null;
+    if (ranked[1] && ranked[1].score === best.score) return null; // belirsiz: iki klip eşit, karar LLM'in
+    var confidence = Math.min(0.99, 0.25 + 0.2 * best.score);
     if (confidence < THRESHOLD) return null;
     return answer(t0, best.clip.clip_id, confidence, "Eşleşen etiketler: " + best.hits.map(function (h) { return "'" + h + "'"; }).join(", "), "keyword");
   }
