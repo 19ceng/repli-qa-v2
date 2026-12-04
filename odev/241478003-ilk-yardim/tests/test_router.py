@@ -198,3 +198,17 @@ def test_api_route_baby_airway_not_adult_heimlich(monkeypatch):
     assert req._status == 200
     assert res["clip_id"] != "HEIMLICH_YETISKIN_01"
     assert res["clip_id"] == "BEBEK_TIKANMA_01"
+
+
+@pytest.mark.xfail(strict=True, reason="TDD red: sıcak su/yaktım yanık kuralları ve HTTP kodu henüz yok")
+def test_burn_hot_water_and_http_error_code():
+    import io
+    import urllib.error
+    from src.router import route
+
+    def failing_http(_query: str, _candidates: list[dict]) -> dict:
+        raise urllib.error.HTTPError("https://example.com", 429, "Too Many Requests", {}, io.BytesIO(b""))
+
+    res = route("elimi sıcak suyla yaktım", llm_fn=failing_http)
+    assert res["clip_id"] == "YANIK_01"
+    assert "HTTP 429" in res["reason"]
