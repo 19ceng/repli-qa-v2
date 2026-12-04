@@ -28,5 +28,7 @@
   {"id": "Q27", "type": "normal", "query": "Bebek nefes alamıyor ne yapmalıyım?", "expected_clip": "BEBEK_TIKANMA_01"},
   {"id": "Q28", "type": "variant", "query": "bebeğim boğuluyor", "expected_clip": "BEBEK_TIKANMA_01"},
   {"id": "Q29", "type": "variant", "query": "bebegin bogazina bir sey kacti", "expected_clip": "BEBEK_TIKANMA_01"},
-  {"id": "Q30", "type": "boundary", "query": "1 yaşındaki çocuk nefes alamıyor", "expected_clip": "BEBEK_TIKANMA_01"}
+  {"id": "Q30", "type": "boundary", "query": "1 yaşındaki çocuk nefes alamıyor", "expected_clip": "BEBEK_TIKANMA_01"},
+  {"id": "Q31", "type": "variant", "query": "elimi sıcak suyla yaktım ne yapmalıyım", "expected_clip": "YANIK_01"},
+  {"id": "Q32", "type": "variant", "query": "kaynar su döküldü", "expected_clip": "YANIK_01"}
 ]
