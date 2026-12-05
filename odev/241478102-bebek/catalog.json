@@ -116,5 +116,17 @@
       "Bebeğe bağlanmakta zorlandığımı sağlık çalışanına nasıl anlatabilirim"
     ],
     "audio_url": "./media/S281.wav"
+  },
+  {
+    "clip_id": "S279",
+    "source_url": "https://www.nhs.uk/mental-health/conditions/postnatal-depression/",
+    "start_s": 0,
+    "end_s": 12.14,
+    "title": "İlk günlerde sık ağlamak ile doğum sonrası depresyon arasındaki fark nasıl değerlendirilir?",
+    "transcript": "Doğumdan sonraki ilk günlerde ağlama ve duygu değişimleri görülebilir ve çoğunlukla iki hafta içinde hafifler. Belirtiler uzuyorsa, ağırlaşıyorsa veya günlük işlevinizi etkiliyorsa aile hekiminizle ya da bir ruh sağlığı uzmanıyla görüşün.",
+    "tags": [
+      "lohusa hüznü ile doğum sonrası depresyon farkı"
+    ],
+    "audio_url": "./media/S279.wav"
   }
 ]
