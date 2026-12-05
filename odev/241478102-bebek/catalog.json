@@ -1,0 +1,120 @@
+[
+  {
+    "clip_id": "FALLBACK",
+    "source_url": "./README.md",
+    "start_s": 0,
+    "end_s": 10,
+    "title": "Uygun kayıt bulunamadı",
+    "transcript": "Cevap havuzunda bu soruyu doğrudan karşılayan bir kayıt bulunamadı. Rehberden başka bir soru seçebilir veya sorunu farklı kelimelerle tekrar yazabilirsin.",
+    "tags": [],
+    "audio_url": "./media/FALLBACK.wav"
+  },
+  {
+    "clip_id": "S045",
+    "source_url": "https://www.kentandmedwaylms.nhs.uk/relationship-joys-and-stresses",
+    "start_s": 0,
+    "end_s": 11.3,
+    "title": "Bebek sahibi olmaya hazır oluşumuz farklıysa nasıl konuşabiliriz?",
+    "transcript": "Sakin bir zamanda ebeveynlik konusunda her birinizin umutlarını ve kaygılarını konuşun. Zamanlama, destek ve sorumluluk paylaşımı konularını ayrı ayrı ele almak görüşmeyi kolaylaştırabilir.",
+    "tags": [
+      "Bebek sahibi olmaya hazır oluşumuz farklıysa nasıl konuşabiliriz"
+    ],
+    "audio_url": "./media/S045.wav"
+  },
+  {
+    "clip_id": "S049",
+    "source_url": "https://hsgm.saglik.gov.tr/depo/Yayinlarimiz/Rehberler/AILE_HEKIMLIGI_REHBERI_2025.pdf#page=46",
+    "start_s": 0,
+    "end_s": 11.34,
+    "title": "Aile hekimi gebelik öncesi danışmanlık verebilir mi?",
+    "transcript": "Aile hekiminize gebelik öncesi danışmanlık için başvurabilirsiniz. Sağlık öykünüz ve riskleriniz üzerinden ilk değerlendirme yapılabilir, gerektiğinde ilgili birime yönlendirilebilirsiniz.",
+    "tags": [
+      "Aile hekimi gebelik öncesi danışmanlık verebilir mi"
+    ],
+    "audio_url": "./media/S049.wav"
+  },
+  {
+    "clip_id": "S001",
+    "source_url": "https://doi.org/10.1097/AOG.0000000000003013",
+    "start_s": 0,
+    "end_s": 10.82,
+    "title": "Gebelik planlamadan önce hangi doktora gitmeliyiz?",
+    "transcript": "Gebelik öncesi görüşme için aile hekiminiz veya kadın hastalıkları ve doğum uzmanıyla başlayabilirsiniz. Hastalık öykünüz, ilaçlarınız ve önceki gebelikleriniz görüşmede değerlendirilir.",
+    "tags": [
+      "Gebelik planlamadan önce hangi doktora gitmeliyiz"
+    ],
+    "audio_url": "./media/S001.wav"
+  },
+  {
+    "clip_id": "S141",
+    "source_url": "https://www.nhs.uk/conditions/amniocentesis/",
+    "start_s": 0,
+    "end_s": 10.34,
+    "title": "Amniyosentez önerildiyse riskleri ve alternatifleri kim açıklayabilir?",
+    "transcript": "Amniyosentezi öneren kadın doğum uzmanından veya işlemi yapacak ekipten, testin hangi soruya yanıt vereceğini, olası risklerini ve hangi seçeneklerin bulunduğunu açıklamasını isteyebilirsiniz. Genetik danışmanlık gerekip gerekmediğini de sorabilirsiniz.",
+    "tags": [
+      "amniyosentezin riskleri ve alternatifleri"
+    ],
+    "audio_url": "./media/S141.wav"
+  },
+  {
+    "clip_id": "S155",
+    "source_url": "https://www.sogc.org/common/Uploaded%20files/ACSC/ACSC2024/gui441CPG2309E.pdf",
+    "start_s": 0,
+    "end_s": 13.1,
+    "title": "NST sırasında bebeğin hareket etmemesi durumunda ne olur?",
+    "transcript": "Bebek uykudayken kaydın değerlendirilmesi için daha fazla zaman gerekebilir. Sonucu gebelik haftası ve diğer bulgularla birlikte değerlendiren ekip, kaydın uzatılması veya ek inceleme gerekip gerekmediğine karar verir.",
+    "tags": [
+      "NST sırasında bebeğin hareket etmemesi"
+    ],
+    "audio_url": "./media/S155.wav"
+  },
+  {
+    "clip_id": "S159",
+    "source_url": "https://www.nhs.uk/pregnancy/common-symptoms/pelvic-pain/",
+    "start_s": 0,
+    "end_s": 11.62,
+    "title": "Son haftalarda kasık ve kalça baskısını doktora nasıl anlatayım?",
+    "transcript": "Baskının yerini, ne zaman başladığını, yürürken veya yatakta dönerken değişip değişmediğini ve günlük hareketlerinizi nasıl etkilediğini anlatın. Ebe veya hekim gerekirse fizyoterapiye yönlendirebilir.",
+    "tags": [
+      "gebelik sonunda kasık ve kalçaya baskı"
+    ],
+    "audio_url": "./media/S159.wav"
+  },
+  {
+    "clip_id": "S228",
+    "source_url": "https://www.nhsbt.nhs.uk/cord-blood-bank/about-donation/public-and-private-cord-blood-banks/",
+    "start_s": 0,
+    "end_s": 13.34,
+    "title": "Kordon kanı bağışıyla özel saklama arasındaki farkı nereden öğrenebilirim?",
+    "transcript": "Kamu bankasına bağışlanan örnek uygun bir hasta veya onaylı araştırmalar için kullanılabilir. Özel saklama, örneğin aile için ayrıldığı ücretli hizmettir. Yerel başvuru koşullarını doğum hastanenizden ve kordon kanı bankasından teyit edin.",
+    "tags": [
+      "kordon kanı bağışı ve özel saklama farkı"
+    ],
+    "audio_url": "./media/S228.wav"
+  },
+  {
+    "clip_id": "S199",
+    "source_url": "https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/breastfeeding/expressing-breast-milk/",
+    "start_s": 0,
+    "end_s": 12.66,
+    "title": "Doğumdan sonra sağım pompasına ihtiyaç olup olmadığını ne zaman değerlendirmeliyiz?",
+    "transcript": "Doğumdan sonra bebek memeyi tutmakta zorlanırsa veya anneyle ayrı kalırsa süt sağma ihtiyacını ekiple erken konuşun. Ebe veya emzirme danışmanı, elle sağmanın mı pompanın mı uygun olacağını değerlendirmenize yardımcı olabilir.",
+    "tags": [
+      "doğumdan sonra süt sağım pompasına ihtiyaç"
+    ],
+    "audio_url": "./media/S199.wav"
+  },
+  {
+    "clip_id": "S281",
+    "source_url": "https://www.nhs.uk/mental-health/conditions/postnatal-depression/",
+    "start_s": 0,
+    "end_s": 13.06,
+    "title": "Bebeğe bağlanmakta zorlandığımı sağlık çalışanına nasıl anlatabilirim?",
+    "transcript": "Bebeğe yakınlık kurmakta ne zamandır zorlandığınızı ve bunun bakım ile uykunuzu nasıl etkilediğini aile hekiminize veya ebenize açıkça söyleyin. Örneğin “Bebeğimin bakımını yapıyorum ama ona karşı yakınlık hissetmekte zorlanıyorum” diyebilirsiniz.",
+    "tags": [
+      "Bebeğe bağlanmakta zorlandığımı sağlık çalışanına nasıl anlatabilirim"
+    ],
+    "audio_url": "./media/S281.wav"
+  }
+]
