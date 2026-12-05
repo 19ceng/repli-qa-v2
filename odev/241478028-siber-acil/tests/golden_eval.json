@@ -208,5 +208,19 @@
     "query": "wirsharkta supheli ag paketlerini ve mitm trafigini nasil yakalarim?",
     "expected_clip": "NET_SNIFF_01",
     "expected_category": "network"
+  },
+  {
+    "id": "Q31",
+    "type": "boundary",
+    "query": "link geldi dolandırıcılık mı",
+    "expected_clip": "PHISH_LINK_01",
+    "expected_category": "phishing"
+  },
+  {
+    "id": "Q32",
+    "type": "repeat",
+    "query": "gelen link dolandiricilik mi, supheli link mi bu?",
+    "expected_clip": "PHISH_LINK_01",
+    "expected_category": "phishing"
   }
 ]

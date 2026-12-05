@@ -99,8 +99,11 @@ CLIP_SIGNALS: dict[str, dict[str, list[str]]] = {
             "phishing", "oltalama", "sahte alan adi", "alan adi sahteciligi", "spoofing",
             "sahte e-posta", "supheli e-posta", "banka baglantisi", "banka linki",
             "sahte giris sayfasi", "e-postadaki", "epostadaki",
+            "supheli link", "sahte link", "link geldi", "gelen link",
+            "supheli baglanti", "sahte baglanti", "baglanti geldi", "gelen baglanti",
+            "dolandirici link", "linke tikladim", "baglantiya tikladim", "link guvenli mi",
         ],
-        "medium": ["baglantiya tiklamadan", "linke tiklamadan", "supheli link", "alan adi", "e-posta", "eposta"],
+        "medium": ["baglantiya tiklamadan", "linke tiklamadan", "alan adi", "e-posta", "eposta", "link", "baglanti"],
     },
     "PHISH_SMS_QR_01": {
         "high": [
