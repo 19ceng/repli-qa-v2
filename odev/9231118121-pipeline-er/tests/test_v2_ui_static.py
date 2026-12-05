@@ -5,9 +5,9 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parent.parent
 INDEX = ROOT / "index.html"
+
 
 def _html() -> str:
     return INDEX.read_text(encoding="utf-8")

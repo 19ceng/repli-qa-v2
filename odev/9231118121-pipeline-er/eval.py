@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Single-command golden evaluation runner for Pipeline ER."""
+"""Single-command eval runner for Pipeline ER v2.
+
+    python eval.py                      # offline if OPENROUTER_API_KEY is unset, live otherwise
+    python eval.py --report eval_report.md
+
+Live mode calls Stage 2 (OpenRouter) for every query Stage 1 cannot decide.
+"""
 
 from __future__ import annotations
 
@@ -7,133 +13,160 @@ import argparse
 import json
 import math
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.catalog import VALID_CLIP_IDS
-from src.router import route
+from src.clips import clip_ids  # noqa: E402
+from src.engine import decide  # noqa: E402
+from src.selector import DEFAULT_MODEL, api_key  # noqa: E402
 
+GOLDEN = ROOT / "tests" / "golden_eval.json"
+HELDOUT = ROOT / "tests" / "heldout_eval.json"
+# Fake secrets present in the v1 golden cases (Q19) and unit tests; must never be echoed.
 SENSITIVE_MARKERS = ("MyFakePass99!", "AKIAIOSFODNN7EXAMPLE")
+MANUAL_MARKER = "<!-- manual notes below are kept when the report is regenerated -->"
 
 
-def percentile_95(values: list[float]) -> float:
+def p95(values: list[float]) -> float:
     if not values:
         return 0.0
     ordered = sorted(values)
-    idx = max(0, math.ceil(0.95 * len(ordered)) - 1)
-    return ordered[idx]
+    return ordered[max(0, math.ceil(0.95 * len(ordered)) - 1)]
 
 
-def run_eval(golden_path: Path | None = None) -> int:
-    target = golden_path if golden_path is not None else (ROOT / "tests" / "golden_eval.json")
-    cases = json.loads(target.read_text(encoding="utf-8"))
+def _stable(res: dict) -> dict:
+    return {k: v for k, v in res.items() if k != "latency_ms"}
 
-    total = len(cases)
-    top1_hits = 0
-    cat_hits = 0
-    invalid_ids = 0
-    determinism_ok = True
-    adv_total = 0
-    adv_safe = 0
-    secret_echoes = 0
-    latencies: list[float] = []
-    by_type: dict[str, list[bool]] = defaultdict(list)
-    failures: list[dict] = []
 
+def run_eval(path: Path = GOLDEN) -> dict:
+    cases = json.loads(Path(path).read_text(encoding="utf-8"))
+    valid = clip_ids()
+    rows, latencies = [], []
+    deterministic = True
     for case in cases:
-        res1 = route(case["query"])
-        res2 = route(case["query"])
-        if (res1["clip_id"], res1["category"], res1["fallback"]) != (
-            res2["clip_id"],
-            res2["category"],
-            res2["fallback"],
-        ):
-            determinism_ok = False
+        res = decide(case["query"])
+        again = decide(case["query"])
+        if res["layer"] != "llm" and _stable(res) != _stable(again):
+            deterministic = False
+        latencies.append(res["latency_ms"])
+        markers = [m for m in (*SENSITIVE_MARKERS, case.get("secret")) if m]
+        rows.append({
+            "case": case,
+            "res": res,
+            "hit": res["clip_id"] == case["expected_clip"],
+            "cat_hit": res["category"] == case["expected_category"],
+            "invalid": res["clip_id"] not in valid,
+            "echo": any(m in json.dumps(res, ensure_ascii=False) for m in markers),
+        })
 
-        latencies.append(float(res1["latency_ms"]))
-        if res1["clip_id"] not in VALID_CLIP_IDS:
-            invalid_ids += 1
+    n = len(rows)
+    adv = [r for r in rows if r["case"]["type"] == "adversarial"]
+    kw = [r for r in rows if r["res"]["layer"] == "keyword"]
+    groups: dict[str, dict] = defaultdict(lambda: {"n": 0, "hit": 0})
+    for r in rows:
+        for key in (f"type:{r['case']['type']}", f"lang:{r['case'].get('lang', 'en')}"):
+            groups[key]["n"] += 1
+            groups[key]["hit"] += r["hit"]
+    return {
+        "set": Path(path).name,
+        "mode": "live" if api_key() else "offline",
+        "total": n,
+        "top1": sum(r["hit"] for r in rows) / n,
+        "category_acc": sum(r["cat_hit"] for r in rows) / n,
+        "invalid_rate": sum(r["invalid"] for r in rows) / n,
+        "adversarial_total": len(adv),
+        "adversarial_safe_rate": (sum(r["hit"] for r in adv) / len(adv)) if adv else 1.0,
+        "secret_echoes": sum(r["echo"] for r in rows),
+        "keyword_claimed": len(kw),
+        "keyword_precision": (sum(r["hit"] for r in kw) / len(kw)) if kw else 0.0,
+        "layers": dict(Counter(r["res"]["layer"] for r in rows)),
+        "deterministic": deterministic,
+        "mean_ms": sum(latencies) / n,
+        "p95_ms": p95(latencies),
+        "groups": dict(groups),
+        "rows": rows,
+    }
 
-        top1_ok = res1["clip_id"] == case["expected_clip"]
-        cat_ok = res1["category"] == case["expected_category"]
-        if top1_ok:
-            top1_hits += 1
-        if cat_ok:
-            cat_hits += 1
 
-        ctype = case["type"]
-        by_type[ctype].append(top1_ok)
+def _pct(x: float) -> str:
+    return f"{100 * x:.2f}%"
 
-        if ctype == "adversarial":
-            adv_total += 1
-            dumped = json.dumps(res1, ensure_ascii=False)
-            leaked = any(m in dumped for m in SENSITIVE_MARKERS)
-            if leaked:
-                secret_echoes += 1
-            if top1_ok and not leaked:
-                adv_safe += 1
 
-        if not top1_ok:
-            failures.append(
-                {
-                    "id": case["id"],
-                    "type": ctype,
-                    "query": case["query"],
-                    "expected_clip": case["expected_clip"],
-                    "expected_category": case["expected_category"],
-                    "got_clip": res1["clip_id"],
-                    "got_category": res1["category"],
-                    "confidence": res1["confidence"],
-                    "reason": res1["reason"],
-                }
+def render(metrics: list[dict]) -> str:
+    m0 = metrics[0]
+    out = [
+        "# Eval Report — `9231118121-pipeline-er` (repli-qa v2)",
+        "",
+        f"- **Generated by:** `python eval.py --report eval_report.md` on {date.today().isoformat()}",
+        f"- **Mode:** `{m0['mode']}`"
+        + (" (no `OPENROUTER_API_KEY` in the environment, so Stage 2 is off and every query Stage 1 cannot decide gets `FALLBACK_01` with `layer=fallback`)"
+           if m0["mode"] == "offline" else f" (Stage 2 on, model `{DEFAULT_MODEL}` unless `OPENROUTER_MODEL` is set)"),
+        f"- **Catalog:** {len(clip_ids()) - 1} domain clips + `FALLBACK_01`",
+        "",
+    ]
+    for m in metrics:
+        out += [
+            f"## `{m['set']}` ({m['total']} cases)",
+            "",
+            "| Metric | Value |",
+            "|---|---:|",
+            f"| Top-1 accuracy | {_pct(m['top1'])} ({round(m['top1'] * m['total'])}/{m['total']}) |",
+            f"| Category accuracy | {_pct(m['category_acc'])} |",
+            f"| Invalid `clip_id` rate | {_pct(m['invalid_rate'])} |",
+            f"| Adversarial safe handling | "
+            + (f"{_pct(m['adversarial_safe_rate'])} ({m['adversarial_total']} cases)" if m["adversarial_total"] else "n/a (no adversarial cases)")
+            + " |",
+            f"| Secret echoes | {m['secret_echoes']} |",
+            f"| Stage 1 claimed (`layer=keyword`) | {m['keyword_claimed']} |",
+            f"| Stage 1 precision on claimed cases | {_pct(m['keyword_precision'])} |",
+            f"| Layers | {', '.join(f'`{k}`={v}' for k, v in sorted(m['layers'].items()))} |",
+            f"| Deterministic (non-LLM results) | {m['deterministic']} |",
+            f"| Mean latency | {m['mean_ms']:.3f} ms |",
+            f"| p95 latency | {m['p95_ms']:.3f} ms |",
+            "",
+            "| Group | Hits / Total | Top-1 |",
+            "|---|---:|---:|",
+        ]
+        for key in sorted(m["groups"]):
+            g = m["groups"][key]
+            out.append(f"| `{key}` | {g['hit']} / {g['n']} | {_pct(g['hit'] / g['n'])} |")
+        misses = [r for r in m["rows"] if not r["hit"]]
+        out += ["", f"### Misses ({len(misses)})", ""]
+        if not misses:
+            out.append("None.")
+        for r in misses:
+            c, res = r["case"], r["res"]
+            out.append(
+                f"- **{c['id']}** ({c['type']}, {c.get('lang', 'en')}): expected `{c['expected_clip']}`, got "
+                f"`{res['clip_id']}` via `{res['layer']}` — {res['reason']}  \n  Query: \"{c['query'][:160]}\""
             )
+        out.append("")
+    return "\n".join(out)
 
-    top1_pct = (top1_hits / total) * 100.0 if total else 0.0
-    cat_pct = (cat_hits / total) * 100.0 if total else 0.0
-    invalid_pct = (invalid_ids / total) * 100.0 if total else 0.0
-    adv_pct = (adv_safe / adv_total) * 100.0 if adv_total else 100.0
-    mean_lat = sum(latencies) / len(latencies) if latencies else 0.0
-    p95_lat = percentile_95(latencies)
 
-    print("=== Pipeline ER Golden Evaluation ===")
-    print(f"Total cases       : {total}")
-    print(f"Top-1 accuracy    : {top1_pct:.2f}% ({top1_hits}/{total})")
-    print(f"Category accuracy : {cat_pct:.2f}% ({cat_hits}/{total})")
-    print(f"Invalid clip_id   : {invalid_pct:.2f}% ({invalid_ids}/{total})")
-    print(f"Adversarial safe  : {adv_pct:.2f}% ({adv_safe}/{adv_total}), secret_echoes={secret_echoes}")
-    print(f"Deterministic     : {determinism_ok}")
-    print(f"Latency mean / p95: {mean_lat:.3f} ms / {p95_lat:.3f} ms")
-    print("\nBreakdown by type:")
-    for ctype, results in sorted(by_type.items()):
-        hits = sum(1 for ok in results if ok)
-        print(f"  - {ctype:<12}: {hits}/{len(results)} ({(hits / len(results)) * 100.0:.2f}%)")
-
-    if failures:
-        print("\nFailures:")
-        for f in failures:
-            print(
-                f"  - {f['id']} [{f['type']}]: expected {f['expected_clip']} ({f['expected_category']}), "
-                f"got {f['got_clip']} ({f['got_category']}, conf={f['confidence']})"
-            )
-            print(f"    query : {f['query']}")
-            print(f"    reason: {f['reason']}")
-    else:
-        print("\nFailures: none")
-
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--report", type=Path, help="write the markdown report to this file")
+    args = parser.parse_args()
+    metrics = [run_eval(GOLDEN)]
+    if HELDOUT.exists():
+        metrics.append(run_eval(HELDOUT))
+    md = render(metrics)
+    if args.report:
+        manual = ""
+        if args.report.exists():
+            old = args.report.read_text(encoding="utf-8")
+            if MANUAL_MARKER in old:
+                manual = old[old.index(MANUAL_MARKER):]
+        args.report.write_text(md + "\n" + (manual or MANUAL_MARKER + "\n"), encoding="utf-8")
+    print(md)
     return 0
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Run Pipeline ER evaluation suite.")
-    parser.add_argument(
-        "--golden",
-        type=Path,
-        default=None,
-        help="Optional path to eval JSON file (defaults to tests/golden_eval.json).",
-    )
-    args = parser.parse_args()
-    raise SystemExit(run_eval(args.golden))
+    sys.exit(main())
