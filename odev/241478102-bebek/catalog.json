@@ -56,5 +56,41 @@
       "amniyosentezin riskleri ve alternatifleri"
     ],
     "audio_url": "./media/S141.wav"
+  },
+  {
+    "clip_id": "S155",
+    "source_url": "https://www.sogc.org/common/Uploaded%20files/ACSC/ACSC2024/gui441CPG2309E.pdf",
+    "start_s": 0,
+    "end_s": 13.1,
+    "title": "NST sırasında bebeğin hareket etmemesi durumunda ne olur?",
+    "transcript": "Bebek uykudayken kaydın değerlendirilmesi için daha fazla zaman gerekebilir. Sonucu gebelik haftası ve diğer bulgularla birlikte değerlendiren ekip, kaydın uzatılması veya ek inceleme gerekip gerekmediğine karar verir.",
+    "tags": [
+      "NST sırasında bebeğin hareket etmemesi"
+    ],
+    "audio_url": "./media/S155.wav"
+  },
+  {
+    "clip_id": "S159",
+    "source_url": "https://www.nhs.uk/pregnancy/common-symptoms/pelvic-pain/",
+    "start_s": 0,
+    "end_s": 11.62,
+    "title": "Son haftalarda kasık ve kalça baskısını doktora nasıl anlatayım?",
+    "transcript": "Baskının yerini, ne zaman başladığını, yürürken veya yatakta dönerken değişip değişmediğini ve günlük hareketlerinizi nasıl etkilediğini anlatın. Ebe veya hekim gerekirse fizyoterapiye yönlendirebilir.",
+    "tags": [
+      "gebelik sonunda kasık ve kalçaya baskı"
+    ],
+    "audio_url": "./media/S159.wav"
+  },
+  {
+    "clip_id": "S228",
+    "source_url": "https://www.nhsbt.nhs.uk/cord-blood-bank/about-donation/public-and-private-cord-blood-banks/",
+    "start_s": 0,
+    "end_s": 13.34,
+    "title": "Kordon kanı bağışıyla özel saklama arasındaki farkı nereden öğrenebilirim?",
+    "transcript": "Kamu bankasına bağışlanan örnek uygun bir hasta veya onaylı araştırmalar için kullanılabilir. Özel saklama, örneğin aile için ayrıldığı ücretli hizmettir. Yerel başvuru koşullarını doğum hastanenizden ve kordon kanı bankasından teyit edin.",
+    "tags": [
+      "kordon kanı bağışı ve özel saklama farkı"
+    ],
+    "audio_url": "./media/S228.wav"
   }
 ]
