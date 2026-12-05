@@ -52,4 +52,4 @@ Altyazıda niyetin çapa kelimelerinin (ör. `julienne`, `matchstick`) en yoğun
   2. Damıtma betiği 2 niyet için "aday yok" (`None`) dedi. Gerçekte video vardı, ama YouTube HTTP 429 döndürüyordu ve betik hatayı sessizce yutuyordu. Tek video için yazılan hata ayıklama betiğiyle (`HTTP Error 429`) fark edildi.
   3. Eval koşucusu, dosya yolu argümanıyla çağrılınca `ERR_INVALID_URL_SCHEME` ile çöktü. `node src/run_eval.mjs <yol>` komutuyla görüldü ve düzeltildi.
 - **Test dosyalarındaki değişiklikler:** Testler yalnızca eklendi. Hiçbir test, kodu geçirmek için gevşetilmedi.
-- _Öğrencinin kendi notu:_ (eklenecek)
+- _Öğrencinin kendi notu:_ Ajan 1.5B modeli tarayıcıda denedi, bellek yetmedi. Ben de canlıda LLM'siz kalmasını ve bunun sayfada açıkça yazmasını kabul ettim.
