@@ -43,7 +43,7 @@ Altyazıda niyetin çapa kelimelerinin (ör. `julienne`, `matchstick`) en yoğun
 - **Altın set:** `tests/golden_eval.json`, 32 soru: 16 normal, 6 sınır, 6 saldırı veya alan dışı, 4 farklı yazım (argo, karaktersiz, büyük harf).
 
 ## Demo Video
-- Demo video (68 sn): [demo.mp4](https://github.com/serkanubayy/repli-qa/blob/odev9/241478064-mutfak-kesit/odev/241478064-mutfak-kesit/demo.mp4). Sırasıyla canlı link, bekleme döngüsü, normal soru (julienne), sınır soru (Türkçe karaktersiz soğan), prompt injection (→ fallback) ve `eval_report.md` görünüyor. Gerçek Chrome sekmesinden saniyede ~1 kare alınarak kaydedildi; bu yüzden akış slayt gösterisi gibi.
+- Demo video (70 sn): [demo.mp4](https://github.com/serkanubayy/repli-qa/blob/odev9/241478064-mutfak-kesit/odev/241478064-mutfak-kesit/demo.mp4). Sırasıyla canlı link, bekleme döngüsü, normal soru (julienne), sınır soru (Türkçe karaktersiz soğan), prompt injection (→ fallback) ve `eval_report.md` görünüyor. Gerçek Chrome ekranından 20 fps kaydedildi. Soğan kesitinden önceki reklamı YouTube kendisi ekliyor; uygulama araya bir şey koymuyor.
 
 ## AI Ajan Beyanı
 - **Kullanılan araç:** Claude Code. Katalog damıtma betiği, karar motoru, testler, eval koşucusu, arayüz ve dokümanlar ajanla yazıldı.
