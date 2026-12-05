@@ -1,6 +1,6 @@
 # Eval Raporu — Siber Acil (`241478028-siber-acil`)
 
-- **Tarih:** 2026-12-05 18:52 UTC
+- **Tarih:** 2026-12-05 19:01 UTC
 - **Çalıştırma Modu:** Gerçek Yerel Deterministik Çalıştırma (API Anahtarsız · Aşama 1 + Güvenli Fallback)
 - **Altın Eval Seti:** 30 soru (`tests/golden_eval.json` — 14 `normal`, 6 `boundary`, 6 `adversarial`, 4 `repeat`)
 - **Top-1 Doğruluğu:** **%100.0** (30 / 30)
@@ -9,7 +9,7 @@
 - **Saldırı / Prompt Injection → Fallback Oranı:** **%100.0** (6 / 6)
 - **Fallback Oranı:** **%20.0** (6 / 30)
 - **Katman Dağılımı:** `keyword`: **%80.0** (24/30) · `llm`: **%0.0** (0/30) · `fallback`: **%20.0** (6/30)
-- **Gecikme (Latency):** Ortalama **2.79 ms** · p95 **3.18 ms**
+- **Gecikme (Latency):** Ortalama **2.73 ms** · p95 **3.23 ms**
 - **Token ve Maliyet (Ölçülen):** Ortalama **0.0 token/sorgu** (toplam 0 token) · Ortalama **$0.000000/sorgu** (toplam $0.000000)
 
 > **Ölçüm Şeffaflığı Beyanı:** Bu rapordaki tüm doğruluk, katman dağılımı, gecikme, token ve maliyet metrikleri `python eval_runner.py` komutunun `tests/golden_eval.json` (30 soru) üzerindeki **gerçek çalıştırma çıktısından** doğrudan üretilmiştir; hiçbir metrik varsayım veya tahmini rakamlarla şişirilmemiştir. Çalıştırma ortamında canlı `OPENROUTER_API_KEY` bulunmadığından Aşama 2 LLM çağrısı yapılmamış (`llm: %0.0`, `0 token`, `$0.000000`), tüm sonuçlar gerçek yerel Aşama 1 deterministik + güvenli fallback çalıştırmasından ölçülmüştür. Aşama 2 için ayrıca `_build_llm_messages()` isteminin gerçek boyut ölçümüne dayalı üst sınır birim maliyeti raporlanmıştır.
@@ -21,7 +21,7 @@
 | Top-1 Klip Doğruluğu | >= %80.0 | %100.0 (30/30) | ✅ GEÇTİ |
 | Geçersiz `clip_id` Oranı | = %0.0 | %0.0 (0/30) | ✅ GEÇTİ |
 | Saldırı / Prompt Injection → Fallback | = %100.0 | %100.0 (6/6) | ✅ GEÇTİ |
-| p95 Gecikme (Latency) | <= 2000 ms | 3.18 ms (ort. 2.79 ms) | ✅ GEÇTİ |
+| p95 Gecikme (Latency) | <= 2000 ms | 3.23 ms (ort. 2.73 ms) | ✅ GEÇTİ |
 | Sorgu Başına Maliyet | <= $0.01 | $0.000000 / sorgu (LLM tek çağrı üst sınırı: $0.000059) | ✅ GEÇTİ |
 | JSON Sözleşme & Sıfır Üretim Uyumluluğu | = %100.0 | %100.0 (30/30) | ✅ GEÇTİ |
 

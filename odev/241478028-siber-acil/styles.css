@@ -726,3 +726,58 @@ button { cursor: pointer; }
 @media (max-width: 480px) {
   .cards { grid-template-columns: 1fr; }
 }
+
+/* v2 YouTube [start_s, end_s] Embed + Orijinal Kaynak Şeridi */
+.clip-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: #000;
+}
+
+.source-bar {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: rgba(15, 23, 42, 0.85);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.source-bar-label {
+  font: 600 11px var(--mono);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.source-link {
+  color: var(--accent);
+  font: 600 13px var(--mono);
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.source-link:hover {
+  text-decoration: underline;
+}
+
+.source-meta {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.telemetry-row-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .telemetry-row-3 {
+    grid-template-columns: 1fr;
+  }
+}
