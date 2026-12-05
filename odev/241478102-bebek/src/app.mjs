@@ -1,3 +1,4 @@
+import { decide } from './router.mjs';
 import { createDoctorAnimation } from './doctor.mjs';
 
 const find = selector => document.querySelector(selector);
@@ -6,6 +7,7 @@ const query = find('#query');
 const samples = find('#examples');
 const response = await fetch('./catalog.json');
 const catalogue = response.ok ? await response.json() : [];
+const isStatic = document.body.dataset.routing === 'local';
 const clips = new Map(catalogue.map(clip => [clip.clip_id, clip]));
 for (const clip of catalogue.filter(item => item.clip_id !== 'FALLBACK')) {
   samples.add(new Option(clip.title, clip.title));
@@ -25,12 +27,12 @@ find('form').onsubmit = async event => {
   let decision;
   try {
     const [reply] = await Promise.all([
-      fetch('./api/decide', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      isStatic ? decide(query.value, catalogue) : fetch('./api/decide', { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ question: query.value }) }),
       new Promise(resolve => setTimeout(resolve, 450)),
     ]);
-    if (!reply.ok) throw new Error('API failed');
-    decision = await reply.json();
+    if (!isStatic && !reply.ok) throw new Error('API failed');
+    decision = isStatic ? reply : await reply.json();
   } catch {
     decision = { clip_id: 'FALLBACK', reason: 'Karar servisine ulaşılamadı.', layer: 'fallback', latency_ms: null };
   } finally {

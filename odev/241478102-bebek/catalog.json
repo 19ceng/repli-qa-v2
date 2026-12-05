@@ -104,5 +104,17 @@
       "doğumdan sonra süt sağım pompasına ihtiyaç"
     ],
     "audio_url": "./media/S199.wav"
+  },
+  {
+    "clip_id": "S281",
+    "source_url": "https://www.nhs.uk/mental-health/conditions/postnatal-depression/",
+    "start_s": 0,
+    "end_s": 13.06,
+    "title": "Bebeğe bağlanmakta zorlandığımı sağlık çalışanına nasıl anlatabilirim?",
+    "transcript": "Bebeğe yakınlık kurmakta ne zamandır zorlandığınızı ve bunun bakım ile uykunuzu nasıl etkilediğini aile hekiminize veya ebenize açıkça söyleyin. Örneğin “Bebeğimin bakımını yapıyorum ama ona karşı yakınlık hissetmekte zorlanıyorum” diyebilirsiniz.",
+    "tags": [
+      "Bebeğe bağlanmakta zorlandığımı sağlık çalışanına nasıl anlatabilirim"
+    ],
+    "audio_url": "./media/S281.wav"
   }
 ]
