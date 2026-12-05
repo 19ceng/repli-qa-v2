@@ -1,0 +1,2257 @@
+[
+  {
+    "title": "Gebelik öncesi",
+    "questions": [
+      {
+        "id": "S001",
+        "text": "Gebelik planlamadan önce hangi doktora gitmeliyiz?"
+      },
+      {
+        "id": "S002",
+        "text": "Gebelik öncesi görüşmeye eşimle birlikte gelebilir miyim?"
+      },
+      {
+        "id": "S003",
+        "text": "İlk görüşmeye hangi tetkik ve ilaç listelerini götürmeliyim?"
+      },
+      {
+        "id": "S004",
+        "text": "Önceki gebeliklerime ait belgeler gerekli mi?"
+      },
+      {
+        "id": "S005",
+        "text": "Folik asidi ne zaman konuşmaya başlamalıyım?"
+      },
+      {
+        "id": "S006",
+        "text": "Ailede kalıtsal hastalık varsa genetik danışmanlık almalı mıyız?"
+      },
+      {
+        "id": "S007",
+        "text": "Akraba evliliğimiz varsa hangi taramaları sormalıyız?"
+      },
+      {
+        "id": "S008",
+        "text": "Taşıyıcılık taraması ikimize de yapılır mı?"
+      },
+      {
+        "id": "S009",
+        "text": "Kan grubumuzu gebelikten önce bilmek önemli mi?"
+      },
+      {
+        "id": "S010",
+        "text": "Hangi aşılarımın eksik olduğunu nasıl öğrenebilirim?"
+      },
+      {
+        "id": "S011",
+        "text": "Aşı olduktan sonra gebelik planını ertelemem gerekir mi?"
+      },
+      {
+        "id": "S012",
+        "text": "Kronik hastalığım için gebelikten önce nasıl bir takip planı yapılır?"
+      },
+      {
+        "id": "S013",
+        "text": "Tiroid ilacımı gebelik planlarken kiminle değerlendirmeliyim?"
+      },
+      {
+        "id": "S014",
+        "text": "Diyabetim varsa gebelik öncesi hangi kontroller konuşulur?"
+      },
+      {
+        "id": "S015",
+        "text": "Epilepsi tedavimi gebelikten önce hangi hekimlerle gözden geçirmeliyim?"
+      },
+      {
+        "id": "S016",
+        "text": "Tansiyon ilacım gebelik planımı etkiler mi?"
+      },
+      {
+        "id": "S017",
+        "text": "Antidepresan kullanıyorsam gebelik planını nasıl konuşmalıyım?"
+      },
+      {
+        "id": "S018",
+        "text": "Reçetesiz takviyelerimi doktora bildirmeli miyim?"
+      },
+      {
+        "id": "S019",
+        "text": "Bitkisel ürünleri gebelik planlarken kullanabilir miyim?"
+      },
+      {
+        "id": "S020",
+        "text": "Gebelik öncesi diş kontrolüne gitmek faydalı mı?"
+      },
+      {
+        "id": "S021",
+        "text": "Kansızlığım varsa gebelikten önce nasıl değerlendirilmeli?"
+      },
+      {
+        "id": "S022",
+        "text": "Çok düzensiz adet görüyorsam ne zaman muayene olmalıyım?"
+      },
+      {
+        "id": "S023",
+        "text": "Yumurtlama zamanımı takip etmek için hangi yöntemler var?"
+      },
+      {
+        "id": "S024",
+        "text": "Adet uygulamasının tahminiyle ovülasyon testi neden farklı çıkıyor?"
+      },
+      {
+        "id": "S025",
+        "text": "Gebelik testi yapmadan önce adet gecikmesini beklemeli miyim?"
+      },
+      {
+        "id": "S026",
+        "text": "Gebeliği ne kadar süre denedikten sonra yardım istemeliyiz?"
+      },
+      {
+        "id": "S027",
+        "text": "Yaşımız doğurganlık değerlendirmesinin zamanını değiştirir mi?"
+      },
+      {
+        "id": "S028",
+        "text": "Sperm testi hangi durumlarda gündeme gelir?"
+      },
+      {
+        "id": "S029",
+        "text": "Daha önce dış gebelik yaşadıysam yeniden planlamaya nasıl hazırlanırım?"
+      },
+      {
+        "id": "S030",
+        "text": "Gebelik kaybından sonra yeniden denemeden önce ne konuşmalıyım?"
+      },
+      {
+        "id": "S031",
+        "text": "Daha önce erken doğum yaptıysam gebelik öncesi hangi bilgileri paylaşmalıyım?"
+      },
+      {
+        "id": "S032",
+        "text": "Servikal ameliyat geçirdiysem gebelik planında bunu kime söylemeliyim?"
+      },
+      {
+        "id": "S033",
+        "text": "Polikistik over tanım varsa planlama nasıl değişir?"
+      },
+      {
+        "id": "S034",
+        "text": "Endometriozis için tedavi görüyorum, gebelik planını ne zaman açmalıyım?"
+      },
+      {
+        "id": "S035",
+        "text": "Doğum kontrol yöntemini bıraktıktan sonra takip gerekir mi?"
+      },
+      {
+        "id": "S036",
+        "text": "İş yerimde çözücü maddeler var, gebelik öncesi kime danışabilirim?"
+      },
+      {
+        "id": "S037",
+        "text": "Evde sigara dumanını azaltmak için çift olarak nasıl hazırlanalım?"
+      },
+      {
+        "id": "S038",
+        "text": "Gebelik planlarken alkol kullanımını nasıl ele almalıyız?"
+      },
+      {
+        "id": "S039",
+        "text": "Kafein tüketimimi gebelik öncesinde gözden geçirmeli miyim?"
+      },
+      {
+        "id": "S040",
+        "text": "Vardiyalı çalışmak gebelik öncesi görüşmede ele alınır mı?"
+      },
+      {
+        "id": "S041",
+        "text": "Beslenme kısıtlarımı gebelikten önce kimle konuşabilirim?"
+      },
+      {
+        "id": "S042",
+        "text": "Vejetaryen besleniyorum, hazırlıkta hangi eksiklikler değerlendirilebilir?"
+      },
+      {
+        "id": "S043",
+        "text": "Gebelikten önce fiziksel aktivite düzenimi değiştirmem gerekir mi?"
+      },
+      {
+        "id": "S044",
+        "text": "Çift olarak gebelik ve doğum giderlerini nasıl planlayabiliriz?"
+      },
+      {
+        "id": "S045",
+        "text": "Bebek sahibi olmaya hazır oluşumuz farklıysa nasıl konuşabiliriz?"
+      },
+      {
+        "id": "S046",
+        "text": "Gebelik kaybı korkum için destek nereden bulabilirim?"
+      },
+      {
+        "id": "S047",
+        "text": "Doğurganlık tedavisinde ilk randevuya ikimiz de gitmeli miyiz?"
+      },
+      {
+        "id": "S048",
+        "text": "Yurt dışına seyahat planımız varsa hangi sağlık konularını önceden sormalıyız?"
+      },
+      {
+        "id": "S049",
+        "text": "Aile hekimi gebelik öncesi danışmanlık verebilir mi?"
+      },
+      {
+        "id": "S050",
+        "text": "Gebelik planımızı iş yerinde paylaşmadan sağlık randevularını nasıl organize edebiliriz?"
+      }
+    ]
+  },
+  {
+    "title": "Gebelik birinci trimester",
+    "questions": [
+      {
+        "id": "S051",
+        "text": "Evde yaptığım gebelik testi silik çıktı, sonucu ne zaman teyit etmeliyim?"
+      },
+      {
+        "id": "S052",
+        "text": "Adet tarihimden emin değilim, gebelik haftası nasıl belirlenir?"
+      },
+      {
+        "id": "S053",
+        "text": "Pozitif testten sonra ilk randevuyu ne zaman almalıyım?"
+      },
+      {
+        "id": "S054",
+        "text": "İlk gebelik ultrasonunda neler değerlendiriliyor?"
+      },
+      {
+        "id": "S055",
+        "text": "İlk ultrasonda gebelik kesesi görülmediyse sonraki adım ne olabilir?"
+      },
+      {
+        "id": "S056",
+        "text": "İlk gebelik muayenesinde hangi kan ve idrar testleri konuşulur?"
+      },
+      {
+        "id": "S057",
+        "text": "Gebelik haftam ultrasonda farklı çıktı, hangi tarihi takip edeceğiz?"
+      },
+      {
+        "id": "S058",
+        "text": "İkiz gebelik ne zaman anlaşılabilir?"
+      },
+      {
+        "id": "S059",
+        "text": "İlk trimesterde bulantı günün her saatinde olabilir mi?"
+      },
+      {
+        "id": "S060",
+        "text": "Su bile içemeyecek kadar kusuyorum, nereye başvurmalıyım?"
+      },
+      {
+        "id": "S061",
+        "text": "İlk haftalarda belirli kokulara tahammül edemiyorum, ne konuşabilirim?"
+      },
+      {
+        "id": "S062",
+        "text": "Gebelikte çok yorgunum, bu hangi durumlarda değerlendirilir?"
+      },
+      {
+        "id": "S063",
+        "text": "İlk aylarda göğüs hassasiyetinin azalması tek başına ne anlatır?"
+      },
+      {
+        "id": "S064",
+        "text": "Kasıklarımda aralıklı çekilme var, bunu nasıl tarif etmeliyim?"
+      },
+      {
+        "id": "S065",
+        "text": "İlk trimesterde hafif lekelenme olduğunda kimi aramalıyım?"
+      },
+      {
+        "id": "S066",
+        "text": "Pozitif testle birlikte tek taraflı şiddetli ağrım var, nereye başvurmalıyım?"
+      },
+      {
+        "id": "S067",
+        "text": "Gebeliği öğrenmeden önce alkol aldım, görüşmeye hangi bilgileri götürmeliyim?"
+      },
+      {
+        "id": "S068",
+        "text": "Gebeliğimi bilmeden ağrı kesici aldım, bunu kiminle değerlendireyim?"
+      },
+      {
+        "id": "S069",
+        "text": "Erken gebelikte reçetem değişirse eski ilaca ne yapacağımı kime sormalıyım?"
+      },
+      {
+        "id": "S070",
+        "text": "Gebelik vitaminini içince midem bulanıyor, seçenekleri kiminle konuşabilirim?"
+      },
+      {
+        "id": "S071",
+        "text": "Gebelikte pastörize edilmemiş gıdalar konusunda neye bakmalıyım?"
+      },
+      {
+        "id": "S072",
+        "text": "İyi yıkanmamış sebze yediğimde doktora hangi bilgileri vermeliyim?"
+      },
+      {
+        "id": "S073",
+        "text": "Gebelikte evde kedinin bakımını nasıl düzenleyebiliriz?"
+      },
+      {
+        "id": "S074",
+        "text": "İlk aylarda kabızlık için hangi alışkanlıklar değerlendirilir?"
+      },
+      {
+        "id": "S075",
+        "text": "Sık idrara çıkıyorum, yanma olduğunda bunu kime bildirmeliyim?"
+      },
+      {
+        "id": "S076",
+        "text": "İlk aylarda baş dönmesini hangi ayrıntılarla sağlık çalışanına anlatmalıyım?"
+      },
+      {
+        "id": "S077",
+        "text": "Gebelikte diş tedavisi randevumu ertelemeli miyim?"
+      },
+      {
+        "id": "S078",
+        "text": "Diş röntgeni önerildiyse gebeliğimi kime bildirmeliyim?"
+      },
+      {
+        "id": "S079",
+        "text": "İlk trimesterde yürüyüşe başlamak güvenli mi?"
+      },
+      {
+        "id": "S080",
+        "text": "Daha önce yaptığım yoğun spora devam edebilir miyim?"
+      },
+      {
+        "id": "S081",
+        "text": "Evde boya yapılacak, bu konuda nelere dikkat etmeliyim?"
+      },
+      {
+        "id": "S082",
+        "text": "Gebelikte sauna ve çok sıcak banyo konusunda kime danışmalıyım?"
+      },
+      {
+        "id": "S083",
+        "text": "İlk trimesterde cinsel ilişki hakkında hangi durumları doktoruma sormalıyım?"
+      },
+      {
+        "id": "S084",
+        "text": "Erken gebelikte uçuş öncesi hangi bilgileri kontrol etmeliyim?"
+      },
+      {
+        "id": "S085",
+        "text": "Gebeliğimi aileye söylemeden destek almak için ne yapabilirim?"
+      },
+      {
+        "id": "S086",
+        "text": "Doğum yapacağım yeri daha ilk aylarda seçmek gerekir mi?"
+      },
+      {
+        "id": "S087",
+        "text": "İlk tarama testleri arasında hangi farklar var?"
+      },
+      {
+        "id": "S088",
+        "text": "İkili tarama ile NIPT aynı şeyi mi ölçüyor?"
+      },
+      {
+        "id": "S089",
+        "text": "Tarama sonucum yüksek riskli çıktı, doktoruma ne sormalıyım?"
+      },
+      {
+        "id": "S090",
+        "text": "Bir tarama testini kaçırdıysam hangi seçenekleri konuşabilirim?"
+      },
+      {
+        "id": "S091",
+        "text": "Ultrasonda ense saydamlığına neden bakılıyor?"
+      },
+      {
+        "id": "S092",
+        "text": "Gebelikte kan uyuşmazlığını ilk ne zaman konuşmalıyım?"
+      },
+      {
+        "id": "S093",
+        "text": "Kan tahlilinde demir düşüklüğü çıktı, sonucu hangi hekimle değerlendireyim?"
+      },
+      {
+        "id": "S094",
+        "text": "İlk trimesterde beslenme düzenim çok değişti, diyetisyen desteği almalı mıyım?"
+      },
+      {
+        "id": "S095",
+        "text": "İlk gebeliğimde sürekli kaygılıyım, destek için nereye başvurabilirim?"
+      },
+      {
+        "id": "S096",
+        "text": "Eşim gebelik kontrollerinde nasıl daha çok rol alabilir?"
+      },
+      {
+        "id": "S097",
+        "text": "Önceki kaybım nedeniyle her kontrolden korkuyorum, nasıl destek isteyebilirim?"
+      },
+      {
+        "id": "S098",
+        "text": "Gebelikte grip veya ateş olursa neyi not edip kime bildirmeliyim?"
+      },
+      {
+        "id": "S099",
+        "text": "İlk aylarda koku yapmayan temizlik ürününü nasıl seçebilirim?"
+      },
+      {
+        "id": "S100",
+        "text": "İlk trimesterde randevuları ve sonuçları tek yerde nasıl takip edebilirim?"
+      }
+    ]
+  },
+  {
+    "title": "Gebelik ikinci trimester",
+    "questions": [
+      {
+        "id": "S101",
+        "text": "Ayrıntılı ultrasonun amacı nedir?"
+      },
+      {
+        "id": "S102",
+        "text": "Ayrıntılı ultrasonda bebeğin pozisyonu uygun değilse ne olur?"
+      },
+      {
+        "id": "S103",
+        "text": "Plasentanın önde olması hareketleri hissetmemi etkiler mi?"
+      },
+      {
+        "id": "S104",
+        "text": "İlk bebek hareketlerini nasıl ayırt edebilirim?"
+      },
+      {
+        "id": "S105",
+        "text": "Bebek hareketini ne zaman düzenli takip etmeyi konuşmalıyım?"
+      },
+      {
+        "id": "S106",
+        "text": "Rahim ağzı uzunluğu neden ölçülür?"
+      },
+      {
+        "id": "S107",
+        "text": "Plasentanın aşağı yerleşimli olduğu söylendi, hangi takipleri sormalıyım?"
+      },
+      {
+        "id": "S108",
+        "text": "İkinci trimesterde karın yan tarafım kalkarken batıyor, bunu nasıl anlatmalıyım?"
+      },
+      {
+        "id": "S109",
+        "text": "Gebelikte bel ağrısı günlük işlerimi etkiliyorsa kime başvurabilirim?"
+      },
+      {
+        "id": "S110",
+        "text": "Gece bacak kramplarım başladığında hangi bilgileri not etmeliyim?"
+      },
+      {
+        "id": "S111",
+        "text": "Gebelikte elde uyuşma neden değerlendirilir?"
+      },
+      {
+        "id": "S112",
+        "text": "Varis şikâyetim için muayenede neleri sormalıyım?"
+      },
+      {
+        "id": "S113",
+        "text": "Gebelikte basur şikâyetim varsa hangi polikliniğe danışabilirim?"
+      },
+      {
+        "id": "S114",
+        "text": "İkinci trimesterde reflü için ilk hangi seçenekler konuşulur?"
+      },
+      {
+        "id": "S115",
+        "text": "Gebelikte burun tıkanıklığı için reçetesiz bir ürün almadan kime danışayım?"
+      },
+      {
+        "id": "S116",
+        "text": "Diş etlerim kanıyor, diş hekimine gebeliğim dışında ne söylemeliyim?"
+      },
+      {
+        "id": "S117",
+        "text": "Cildimde lekeler oluştu, kullanılabilecek ürünleri kime sorayım?"
+      },
+      {
+        "id": "S118",
+        "text": "Akne tedavimi gebeliğe uygunluk açısından nasıl gözden geçirebilirim?"
+      },
+      {
+        "id": "S119",
+        "text": "Karnımda kaşıntı başladı, ne zaman değerlendirilmelidir?"
+      },
+      {
+        "id": "S120",
+        "text": "Avuç içim ve ayak tabanım kaşınıyor, hangi birimi aramalıyım?"
+      },
+      {
+        "id": "S121",
+        "text": "Şeker yükleme testi niçin istenir?"
+      },
+      {
+        "id": "S122",
+        "text": "Şeker taramasına giderken aç olup olmam gerektiğini nereden öğrenirim?"
+      },
+      {
+        "id": "S123",
+        "text": "Gebelik şekeri tanısı sonrası beslenme eğitimini kim verir?"
+      },
+      {
+        "id": "S124",
+        "text": "Evde şeker ölçümü istenirse sonuçları nasıl kaydederim?"
+      },
+      {
+        "id": "S125",
+        "text": "Evde tansiyon ölçümlerimi hangi ayrıntılarla paylaşmalıyım?"
+      },
+      {
+        "id": "S126",
+        "text": "Yoğun ve geçmeyen baş ağrısıyla birlikte görmem bulanıklaştı, nereye başvurmalıyım?"
+      },
+      {
+        "id": "S127",
+        "text": "Ellerim aniden şişti, bunu kime bildirmeliyim?"
+      },
+      {
+        "id": "S128",
+        "text": "Gebelikte kilo alımını kendi durumuma göre kimle değerlendirmeliyim?"
+      },
+      {
+        "id": "S129",
+        "text": "İkiz gebelikte kontrol aralığı nasıl belirlenir?"
+      },
+      {
+        "id": "S130",
+        "text": "İş gününde çok uzun süre ayakta kalıyorum, kiminle konuşabilirim?"
+      },
+      {
+        "id": "S131",
+        "text": "Gebelikte yüzmeye başlamadan önce ne sormalıyım?"
+      },
+      {
+        "id": "S132",
+        "text": "Egzersiz sırasında ağrı veya baş dönmesi olursa kime ulaşmalıyım?"
+      },
+      {
+        "id": "S133",
+        "text": "Gebelikte fizyoterapi desteği hangi durumlarda gündeme gelir?"
+      },
+      {
+        "id": "S134",
+        "text": "Uzun araç yolculuğunda kemeri nasıl yerleştirmeliyim?"
+      },
+      {
+        "id": "S135",
+        "text": "Uçuş için gebelik raporunu kimden isteyebilirim?"
+      },
+      {
+        "id": "S136",
+        "text": "Gebelikte iş seyahatinde acil sağlık hizmetini nasıl planlarız?"
+      },
+      {
+        "id": "S137",
+        "text": "Gebelikte aşılama planını nereden öğrenebilirim?"
+      },
+      {
+        "id": "S138",
+        "text": "Bebeğin büyümesi ultrasonda hangi ölçümlerle takip edilir?"
+      },
+      {
+        "id": "S139",
+        "text": "Ultrasonda tek bir ölçüm küçük çıkarsa sonraki görüşmede ne sormalıyım?"
+      },
+      {
+        "id": "S140",
+        "text": "İkinci trimester taraması ile tanısal testler arasındaki fark nedir?"
+      },
+      {
+        "id": "S141",
+        "text": "Amniyosentez önerildiyse riskleri ve alternatifleri kim açıklayabilir?"
+      },
+      {
+        "id": "S142",
+        "text": "Gebe okuluna ikinci trimesterde başlamak mümkün mü?"
+      },
+      {
+        "id": "S143",
+        "text": "Doğum planını konuşmak için ne zaman randevu almalıyım?"
+      },
+      {
+        "id": "S144",
+        "text": "Bebek odası hazırlığında havalandırmayı nasıl planlayabiliriz?"
+      },
+      {
+        "id": "S145",
+        "text": "Gebelikte uyku pozisyonu rahatsız ediyorsa kime danışabilirim?"
+      },
+      {
+        "id": "S146",
+        "text": "Vajinal akıntının rengi ve kokusu değişince nasıl başvurmalıyım?"
+      },
+      {
+        "id": "S147",
+        "text": "Bebeğin cinsiyetini öğrenmek istemiyorsak ultrason öncesi nasıl belirtiriz?"
+      },
+      {
+        "id": "S148",
+        "text": "İş yükü ve ev hazırlıklarını eşimle nasıl paylaşabiliriz?"
+      },
+      {
+        "id": "S149",
+        "text": "Kontrollerde tercüman veya refakatçi isteyebilir miyim?"
+      },
+      {
+        "id": "S150",
+        "text": "Bebeğin doğumdan sonraki takip hekimini ne zaman araştırmalıyız?"
+      }
+    ]
+  },
+  {
+    "title": "Gebelik üçüncü trimester",
+    "questions": [
+      {
+        "id": "S151",
+        "text": "Bebeğin baş aşağı olup olmadığı nasıl anlaşılır?"
+      },
+      {
+        "id": "S152",
+        "text": "Makat gelişte hangi doğum seçeneklerini konuşabiliriz?"
+      },
+      {
+        "id": "S153",
+        "text": "Bebeğin pozisyonunu dışarıdan çevirme işlemi nedir?"
+      },
+      {
+        "id": "S154",
+        "text": "NST nedir ve neden istenir?"
+      },
+      {
+        "id": "S155",
+        "text": "NST sırasında bebeğin hareket etmemesi durumunda ne olur?"
+      },
+      {
+        "id": "S156",
+        "text": "Son haftalarda büyüme takibi hangi durumlarda sıklaşır?"
+      },
+      {
+        "id": "S157",
+        "text": "Amniyon sıvısı ölçümü hakkında doktoruma ne sormalıyım?"
+      },
+      {
+        "id": "S158",
+        "text": "Bebek bugün alıştığımdan az hareket ediyor, nereye ulaşmalıyım?"
+      },
+      {
+        "id": "S159",
+        "text": "Son haftalarda kasık ve kalça baskısını doktora nasıl anlatayım?"
+      },
+      {
+        "id": "S160",
+        "text": "Yalancı kasılma ile doğum kasılması arasındaki farklar nelerdir?"
+      },
+      {
+        "id": "S161",
+        "text": "Düzenli kasılmalar erken haftada başladı, kimi aramalıyım?"
+      },
+      {
+        "id": "S162",
+        "text": "Su sızıntısı ile idrar kaçırmayı ayırt edemiyorum, nereye başvurmalıyım?"
+      },
+      {
+        "id": "S163",
+        "text": "Rengi değişik sıvı gelirse sağlık ekibine hangi bilgileri vermeliyim?"
+      },
+      {
+        "id": "S164",
+        "text": "Gebeliğin son ayında kanamam oldu, nereye başvurmalıyım?"
+      },
+      {
+        "id": "S165",
+        "text": "El ve yüz şişmesi ile baş ağrısı bir araya gelirse nereye başvurmalıyım?"
+      },
+      {
+        "id": "S166",
+        "text": "Nefes darlığım dinlenirken de sürüyorsa bunu kime bildirmeliyim?"
+      },
+      {
+        "id": "S167",
+        "text": "Gece reflü yüzünden uyuyamıyorum, hangi değerlendirmeleri sormalıyım?"
+      },
+      {
+        "id": "S168",
+        "text": "Son haftalarda idrar kaçırıyorum, pelvik taban desteğini kimden alabilirim?"
+      },
+      {
+        "id": "S169",
+        "text": "Gebeliğin son döneminde meme ucundan sıvı gelmesi ne zaman değerlendirilir?"
+      },
+      {
+        "id": "S170",
+        "text": "Doğum öncesi süt sağma hakkında kiminle konuşmalıyım?"
+      },
+      {
+        "id": "S171",
+        "text": "Doğum çantasına anne için neler koyabiliriz?"
+      },
+      {
+        "id": "S172",
+        "text": "Bebeğin hastane çıkış çantasında neler olmalı?"
+      },
+      {
+        "id": "S173",
+        "text": "Hastane kaydında hangi belgeler istenebilir?"
+      },
+      {
+        "id": "S174",
+        "text": "Doğuma giderken önce hastaneyi aramamız gerekir mi?"
+      },
+      {
+        "id": "S175",
+        "text": "Kasılmaları telefonda hangi bilgilerle aktarmalıyım?"
+      },
+      {
+        "id": "S176",
+        "text": "Tahmini doğum tarihi geçtiğinde takip nasıl planlanır?"
+      },
+      {
+        "id": "S177",
+        "text": "Doğumun başlatılması hangi durumlarda konuşulur?"
+      },
+      {
+        "id": "S178",
+        "text": "Planlı sezaryen tarihi neye göre belirlenir?"
+      },
+      {
+        "id": "S179",
+        "text": "Daha önce sezaryen oldum, bu doğum için hangi seçenekleri konuşabilirim?"
+      },
+      {
+        "id": "S180",
+        "text": "Doğum planında ağrı yönetimi tercihlerimi nasıl kaydedebilirim?"
+      },
+      {
+        "id": "S181",
+        "text": "İlk saatlerde ten tene teması doğum planında isteyebilir miyiz?"
+      },
+      {
+        "id": "S182",
+        "text": "Partnerimin doğuma katılım koşullarını nereden öğrenebilirim?"
+      },
+      {
+        "id": "S183",
+        "text": "Doğum katını veya ebe polikliniğini önceden ziyaret edebilir miyiz?"
+      },
+      {
+        "id": "S184",
+        "text": "Evden hastaneye gece ulaşım için nasıl bir plan yapabiliriz?"
+      },
+      {
+        "id": "S185",
+        "text": "Evdeki büyük çocuk için doğum günü bakımını nasıl planlayalım?"
+      },
+      {
+        "id": "S186",
+        "text": "Hastaneden eve dönerken oto koltuğunu önceden nasıl hazırlamalıyız?"
+      },
+      {
+        "id": "S187",
+        "text": "Anne ve bebek için ziyaretçi kurallarını aileye nasıl iletebiliriz?"
+      },
+      {
+        "id": "S188",
+        "text": "Erken doğum riski söylenirse ekibe hangi soruları sormalıyız?"
+      },
+      {
+        "id": "S189",
+        "text": "Yenidoğan yoğun bakım olasılığını hastaneye önceden sormalı mıyız?"
+      },
+      {
+        "id": "S190",
+        "text": "İkizler için doğum ve hastaneden çıkış planı nasıl farklılaşabilir?"
+      },
+      {
+        "id": "S191",
+        "text": "Evde doğuma yakın hangi telefonları el altında bulunduralım?"
+      },
+      {
+        "id": "S192",
+        "text": "Doğum sırasında mahremiyet tercihlerimi nasıl iletebilirim?"
+      },
+      {
+        "id": "S193",
+        "text": "İşitme engelliyim, doğum günü iletişim desteğini nasıl ayarlayabilirim?"
+      },
+      {
+        "id": "S194",
+        "text": "Farklı bir doğum hekimi nöbetçiyse planımı nasıl paylaşırım?"
+      },
+      {
+        "id": "S195",
+        "text": "Partnerim başka şehirdeyse alternatif refakatçi seçebilir miyim?"
+      },
+      {
+        "id": "S196",
+        "text": "Evde ilk hafta için yemek ve alışverişi nasıl paylaştıralım?"
+      },
+      {
+        "id": "S197",
+        "text": "Bebek kıyafetlerini kullanmadan önce hazırlamak için nelere bakmalıyız?"
+      },
+      {
+        "id": "S198",
+        "text": "Son aylarda doğum korkusu artıyorsa ebe desteğine nasıl erişirim?"
+      },
+      {
+        "id": "S199",
+        "text": "Doğumdan sonra sağım pompasına ihtiyaç olup olmadığını ne zaman değerlendirmeliyiz?"
+      },
+      {
+        "id": "S200",
+        "text": "Doğum sonrası randevuları doğumdan önce planlayabilir miyiz?"
+      }
+    ]
+  },
+  {
+    "title": "Doğum ve hastane",
+    "questions": [
+      {
+        "id": "S201",
+        "text": "Hastaneye ulaştığımızda ilk değerlendirme nasıl ilerler?"
+      },
+      {
+        "id": "S202",
+        "text": "Doğum odasına kabul edilirken yanımızda ne bulunduralım?"
+      },
+      {
+        "id": "S203",
+        "text": "Rahim ağzı açıklığının ölçülmesi ne anlama geliyor?"
+      },
+      {
+        "id": "S204",
+        "text": "Kasılmaları izleyen cihaz neyi kaydediyor?"
+      },
+      {
+        "id": "S205",
+        "text": "Doğumun evreleri nelerdir?"
+      },
+      {
+        "id": "S206",
+        "text": "Doğum sırasında hareket etmek mümkün mü?"
+      },
+      {
+        "id": "S207",
+        "text": "Doğumda farklı pozisyonları denemeyi nasıl isteyebilirim?"
+      },
+      {
+        "id": "S208",
+        "text": "Epidural için ne zaman görüşme yapılır?"
+      },
+      {
+        "id": "S209",
+        "text": "Epidural dışındaki ağrı yönetimi seçeneklerini kime sorabilirim?"
+      },
+      {
+        "id": "S210",
+        "text": "Doğum sırasında yemek ve su konusunda hastane politikasını nereden öğrenirim?"
+      },
+      {
+        "id": "S211",
+        "text": "Doğumda partnerim ne tür destek verebilir?"
+      },
+      {
+        "id": "S212",
+        "text": "Ebe değiştiğinde daha önce konuştuğumuz tercihleri nasıl aktarabiliriz?"
+      },
+      {
+        "id": "S213",
+        "text": "Su kesesinin hastanede açılması ne zaman gündeme gelir?"
+      },
+      {
+        "id": "S214",
+        "text": "Suni sancı önerildiğinde hangi soruları sormalıyım?"
+      },
+      {
+        "id": "S215",
+        "text": "Bebeğin kalp atışlarıyla ilgili ek değerlendirme gerektiğinde ne yapılıyor?"
+      },
+      {
+        "id": "S216",
+        "text": "Vakumla doğum hangi durumlarda konuşulur?"
+      },
+      {
+        "id": "S217",
+        "text": "Epizyotomi hakkında doğumdan önce hangi soruları sorabilirim?"
+      },
+      {
+        "id": "S218",
+        "text": "Doğum şekli acilen değişirse partnerim nerede bekler?"
+      },
+      {
+        "id": "S219",
+        "text": "Sezaryende spinal anestezi ile genel anestezi arasındaki fark nedir?"
+      },
+      {
+        "id": "S220",
+        "text": "Sezaryen sonrası ilk kez ne zaman ayağa kalkacağımı kim belirler?"
+      },
+      {
+        "id": "S221",
+        "text": "Operasyon sırasında eşimin yanında olma koşullarını kime sormalıyız?"
+      },
+      {
+        "id": "S222",
+        "text": "Doğumdan hemen sonra bebeğin hangi ilk değerlendirmeleri yapılır?"
+      },
+      {
+        "id": "S223",
+        "text": "Apgar puanı neyi anlatır?"
+      },
+      {
+        "id": "S224",
+        "text": "Bebeğin ten tene teması hangi koşullarda mümkün olur?"
+      },
+      {
+        "id": "S225",
+        "text": "İlk emzirme konusunda hastanede kim yardımcı olur?"
+      },
+      {
+        "id": "S226",
+        "text": "Bebek anne yanında kalamazsa partner bebeği görebilir mi?"
+      },
+      {
+        "id": "S227",
+        "text": "Göbek kordonunun ne zaman kesileceğini doğum öncesi konuşabilir miyiz?"
+      },
+      {
+        "id": "S228",
+        "text": "Kordon kanı bağışıyla özel saklama arasındaki farkı nereden öğrenebilirim?"
+      },
+      {
+        "id": "S229",
+        "text": "Plasentanın doğumu ne anlama geliyor?"
+      },
+      {
+        "id": "S230",
+        "text": "Doğum sonrası ilk saatlerde annede neler izlenir?"
+      },
+      {
+        "id": "S231",
+        "text": "Doğumda dikiş olduysa bakım bilgilerini nereden alacağım?"
+      },
+      {
+        "id": "S232",
+        "text": "Sezaryen kesi bakımı taburcu olurken kime sorulur?"
+      },
+      {
+        "id": "S233",
+        "text": "Bebeğin doğum kilosu ne zaman kaydedilir?"
+      },
+      {
+        "id": "S234",
+        "text": "Yenidoğan işitme taraması hastanede yapılmazsa randevu nereden alınır?"
+      },
+      {
+        "id": "S235",
+        "text": "Topuk kanı alındıktan sonra sonuç hakkında kimi aramalıyız?"
+      },
+      {
+        "id": "S236",
+        "text": "Bebeğin hastanede uygulanan bakım ve işlemlerini nereden görebiliriz?"
+      },
+      {
+        "id": "S237",
+        "text": "Bebek sarılık açısından taburculukta nasıl değerlendirilir?"
+      },
+      {
+        "id": "S238",
+        "text": "Prematüre bebeğin taburculuk koşullarını kim açıklar?"
+      },
+      {
+        "id": "S239",
+        "text": "Yenidoğan yoğun bakımında aileye bilgi nasıl iletilir?"
+      },
+      {
+        "id": "S240",
+        "text": "Anne ve bebek için ayrı taburculuk zamanları olabilir mi?"
+      },
+      {
+        "id": "S241",
+        "text": "Emzirme dışında beslenme gerekirse karar süreci nasıl ilerler?"
+      },
+      {
+        "id": "S242",
+        "text": "Taburculuk özetinde hangi bilgileri kontrol etmeliyiz?"
+      },
+      {
+        "id": "S243",
+        "text": "Doğum raporuna nereden ulaşabilirim?"
+      },
+      {
+        "id": "S244",
+        "text": "Doğumdan sonra bebeği aile hekimine nasıl kaydettiririz?"
+      },
+      {
+        "id": "S245",
+        "text": "Bebeğin hastaneden eve gelişinde oto koltuğu kontrolünü kim yapabilir?"
+      },
+      {
+        "id": "S246",
+        "text": "Taburculukta ağrı tedavisi ve ilaç listesi ayrı ayrı anlatılır mı?"
+      },
+      {
+        "id": "S247",
+        "text": "Doğumumla ilgili beklenmedik bir durum yaşadım, ekiple sonradan görüşebilir miyim?"
+      },
+      {
+        "id": "S248",
+        "text": "Partnerim doğum sırasında zorlandıysa destek için kime başvurabilir?"
+      },
+      {
+        "id": "S249",
+        "text": "Hastanede tercüman çağırmak için önceden kime haber vermeliyiz?"
+      },
+      {
+        "id": "S250",
+        "text": "Taburcu olduktan sonra ilk gece bir sorun çıkarsa hastanede hangi hattı aramalıyız?"
+      }
+    ]
+  },
+  {
+    "title": "Lohusalık ve ebeveyn iyilik hâli",
+    "questions": [
+      {
+        "id": "S251",
+        "text": "Doğum sonrası ilk kontrolüm ne zaman ve nerede yapılır?"
+      },
+      {
+        "id": "S252",
+        "text": "Lohusalık kontrolüne bebeğimle birlikte gidebilir miyim?"
+      },
+      {
+        "id": "S253",
+        "text": "Doğum sonrası kanamamın değişimini nasıl takip etmeliyim?"
+      },
+      {
+        "id": "S254",
+        "text": "Kanamam aniden artarsa nereye başvurmalıyım?"
+      },
+      {
+        "id": "S255",
+        "text": "Lohusalıkta şiddetli baş ağrısı ve görme değişikliği olursa kimi aramalıyım?"
+      },
+      {
+        "id": "S256",
+        "text": "Doğumdan sonra göğüs ağrısı ve nefes darlığı başlarsa ne yapmalıyım?"
+      },
+      {
+        "id": "S257",
+        "text": "Doğumdan sonra tek bacağım şişti ve ağrıyor, kimden yardım isteyeyim?"
+      },
+      {
+        "id": "S258",
+        "text": "Doğum sonrası ateş ve kötü kokulu akıntı olursa nereye başvurulur?"
+      },
+      {
+        "id": "S259",
+        "text": "Sezaryen kesi yerinde kızarıklık fark edersem kime haber vereyim?"
+      },
+      {
+        "id": "S260",
+        "text": "Dikiş ağrısı oturmamı engelliyorsa hangi birime ulaşayım?"
+      },
+      {
+        "id": "S261",
+        "text": "Lohusalıkta tuvalete çıkmakta zorlanıyorum, kime danışmalıyım?"
+      },
+      {
+        "id": "S262",
+        "text": "Doğumdan sonra idrar tutamama ne zaman değerlendirilir?"
+      },
+      {
+        "id": "S263",
+        "text": "Doğumdan sonra idrar yapamıyorsam hangi birimi aramalıyım?"
+      },
+      {
+        "id": "S264",
+        "text": "Sezaryenden sonra merdiven kullanmayı ne zaman konuşmalıyım?"
+      },
+      {
+        "id": "S265",
+        "text": "Doğumdan sonra araç kullanmaya ne zaman dönebileceğimi kim belirler?"
+      },
+      {
+        "id": "S266",
+        "text": "Vajinal doğumdan sonra spor yapmaya dönüş nasıl planlanır?"
+      },
+      {
+        "id": "S267",
+        "text": "Pelvik taban fizyoterapistine hangi şikâyetler için başvurabilirim?"
+      },
+      {
+        "id": "S268",
+        "text": "Karın kası ayrılması olup olmadığını kim değerlendirebilir?"
+      },
+      {
+        "id": "S269",
+        "text": "Lohusalıkta hangi durumlarda evde olduğumdan daha erken kontrole çağrılabilirim?"
+      },
+      {
+        "id": "S270",
+        "text": "Doğum sonrası kansızlık takip randevusunda neyi sormalıyım?"
+      },
+      {
+        "id": "S271",
+        "text": "Emzirirken kullandığım ağrı kesicinin uygunluğunu nasıl teyit ederim?"
+      },
+      {
+        "id": "S272",
+        "text": "Doğum sonrası takviyelerimi ne zaman gözden geçirmeliyim?"
+      },
+      {
+        "id": "S273",
+        "text": "Lohusalıkta gece terlemelerini kime bildirmeliyim?"
+      },
+      {
+        "id": "S274",
+        "text": "Doğum sonrası saç dökülmesi hangi durumlarda değerlendirilir?"
+      },
+      {
+        "id": "S275",
+        "text": "Tercih ettiğim doğum kontrol yöntemini lohusalıkta ne zaman konuşmalıyım?"
+      },
+      {
+        "id": "S276",
+        "text": "İlk adetim gelmeden yeniden gebelik oluşabilir mi?"
+      },
+      {
+        "id": "S277",
+        "text": "Doğum sonrası cinsel ilişkiye dönüşte ağrı varsa kime danışmalıyım?"
+      },
+      {
+        "id": "S278",
+        "text": "Doğumdan sonra iştahsızlık yaşıyorum, desteği kimden alabilirim?"
+      },
+      {
+        "id": "S279",
+        "text": "İlk günlerde sık ağlamak ile doğum sonrası depresyon arasındaki fark nasıl değerlendirilir?"
+      },
+      {
+        "id": "S280",
+        "text": "Bebeğim uyurken bile kaygıdan uyuyamıyorum, yardım için kime başvurabilirim?"
+      },
+      {
+        "id": "S281",
+        "text": "Bebeğe bağlanmakta zorlandığımı sağlık çalışanına nasıl anlatabilirim?"
+      },
+      {
+        "id": "S282",
+        "text": "Doğumla ilgili istenmeyen anılar tekrar ediyorsa nereden destek alabilirim?"
+      },
+      {
+        "id": "S283",
+        "text": "Kendime veya bebeğime zarar vermekten korkuyorum, hemen kime ulaşmalıyım?"
+      },
+      {
+        "id": "S284",
+        "text": "Lohusalıkta gerçek dışı şeyler duyuyorum, yanımdaki kişi nasıl yardım isteyebilir?"
+      },
+      {
+        "id": "S285",
+        "text": "Partnerim doğumdan sonra içine kapandı, onun için hangi destek yolları var?"
+      },
+      {
+        "id": "S286",
+        "text": "Yenidoğan bakımı yüzünden eşimle tartışıyoruz, görevleri nasıl paylaşalım?"
+      },
+      {
+        "id": "S287",
+        "text": "Gece vardiyalarını emzirme düzenine göre nasıl paylaşabiliriz?"
+      },
+      {
+        "id": "S288",
+        "text": "Yardım teklif eden yakınlardan hangi somut işleri isteyebiliriz?"
+      },
+      {
+        "id": "S289",
+        "text": "Ziyaretçi yoğunluğu beni bunaltıyor, sınırları nasıl ifade edelim?"
+      },
+      {
+        "id": "S290",
+        "text": "Evde tek başına lohusalık geçiriyorum, yardım ağını nasıl kurabilirim?"
+      },
+      {
+        "id": "S291",
+        "text": "İlk haftalarda yemek hazırlığını kolaylaştırmak için nasıl plan yapabiliriz?"
+      },
+      {
+        "id": "S292",
+        "text": "Büyük kardeşe anne hastaneden döndüğünde nasıl zaman ayıralım?"
+      },
+      {
+        "id": "S293",
+        "text": "İkizlerle evde dinlenme zamanını nasıl organize edebiliriz?"
+      },
+      {
+        "id": "S294",
+        "text": "Erken doğumdan sonra ebeveyn destek gruplarına nereden ulaşılır?"
+      },
+      {
+        "id": "S295",
+        "text": "Bebeğim hastanedeyken doğum sonrası kontrollerimi nasıl organize edeyim?"
+      },
+      {
+        "id": "S296",
+        "text": "İşe dönüşte emzirme ve sağım için iş yerimle ne konuşmalıyım?"
+      },
+      {
+        "id": "S297",
+        "text": "Evdeki bakım görevlisine hangi önemli telefonları bırakmalıyım?"
+      },
+      {
+        "id": "S298",
+        "text": "Doğum sonrası ruh sağlığı randevusuna partnerim katılabilir mi?"
+      },
+      {
+        "id": "S299",
+        "text": "Yalnız ebeveyn olarak sağlık ziyaretlerine refakat desteği nereden bulunur?"
+      },
+      {
+        "id": "S300",
+        "text": "Doğum sonrası takiplerimi aksattım, yeniden nereden başlamalıyım?"
+      }
+    ]
+  },
+  {
+    "title": "Yenidoğan ve ilk ay",
+    "questions": [
+      {
+        "id": "S301",
+        "text": "Yenidoğanımı ilk çocuk hekimi kontrolüne ne zaman götürmeliyim?"
+      },
+      {
+        "id": "S302",
+        "text": "İlk ay kilo takibini nerede yaptırabilirim?"
+      },
+      {
+        "id": "S303",
+        "text": "Bebeğim doğum kilosuna dönmediyse hekimime hangi bilgileri vermeliyim?"
+      },
+      {
+        "id": "S304",
+        "text": "Yenidoğanımın bez sayısındaki azalmayı nasıl tarif etmeliyim?"
+      },
+      {
+        "id": "S305",
+        "text": "İlk günlerde dışkı renginin değişmesi ne zaman değerlendirilir?"
+      },
+      {
+        "id": "S306",
+        "text": "Bebeğimin cildi sararıyor, kime danışmalıyım?"
+      },
+      {
+        "id": "S307",
+        "text": "Sarılık kontrolünden sonra tekrar test istenirse sonuçları nereden izlerim?"
+      },
+      {
+        "id": "S308",
+        "text": "Yenidoğanımın ateşini ölçtüm, hangi birime başvurmalıyım?"
+      },
+      {
+        "id": "S309",
+        "text": "Yenidoğanım zor nefes alıyor, hemen nereden yardım almalıyım?"
+      },
+      {
+        "id": "S310",
+        "text": "Bebeğimin dudakları morardı, acil yardım için kimi aramalıyım?"
+      },
+      {
+        "id": "S311",
+        "text": "Bebeğim uyandırılamıyor ve beslenmiyor, ne yapmalıyım?"
+      },
+      {
+        "id": "S312",
+        "text": "Yenidoğanım beslenmeden sonra yeşil kusuyor, nereye başvurmalıyım?"
+      },
+      {
+        "id": "S313",
+        "text": "Göbek bağının çevresinde kızarıklık ve koku varsa kimi aramalıyım?"
+      },
+      {
+        "id": "S314",
+        "text": "Göbek bağı kendiliğinden düşmeden nasıl bakım yapılacağını kim gösterebilir?"
+      },
+      {
+        "id": "S315",
+        "text": "Bebeğimin ilk banyosunu ne zaman yapacağımızı kime soralım?"
+      },
+      {
+        "id": "S316",
+        "text": "Yenidoğan banyosu için hangi malzemeleri önceden hazırlayalım?"
+      },
+      {
+        "id": "S317",
+        "text": "Bebeğin baş ve boynunu taşırken nasıl destekleyeceğimizi kim gösterebilir?"
+      },
+      {
+        "id": "S318",
+        "text": "Bez değiştirirken cilt tahrişini sağlık çalışanına nasıl tarif edelim?"
+      },
+      {
+        "id": "S319",
+        "text": "Yenidoğanımın cildindeki soyulma ne zaman değerlendirilir?"
+      },
+      {
+        "id": "S320",
+        "text": "Bebeğimin yüzündeki küçük kabarcıkları ne zaman göstermeliyim?"
+      },
+      {
+        "id": "S321",
+        "text": "Gözde akıntı fark edersem kontrole hangi bilgileri götüreyim?"
+      },
+      {
+        "id": "S322",
+        "text": "Yenidoğan burnu tıkalı gibi ses çıkarıyorsa bunu nasıl değerlendirtirim?"
+      },
+      {
+        "id": "S323",
+        "text": "Tırnaklarını güvenle kısaltmayı kimden öğrenebilirim?"
+      },
+      {
+        "id": "S324",
+        "text": "Bebeğim sürekli hıçkırıyor, hangi ek belirtileri not etmeliyim?"
+      },
+      {
+        "id": "S325",
+        "text": "Yenidoğan çok hapşırıyorsa ne zaman çocuk hekimine danışılır?"
+      },
+      {
+        "id": "S326",
+        "text": "Bebeğimin uyuduğu alanı nasıl hazırlamalıyım?"
+      },
+      {
+        "id": "S327",
+        "text": "Eve büyük aile yatağı dışında uyku alanı sığmıyorsa hangi seçenekler var?"
+      },
+      {
+        "id": "S328",
+        "text": "Kundak için güvenlik koşullarını kime sorabilirim?"
+      },
+      {
+        "id": "S329",
+        "text": "Bebeğin yüzüstü oyununa ne zaman başlayabileceğimizi kimden öğrenelim?"
+      },
+      {
+        "id": "S330",
+        "text": "Bebek sırtüstü yatarken başını hep aynı tarafa çeviriyor, kime danışalım?"
+      },
+      {
+        "id": "S331",
+        "text": "Yenidoğan taşıyıcısını kullanmadan önce uygunluğu nasıl kontrol edelim?"
+      },
+      {
+        "id": "S332",
+        "text": "Bebeğin üzerinin fazla sıcak olup olmadığını nasıl anlayabiliriz?"
+      },
+      {
+        "id": "S333",
+        "text": "Yenidoğanı ilk kez dışarı çıkarırken neyi önceden planlayalım?"
+      },
+      {
+        "id": "S334",
+        "text": "Evde hasta biri varsa yenidoğanı ziyaret edenleri nasıl düzenleyelim?"
+      },
+      {
+        "id": "S335",
+        "text": "Yenidoğan ağlamasının ne zaman olağan dışı olduğunu kime sorabiliriz?"
+      },
+      {
+        "id": "S336",
+        "text": "Uzun süre ağlayan bebeği sakinleştirmekte zorlanırsam nasıl yardım çağırırım?"
+      },
+      {
+        "id": "S337",
+        "text": "Bebeğimin kısa uyku aralıklarını nasıl takip edebilirim?"
+      },
+      {
+        "id": "S338",
+        "text": "Gece bebeği beslenmek için uyandırmalı mıyım, bunu kim belirler?"
+      },
+      {
+        "id": "S339",
+        "text": "Yenidoğan beslenme günlüğünde hangi bilgiler işe yarar?"
+      },
+      {
+        "id": "S340",
+        "text": "Bebeğin memeyi kavramasını değerlendirmek için nereye başvurabilirim?"
+      },
+      {
+        "id": "S341",
+        "text": "Emzirme sırasında şiddetli ağrı oluyorsa kime danışayım?"
+      },
+      {
+        "id": "S342",
+        "text": "Bebeğin süt alımını duyduğum yutkunmadan nasıl anlayabileceğimi kim gösterebilir?"
+      },
+      {
+        "id": "S343",
+        "text": "Süt sağma pompasının başlık boyunu seçmekte kim yardımcı olur?"
+      },
+      {
+        "id": "S344",
+        "text": "Sağdığım sütü etiketlerken hangi bilgileri yazmalıyım?"
+      },
+      {
+        "id": "S345",
+        "text": "Biberon gerekiyorsa bebeğin temposuna uygun beslemeyi kim gösterebilir?"
+      },
+      {
+        "id": "S346",
+        "text": "Mama hazırlarken ürün üzerindeki talimatla ilgili kimi aramalıyım?"
+      },
+      {
+        "id": "S347",
+        "text": "Yenidoğan ağız içinde beyazlık olduğunda kime başvurulur?"
+      },
+      {
+        "id": "S348",
+        "text": "Prematüre bebeğin düzeltilmiş yaşını nasıl öğrenirim?"
+      },
+      {
+        "id": "S349",
+        "text": "İki topuk kanı örneği istenirse ikincisinin ne zaman alınacağını kim söyler?"
+      },
+      {
+        "id": "S350",
+        "text": "Yenidoğan işitme taramasının tekrar istenmesi ne anlama gelir?"
+      }
+    ]
+  },
+  {
+    "title": "1–5 ay",
+    "questions": [
+      {
+        "id": "S351",
+        "text": "İki aylık kontrol randevusuna hangi kayıtları götürelim?"
+      },
+      {
+        "id": "S352",
+        "text": "Randevu kaçtıysa aşı planını nereden güncelleyebiliriz?"
+      },
+      {
+        "id": "S353",
+        "text": "Aşıdan sonra beklenen etkileri sağlık ekibine nasıl soralım?"
+      },
+      {
+        "id": "S354",
+        "text": "Aşı sonrası ciddi bir tepki olursa kime ulaşmalıyım?"
+      },
+      {
+        "id": "S355",
+        "text": "Bebek büyüme eğrisindeki çizgileri nasıl okuyacağımı kim açıklar?"
+      },
+      {
+        "id": "S356",
+        "text": "Bebeğim emzirirken sık sık memeyi bırakıyor, hangi bilgileri not edeyim?"
+      },
+      {
+        "id": "S357",
+        "text": "Sütümün azaldığını düşünüyorum, değerlendirmeye nereden başlayabilirim?"
+      },
+      {
+        "id": "S358",
+        "text": "İşe döndüğüm günlerde emzirme ve sağım düzenini nasıl planlayayım?"
+      },
+      {
+        "id": "S359",
+        "text": "Bakıcıya sağılmış süt verirken hangi bilgi notunu bırakabilirim?"
+      },
+      {
+        "id": "S360",
+        "text": "Donmuş anne sütünün çözündürülmesini kime sorabilirim?"
+      },
+      {
+        "id": "S361",
+        "text": "Pompa parçalarının temizlik talimatını nerede bulurum?"
+      },
+      {
+        "id": "S362",
+        "text": "Anne sütü ve mama birlikte kullanılıyorsa günlük kaydı nasıl tutalım?"
+      },
+      {
+        "id": "S363",
+        "text": "Bebeğim biberonu kabul etmiyor, bu konuda kim yardımcı olabilir?"
+      },
+      {
+        "id": "S364",
+        "text": "Mama markasını değiştirmeden önce hangi belirti ve bilgileri paylaşalım?"
+      },
+      {
+        "id": "S365",
+        "text": "Beslenme sonrası az miktarda çıkarma ile kusmayı nasıl tarif edelim?"
+      },
+      {
+        "id": "S366",
+        "text": "Bebeğimin dışkısında kan gördüm, nereye başvurmalıyım?"
+      },
+      {
+        "id": "S367",
+        "text": "Bebeğim art arda birkaç öğünde beslenmeyi reddetti, kimi aramalıyım?"
+      },
+      {
+        "id": "S368",
+        "text": "İki aylık bebeğimde ateş varsa hangi birime ulaşayım?"
+      },
+      {
+        "id": "S369",
+        "text": "Ağlarken sesi eskisinden çok farklıysa bunu nasıl değerlendirtirim?"
+      },
+      {
+        "id": "S370",
+        "text": "Bebeğin ağlama saatlerini kaydetmek görüşmede işe yarar mı?"
+      },
+      {
+        "id": "S371",
+        "text": "Bebeğim emzik almıyor, emzik kullanmak zorunlu mu?"
+      },
+      {
+        "id": "S372",
+        "text": "Emzik ve biberon parçalarının yıprandığını nasıl kontrol ederim?"
+      },
+      {
+        "id": "S373",
+        "text": "Bebeğim yüzüstü oyunu sevmiyor, yaşına uygun uyarlamaları kime sorayım?"
+      },
+      {
+        "id": "S374",
+        "text": "Başını tutmadığını düşünüyorsam hangi kontrolde dile getirmeliyim?"
+      },
+      {
+        "id": "S375",
+        "text": "Başının bir yanı düzleşiyor gibi görünüyor, kim değerlendirebilir?"
+      },
+      {
+        "id": "S376",
+        "text": "Bebeğim sesime dönmüyor, işitme takibine nasıl başvururum?"
+      },
+      {
+        "id": "S377",
+        "text": "Bebeğim göz teması kurmuyorsa hangi gözlemleri not etmeliyim?"
+      },
+      {
+        "id": "S378",
+        "text": "Bebeğim bir kolunu diğerinden daha az kullanıyor, kime bildirmeliyim?"
+      },
+      {
+        "id": "S379",
+        "text": "Sosyal gülümseme gözlemimi çocuk hekimine nasıl anlatabilirim?"
+      },
+      {
+        "id": "S380",
+        "text": "Dört aylık bebeğimle karşılıklı ses çıkarma oyunu nasıl oynanır?"
+      },
+      {
+        "id": "S381",
+        "text": "Hangi kitaplar küçük bebeğin ilgisini çekebilir?"
+      },
+      {
+        "id": "S382",
+        "text": "Bebeğimin oyuncağı kavramasına nasıl güvenli fırsat verebilirim?"
+      },
+      {
+        "id": "S383",
+        "text": "Bebeğe gösterdiğimiz oyuncakların küçük parçalarını nasıl kontrol edebiliriz?"
+      },
+      {
+        "id": "S384",
+        "text": "Dönmeye başlayan bebeğin uyku alanında neleri gözden geçirelim?"
+      },
+      {
+        "id": "S385",
+        "text": "Bebeğim beşikte hep yüzünü çevirdiğinde endişelenmeli miyim?"
+      },
+      {
+        "id": "S386",
+        "text": "Bebeğim gündüz sadece kucakta uyuyor, hangi bilgileri takip edeyim?"
+      },
+      {
+        "id": "S387",
+        "text": "Uyku öncesi rutini eşim de uygulayabilsin diye nasıl düzenleyelim?"
+      },
+      {
+        "id": "S388",
+        "text": "Bebeğin gece gündüz düzenini gözlemek için nasıl not tutabiliriz?"
+      },
+      {
+        "id": "S389",
+        "text": "Bakım molasını paylaşırken bebeğin alışkanlıklarını nasıl aktarayım?"
+      },
+      {
+        "id": "S390",
+        "text": "Bebeğimin kulak arkasındaki tahrişi ne zaman kontrol ettirmeliyim?"
+      },
+      {
+        "id": "S391",
+        "text": "Bebeğimin ense ve koltuk altı cildinde kızarıklık var, kime danışalım?"
+      },
+      {
+        "id": "S392",
+        "text": "Konak için ürün kullanmadan önce ne sormalıyım?"
+      },
+      {
+        "id": "S393",
+        "text": "Ailede egzama varsa bebeğin cilt değişikliklerini nasıl takip edelim?"
+      },
+      {
+        "id": "S394",
+        "text": "Ailede gıda alerjisi var, ek beslenme öncesi kime danışmalıyız?"
+      },
+      {
+        "id": "S395",
+        "text": "Ek beslenmeye hazır olup olmadığını hangi kontrolde konuşmalıyız?"
+      },
+      {
+        "id": "S396",
+        "text": "Erken çıkıyor gibi görünen dişlerle ilgili hangi birime danışılır?"
+      },
+      {
+        "id": "S397",
+        "text": "Arabada bebek koltuğunun açı göstergesini nereden kontrol ederim?"
+      },
+      {
+        "id": "S398",
+        "text": "Uzun yol boyunca bebeğin bakım molalarını nasıl planlayalım?"
+      },
+      {
+        "id": "S399",
+        "text": "Bakıcının işe başlamasından önce geçiş günlerini nasıl organize ederiz?"
+      },
+      {
+        "id": "S400",
+        "text": "Bebeğin gün içindeki davranışı değiştiğinde bakım verenler nasıl not paylaşsın?"
+      }
+    ]
+  },
+  {
+    "title": "6–11 ay",
+    "questions": [
+      {
+        "id": "S401",
+        "text": "Ek beslenmeye başlarken ilk görüşmede hangi soruları soralım?"
+      },
+      {
+        "id": "S402",
+        "text": "İlk haftalarda yemeğin dokusunu neye göre konuşmalıyız?"
+      },
+      {
+        "id": "S403",
+        "text": "Bebek kaşığı tutmak istiyorsa yemeği nasıl organize edebiliriz?"
+      },
+      {
+        "id": "S404",
+        "text": "Parmak gıdaya geçiş için bebeğin hangi becerilerini gözlemleyelim?"
+      },
+      {
+        "id": "S405",
+        "text": "Yeni bir gıdaya tepkiyi fark edersek neyi kaydedelim?"
+      },
+      {
+        "id": "S406",
+        "text": "Yemek sonrası nefes alma güçlüğü olursa nereye başvurmalıyız?"
+      },
+      {
+        "id": "S407",
+        "text": "Öğürme ile boğulma arasındaki farkı güvenilir şekilde nereden öğrenebilirim?"
+      },
+      {
+        "id": "S408",
+        "text": "Bebek ilk yardım eğitimini nereden alabiliriz?"
+      },
+      {
+        "id": "S409",
+        "text": "Bebek ek gıdayı reddedince zorlamadan nasıl tekrar sunabiliriz?"
+      },
+      {
+        "id": "S410",
+        "text": "Öğünlerde su vermeyi hangi yaş ve koşulda konuşmalıyız?"
+      },
+      {
+        "id": "S411",
+        "text": "Bebeğimi aile sofrasına alırken hangi yemekleri ayrıca ayırmalıyım?"
+      },
+      {
+        "id": "S412",
+        "text": "Bakıcıya yeni verilen yiyecekleri nasıl bildirelim?"
+      },
+      {
+        "id": "S413",
+        "text": "Ek beslenme başlarken emzirme düzenini kiminle değerlendirebilirim?"
+      },
+      {
+        "id": "S414",
+        "text": "Demir içeren besinleri planlamak için nereden destek alabilirim?"
+      },
+      {
+        "id": "S415",
+        "text": "Ailede vejetaryen besleniyoruz, bebek için diyetisyen desteğini nasıl buluruz?"
+      },
+      {
+        "id": "S416",
+        "text": "Ev dışında hazır bebek gıdası seçerken etiket üzerinde neye bakmalıyım?"
+      },
+      {
+        "id": "S417",
+        "text": "Bebeğin kapla su içmeyi denemesini ne zaman konuşabiliriz?"
+      },
+      {
+        "id": "S418",
+        "text": "Öğün sırasında oturuş güvenliğini nasıl kontrol edelim?"
+      },
+      {
+        "id": "S419",
+        "text": "Bebeğimin dışkısı ek beslenmeden sonra sertleşirse kime danışayım?"
+      },
+      {
+        "id": "S420",
+        "text": "Tekrarlayan kusma ile ishal olduğunda hangi ayrıntıları kaydetmeliyim?"
+      },
+      {
+        "id": "S421",
+        "text": "İlk diş çıkınca diş bakımına nasıl hazırlanırım?"
+      },
+      {
+        "id": "S422",
+        "text": "Bebeğim diş çıkarıyor olabilir, ateşini de ayrıca değerlendirmeli miyim?"
+      },
+      {
+        "id": "S423",
+        "text": "Çocuk diş hekimiyle ilk randevuyu ne zaman planlayalım?"
+      },
+      {
+        "id": "S424",
+        "text": "Bebeğim emeklemiyor ama poposuyla ilerliyor, ne zaman konuşmalıyım?"
+      },
+      {
+        "id": "S425",
+        "text": "Desteksiz oturma becerisini doktoruma nasıl anlatabilirim?"
+      },
+      {
+        "id": "S426",
+        "text": "Bebeğim ayağa kalkmak için koltuklara tutunuyor, evi nasıl düzenleyelim?"
+      },
+      {
+        "id": "S427",
+        "text": "Yürüteç yerine hangi oyun olanaklarını değerlendirebiliriz?"
+      },
+      {
+        "id": "S428",
+        "text": "Merdiven kapısını nerelere yerleştireceğimizi nasıl belirleyelim?"
+      },
+      {
+        "id": "S429",
+        "text": "Mobilyaların devrilme riskini evde nasıl gözden geçirelim?"
+      },
+      {
+        "id": "S430",
+        "text": "Oyuncak düğme pili kaybolduysa ilk kimi aramalıyım?"
+      },
+      {
+        "id": "S431",
+        "text": "Bebeğin deterjana temas ettiğini düşünürsem nereden yardım almalıyım?"
+      },
+      {
+        "id": "S432",
+        "text": "Bebek yataktan düştüyse sağlık ekibine hangi bilgileri vermeliyim?"
+      },
+      {
+        "id": "S433",
+        "text": "Bakıcıdan ayrılırken ağlayan bebeğin geçişini nasıl kolaylaştırabiliriz?"
+      },
+      {
+        "id": "S434",
+        "text": "Bebeğim beni görmeyince ağlıyor, bu davranışı nasıl yorumlamalıyım?"
+      },
+      {
+        "id": "S435",
+        "text": "Gece emmesini azaltmayı düşünüyorsam kime danışayım?"
+      },
+      {
+        "id": "S436",
+        "text": "Bebek hareketlenince uyku düzeni değişirse kaydı nasıl tutalım?"
+      },
+      {
+        "id": "S437",
+        "text": "Bebeğimin ismine tepki verip vermediğini nasıl gözlemleyebilirim?"
+      },
+      {
+        "id": "S438",
+        "text": "Bebeğim ses taklidi yapmıyorsa kime danışalım?"
+      },
+      {
+        "id": "S439",
+        "text": "İki dil konuşulan evde bebeğimizle hangi dilde iletişim kuralım?"
+      },
+      {
+        "id": "S440",
+        "text": "Bebeğimle ce-ee oyununu nasıl çeşitlendirebilirim?"
+      },
+      {
+        "id": "S441",
+        "text": "Bebeğimin elindeki oyuncağı diğer eline aktarmasını hangi oyunla gözlemleyelim?"
+      },
+      {
+        "id": "S442",
+        "text": "Bebek nesneleri sürekli ağzına alıyorsa oyun köşesini nasıl düzenleyelim?"
+      },
+      {
+        "id": "S443",
+        "text": "Resimli kitap okurken bebeğin sayfaları çekmesi normal bir etkileşim mi?"
+      },
+      {
+        "id": "S444",
+        "text": "Ailece ekranlı görüntülü görüşme yaparken bebeği nasıl dâhil edebiliriz?"
+      },
+      {
+        "id": "S445",
+        "text": "Seyahatte bebek öğünlerini ve saklama koşullarını nasıl planlayalım?"
+      },
+      {
+        "id": "S446",
+        "text": "Deniz veya havuz gezisinde bebek için gözetimi nasıl paylaşalım?"
+      },
+      {
+        "id": "S447",
+        "text": "Bebeğim oyuncaklara değil mutfak eşyalarına ilgi duyuyor, güvenli seçenekler neler?"
+      },
+      {
+        "id": "S448",
+        "text": "Büyüme takibinde bir önceki ölçümle büyük fark varsa kime soralım?"
+      },
+      {
+        "id": "S449",
+        "text": "Bir yaş kontrolü öncesi hangi gelişim gözlemlerini not edelim?"
+      },
+      {
+        "id": "S450",
+        "text": "Bir yaş doğum gününde misafirlerin getirdiği yiyecekleri nasıl planlayalım?"
+      }
+    ]
+  },
+  {
+    "title": "12–23 ay",
+    "questions": [
+      {
+        "id": "S451",
+        "text": "Çocuğum bir yaşını geçti ama yürümüyor, ne zaman değerlendirelim?"
+      },
+      {
+        "id": "S452",
+        "text": "Yürürken sürekli tek tarafa düşüyorsa kime danışalım?"
+      },
+      {
+        "id": "S453",
+        "text": "İlk ayakkabıyı seçerken hangi kullanım koşullarına bakalım?"
+      },
+      {
+        "id": "S454",
+        "text": "Ayak ucunda yürüme alışkanlığını nasıl kaydedelim?"
+      },
+      {
+        "id": "S455",
+        "text": "Çocuğum önceden söylediği bir kelimeyi artık söylemiyor, kime danışalım?"
+      },
+      {
+        "id": "S456",
+        "text": "İşaret ederek istemiyor, bunu hangi kontrolde anlatmalıyım?"
+      },
+      {
+        "id": "S457",
+        "text": "Sözcük saymak yerine iletişimi hangi örneklerle gözlemleyebilirim?"
+      },
+      {
+        "id": "S458",
+        "text": "Çocuğuma iki dilde kitap okumayı nasıl sürdürebilirim?"
+      },
+      {
+        "id": "S459",
+        "text": "Yemek ve banyo sırasında konuşma fırsatlarını nasıl artırabiliriz?"
+      },
+      {
+        "id": "S460",
+        "text": "Çocuğum sesleri taklit ediyor ama kelime söylemiyor, gözlemlerimi kime ileteyim?"
+      },
+      {
+        "id": "S461",
+        "text": "Çocuğum akranlarıyla yan yana oynuyor ama birlikte oynamıyor, nasıl destekleyelim?"
+      },
+      {
+        "id": "S462",
+        "text": "Oyuncakları kutuya koyup çıkarma oyununu nasıl geliştirebiliriz?"
+      },
+      {
+        "id": "S463",
+        "text": "Çocuğum oyuncakları sürekli yere atıyor, güvenli sınırı nasıl koyabiliriz?"
+      },
+      {
+        "id": "S464",
+        "text": "Yemek sırasında kaşık fırlatırsa nasıl tepki verelim?"
+      },
+      {
+        "id": "S465",
+        "text": "Kendi yemeğini yemek istiyor, dağınıklığı azaltmak için ne hazırlayabiliriz?"
+      },
+      {
+        "id": "S466",
+        "text": "Çocuğum eskiden yediği sebzeleri artık istemiyor, ne deneyebiliriz?"
+      },
+      {
+        "id": "S467",
+        "text": "Öğün boyunca masada dolaşmak istiyor, rutini nasıl kuralım?"
+      },
+      {
+        "id": "S468",
+        "text": "Gece beslenmesi hakkında diş hekimine ne sormalıyım?"
+      },
+      {
+        "id": "S469",
+        "text": "Biberondan bardağa geçişi bakım verenlerle nasıl koordine edelim?"
+      },
+      {
+        "id": "S470",
+        "text": "Bebeğim yeni kıvamlarda sık öksürüyor, kime danışalım?"
+      },
+      {
+        "id": "S471",
+        "text": "Kilo alımı yavaşladıysa beslenme kaydında ne olmalı?"
+      },
+      {
+        "id": "S472",
+        "text": "Çocuğum çok az su içiyorsa neyi izleyip paylaşalım?"
+      },
+      {
+        "id": "S473",
+        "text": "Dışarıda yiyecek paylaşırken alerji bilgisini aileye nasıl aktaralım?"
+      },
+      {
+        "id": "S474",
+        "text": "Çocuğum yerde bulduğu nesneleri ağzına atıyor, evde hangi alanları gözden geçirelim?"
+      },
+      {
+        "id": "S475",
+        "text": "Evde ilaçları saklamak için ebeveyn ve büyükanneyle nasıl anlaşalım?"
+      },
+      {
+        "id": "S476",
+        "text": "Balkon ve pencere güvenliğinde nereleri kontrol edelim?"
+      },
+      {
+        "id": "S477",
+        "text": "Bir yaşındaki çocuğun otomobil koltuğunun uygunluğunu nereden teyit edebilirim?"
+      },
+      {
+        "id": "S478",
+        "text": "Çocuğum evcil hayvanın mama kabına uzanıyor, alanı nasıl ayırabiliriz?"
+      },
+      {
+        "id": "S479",
+        "text": "Çocuğum yemek sandalyesinden tırmanıyor, neyi kontrol etmeliyim?"
+      },
+      {
+        "id": "S480",
+        "text": "Tek gündüz uykusuna geçişe hazır olduğunu nasıl gözlemleyelim?"
+      },
+      {
+        "id": "S481",
+        "text": "Gece uyanınca evde herkes farklı tepki veriyor, ortak rutin nasıl kurulur?"
+      },
+      {
+        "id": "S482",
+        "text": "Çocuğum yalnızca arabada uyuyor, uyku günlüğünde neyi belirtmeliyim?"
+      },
+      {
+        "id": "S483",
+        "text": "Kreş uykusu eve uyum sağlamıyorsa bakıcıyla ne konuşalım?"
+      },
+      {
+        "id": "S484",
+        "text": "Kreşe ilk kez bırakırken veda rutinini nasıl oluşturabiliriz?"
+      },
+      {
+        "id": "S485",
+        "text": "Çocuğum kreşte yemek yemiyorsa öğretmeninden hangi bilgileri isteyeyim?"
+      },
+      {
+        "id": "S486",
+        "text": "Ayrılık kaygısı olduğu günlerde bakım süresini nasıl planlayalım?"
+      },
+      {
+        "id": "S487",
+        "text": "Çocuğum ısırmaya başladı, olayı öğretmene nasıl aktaralım?"
+      },
+      {
+        "id": "S488",
+        "text": "Her şeye hayır dediğinde iki seçenek vermek nasıl uygulanır?"
+      },
+      {
+        "id": "S489",
+        "text": "Öfkelendiğinde başını yere vuruyorsa ne zaman yardım istemeliyiz?"
+      },
+      {
+        "id": "S490",
+        "text": "Çocuğum vurduğunda sınır koyarken hangi ifadeleri kullanabiliriz?"
+      },
+      {
+        "id": "S491",
+        "text": "Bez değiştirmeye direnen hareketli çocuğa nasıl hazırlık yapalım?"
+      },
+      {
+        "id": "S492",
+        "text": "Diş fırçalatmak istemediğinde rutini nasıl daha öngörülebilir yapabiliriz?"
+      },
+      {
+        "id": "S493",
+        "text": "Hastayken ne zaman kreşe dönebileceğini kime soralım?"
+      },
+      {
+        "id": "S494",
+        "text": "Çocuğum sürekli kulak çekiştiriyorsa hangi belirtileri not etmeliyim?"
+      },
+      {
+        "id": "S495",
+        "text": "Evde yapılan görme ve işitme gözlemlerimi ne zaman sağlık çalışanıyla paylaşayım?"
+      },
+      {
+        "id": "S496",
+        "text": "Bir yaş sonrası kontrol tarihlerini aile hekiminden nasıl öğrenebiliriz?"
+      },
+      {
+        "id": "S497",
+        "text": "Çocuğum altı ıslandığında haber vermeye başladı, tuvalet için hazırlık sayılır mı?"
+      },
+      {
+        "id": "S498",
+        "text": "Yeni kardeş gelmeden önce küçük çocuğumuzun rutinini nasıl hazırlayabiliriz?"
+      },
+      {
+        "id": "S499",
+        "text": "Evde görüntülü aramalar ve diğer ekran zamanını nasıl ayırabiliriz?"
+      },
+      {
+        "id": "S500",
+        "text": "Çocuğum oyuncak seçerken tüm etkinlikler için yetişkin bekliyor, bağımsız oyuna nasıl fırsat açalım?"
+      }
+    ]
+  },
+  {
+    "title": "24–47 ay ve 4 yaş izlemi",
+    "questions": [
+      {
+        "id": "S501",
+        "text": "İki yaşındaki çocuğum iki kelimeyi birleştirmiyor, kime danışmalıyım?"
+      },
+      {
+        "id": "S502",
+        "text": "Üç yaşında konuşması aile dışındakilerce anlaşılmıyorsa hangi değerlendirme yapılabilir?"
+      },
+      {
+        "id": "S503",
+        "text": "Dört yaşındaki çocuğum yaşadığı bir olayı anlatamıyorsa neyi gözlemleyelim?"
+      },
+      {
+        "id": "S504",
+        "text": "Çocuğum heyecanlandığında kelimeleri tekrar ediyor, ne zaman dil uzmanına danışalım?"
+      },
+      {
+        "id": "S505",
+        "text": "Birden çok dil konuşan çocuğun kelimelerini nasıl birlikte değerlendirebiliriz?"
+      },
+      {
+        "id": "S506",
+        "text": "Çocuğum kısa talimatları duymuyor gibi, işitme randevusuna neyi not edeyim?"
+      },
+      {
+        "id": "S507",
+        "text": "Çocuğum daha önceki oyun becerilerini kaybediyor gibi, kime haber vermeliyim?"
+      },
+      {
+        "id": "S508",
+        "text": "Sürekli aynı oyunu oynamak isteyen çocuğa yeni seçenekleri nasıl tanıtalım?"
+      },
+      {
+        "id": "S509",
+        "text": "Üç yaşındaki çocuğum hayali oyun kurmuyor, öğretmene ne sorabilirim?"
+      },
+      {
+        "id": "S510",
+        "text": "Dört yaşta oyun arkadaşına katılmakta zorlandığında nasıl destek olalım?"
+      },
+      {
+        "id": "S511",
+        "text": "Akran grubunda oyuncağı paylaşmak istemeyen çocuğa ne diyebiliriz?"
+      },
+      {
+        "id": "S512",
+        "text": "Sıra beklemeyi evde hangi oyunla deneyebiliriz?"
+      },
+      {
+        "id": "S513",
+        "text": "Çocuğum kaybedince oyunu bozuyor, kuralları nasıl basitleştirebiliriz?"
+      },
+      {
+        "id": "S514",
+        "text": "Parktan ayrılma zamanı tartışma çıktığında nasıl geçiş sağlayabiliriz?"
+      },
+      {
+        "id": "S515",
+        "text": "Öfke nöbetlerinin sıklığı ve süresini nasıl not etmeliyiz?"
+      },
+      {
+        "id": "S516",
+        "text": "Kreşte çocuğum başka çocuklara vuruyorsa öğretmenle nasıl ortak plan yapalım?"
+      },
+      {
+        "id": "S517",
+        "text": "Kardeşi doğduğundan beri yeniden bebek gibi davranıyor, nasıl konuşalım?"
+      },
+      {
+        "id": "S518",
+        "text": "Çocuğum karanlıktan korktuğunda uyku rutininde neyi değiştirebiliriz?"
+      },
+      {
+        "id": "S519",
+        "text": "Gece kâbusla uyanmak ile gece terörünü doktora nasıl tarif edebilirim?"
+      },
+      {
+        "id": "S520",
+        "text": "Düzenli horlama ve uykuda nefes duraklaması fark edersem kime başvurayım?"
+      },
+      {
+        "id": "S521",
+        "text": "Dört yaşındaki çocuğum öğleden sonra uyuyunca çok geç yatıyor, rutini nasıl izleyelim?"
+      },
+      {
+        "id": "S522",
+        "text": "Yataktan kalkıp sürekli odaya gelen çocuğa nasıl tutarlı sınır koyabiliriz?"
+      },
+      {
+        "id": "S523",
+        "text": "Ekranı kapatınca öfkelenen çocuğa geçişi nasıl haber verelim?"
+      },
+      {
+        "id": "S524",
+        "text": "Ailece ekran kurallarını büyükanne ve büyükbabaya nasıl anlatalım?"
+      },
+      {
+        "id": "S525",
+        "text": "Çocuğum internette korkutucu bir görüntü gördü, nasıl konuşabiliriz?"
+      },
+      {
+        "id": "S526",
+        "text": "Üç yaşındaki çocuğumun tuvalet eğitimine hazır olduğunu nasıl gözlemleyelim?"
+      },
+      {
+        "id": "S527",
+        "text": "Tuvalet eğitimine kreşle aynı anda başlamak için ne konuşalım?"
+      },
+      {
+        "id": "S528",
+        "text": "Çocuğum kakasını tutuyor, ne zaman sağlık çalışanına danışmalıyım?"
+      },
+      {
+        "id": "S529",
+        "text": "Gündüz kuru kalırken gece altını ıslatıyorsa neyi not edelim?"
+      },
+      {
+        "id": "S530",
+        "text": "Tuvalet eğitimi oturmuşken yeniden kazalar başladı, kime danışalım?"
+      },
+      {
+        "id": "S531",
+        "text": "Tuvalete oturmaktan korkan çocuğa nasıl yardımcı olabiliriz?"
+      },
+      {
+        "id": "S532",
+        "text": "Çocuğum el yıkama adımlarını unutuyor, bunu hangi oyunla öğretebiliriz?"
+      },
+      {
+        "id": "S533",
+        "text": "Dört yaşındaki çocuğumun dişlerini hâlâ ebeveyn olarak fırçalamalı mıyım?"
+      },
+      {
+        "id": "S534",
+        "text": "Diş hekimi korkusuna ilk ziyaret öncesi nasıl hazırlanabiliriz?"
+      },
+      {
+        "id": "S535",
+        "text": "Yemek seçen çocuğumuz için aile öğününü nasıl düzenleyelim?"
+      },
+      {
+        "id": "S536",
+        "text": "Çocuğum bir dokudaki yiyeceklerin hepsini reddediyor, kime danışalım?"
+      },
+      {
+        "id": "S537",
+        "text": "Dört yaş çocuğunda iştahsızlık görüşmesine hangi büyüme bilgilerini götürelim?"
+      },
+      {
+        "id": "S538",
+        "text": "Çocuğum öğün aralarında sürekli atıştırmak istiyor, rutini nasıl planlayalım?"
+      },
+      {
+        "id": "S539",
+        "text": "Kreşteki besin alerjisi planını kimlerle paylaşmalıyız?"
+      },
+      {
+        "id": "S540",
+        "text": "Çocuğuma yabancı birinden yiyecek almamayı korkutmadan nasıl anlatırım?"
+      },
+      {
+        "id": "S541",
+        "text": "Kendi bedenine dair sınırları dört yaşında nasıl konuşabiliriz?"
+      },
+      {
+        "id": "S542",
+        "text": "Yolda el tutma kuralını çocuğa nasıl alıştırabiliriz?"
+      },
+      {
+        "id": "S543",
+        "text": "Bisiklet veya scooter seçerken hangi koruyucu ekipmanı değerlendirelim?"
+      },
+      {
+        "id": "S544",
+        "text": "Su kenarında yetişkin gözetimini aile içinde nasıl organize edelim?"
+      },
+      {
+        "id": "S545",
+        "text": "Çocuğum kaybolursa ne yapacağını yaşına uygun nasıl konuşuruz?"
+      },
+      {
+        "id": "S546",
+        "text": "Kalem tutma ve makas kullanma için hangi güvenli oyunları deneyebiliriz?"
+      },
+      {
+        "id": "S547",
+        "text": "Çocuğum kıyafetini kendi giymek istiyor ama çabuk vazgeçiyor, nasıl destekleyelim?"
+      },
+      {
+        "id": "S548",
+        "text": "Kreş değişikliği öncesinde yeni ortamı çocuğa nasıl tanıtabiliriz?"
+      },
+      {
+        "id": "S549",
+        "text": "Dört yaş izlem randevusuna öğretmenin gözlemlerini götürmeli miyiz?"
+      },
+      {
+        "id": "S550",
+        "text": "Çocuğumun bir beceride zorlandığını fark ettiğimde aile hekimiyle görüşmeye nasıl hazırlanayım?"
+      }
+    ]
+  }
+]

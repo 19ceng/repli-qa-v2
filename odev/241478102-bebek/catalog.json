@@ -140,5 +140,17 @@
       "Sarılık kontrolünden sonra tekrar test istenirse sonuçları nereden izlerim"
     ],
     "audio_url": "./media/S307.wav"
+  },
+  {
+    "clip_id": "S282",
+    "source_url": "https://www.sabp.nhs.uk/our-services/addressing-fear-loss-and-trauma-afloat/birth-trauma",
+    "start_s": 0,
+    "end_s": 11.26,
+    "title": "Doğumla ilgili istenmeyen anılar tekrar ediyorsa nereden destek alabilirim?",
+    "transcript": "Doğumu yeniden yaşıyor gibi hissettiğiniz anları, kâbusları veya kaçındığınız durumları aile hekiminize ya da doğum yaptığınız ekibe anlatın. Doğum travması konusunda deneyimli ruh sağlığı desteğine yönlendirme isteyin.",
+    "tags": [
+      "Doğumla ilgili istenmeyen anılar tekrar ediyorsa nereden destek alabilirim"
+    ],
+    "audio_url": "./media/S282.wav"
   }
 ]

@@ -7,16 +7,18 @@
 main { width: min(92%, 43rem); margin: 7vh auto } section { background: #f1eee3; padding: 1.5rem; border-radius: 1.5rem }
 h1 { line-height: 1.15; margin-top: 0 } button, input, select { font: inherit; border: 1px solid #718369; border-radius: .7rem; padding: .6rem .85rem }
 button { background: #cfdbc2; color: inherit; cursor: pointer } input, select, audio { width: 100%; margin: .35rem 0 .75rem }
-a { color: #28543a } canvas { display: block; width: min(100%, 20rem); margin: auto } [hidden] { display: none }
+a { color: #28543a } canvas { display: block; width: min(100%, 26rem); height: auto; aspect-ratio: 43 / 28; margin: auto } [hidden] { display: none }
 </style></head>
 <body><main>
 <p>Bebek · Ebeveyn rehberi</p>
 <section id="question"><h1>Aklında ne var?</h1>
 <form><label for="query">Sorunu yaz</label><input id="query" maxlength="500" placeholder="Gebelik, doğum veya çocuk bakımı"><button>Yanıtı bul</button></form>
-<label for="examples">Katalogdan bir soru seç</label><select id="examples"><option value="">Soru seç</option></select>
+<label for="bank-search">Soru rehberinde ara</label><input id="bank-search" type="search" placeholder="Örneğin emzirme">
+<label for="examples">Soru rehberinden seç</label><select id="examples"><option value="">Soru seç</option></select>
+<p id="bank-count" role="status"></p>
 <p id="error" role="status"></p></section>
-<section id="thinking" hidden><h1>Yanıt aranıyor</h1><canvas width="400" height="340" aria-label="Bekleme animasyonu"></canvas></section>
-<section id="answer" hidden><h1 id="title" tabindex="-1"></h1><p id="playback" role="status"></p>
+<section id="thinking" hidden><h1>Yanıt aranıyor</h1><canvas id="thinking-doctor" width="430" height="280" role="img" aria-label="Yanıt arayan doktor animasyonu"></canvas></section>
+<section id="answer" hidden><h1 id="title" tabindex="-1"></h1><canvas id="answer-doctor" width="430" height="280" role="img" aria-label="Yanıtı seslendiren doktor animasyonu"></canvas><p id="playback" role="status"></p>
 <audio controls preload="auto"></audio><p><a id="source" rel="noopener noreferrer" target="_blank">Orijinal kaynağı aç</a></p>
 <p id="decision"></p><details><summary>Metni görüntüle</summary><p id="transcript"></p></details>
 <button id="back" type="button">Yeni soru sor</button></section>

@@ -23,7 +23,7 @@ createServer(async (req, res) => {
     }
   }
   const file = path === '/' ? '/index.html' : path;
-  if (!/^\/(?:index\.html|catalog\.json|README\.md|src\/(?:app|doctor|router)\.mjs|media\/(?:S\d{3}|FALLBACK)\.wav)$/.test(file)) {
+  if (!/^\/(?:index\.html|catalog\.json|questions\.json|README\.md|src\/(?:app|doctor|router)\.mjs|media\/(?:S\d{3}|FALLBACK)\.wav)$/.test(file)) {
     return res.writeHead(404).end();
   }
   try {

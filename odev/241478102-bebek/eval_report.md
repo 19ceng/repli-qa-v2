@@ -1,7 +1,7 @@
 # Değerlendirme raporu
 
 - Mod: Jev anahtarı olmadan yerel ölçüm
-- Soru: 30. Katalog kaydı: 12.
+- Soru: 30. Katalog kaydı: 13.
 - Eksik beklenen kayıtlar: S035, S149, S348, S398, S420, S415, S519, S520
 - Top-1: %70.0
 - Geçersiz clip_id: %0.0
@@ -10,7 +10,7 @@
 - keyword: %36.7
 - llm: %0.0
 - fallback: %63.3
-- Ortalama: 1.50 ms. p95: 11 ms.
+- Ortalama: 0.97 ms. p95: 5 ms.
 - Jev çağrıları: 0.
 - Sorgu başına token ve maliyet: Bu çalıştırmada Jev çağrısı gerçekleşmedi. Jev performansı ölçülmedi.
 - Fiyat kaynağı: [TypeSafe Jev Pricing](https://typesafe.ai/pricing).

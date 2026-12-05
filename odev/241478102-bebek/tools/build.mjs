@@ -10,7 +10,7 @@ for (const name of await readdir(source('public/media/'))) {
     await unlink(source('public/media/' + name));
   }
 }
-for (const name of ['index.html', 'catalog.json', 'README.md', 'eval_report.md', 'src/app.mjs', 'src/doctor.mjs', 'src/router.mjs']) {
+for (const name of ['index.html', 'catalog.json', 'questions.json', 'README.md', 'eval_report.md', 'src/app.mjs', 'src/doctor.mjs', 'src/router.mjs']) {
   await copyFile(source(name), source('public/' + name));
 }
 for (const { audio_url } of catalog) {
