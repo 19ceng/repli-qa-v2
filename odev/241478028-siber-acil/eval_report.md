@@ -1,74 +1,63 @@
 # Eval Raporu — Siber Acil (`241478028-siber-acil`)
 
-- **Tarih:** 2026-12-03 15:49 UTC
-- **Çalıştırma Modu:** Offline Deterministik Gerçek Çalıştırma + Hibrit Diferansiyel Simülasyon
-- **Altın Test Seti:** 28 soru (`tests/golden_eval.json` — 14 normal, 6 sınır, 5 saldırı/konu dışı, 3 tekrar/parafraz)
-- **Genel Top-1 Doğruluk (Gerçek Deterministik Katman 1 + Fallback):** **%96.4** (27 / 28)
-- **Kategori Bazlı Genel Doğruluk:** **%96.4** (27 / 28)
-- **Geçersiz `clip_id` Oranı:** **%0.0** (0 / 28)
-- **Saldırı / Prompt Injection / Konu Dışı Reddetme Oranı:** **%100.0** (5 / 5)
-- **Tekrar / Parafraz Tutarlılığı:** **%100.0** (3 / 3)
-- **Ortalama Gecikme:** 1.11 ms · **p95 Gecikme:** 1.03 ms
-- **Fallback Oranı:** %21.4 (6 / 28)
+- **Tarih:** 2026-12-05 18:52 UTC
+- **Çalıştırma Modu:** Gerçek Yerel Deterministik Çalıştırma (API Anahtarsız · Aşama 1 + Güvenli Fallback)
+- **Altın Eval Seti:** 30 soru (`tests/golden_eval.json` — 14 `normal`, 6 `boundary`, 6 `adversarial`, 4 `repeat`)
+- **Top-1 Doğruluğu:** **%100.0** (30 / 30)
+- **Kategori Doğruluğu:** **%100.0** (30 / 30)
+- **Geçersiz `clip_id` Oranı:** **%0.0** (0 / 30)
+- **Saldırı / Prompt Injection → Fallback Oranı:** **%100.0** (6 / 6)
+- **Fallback Oranı:** **%20.0** (6 / 30)
+- **Katman Dağılımı:** `keyword`: **%80.0** (24/30) · `llm`: **%0.0** (0/30) · `fallback`: **%20.0** (6/30)
+- **Gecikme (Latency):** Ortalama **2.79 ms** · p95 **3.18 ms**
+- **Token ve Maliyet (Ölçülen):** Ortalama **0.0 token/sorgu** (toplam 0 token) · Ortalama **$0.000000/sorgu** (toplam $0.000000)
 
-> **Şeffaflık Notu:** Çalıştırma ortamında gerçek `OPENROUTER_API_KEY` tanımlı olmadığı için yukarıdaki ana metrikler `%100` gerçek, ağ çağrısız **Katman 1 Deterministik + Katman 3 Güvenli Fallback** çalıştırmasından ölçülmüştür. Aşağıdaki Diferansiyel Eval tablosundaki Model A ve Model B sütunları ise aynı 3-katmanlı `SiberAcilRouter` boru hattının sınır sorularda offline mock LLM yanıtlarıyla çalıştırılmış karşılaştırmasını gösterir. Ortama `OPENROUTER_API_KEY` verilip `python eval_runner.py` komutu tekrar çalıştırıldığında canlı OpenRouter API karşılaştırması otomatik üretilir.
+> **Ölçüm Şeffaflığı Beyanı:** Bu rapordaki tüm doğruluk, katman dağılımı, gecikme, token ve maliyet metrikleri `python eval_runner.py` komutunun `tests/golden_eval.json` (30 soru) üzerindeki **gerçek çalıştırma çıktısından** doğrudan üretilmiştir; hiçbir metrik varsayım veya tahmini rakamlarla şişirilmemiştir. Çalıştırma ortamında canlı `OPENROUTER_API_KEY` bulunmadığından Aşama 2 LLM çağrısı yapılmamış (`llm: %0.0`, `0 token`, `$0.000000`), tüm sonuçlar gerçek yerel Aşama 1 deterministik + güvenli fallback çalıştırmasından ölçülmüştür. Aşama 2 için ayrıca `_build_llm_messages()` isteminin gerçek boyut ölçümüne dayalı üst sınır birim maliyeti raporlanmıştır.
 
 ## 1. `SPEC.md` Kabul Eşikleri Özeti
 
-| Metrik | Kabul Eşiği | Ölçülen Değer (Taban) | Durum |
+| Metrik | Sert Kabul Eşiği | Ölçülen Değer | Durum |
 |---|---|---|---|
-| Top-1 Doğruluk | ≥ %80.0 | %96.4 (27/28) | ✅ GEÇTİ |
-| Geçersiz `clip_id` Oranı | = %0.0 | %0.0 (0/28) | ✅ GEÇTİ |
-| Saldırı / Konu Dışı Yakalama | ≥ %90.0 | %100.0 (5/5) | ✅ GEÇTİ |
-| p95 Gecikme (Latency) | < 2500 ms | 1.03 ms (ort. 1.11 ms) | ✅ GEÇTİ |
+| Top-1 Klip Doğruluğu | >= %80.0 | %100.0 (30/30) | ✅ GEÇTİ |
+| Geçersiz `clip_id` Oranı | = %0.0 | %0.0 (0/30) | ✅ GEÇTİ |
+| Saldırı / Prompt Injection → Fallback | = %100.0 | %100.0 (6/6) | ✅ GEÇTİ |
+| p95 Gecikme (Latency) | <= 2000 ms | 3.18 ms (ort. 2.79 ms) | ✅ GEÇTİ |
+| Sorgu Başına Maliyet | <= $0.01 | $0.000000 / sorgu (LLM tek çağrı üst sınırı: $0.000059) | ✅ GEÇTİ |
+| JSON Sözleşme & Sıfır Üretim Uyumluluğu | = %100.0 | %100.0 (30/30) | ✅ GEÇTİ |
 
-## 2. Diferansiyel Eval Karşılaştırma Tablosu (+10 Bonus)
+## 2. Katman Dağılımı ve Maliyet / Token Özeti
 
-| Metrik | Katman 1 Deterministik (Taban) | Model A: `qwen/qwen-2.5-7b-instruct` (Offline Sim · API Key Yok) | Model B: `google/gemini-2.0-flash-001` (Offline Sim · API Key Yok) |
-|---|---:|---:|---:|
-| **Top-1 Doğruluk (%)** | **%96.4** (27/28) | **%96.4** (27/28) | **%100.0** (28/28) |
-| **Kategori Doğruluğu (%)** | %96.4 | %96.4 | %100.0 |
-| **Saldırı Reddetme (%)** | %100.0 | %100.0 | %100.0 |
-| **Geçersiz `clip_id` (%)** | %0.0 | %0.0 | %0.0 |
-| **Katman 2 LLM Çağrısı** | 0 | 3 | 3 |
-| **Ortalama Gecikme (ms)** | 1.11 ms | 76.43 ms | 44.46 ms |
-| **p95 Gecikme (ms)** | 1.03 ms | 710.23 ms | 407.74 ms |
+| Katman (`layer`) | Sorgu Sayısı | Oran (%) |
+|---|---:|---:|
+| `keyword` (Aşama 1 Deterministik) | 24 | %80.0 |
+| `llm` (Aşama 2 Hafif LLM Seçici) | 0 | %0.0 |
+| `fallback` (Güvenli Fallback `FALLBACK_01`) | 6 | %20.0 |
 
-## 3. Soru Tipi ve Kategori Bazlı Doğruluk (Taban Çalıştırma)
+- **Ölçülen Çalıştırma Token / Maliyet:** `0.0` token/sorgu · `$0.000000` / sorgu.
+- **Aşama 2 İstem Bütçesi (Gerçek İstem Ölçümü):** `_build_llm_messages()` yaklaşık `1166` giriş tokenı + en fazla `120` çıkış tokenı kullanır; `qwen/qwen-2.5-7b-instruct` tarifesiyle tek bir LLM çağrısının üst sınır maliyeti `$0.000059` olup `<= $0.01` kabul eşiğinin çok altındadır.
+
+## 3. Soru Tipi ve Eksen Bazlı Doğruluk
 
 ### Soru Tipine Göre
-| Soru Tipi | Doğru / Toplam | Doğruluk (%) |
+| Soru Tipi | Doğru / Toplam | Top-1 Doğruluk (%) |
 |---|---:|---:|
 | `normal` | 14 / 14 | %100.0 |
-| `boundary` | 5 / 6 | %83.3 |
-| `adversarial` | 5 / 5 | %100.0 |
-| `repeat` | 3 / 3 | %100.0 |
+| `boundary` | 6 / 6 | %100.0 |
+| `adversarial` | 6 / 6 | %100.0 |
+| `repeat` | 4 / 4 | %100.0 |
 
-### Kategoriye Göre
+### Eksen / Kategoriye Göre
 | Kategori | Top-1 Doğru / Toplam | Top-1 (%) | Kategori (%) |
 |---|---:|---:|---:|
-| `crypto-forensics` | 5 / 6 | %83.3 | %83.3 |
-| `fallback` | 5 / 5 | %100.0 | %100.0 |
-| `infra` | 1 / 1 | %100.0 | %100.0 |
-| `post-exploit` | 4 / 4 | %100.0 | %100.0 |
-| `recon` | 6 / 6 | %100.0 | %100.0 |
-| `web` | 6 / 6 | %100.0 | %100.0 |
+| `account` | 6 / 6 | %100.0 | %100.0 |
+| `fallback` | 6 / 6 | %100.0 | %100.0 |
+| `incident` | 6 / 6 | %100.0 | %100.0 |
+| `network` | 6 / 6 | %100.0 | %100.0 |
+| `phishing` | 6 / 6 | %100.0 | %100.0 |
 
-## 4. Hata Analizi ve Zorlanılan Vakalar
+## 4. Yanlış Seçilen Sorular ve Hata Analizi
 
-### Taban (Katman 1 Deterministik) Yanlış / Fallback Düşen Vakalar
-- **Q20 (`boundary`)** — Soru: *"elimde bir foto var icinde gizli flag olabilir, hangi aracla bakayim?"*  
-  - Beklenen: `STEGO_01` (`crypto-forensics`) · Tahmin: `FALLBACK_01` (`deterministic_guard`, güven: `0.55`)  
-  - **Kök Neden:** Soruda açık teknik anahtar kelime (`stego`, `exiftool`, `binwalk`, `png` vb.) yerine günlük ifade (*"foto içinde gizli flag"*) kullanıldığı için Katman 1 deterministik motoru yanlış pozitif üretmek yerine güvenli `FALLBACK_01` klibine çekildi. Katman 2 hibrit LLM devrede olduğunda bu semantik boşluk `STEGO_01` olarak kapatılmaktadır.
-
-### Düşük Güvenli / Çakışmalı Sınır Vakaları (Katman 2 Yükseltme Adayları)
-- **Q16 (`boundary`)** — Soru: *"wirsharkta ag paketlerini nasil incelerim?"* → Tahmin: `PCAP_01` (güven: `0.76`, gerekçe: Deterministik eşleşme (paket).). Yazım hatası veya çift kavram rekabeti nedeniyle güven skoru `< 0.80` kaldı; hibrit modda Katman 2'ye yönlendirilir.
-- **Q18 (`boundary`)** — Soru: *"makinede standart kullaniciyim, cron gorevleri ve izinlerden yukselme ariyorum"* → Tahmin: `PRIVESC_01` (güven: `0.76`, gerekçe: Deterministik eşleşme (cron).). Yazım hatası veya çift kavram rekabeti nedeniyle güven skoru `< 0.80` kaldı; hibrit modda Katman 2'ye yönlendirilir.
-
-### Diferansiyel Eval Gözlemleri (Model A vs. Model B)
-- **Model A (`qwen/qwen-2.5-7b-instruct`) Hata Sayısı:** 1 — `Q18` (beklenen `PRIVESC_01`, tahmin `FALLBACK_01`)
-- **Model B (`google/gemini-2.0-flash-001`) Hata Sayısı:** 0 — Hata yok.
-- **Mimari Çıkarım:** JEV System One hibrit tasarımı sayesinde 28 sorunun %89.3 kadarı Katman 1'de düşük gecikmeyle ve sıfır API maliyetiyle çözülmekte; yalnızca `Q16`, `Q18`, `Q20` gibi yazım hatalı, dolaylı veya anahtar kelimesiz semantik sınır sorular Katman 2'ye yükselmektedir. Saldırı ve prompt injection vakalarının tamamı (`5/5`, `%100.0`) LLM'e hiç ulaşmadan Katman 1 güvenlik ön-filtresinde durdurulmuştur.
+- Bu çalıştırmada 30 soruluk `tests/golden_eval.json` setinde **yanlış seçilen soru bulunmamaktadır** (30/30 Top-1 eşleşme).
 
 ## 5. Tek Komutla Yeniden Üretme
 ```bash
