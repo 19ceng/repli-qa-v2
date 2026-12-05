@@ -3,7 +3,7 @@
     "clip_id": "FALLBACK",
     "source_url": "./README.md",
     "start_s": 0,
-    "end_s": 10.0,
+    "end_s": 10,
     "title": "Uygun kayıt bulunamadı",
     "transcript": "Cevap havuzunda bu soruyu doğrudan karşılayan bir kayıt bulunamadı. Rehberden başka bir soru seçebilir veya sorunu farklı kelimelerle tekrar yazabilirsin.",
     "tags": [],
@@ -104,17 +104,5 @@
       "doğumdan sonra süt sağım pompasına ihtiyaç"
     ],
     "audio_url": "./media/S199.wav"
-  },
-  {
-    "clip_id": "S216",
-    "source_url": "https://www.nhs.uk/pregnancy/labour-and-birth/forceps-or-vacuum-delivery/",
-    "start_s": 0,
-    "end_s": 12.78,
-    "title": "Vakumla doğum hangi durumlarda konuşulur?",
-    "transcript": "Vajinal doğumun son bölümünde ilerleme yavaşladığında, bebekle ilgili kaygı olduğunda veya ıkınmak mümkün olmadığında ekip vakum desteğini değerlendirebilir. Ekibin neden bu seçeneği önerdiğini açıklamasını isteyin.",
-    "tags": [
-      "vakumla doğum ne zaman düşünülür"
-    ],
-    "audio_url": "./media/S216.wav"
   }
 ]

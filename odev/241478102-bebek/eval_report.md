@@ -1,7 +1,7 @@
 # Değerlendirme raporu
 
 - Mod: Jev anahtarı olmadan yerel ölçüm
-- Soru: 29. Katalog kaydı: 10.
+- Soru: 29. Katalog kaydı: 9.
 - Eksik beklenen kayıtlar: S035, S149, S281, S279, S348, S398, S420, S415, S519, S520
 - Top-1: %65.5
 - Geçersiz clip_id: %0.0
@@ -10,7 +10,7 @@
 - keyword: %31.0
 - llm: %0.0
 - fallback: %69.0
-- Ortalama: 0.24 ms. p95: 1 ms.
+- Ortalama: 0.17 ms. p95: 1 ms.
 - Jev çağrıları: 0.
 - Sorgu başına token ve maliyet: Yerel ölçümde 0 Jev tokenı ve 0 USD API maliyeti.
 
