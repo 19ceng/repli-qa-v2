@@ -1,0 +1,841 @@
+{
+  "version": 2,
+  "note": "Embed-only catalog. Every clip is a segment of an existing public YouTube video; no video file is stored or re-hosted here.",
+  "clips": [
+    {
+      "clip_id": "AF_01",
+      "category": "airflow",
+      "title": "Airflow tasks stuck in queued",
+      "youtube_id": "WZrvPNo2_hs",
+      "start": 4,
+      "end": 60,
+      "url": "https://www.youtube.com/watch?v=WZrvPNo2_hs&t=4s",
+      "channel": "DataEngineers Academy",
+      "video_title": "Apache Airflow Tasks Stuck in Queued State | Causes & Solutions | Data Engineer Interview Question",
+      "video_length_s": 88,
+      "segment_basis": "single-topic 88 s video on tasks stuck in queued state; opening 56 s after the title card",
+      "keywords": {
+        "en": [
+          "queued",
+          "not scheduling",
+          "stuck in queued",
+          "airflow dag",
+          "scheduler",
+          "pool slots",
+          "max_active_runs",
+          "parallelism",
+          "unpause",
+          "paused",
+          "worker"
+        ],
+        "tr": [
+          "kuyrukta",
+          "kuyrukta bekliyor",
+          "kuyrukta kaldı",
+          "zamanlanmıyor",
+          "task başlamıyor",
+          "çalışmaya başlamadı",
+          "scheduler çalışmıyor"
+        ]
+      },
+      "patterns": [
+        "\\bqueued\\b",
+        "not\\s+scheduling",
+        "max_active_runs",
+        "pool\\s+slots?",
+        "scheduler\\s+heartbeat"
+      ]
+    },
+    {
+      "clip_id": "AF_02",
+      "category": "airflow",
+      "title": "Zombie tasks & heartbeat kills",
+      "youtube_id": "54iG3XAcFV4",
+      "start": 5,
+      "end": 60,
+      "url": "https://www.youtube.com/watch?v=54iG3XAcFV4&t=5s",
+      "channel": "DataEngineers Academy",
+      "video_title": "Zombie Tasks in Apache Airflow 🔥 What Are Zombie Tasks & How to Handle Them?",
+      "video_length_s": 95,
+      "segment_basis": "single-topic 95 s video on Airflow zombie tasks; opening 55 s",
+      "keywords": {
+        "en": [
+          "zombie",
+          "heartbeat",
+          "execution_timeout",
+          "task timeout",
+          "sigterm",
+          "sigkill",
+          "airflow task",
+          "pythonoperator",
+          "killed",
+          "retries"
+        ],
+        "tr": [
+          "zombi",
+          "zombi task",
+          "task öldürüldü",
+          "heartbeat kesildi",
+          "zaman aşımına uğradı"
+        ]
+      },
+      "patterns": [
+        "\\bzombie\\b",
+        "execution_timeout",
+        "local_task_job_heartbeat",
+        "detected\\s+as\\s+zombie",
+        "airflow.*(?:timeout|killed)"
+      ]
+    },
+    {
+      "clip_id": "AF_03",
+      "category": "airflow",
+      "title": "DAG import error / broken DAG",
+      "youtube_id": "5QxqqeOxJhI",
+      "start": 47,
+      "end": 107,
+      "url": "https://www.youtube.com/watch?v=5QxqqeOxJhI&t=47s",
+      "channel": "coder2j",
+      "video_title": "5 MUST KNOW Airflow debug tips and tricks | Airflow Tutorial Tips 1",
+      "video_length_s": 935,
+      "segment_basis": "creator chapter '00:47 DAG Import Error'",
+      "keywords": {
+        "en": [
+          "dagbag",
+          "broken dag",
+          "dag import error",
+          "import timeout",
+          "dagbag_import_timeout",
+          "parse error",
+          "top-level",
+          "airflow"
+        ],
+        "tr": [
+          "dag görünmüyor",
+          "dag import hatası",
+          "bozuk dag",
+          "dag yüklenmiyor",
+          "modül bulunamadı"
+        ]
+      },
+      "patterns": [
+        "broken\\s+dag",
+        "dagbag(?:_import_timeout)?",
+        "dag\\s+import\\s+(?:error|timeout)"
+      ]
+    },
+    {
+      "clip_id": "AF_04",
+      "category": "airflow",
+      "title": "DAG re-runs old dates (catchup / backfill)",
+      "youtube_id": "OXOiUeHOQ-0",
+      "start": 126,
+      "end": 180,
+      "url": "https://www.youtube.com/watch?v=OXOiUeHOQ-0&t=126s",
+      "channel": "coder2j",
+      "video_title": "Airflow DAG Catchup and Backfill: Airflow Tutorial P8",
+      "video_length_s": 294,
+      "segment_basis": "creator chapter '02:06 Disable catchup by setting it to False' (ends at next chapter 03:00)",
+      "keywords": {
+        "en": [
+          "catchup",
+          "backfill",
+          "old dates",
+          "historical runs",
+          "start_date in the past",
+          "runs for old dates",
+          "hundreds of runs"
+        ],
+        "tr": [
+          "geçmiş tarihler",
+          "geçmiş aylar",
+          "eski tarihler için",
+          "tekrar tekrar çalışıyor",
+          "geriye dönük çalıştırma"
+        ]
+      },
+      "patterns": [
+        "\\bcatchup\\b",
+        "\\bbackfill",
+        "start_date\\s+in\\s+(?:the\\s+past|20\\d\\d)"
+      ]
+    },
+    {
+      "clip_id": "SPK_01",
+      "category": "spark",
+      "title": "Executor OOM & exit code 137",
+      "youtube_id": "kgBQ_G6HDTw",
+      "start": 22,
+      "end": 78,
+      "url": "https://www.youtube.com/watch?v=kgBQ_G6HDTw&t=22s",
+      "channel": "Amazon Web Services",
+      "video_title": "How do I resolve \"Container killed on request. Exit code is 137\" in Spark on Amazon EMR?",
+      "video_length_s": 243,
+      "segment_basis": "creator chapter '0:22 Increase Driver or Executor Memory' (ends at next chapter 1:18)",
+      "keywords": {
+        "en": [
+          "executor oom",
+          "exit code 137",
+          "outofmemoryerror",
+          "memoryoverhead",
+          "container killed by yarn",
+          "spark",
+          "pyspark",
+          "oom",
+          "heap space",
+          "broadcast"
+        ],
+        "tr": [
+          "bellek yetersiz",
+          "bellek hatası",
+          "hafıza yetmiyor",
+          "belleği doldu",
+          "137 koduyla"
+        ]
+      },
+      "patterns": [
+        "exit\\s*(?:code\\s*)?137",
+        "outofmemory|oom",
+        "exceeding\\s+memory\\s+limits",
+        "memoryoverhead",
+        "java\\.lang\\.outofmemoryerror"
+      ]
+    },
+    {
+      "clip_id": "SPK_02",
+      "category": "spark",
+      "title": "Data skew & straggler tasks",
+      "youtube_id": "9Ss-_y7njKE",
+      "start": 40,
+      "end": 100,
+      "url": "https://www.youtube.com/watch?v=9Ss-_y7njKE&t=40s",
+      "channel": "Afaque Ahmad",
+      "video_title": "Why Data Skew Will Ruin Your Spark Performance",
+      "video_length_s": 756,
+      "segment_basis": "creator chapter '00:40 How to identify a Data Skew?'",
+      "keywords": {
+        "en": [
+          "data skew",
+          "skew",
+          "straggler",
+          "one partition",
+          "last task",
+          "spill",
+          "salting",
+          "aqe",
+          "skewjoin",
+          "skewed key"
+        ],
+        "tr": [
+          "veri çarpıklığı",
+          "çarpık veri",
+          "tek task bitmiyor",
+          "biri saatlerdir çalışıyor",
+          "dengesiz partition"
+        ]
+      },
+      "patterns": [
+        "\\bskew(?:ed|join)?\\b",
+        "\\bstraggler\\b",
+        "\\b\\d+\\s*/\\s*\\d+\\s*tasks\\b",
+        "one\\s+(?:task|partition)\\s+(?:is\\s+)?(?:stuck|huge|slow)"
+      ]
+    },
+    {
+      "clip_id": "SPK_03",
+      "category": "spark",
+      "title": "Small files explosion & compaction",
+      "youtube_id": "wtBU3ZrdVIo",
+      "start": 385,
+      "end": 445,
+      "url": "https://www.youtube.com/watch?v=wtBU3ZrdVIo&t=385s",
+      "channel": "TechBrothersIT",
+      "video_title": "The Small File Problem in Spark (and How to Fix It) | PySpark Performance Tuning #12",
+      "video_length_s": 583,
+      "segment_basis": "creator chapter '6:25 Compaction, and not doing it again'",
+      "keywords": {
+        "en": [
+          "small files",
+          "too many small files",
+          "compaction",
+          "coalesce",
+          "repartition",
+          "shuffle.partitions",
+          "metadata overhead",
+          "thousands of tiny parquet"
+        ],
+        "tr": [
+          "küçük dosya",
+          "binlerce küçük dosya",
+          "dosya sayısı patladı",
+          "küçük parquet"
+        ]
+      },
+      "patterns": [
+        "small\\s+files",
+        "tiny\\s+(?:parquet|orc|json)\\s+files",
+        "shuffle\\.partitions",
+        "\\bcoalesce\\b|\\brepartition\\b"
+      ]
+    },
+    {
+      "clip_id": "SQL_01",
+      "category": "sql_postgres",
+      "title": "Slow query: seq scan vs index (EXPLAIN ANALYZE)",
+      "youtube_id": "aoBvHod1tEs",
+      "start": 140,
+      "end": 200,
+      "url": "https://www.youtube.com/watch?v=aoBvHod1tEs&t=140s",
+      "channel": "Elite Dev News",
+      "video_title": "What is EXPLAIN ANALYZE? Read any Postgres query plan",
+      "video_length_s": 254,
+      "segment_basis": "creator chapters '2:20 Before - Seq Scan' and '2:44 After - Index Scan appears' (ends at 3:20)",
+      "keywords": {
+        "en": [
+          "seq scan",
+          "sequential scan",
+          "full table scan",
+          "explain analyze",
+          "slow query",
+          "missing index",
+          "index",
+          "analyze",
+          "vacuum",
+          "postgres"
+        ],
+        "tr": [
+          "yavaş sorgu",
+          "sorgu çok yavaş",
+          "index kullanmıyor",
+          "indeks kullanmıyor",
+          "tam tablo taraması"
+        ]
+      },
+      "patterns": [
+        "seq\\s+scan",
+        "full\\s+table\\s+scan",
+        "explain\\s+(?:\\([^)]*\\)\\s*)?analyze",
+        "query.*(?:slow|crawling|takes\\s+\\d+\\s*s)"
+      ]
+    },
+    {
+      "clip_id": "SQL_02",
+      "category": "sql_postgres",
+      "title": "Deadlocks: what they are and how Postgres resolves them",
+      "youtube_id": "WxRV_VL0yEw",
+      "start": 5,
+      "end": 50,
+      "url": "https://www.youtube.com/watch?v=WxRV_VL0yEw&t=5s",
+      "channel": "Turtle Code",
+      "video_title": "PostgreSQL Deadlock Explained with Python – Simulating and Fixing Deadlocks",
+      "video_length_s": 250,
+      "segment_basis": "creator chapters '0:05 What Is a Deadlock?' and '0:22 How PostgreSQL Handles Deadlocks' (ends at 0:50)",
+      "keywords": {
+        "en": [
+          "deadlock",
+          "lock",
+          "locks",
+          "accessexclusivelock",
+          "idle in transaction",
+          "blocked",
+          "blocking",
+          "pg_locks",
+          "pg_stat_activity",
+          "lock_timeout"
+        ],
+        "tr": [
+          "kilitlenme",
+          "kilit bekliyor",
+          "tablo kilitlendi",
+          "birbirini kilitliyor"
+        ]
+      },
+      "patterns": [
+        "\\bdeadlock\\b",
+        "accessexclusivelock",
+        "idle\\s+in\\s+transaction",
+        "pg_stat_activity|pg_locks",
+        "waiting\\s+on\\s+.*lock"
+      ]
+    },
+    {
+      "clip_id": "SQL_03",
+      "category": "sql_postgres",
+      "title": "Too many clients: raise max_connections or pool?",
+      "youtube_id": "rdyqF9RW9YE",
+      "start": 266,
+      "end": 317,
+      "url": "https://www.youtube.com/watch?v=rdyqF9RW9YE&t=266s",
+      "channel": "deref",
+      "video_title": "Postgres Ran Out of Connections. 99.9% Were Idle.",
+      "video_length_s": 523,
+      "segment_basis": "creator chapter '4:26 Should you raise max_connections?' (ends at next chapter 5:17)",
+      "keywords": {
+        "en": [
+          "too many clients",
+          "too many clients already",
+          "connection pool",
+          "pool exhausted",
+          "pgbouncer",
+          "max_connections",
+          "remaining connection slots",
+          "leaking connections"
+        ],
+        "tr": [
+          "çok fazla bağlantı",
+          "bağlantı havuzu",
+          "bağlantılar tükendi",
+          "bağlantı limiti",
+          "kendi bağlantısını açıyor"
+        ]
+      },
+      "patterns": [
+        "too\\s+many\\s+clients(?:\\s+already)?",
+        "remaining\\s+connection\\s+slots",
+        "connection\\s+pool\\s+(?:exhausted|full|timeout)",
+        "\\bpgbouncer\\b|\\bmax_connections\\b"
+      ]
+    },
+    {
+      "clip_id": "SQL_04",
+      "category": "sql_postgres",
+      "title": "Table bloat, dead tuples & autovacuum",
+      "youtube_id": "66piHTeHPXY",
+      "start": 12,
+      "end": 63,
+      "url": "https://www.youtube.com/watch?v=66piHTeHPXY&t=12s",
+      "channel": "The Software Mentor",
+      "video_title": "VACUUM, Autovacuum, and Bloat - PostgreSQL for Developers",
+      "video_length_s": 120,
+      "segment_basis": "creator chapters '0:12 Why Dead Tuples Exist' to '0:48 Autovacuum' (ends at 1:03)",
+      "keywords": {
+        "en": [
+          "vacuum",
+          "autovacuum",
+          "bloat",
+          "table bloat",
+          "dead tuples",
+          "live rows",
+          "table keeps growing",
+          "vacuum full"
+        ],
+        "tr": [
+          "tablo şişti",
+          "şişme",
+          "ölü satır",
+          "tablo sürekli büyüyor",
+          "disk doldu tablo"
+        ]
+      },
+      "patterns": [
+        "\\bautovacuum\\b",
+        "\\bbloat",
+        "dead\\s+tuples?"
+      ]
+    },
+    {
+      "clip_id": "CLD_01",
+      "category": "cloud_storage",
+      "title": "S3 403 AccessDenied: bucket & IAM policies",
+      "youtube_id": "xRDpRJ8XwiU",
+      "start": 118,
+      "end": 178,
+      "url": "https://www.youtube.com/watch?v=xRDpRJ8XwiU&t=118s",
+      "channel": "Amazon Web Services",
+      "video_title": "How do I troubleshoot 403 Access Denied errors from Amazon S3?",
+      "video_length_s": 345,
+      "segment_basis": "creator chapter '1:58 Check Bucket and IAM Policies'",
+      "keywords": {
+        "en": [
+          "accessdenied",
+          "access denied",
+          "403",
+          "forbidden",
+          "putobject",
+          "getobject",
+          "iam",
+          "bucket policy",
+          "kms",
+          "permission"
+        ],
+        "tr": [
+          "erişim reddedildi",
+          "yetki hatası",
+          "izin hatası",
+          "erişim izni yok",
+          "403 hatası"
+        ]
+      },
+      "patterns": [
+        "access\\s*denied",
+        "\\b403\\b",
+        "\\bputobject\\b|\\bgetobject\\b|\\blistbucket\\b",
+        "kms:*(?:decrypt|generatedatakey)"
+      ]
+    },
+    {
+      "clip_id": "CLD_02",
+      "category": "cloud_storage",
+      "title": "S3 404 NoSuchKey: object / path not found",
+      "youtube_id": "ydJXoCtNuQY",
+      "start": 37,
+      "end": 97,
+      "url": "https://www.youtube.com/watch?v=ydJXoCtNuQY&t=37s",
+      "channel": "Amazon Web Services",
+      "video_title": "How can I troubleshoot the 404 \"NoSuchKey\" error from Amazon S3?",
+      "video_length_s": 253,
+      "segment_basis": "creator chapter '0:37 Check Object Availability'",
+      "keywords": {
+        "en": [
+          "nosuchkey",
+          "not found",
+          "404",
+          "path does not exist",
+          "partition",
+          "prefix",
+          "trailing slash",
+          "s3a",
+          "gcs",
+          "object"
+        ],
+        "tr": [
+          "dosya bulunamadı",
+          "nesne bulunamadı",
+          "anahtar bulunamadı",
+          "yol yanlış",
+          "partition yolu"
+        ]
+      },
+      "patterns": [
+        "nosuchkey",
+        "path\\s+does\\s+not\\s+exist",
+        "\\b404\\b",
+        "key\\s+does\\s+not\\s+exist"
+      ]
+    },
+    {
+      "clip_id": "CLD_03",
+      "category": "cloud_storage",
+      "title": "S3 503 Slow Down: request-rate throttling",
+      "youtube_id": "6lPhGEM8ccw",
+      "start": 134,
+      "end": 180,
+      "url": "https://www.youtube.com/watch?v=6lPhGEM8ccw&t=134s",
+      "channel": "Amazon Web Services",
+      "video_title": "How do I troubleshoot an HTTP 500 or 503 error from Amazon S3?",
+      "video_length_s": 275,
+      "segment_basis": "creator chapter '2:14 Monitor the number of 5xx status error responses' (ends at next chapter 3:00)",
+      "keywords": {
+        "en": [
+          "slowdown",
+          "slow down",
+          "throttling",
+          "throttled",
+          "request rate",
+          "please reduce your request rate"
+        ],
+        "tr": [
+          "istek limiti",
+          "çok fazla istek",
+          "kısıtlandı",
+          "503 hatası",
+          "yavaşla hatası"
+        ]
+      },
+      "patterns": [
+        "\\b503\\b",
+        "slow\\s?down",
+        "reduce\\s+your\\s+request\\s+rate"
+      ]
+    },
+    {
+      "clip_id": "DQ_01",
+      "category": "data_quality",
+      "title": "Duplicates after rerun: idempotent merge / upsert",
+      "youtube_id": "xTvfcb7PZFg",
+      "start": 367,
+      "end": 427,
+      "url": "https://www.youtube.com/watch?v=xTvfcb7PZFg&t=367s",
+      "channel": "Manjinder Brar",
+      "video_title": "Idempotency — The #1 Concept Every Data Engineer Needs to Know | Essentials of D.E| Video #1",
+      "video_length_s": 864,
+      "segment_basis": "creator chapter '6:07 Pattern 2: Merge / Upsert'",
+      "keywords": {
+        "en": [
+          "duplicate",
+          "duplicates",
+          "doubled",
+          "rerun",
+          "retry",
+          "idempotent",
+          "append",
+          "merge",
+          "upsert",
+          "twice as many rows"
+        ],
+        "tr": [
+          "yinelenen satır",
+          "mükerrer",
+          "çift kayıt",
+          "iki kere var",
+          "ikiye katlandı",
+          "kayıtlar iki kez"
+        ]
+      },
+      "patterns": [
+        "\\bduplicates?\\b",
+        "\\bdoubled\\b",
+        "twice\\s+as\\s+many\\s+rows",
+        "after\\s+(?:i\\s+hit\\s+)?(?:rerun|retry)",
+        "\\bidempoten(?:t|cy)\\b"
+      ]
+    },
+    {
+      "clip_id": "DQ_02",
+      "category": "data_quality",
+      "title": "Schema drift: renamed, retyped and new columns",
+      "youtube_id": "22Nfa877dic",
+      "start": 62,
+      "end": 106,
+      "url": "https://www.youtube.com/watch?v=22Nfa877dic&t=62s",
+      "channel": "Etlworks",
+      "video_title": "Schema drift in Etlworks: wider, renamed, dropped and new columns in one run",
+      "video_length_s": 135,
+      "segment_basis": "creator chapters '1:02 The source changes' to '1:32 The destination after' (ends at 1:46)",
+      "keywords": {
+        "en": [
+          "schema drift",
+          "schema mismatch",
+          "cast error",
+          "type mismatch",
+          "column",
+          "renamed",
+          "parquet",
+          "cannot cast",
+          "incompatible schema",
+          "contract"
+        ],
+        "tr": [
+          "şema değişti",
+          "şema kayması",
+          "kolon adı değişti",
+          "kolon tipini",
+          "tip uyuşmazlığı",
+          "cast hatası"
+        ]
+      },
+      "patterns": [
+        "schema\\s+(?:drift|mismatch|evolution)",
+        "(?:type|cast)\\s+(?:error|mismatch|fail)",
+        "cannot\\s+cast",
+        "incompatible\\s+schema"
+      ]
+    },
+    {
+      "clip_id": "DQ_03",
+      "category": "data_quality",
+      "title": "Null spikes: column, unique & null tests",
+      "youtube_id": "7UQ91Ib7PtU",
+      "start": 159,
+      "end": 219,
+      "url": "https://www.youtube.com/watch?v=7UQ91Ib7PtU&t=159s",
+      "channel": "BI Insights Inc",
+      "video_title": "How to test your Data Pipelines with Great Expectations",
+      "video_length_s": 522,
+      "segment_basis": "creator chapter '2:39 Primary Key Tests; Column Exists, Unique, Null & Data Type'",
+      "keywords": {
+        "en": [
+          "null spike",
+          "all nulls",
+          "missing rows",
+          "zero rows",
+          "empty table",
+          "row count drop",
+          "silent empty",
+          "null rate"
+        ],
+        "tr": [
+          "boş değer",
+          "boş geldi",
+          "null oranı",
+          "satırlar eksik",
+          "veri eksik",
+          "sıfır satır"
+        ]
+      },
+      "patterns": [
+        "null\\s+(?:spike|rate)",
+        "(?:zero|0|missing)\\s+rows",
+        "sudden.*nulls?",
+        "row\\s+count\\s+(?:drop|dropped|zero)"
+      ]
+    },
+    {
+      "clip_id": "ENV_01",
+      "category": "docker_env",
+      "title": "localhost inside a container: connection refused",
+      "youtube_id": "XqoFIT6k0mY",
+      "start": 23,
+      "end": 83,
+      "url": "https://www.youtube.com/watch?v=XqoFIT6k0mY&t=23s",
+      "channel": "SoloAI Stack",
+      "video_title": "n8n ECONNREFUSED localhost in Docker: Fix with host.docker.internal",
+      "video_length_s": 235,
+      "segment_basis": "creator chapter '0:23 Why localhost fails in Docker' (ends at next chapter 1:24)",
+      "keywords": {
+        "en": [
+          "localhost",
+          "127.0.0.1",
+          "connection refused",
+          "docker",
+          "compose",
+          "container",
+          "service name",
+          "network",
+          "5432"
+        ],
+        "tr": [
+          "bağlantı reddedildi",
+          "bağlanamıyor",
+          "konteyner içinden",
+          "container içinden"
+        ]
+      },
+      "patterns": [
+        "(?:localhost|127\\.0\\.0\\.1)(?::\\d+)?",
+        "connection\\s+refused",
+        "host\\.docker\\.internal",
+        "inside\\s+(?:docker|compose|container)"
+      ]
+    },
+    {
+      "clip_id": "ENV_02",
+      "category": "docker_env",
+      "title": "Env vars missing inside the container",
+      "youtube_id": "VUKq7BrUTrw",
+      "start": 5,
+      "end": 60,
+      "url": "https://www.youtube.com/watch?v=VUKq7BrUTrw&t=5s",
+      "channel": "vlogize",
+      "video_title": "How to Properly Pass Environment Variables from Docker-Compose to Python Containers",
+      "video_length_s": 119,
+      "segment_basis": "single-topic 119 s video on passing environment variables from docker-compose to Python; opening 55 s",
+      "keywords": {
+        "en": [
+          "keyerror",
+          "missing env",
+          "environment variable",
+          "modulenotfounderror",
+          "version conflict",
+          "works locally",
+          "venv",
+          "pip",
+          "requirements",
+          "dockerfile"
+        ],
+        "tr": [
+          "ortam değişkeni",
+          "env değişkeni",
+          "paket sürüm çakışması",
+          "bağımlılık çakışması",
+          "sürüm uyuşmazlığı"
+        ]
+      },
+      "patterns": [
+        "keyerror\\s+['\\\"]?[A-Z0-9_]{3,}",
+        "works\\s+(?:locally|on\\s+my\\s+(?:laptop|machine))",
+        "(?:package|library|dependency|version)\\s+conflict",
+        "modulenotfounderror"
+      ]
+    },
+    {
+      "clip_id": "SEC_01",
+      "category": "secrets_safety",
+      "title": "Secret pasted or logged? Rotate it",
+      "youtube_id": "4IZiquSegz4",
+      "start": 245,
+      "end": 272,
+      "url": "https://www.youtube.com/watch?v=4IZiquSegz4&t=245s",
+      "channel": "Scale & Deploy",
+      "video_title": "Secrets in Logs: Why Scanners Miss It and What Catches It",
+      "video_length_s": 310,
+      "segment_basis": "creator chapter '4:05 Already leaked? Rotate it' (ends at next chapter 4:32)",
+      "keywords": {
+        "en": [
+          "leaked key",
+          "exposed credential",
+          "api key in logs",
+          "password in logs",
+          "secret in prompt"
+        ],
+        "tr": [
+          "şifre loga düştü",
+          "logda şifre",
+          "token sızdı",
+          "kimlik bilgisi sızdı",
+          "anahtar sızdı"
+        ]
+      },
+      "patterns": [
+        "credential.*(?:log|leak|expose)"
+      ]
+    },
+    {
+      "clip_id": "SEC_02",
+      "category": "secrets_safety",
+      "title": "Committed a secret: remove it from git history",
+      "youtube_id": "z8tIOYg_oho",
+      "start": 142,
+      "end": 202,
+      "url": "https://www.youtube.com/watch?v=z8tIOYg_oho&t=142s",
+      "channel": "Claudio Bernasconi",
+      "video_title": "How to Remove Secrets from Git History",
+      "video_length_s": 293,
+      "segment_basis": "creator chapter '02:22 Removing Secrets'",
+      "keywords": {
+        "en": [
+          "committed .env",
+          "committed my .env",
+          "gitignore",
+          "hardcoded secret",
+          "secret in git",
+          "git history",
+          "public branch",
+          "leaked .env",
+          "env file"
+        ],
+        "tr": [
+          "env dosyamı",
+          "env dosyasını",
+          "github'a pushladım",
+          "gizli anahtarı commit",
+          "git geçmişinden sil",
+          "repoya şifre"
+        ]
+      },
+      "patterns": [
+        "committed.*\\.env",
+        "\\.env\\b.*(?:git|repo|branch|push|commit)",
+        "hardcoded\\s+(?:secret|password|key|token)"
+      ]
+    },
+    {
+      "clip_id": "FALLBACK_01",
+      "category": "fallback",
+      "title": "Not sure yet: describe the problem step by step",
+      "youtube_id": "f98ogUP80KI",
+      "start": 0,
+      "end": 45,
+      "url": "https://www.youtube.com/watch?v=f98ogUP80KI&t=0s",
+      "channel": "MIT OpenCourseWare",
+      "video_title": "What is \"rubber duck debugging?\"",
+      "video_length_s": 315,
+      "segment_basis": "opening of a single-topic MIT OpenCourseWare video on rubber duck debugging",
+      "keywords": {
+        "en": [],
+        "tr": []
+      },
+      "patterns": []
+    }
+  ]
+}

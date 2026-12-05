@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 
+
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG_FILE = ROOT / "catalog.json"
 YT_ID = re.compile(r"^[A-Za-z0-9_-]{11}$")
@@ -16,8 +17,6 @@ CATEGORIES = {
     "data_quality", "docker_env", "secrets_safety", "fallback",
 }
 MEDIA_EXTS = {".mp4", ".mov", ".webm", ".mkv", ".mp3", ".wav", ".m4a"}
-
-pytestmark = pytest.mark.xfail(strict=True, reason="TDD: v2 catalog not written yet")
 
 
 def _clips() -> list[dict]:

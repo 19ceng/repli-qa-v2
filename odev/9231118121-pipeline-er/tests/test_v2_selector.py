@@ -9,7 +9,6 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-pytestmark = pytest.mark.xfail(strict=True, reason="TDD: src/selector.py / src/engine.py not written yet")
 
 FAKE_KEY = "test-key-not-a-real-openrouter-key"
 VAGUE = "my pipeline is broken since this morning"

@@ -6,8 +6,6 @@ import json
 
 import pytest
 
-pytestmark = pytest.mark.xfail(strict=True, reason="TDD: src/stage1.py not written yet")
-
 
 def check(query):
     from src.stage1 import check as stage1_check

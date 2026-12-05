@@ -11,7 +11,6 @@ from unittest.mock import patch
 
 import pytest
 
-pytestmark = pytest.mark.xfail(strict=True, reason="TDD: src/engine.py / api/route.py not written yet")
 
 CONTRACT_KEYS = {"clip_id", "category", "confidence", "reason", "fallback", "layer", "latency_ms"}
 FAKE_KEY = "test-key-not-a-real-openrouter-key"
