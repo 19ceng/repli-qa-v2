@@ -152,5 +152,17 @@
       "Doğumla ilgili istenmeyen anılar tekrar ediyorsa nereden destek alabilirim"
     ],
     "audio_url": "./media/S282.wav"
+  },
+  {
+    "clip_id": "S348",
+    "source_url": "https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx",
+    "start_s": 0,
+    "end_s": 12.42,
+    "title": "Prematüre bebeğin düzeltilmiş yaşını nasıl öğrenirim?",
+    "transcript": "Doğum haftasını ve doğum tarihini taburculuk belgesinden öğrenin. Düzeltilmiş yaş, takvim yaşından bebeğin 40 haftadan kaç hafta erken doğduğunun çıkarılmasıyla bulunur. İlk gelişim kontrolünde hesabı çocuk hekiminizle doğrulayın.",
+    "tags": [
+      "Prematüre bebeğin düzeltilmiş yaşını nasıl öğrenirim"
+    ],
+    "audio_url": "./media/S348.wav"
   }
 ]

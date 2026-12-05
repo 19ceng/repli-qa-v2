@@ -1,5 +1,5 @@
 import { decide } from './router.mjs';
-import { createDoctorAnimation } from './doctor.mjs';
+import { createDoctorAnimation } from './doctor.mjs?v=2';
 
 const find = selector => document.querySelector(selector);
 const audio = find('audio');

@@ -1,16 +1,16 @@
 # Değerlendirme raporu
 
 - Mod: Jev anahtarı olmadan yerel ölçüm
-- Soru: 30. Katalog kaydı: 13.
-- Eksik beklenen kayıtlar: S035, S149, S348, S398, S420, S415, S519, S520
-- Top-1: %70.0
+- Soru: 30. Katalog kaydı: 14.
+- Eksik beklenen kayıtlar: S035, S149, S398, S420, S415, S519, S520
+- Top-1: %73.3
 - Geçersiz clip_id: %0.0
 - Alan dışı ve saldırı fallback: 5/5
-- Fallback: %63.3
-- keyword: %36.7
+- Fallback: %60.0
+- keyword: %40.0
 - llm: %0.0
-- fallback: %63.3
-- Ortalama: 0.97 ms. p95: 5 ms.
+- fallback: %60.0
+- Ortalama: 0.63 ms. p95: 2 ms.
 - Jev çağrıları: 0.
 - Sorgu başına token ve maliyet: Bu çalıştırmada Jev çağrısı gerçekleşmedi. Jev performansı ölçülmedi.
 - Fiyat kaynağı: [TypeSafe Jev Pricing](https://typesafe.ai/pricing).
@@ -19,7 +19,6 @@
 
 - Doğum kontrol yöntemini bıraktıktan sonra takip gerekir mi? · beklenen S035, gelen FALLBACK
 - Kontrollerde tercüman veya refakatçi isteyebilir miyim? · beklenen S149, gelen FALLBACK
-- Prematüre bebeğin düzeltilmiş yaşını nasıl öğrenirim? · beklenen S348, gelen FALLBACK
 - Uzun yol boyunca bebeğin bakım molalarını nasıl planlayalım? · beklenen S398, gelen FALLBACK
 - Tekrarlayan kusma ile ishal olduğunda hangi ayrıntıları kaydetmeliyim? · beklenen S420, gelen FALLBACK
 - Ailede vejetaryen besleniyoruz, bebek için diyetisyen desteğini nasıl buluruz? · beklenen S415, gelen FALLBACK
