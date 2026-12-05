@@ -164,5 +164,125 @@
       "Prematüre bebeğin düzeltilmiş yaşını nasıl öğrenirim"
     ],
     "audio_url": "./media/S348.wav"
+  },
+  {
+    "clip_id": "S398",
+    "source_url": "https://www.healthychildren.org/English/tips-tools/ask-the-pediatrician/Pages/Is-it-safe-for-my-baby-to-travel-in-a-car-seat-a-few-hours-at-a-time.aspx",
+    "start_s": 0,
+    "end_s": 11.9,
+    "title": "Uzun yol boyunca bebeğin bakım molalarını nasıl planlayalım?",
+    "transcript": "Uzun yola çıkmadan önce bez ve beslenme için güvenli duraklar seçin. Durduğunuzda bebeği koltuktan çıkarın, hareket hâlindeki araçta koltukta bağlı tutun. Varınca uykusu sürüyorsa düz, güvenli uyku yüzeyine taşıyın.",
+    "tags": [
+      "Uzun yol boyunca bebeğin bakım molalarını nasıl planlayalım"
+    ],
+    "audio_url": "./media/S398.wav"
+  },
+  {
+    "clip_id": "S361",
+    "source_url": "https://www.cdc.gov/hygiene/about/about-breast-pump-hygiene.html",
+    "start_s": 0,
+    "end_s": 11.22,
+    "title": "Pompa parçalarının temizlik talimatını nerede bulurum?",
+    "transcript": "Pompanın kullanım kılavuzunda hangi parçaların ayrılacağına ve yıkanacağına bakın. Sütle temas eden parçaların her kullanımdan sonra nasıl temizleneceğini CDC’nin pompa hijyeni rehberinden kontrol edebilirsiniz.",
+    "tags": [
+      "Pompa parçalarının temizlik talimatını nerede bulurum"
+    ],
+    "audio_url": "./media/S361.wav"
+  },
+  {
+    "clip_id": "S369",
+    "source_url": "https://www.nhs.uk/baby/health/when-to-get-urgent-medical-help-for-babies-and-children-under-5/",
+    "start_s": 0,
+    "end_s": 11.9,
+    "title": "Ağlarken sesi eskisinden çok farklıysa bunu nasıl değerlendirtirim?",
+    "transcript": "Ağlama sesinin ne zaman değiştiğini ve normale göre nasıl duyulduğunu çocuk hekiminize anlatın. Bebek teselli edilemiyorsa, belirgin solunum güçlüğü yaşıyorsa veya güçlükle uyanıyorsa acil değerlendirme isteyin.",
+    "tags": [
+      "Ağlarken sesi eskisinden çok farklıysa bunu nasıl değerlendirtirim"
+    ],
+    "audio_url": "./media/S369.wav"
+  },
+  {
+    "clip_id": "S420",
+    "source_url": "https://www.nice.org.uk/guidance/CG84/chapter/recommendations",
+    "start_s": 0,
+    "end_s": 14.26,
+    "title": "Tekrarlayan kusma ile ishal olduğunda hangi ayrıntıları kaydetmeliyim?",
+    "transcript": "Sağlık ekibine ne zaman başladığını, son 24 saatte kaç kez kustuğunu ve ishal olduğunu, sıvı alımını ve idrar veya ıslak bez sayısını bildirin. Dışkıda kan, yeşil kusma veya belirgin halsizlik varsa gecikmeden değerlendirme isteyin.",
+    "tags": [],
+    "audio_url": "./media/S420.wav"
+  },
+  {
+    "clip_id": "S415",
+    "source_url": "https://www.justonenorfolk.nhs.uk/healthy-lifestyles/infant-feeding/weaning-moving-on/weaning-your-vegetarian-or-vegan-baby/",
+    "start_s": 0,
+    "end_s": 12.1,
+    "title": "Ailede vejetaryen besleniyoruz, bebek için diyetisyen desteğini nasıl buluruz?",
+    "transcript": "Çocuk hekiminizden çocuk beslenmesinde deneyimli diyetisyen önerisi veya yönlendirmesi isteyin. Ailede tüketilmeyen besinleri ve bebeğin mevcut beslenmesini paylaşarak demir ve B12 gibi besin ögelerini birlikte planlayın.",
+    "tags": [
+      "Ailede vejetaryen besleniyoruz, bebek için diyetisyen desteğini nasıl buluruz"
+    ],
+    "audio_url": "./media/S415.wav"
+  },
+  {
+    "clip_id": "S473",
+    "source_url": "https://www.cdc.gov/school-health-conditions/media/pdfs/20_316712-A_FA_guide_508tag.pdf",
+    "start_s": 0,
+    "end_s": 13.26,
+    "title": "Dışarıda yiyecek paylaşırken alerji bilgisini aileye nasıl aktaralım?",
+    "transcript": "Alerjenin adını ve çocuğa sunulmaması gereken yiyecekleri açıkça söyleyin. İçeriği belli olmayan yiyeceği paylaşmadan önce etiketi ve hazırlanma koşullarını kontrol edin. Varsa yazılı alerji planını bakım verenlere verin.",
+    "tags": [],
+    "audio_url": "./media/S473.wav"
+  },
+  {
+    "clip_id": "S407",
+    "source_url": "https://www.nhs.uk/best-start-in-life/baby/weaning/safe-weaning/choking-and-gagging-on-food/",
+    "start_s": 0,
+    "end_s": 12.82,
+    "title": "Öğürme ile boğulma arasındaki farkı güvenilir şekilde nereden öğrenebilirim?",
+    "transcript": "NHS’nin bebekte öğürme ve boğulma anlatımını inceleyebilir ve bebek ilk yardım eğitiminde belirtileri uygulamalı öğrenebilirsiniz. Öğürme çoğu zaman seslidir. Boğulmada bebek ses çıkaramayabilir veya nefes alamayabilir.",
+    "tags": [
+      "Öğürme ile boğulma arasındaki farkı güvenilir şekilde nereden öğrenebilirim"
+    ],
+    "audio_url": "./media/S407.wav"
+  },
+  {
+    "clip_id": "S519",
+    "source_url": "https://www.nhs.uk/conditions/night-terrors/",
+    "start_s": 0,
+    "end_s": 13.02,
+    "title": "Gece kâbusla uyanmak ile gece terörünü doktora nasıl tarif edebilirim?",
+    "transcript": "Olayın gecenin hangi saatinde olduğunu, çocuğun uyanıp uyanmadığını ve sabah hatırlayıp hatırlamadığını not edin. NHS’ye göre gece terörü çoğunlukla gecenin erken kısmındadır ve çocuk hatırlamayabilir; kâbustan sonra uyanıp anlatabilir.",
+    "tags": [],
+    "audio_url": "./media/S519.wav"
+  },
+  {
+    "clip_id": "S520",
+    "source_url": "https://www.healthiertogether.nhs.uk/child-under-5-years/snoring-obstructive-sleep-apnoea",
+    "start_s": 0,
+    "end_s": 12.86,
+    "title": "Düzenli horlama ve uykuda nefes duraklaması fark edersem kime başvurayım?",
+    "transcript": "Düzenli horlamayla birlikte nefes duraklamasını çocuk doktoruna bildirin. Ne sıklıkta olduğunu ve varsa gündüz uykululuğunu not edin. Sağlık ekibi gerekirse kulak burun boğaz veya uyku değerlendirmesine yönlendirir.",
+    "tags": [],
+    "audio_url": "./media/S520.wav"
+  },
+  {
+    "clip_id": "S503",
+    "source_url": "https://www.cdc.gov/act-early/milestones/4-years.html",
+    "start_s": 0,
+    "end_s": 12.38,
+    "title": "Dört yaşındaki çocuğum yaşadığı bir olayı anlatamıyorsa neyi gözlemleyelim?",
+    "transcript": "Gününden basit bir olay hakkında konuşurken neleri kendiliğinden anlattığını ve kısa sorulara nasıl yanıt verdiğini not edin. CDC, dördüncü yaş için gününden en az bir olayı anlatmayı gözlem listesine alır.",
+    "tags": [],
+    "audio_url": "./media/S503.wav"
+  },
+  {
+    "clip_id": "S536",
+    "source_url": "https://www.asha.org/practice-portal/clinical-topics/pediatric-feeding-and-swallowing/",
+    "start_s": 0,
+    "end_s": 12.1,
+    "title": "Çocuğum bir dokudaki yiyeceklerin hepsini reddediyor, kime danışalım?",
+    "transcript": "Belirli dokular sürekli reddediliyorsa çocuk doktoruna danışın. Kabul ettiği dokuları, öğün süresini ve öksürme ya da öğürme olup olmadığını anlatın. Gerekirse beslenme ve yutma değerlendirmesi yapılabilir.",
+    "tags": [],
+    "audio_url": "./media/S536.wav"
   }
 ]
