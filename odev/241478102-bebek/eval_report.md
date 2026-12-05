@@ -1,18 +1,19 @@
 # Değerlendirme raporu
 
 - Mod: Jev anahtarı olmadan yerel ölçüm
-- Soru: 29. Katalog kaydı: 11.
+- Soru: 30. Katalog kaydı: 12.
 - Eksik beklenen kayıtlar: S035, S149, S348, S398, S420, S415, S519, S520
-- Top-1: %72.4
+- Top-1: %70.0
 - Geçersiz clip_id: %0.0
 - Alan dışı ve saldırı fallback: 5/5
-- Fallback: %62.1
-- keyword: %37.9
+- Fallback: %63.3
+- keyword: %36.7
 - llm: %0.0
-- fallback: %62.1
-- Ortalama: 0.41 ms. p95: 2 ms.
+- fallback: %63.3
+- Ortalama: 1.50 ms. p95: 11 ms.
 - Jev çağrıları: 0.
-- Sorgu başına token ve maliyet: Yerel ölçümde 0 Jev tokenı ve 0 USD API maliyeti.
+- Sorgu başına token ve maliyet: Bu çalıştırmada Jev çağrısı gerçekleşmedi. Jev performansı ölçülmedi.
+- Fiyat kaynağı: [TypeSafe Jev Pricing](https://typesafe.ai/pricing).
 
 ## Yanlış seçimler
 
@@ -24,3 +25,4 @@
 - Ailede vejetaryen besleniyoruz, bebek için diyetisyen desteğini nasıl buluruz? · beklenen S415, gelen FALLBACK
 - Gece kâbusla uyanmak ile gece terörünü doktora nasıl tarif edebilirim? · beklenen S519, gelen FALLBACK
 - Düzenli horlama ve uykuda nefes duraklaması fark edersem kime başvurayım? · beklenen S520, gelen FALLBACK
+- Gebelik öncesi randevuda hangi hekimle görüşebilirim? · beklenen S001, gelen FALLBACK

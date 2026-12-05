@@ -128,5 +128,17 @@
       "lohusa hüznü ile doğum sonrası depresyon farkı"
     ],
     "audio_url": "./media/S279.wav"
+  },
+  {
+    "clip_id": "S307",
+    "source_url": "https://enabiz.gov.tr/document/User_Manual.pdf",
+    "start_s": 0,
+    "end_s": 11.98,
+    "title": "Sarılık kontrolünden sonra tekrar test istenirse sonuçları nereden izlerim?",
+    "transcript": "Sonuç sisteme işlendiğinde e-Nabız’da çocuğunuzun kaydındaki Tahlillerim bölümünü kontrol edebilirsiniz. Tekrar testin nerede yapılacağını, sonucun ne zaman çıkacağını ve kimin değerlendireceğini testi isteyen birime sorun.",
+    "tags": [
+      "Sarılık kontrolünden sonra tekrar test istenirse sonuçları nereden izlerim"
+    ],
+    "audio_url": "./media/S307.wav"
   }
 ]

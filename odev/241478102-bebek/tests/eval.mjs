@@ -7,9 +7,18 @@ const catalogue = read('../catalog.json');
 const golden = read('./golden_eval.json').map(({ type, query, expected_clip }) => ({ type, question: query, clip_id: expected_clip }));
 const key = process.env.TYPESAFE_API_KEY;
 let apiRequests = 0;
+let metered = 0;
+let inputTokens = 0;
+let outputTokens = 0;
+const recordUsage = usage => {
+  if (!Number.isFinite(usage?.input_tokens) || !Number.isFinite(usage?.output_tokens)) return;
+  metered++;
+  inputTokens += usage.input_tokens;
+  outputTokens += usage.output_tokens;
+};
 const select = key ? (question, clips) => {
   apiRequests++;
-  return choose(question, clips, key);
+  return choose(question, clips, key, fetch, recordUsage);
 } : undefined;
 const results = [];
 for (const entry of golden) {
@@ -33,7 +42,11 @@ const report = [
   ...['keyword','llm','fallback'].map(layer => `- ${layer}: ${rate(results.filter(item => item.result.layer === layer).length)}`),
   `- Ortalama: ${(durations.reduce((sum, ms) => sum + ms, 0) / durations.length).toFixed(2)} ms. p95: ${durations[Math.ceil(durations.length * 0.95) - 1]} ms.`,
   `- Jev çağrıları: ${apiRequests}.`,
-  `- Sorgu başına token ve maliyet: ${apiRequests ? 'Doğrulanmış kullanım ve fatura verisi gerekli.' : 'Yerel ölçümde 0 Jev tokenı ve 0 USD API maliyeti.'}`,
+  `- Sorgu başına token ve maliyet: ${apiRequests && metered === apiRequests
+    ? `${(inputTokens / results.length).toFixed(2)} girdi + ${(outputTokens / results.length).toFixed(2)} çıktı tokenı, ${(inputTokens * 0.042 / 1_000_000 / results.length).toFixed(8)} USD (TypeSafe liste fiyatı).`
+    : apiRequests ? `Eksik kullanım verisi (${metered}/${apiRequests} çağrı ölçüldü).`
+    : 'Bu çalıştırmada Jev çağrısı gerçekleşmedi. Jev performansı ölçülmedi.'}`,
+  '- Fiyat kaynağı: [TypeSafe Jev Pricing](https://typesafe.ai/pricing).',
   '', '## Yanlış seçimler', '',
   ...wrong.map(item => `- ${item.question || '(boş)'} · beklenen ${item.clip_id}, gelen ${item.result.clip_id}`),
 ];

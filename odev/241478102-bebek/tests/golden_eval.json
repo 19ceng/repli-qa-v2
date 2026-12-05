@@ -172,5 +172,11 @@
     "type": "variant",
     "query": "aile hekimi gebelik oncesi danismanlik verebilir mi",
     "expected_clip": "S049"
+  },
+  {
+    "id": "Q30",
+    "type": "variant",
+    "query": "Gebelik öncesi randevuda hangi hekimle görüşebilirim?",
+    "expected_clip": "S001"
   }
 ]

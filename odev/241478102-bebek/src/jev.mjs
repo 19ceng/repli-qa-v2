@@ -1,4 +1,4 @@
-export async function choose(question, clips, apiKey, request = fetch) {
+export async function choose(question, clips, apiKey, request = fetch, recordUsage) {
   const criteria = Object.fromEntries(clips.map(({ clip_id, title, tags }) => [clip_id, { title, tags }]));
   criteria.FALLBACK = { title: 'Uygun kayıt yok', tags: [] };
   const response = await request('https://api.typesafe.ai/v1/systemone', {
@@ -11,5 +11,7 @@ export async function choose(question, clips, apiKey, request = fetch) {
     signal: AbortSignal.timeout(2000),
   });
   if (!response.ok) throw new Error('Jev isteği başarısız');
-  return (await response.json()).answers?.answer;
+  const payload = await response.json();
+  recordUsage?.(payload.usage);
+  return payload.answers?.answer;
 }
