@@ -92,5 +92,29 @@
       "kordon kanı bağışı ve özel saklama farkı"
     ],
     "audio_url": "./media/S228.wav"
+  },
+  {
+    "clip_id": "S199",
+    "source_url": "https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/breastfeeding/expressing-breast-milk/",
+    "start_s": 0,
+    "end_s": 12.66,
+    "title": "Doğumdan sonra sağım pompasına ihtiyaç olup olmadığını ne zaman değerlendirmeliyiz?",
+    "transcript": "Doğumdan sonra bebek memeyi tutmakta zorlanırsa veya anneyle ayrı kalırsa süt sağma ihtiyacını ekiple erken konuşun. Ebe veya emzirme danışmanı, elle sağmanın mı pompanın mı uygun olacağını değerlendirmenize yardımcı olabilir.",
+    "tags": [
+      "doğumdan sonra süt sağım pompasına ihtiyaç"
+    ],
+    "audio_url": "./media/S199.wav"
+  },
+  {
+    "clip_id": "S216",
+    "source_url": "https://www.nhs.uk/pregnancy/labour-and-birth/forceps-or-vacuum-delivery/",
+    "start_s": 0,
+    "end_s": 12.78,
+    "title": "Vakumla doğum hangi durumlarda konuşulur?",
+    "transcript": "Vajinal doğumun son bölümünde ilerleme yavaşladığında, bebekle ilgili kaygı olduğunda veya ıkınmak mümkün olmadığında ekip vakum desteğini değerlendirebilir. Ekibin neden bu seçeneği önerdiğini açıklamasını isteyin.",
+    "tags": [
+      "vakumla doğum ne zaman düşünülür"
+    ],
+    "audio_url": "./media/S216.wav"
   }
 ]

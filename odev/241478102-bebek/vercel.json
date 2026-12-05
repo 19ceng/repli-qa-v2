@@ -1,1 +1,8 @@
-{"functions":{"api/decide.mjs":{"includeFiles":"catalog.json"}}}
+{
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "public",
+  "functions": {
+    "api/decide.mjs": { "includeFiles": "catalog.json" }
+  }
+}

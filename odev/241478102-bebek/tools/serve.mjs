@@ -1,6 +1,6 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-import handler from './api/decide.mjs';
+import handler from '../api/decide.mjs';
 
 const types = { html: 'text/html; charset=utf-8', mjs: 'text/javascript; charset=utf-8', json: 'application/json', wav: 'audio/wav', md: 'text/plain; charset=utf-8' };
 const port = Number(process.env.PORT ?? 3158);
@@ -27,7 +27,7 @@ createServer(async (req, res) => {
     return res.writeHead(404).end();
   }
   try {
-    const bytes = await readFile(new URL('.' + file, import.meta.url));
+    const bytes = await readFile(new URL('..' + file, import.meta.url));
     res.writeHead(200, { 'Content-Type': types[file.split('.').pop()] }).end(bytes);
   } catch {
     res.writeHead(404).end();
