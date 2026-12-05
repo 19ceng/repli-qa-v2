@@ -1,0 +1,48 @@
+[
+  {
+    "clip_id": "FALLBACK",
+    "source_url": "./README.md",
+    "start_s": 0,
+    "end_s": 10.0,
+    "title": "Uygun kayıt bulunamadı",
+    "transcript": "Cevap havuzunda bu soruyu doğrudan karşılayan bir kayıt bulunamadı. Rehberden başka bir soru seçebilir veya sorunu farklı kelimelerle tekrar yazabilirsin.",
+    "tags": [],
+    "audio_url": "./media/FALLBACK.wav"
+  },
+  {
+    "clip_id": "S045",
+    "source_url": "https://www.kentandmedwaylms.nhs.uk/relationship-joys-and-stresses",
+    "start_s": 0,
+    "end_s": 11.3,
+    "title": "Bebek sahibi olmaya hazır oluşumuz farklıysa nasıl konuşabiliriz?",
+    "transcript": "Sakin bir zamanda ebeveynlik konusunda her birinizin umutlarını ve kaygılarını konuşun. Zamanlama, destek ve sorumluluk paylaşımı konularını ayrı ayrı ele almak görüşmeyi kolaylaştırabilir.",
+    "tags": [
+      "Bebek sahibi olmaya hazır oluşumuz farklıysa nasıl konuşabiliriz"
+    ],
+    "audio_url": "./media/S045.wav"
+  },
+  {
+    "clip_id": "S049",
+    "source_url": "https://hsgm.saglik.gov.tr/depo/Yayinlarimiz/Rehberler/AILE_HEKIMLIGI_REHBERI_2025.pdf#page=46",
+    "start_s": 0,
+    "end_s": 11.34,
+    "title": "Aile hekimi gebelik öncesi danışmanlık verebilir mi?",
+    "transcript": "Aile hekiminize gebelik öncesi danışmanlık için başvurabilirsiniz. Sağlık öykünüz ve riskleriniz üzerinden ilk değerlendirme yapılabilir, gerektiğinde ilgili birime yönlendirilebilirsiniz.",
+    "tags": [
+      "Aile hekimi gebelik öncesi danışmanlık verebilir mi"
+    ],
+    "audio_url": "./media/S049.wav"
+  },
+  {
+    "clip_id": "S001",
+    "source_url": "https://doi.org/10.1097/AOG.0000000000003013",
+    "start_s": 0,
+    "end_s": 10.82,
+    "title": "Gebelik planlamadan önce hangi doktora gitmeliyiz?",
+    "transcript": "Gebelik öncesi görüşme için aile hekiminiz veya kadın hastalıkları ve doğum uzmanıyla başlayabilirsiniz. Hastalık öykünüz, ilaçlarınız ve önceki gebelikleriniz görüşmede değerlendirilir.",
+    "tags": [
+      "Gebelik planlamadan önce hangi doktora gitmeliyiz"
+    ],
+    "audio_url": "./media/S001.wav"
+  }
+]
