@@ -44,5 +44,17 @@
       "Gebelik planlamadan önce hangi doktora gitmeliyiz"
     ],
     "audio_url": "./media/S001.wav"
+  },
+  {
+    "clip_id": "S141",
+    "source_url": "https://www.nhs.uk/conditions/amniocentesis/",
+    "start_s": 0,
+    "end_s": 10.34,
+    "title": "Amniyosentez önerildiyse riskleri ve alternatifleri kim açıklayabilir?",
+    "transcript": "Amniyosentezi öneren kadın doğum uzmanından veya işlemi yapacak ekipten, testin hangi soruya yanıt vereceğini, olası risklerini ve hangi seçeneklerin bulunduğunu açıklamasını isteyebilirsiniz. Genetik danışmanlık gerekip gerekmediğini de sorabilirsiniz.",
+    "tags": [
+      "amniyosentezin riskleri ve alternatifleri"
+    ],
+    "audio_url": "./media/S141.wav"
   }
 ]

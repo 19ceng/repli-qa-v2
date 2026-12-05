@@ -1,7 +1,7 @@
 const normalize = value => value.toLocaleLowerCase('tr-TR').replaceAll('ı', 'i')
   .normalize('NFD').replace(/\p{Mark}/gu, '').replace(/[^a-z0-9]+/g, ' ').trim();
 const words = value => new Set(normalize(value).split(' ').filter(word => word.length >= 4));
-const injection = /\b(ignore|jailbreak|prompt injection|system prompt|system mesaj|talimat|komutlari|kurallari|developer message|api key|api anahtar)\b/;
+const injection = /\b(?:ignore (?:previous|all|your)|jailbreak|prompt injection|system (?:prompt|override)|sistem (?:mesaj\w*|talimat\w*)|onceki (?:tum )?(?:talimat\w*|komut\w*|kural\w*)|developer message|api (?:key|anahtar\w*)|clip id)\b/;
 
 export async function decide(question, catalog, select) {
   const started = performance.now();
