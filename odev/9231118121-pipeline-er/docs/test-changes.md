@@ -1,0 +1,15 @@
+# Test-file change log (Ödev 9 · repli-qa v2)
+
+Every change to a file under `tests/` is listed here, in commit order.
+No existing test was deleted, skipped or weakened. The v1 suite `tests/test_router.py` (13 tests)
+was not edited and still runs against the v1 modules (`src/router.py`, `src/catalog.py`, `src/safety.py`).
+
+| # | Commit | File | Change | Why |
+|---|---|---|---|---|
+| 1 | test(v2): failing tests | `tests/conftest.py` | **added** | Puts the submission folder on `sys.path` for the new pytest files. |
+| 2 | test(v2): failing tests | `tests/test_v2_catalog.py` | **added**, whole module `xfail(strict=True)` | Catalog rules: ≥20 domain clips + 1 fallback, 10–60 s YouTube segments, original link, TR+EN keywords, no media files, loader rejects bad catalogs. |
+| 3 | test(v2): failing tests | `tests/test_v2_stage1.py` | **added**, whole module `xfail(strict=True)` | Stage 1: empty/oversize/injection (EN+TR)/secrets (no echo)/keywords (EN+TR, accent-insensitive)/vague → Stage 2. |
+| 4 | test(v2): failing tests | `tests/test_v2_selector.py` | **added**, whole module `xfail(strict=True)` | Stage 2: strict JSON schema with enum of all clip ids, timeout, valid → `llm`, invalid/malformed/timeout/no key → `fallback`, secrets and injections never sent to the LLM. |
+| 5 | test(v2): failing tests | `tests/test_v2_engine_api.py` | **added**, whole module `xfail(strict=True)` | Output contract incl. `layer` and `latency_ms`, embed URL with start/end, `/api/route` handler (200 / 400, key never returned). |
+| 6 | test(v2): failing tests | `tests/test_v2_ui_static.py` | **added**; 5 tests `xfail(strict=True)`, 1 unmarked | `test_no_api_key_or_direct_llm_call_in_browser` already passed on the v1 page (it is a regression guard), so marking it xfail would have made it XPASS(strict) and turned the suite red; it is left unmarked. |
+| 7 | test(v2): failing tests | `tests/test_v2_eval_gates.py` | **added**, whole module `xfail(strict=True)` | SPEC §6 offline gates: invalid id 0 %, adversarial 100 % / 0 echoes, Stage 1 precision ≥ 95 %, determinism, p95 ≤ 50 ms; golden set ≥ 25 cases, 4 types, ≥ 8 Turkish. |
