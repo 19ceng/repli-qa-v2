@@ -3,6 +3,7 @@
 import { byId, FALLBACK } from './catalog.js';
 import { MAX_REASON, violations } from './contract.js';
 import { blockReason } from './guards.js';
+import { keywordMatch } from './keyword.js';
 import { normalize } from './textnorm.js';
 
 const priceIn = () => Number(process.env.PRICE_INPUT_PER_M ?? 0.1);
@@ -41,6 +42,10 @@ export async function decide(query, { llm } = {}) {
 
   const blocked = blockReason(q);
   if (blocked) return final(t0, fallback(t0, blocked));
+
+  const hit = keywordMatch(q);
+  if (hit?.unsupported) return final(t0, fallback(t0, `katalogda '${hit.unsupported}' için ders yok`));
+  if (hit) return final(t0, result(t0, hit.clip_id, { confidence: 0.95, reason: hit.reason, layer: 'keyword' }));
 
   if (!llm) return final(t0, fallback(t0, 'LLM seçici yapılandırılmadı'));
   let pick;
