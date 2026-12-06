@@ -155,4 +155,12 @@ def route(query: str, *, selector=None) -> dict:
 
 
 if __name__ == "__main__":
-    print(json.dumps(route(" ".join(sys.argv[1:])), ensure_ascii=False, indent=2))
+    if sys.argv[1:] == ["--batch"]:
+        # stdin: JSON soru listesi → stdout: JSON karar listesi (tests/parity.mjs kullanır)
+        print(json.dumps([route(q) for q in json.load(sys.stdin)], ensure_ascii=False))
+    elif sys.argv[1:] == ["--prompt"]:
+        import llm
+        print(json.dumps({"messages": llm.build_messages("ÖRNEK soru 01 83", MENU), "schema": llm.schema(MENU)},
+                         ensure_ascii=False))
+    else:
+        print(json.dumps(route(" ".join(sys.argv[1:])), ensure_ascii=False, indent=2))

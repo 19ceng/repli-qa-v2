@@ -10,6 +10,6 @@ if [ -f tests/parity.mjs ]; then
   node tests/parity.mjs || { echo "pre-commit: JS/Python eşleşme testi KIRMIZI → commit reddedildi"; exit 1; }
 fi
 if [ -f tests/web.test.mjs ]; then
-  node --test tests/ || { echo "pre-commit: JS testleri KIRMIZI → commit reddedildi"; exit 1; }
+  node --test tests/web.test.mjs || { echo "pre-commit: JS testleri KIRMIZI → commit reddedildi"; exit 1; }
 fi
 echo "pre-commit: takım yeşil"
