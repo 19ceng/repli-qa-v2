@@ -35,7 +35,7 @@ FALLBACK = {
     "source_url": "https://github.com/abdulkadirelaldi/repli-qa/blob/odev9/231118077-modbus-ariza-hatti/odev/231118077-modbus-ariza-hatti/clips/FALLBACK_01.mp4",
     "channel": "Modbus Arıza Hattı (kendi kaydımız, çevrimdışı üretildi)",
     "start_s": 0,
-    "end_s": 14,
+    "end_s": 19,
     "transcript": "Bunu katalogda bulamadım. Ben yalnızca Modbus RTU, RS-485 ve STM32 UART arızalarına bakıyorum. "
                   "Belirtiyi bu terimlerle anlat ya da hattan yakaladığın çerçeveyi yapıştır; doğru videonun "
                   "doğru saniyesini açayım.",
