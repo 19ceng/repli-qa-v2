@@ -69,7 +69,7 @@ function check(m) {
 let llm;
 try { llm = geminiSelector(); } catch { llm = undefined; }
 const modes = [await run('Yalnızca anahtar kelime (LLM kapalı)', undefined)];
-if (llm) modes.push(await run(`Hibrit: anahtar kelime + ${process.env.GEMINI_MODEL || 'gemini-2.5-flash-lite'}`, llm));
+if (llm) modes.push(await run(`Hibrit: anahtar kelime + ${process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite'}`, llm));
 const main = modes.at(-1);
 const fails = check(main);
 

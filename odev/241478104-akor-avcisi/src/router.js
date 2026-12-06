@@ -6,8 +6,8 @@ import { blockReason } from './guards.js';
 import { keywordMatch } from './keyword.js';
 import { normalize } from './textnorm.js';
 
-const priceIn = () => Number(process.env.PRICE_INPUT_PER_M ?? 0.1);
-const priceOut = () => Number(process.env.PRICE_OUTPUT_PER_M ?? 0.4);
+const priceIn = () => Number(process.env.PRICE_INPUT_PER_M ?? 0.3);
+const priceOut = () => Number(process.env.PRICE_OUTPUT_PER_M ?? 2.5);
 
 function result(t0, clipId, { confidence, reason, layer, tokensIn = 0, tokensOut = 0 }) {
   const cost = (tokensIn * priceIn() + tokensOut * priceOut()) / 1e6;

@@ -25,7 +25,7 @@ const SYSTEM = [
  */
 export function geminiSelector({
   apiKey = process.env.GEMINI_API_KEY,
-  model = process.env.GEMINI_MODEL || 'gemini-2.5-flash-lite',
+  model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
   timeoutMs = Number(process.env.LLM_TIMEOUT_MS || 2500),
   fetchImpl = fetch,
 } = {}) {
