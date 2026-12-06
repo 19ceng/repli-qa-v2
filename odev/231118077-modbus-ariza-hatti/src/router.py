@@ -19,6 +19,7 @@ import frame as frame_layer  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG_DATA = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
 FALLBACK_ID = CATALOG_DATA["fallback_clip_id"]
+CONTRACT_KEYS = {"clip_id", "confidence", "reason", "fallback", "layer", "latency_ms", "tokens", "cost_usd"}
 MIN_SCORE = 3  # anahtar kelime skoru bunun altındaysa "emin değilim" → LLM seçiciye sor
 
 _TR_MAP = str.maketrans({
@@ -91,6 +92,18 @@ def _result(clip_id, confidence, reason, layer, t0, tokens=0, cost=0.0):
         "tokens": tokens,
         "cost_usd": cost,
     }
+
+
+def resolve(result: dict) -> dict:
+    """Karardan oynatılacak kaydı döner: daima catalog.json'daki kaydın kendisi (KeyError: katalogda yok).
+
+    Arayüz video kimliğini, başlangıç/bitişi, kaynak linkini ve transkripti yalnızca buradan okur;
+    karar nesnesindeki ya da LLM cevabındaki başka hiçbir alan oynatılmaz.
+    """
+    cid = result["clip_id"]
+    if cid not in CATALOG:
+        raise KeyError(cid)
+    return next(c for c in CATALOG_DATA["clips"] if c["clip_id"] == cid)
 
 
 def _ask_selector(selector, query: str):
