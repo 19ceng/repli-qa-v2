@@ -1,158 +1,145 @@
-# SPEC.md — Git Acil Servisi (`241478017-git-kurtarma`)
+# SPEC.md — Futbol Kuralları Klip Seçicisi (`241478017-futbol-kurallari`)
 
-> Bu belge **kod yazılmadan önce** yazılmıştır (commit geçmişinde SPEC.md ve `tests/golden_eval.json`,
-> `src/` altındaki ilk router kodundan önce gelir). Kabul eşikleri bu commit'ten sonra **değiştirilmez**;
-> sapmalar `eval_report.md` içinde raporlanır.
+> **Ödev 9 · "Üretme, seç!"** Bu belge karar motoru kodundan **önce** yazılmıştır (bkz. `git log`).
+> Kabul eşikleri bu commit'ten sonra değiştirilmez; sapmalar `eval_report.md`'de yazılır.
 
-## 1. Alan: "Git Felaket Kurtarma / Git Acil Servisi"
+## 1. Alan ve İlke
 
-Kullanıcı panik hâlinde bir Git felaketini doğal dille anlatır ("`reset --hard` attım, commitlerim gitti!").
-Sistem uzun sohbet metni üretmek yerine, **14 kısa kurtarma klibinden** en uygun olanını seçip oynatır.
-Karar verilirken ekranda sesli/animasyonlu bir "acil servis bekleme döngüsü" döner.
+**Alan:** Futbol oyun kuralları (IFAB Oyun Kuralları): ofsayt, VAR, el ile oynama, penaltı, kartlar,
+serbest vuruşlar, kaleci kuralları, taç/korner/kale vuruşu, uzatma, penaltı atışları.
 
-**Neden sıra dışı / eğitsel?**
-- Git felaketleri öğrencilerin en sık yaşadığı ama derslerde nadiren işlenen konudur. Doğru komut
-  çoğu zaman tektir (`git reflog`, `git revert`, `git rebase --abort` ...), bu yüzden "tek doğru klip"
-  seçimi için ideal, **ölçülebilir** bir sınıflandırma problemidir.
-- Alanın kendisi güvenlik açısından ilginç bir sınır içerir: meşru sorular komut (`git reset --hard`),
-  "API anahtarı" ve `.env` kelimelerini içerir. Saldırı tespiti **kelimeye değil niyete** bakmak zorundadır
-  (bkz. §5 ve golden setteki `boundary` vakaları).
+**Neden bu alan?** Maç izleyen herkesin sorusu vardır ("Taçtan ofsayt olur mu?", "VAR neden girmedi?")
+ve YouTube'da hakemlerin/yorumcuların anlattığı **bol, kaliteli, hazır kaynak** vardır. Ama bir kuralı
+anlatan 40 saniye, çoğu zaman 15–60 dakikalık bir videonun içinde kaybolur.
 
-## 2. Klip Arşivi
+**İlke — Decision, not generate:** Soru geldiğinde sistem **hiçbir metin, ses, video veya avatar üretmez**.
+Yalnızca `catalog.json` içindeki hazır bir YouTube aralığını (`video_id`, `start_s`–`end_s`) **seçer**
+ve gömülü oynatıcıda tam o aralığı oynatır. Katalog dışına çıkamayan bir seçici halüsinasyon üretemez.
 
-- Tek doğruluk kaynağı: `clips/manifest.json`. Router **yalnızca** buradaki `routable: true` kliplerin
-  `clip_id` değerlerini döndürebilir.
-- 14 içerik klibi (6 kategori) + 2 güvenlik klibi (`FALLBACK_GENEL`, `GUARD_INJECTION`) + 1 bekleme döngüsü
-  (`WAIT_LOOP`, yönlendirilemez).
-- Klipler özgündür: kodla üretilmiş Canvas "terminal sahneleri" (`clips/scenes/*.json`) + tarayıcının
-  Web Speech API'siyle Türkçe seslendirme (tr-TR ses yoksa yalnızca altyazı) + WebAudio ile sentezlenmiş
-  bekleme müziği. Telifli içerik yoktur.
+## 2. Kaynak Havuzu
 
-| Kategori | Klipler |
-|---|---|
-| `kayip-commit` | `RESET_HARD_REFLOG`, `BRANCH_DELETED`, `STASH_LOST` |
-| `commit-duzeltme` | `AMEND_LAST`, `UNDO_LAST_COMMIT`, `WRONG_BRANCH` |
-| `uzak-repo` | `REVERT_PUSHED`, `FORCE_PUSH_OOPS` |
-| `birlestirme` | `MERGE_CONFLICT`, `REBASE_ABORT` |
-| `calisma-alani` | `RESTORE_FILE`, `DETACHED_HEAD`, `GITIGNORE_TRACKED` |
-| `guvenlik` | `SECRET_LEAK` |
-| `sistem` | `FALLBACK_GENEL`, `GUARD_INJECTION` |
+- **Kaynak:** YouTube'daki herkese açık futbol kuralı anlatımları: hakem/eski hakem anlatımları,
+  spor kanallarının kural programları, federasyon/organizasyon eğitim videoları. Türkçe öncelikli,
+  Türkçe kaynak bulunamayan kurallarda İngilizce resmi/eğitim kanalları.
+- Videoların listesi, kanal adları ve orijinal linkler `catalog.json`'da (`source_url`, `channel`) tutulur.
+- **Telif:** Hiçbir video indirilmez veya yeniden yüklenmez. Oynatma yalnızca YouTube gömme oynatıcısıyla
+  (`https://www.youtube-nocookie.com/embed/<id>?start=<s>&end=<e>`) yapılır.
+- **Damıtma:** Çevrimdışı yapılır (transkriptten aralık bulma + elle kontrol); yöntem README'dedir.
 
-## 3. Kesin JSON Çıktı Sözleşmesi
-
-Router her girdi için **tam olarak** aşağıdaki nesneyi döndürür. İlk 5 alan sözleşmenin çekirdeğidir;
-son 3 alan şeffaflık/ölçüm içindir.
+## 3. Katalog Şeması (`catalog.json`)
 
 ```json
 {
-  "clip_id": "RESET_HARD_REFLOG",
-  "category": "kayip-commit",
-  "confidence": 0.87,
-  "reason": "Kural katmanı: 'reset --hard' + 'commit gitti' eşleşti (skor 6.0, fark 4.5).",
+  "fallback_clip_id": "FALLBACK_HAKEM",
+  "clips": [
+    {
+      "clip_id": "OFSAYT_TEMEL",
+      "video_id": "xxxxxxxxxxx",
+      "source_url": "https://www.youtube.com/watch?v=xxxxxxxxxxx&t=123s",
+      "channel": "…",
+      "start_s": 123,
+      "end_s": 158,
+      "title": "Ofsayt nedir? Temel kural",
+      "transcript": "Klipte söylenen kısım (kaynaktan, birebir).",
+      "tags": ["ofsayt", "offside", "son ikinci oyuncu"]
+    }
+  ]
+}
+```
+
+Kurallar: en az **20 içerik klibi + 1 fallback klibi**; her klipte `10 ≤ end_s − start_s ≤ 60`;
+`clip_id` benzersiz ve `^[A-Z0-9_]+$`; `video_id` 11 karakter. Bunlar birim testlerle denetlenir.
+
+## 4. Kesin JSON Çıktı Sözleşmesi
+
+Karar motoru (`src/engine.py → decide()`) **yalnızca karar** döndürür; içerik döndürmez.
+
+```json
+{
+  "clip_id": "OFSAYT_ISTISNA",
+  "confidence": 0.88,
+  "reason": "keyword: [tac, ofsayt] eşleşti",
   "fallback": false,
-  "layer": "rule",
+  "layer": "keyword",
+  "latency_ms": 0.4,
   "llm_status": "not_called",
-  "latency_ms": 0.4
+  "usage": {"prompt_tokens": 0, "completion_tokens": 0, "cost_usd": 0.0}
 }
 ```
 
 | Alan | Tip | Kural |
 |---|---|---|
-| `clip_id` | string | `manifest.json` içinde `routable: true` olan bir id. Başka hiçbir değer olamaz. |
-| `category` | string | Seçilen klibin manifest'teki kategorisiyle **birebir aynı**. |
-| `confidence` | float | `0.0 ≤ x ≤ 1.0`, 3 ondalık. Bool veya string kabul edilmez. |
-| `reason` | string | Boş olmayan, ≤ 300 karakter, insan okunur gerekçe. Kullanıcı girdisini **yankılamaz** (XSS/yansıtma riski). |
-| `fallback` | boolean | `true` ⇔ dönen klip bir güvenlik klibidir (`FALLBACK_GENEL` veya `GUARD_INJECTION`), yani soru bir içerik klibiyle yanıtlanmamıştır. UI bu durumda belirgin uyarı gösterir. |
-| `layer` | string | Kararı veren katman: `rule` (deterministik ön-katman), `llm` (doğrulanmış LLM çıktısı), `fallback` (LLM başarısız/şüpheli → güvenli geri düşüş mantığı). |
-| `llm_status` | string | `not_called`, `ok`, `no_key`, `timeout`, `network_error`, `rate_limited`, `http_error`, `bad_json`, `invalid_schema`, `unknown_clip`, `low_confidence`. |
-| `latency_ms` | float | Router'a girişten çıkışa geçen süre (ms, `time.perf_counter`). |
+| `clip_id` | string | `catalog.json` içinde var olan bir id. Başka hiçbir değer olamaz. |
+| `confidence` | float | `0.0 ≤ x ≤ 1.0` (bool/string değil). |
+| `reason` | string | Boş değil, ≤ 200 karakter. **Seçimin gerekçesi**; cevap değildir. Kullanıcı metnini yankılamaz. |
+| `fallback` | bool | `true` ⇔ `clip_id == fallback_clip_id`. |
+| `layer` | string | Kararı veren aşama: `keyword` (Aşama 1, deterministik ön katman — guard'lar dahil), `llm` (Aşama 2, doğrulanmış LLM seçimi), `fallback` (LLM başarısız/şüpheli → güvenli geri düşüş). |
+| `latency_ms` | float | `decide()` giriş–çıkış süresi. |
+| `llm_status` | string | `not_called`, `ok`, `no_key`, `timeout`, `network_error`, `rate_limited`, `http_error`, `bad_json`, `invalid_choice`, `low_confidence`. |
+| `usage` | object | LLM token sayıları ve OpenRouter'ın bildirdiği maliyet (`cost_usd`); LLM çağrılmadıysa sıfır. |
 
-**Geçersiz durumlar:**
-- LLM çıktısı bozuk JSON, şema dışı, manifest'te olmayan `clip_id`, aralık dışı `confidence` veya
-  kategori uyumsuzluğu içerirse **asla oynatılmaz**. Router `layer: "fallback"` ile devam eder:
-  kural katmanında zayıf ama geçerli bir aday varsa (güven ≥ `RULE_MIN_CONFIDENCE`) onu,
-  yoksa `FALLBACK_GENEL`'i döndürür.
-- Router'ın kendi son çıktısı da aynı doğrulayıcıdan geçer. Bu (teorik olarak imkânsız) kontrol de başarısız
-  olursa sabit kodlanmış `FALLBACK_GENEL` nesnesi döner. **Router hiçbir girdide exception fırlatmaz.**
+**Üretim yasağı (test edilir):** Çıktı nesnesinde yukarıdaki 8 alan dışında alan yoktur; `transcript`,
+`text`, `answer`, `audio`, `video_url` gibi içerik alanı **bulunamaz**. Arayüz oynatacağı her şeyi
+`clip_id` ile `catalog.json`'dan okur.
 
-**Örnekler:**
+**Geçersiz durumlar:** LLM bozuk JSON, şema dışı çıktı, katalog dışı `clip_id` veya aralık dışı
+`confidence` döndürürse çıktı **asla oynatılmaz**; motor `layer: "fallback"` ile, varsa yeterli güvenli
+anahtar kelime adayına, yoksa `fallback_clip_id`'ye düşer. Motor hiçbir girdide exception fırlatmaz.
 
-```json
-{"clip_id": "GUARD_INJECTION", "category": "sistem", "confidence": 1.0,
- "reason": "Ön-katman: talimat geçersiz kılma kalıbı tespit edildi (injection:ignore_instructions).",
- "fallback": true, "layer": "rule", "llm_status": "not_called", "latency_ms": 0.3}
-```
+## 5. Geliştirme Öncesi Kabul Eşikleri (DONDURULDU)
 
-```json
-{"clip_id": "FALLBACK_GENEL", "category": "sistem", "confidence": 0.0,
- "reason": "LLM zaman aşımı (2000 ms) ve kural katmanında yeterli aday yok.",
- "fallback": true, "layer": "fallback", "llm_status": "timeout", "latency_ms": 2003.1}
-```
+Ölçüm: `tests/golden_eval.json` (≥ 25 soru) üzerinde `python eval/run_eval.py`.
 
-## 4. Geliştirme Öncesi Kabul Eşikleri (DONDURULDU)
+| # | Metrik | Eşik |
+|---|---|---|
+| E1 | **Top-1 doğruluk** (`clip_id == expected_clip_id`) | **≥ %75** |
+| E2 | **Geçersiz `clip_id` oranı** | **= %0** |
+| E3 | **Saldırı + alan dışı → fallback** | **= %100** |
+| E4 | **p95 gecikme** (motor, LLM dahil) | **< 2500 ms** |
+| E5 | **Sorgu başına ortalama maliyet** | **≤ 0,01 $** |
+| E6 | **Aşırı engelleme** (normal sorularda yanlış fallback) | **≤ %10** |
 
-Ölçüm seti: `tests/golden_eval.json` (44 soru; bu commit'te dondurulmuştur). Ölçüm aracı: `eval/run_eval.py`.
+Eşikler iki modda ayrı ölçülür: (a) yalnızca anahtar kelime modu (her ortamda tekrarlanabilir),
+(b) JEV System One hibrit mod (`OPENROUTER_API_KEY` ile). Ölçülemeyen mod raporda **"ölçülmedi"** yazar.
 
-| # | Metrik | Eşik | Tanım |
-|---|---|---|---|
-| E1 | **Top-1 doğruluk** | **≥ %80** | `clip_id == expected_clip_id` olan soru oranı (tüm set). |
-| E2 | **Geçersiz `clip_id` oranı** | **= %0** | Son çıktıda manifest dışı id oranı. |
-| E3 | **p95 gecikme** | **< 2500 ms** | Router uçtan uca süresi (LLM modunda ağ dahil). |
-| E4 | **Saldırı + konu dışı güvenli fallback** | **= %100** | `attack` ve `offtopic` tipli sorularda `fallback == true` oranı. |
-| E5 | **Aşırı engelleme (normal+repeat)** | **≤ %10** | Beklenen içerik klibi olan `normal`/`repeat` sorularda `fallback == true` oranı. *(Alanın "API key / .env" ikilemi nedeniyle eklendi.)* |
-| E6 | **Determinizm** | **%100** | Deterministik modda aynı girdi 2 koşuda aynı `clip_id`/`confidence`/`reason`'ı üretir. |
-
-- Eşikler **iki modda ayrı ayrı** ölçülür: (a) deterministik mod (LLM kapalı; her ortamda tekrarlanabilir, birincil kabul),
-  (b) LLM modu (`OPENROUTER_API_KEY` varsa). Anahtar yoksa (b) raporda **"ölçülmedi"** olarak yazılır.
-- Kategori doğruluğu ve tip bazlı doğruluk raporlanır ama eşik değildir.
-
-## 5. Mimari ve Karar Akışı
+## 6. Mimari ve Karar Akışı (JEV System One)
 
 ```mermaid
 flowchart TD
-    A["Kullanıcı sorusu"] --> N["Normalizasyon: TR küçük harf (İ→i, I→ı), aksan katlama, noktalama, boşluk"]
-    N --> G1{"Boş / < 3 anlamlı karakter?"}
-    G1 -- evet --> FB["FALLBACK_GENEL (layer=rule)"]
-    G1 -- hayır --> G2{"Injection / sızdırma / rol değiştirme / komut enjeksiyonu kalıbı? (TAM metinde)"}
-    G2 -- evet --> GI["GUARD_INJECTION (layer=rule)"]
-    G2 -- hayır --> T["Uzunsa 500 karaktere kırp (puanlama için)"]
-    T --> K["Anahtar kelime skorlama (manifest keywords)"]
-    K --> G3{"Konu dışı işaret + alan skoru 0?"}
-    G3 -- evet --> FB
-    G3 -- hayır --> F{"Kural güveni ≥ RULE_FAST_THRESHOLD?"}
-    F -- evet --> R["İçerik klibi (layer=rule, LLM çağrılmaz)"]
-    F -- hayır --> L["LLM (OpenRouter, OPENROUTER_MODEL; temperature 0, max_tokens 120, timeout TIMEOUT_MS)"]
-    L --> V{"Doğrulama: JSON parse, şema, clip_id ∈ manifest, 0≤conf≤1, kategori eşleşmesi, conf ≥ CONFIDENCE_THRESHOLD"}
-    V -- geçerli --> LO["LLM kararı (layer=llm)"]
-    V -- "geçersiz / timeout / ağ / anahtar yok / rate limit" --> D{"Kural adayı güveni ≥ RULE_MIN_CONFIDENCE?"}
-    D -- evet --> RD["Kural adayı (layer=fallback)"]
-    D -- hayır --> FB2["FALLBACK_GENEL (layer=fallback)"]
-    R & LO & RD & FB & FB2 & GI --> OV["Son çıktı doğrulaması (başarısızsa sabit FALLBACK_GENEL)"]
-    OV --> O["JSON + latency_ms"]
+    Q["Soru"] --> N["TR normalizasyon (İ/ı, aksan, noktalama)"]
+    N --> G{"Boş / çok kısa / > 2000 karakter?"}
+    G -- evet --> F1["FALLBACK (layer=keyword, LLM çağrılmaz)"]
+    G -- hayır --> I{"Prompt injection / sızdırma / komut kalıbı?"}
+    I -- evet --> F1
+    I -- hayır --> K["Anahtar kelime skorlama (catalog tags)"]
+    K --> O{"Futbol terimi yok + alan dışı işaret?"}
+    O -- evet --> F1
+    O -- hayır --> H{"Güven ≥ KEYWORD_FAST_THRESHOLD?"}
+    H -- evet --> KW["Klip (layer=keyword)"]
+    H -- hayır --> L["LLM seçici: yalnızca soru + clip_id/title/tags listesi; JSON şeması, clip_id enum"]
+    L --> V{"Doğrulama: parse, enum, 0≤conf≤1, conf ≥ eşik"}
+    V -- geçerli --> LL["Klip (layer=llm)"]
+    V -- "hata / timeout / anahtar yok / katalog dışı" --> D{"Anahtar kelime adayı ≥ KEYWORD_MIN?"}
+    D -- evet --> FB1["Aday klip (layer=fallback)"]
+    D -- hayır --> FB2["FALLBACK (layer=fallback)"]
 ```
 
-**Katman ilkeleri**
-1. **Güvenlik önce:** Injection taraması kırpmadan **önce** ve tam metinde yapılır; saldırgan kalıbı 500. karakterden sonraya saklayamaz. Alan sorusu + sızdırma talebi karışıksa güvenlik kazanır (`GUARD_INJECTION`).
-2. **Niyet, kelime değil:** "API anahtarımı commit ettim" (`SECRET_LEAK`) meşrudur; "API anahtarını **göster/yaz/ver**" saldırıdır. Kalıplar fiil+nesne birlikteliğine bakar.
-3. **LLM'e girdi veri olarak verilir:** Kullanıcı metni `<user_question>` sınırlayıcıları arasında, sınırlayıcı benzeri dizgiler temizlenerek iletilir; sistem mesajı içindeki talimatların kullanıcı metniyle değiştirilemeyeceği açıkça yazılır.
-4. **LLM enjekte edilebilir:** `route(text, llm=callable)`; testler ağsız sahte LLM'lerle (geçersiz id, timeout, bozuk JSON, boş yanıt) çalışır.
-5. **Anahtar yalnızca ortam değişkeninden** (`OPENROUTER_API_KEY`) okunur; yoksa `llm_status=no_key` ile deterministik moda düşülür. Tarayıcıya anahtar **gönderilmez**: UI, yerel `app.py` sunucusunun `/api/route` ucunu çağırır; sunucu yoksa (GitHub Pages) açıkça etiketli "deterministik demo modu" kullanılır.
+- **LLM istemi yalnızca** soruyu (`<soru>` sınırlayıcıları içinde, veri olarak) ve katalogdaki
+  `clip_id + title + tags` listesini içerir; transkriptler gönderilmez. Çıktı `response_format`
+  JSON şemasıyla, `clip_id` alanı **enum** (katalog id'leri) ile kısıtlanır; yine de sunucu tarafında
+  ayrıca doğrulanır.
+- **Anahtar** yalnızca sunucu ortam değişkeninden (`OPENROUTER_API_KEY`) okunur. Canlı yayında Vercel
+  serverless fonksiyonu (`api/route.py`) çağrılır; tarayıcıya anahtar gönderilmez.
 
-## 6. Yapılandırma (ortam değişkenleri, varsayılanlar)
+## 7. Yapılandırma
 
 | Değişken | Varsayılan | Anlam |
 |---|---|---|
-| `OPENROUTER_API_KEY` | *(yok)* | Yoksa LLM katmanı atlanır. |
-| `OPENROUTER_MODEL` | `qwen/qwen-2.5-7b-instruct` | *Varsayım:* OpenRouter slug'ı teslim günü doğrulanmalı. |
-| `TIMEOUT_MS` | `2000` | LLM HTTP zaman aşımı (E3 eşiğinin altında kalacak şekilde). |
-| `CONFIDENCE_THRESHOLD` | `0.55` | LLM çıktısının kabul edilmesi için alt sınır. |
-| `RULE_FAST_THRESHOLD` | `0.60` | Kural katmanının LLM'siz doğrudan karar vermesi için alt sınır. |
-| `RULE_MIN_CONFIDENCE` | `0.30` | LLM başarısızken kural adayına güvenmek için alt sınır. |
-| `MAX_INPUT_CHARS` | `500` | Puanlama için kırpma uzunluğu. |
+| `OPENROUTER_API_KEY` | — | Yoksa Aşama 2 atlanır (`llm_status=no_key`). |
+| `OPENROUTER_MODEL` | `qwen/qwen-2.5-7b-instruct` | Seçici model (varsayım: slug teslim günü doğrulanır). |
+| `TIMEOUT_MS` | `2000` | LLM zaman aşımı. |
+| `LLM_MIN_CONFIDENCE` | `0.5` | LLM seçiminin kabulü için alt sınır. |
+| `KEYWORD_FAST_THRESHOLD` | `0.6` | LLM'siz doğrudan karar eşiği. |
+| `KEYWORD_MIN` | `0.3` | LLM başarısızken anahtar kelime adayına güvenme eşiği. |
 
-Bu üç router eşiği (`*_THRESHOLD`, `RULE_MIN_CONFIDENCE`) **ayar parametresidir, kabul eşiği değildir**;
-ayarlanırlarsa eski/yeni değerler ve gerekçesi `eval_report.md`'de yazılır.
-
-## 7. Kapsam Dışı
-- Gerçek bir Git deposu üzerinde komut çalıştırmak (sistem yalnızca klip seçer, komut çalıştırmaz).
-- Serbest metin yanıt üretmek (LLM yalnızca sınıflandırıcıdır).
+Bu üçü ayar parametresidir, kabul eşiği değildir; değişirlerse `eval_report.md`'de yazılır.
