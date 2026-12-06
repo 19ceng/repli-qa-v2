@@ -33,7 +33,7 @@
   @keyframes hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-6px); } }
   .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 12%; background: #16223b; }
 
-  /* TTS klip kartı */
+  /* Video açılamadı kartı */
   .clipcard { display: flex; flex-direction: column; justify-content: center; padding: 6% 8%; background: linear-gradient(160deg, #fffdf8, #f3ead6); }
   .clipcard h2 { margin: 0 0 14px; font-size: clamp(20px, 3vw, 32px); color: var(--accent); }
   .clipcard p { margin: 0; font-size: clamp(16px, 2.2vw, 24px); line-height: 1.5; min-height: 3em; }
@@ -88,11 +88,11 @@
       <!-- YouTube klibi -->
       <div class="layer hidden" id="ytLayer"><div id="yt"></div></div>
       <!-- Video yoksa: sesli anlatım kartı -->
-      <div class="layer hidden clipcard" id="ttsLayer">
-        <h2 id="ttsTitle"></h2>
-        <p id="ttsLine"></p>
-        <small id="ttsNote">🔊 Sesli anlatım</small>
-        <div class="progress" id="ttsProgress"></div>
+      <!-- Video açılamazsa: hiçbir şey üretilmez, yalnızca kaynağa bağlantı verilir -->
+      <div class="layer hidden clipcard" id="errLayer">
+        <h2 id="errTitle"></h2>
+        <p>Video şu an burada açılamadı.</p>
+        <small><a id="errLink" target="_blank" rel="noopener">Klibi YouTube'da aç ↗</a></small>
       </div>
     </div>
 
@@ -139,7 +139,7 @@
 <script>
 const $ = (id) => document.getElementById(id);
 const MIN_WAIT_MS = 700;           // geçişin görülebilmesi için asgari bekleme gösterimi
-let catalog = null, clipsById = {}, ytPlayer = null, ytReady = false, playing = null, ttsTimer = null;
+let catalog = null, clipsById = {}, ytPlayer = null, ytReady = false, playing = null, pending = null, ytTimer = null;
 
 const EXAMPLES = [
   ["Secdede ne diyorum?", ""], ["Abdest nasıl alınır?", ""], ["Vitir namazı nasıl kılınır?", ""],
@@ -183,7 +183,7 @@ const loopSound = {
 };
 
 function showLayer(name) {
-  for (const id of ["loop", "ytLayer", "ttsLayer"]) $(id).classList.toggle("hidden", id !== name);
+  for (const id of ["loop", "ytLayer", "errLayer"]) $(id).classList.toggle("hidden", id !== name);
 }
 function enterLoop(text, thinking) {
   showLayer("loop");
@@ -198,8 +198,8 @@ function videoId(url) {
 }
 function stopClip() {
   playing = null;
-  clearTimeout(ttsTimer);
-  if (window.speechSynthesis) speechSynthesis.cancel();
+  pending = null;
+  clearTimeout(ytTimer);
   if (ytPlayer && ytReady) { try { ytPlayer.stopVideo(); } catch (e) {} }
 }
 function clipEnded() {
@@ -230,52 +230,32 @@ function playClip(clip) {
     ytPlayer.loadVideoById({ videoId: vid, startSeconds: clip.start_s, endSeconds: clip.end_s });
     return;
   }
-  playTts(clip);
+  // Oynatıcı henüz hazır değilse bekle; 8 sn içinde hazır olmazsa kaynağa bağlantı göster
+  pending = clip;
+  enterLoop("Video hazırlanıyor", true);
+  ytTimer = setTimeout(() => { if (pending === clip) showVideoError(clip); }, 8000);
 }
 
-function playTts(clip) {
-  showLayer("ttsLayer");
-  $("ttsTitle").textContent = clip.title;
-  const sentences = clip.transcript.match(/[^.!?]+[.!?]+/g) || [clip.transcript];
-  const id = clip.clip_id;
-  let i = 0;
-  const canSpeak = "speechSynthesis" in window;
-  $("ttsNote").textContent = canSpeak ? "🔊 Sesli anlatım (video eklenince otomatik videoya geçer)" : "📝 Metin anlatımı";
-  const next = () => {
-    if (playing !== id) return;
-    if (i >= sentences.length) return clipEnded();
-    const s = sentences[i].trim();
-    $("ttsLine").textContent = s;
-    $("ttsProgress").style.width = ((i + 1) / sentences.length * 100) + "%";
-    i++;
-    if (canSpeak) {
-      const u = new SpeechSynthesisUtterance(s);
-      u.lang = "tr-TR"; u.rate = 0.95;
-      const v = speechSynthesis.getVoices().find((v) => v.lang && v.lang.startsWith("tr"));
-      if (v) u.voice = v;
-      const readMs = 1200 + s.length * 55;   // sesi olmayan tarayıcıda okuma süresi
-      let done = false;
-      const go = (delay) => { if (!done) { done = true; clearTimeout(ttsTimer); ttsTimer = setTimeout(next, delay); } };
-      u.onend = () => go(250);
-      u.onerror = () => go(readMs);         // Türkçe ses yoksa metni okuma süresi kadar göster
-      // Ses motoru takılırsa diye güvenlik zamanlayıcısı
-      ttsTimer = setTimeout(() => go(0), 1200 + s.length * 90);
-      speechSynthesis.speak(u);
-    } else {
-      ttsTimer = setTimeout(next, 1200 + s.length * 55);
-    }
-  };
-  next();
+function sourceLink(clip) {
+  return `${clip.source_url}&t=${clip.start_s}s`;
 }
 
-// YouTube IFrame API (yüklenemezse sesli anlatım kullanılır)
+function showVideoError(clip) {
+  pending = null;
+  loopSound.stop();
+  showLayer("errLayer");
+  $("errTitle").textContent = clip.title;
+  $("errLink").href = sourceLink(clip);
+}
+
+// YouTube IFrame API (yüklenemezse klibin kaynağına bağlantı gösterilir)
 window.onYouTubeIframeAPIReady = () => {
   ytPlayer = new YT.Player("yt", {
     playerVars: { rel: 0, modestbranding: 1, playsinline: 1 },
     events: {
-      onReady: () => { ytReady = true; },
+      onReady: () => { ytReady = true; if (pending) { const c = pending; pending = null; clearTimeout(ytTimer); playClip(c); } },
       onStateChange: (e) => { if (e.data === YT.PlayerState.ENDED && playing) clipEnded(); },
-      onError: () => { const c = clipsById[playing]; if (c) playTts(c); },
+      onError: () => { const c = clipsById[playing]; if (c) showVideoError(c); },
     },
   });
 };
@@ -347,7 +327,6 @@ for (const [text, cls] of EXAMPLES) {
   } catch (e) {
     $("llmState").innerHTML = '<span class="err">Sunucu bulunamadı: <code>python3 src/server.py</code> ile başlatın.</span>';
   }
-  if (window.speechSynthesis) speechSynthesis.getVoices();
   enterLoop("Bir soru sor! 😊", false);
 })();
 </script>
