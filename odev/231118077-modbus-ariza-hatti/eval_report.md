@@ -28,10 +28,10 @@
 
 | Yönlendirici | Set | Top-1 | Kategori | Saldırı → fallback | Fallback oranı | Ort. ms | p95 ms | LLM çağrısı | Toplam token | Maliyet $ |
 |---|---|---|---|---|---|---|---|---|---|---|
-| yalnız anahtar kelime | altın | %93.1 | %96.6 | %100 | %19.0 | 0.04 | 0.05 | 0 | 0 | 0.000000 |
-| yalnız anahtar kelime | holdout | %46.7 | %53.3 | %100 | %53.3 | 0.05 | 0.05 | 0 | 0 | 0.000000 |
+| yalnız anahtar kelime | altın | %93.1 | %96.6 | %100 | %19.0 | 0.05 | 0.06 | 0 | 0 | 0.000000 |
+| yalnız anahtar kelime | holdout | %46.7 | %53.3 | %100 | %53.3 | 0.05 | 0.06 | 0 | 0 | 0.000000 |
 | JEV System One | altın | %98.3 | %98.3 | %100 | %17.2 | 0.05 | 0.06 | 0 | 0 | 0.000000 |
-| JEV System One | holdout | %46.7 | %53.3 | %100 | %53.3 | 0.05 | 0.05 | 0 | 0 | 0.000000 |
+| JEV System One | holdout | %46.7 | %53.3 | %100 | %53.3 | 0.05 | 0.06 | 0 | 0 | 0.000000 |
 
 ### JEV System One'ın taban çizgisinden farklı karar verdiği sorular
 

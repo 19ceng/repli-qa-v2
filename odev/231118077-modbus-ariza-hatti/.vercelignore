@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+.cache
+tests
+tools
+data
+eval.py
+eval_llm_cache.json
+__pycache__
+src
+*.md

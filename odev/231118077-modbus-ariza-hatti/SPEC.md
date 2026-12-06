@@ -16,7 +16,7 @@ Gerçek sahada kullanılan, herkese açık YouTube eğitim videoları (gömme iz
 | Kanal | Kapsadığı konu |
 |---|---|
 | ControlPath Lab — *Fix RS485 Modbus Timeouts in 5 Wiring Checks* | 60 Ω testi, A/B etiket tuzağı, yıldız bağlantı, parite/ID, ortak toprak, 3 kova teşhis |
-| Modbus Exception Codes Explained: 01 to 0B (ep. 37) | exception çerçevesi, 01/02/03/04-06, dinleme modu, FC08 sayaçları |
+| Curious Ramble — *Modbus Exception Codes Explained: 01 to 0B* | exception çerçevesi, 01/02/03/04-06, dinleme modu, FC08 sayaçları |
 | Rung & Loop — *Modbus 40001 is address 0* | 40001 ofset tuzağı, sessiz yanlış değer |
 | Roach Modbus Tool — *EP10 RTU Timing* | 1,5/3,5 karakter kuralı, half-duplex dönüş süresi, timeout/retry |
 | SCADA & Beyond with Alana — *Modbus RTU Fundamentals* | CRC hatası = fiziksel katman, bias |
@@ -24,7 +24,7 @@ Gerçek sahada kullanılan, herkese açık YouTube eğitim videoları (gömme iz
 | ControllersTech — *STM32 UART Tutorial Part 3* | `HAL_UART_Receive_IT` her çağrıda yeniden kurulmalı |
 | EEE Embedded Easy Explained — *STM32 HardFault Debugging* | yığındaki PC ile çöken satırı bulma |
 | Polonium Technologies — *MAX485 Guide* | DE/RE pinleri, 5 V / 3,3 V sınırı |
-| ICP DAS, ULO Group, Pulsar, Embedded QA Architect, Lonely Binary, erqos | sonlandırma, papatya zinciri, bias, boşta gerilim, sessizlik kuralı |
+| ICP DAS, ULO Group, Pulsar Measurement, Embedded QA Architect, Lonely Binary | yıldız bağlantı, sonlandırma, bias, boşta gerilim, timeout nedenleri, sessizlik kuralı |
 
 Her klibin orijinal linki (`source_url`, `?t=` ile), `start_s`/`end_s` ve o aralıkta söylenen metin
 (`transcript`) `catalog.json`'dadır. Videolar indirilmez/yeniden yüklenmez; YouTube gömme oynatıcısı
