@@ -87,7 +87,6 @@
       </div>
       <!-- YouTube klibi -->
       <div class="layer hidden" id="ytLayer"><div id="yt"></div></div>
-      <!-- Video yoksa: sesli anlatım kartı -->
       <!-- Video açılamazsa: hiçbir şey üretilmez, yalnızca kaynağa bağlantı verilir -->
       <div class="layer hidden clipcard" id="errLayer">
         <h2 id="errTitle"></h2>
@@ -120,11 +119,16 @@
     </div>
     <div class="panel">
       <div class="meta">
-        <div><b id="mCat">—</b><span>kategori</span></div>
+        <div><b id="mLayer">—</b><span>karar katmanı</span></div>
+        <div><b id="mLat">—</b><span>karar gecikmesi (ms)</span></div>
         <div><b id="mConf">—</b><span>güven</span></div>
-        <div><b id="mLat">—</b><span>yönlendirme (ms)</span></div>
         <div><b id="mRtt">—</b><span>toplam istek (ms)</span></div>
       </div>
+    </div>
+    <div class="panel">
+      <h3>Kaynak</h3>
+      <a id="srcLink" target="_blank" rel="noopener">—</a>
+      <div id="srcRange" style="color:var(--muted);font-size:13px;margin-top:4px"></div>
     </div>
     <div class="panel">
       <h3>Transkript</h3>
@@ -214,9 +218,13 @@ function clipEnded() {
   $("nextBtn").hidden = true;
   enterLoop("Başka bir sorun var mı? 😊", false);
 }
+function mmss(s) { return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; }
 function showClipInfo(clip) {
   $("clipTitle").innerHTML = `${escapeHtml(clip.title)} <span class="tag">${clip.clip_id}</span>`;
   $("transcript").textContent = clip.transcript;
+  $("srcLink").href = sourceLink(clip);
+  $("srcLink").textContent = clip.source_url.replace("https://www.", "");
+  $("srcRange").textContent = `Oynatılan aralık: ${mmss(clip.start_s)} – ${mmss(clip.end_s)} (${clip.end_s - clip.start_s} sn)`;
 }
 
 function playClip(clip) {
@@ -268,13 +276,13 @@ window.onYouTubeIframeAPIReady = () => {
 // ---------- Soru akışı ----------
 function render(result, rtt) {
   const clip = clipsById[result.clip_id] || clipsById["FALLBACK_01"];
-  $("clipTitle").innerHTML = `${clip.title} <span class="tag ${result.fallback ? "fb" : ""}">${result.clip_id}</span>`;
-  $("reason").innerHTML = `${escapeHtml(result.reason)}<br><span class="tag" style="margin-top:6px;background:#e8e4f5;color:#4a3f86">katman: ${result.layer}</span>`;
-  $("mCat").textContent = result.category;
+  showClipInfo(clip);
+  if (result.fallback) $("clipTitle").querySelector(".tag").classList.add("fb");
+  $("reason").textContent = result.reason;
+  $("mLayer").textContent = result.layer;
   $("mConf").textContent = Math.round(result.confidence * 100) + "%";
   $("mLat").textContent = result.latency_ms;
   $("mRtt").textContent = rtt;
-  $("transcript").textContent = clip.transcript;
   $("json").textContent = JSON.stringify(result, null, 2);
   return clip;
 }
@@ -322,10 +330,10 @@ for (const [text, cls] of EXAMPLES) {
   try {
     catalog = await (await fetch("catalog.json")).json();
     for (const c of catalog.clips) clipsById[c.clip_id] = c;
-    const st = await (await fetch("/api/status")).json();
+    const st = await (await fetch("/api/route")).json();
     $("llmState").textContent = st.llm ? "LLM katmanı: açık" : "LLM katmanı: kapalı (sadece kurallar)";
   } catch (e) {
-    $("llmState").innerHTML = '<span class="err">Sunucu bulunamadı: <code>python3 src/server.py</code> ile başlatın.</span>';
+    $("llmState").innerHTML = '<span class="err">Karar sunucusuna ulaşılamadı.</span>';
   }
   enterLoop("Bir soru sor! 😊", false);
 })();

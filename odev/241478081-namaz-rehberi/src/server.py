@@ -36,7 +36,7 @@ class Handler(BaseHTTPRequestHandler):
         if path in STATIC:
             name, ctype = STATIC[path]
             return self._send(200, (ROOT / name).read_bytes(), ctype)
-        if path == "/api/status":
+        if path in ("/api/status", "/api/route"):  # GET /api/route: Vercel uç noktasıyla aynı
             body = json.dumps({"llm": self.router.use_llm}).encode()
             return self._send(200, body, "application/json")
         self._send(404, b"not found", "text/plain")
