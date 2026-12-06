@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Akor Avcısı · repli-qa v2</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">🎸 Akor Avcısı</div>
+    <div class="sub">Soruyu yaz, gitar hocasının tam o anı anlattığı kesit oynasın. Hiçbir şey üretilmez; her cevap hazır bir YouTube aralığı.</div>
+  </header>
+
+  <main class="layout">
+    <section>
+      <form id="ask" class="ask" autocomplete="off">
+        <input id="query" maxlength="500" placeholder="Örn: Am akoru nasıl basılır?" aria-label="Gitar sorun">
+        <button id="send" type="submit">Kesiti bul</button>
+      </form>
+      <div class="chips" id="chips"></div>
+
+      <div class="stage" id="stage">
+        <div class="idle" id="idle">
+          <div class="fret">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <p id="idle-text">Bir soru sor; doğru kesiti katalogdan seçeyim.</p>
+        </div>
+        <div id="player"></div>
+      </div>
+      <div class="meta" id="meta" hidden>
+        <div class="title" id="clip-title"></div>
+        <div class="row">
+          <span class="badge" id="layer"></span>
+          <span class="muted" id="latency"></span>
+          <span class="muted" id="cost"></span>
+          <a id="source" target="_blank" rel="noopener">Kaynak videoyu aç ↗</a>
+        </div>
+        <p class="why"><b>Neden bu klip?</b> <span id="reason"></span></p>
+        <details><summary>Klibin transkripti</summary><p id="transcript"></p></details>
+      </div>
+    </section>
+
+    <aside class="side">
+      <h2>Katalog</h2>
+      <p class="muted small">Damıtılmış kesitler · <span id="count"></span></p>
+      <ol id="catalog" class="catalog"></ol>
+    </aside>
+  </main>
+
+  <footer class="foot muted small">YZM301 · Ödev 9 · repli-qa v2 · Kesitler: Onur Art (YouTube), gömülü oynatıcı ile <code>start</code>–<code>end</code> aralığında oynatılır.</footer>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
