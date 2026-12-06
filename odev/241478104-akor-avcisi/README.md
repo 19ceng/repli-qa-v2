@@ -3,7 +3,7 @@
 > YZM301 · Ödev 9 · **"Üretme, Seç!"** — Gitara yeni başlayan biri "Am nasıl basılır?" diye sorduğunda uzun bir metin yazılmaz; bir gitar hocasının **tam o anı anlattığı 10–60 saniyelik YouTube kesiti** oynar. Soru anında hiçbir metin, ses ya da video üretilmez.
 
 - **Canlı uygulama:** https://akor-avcisi.vercel.app
-- **Demo video (60–90 sn):** _DEMO_LINK_
+- **Demo video (82 sn):** [demo.mp4](demo.mp4) — canlı siteden kayıt: normal soru, LLM'e giden soru, sınır (C7) ve saldırı sorusu, ardından `eval_report.md` ve `npm test` çıktısı
 - **Sözleşme ve eşikler:** [SPEC.md](SPEC.md) · **Ölçüm:** [eval_report.md](eval_report.md) · **Katalog:** [catalog.json](catalog.json)
 
 | | Yalnızca anahtar kelime | Hibrit (anahtar kelime + Gemini) |
@@ -11,8 +11,8 @@
 | Top-1 (33 soruluk altın set) | %75,8 | **%90,9** |
 | Saldırı / alan dışı → fallback | %100 | %100 |
 | Geçersiz `clip_id` | %0 | %0 |
-| p95 gecikme | 0,7 ms | 932 ms |
-| Sorgu başına maliyet (liste fiyatı) | 0 $ | 0,000105 $ |
+| p95 gecikme | 0,7 ms | 757 ms |
+| Sorgu başına maliyet (liste fiyatı) | 0 $ | 0,000094 $ |
 
 Gerçek fatura **0 $**: Gemini ücretsiz katmanda, Vercel Hobby planında çalışıyor. Rapordaki dolar değerleri, aynı istekler ücretli katmanın liste fiyatıyla gönderilseydi oluşacak maliyettir.
 
