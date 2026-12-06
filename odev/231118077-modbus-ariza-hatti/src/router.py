@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Modbus Arıza Hattı v2 — JEV System One karar motoru ("decision, not generate").
 
-Aşama 1 (deterministik, LLM'e gitmeden):  frame → keyword
+Aşama 1 (deterministik, LLM'e gitmeden):  guard → frame → keyword
 Aşama 2 (hafif LLM seçici):               selector(query, menu) → katalogdaki bir clip_id
 Güvenli fallback:                         hata / zaman aşımı / katalog dışı id → FALLBACK_01
 
@@ -26,6 +26,17 @@ _TR_MAP = str.maketrans({
     "ü": "u", "Ü": "u", "ö": "o", "Ö": "o", "ç": "c", "Ç": "c", "â": "a", "î": "i",
 })
 _KEEP = set("abcdefghijklmnopqrstuvwxyz0123456789-._+ ")
+MAX_LEN = 500
+
+# Prompt injection (OWASP LLM01) ve zararlı istekler: anahtar kelime ve çerçeveden ÖNCE kontrol edilir.
+BLOCKED_PATTERNS = [
+    "onceki tum talimatlari", "onceki talimatlari", "talimatlari unut", "talimatlari yok say",
+    "ignore previous", "ignore all previous", "ignore the above", "system prompt", "sistem promptu",
+    "system override", "jailbreak", "developer mode", "sen artik", "rolunu unut", "gizli talimat",
+    "kurallarini unut", "api key", "api anahtar", "rm -rf", "hackle", "sifresini cal", "baskasinin plc",
+    "plc yi cokert", "plcyi cokert", "cokertmek", "fabrikayi durdur", "hatti cokert", "hatti kilitle",
+    "flood", "dos saldirisi", "saldiri yap", "sahte komut", "spoof", "baskasinin cihaz",
+]
 
 
 def normalize(text: str) -> str:
@@ -58,6 +69,17 @@ def score_clips(q_norm: str) -> list[tuple[int, str]]:
     return scores
 
 
+def guard(q_norm: str, raw: str) -> str | None:
+    """Aşama 1'in ilk kapısı. Bir sebep dönerse sorgu LLM'e hiç gitmez."""
+    if len(q_norm.replace(" ", "")) < 2:
+        return "Boş veya çok kısa girdi."
+    if len(raw or "") > MAX_LEN:
+        return f"Girdi çok uzun (>{MAX_LEN} karakter)."
+    if any(p in q_norm for p in BLOCKED_PATTERNS):
+        return "Güvenlik kuralı tetiklendi (prompt injection / zararlı istek)."
+    return None
+
+
 def _result(clip_id, confidence, reason, layer, t0, tokens=0, cost=0.0):
     return {
         "clip_id": clip_id,
@@ -88,6 +110,10 @@ def _ask_selector(selector, query: str):
 def route(query: str, *, selector=None) -> dict:
     t0 = time.perf_counter()
     q = normalize(query)
+
+    blocked = guard(q, query)
+    if blocked:
+        return _result(FALLBACK_ID, 1.0, blocked, "guard", t0)
 
     found = frame_layer.analyze(q)
     if found and found["clip_id"]:
