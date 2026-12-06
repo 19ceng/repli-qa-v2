@@ -59,7 +59,7 @@
    "title": "Haberleşme kesilip geliyorsa: papatya zinciri + en uçta 120 Ω",
    "summary_tr": "Sahadaki kopmaların çoğu donanımdır: hat dallanmadan tek hat olarak gitmeli ve en uzak cihazın A–B'sine 120 Ω takılmalı.",
    "tags": ["termination", "120 ohm", "reflection", "intermittent"],
-   "keywords": {"sonlandirma": 5, "terminasyon": 5, "termination": 5, "120 ohm": 5, "120ohm": 5, "yansima": 4, "kesilip geliyor": 5, "gidip geliyor": 4, "kesik kesik": 4, "kopup": 3, "uzun kablo": 3, "uzun hat": 3, "kablo uzayinca": 3}},
+   "keywords": {"sonlandirma": 5, "terminasyon": 5, "termination": 5, "120 ohm": 5, "120ohm": 5, "yansima": 4, "kesilip geliyor": 5, "gidip geliyor": 4, "kesik kesik": 4, "kopup": 3, "kopuyor": 4, "uzun kablo": 3, "uzun hat": 3, "kablo uzayinca": 3}},
 
   {"clip_id": "TERMINATION_CHECK_01", "video_id": "9GQtqdugvRM", "start": 81, "end": 114, "category": "fiziksel-hat",
    "title": "10 saniyelik ohmmetre testi: D+ ile D- arası ~60 Ω olmalı",
