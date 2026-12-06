@@ -1,0 +1,17 @@
+{
+  "fallback_clip_id": "FB_TEST",
+  "clips": [
+    {"clip_id": "OFSAYT_TEST", "video_id": "AAAAAAAAAAA", "source_url": "https://www.youtube.com/watch?v=AAAAAAAAAAA&t=10s",
+     "channel": "Test", "start_s": 10, "end_s": 40, "title": "Ofsayt nedir", "transcript": "Test transkripti.",
+     "tags": ["ofsayt", "offside", "son ikinci oyuncu"]},
+    {"clip_id": "PENALTI_TEST", "video_id": "BBBBBBBBBBB", "source_url": "https://www.youtube.com/watch?v=BBBBBBBBBBB&t=5s",
+     "channel": "Test", "start_s": 5, "end_s": 30, "title": "Penaltıda kaleci", "transcript": "Test transkripti.",
+     "tags": ["penalti", "kaleci", "cizgi"]},
+    {"clip_id": "VAR_TEST", "video_id": "CCCCCCCCCCC", "source_url": "https://www.youtube.com/watch?v=CCCCCCCCCCC&t=0s",
+     "channel": "Test", "start_s": 0, "end_s": 20, "title": "VAR ne zaman girer", "transcript": "Test transkripti.",
+     "tags": ["var", "video hakem", "monitor"]},
+    {"clip_id": "FB_TEST", "video_id": "DDDDDDDDDDD", "source_url": "https://www.youtube.com/watch?v=DDDDDDDDDDD&t=0s",
+     "channel": "Test", "start_s": 0, "end_s": 15, "title": "Genel", "transcript": "Test transkripti.",
+     "tags": []}
+  ]
+}
