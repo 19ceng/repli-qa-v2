@@ -28,7 +28,6 @@ def fake_selector(clip_id, tokens=120):
 class TestOutOfCatalogFallsBack(unittest.TestCase):
     """Davranış 1: LLM katalog dışı bir clip_id döndürürse fallback devreye girer."""
 
-    @unittest.expectedFailure
     def test_unknown_clip_id_from_llm_falls_back(self):
         from router import FALLBACK_ID, route
         sel = fake_selector("JULIENNE_HAVUC_01")
@@ -38,7 +37,6 @@ class TestOutOfCatalogFallsBack(unittest.TestCase):
         self.assertTrue(out["fallback"])
         self.assertEqual(out["layer"], "fallback")
 
-    @unittest.expectedFailure
     def test_llm_exception_and_garbage_fall_back(self):
         from router import FALLBACK_ID, route
 
