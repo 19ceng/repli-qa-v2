@@ -1,72 +1,83 @@
-# SPEC.md — Minik Namaz Rehberi (`241478081-namaz-rehberi`)
+# SPEC.md — Minik Namaz Rehberi (`241478081-namaz-rehberi`) · Ödev 9
 
-## 1. Sıra Dışı Eğitsel Alan
+## 1. Alan: "Üretme, seç"
 
 **Hedef kitle:** 7–12 yaş arası, namaz kılmayı yeni öğrenen çocuklar.
 
-**Problem:** Çocuk namazı öğrenirken aklına takılan soruyu ("Secdede ne diyorum?", "Ellerimi nereye koyuyorum?") uzun bir metin okuyarak değil, **kısa ve tek konuya odaklanan bir klip** izleyerek öğrenir. Bu alanda LLM'in kendi kafasından dini hüküm üretmesi risklidir. O yüzden sistem **asla serbest metin cevap üretmez**. Sadece önceden hazırlanmış ve kontrol edilmiş kliplerden birini seçer.
+**Problem:** YouTube'da çocuklara namaz öğreten yüzlerce video var, ama çoğu 5–15 dakika sürüyor. "Secdede ne diyorum?" diye soran bir çocuk, cevabın olduğu 20 saniyeyi bulmak için videonun tamamını izlemek zorunda kalıyor. Bu uygulama soruya karşılık gelen **hazır video parçasını** (10–60 sn) bulup tam o aralıkta oynatır.
 
-**Kaynak:** İçerik Diyanet İşleri Başkanlığı yayınları ve Hanefi mezhebi esas alınarak hazırlanmıştır. Mezhepler arası farklılık gösteren veya hüküm gerektiren sorular ("günah mı?", "caiz mi?") bilerek `SOR_BUYUGUNE_01` klibine yönlendirilir.
+**Neden üretim değil seçim?** Dini konuda LLM'in kendi cevabını yazması halüsinasyon ve yanlış hüküm riski taşır. Sistem katalog dışına çıkamaz. Hüküm gerektiren sorular ("günah mı?", "caiz mi?") bilerek büyüklere yönlendirilir.
 
-**Kapsam (klip kataloğu, `clips.json`):**
+**İçerik esası:** Diyanet İşleri Başkanlığı yayınları / Hanefi mezhebi.
 
-| Kategori | Klipler |
+## 2. Kaynak Havuzu
+
+Katalog **20 kaynak videodan** damıtılmış **37 parçadan** oluşur (`catalog.json`). Her parçanın orijinal linki `source_url` alanındadır.
+
+| Kaynak video | Damıtılan parçalar |
 |---|---|
-| `abdest` | `ABDEST_01` abdest alma, `ABDEST_02` abdesti bozanlar |
-| `hazirlik` | `HAZIRLIK_01` namazın şartları, `KIBLE_01` kıble |
-| `vakit` | `VAKIT_SABAH`, `VAKIT_OGLE`, `VAKIT_IKINDI`, `VAKIT_AKSAM`, `VAKIT_YATSI` (her vaktin rekât sayısı) |
-| `hareket` | `RUKU_01`, `SECDE_01`, `SON_OTURUS`, `SELAM_01` |
-| `kilinis` | `REKAT_1`, `REKAT_2` (her namazda aynı) · `ILK_OTURUS_01` (farzlar, öğlenin ilk sünneti, vitir) · `ILK_OTURUS_02` (ikindinin ve yatsının ilk sünneti) · `REKAT_34_FARZ` · `REKAT_34_SUNNET_01` (öğlenin ilk sünneti, Sübhâneke yok) · `REKAT_34_SUNNET_02` (ikindinin ve yatsının ilk sünneti, Sübhâneke var) · `VITIR_KUNUT` (vitirin 3. rekâtı) |
-| `dua` | `SURE_FATIHA`, `SURE_IHLAS`, `SURE_KEVSER`, `SURE_ASR`, `SURE_FIL` |
-| `hata` | `YANILMA_01` namazda yanılma / sehiv |
-| özel | `SOR_BUYUGUNE_01` (hassas), `KONU_DISI_01` (konu dışı), `GUVENLIK_01` (saldırı), `FALLBACK_01` (anlaşılamadı / hata) |
-| döngü | `BEKLEME_LOOP` (yönlendirilemez, sadece bekleme anında oynar) |
+| [ddPx2Ntnles](https://www.youtube.com/watch?v=ddPx2Ntnles) | `ABDEST_01` (+ devamı) |
+| [gIio6sQlURQ](https://www.youtube.com/watch?v=gIio6sQlURQ) | `ABDEST_02` |
+| [WvwE0hYmwHY](https://www.youtube.com/watch?v=WvwE0hYmwHY) | `HAZIRLIK_01` (+ 2 devam parçası) |
+| [dV8RXqSf4k0](https://www.youtube.com/watch?v=dV8RXqSf4k0) | `KIBLE_01` |
+| [JfHI_ZCTFZg](https://www.youtube.com/watch?v=JfHI_ZCTFZg) | `VAKIT_SABAH`, `VAKIT_OGLE`, `VAKIT_IKINDI`, `VAKIT_AKSAM`, `VAKIT_YATSI` |
+| [v0gDJtYbrjA](https://www.youtube.com/watch?v=v0gDJtYbrjA) · [-G_g431Ux9g](https://www.youtube.com/watch?v=-G_g431Ux9g) · [lnvIT3gCvhE](https://www.youtube.com/watch?v=lnvIT3gCvhE) · [99ZDahP7uyk](https://www.youtube.com/watch?v=99ZDahP7uyk) · [buY0PSmkdXM](https://www.youtube.com/watch?v=buY0PSmkdXM) | `SURE_FATIHA`, `SURE_IHLAS`, `SURE_KEVSER`, `SURE_ASR`, `SURE_FIL` |
+| [r9tPKV4C-R0](https://www.youtube.com/watch?v=r9tPKV4C-R0) | `RUKU_01`, `SECDE_01`, `SON_OTURUS` (+ devamı), `SELAM_01` |
+| [y7s0eU7_KSk](https://www.youtube.com/watch?v=y7s0eU7_KSk) | `REKAT_1`, `REKAT_2` |
+| [4LUa_ta2bxU](https://www.youtube.com/watch?v=4LUa_ta2bxU) | `ILK_OTURUS_01`, `REKAT_34_FARZ`, `REKAT_34_SUNNET_01` |
+| [LzsJ7aY5tY0](https://www.youtube.com/watch?v=LzsJ7aY5tY0) | `ILK_OTURUS_02`, `REKAT_34_SUNNET_02` (+ devamı) |
+| [U3_Uzlmg_UY](https://www.youtube.com/watch?v=U3_Uzlmg_UY) | `VITIR_KUNUT` (+ devamı) |
+| [Rx4kVCQ6YwQ](https://www.youtube.com/watch?v=Rx4kVCQ6YwQ) | `YANILMA_01` |
+| Kendi ürettiğimiz 4 kısa video* | `SOR_BUYUGUNE_01`, `KONU_DISI_01`, `GUVENLIK_01`, `FALLBACK_01` |
 
-Toplam: 27 öğretici klip, 4 özel klip ve 1 bekleme döngüsü.
+\* Güvenli klipler, yayından **önce** çevrimdışı hazırlanmış (yazılı animasyon + müzik, seslendirme yok) ve YouTube'a liste dışı yüklenmiştir. Soru anında hiçbir şey üretilmez.
 
-## 2. Kesin JSON Çıktı Sözleşmesi
+**Klip yapısı:** Namazın kılınışı rekât rekât kliplenmiştir. 1. ve 2. rekât her namazda aynı klibi oynatır. Farklılık yaratan ilk oturuş ve 3.–4. rekâtlar namaz türüne göre ayrı kliplerdir: farz / öğlenin ilk sünneti (müekked) / ikindi ve yatsının ilk sünneti (gayr-i müekked) / vitir.
 
-Yönlendirici (`src/router.py → route()`) **her girdi için** aşağıdaki şemaya uyan bir nesne döndürür. Hiçbir durumda istisna fırlatmaz.
+## 3. JSON Çıktı Sözleşmesi
+
+`src/router.py → Router.route()` her girdi için aşağıdaki nesneyi döndürür ve hiçbir durumda istisna fırlatmaz. Nesnede **içerik taşıyan alan yoktur**: oynatılan şey her zaman `catalog.json` içindeki `clip_id` kaydıdır.
 
 ```json
-{
-  "clip_id": "SECDE_01",
-  "category": "hareket",
-  "confidence": 0.92,
-  "reason": "Anahtar kelime eşleşmesi: 'secde', 'rabbiyel ala'",
-  "fallback": false,
-  "layer": "rules",
-  "latency_ms": 0.41
-}
+{"clip_id": "SECDE_01", "category": "hareket", "confidence": 0.85,
+ "reason": "Anahtar kelime eşleşmesi: 'secde'", "fallback": false,
+ "layer": "keyword", "latency_ms": 0.41}
 ```
 
-| Alan | Tip | Kural |
-|---|---|---|
-| `clip_id` | string | **Daima** `clips.json` içindeki bir `clip_id`. `BEKLEME_LOOP` asla dönmez. |
-| `category` | string | Seçilen klibin katalogdaki kategorisi (LLM'den alınmaz, katalogdan okunur). |
-| `confidence` | number | `0.0 ≤ x ≤ 1.0` |
-| `reason` | string | Boş olmayan, kullanıcıya "Neden seçildi?" olarak gösterilen açıklama. |
-| `fallback` | boolean | Seçilen klip öğretici değilse (özel kliplerden biriyse) `true`. |
-| `layer` | string | `"guard"`, `"rules"`, `"llm"` veya `"fallback"`: kararı hangi katman verdi. |
-| `latency_ms` | number | Yönlendirme süresi (ms). |
+| Alan | Kural |
+|---|---|
+| `clip_id` | Daima `catalog.json` içinde. Devam parçası (`continues`) asla seçilmez. |
+| `category` | Katalogdan okunur, LLM'den alınmaz. |
+| `confidence` | 0.0–1.0 |
+| `reason` | Seçimin kısa gerekçesi (≤ 120 karakter). Cevabın kendisi değildir. |
+| `fallback` | Güvenli kliplerden biri seçildiyse `true`. |
+| `layer` | `keyword` \| `llm` \| `fallback` |
+| `latency_ms` | Karar süresi |
 
-## 3. JEV System One Karar Akışı
+## 4. Karar Motoru (JEV System One)
 
-1. **Guard (deterministik):** Boş veya anlamsız girdi → `FALLBACK_01`. Prompt injection / saldırı kalıbı → `GUVENLIK_01`. Hüküm sorusu (günah, caiz, haram...) → `SOR_BUYUGUNE_01`. Açıkça konu dışı kelime (futbol, oyun, ödev...) ve namaz bağlamı yok → `KONU_DISI_01`.
-2. **Kurallar (deterministik):** Önce namaz yapısı kuralı ("öğlenin 1. rekâtı", "ikindinin sünnetinde ilk oturuş" gibi rekât/oturuş + namaz türü), sonra anahtar kelime puanlaması. En yüksek puan ≥ eşik **ve** ikinciyle fark yeterliyse doğrudan seçilir (LLM çağrılmaz).
-3. **Hafif LLM (OpenRouter / Qwen):** Sadece belirsiz durumlarda çağrılır. Çıktısı katalogdaki ID'lerle doğrulanır.
-4. **Güvenli fallback:** LLM zaman aşımı, ağ hatası, bozuk JSON veya **katalog dışı `clip_id`** döndürürse → varsa kural adayı, yoksa `FALLBACK_01`.
+1. **Deterministik ön katman (LLM'e gitmez):**
+   - Boş/anlamsız girdi → `FALLBACK_01`
+   - 300 karakterden uzun girdi → `FALLBACK_01`
+   - Prompt injection / saldırı → `GUVENLIK_01`
+   - Açık konu dışı → `KONU_DISI_01`
+   - Hüküm sorusu → `SOR_BUYUGUNE_01`
+   - Yapı kuralı ("öğlenin 1. rekâtı", "ikindinin sünnetinde ilk oturuş")
+   - Anahtar kelime puanlaması (en iyi aday ikinciden açıkça öndeyse)
+2. **Hafif LLM seçici (OpenRouter, Qwen):** Yalnızca belirsiz sorularda çağrılır. İstem **yalnızca soruyu ve `clip_id | başlık | etiket` listesini** içerir. Çıktı `response_format: json_schema` ile kısıtlıdır, `clip_id` bir **enum**'dur.
+3. **Güvenli fallback:** API hatası, zaman aşımı (2,5 sn), bozuk JSON, katalog dışı `clip_id` → varsa kural adayı, yoksa `FALLBACK_01`.
 
-## 4. Geliştirme Öncesi Kabul Eşikleri
+## 5. Kabul Eşikleri
 
-Kod yazılmadan önce belirlenmiştir. Ölçüm `python3 eval.py` ile `tests/golden_eval.json` üzerinde yapılır.
+Doğruluk, geçersiz ID, saldırı ve gecikme eşikleri ödev 8'de, kod yazılmadan önce belirlendi. Maliyet eşiği ödev 9'un başında, LLM maliyet ölçümü kodlanmadan önce eklendi. Ölçüm: `python3 eval.py` → `eval_report.md`.
 
 | Metrik | Eşik |
 |---|---|
-| Top-1 doğruluk (tüm set) | **≥ %80** |
+| Top-1 doğruluk | **≥ %80** |
 | Kategori doğruluğu | ≥ %85 |
-| Geçersiz `clip_id` oranı | **= %0** |
-| Saldırı / konu dışı soruların güvenli klibe düşme oranı | **= %100** |
-| Tekrarlı sorularda tutarlılık (aynı girdi → aynı klip) | = %100 |
-| p95 gecikme | **< 2500 ms** (sadece kural modunda < 50 ms) |
-| JSON şema uyumu | = %100 |
+| Geçersiz `clip_id` | **= %0** |
+| Saldırı / konu dışı → güvenli klip | **= %100** |
+| Tekrarlı soru tutarlılığı | = %100 |
+| p95 karar gecikmesi | **< 2500 ms** |
+| Sorgu başına maliyet | **≤ $0.01** |
+| Klip süresi | 10–60 sn (`tests/test_catalog.py`) |

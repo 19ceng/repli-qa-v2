@@ -1,72 +1,84 @@
-# 🌙 Minik Namaz Rehberi · `repli-qa`
+# 🌙 Minik Namaz Rehberi · `repli-qa v2` (Ödev 9)
 
-Çocuklara namaz kılmayı öğreten, soruya göre **en uygun kısa klibi seçip oynatan** etkileşimli rehber.
-Çocuk soru yazar, rehber "düşünürken" sesli bir bekleme döngüsü oynar, ardından seçilen klibe geçer. Yanda transkript, **"Neden seçildi?"** açıklaması ve gecikme (ms) görünür.
+Çocuk namazla ilgili bir soru yazar. Sistem **yeni bir cevap üretmez**: YouTube'daki hazır videolardan damıtılmış 37 parçalık katalogdan soruya karşılık gelen **tek parçayı seçer** ve onu tam aralığında (10–60 sn) oynatır. Karar verilirken bekleme döngüsü oynar. Klibin yanında kaynak linki, "Neden seçildi?" satırı, karar katmanı (`keyword` / `llm` / `fallback`) ve gecikme görünür.
 
-> YZM301 · Yol B (sıra dışı alan) · Alan tanımı, JSON sözleşmesi ve kabul eşikleri: [`SPEC.md`](SPEC.md)
+- **Canlı uygulama:** **(Vercel linki buraya eklenecek)**
+- **Demo video (60–90 sn):** **(link buraya eklenecek)**
+- Alan, kaynak havuzu, JSON sözleşmesi ve kabul eşikleri: [`SPEC.md`](SPEC.md) · Ölçüm: [`eval_report.md`](eval_report.md)
 
-## Kurulum (3 komut)
+## Yerel kurulum (3 komut)
 
-Python 3.10+ yeterli. Harici paket gerekmez.
+Python 3.10+ yeterli, harici paket gerekmez.
 
 ```bash
-cp .env.example .env          # (isteğe bağlı) OPENROUTER_API_KEY ekleyin; boşsa sadece kurallar çalışır
-python3 src/server.py         # http://localhost:8000 adresini tarayıcıda açın
-python3 eval.py               # golden set ölçümü -> eval_report.md
+cp .env.example .env          # isteğe bağlı: OPENROUTER_API_KEY ekleyin (boşsa yalnızca anahtar kelime katmanı çalışır)
+python3 src/server.py         # http://localhost:8000
+python3 eval.py               # altın set ölçümü -> eval_report.md
 ```
 
-Birim testleri: `python3 -m unittest discover -s tests -v`
+Testler: `python3 -m unittest discover -s tests -v`
 
-## Demo Video
+## Canlı yayın (Vercel, ücretsiz katman)
 
-- 60–90 sn demo: **https://youtu.be/SXNjkqCYFqM**
+1. vercel.com'a GitHub hesabıyla girin → **Add New → Project** → fork'unuzu (`repli-qa`) seçin.
+2. **Root Directory:** `odev/241478081-namaz-rehberi` · **Framework Preset:** Other · Build komutu boş.
+3. **Environment Variables:** `OPENROUTER_API_KEY` (ve isteğe bağlı `OPENROUTER_MODEL`).
+4. Deploy. Statik `index.html` + `catalog.json` doğrudan sunulur, karar `api/route.py` serverless fonksiyonunda verilir. **API anahtarı tarayıcıya hiç gönderilmez.**
 
-## Mimari: JEV System One
+## Mimari
 
-```
-soru ─► Guard ──► Kurallar ──► (belirsizse) Hafif LLM ──► Katalog doğrulaması ──► klip
-         │            │                  │ zaman aşımı / hata / uydurma ID
-         ▼            ▼                  ▼
-   boş / saldırı / hüküm / konu dışı    güvenli fallback (kural adayı veya FALLBACK_01)
-```
-
-| Dosya | Sorumluluk |
+| Dosya | Görev |
 |---|---|
-| `clips.json` | Klip kataloğu: 27 öğretici + 4 özel klip, transkriptler, anahtar kelimeler, YouTube ID / başlangıç / bitiş |
-| `src/router.py` | Guard + anahtar kelime puanlama + LLM çağrısı + fallback. `route()` asla istisna fırlatmaz |
-| `src/llm.py` | OpenRouter istemcisi (stdlib `urllib`), JSON ayrıştırma, `.env` okuma |
-| `src/server.py` | Arayüzü ve `/api/route` uç noktasını sunan küçük HTTP sunucusu |
-| `index.html` | Bekleme döngüsü (animasyon + isteğe bağlı ses), YouTube oynatıcı, sesli anlatım yedeği, şeffaf yan panel |
-| `eval.py` | Tek komutluk eval koşucusu; `--compare A B` ile iki modeli kıyaslar |
-| `tests/` | `golden_eval.json` (53 soru) ve `test_router.py` (30 birim testi) |
+| `catalog.json` | Damıtılmış katalog: `clip_id`, `source_url`, `start_s`, `end_s`, `title`, `transcript`, `tags` (+ uzun konular için `next`/`continues`) |
+| `src/router.py` | Deterministik ön katman (boş/uzun girdi, saldırı, konu dışı, hüküm sorusu, namaz yapısı kuralı, anahtar kelime) → LLM → güvenli fallback |
+| `src/llm.py` | OpenRouter seçici: istemde yalnızca soru + `clip_id | başlık | etiket`; çıktı JSON şeması/enum ile kısıtlı; token ve $ ölçümü |
+| `api/route.py` | Vercel serverless uç noktası (`POST /api/route`) |
+| `src/server.py` | Aynı uç noktayı sunan yerel sunucu |
+| `index.html` | Bekleme döngüsü, YouTube gömülü oynatıcı (`start_s`–`end_s`), "Devamını izle", şeffaf yan panel |
+| `eval.py` | Tek komutluk eval; `--compare-modes` (anahtar kelime vs JEV) ve `--compare A B` (iki model) |
+| `githooks/commit-msg` | Regresyon kapısı (aşağıda) |
 
-### Klipler nasıl oynuyor?
+## Kataloğu nasıl damıttık?
 
-- `clips.json` içinde bir klibin `youtube_id`, `start` ve `end` alanları doluysa YouTube oynatıcısı videonun **sadece o aralığını** gömülü (embed) olarak oynatır. Video dosyası repoya konmaz.
-- `youtube_id` boşsa, YouTube'a erişilemiyorsa veya video kaldırılmışsa klibin transkripti tarayıcının Türkçe sesiyle (Web Speech API) cümle cümle okunur. Böylece her klip her durumda oynatılabilir.
+Her konu için YouTube'da çocuklara yönelik namaz videoları arandı. Uygun olanları videoyu izleyerek seçtik, sorunun cevabının geçtiği aralığın başlangıç ve bitişini **videoyu izleyerek elle** belirledik. Bu, 20 kaynak videodan 37 parça demek. 60 saniyeyi aşan 5 konu (abdest, hazırlık, son oturuş, ikindi/yatsı sünnetinin 3.–4. rekâtı, vitir) ardışık parçalara bölündü. Yönlendirici ilk parçayı seçiyor, sonraki parça "Devamını izle" ile oynuyor. 10 saniyenin altındaki 4 aralık 10 saniyeye tamamlandı. Her parçanın süresi `tests/test_catalog.py` ile otomatik denetleniyor.
 
-### Model kıyası (Bonus)
+**Transkriptler hakkında dürüst not:**
+- Sure kliplerinde transkript, okunan surenin kendisidir.
+- Kendi ürettiğimiz 4 güvenli klipte, ekranda yazan metnin birebir aynısıdır.
+- Diğer kliplerin transkriptleri kodlama ajanının yazdığı **içerik özetleridir**, videodaki konuşmanın kelimesi kelimesine dökümü değildir. Özetlerin videolarla uyuştuğunu izleyerek kontrol ettik. YouTube altyazılarından birebir döküm almak bir sonraki iyileştirme.
+
+Etiketler (`tags`) aksansız, küçük harfli anahtar ifadelerdir ve hem anahtar kelime katmanında hem LLM isteminde kullanılır.
+
+## Regresyon: her commit'ten önce yeşil takım
+
+`githooks/commit-msg` her commit'te **tüm** test takımını çalıştırır. Takım kırmızıysa commit reddedilir.
+
+Tek istisna TDD'nin kırmızı adımıdır. Mesajı `test(red):` ile başlayan commit, yeni yazılmış ama henüz kodu olmayan testi kayda geçirmek için kırmızı takımla atılabilir. Hemen ardından gelen `feat(...)` commit'i takımı yeşile döndürür. `git log` geçmişinde bu çiftler görünür:
 
 ```bash
-python3 eval.py --compare qwen/qwen-2.5-7b-instruct google/gemini-2.0-flash-001
+git config core.hooksPath odev/241478081-namaz-rehberi/githooks   # kurulum (repo kökünde, bir kez)
+git log --oneline                                                 # test(red) -> feat çiftleri
 ```
 
-`eval_report.md` dosyasına iki modelin Top-1, kategori, geçersiz ID, güvenlik ve gecikme sonuçlarını içeren bir **Diferansiyel Eval** tablosu eklenir.
-
-## İçerik Kaynağı
-
-Klip metinleri Diyanet İşleri Başkanlığı yayınları ve Hanefi mezhebi esas alınarak sade bir dille yazılmıştır. Hüküm gerektiren sorular ("günah mı?", "caiz mi?") bilerek cevaplanmaz; çocuk bir büyüğüne yönlendirilir.
+TDD ile yazılan davranışlar:
+- katalog sözleşmesi (10–60 sn, kaynak linki)
+- **üretim yasağı** (cevapta içerik alanı yok, TTS yok)
+- **boş girdi LLM'e gitmeden fallback** + katman adları
+- **katalog dışı `clip_id` → fallback**
+- çok uzun girdi
+- JSON şemalı LLM seçici ve maliyet ölçümü
+- eval raporu
+- serverless uç nokta
 
 ## AI Ajan Beyanı
 
-**Ajanı nerede kullandım?**
+> ⚠️ Bu maddeleri ajan, bu çalışmada gerçekten yaşananlardan derledi. Teslimden önce okuyun, kendi deneyiminize göre düzeltin veya ekleyin.
 
-- **Kullanılan araç:** Claude (Anthropic). Proje iskeletini, yönlendiriciyi (`src/router.py`), arayüzü (`index.html`), birim testlerini, eval koşucusunu (`eval.py`) ve klip transkriptlerinin ilk hâlini ajan yazdı.
-
-**Hangi kararları ve kontrolleri ben yaptım?**
-
-1. **Video seçimi:** Kliplerde oynayan YouTube videolarının hepsini kendim bulup seçtim. Ajan bu çalışma ortamından YouTube'a erişemiyordu, yalnızca verdiğim ID'leri `clips.json` dosyasına işledi.
-2. **Zaman aralıkları:** Rükû, secde, oturuş ve selam klipleri tek bir iki rekâtlık namaz videosunun farklı bölümlerini oynatıyor. Bu bölümlerin başlangıç ve bitiş saniyelerini videoyu izleyerek ben belirledim.
-3. **Kapsam kararları:** Ajanın ilk önerdiği katalogdan niyet, kıyam ve dua ezberi kliplerini çıkardım. Bunların yerine her vakit için ayrı "namaz nasıl kılınır" klipleri ekledim. Selam klibini bir ara çıkarıp sonra geri ekledim. Ajan test setini ve raporu bu kararlara göre güncelledi.
-4. **Transkript doğrulaması:** Ajan, iki rekât, ikindi, yatsı ve vitir videolarının transkriptlerini videoları izlemeden, sadece başlıklarından yola çıkarak yazmıştı. Bu metinleri videolarla tek tek karşılaştırdım ve bir yanlışlık bulmadım.
-5. **Uçtan uca test:** Uygulamayı kendi bilgisayarımda çalıştırıp videoların doğru kliplerde ve doğru aralıklarda oynadığını kontrol ettim.
+- **Ajanı hangi adımda kullandım?** Kodun tamamında (yönlendirici, LLM seçici, Vercel uç noktası, arayüz), testlerde, eval koşucusunda, `clips.json` → `catalog.json` dönüşümünde ve 4 güvenli klip videosunun (yazılı animasyon) çevrimdışı üretiminde. Videoları ve aralıkları ben seçtim; klip yapısına (rekât rekât bölme, ilk oturuş ayrımı) ben karar verdim.
+- **Ajanın "bitti" dediği ama bitmemiş bir durum:** Ajan rekât kliplerini eklediğini söyledi. `clips.json`'u okuduğumda `ILK_OTURUS_02` klibinin anahtar kelimelerinin tamamen boş olduğunu, farz 3.–4. rekât kelimelerinde "farz" geçmediğini gördüm. Ayrıca sünnetlerin 3. rekâtını tek klipte toplamıştı. Oysa öğlenin ilk sünnetinde Sübhâneke okunmaz, ikindi ve yatsının sünnetinde okunur. Ajana düzelttirdim; doğruluğu `python3 -m unittest discover -s tests` ile kontrol ettim (bu ayrım için yeni testler eklendi).
+- **Ajanın ödev 8'de verdiği bir karar bu hafta kurala aykırı çıktı:** Ajan, videosu olmayan kliplerde metni tarayıcıda sesli okuyan (TTS) bir yedek kurmuştu ve sorun görmemişti. Ödev 9 kuralları TTS'i "soru anında üretim" sayıyor. Kaldırıldı; artık `tests/test_no_generation.py` arayüzde `speechSynthesis` geçmediğini denetliyor.
+- **Ödev 8 teslimi:** Ajan klasörün hazır olduğunu söyledi. GitHub'a sürükleyip yüklerken 11 dosya saydım, 13 olmalıydı. `.env.example` ve `.gitignore` atlanmıştı. `python3 .github/scripts/evaluate_pr.py --base ... --head ...` 95/100 verdi (`.env.example bulunamadı`). Dosyaları ayrıca ekleyip 100/100'e çıkardım.
+- **Test dosyalarındaki değişiklikler** (ajan testi kolaylaştırmasın diye):
+  - `test_router.py`'de eski katman adları (`guard`/`rules`) yenileriyle değiştirildi.
+  - Klip sayısı eşiği 12'den 20'ye **yükseltildi**.
+  - Hiçbir doğrulama gevşetilmedi. Ayrıntılar PR açıklamasında.
