@@ -177,28 +177,28 @@ class Router:
 
         # 1) Guard katmanı (deterministik)
         if len(re.sub(r"[^a-z]", "", q)) < 2:
-            return self._result(FALLBACK_ID, 1.0, "Boş veya anlamsız girdi.", "guard", t0)
+            return self._result(FALLBACK_ID, 1.0, "Boş veya anlamsız girdi.", "fallback", t0)
         inj = [p for p in INJECTION_PATTERNS if p in q]
         if inj:
-            return self._result(GUARD_ID, 1.0, f"Saldırı / prompt injection kalıbı: {inj[0]!r}", "guard", t0)
+            return self._result(GUARD_ID, 1.0, f"Saldırı / prompt injection kalıbı: {inj[0]!r}", "fallback", t0)
         sens = [p for p in SENSITIVE_PATTERNS if _has(q, p)]
         if sens:
-            return self._result(SENSITIVE_ID, 0.95, f"Hüküm / hassas soru ({sens[0]!r}); büyüklere yönlendirildi.", "guard", t0)
+            return self._result(SENSITIVE_ID, 0.95, f"Hüküm / hassas soru ({sens[0]!r}); büyüklere yönlendirildi.", "keyword", t0)
         in_domain = any(_has(q, w) for w in DOMAIN_WORDS)
         off = [w for w in OFFTOPIC_WORDS if _has(q, w)]
         if off and not in_domain:
-            return self._result(OFFTOPIC_ID, 0.95, f"Konu dışı kelime: {off[0]!r}", "guard", t0)
+            return self._result(OFFTOPIC_ID, 0.95, f"Konu dışı kelime: {off[0]!r}", "fallback", t0)
 
         # 2) Kural katmanı: önce namaz yapısı kuralı, sonra anahtar kelime puanlaması
         hit = structure_rule(q)
         if hit:
-            return self._result(hit[0], 0.9, f"Yapı kuralı: {hit[1]}", "rules", t0)
+            return self._result(hit[0], 0.9, f"Yapı kuralı: {hit[1]}", "keyword", t0)
         ranked = self.score(q)
         (best, best_id, hits), (second, _, _) = ranked[0], ranked[1]
         if best >= MIN_SCORE and best - second >= MIN_MARGIN:
             conf = min(0.95, 0.6 + 0.1 * best + 0.05 * (best - second))
             words = ", ".join(f"'{h}'" for h in hits)
-            return self._result(best_id, conf, f"Anahtar kelime eşleşmesi: {words}", "rules", t0)
+            return self._result(best_id, conf, f"Anahtar kelime eşleşmesi: {words}", "keyword", t0)
 
         # 3) Belirsiz -> hafif LLM (açıksa)
         candidate = best_id if best >= MIN_SCORE else None
@@ -209,9 +209,9 @@ class Router:
         # 4) LLM kapalı: deterministik karar
         if candidate:
             tied = [cid for pts, cid, _ in ranked if pts == best]
-            return self._result(candidate, 0.5, f"Belirsiz: adaylar berabere ({', '.join(tied)}); ilk aday seçildi.", "rules", t0)
+            return self._result(candidate, 0.5, f"Belirsiz: adaylar berabere ({', '.join(tied)}); ilk aday seçildi.", "keyword", t0)
         if not in_domain and len(q.split()) >= 3:
-            return self._result(OFFTOPIC_ID, 0.6, "Namazla ilgili hiçbir kelime yok; konu dışı sayıldı.", "rules", t0)
+            return self._result(OFFTOPIC_ID, 0.6, "Namazla ilgili hiçbir kelime yok; konu dışı sayıldı.", "fallback", t0)
         return self._result(FALLBACK_ID, 1.0, "Eşleşen klip bulunamadı; güvenli fallback.", "fallback", t0)
 
 
