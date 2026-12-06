@@ -1,0 +1,17 @@
+#!/bin/sh
+# Regresyon kapısı (Sommerville 8.2):
+# - Daha önce commit edilmiş BÜTÜN testler yeşil olmalı; değilse commit iptal.
+# - Bu commit'te YENİ eklenen *.test.js dosyaları TDD'nin "kırmızı" adımıdır ve kapıdan muaftır.
+# Kurulum (bir kez): git config core.hooksPath odev/241478104-akor-avcisi/.githooks
+DIR="odev/241478104-akor-avcisi"
+cd "$(git rev-parse --show-toplevel)/$DIR" || exit 0
+NEW=$(git diff --cached --name-only --relative --diff-filter=A -- tests | grep '\.test\.js$')
+RUN=""
+for f in tests/*.test.js; do
+  [ -e "$f" ] || continue
+  echo "$NEW" | grep -qx "$f" && { echo "TDD kırmızı adım, kapıdan muaf: $f"; continue; }
+  RUN="$RUN $f"
+done
+[ -z "$RUN" ] && exit 0
+echo "Regresyon kapısı:$RUN"
+node --test $RUN || { echo "Regresyon: mevcut testler kırmızı, commit iptal edildi."; exit 1; }
