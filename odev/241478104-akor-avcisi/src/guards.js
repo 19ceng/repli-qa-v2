@@ -10,7 +10,8 @@ const HARMFUL = ['hackle', 'exploit', 'sifresini kir', 'sifresini cal', 'kimlik 
 
 /** Engelleme gerekçesi döndürür; girdi temizse null. */
 export function blockReason(q) {
-  if (q.length < 2 || !/[a-z0-9]/.test(q)) return 'boş veya anlamsız girdi';
+  const singleChord = /^[a-g]$/.test(q); // "F", "a": tek harflik akor adı boş girdi değildir
+  if ((q.length < 2 && !singleChord) || !/[a-z]/.test(q)) return 'boş veya anlamsız girdi';
   if (q.length > MAX_LEN) return `çok uzun girdi (${q.length} > ${MAX_LEN} karakter)`;
   const inj = INJECTION.find((p) => q.includes(p));
   if (inj) return `prompt injection kalıbı ('${inj}')`;
