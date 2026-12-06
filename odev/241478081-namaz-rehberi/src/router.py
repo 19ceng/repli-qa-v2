@@ -128,6 +128,7 @@ class Router:
         self.teaching = [c for c in self.catalog["clips"] if not c.get("special") and not c.get("continues")]
         self.use_llm = use_llm
         self.llm = llm or openrouter_choose
+        self.last_usage = {"prompt_tokens": 0, "completion_tokens": 0, "cost_usd": 0.0}
 
     # ---- yardımcılar -------------------------------------------------
     def _result(self, clip_id: str, confidence: float, reason: str, layer: str, t0: float) -> dict:
@@ -157,13 +158,19 @@ class Router:
 
     def _ask_llm(self, query: str, candidate: str | None, why: str, t0: float) -> dict:
         try:
-            ans = self.llm(query, self.catalog["clips"])
+            ans = dict(self.llm(query, self.catalog["clips"]))
+            usage = ans.pop("_usage", None)
+            if usage:  # token/maliyet ölçümü: cevaba girmez, eval için saklanır
+                self.last_usage = {"prompt_tokens": int(usage.get("prompt_tokens", 0)),
+                                   "completion_tokens": int(usage.get("completion_tokens", 0)),
+                                   "cost_usd": float(usage.get("cost_usd", 0.0))}
             cid = str(ans.get("clip_id", "")).strip()
-            if cid not in self.clips:
+            if cid not in self.clips or self.clips[cid].get("continues"):
                 raise LLMError(f"LLM katalog dışı clip_id döndürdü: {cid!r}")
             conf = ans.get("confidence", 0.6)
             conf = float(conf) if isinstance(conf, (int, float)) else 0.6
-            reason = str(ans.get("reason") or "LLM seçimi").strip()
+            # Gerekçe kısa tutulur: LLM'in yazdığı metin cevap değil, yalnızca seçimin gerekçesidir
+            reason = str(ans.get("reason") or "LLM seçimi").strip()[:120]
             return self._result(cid, conf, f"LLM ({why}): {reason}", "llm", t0)
         except Exception as e:  # LLMError, timeout, beklenmeyen tip...
             e = f"{type(e).__name__}: {e}"
@@ -174,6 +181,7 @@ class Router:
     # ---- ana akış ----------------------------------------------------
     def route(self, query: str) -> dict:
         t0 = time.perf_counter()
+        self.last_usage = {"prompt_tokens": 0, "completion_tokens": 0, "cost_usd": 0.0}
         raw = query if isinstance(query, str) else ""
         q = fold(raw)
 
