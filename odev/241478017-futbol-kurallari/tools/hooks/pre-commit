@@ -1,22 +1,31 @@
 #!/bin/sh
 # Regresyon kancası (odev9): her commit'ten önce TÜM test takımını çalıştırır.
+# Testler çalışma dizininde DEĞİL, commit'lenecek staged anlık görüntüde (index) koşar.
 # Kurulum (repo kökünde, bir kez):  git config core.hooksPath odev/241478017-futbol-kurallari/tools/hooks
 #
 # TDD istisnası: "önce kırmızı test" commit'i için  TDD_RED=1 git commit -m "test(red): ..."
 # Bu istisna YALNIZCA staged değişikliklerin tamamı tests/ altındaysa kabul edilir;
 # kaynak kodu içeren bir commit kırmızı takımla asla geçemez.
 DIR="odev/241478017-futbol-kurallari"
-ROOT="$(git rev-parse --show-toplevel)"
+PY="${PYTHON:-python}"
 
 # Klasöre dokunmayan commit'leri engelleme
 if [ -z "$(git diff --cached --name-only -- "$DIR")" ]; then
   exit 0
 fi
 
-PY="${PYTHON:-python}"
-cd "$ROOT/$DIR" || exit 1
+SNAP="$(mktemp -d)"
+trap 'rm -rf "$SNAP"' EXIT
+git ls-files -z -- "$DIR" | xargs -0 git checkout-index --prefix="$SNAP/" --
+
+if [ ! -d "$SNAP/$DIR/tests" ]; then
+  echo "[pre-commit] staged anlık görüntüde tests/ yok; atlandı."
+  exit 0
+fi
+
+cd "$SNAP/$DIR" || exit 1
 if "$PY" -m unittest discover -s tests -q; then
-  echo "[pre-commit] test takımı YEŞİL."
+  echo "[pre-commit] test takımı (staged anlık görüntü) YEŞİL."
   exit 0
 fi
 
