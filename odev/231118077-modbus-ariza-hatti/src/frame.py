@@ -21,8 +21,9 @@ EXCEPTION_NAMES = {
 EXCEPTION_CLIPS = {
     0x01: "EXC_ILLEGAL_FUNC_01",
     0x02: "EXC_ILLEGAL_ADDR_01",
-    0x03: "EXC_ILLEGAL_ADDR_01",
+    0x03: "EXC_ILLEGAL_VALUE_01",
     0x04: "EXC_SLAVE_FAIL_01",
+    0x05: "EXC_SLAVE_FAIL_01",
     0x06: "EXC_SLAVE_FAIL_01",
 }
 MIN_BYTES = 4  # adres + fonksiyon + 2 bayt CRC: en kısa anlamlı RTU çerçevesi

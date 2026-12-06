@@ -1,0 +1,15 @@
+#!/bin/sh
+# Regresyon kapısı: bu klasöre dokunan her commit'ten önce TÜM test takımı çalışır; kırmızıysa commit reddedilir.
+# Kurulum (bir kez):  cp odev/231118077-modbus-ariza-hatti/tools/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
+DIR=odev/231118077-modbus-ariza-hatti
+git diff --cached --name-only | grep -q "^$DIR/" || exit 0
+cd "$(git rev-parse --show-toplevel)/$DIR" || exit 1
+echo "pre-commit: test takımı çalışıyor ($DIR)"
+python3 -m unittest discover -s tests -q || { echo "pre-commit: Python testleri KIRMIZI → commit reddedildi"; exit 1; }
+if [ -f tests/parity.mjs ]; then
+  node tests/parity.mjs || { echo "pre-commit: JS/Python eşleşme testi KIRMIZI → commit reddedildi"; exit 1; }
+fi
+if [ -f tests/web.test.mjs ]; then
+  node --test tests/ || { echo "pre-commit: JS testleri KIRMIZI → commit reddedildi"; exit 1; }
+fi
+echo "pre-commit: takım yeşil"
