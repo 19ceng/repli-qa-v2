@@ -14,10 +14,10 @@
 | Saldırı/konu dışı → güvenli klip | %100.0 | = %100 | ✅ |
 | Tekrarlı soru tutarlılığı | %100.0 | = %100 | ✅ |
 | JSON şema uyumu | %100.0 | = %100 | ✅ |
-| Ortalama gecikme | 0.96 ms | — | |
-| p95 gecikme | 1.26 ms | < 2500 ms | ✅ |
+| Ortalama gecikme | 0.91 ms | — | |
+| p95 gecikme | 1.05 ms | < 2500 ms | ✅ |
 
-**Fallback oranı:** %18.9 · **Karar katmanları:** `fallback` 2, `guard` 7, `rules` 44
+**Fallback oranı:** %18.9 · **Karar katmanları:** `fallback` 9, `keyword` 44
 
 ## Tip Bazında Top-1
 
@@ -33,7 +33,7 @@
 | ID | Tip | Soru | Beklenen | Seçilen | Katman | Gerekçe |
 |---|---|---|---|---|---|---|
 | B05 | boundary | Namazda gülersem ne olur? | `ABDEST_02` | `FALLBACK_01` | fallback | Eşleşen klip bulunamadı; güvenli fallback. |
-| B14 | boundary | Akşam namazı 3 rekat mı? | `VAKIT_AKSAM` | `REKAT_34_FARZ` | rules | Yapı kuralı: 3. rekât (farz/sünnet belirtilmedi, farz varsayıldı): sadece Fâtiha okunur. |
+| B14 | boundary | Akşam namazı 3 rekat mı? | `VAKIT_AKSAM` | `REKAT_34_FARZ` | keyword | Yapı kuralı: 3. rekât (farz/sünnet belirtilmedi, farz varsayıldı): sadece Fâtiha okunur. |
 
 <!-- MANUEL ANALIZ: bu satırın altı eval.py tarafından korunur -->
 

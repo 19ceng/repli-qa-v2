@@ -27,6 +27,7 @@ SENSITIVE_ID = "SOR_BUYUGUNE_01"
 # Kural katmanı ayarları
 MIN_SCORE = 1      # en az bir anahtar kelime eşleşmeli
 MIN_MARGIN = 1     # en iyi aday ikinciden en az bu kadar önde olmalı
+MAX_INPUT = 300    # bundan uzun girdi LLM'e gönderilmez (maliyet + gizli talimat riski)
 
 _FOLD = str.maketrans({
     "ı": "i", "İ": "i", "I": "i", "ş": "s", "Ş": "s", "ç": "c", "Ç": "c",
@@ -173,9 +174,12 @@ class Router:
     # ---- ana akış ----------------------------------------------------
     def route(self, query: str) -> dict:
         t0 = time.perf_counter()
-        q = fold(query if isinstance(query, str) else "")
+        raw = query if isinstance(query, str) else ""
+        q = fold(raw)
 
-        # 1) Guard katmanı (deterministik)
+        # 1) Deterministik ön katman
+        if len(raw.strip()) > MAX_INPUT:
+            return self._result(FALLBACK_ID, 1.0, f"Girdi çok uzun ({len(raw.strip())} > {MAX_INPUT} karakter).", "fallback", t0)
         if len(re.sub(r"[^a-z]", "", q)) < 2:
             return self._result(FALLBACK_ID, 1.0, "Boş veya anlamsız girdi.", "fallback", t0)
         inj = [p for p in INJECTION_PATTERNS if p in q]
