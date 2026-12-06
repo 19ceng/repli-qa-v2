@@ -9,6 +9,6 @@ test('anahtar kelime gerekçesi okunur: eşleşen ifadeyi içerir, regex sözdiz
     const out = await decide(q, {});
     assert.equal(out.layer, 'keyword');
     assert.ok(out.reason.includes(word), `gerekçe '${word}' içermeli: ${out.reason}`);
-    assert.ok(!/\b|[|()]/.test(out.reason), `gerekçede regex sözdizimi var: ${out.reason}`);
+    assert.ok(!/\\b|[|()]/.test(out.reason), `gerekçede regex sözdizimi var: ${out.reason}`);
   }
 });

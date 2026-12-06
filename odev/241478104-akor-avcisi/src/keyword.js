@@ -41,7 +41,10 @@ function parseChords(q) {
 }
 
 export function keywordMatch(q) {
-  for (const [clipId, re] of CONCEPTS) if (re.test(q)) return { clip_id: clipId, reason: `anahtar kelime: ${re.source.slice(0, 40)}…` };
+  for (const [clipId, re] of CONCEPTS) {
+    const m = q.match(re);
+    if (m) return { clip_id: clipId, reason: `anahtar kelime eşleşti: '${m[0].trim().slice(0, 60)}'` };
+  }
 
   const bad = q.match(UNSUPPORTED);
   if (bad) return { unsupported: bad[0] };
