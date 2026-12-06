@@ -1,0 +1,13 @@
+{
+  "name": "akor-avcisi",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "repli-qa v2 — gitar akorları için 'decision, not generate' klip seçici",
+  "scripts": {
+    "test": "node --test tests/",
+    "eval": "node eval.mjs",
+    "dev": "node dev-server.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

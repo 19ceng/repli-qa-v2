@@ -1,0 +1,261 @@
+{
+  "domain": "Akor Avcısı — gitar akorları ve temel gitar teknikleri",
+  "version": "1.0.0",
+  "fallback_clip": "FALLBACK_ISTEK",
+  "transcript_note": "Transkriptler YouTube otomatik altyazısından (ASR) alındı ve elle düzeltildi. Köşeli parantez içindeki kısımlar konuşma değil, ekranda görünenin notudur.",
+  "clips": [
+    {
+      "clip_id": "AKOR_A",
+      "title": "A (La majör) akoru nasıl basılır",
+      "kind": "chord", "chord": "A",
+      "channel": "Onur Art", "video_id": "kBwGP5a8TSQ",
+      "source_url": "https://www.youtube.com/watch?v=kBwGP5a8TSQ&t=60s",
+      "start_s": 60, "end_s": 79,
+      "transcript": "İlk olarak la majör akoru. Şuradaki animasyondan da görebilirsiniz. La majör. [Ekranda: A akor diyagramı]",
+      "tags": ["a", "la majör", "la major", "a majör", "a akoru"],
+      "verified": "kare + transkript"
+    },
+    {
+      "clip_id": "AKOR_AM",
+      "title": "Am (La minör) akoru nasıl basılır",
+      "kind": "chord", "chord": "Am",
+      "channel": "Onur Art", "video_id": "kBwGP5a8TSQ",
+      "source_url": "https://www.youtube.com/watch?v=kBwGP5a8TSQ&t=79s",
+      "start_s": 79, "end_s": 89,
+      "transcript": "Burada serçe parmağımı kaldırdım, işaret parmağımı koydum: la minör. [Ekranda: Am akor diyagramı]",
+      "tags": ["am", "la minör", "la minor", "a minör", "am akoru"],
+      "verified": "kare + transkript"
+    },
+    {
+      "clip_id": "AKOR_B",
+      "title": "B (Si majör) akoru nasıl basılır",
+      "kind": "chord", "chord": "B",
+      "channel": "Onur Art", "video_id": "kBwGP5a8TSQ",
+      "source_url": "https://www.youtube.com/watch?v=kBwGP5a8TSQ&t=89s",
+      "start_s": 89, "end_s": 105,
+      "transcript": "Bu bir B akoru, ikinci perdede barre var. Si majör. [Ekranda: B akor diyagramı]",
+      "tags": ["b", "si majör", "si major", "b majör", "b akoru", "h akoru"],
+      "verified": "kare + transkript"
+    },
+    {
+      "clip_id": "AKOR_BM",
+      "title": "Bm (Si minör) akoru nasıl basılır",
+      "kind": "chord", "chord": "Bm",
+      "channel": "Onur Art", "video_id": "kBwGP5a8TSQ",
+      "source_url": "https://www.youtube.com/watch?v=kBwGP5a8TSQ&t=105s",
+      "start_s": 105, "end_s": 115,
+      "transcript": "Bm, si minör. [Ekranda: Bm akor diyagramı]",
+      "tags": ["bm", "si minör", "si minor", "b minör", "bm akoru"],
+      "verified": "kare + transkript"
+    },
+    {
+      "clip_id": "AKOR_C",
+      "title": "C (Do majör) akoru nasıl basılır",
+      "kind": "chord", "chord": "C",
+      "channel": "Onur Art", "video_id": "kBwGP5a8TSQ",
+      "source_url": "https://www.youtube.com/watch?v=kBwGP5a8TSQ&t=115s",
+      "start_s": 115, "end_s": 130,
+      "transcript": "Bu do majör, C. [Ekranda: C akor diyagramı]",
+      "tags": ["c", "do majör", "do major", "c majör", "c akoru"],
+      "verified": "kare + transkript"
+    },
+    {
+      "clip_id": "AKOR_CM",
+      "title": "Cm (Do minör) akoru nasıl basılır",
+      "kind": "chord", "chord": "Cm",
+      "channel": "Onur Art", "video_id": "kBwGP5a8TSQ",
+      "source_url": "https://www.youtube.com/watch?v=kBwGP5a8TSQ&t=130s",
+      "start_s": 130, "end_s": 143,
+      "transcript": "Cm, do minör. [Ekranda: Cm akor diyagramı, barreli basış]",
+      "tags": ["cm", "do minör", "do minor", "c minör", "cm akoru"],
+      "verified": "kare + transkript"
+    },
+    {
+      "clip_id": "AKOR_D",
+      "title": "D (Re majör) akoru nasıl basılır",
+      "kind": "chord", "chord": "D",
+      "channel": "Onur Art", "video_id": "kBwGP5a8TSQ",
+      "source_url": "https://www.youtube.com/watch?v=kBwGP5a8TSQ&t=143s",
+      "start_s": 143, "end_s": 154,
+      "transcript": "Re majör. [Ekranda: D akor diyagramı]",
+      "tags": ["d", "re majör", "re major", "d majör", "d akoru"],
+      "verified": "kare + transkript"
+    },
+    {
+      "clip_id": "AKOR_DM",
+      "title": "Dm (Re minör) akoru nasıl basılır",
+      "kind": "chord", "chord": "Dm",
+      "channel": "Onur Art", "video_id": "kBwGP5a8TSQ",
+      "source_url": "https://www.youtube.com/watch?v=kBwGP5a8TSQ&t=154s",
+      "start_s": 154, "end_s": 165,
+      "transcript": "Dm, re minör. [Ekranda: Dm akor diyagramı]",
+      "tags": ["dm", "re minör", "re minor", "d minör", "dm akoru"],
+      "verified": "kare + transkript"
+    },
+    {
+      "clip_id": "AKOR_E",
+      "title": "E (Mi majör) akoru nasıl basılır",
+      "kind": "chord", "chord": "E",
+      "channel": "Onur Art", "video_id": "kBwGP5a8TSQ",
+      "source_url": "https://www.youtube.com/watch?v=kBwGP5a8TSQ&t=165s",
+      "start_s": 165, "end_s": 175,
+      "transcript": "Evet, mi majör. [Ekranda: E akor diyagramı]",
+      "tags": ["e", "mi majör", "mi major", "e majör", "e akoru"],
+      "verified": "kare + transkript"
+    },
+    {
+      "clip_id": "AKOR_EM",
+      "title": "Em (Mi minör) akoru nasıl basılır",
+      "kind": "chord", "chord": "Em",
+      "channel": "Onur Art", "video_id": "kBwGP5a8TSQ",
+      "source_url": "https://www.youtube.com/watch?v=kBwGP5a8TSQ&t=175s",
+      "start_s": 175, "end_s": 185,
+      "transcript": "[Konuşma yok. Ekranda: \"Mi Minör\" yazısı ve Em akor diyagramı, akor çalınıyor]",
+      "tags": ["em", "mi minör", "mi minor", "e minör", "em akoru"],
+      "verified": "kare"
+    },
+    {
+      "clip_id": "AKOR_F",
+      "title": "F (Fa majör) akoru nasıl basılır",
+      "kind": "chord", "chord": "F",
+      "channel": "Onur Art", "video_id": "kBwGP5a8TSQ",
+      "source_url": "https://www.youtube.com/watch?v=kBwGP5a8TSQ&t=185s",
+      "start_s": 185, "end_s": 196,
+      "transcript": "Fa majör. [Ekranda: F akor diyagramı, birinci perdede barre]",
+      "tags": ["f", "fa majör", "fa major", "f majör", "f akoru"],
+      "verified": "kare + transkript"
+    },
+    {
+      "clip_id": "AKOR_FM",
+      "title": "Fm (Fa minör) akoru nasıl basılır",
+      "kind": "chord", "chord": "Fm",
+      "channel": "Onur Art", "video_id": "kBwGP5a8TSQ",
+      "source_url": "https://www.youtube.com/watch?v=kBwGP5a8TSQ&t=196s",
+      "start_s": 196, "end_s": 209,
+      "transcript": "Fa minör. [Ekranda: Fm akor diyagramı, birinci perdede barre]",
+      "tags": ["fm", "fa minör", "fa minor", "f minör", "fm akoru"],
+      "verified": "kare + transkript"
+    },
+    {
+      "clip_id": "AKOR_G",
+      "title": "G (Sol majör) akoru: iki basış şekli",
+      "kind": "chord", "chord": "G",
+      "channel": "Onur Art", "video_id": "kBwGP5a8TSQ",
+      "source_url": "https://www.youtube.com/watch?v=kBwGP5a8TSQ&t=209s",
+      "start_s": 209, "end_s": 234,
+      "transcript": "G'nin iki tane basılış tekniği var. Şöyle basabilirsiniz, bakın; ya da bu şekilde basabilirsiniz, serçe parmak aşağıda. Bu G, sol majör. [Ekranda: G akor diyagramı]",
+      "tags": ["g", "sol majör", "sol major", "g majör", "g akoru"],
+      "verified": "kare + transkript"
+    },
+    {
+      "clip_id": "AKOR_GM",
+      "title": "Gm (Sol minör) akoru nasıl basılır",
+      "kind": "chord", "chord": "Gm",
+      "channel": "Onur Art", "video_id": "kBwGP5a8TSQ",
+      "source_url": "https://www.youtube.com/watch?v=kBwGP5a8TSQ&t=233s",
+      "start_s": 233, "end_s": 243,
+      "transcript": "[Konuşma yok. Ekranda: \"Sol Minör\" yazısı ve Gm akor diyagramı, üçüncü perdede barre]",
+      "tags": ["gm", "sol minör", "sol minor", "g minör", "gm akoru"],
+      "verified": "kare"
+    },
+    {
+      "clip_id": "AKOR_NEDIR",
+      "title": "Akor nedir?",
+      "kind": "concept",
+      "channel": "Onur Art", "video_id": "3rhilvoDDA0",
+      "source_url": "https://www.youtube.com/watch?v=3rhilvoDDA0&t=0s",
+      "start_s": 0, "end_s": 38,
+      "transcript": "Akorlar nedir? Esasında gitarda belli başlı yerlere aynı anda basarak çıkardığımız seslerdir. Bu akorların isimleri var: Am, Dm, E gibi. Tek başına akor çaldığımda ne çaldığım anlaşılmaz; çünkü akor bir eşlikçidir. Akor çalarken mutlaka şarkı söylemelisiniz ya da başka bir enstrüman size eşlik etmeli.",
+      "tags": ["akor nedir", "akor ne demek", "akor ne işe yarar", "eşlik", "akorun anlamı"],
+      "verified": "transkript"
+    },
+    {
+      "clip_id": "AKOR_AKORT_FARKI",
+      "title": "Akor ile akort arasındaki fark",
+      "kind": "concept",
+      "channel": "Onur Art", "video_id": "3rhilvoDDA0",
+      "source_url": "https://www.youtube.com/watch?v=3rhilvoDDA0&t=38s",
+      "start_s": 38, "end_s": 69,
+      "transcript": "Başlamadan önce gitarınızdan güzel bir ses çıkması için akort yapmanız lazım. Akor ve akort iki ayrı kavram: akort, gitarın tellerini burgularla sıkıp gevşeterek ayarladığımız sistemdir. Akort yapmadıysanız telefonunuza indireceğiniz bir uygulamayla akordunuzu halledin, sonra bu videoya geçin.",
+      "tags": ["akor akort farkı", "akort ile akor", "akor mu akort mu", "akord ne demek", "akort ne demek"],
+      "verified": "transkript"
+    },
+    {
+      "clip_id": "DIYAGRAM_OKUMA",
+      "title": "Akor diyagramı nasıl okunur?",
+      "kind": "concept",
+      "channel": "Onur Art", "video_id": "3rhilvoDDA0",
+      "source_url": "https://www.youtube.com/watch?v=3rhilvoDDA0&t=69s",
+      "start_s": 69, "end_s": 90,
+      "transcript": "Bu bastığımız akorları kağıt üzerinde veya ekranda nasıl görüyoruz, anlatayım. Akor diyagramları gitarı dik tutuyormuş gibi çizilir: yukarı doğru gördüğünüz dikey çizgiler gitarın telleri, yatay olanlar ise perdeler. Parmak numaralarını da renklendirdim.",
+      "tags": ["diyagram", "akor şeması", "akor tablosu", "akor nasıl okunur", "dikey çizgi", "yatay çizgi", "parmak numarası"],
+      "verified": "transkript"
+    },
+    {
+      "clip_id": "DIYAGRAM_CARPI",
+      "title": "Diyagramdaki çarpı (X): çalınmayan tel ve parmakları dik tutmak",
+      "kind": "concept",
+      "channel": "Onur Art", "video_id": "3rhilvoDDA0",
+      "source_url": "https://www.youtube.com/watch?v=3rhilvoDDA0&t=135s",
+      "start_s": 135, "end_s": 168,
+      "transcript": "Diyagramda da yazıyor: en üstteki telde bir çarpı var. Bu çarpı, en üstteki teli çalmıyorum demek; vururken üstteki tele vurmuyorum, bir alttaki telden başlıyorum. Burası önemli bir nokta, lütfen kaçırmayın. Parmaklarınızı aşağıya doğru yatırmayın, biraz dik tutun. Bunu yaptıktan sonra aşağıya doğru bir vuruş yapıyorum ve çıkan ses böyle olmalı.",
+      "tags": ["çarpı", "x işareti", "çalınmayan tel", "tel çalmıyor", "parmak dik", "boğuk ses", "vızıltı", "cızırtı"],
+      "verified": "transkript"
+    },
+    {
+      "clip_id": "KOLAY_F",
+      "title": "Barresiz kolay F akoru",
+      "kind": "concept",
+      "channel": "Onur Art", "video_id": "3rhilvoDDA0",
+      "source_url": "https://www.youtube.com/watch?v=3rhilvoDDA0&t=648s",
+      "start_s": 648, "end_s": 693,
+      "transcript": "F, barreli basılan zor bir akor; barresiz versiyonları da var. Ben size bugün en kolay versiyonu göstereceğim: C akorundayken yüzük ve orta parmaklarınızı birer tel aşağıya indiriyorsunuz, bu kadar. Bir, iki, üç; sıralı bir şekilde basıyorum. Burada da yine üstteki teli çalmıyorum.",
+      "tags": ["kolay f", "f zor", "barresiz f", "f akoru basamıyorum", "f akorunun kolay hali", "mini f"],
+      "verified": "transkript"
+    },
+    {
+      "clip_id": "AKOR_GECIS",
+      "title": "Akor geçişleri neden yavaş? Sabır ve çalışma",
+      "kind": "concept",
+      "channel": "Onur Art", "video_id": "3rhilvoDDA0",
+      "source_url": "https://www.youtube.com/watch?v=3rhilvoDDA0&t=737s",
+      "start_s": 737, "end_s": 761,
+      "transcript": "Bu akorları çalışmanız gerekiyor. İlk günden güzel sesler çıkmaz; çalıştıktan sonra da hızlı geçişler yapamadığınızı fark edersiniz, parmaklar tek tek yerleşir. Zamanla olur: üç ay, beş ay, bir yıl sonra hızlı akor geçişleri yapabilirsiniz; yeter ki pes etmeyin ve sabırlı davranın.",
+      "tags": ["akor geçişi", "geçiş", "hızlı geçiş", "parmaklar yavaş", "ne kadar sürede", "pes etmek", "sabır"],
+      "verified": "transkript"
+    },
+    {
+      "clip_id": "BARE_MANTIGI",
+      "title": "Barre (bare) akor mantığı",
+      "kind": "concept",
+      "channel": "Onur Art", "video_id": "LaAaqbOccwQ",
+      "source_url": "https://www.youtube.com/watch?v=LaAaqbOccwQ&t=12s",
+      "start_s": 12, "end_s": 65,
+      "transcript": "Barreli akorlardan sürekli kaçan bir gitarist olmayın. Barre akorların mantığı aslında şudur: mesela burada bir E akoru olsun; barre, onun ileri doğru kaymış halidir. Akoru kaydırırken buradaki sıfır noktasını, yani boş telleri de birlikte kaydırmak lazım; diğer parmaklarım E akorunu basmaya devam ediyor. Artık bu mi majör şeklini her yere taşıyabilirim; ismi değişir ama şekil aynı. Em'i kaydırırsam minör pozisyonu olur, onu da her yere taşıyabilirim.",
+      "tags": ["bare", "barre", "bareli", "barreli", "bare akor", "işaret parmağı", "kaydırmak"],
+      "verified": "transkript"
+    },
+    {
+      "clip_id": "AKORT_YAPMA",
+      "title": "Uygulamayla gitar akort etmek",
+      "kind": "concept",
+      "channel": "Onur Art", "video_id": "2OK2CfrHWsA",
+      "source_url": "https://www.youtube.com/watch?v=2OK2CfrHWsA&t=134s",
+      "start_s": 134, "end_s": 191,
+      "transcript": "Şu anda en üst teli akort ediyorum, bir defa vurdum. Kırmızı bölgede, sol tarafta kalmış; yukarıdaki panel 'tune up' diyor, yani yukarı çıkarmamı söylüyor. Amacımız ortadaki çizgiye getirmek, yani teli sıkmam gerekiyor: sıkmak için burguyu saat yönünün tersine çeviriyorum, bu sırada sağ elimle tele vurmaya devam ediyorum. Sıfır noktasını bulmak amacımız; yeşil yandığında uygulama onay işareti veriyor. Şimdi bir alttaki tele geçeyim.",
+      "tags": ["akort", "akord", "akort yapmak", "tune", "tuner", "burgu", "ses bozuk", "detone", "akordu kaçmış"],
+      "verified": "transkript"
+    },
+    {
+      "clip_id": "FALLBACK_ISTEK",
+      "title": "Bu konuda bir ders yok — istek dersini yorumlara yaz",
+      "kind": "fallback",
+      "channel": "Onur Art", "video_id": "kBwGP5a8TSQ",
+      "source_url": "https://www.youtube.com/watch?v=kBwGP5a8TSQ&t=273s",
+      "start_s": 273, "end_s": 288,
+      "transcript": "Videomuzun sonuna geldik; umarım sizin için faydalı bir video olmuştur. Sizin de istek dersiniz varsa lütfen yorumlar kısmından bana belirtin.",
+      "tags": [],
+      "verified": "transkript"
+    }
+  ]
+}
