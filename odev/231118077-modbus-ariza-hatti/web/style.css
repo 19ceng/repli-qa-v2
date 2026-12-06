@@ -1,0 +1,62 @@
+:root {
+  --bg: #0b0f0d; --panel: #111814; --line: #1f2c25; --text: #e4efe8; --muted: #8aa094;
+  --a: #50ffa0; --b: #ffb347; --bad: #ff5c5c; --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, sans-serif; }
+a { color: var(--a); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.app { max-width: 860px; margin: 0 auto; padding: 28px 20px 24px; }
+.brand { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+h1 { margin: 0; font-size: 28px; letter-spacing: -.3px; }
+.pill { font: 12px var(--mono); color: var(--b); border: 1px solid #5a4423; border-radius: 999px; padding: 2px 10px; }
+.led { width: 12px; height: 12px; border-radius: 50%; background: var(--a); box-shadow: 0 0 12px var(--a); animation: blink 1.6s infinite; }
+@keyframes blink { 50% { opacity: .35; } }
+.sub { color: var(--muted); margin: 8px 0 18px; max-width: 70ch; }
+.sub b { color: var(--text); }
+
+.stage { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; min-height: 300px; }
+.hidden { display: none !important; }
+.idle video, .waiting video { width: 100%; border-radius: 10px; display: block; background: #000; }
+.idle p, .wait-msg { color: var(--muted); text-align: center; margin: 10px 0 0; }
+.wait-msg { font: 14px var(--mono); color: var(--a); }
+
+.clip { animation: fade .35s ease; }
+@keyframes fade { from { opacity: 0; transform: translateY(6px); } }
+.player { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 10px; overflow: hidden; }
+.player iframe, .player video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.clip-head h2 { margin: 14px 0 4px; font-size: 20px; }
+.src { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
+.range { font-family: var(--mono); color: var(--text); }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; }
+.badge { font: 12px var(--mono); padding: 3px 9px; border-radius: 999px; background: #10241a; color: var(--a); border: 1px solid #23523a; }
+.badge.layer-llm { color: #8ab4ff; border-color: #2b4775; background: #0f1a2b; }
+.badge.layer-fallback, .badge.layer-guard { color: var(--b); border-color: #5a4423; background: #241a0d; }
+.why { margin-top: 12px; padding: 10px 14px; border: 1px dashed var(--line); border-radius: 8px; font-size: 14px; }
+.why .k { color: var(--a); font-weight: 600; }
+.summary { margin: 12px 0 6px; }
+.transcript summary, .catalog summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+.transcript p { font-size: 14px; color: #cfe3d7; font-style: italic; }
+
+.frame { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.byte { font: 600 15px var(--mono); padding: 5px 8px; border-radius: 6px; border: 1px solid var(--line); background: #0a120e; }
+.byte.addr, b.addr { color: #8ab4ff; } .byte.fc, b.fc { color: var(--b); } .byte.data { color: var(--text); }
+.byte.crc.ok { color: var(--a); border-color: #23523a; } .byte.crc.bad { color: var(--bad); border-color: #5a2525; text-decoration: line-through; }
+.frame-legend { flex-basis: 100%; font-size: 13px; color: var(--muted); }
+b.crc-l { color: var(--a); }
+
+.ask { display: flex; gap: 8px; margin-top: 16px; }
+.ask input { flex: 1; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font-size: 16px; }
+.ask input:focus { outline: 2px solid var(--a); outline-offset: 1px; }
+.ask button { padding: 0 22px; border: 0; border-radius: 10px; background: var(--a); color: #04140b; font-weight: 800; letter-spacing: .6px; cursor: pointer; }
+.ask button:disabled { opacity: .5; cursor: wait; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.chips button { background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 13px; cursor: pointer; }
+.chips button:hover { color: var(--text); border-color: var(--muted); }
+
+.catalog { margin-top: 20px; }
+.catalog ol { font-size: 14px; padding-left: 22px; }
+.catalog li { margin: 6px 0; }
+.catalog small { color: var(--muted); font-family: var(--mono); }
+footer { display: flex; justify-content: space-between; margin-top: 24px; color: var(--muted); font-size: 13px; }
+@media (max-width: 560px) { .ask { flex-direction: column; } .ask button { padding: 12px; } }
