@@ -2,7 +2,7 @@
 
 > YZM301 · Ödev 9 · **"Üretme, Seç!"** — Gitara yeni başlayan biri "Am nasıl basılır?" diye sorduğunda uzun bir metin yazılmaz; bir gitar hocasının **tam o anı anlattığı 10–60 saniyelik YouTube kesiti** oynar. Soru anında hiçbir metin, ses ya da video üretilmez.
 
-- **Canlı uygulama:** _CANLI_LINK_
+- **Canlı uygulama:** https://akor-avcisi.vercel.app
 - **Demo video (60–90 sn):** _DEMO_LINK_
 - **Sözleşme ve eşikler:** [SPEC.md](SPEC.md) · **Ölçüm:** [eval_report.md](eval_report.md) · **Katalog:** [catalog.json](catalog.json)
 
