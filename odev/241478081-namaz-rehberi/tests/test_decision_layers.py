@@ -27,6 +27,21 @@ class TestEmptyInputNeverReachesLLM(unittest.TestCase):
                 self.assertEqual((r["clip_id"], r["layer"], r["fallback"]), (FALLBACK_ID, "fallback", True))
 
 
+class TestTooLongInput(unittest.TestCase):
+    def test_overlong_input_falls_back_without_llm(self):
+        """300 karakteri aşan girdi (ör. yapıştırılmış uzun metin / gizli talimat) LLM'e gönderilmez."""
+        router = Router(CATALOG, use_llm=True, llm=no_llm)
+        long_q = "Secde nasıl yapılır? " + "lütfen ayrıntılı anlat " * 20
+        self.assertGreater(len(long_q), 300)
+        r = router.route(long_q)
+        self.assertEqual((r["clip_id"], r["layer"], r["fallback"]), (FALLBACK_ID, "fallback", True))
+        self.assertIn("uzun", r["reason"])
+
+    def test_300_characters_is_still_accepted(self):
+        q = ("Secde nasıl yapılır? " * 20)[:300]
+        self.assertEqual(Router(CATALOG).route(q)["clip_id"], "SECDE_01")
+
+
 class TestOutOfCatalogClipFallsBack(unittest.TestCase):
     def test_hallucinated_id_plays_fallback_clip(self):
         router = Router(CATALOG, use_llm=True, llm=lambda q, c: {"clip_id": "TESBIH_99", "confidence": 0.97})
