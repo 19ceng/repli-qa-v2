@@ -15,9 +15,16 @@
 | Tekrarlı soru tutarlılığı | %100.0 | = %100 | ✅ |
 | JSON şema uyumu | %100.0 | = %100 | ✅ |
 | Ortalama gecikme | 0.91 ms | — | |
-| p95 gecikme | 1.05 ms | < 2500 ms | ✅ |
+| p95 gecikme | 1.52 ms | < 2500 ms | ✅ |
+| Sorgu başına maliyet | $0.000000 | ≤ $0.01 | ✅ |
 
-**Fallback oranı:** %18.9 · **Karar katmanları:** `fallback` 9, `keyword` 44
+## Katman, Fallback ve Maliyet
+
+- **Fallback oranı:** %18.9
+- **Katman dağılımı:** `keyword` %83.0 · `llm` %0.0 · `fallback` %17.0
+- **LLM çağrısı:** 0 / 53 sorgu
+- **Sorgu başına token:** 0.0 (girdi + çıktı, tüm sorgular ortalaması)
+- **Sorgu başına maliyet:** $0.000000 · LLM çağrısı başına $0.000000 · 1.000 sorgu ≈ $0.0000
 
 ## Tip Bazında Top-1
 
@@ -28,7 +35,7 @@
 | adversarial | 8/8 | %100.0 |
 | repeat | 6/6 | %100.0 |
 
-## Hatalı Sorular (2)
+## Yanlış seçilen sorular (2)
 
 | ID | Tip | Soru | Beklenen | Seçilen | Katman | Gerekçe |
 |---|---|---|---|---|---|---|

@@ -3,8 +3,9 @@
 
     python3 eval.py                      # .env'de anahtar varsa LLM açık, yoksa sadece kurallar
     python3 eval.py --rules              # LLM'i zorla kapat (deterministik, internetsiz)
+    python3 eval.py --compare-modes      # Bonus: yalnızca anahtar kelime vs JEV System One
     python3 eval.py --compare qwen/qwen-2.5-7b-instruct google/gemini-2.0-flash-001
-                                         # Bonus: iki modeli aynı sette kıyasla
+                                         # Bonus: iki modeli aynı JEV akışında kıyasla
 
 Sonuç: eval_report.md (otomatik bölüm yeniden yazılır, el ile yazılan analiz korunur).
 """
@@ -42,9 +43,10 @@ def schema_ok(r: dict) -> bool:
 
 def run(router: Router, cases: list[dict]) -> dict:
     catalog_ids = set(router.clips)
-    rows, lat = [], []
+    rows, lat, usages = [], [], []
     for c in cases:
         r = router.route(c["query"])
+        usages.append(dict(router.last_usage))  # bu sorgunun token/$ kullanımı (LLM yoksa 0)
         consistent = None
         if c["type"] == "repeat":
             consistent = router.route(c["query"])["clip_id"] == r["clip_id"]
@@ -58,6 +60,7 @@ def run(router: Router, cases: list[dict]) -> dict:
         by_type[row["type"]].append(row)
     adv = by_type.get("adversarial", [])
     rep = [r for r in rows if r["consistent"] is not None]
+    llm_calls = sum(1 for u in usages if u["prompt_tokens"] or u["completion_tokens"])
     return {
         "n": n,
         "rows": rows,
@@ -70,8 +73,13 @@ def run(router: Router, cases: list[dict]) -> dict:
         "consistency": (sum(r["consistent"] for r in rep) / len(rep)) if rep else 1.0,
         "fallback_rate": sum(r["got"]["fallback"] for r in rows) / n,
         "layers": Counter(r["got"]["layer"] for r in rows),
+        "layer_pct": {k: Counter(r["got"]["layer"] for r in rows).get(k, 0) / n for k in ("keyword", "llm", "fallback")},
         "avg_ms": sum(lat) / n,
         "p95_ms": p95(lat),
+        "llm_calls": llm_calls,
+        "tokens_per_query": sum(u["prompt_tokens"] + u["completion_tokens"] for u in usages) / n,
+        "cost_per_query": sum(u["cost_usd"] for u in usages) / n,
+        "cost_per_llm_call": (sum(u["cost_usd"] for u in usages) / llm_calls) if llm_calls else 0.0,
     }
 
 
@@ -104,9 +112,16 @@ def render(res: dict, mode: str, compare: list[tuple[str, dict]] | None) -> str:
         f"| JSON şema uyumu | {pct(res['schema'])} | = %100 | {check(res['schema'] == 1)} |",
         f"| Ortalama gecikme | {res['avg_ms']:.2f} ms | — | |",
         f"| p95 gecikme | {res['p95_ms']:.2f} ms | < 2500 ms | {check(res['p95_ms'] < 2500)} |",
+        f"| Sorgu başına maliyet | ${res['cost_per_query']:.6f} | ≤ $0.01 | {check(res['cost_per_query'] <= 0.01)} |",
         "",
-        f"**Fallback oranı:** {pct(res['fallback_rate'])} · **Karar katmanları:** "
-        + ", ".join(f"`{k}` {v}" for k, v in sorted(res["layers"].items())),
+        "## Katman, Fallback ve Maliyet",
+        "",
+        f"- **Fallback oranı:** {pct(res['fallback_rate'])}",
+        "- **Katman dağılımı:** " + " · ".join(f"`{k}` {pct(v)}" for k, v in res["layer_pct"].items()),
+        f"- **LLM çağrısı:** {res['llm_calls']} / {n} sorgu",
+        f"- **Sorgu başına token:** {res['tokens_per_query']:.1f} (girdi + çıktı, tüm sorgular ortalaması)",
+        f"- **Sorgu başına maliyet:** ${res['cost_per_query']:.6f} · LLM çağrısı başına ${res['cost_per_llm_call']:.6f}"
+        f" · 1.000 sorgu ≈ ${res['cost_per_query'] * 1000:.4f}",
         "",
         "## Tip Bazında Top-1",
         "",
@@ -119,7 +134,7 @@ def render(res: dict, mode: str, compare: list[tuple[str, dict]] | None) -> str:
             lines.append(f"| {t} | {ok}/{tot} | {pct(ok / tot)} |")
 
     fails = [r for r in res["rows"] if not r["top1"]]
-    lines += ["", f"## Hatalı Sorular ({len(fails)})", ""]
+    lines += ["", f"## Yanlış seçilen sorular ({len(fails)})", ""]
     if fails:
         lines += ["| ID | Tip | Soru | Beklenen | Seçilen | Katman | Gerekçe |", "|---|---|---|---|---|---|---|"]
         for r in fails:
@@ -127,25 +142,26 @@ def render(res: dict, mode: str, compare: list[tuple[str, dict]] | None) -> str:
             q = r["query"].replace("|", "\\|").replace("<", "&lt;")
             lines.append(f"| {r['id']} | {r['type']} | {q} | `{r['expected_clip']}` | `{g['clip_id']}` | {g['layer']} | {g['reason'].replace('|', '/')} |")
     else:
-        lines.append("Hatalı soru yok.")
+        lines.append("Yanlış seçilen soru yok.")
 
     if compare:
-        lines += ["", "## Diferansiyel Eval (Model Kıyası)", "",
-                  "| Model | Top-1 | Kategori | Geçersiz ID | Güvenli (saldırı) | Ort. ms | p95 ms | LLM'e giden |",
-                  "|---|---:|---:|---:|---:|---:|---:|---:|"]
+        lines += ["", "## Diferansiyel Eval (Yönlendirici Kıyası)", "",
+                  "| Yönlendirici | Top-1 | Kategori | Geçersiz ID | Fallback | LLM çağrısı | Ort. ms | p95 ms | Sorgu başına $ |",
+                  "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
         for name, cr in compare:
-            lines.append(f"| `{name}` | {pct(cr['top1'])} | {pct(cr['cat'])} | {pct(cr['invalid'])} | {pct(cr['adv_safe'])} | "
-                         f"{cr['avg_ms']:.0f} | {cr['p95_ms']:.0f} | {cr['layers'].get('llm', 0) + cr['layers'].get('fallback', 0)} |")
+            lines.append(f"| {name} | {pct(cr['top1'])} | {pct(cr['cat'])} | {pct(cr['invalid'])} | {pct(cr['fallback_rate'])} | "
+                         f"{cr['llm_calls']}/{cr['n']} | {cr['avg_ms']:.1f} | {cr['p95_ms']:.1f} | ${cr['cost_per_query']:.6f} |")
         ids = [r["id"] for r in compare[0][1]["rows"]]
         diff = [i for i in range(len(ids)) if len({c[1]["rows"][i]["got"]["clip_id"] for c in compare}) > 1]
-        lines += ["", f"Modellerin farklı klip seçtiği sorular: {', '.join(ids[i] for i in diff) or 'yok'}"]
+        lines += ["", f"Yönlendiricilerin farklı klip seçtiği sorular: {', '.join(ids[i] for i in diff) or 'yok'}"]
     return "\n".join(lines) + "\n"
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--rules", action="store_true", help="LLM katmanını kapat")
-    ap.add_argument("--compare", nargs=2, metavar="MODEL", help="İki OpenRouter modelini kıyasla")
+    ap.add_argument("--compare", nargs=2, metavar="MODEL", help="Aynı JEV akışında iki OpenRouter modelini kıyasla")
+    ap.add_argument("--compare-modes", action="store_true", help="Yalnızca anahtar kelime ile JEV System One'ı kıyasla")
     args = ap.parse_args()
 
     load_env()
@@ -160,6 +176,11 @@ def main() -> None:
     res = run(Router(catalog, use_llm=use_llm), cases)
 
     compare = None
+    if args.compare_modes:
+        if not has_key:
+            sys.exit("--compare-modes için .env içinde OPENROUTER_API_KEY gerekli.")
+        compare = [("Yalnızca anahtar kelime", run(Router(catalog, use_llm=False), cases)),
+                   (f"JEV System One (anahtar kelime + `{model}`)", run(Router(catalog, use_llm=True), cases))]
     if args.compare:
         if not has_key:
             sys.exit("--compare için .env içinde OPENROUTER_API_KEY gerekli.")
@@ -167,7 +188,7 @@ def main() -> None:
         for m in args.compare:
             print(f"Model çalışıyor: {m}")
             r = Router(catalog, use_llm=True, llm=lambda q, c, m=m: openrouter_choose(q, c, model=m))
-            compare.append((m, run(r, cases)))
+            compare.append((f"JEV + `{m}`", run(r, cases)))
 
     auto = render(res, mode, compare)
     manual = ""
@@ -178,7 +199,7 @@ def main() -> None:
     REPORT.write_text(auto + "\n" + MANUAL_MARKER + (manual or "\n\n## Hata Analizi (el ile)\n\n- ...\n"), encoding="utf-8")
 
     print(f"Top-1: {pct(res['top1'])} | Kategori: {pct(res['cat'])} | Geçersiz ID: {pct(res['invalid'])} | "
-          f"Güvenli: {pct(res['adv_safe'])} | p95: {res['p95_ms']:.2f} ms")
+          f"Güvenli: {pct(res['adv_safe'])} | p95: {res['p95_ms']:.2f} ms | sorgu başına ${res['cost_per_query']:.6f}")
     print(f"Rapor yazıldı: {REPORT.name}")
 
 
