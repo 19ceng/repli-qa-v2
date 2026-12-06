@@ -1,0 +1,166 @@
+rules_version = '2';
+// Kumanda Kimde? veritabanı kuralları.
+// Bütün token hesabı burada, sunucuda doğrulanır: kimse bakiyesini, başkasının hamlesini ya da hızlı soru
+// ödülünü elle değiştiremez. Hamlelerin zamanı da sunucu saatidir.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function girisli() { return request.auth != null && request.auth.token.firebase.sign_in_provider != 'anonymous'; }
+    // Hızlı soruları hazırlayan yönetici hesabı (Google hesabının e-postası)
+    function yonetici() { return girisli() && request.auth.token.email == 'batuhangelegen44@gmail.com' && request.auth.token.email_verified == true; }
+    function saatNo(t) { return math.floor(t.toMillis() / 3600000); }
+    function turNo(t) { return math.floor((t.toMillis() + 10800000) / 21600000); }
+    function yol(koleksiyon, id) { return /databases/$(database)/documents/$(koleksiyon)/$(id); }
+    // Görünen ad serbest yazılamaz: Google hesabındaki addan türetilir ("Batuhan G." ya da yalnız "Batuhan").
+    function adGecerli(ad) {
+      let tam = request.auth.token.get('name', '');
+      let p = (tam is string ? tam : '').trim().split('\\s+');
+      return ad is string && ad.size() >= 1 && ad.size() <= 24 && (
+        (tam is string && tam.trim().size() > 0 && (ad == p[0] || (p.size() > 1 && ad == p[0] + ' ' + p[p.size() - 1][0] + '.')))
+        || ((!(tam is string) || tam.trim().size() == 0) && ad == 'Komşu'));
+    }
+
+    // Cüzdan: herkes okur, yalnız sahibi şu üç yoldan biriyle değiştirebilir.
+    match /cuzdan/{uid} {
+      function n() { return request.resource.data; }
+      function o() { return resource.data; }
+      // 10 ve üstündeyken saat sayacı sıfırlanır; altındayken sayaç korunur.
+      function sayacKurali() { return (o().bakiye >= 10 && n().dolum == request.time) || (o().bakiye < 10 && n().dolum == o().dolum); }
+      // 1) Saat başı dolum: en fazla geçen saat kadar artar, 10'u geçemez.
+      function dolumYolu() {
+        return n().get('son', '') == o().get('son', '') && n().get('odul', '') == o().get('odul', '')
+          && n().dolum == request.time
+          && (n().bakiye == o().bakiye
+              || (n().bakiye > o().bakiye && n().bakiye <= 10 && n().bakiye - o().bakiye <= saatNo(request.time) - saatNo(o().dolum)));
+      }
+      // 2) Harcama: aynı anda yazılan yeni bir hamle kadar azalır.
+      function harcamaYolu() {
+        return n().get('odul', '') == o().get('odul', '') && n().ad == o().ad && sayacKurali()
+          && n().son is string && n().son != o().get('son', '')
+          && !exists(yol('hamle', n().son)) && existsAfter(yol('hamle', n().son))
+          && getAfter(yol('hamle', n().son)).data.m == o().bakiye - n().bakiye;
+      }
+      // 3) Hızlı soru ödülü: aynı anda yazılan doğru cevaplı ödül kaydıyla tam 5 artar.
+      function odulYolu() {
+        return n().get('son', '') == o().get('son', '') && n().ad == o().ad && sayacKurali()
+          && n().odul is string && n().odul != o().get('odul', '')
+          && !exists(yol('odul', n().odul)) && existsAfter(yol('odul', n().odul))
+          && getAfter(yol('odul', n().odul)).data.uid == uid
+          && n().bakiye == o().bakiye + 5;
+      }
+      allow read: if true;
+      allow create: if girisli() && request.auth.uid == uid
+        && n().keys().hasOnly(['ad', 'bakiye', 'dolum'])
+        && adGecerli(n().ad)
+        && n().bakiye == 10 && n().dolum == request.time;
+      allow update: if girisli() && request.auth.uid == uid
+        && n().keys().hasOnly(['ad', 'bakiye', 'dolum', 'son', 'odul'])
+        && (n().ad == o().ad || adGecerli(n().ad))
+        && n().bakiye is int && n().bakiye >= 0
+        && (dolumYolu() || harcamaYolu() || odulYolu() || (yonetici() && n().bakiye <= 300));
+      allow delete: if false;
+    }
+
+    // Hamle: herkes okur; yalnız giriş yapan, kendi adına, sunucu saatiyle ve cüzdanından düşerek yazar.
+    match /hamle/{id} {
+      function d() { return request.resource.data; }
+      allow read: if true;
+      allow create: if girisli()
+        && d().z is string && d().z.matches('^[a-z0-9]{1,12}$')
+        && d().k is string && d().k.matches('^[A-Za-z0-9_-]{1,16}$')
+        && (!('x' in d()) || (d().x is int && d().x >= 0 && d().x < 64 && d().y is int && d().y >= 0 && d().y < 64))
+        && (!('hedef' in d()) || (d().hedef is string && d().hedef.matches('^[A-Za-z0-9]{1,64}$')))
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'z', 'k', 'm', 't', 'x', 'y', 'hedef'])
+        && request.resource.data.t == request.time
+        && request.resource.data.z is string && request.resource.data.z.size() <= 12
+        && request.resource.data.k is string && request.resource.data.k.size() <= 16
+        && request.resource.data.m is int && request.resource.data.m >= 1 && request.resource.data.m <= 100
+        && getAfter(yol('cuzdan', request.auth.uid)).data.son == id
+        && (yonetici() || getAfter(yol('cuzdan', request.auth.uid)).data.bakiye == get(yol('cuzdan', request.auth.uid)).data.bakiye - request.resource.data.m);
+      allow update, delete: if false;
+    }
+
+    // Hızlı sorular: sorular herkese açık, cevap anahtarı kimseye açık değil (kurallar kendisi okur).
+    match /sorular/{tur} {
+      allow read: if true;
+      allow write: if yonetici();
+    }
+    match /anahtar/{tur} {
+      allow read: if false;
+      allow write: if yonetici();
+    }
+    // Deneme: kişi başı tek kayıt; yeni deneme ancak son denemeden 6 saat sonra açılır.
+    match /deneme/{uid} {
+      function gecerliDeneme() {
+        return girisli() && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['p', 't'])
+          && request.resource.data.p == turNo(request.time)
+          && request.resource.data.t == request.time
+          && exists(yol('sorular', string(request.resource.data.p)));
+      }
+      allow read: if true;
+      allow create: if gecerliDeneme();
+      allow update: if gecerliDeneme() && request.time >= resource.data.t + duration.value(6, 'h');
+      allow delete: if false;
+    }
+    // Cevap: deneme başına tek kayıt, sonradan değişmez. Ödül yalnız bu kayda bakar (deneme-yanılma işe yaramaz).
+    match /cevap/{id} {
+      allow read: if false;
+      allow create: if girisli()
+        && id == request.auth.uid + '_' + string(request.resource.data.p)
+        && request.resource.data.keys().hasOnly(['uid', 'p', 'cevaplar', 't'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.t == request.time
+        && request.resource.data.cevaplar is list && request.resource.data.cevaplar.size() <= 10
+        && get(yol('deneme', request.auth.uid)).data.p == request.resource.data.p
+        && request.time < get(yol('deneme', request.auth.uid)).data.t + duration.value(45, 's');
+      allow update, delete: if false;
+    }
+    // Ödül: kaydedilen cevaplar anahtarla birebir aynıysa.
+    match /odul/{id} {
+      allow read: if true;
+      allow create: if girisli()
+        && id == request.auth.uid + '_' + string(request.resource.data.p)
+        && request.resource.data.keys().hasOnly(['uid', 'p', 'cevaplar', 't'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.t == request.time
+        && get(yol('deneme', request.auth.uid)).data.p == request.resource.data.p
+        && request.resource.data.cevaplar == get(yol('cevap', id)).data.cevaplar
+        && get(yol('cevap', id)).data.cevaplar == get(yol('anahtar', string(request.resource.data.p))).data.cevaplar
+        && getAfter(yol('cuzdan', request.auth.uid)).data.odul == id
+        && (yonetici() || getAfter(yol('cuzdan', request.auth.uid)).data.bakiye == get(yol('cuzdan', request.auth.uid)).data.bakiye + 5);
+      allow update, delete: if false;
+    }
+
+    // Anket oyu: kişi başı tek kayıt, bedava.
+    match /oy/{id} {
+      allow read: if true;
+      allow create, update: if girisli()
+        && request.resource.data.keys().hasOnly(['uid', 'a', 's', 't'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.a is string && request.resource.data.a.matches('^[A-Za-z0-9_-]{1,40}$')
+        && id == request.resource.data.a + '_' + request.auth.uid
+        && request.resource.data.s is int && request.resource.data.s >= 0 && request.resource.data.s < 4
+        && request.resource.data.t == request.time;
+      allow delete: if false;
+    }
+
+    // Kim burada: herkes kendi satırını sunucu saatiyle yazar.
+    match /cevrimici/{uid} {
+      allow read: if true;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['rol', 't'])
+        && request.resource.data.rol in ['oyuncu', 'izleyici']
+        && request.resource.data.t == request.time;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+    // Oyuncu sayımı için: yalnız giriş yapanlar kendi satırını yazar.
+    match /oyuncu/{uid} {
+      allow read: if true;
+      allow create, update: if girisli() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['t']) && request.resource.data.t == request.time;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}
