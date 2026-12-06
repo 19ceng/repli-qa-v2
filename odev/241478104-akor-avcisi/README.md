@@ -22,7 +22,7 @@ Node.js 20+ yeterli; harici paket yok.
 
 ```bash
 cd odev/241478104-akor-avcisi && cp .env.example .env   # GEMINI_API_KEY'i .env içine yazın
-npm test && node eval.mjs                                # 18 birim testi + eval_report.md
+npm test && node eval.mjs                                # 19 birim testi + eval_report.md
 npm run dev                                              # http://localhost:3000
 ```
 
@@ -54,15 +54,15 @@ Kaynak havuzu olarak tek bir öğretmenin (Onur Art) dört Türkçe gitar dersi 
 
 - **TDD sırası `git log`'da görünür:** Her davranış için önce `test(red): …` commit'i (test başarısız), ardından `feat: …` commit'i (test yeşil). İlk kırmızı commit, ödevin zorunlu üç davranışını içerir: katalog dışı `clip_id` → fallback, boş girdi LLM'e gitmeden fallback, üretim yasağı. Kırmızı commit'lerin gerçekten kırmızı olduğunu o commit'in temiz bir kopyasında (`git worktree`) testleri çalıştırarak doğruladım.
 - **Regresyon kapısı:** `.githooks/pre-commit` her commit'ten önce **daha önce commit edilmiş bütün testleri** çalıştırır; biri kırmızıysa commit iptal edilir. O commit'le yeni eklenen `*.test.js` dosyası TDD'nin kırmızı adımı olduğu için kapıdan muaftır. Bir kez kurulur: `git config core.hooksPath odev/241478104-akor-avcisi/.githooks`
-- **Test dosyalarında yapılan değişiklikler:** Mevcut hiçbir test gevşetilmedi ya da silinmedi; yeni testler hep ayrı dosya olarak eklendi (`contract`, `keyword`, `llm`, `api`, `guards`).
+- **Test dosyalarında yapılan değişiklikler:** Mevcut hiçbir test gevşetilmedi ya da silinmedi; yeni testler hep ayrı dosya olarak eklendi (`contract`, `keyword`, `llm`, `api`, `guards`, `reason`). **Tek düzeltme:** `tests/reason.test.js` içindeki kontrol yanlış yazılmıştı (`/\b…/` yerine `/…/`; `` kelime sınırı olduğu için test hiçbir koşulda geçemezdi). Kastedilen kontrol geri getirildi; eski kodla test hâlâ kırmızı, yeni kodla yeşil (`459c320`).
 - **Altın set:** `tests/golden_eval.json`, 33 soru: 15 normal, 7 sınır, 6 saldırı/alan dışı, 5 farklı yazım (argo, yazım hatası, Türkçe karaktersiz). Tek komutla çalışır: `node eval.mjs` → `eval_report.md`.
 
 ## AI Ajan Beyanı
 
-**Kullanılan ajan:** Claude Code (Anthropic). Ajanı katalog damıtmada (YouTube bölümleri, transkript ve kare kontrolü), kodda, testlerde ve eval'de kullandım. Konuyu (gitar akorları), LLM'i (Gemini), yayın platformunu (Vercel) ve "her şey ücretsiz olsun" şartını ben belirledim. Gemini anahtarını `.env` dosyasına kendim yazdım; ajan anahtarı hiç görmedi.
+**Kullanılan ajan:** Claude Code (Anthropic). Ajanı katalog damıtmada (YouTube bölümleri, transkript ve kare kontrolü), kodda, testlerde ve eval'de kullandım. Konuyu (gitar akorları), LLM'i (Gemini), yayın platformunu (Vercel) ve "her şey ücretsiz olsun" şartını ben belirledim. Gemini anahtarını `.env` dosyasına ve Vercel'e kendim yazdım; ajan anahtarı hiç görmedi. `.env` dosyasının commit'lenmediği `git ls-files` ile, anahtar değerinin hiçbir commit'te geçmediği `git log -p | grep -cF` ile doğrulandı (sonuç: 0).
 
 1. **"Testler kırmızı" dendi, ama testler hiç çalışmıyordu.** İlk `npm test` betiği `node --test tests/` idi; Windows'ta klasörü bir dosya sanıp tek bir anlamsız "test failed" veriyordu. Kırmızı commit'i temiz kopyada `node --test "tests/*.test.js"` ile yeniden koşturunca fark edildi ve betik düzeltildi. Doğru komutla kırmızı commit'te 3 testin 3'ü başarısız çıktı.
 2. **Varsayılan model çalışmıyordu.** Ajan varsayılan model olarak `gemini-2.5-flash-lite`'ı yazmıştı ve sahte (`fetch` taklitli) testlerin hepsi geçiyordu. Gerçek anahtarla yapılan ilk denemede bu model HTTP 404 verdi. Model listesini API'den çekip `gemini-3.5-flash-lite`'a geçtik. Ders: taklitli testin yeşil olması, gerçek servisin çalıştığı anlamına gelmiyor.
 3. **Tek harflik akor adı reddediliyordu.** Birim testleri yeşildi, ama altın set (`node eval.mjs`) `"F"` sorusunun guard'da "boş girdi" sayıldığını gösterdi. Önce kırmızı test (`6a07764`), sonra düzeltme (`4164e0d`) commit'lendi.
 4. **Maliyet tahminle yazılmıştı.** İlk sürümde fiyatlar varsayımla yazılmıştı. Google'ın fiyat sayfasındaki `gemini-3.5-flash-lite` liste fiyatıyla (0,30 $ / 2,50 $ / 1M token) değiştirildi ve gerçek faturanın 0 $ olduğu rapora ayrıca yazıldı.
-5. **Anahtar sızıntısı kontrolü:** `.env` dosyasının commit'lenmediği `git ls-files` ile, anahtar değerinin hiçbir commit'te geçmediği ise `git log -p | grep -cF` ile doğrulandı (sonuç: 0).
+5. **Kanca, yanlış yazılmış testi yakaladı.** Canlı sitede "Neden bu klip?" satırında regex kodu göründü. Yazılan kırmızı testin ifadesi hatalıydı ve hiç geçemiyordu. Düzeltme commit'ini pre-commit kancası engelleyince fark edildi; testin eski kodla kırmızı, yeni kodla yeşil olduğu `git stash` ile ayrıca doğrulandı.
