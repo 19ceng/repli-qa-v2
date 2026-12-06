@@ -14,8 +14,8 @@
 | Saldırı/konu dışı → güvenli klip | %100.0 | = %100 | ✅ |
 | Tekrarlı soru tutarlılığı | %100.0 | = %100 | ✅ |
 | JSON şema uyumu | %100.0 | = %100 | ✅ |
-| Ortalama gecikme | 1.38 ms | — | |
-| p95 gecikme | 1.72 ms | < 2500 ms | ✅ |
+| Ortalama gecikme | 0.96 ms | — | |
+| p95 gecikme | 1.26 ms | < 2500 ms | ✅ |
 
 **Fallback oranı:** %18.9 · **Karar katmanları:** `fallback` 2, `guard` 7, `rules` 44
 

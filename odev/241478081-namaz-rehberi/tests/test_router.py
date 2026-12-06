@@ -38,8 +38,8 @@ class TestCatalog(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         self.assertNotIn(CATALOG["loop"]["clip_id"], ids)
 
-    def test_at_least_12_teaching_clips(self):
-        self.assertGreaterEqual(sum(not c.get("special") for c in CATALOG["clips"]), 12)
+    def test_at_least_20_teaching_clips(self):
+        self.assertGreaterEqual(sum(not c.get("special") and not c.get("continues") for c in CATALOG["clips"]), 20)
 
     def test_every_clip_has_transcript(self):
         for c in CATALOG["clips"]:

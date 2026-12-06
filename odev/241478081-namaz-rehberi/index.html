@@ -104,6 +104,7 @@
     <div class="toolbar">
       <button type="button" id="soundBtn">🔈 Bekleme sesi: Kapalı</button>
       <button type="button" id="stopBtn">⏹ Klibi durdur</button>
+      <button type="button" id="nextBtn" hidden>▶ Devamını izle</button>
       <span id="llmState"></span>
     </div>
   </section>
@@ -191,21 +192,42 @@ function enterLoop(text, thinking) {
 }
 
 // ---------- Klip oynatma ----------
+function videoId(url) {
+  const m = /[?&]v=([A-Za-z0-9_-]{11})/.exec(url || "");
+  return m ? m[1] : null;
+}
 function stopClip() {
   playing = null;
   clearTimeout(ttsTimer);
   if (window.speechSynthesis) speechSynthesis.cancel();
   if (ytPlayer && ytReady) { try { ytPlayer.stopVideo(); } catch (e) {} }
 }
-function clipEnded() { stopClip(); enterLoop("Başka bir sorun var mı? 😊", false); }
+function clipEnded() {
+  const cur = clipsById[playing];
+  stopClip();
+  if (cur && cur.next) {
+    enterLoop("Devamı var! ▶ Devamını izle 😊", false);
+    $("nextBtn").hidden = false;
+    $("nextBtn").dataset.next = cur.next;
+    return;
+  }
+  $("nextBtn").hidden = true;
+  enterLoop("Başka bir sorun var mı? 😊", false);
+}
+function showClipInfo(clip) {
+  $("clipTitle").innerHTML = `${escapeHtml(clip.title)} <span class="tag">${clip.clip_id}</span>`;
+  $("transcript").textContent = clip.transcript;
+}
 
 function playClip(clip) {
   stopClip();
+  $("nextBtn").hidden = true;
   loopSound.stop();
   playing = clip.clip_id;
-  if (clip.youtube_id && ytReady) {
+  const vid = videoId(clip.source_url);
+  if (vid && ytReady) {
     showLayer("ytLayer");
-    ytPlayer.loadVideoById({ videoId: clip.youtube_id, startSeconds: clip.start || 0, endSeconds: clip.end || undefined });
+    ytPlayer.loadVideoById({ videoId: vid, startSeconds: clip.start_s, endSeconds: clip.end_s });
     return;
   }
   playTts(clip);
@@ -303,7 +325,12 @@ async function ask(query) {
 
 $("form").addEventListener("submit", (e) => { e.preventDefault(); ask($("q").value); });
 $("soundBtn").addEventListener("click", () => loopSound.toggle());
-$("stopBtn").addEventListener("click", clipEnded);
+$("stopBtn").addEventListener("click", () => { stopClip(); $("nextBtn").hidden = true; enterLoop("Başka bir sorun var mı? 😊", false); });
+$("nextBtn").addEventListener("click", () => {
+  const nxt = clipsById[$("nextBtn").dataset.next];
+  $("nextBtn").hidden = true;
+  if (nxt) { showClipInfo(nxt); playClip(nxt); }
+});
 for (const [text, cls] of EXAMPLES) {
   const b = document.createElement("button");
   b.type = "button"; b.className = "chip " + cls; b.textContent = text;
@@ -313,7 +340,7 @@ for (const [text, cls] of EXAMPLES) {
 
 (async function init() {
   try {
-    catalog = await (await fetch("clips.json")).json();
+    catalog = await (await fetch("catalog.json")).json();
     for (const c of catalog.clips) clipsById[c.clip_id] = c;
     const st = await (await fetch("/api/status")).json();
     $("llmState").textContent = st.llm ? "LLM katmanı: açık" : "LLM katmanı: kapalı (sadece kurallar)";

@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from llm import LLMError, load_env, openrouter_choose  # noqa: E402
 
-CATALOG_PATH = ROOT / "clips.json"
+CATALOG_PATH = ROOT / "catalog.json"
 FALLBACK_ID = "FALLBACK_01"
 GUARD_ID = "GUVENLIK_01"
 OFFTOPIC_ID = "KONU_DISI_01"
@@ -122,7 +122,9 @@ class Router:
                  use_llm: bool = False):
         self.catalog = catalog or load_catalog()
         self.clips = {c["clip_id"]: c for c in self.catalog["clips"]}
-        self.teaching = [c for c in self.catalog["clips"] if not c.get("special")]
+        # Yönlendirici yalnızca cevap kliplerini ve uzun konuların İLK parçasını seçer;
+        # devam parçaları ("continues") arayüzdeki "Devamını izle" ile oynar.
+        self.teaching = [c for c in self.catalog["clips"] if not c.get("special") and not c.get("continues")]
         self.use_llm = use_llm
         self.llm = llm or openrouter_choose
 
@@ -146,7 +148,7 @@ class Router:
         """Her öğretici klip için (puan, clip_id, eşleşen kelimeler). Çok kelimeli ifade daha ağır."""
         out = []
         for clip in self.teaching:
-            hits = [kw for kw in clip["keywords"] if _has(q, kw)]
+            hits = [kw for kw in clip["tags"] if _has(q, kw)]
             pts = sum(len(kw.split()) for kw in hits)
             out.append((pts, clip["clip_id"], hits))
         out.sort(key=lambda x: -x[0])  # stabil sıralama: eşitlikte katalog sırası

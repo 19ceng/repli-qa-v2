@@ -17,7 +17,7 @@ from router import ROOT, Router  # noqa: E402
 STATIC = {
     "/": ("index.html", "text/html; charset=utf-8"),
     "/index.html": ("index.html", "text/html; charset=utf-8"),
-    "/clips.json": ("clips.json", "application/json; charset=utf-8"),
+    "/catalog.json": ("catalog.json", "application/json; charset=utf-8"),
 }
 
 
