@@ -1,0 +1,11 @@
+# Gizli bilgiler — ASLA commit etme
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Eval ara çıktıları (rapor eval_report.md olarak commit edilir)
+eval/out/
