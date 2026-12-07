@@ -17,6 +17,8 @@ fi
 SNAP="$(mktemp -d)"
 trap 'rm -rf "$SNAP"' EXIT
 git ls-files -z -- "$DIR" | xargs -0 git checkout-index --prefix="$SNAP/" --
+# ÖNEMLİ: staged listesini cd'den ÖNCE al (anlık görüntü klasörü bir git deposu değildir).
+NON_TEST="$(git diff --cached --name-only | grep -v "^$DIR/tests/")"
 
 if [ ! -d "$SNAP/$DIR/tests" ]; then
   echo "[pre-commit] staged anlık görüntüde tests/ yok; atlandı."
@@ -30,7 +32,6 @@ if "$PY" -m unittest discover -s tests -q; then
 fi
 
 if [ "$TDD_RED" = "1" ]; then
-  NON_TEST="$(git diff --cached --name-only | grep -v "^$DIR/tests/")"
   if [ -z "$NON_TEST" ]; then
     echo "[pre-commit] TDD kırmızı commit'i: yalnızca test dosyaları staged, izin verildi."
     exit 0
