@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "description": "repli-qa v2 - dolandiricilik radari: hazirda var olan uyari kliplerinden secim yapan JEV System One tarzi karar motoru",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "test": "node --test tests/*.test.js",
     "eval": "node eval/run_eval.mjs"
