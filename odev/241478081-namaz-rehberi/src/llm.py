@@ -58,7 +58,7 @@ def build_request(query: str, clips: list[dict], model: str | None = None) -> di
         "required": ["clip_id", "confidence", "reason"],
         "additionalProperties": False,
     }
-    return {
+    req = {
         "model": model or os.environ.get("OPENROUTER_MODEL", DEFAULT_MODEL),
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
         "temperature": 0,
@@ -67,6 +67,10 @@ def build_request(query: str, clips: list[dict], model: str | None = None) -> di
         "provider": {"require_parameters": True},  # yalnızca yapılandırılmış çıktıyı destekleyen sağlayıcılar
         "usage": {"include": True},                # OpenRouter gerçek maliyeti ($) cevapta döndürür
     }
+    if os.environ.get("OPENROUTER_REASONING_OFF", "").strip() in ("1", "true", "yes"):
+        # "Düşünen" modellerde gecikmeyi düşürmek için; düşünmesi zorunlu modeller bu isteği reddedebilir
+        req["reasoning"] = {"enabled": False}
+    return req
 
 
 def parse_json_reply(text: str) -> dict:
