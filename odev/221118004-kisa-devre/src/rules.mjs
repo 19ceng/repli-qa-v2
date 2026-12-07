@@ -34,16 +34,34 @@ export const RULES = {
   E28: [['motor'], ['ters', 'yon']],
   E29: [['direnc'], ['guc', 'watt', 'fazla', 'patla']],
   E30: [['mikrodalga'], ['metal', 'catal', 'kasik', 'folyo', 'alumin']],
+  G01: [['carp'], ['yardim', 'kurtar', 'ilk']],
 };
+
+// Dangerous acts are checked before every other rule: the warning clip plays first,
+// then the catalog's then_clip_id (a safety clip). Several rules may point to one clip.
+const PERSON = ['birine', 'birini', 'kisiye', 'kisiyi', 'insana', 'adama'];
+export const DANGER = [
+  ['U01', [['priz'], ['sok']]],
+  ['U02', [['carp'], ['vucu', 'beden', 'kalp']]],
+  ['U02', [[/^carpil(irsam|sam|inca|dim|ir isem)$/]]],
+  ['U02', [['carp'], PERSON, ['dokun', 'tut', 'cek']]],
+];
 
 const hit = (toks, stem) =>
   toks.some((t) => (stem instanceof RegExp ? stem.test(t) : t.startsWith(stem)));
+
+const matches = (toks, groups) => groups.every((g) => g.some((stem) => hit(toks, stem)));
+
+/** The warning clip for a dangerous act, or null. */
+export function dangerPick(toks) {
+  return DANGER.find(([, groups]) => matches(toks, groups))?.[0] ?? null;
+}
 
 /** Returns the clip ids whose every group matches, most specific (most groups) first. */
 export function matchRules(toks) {
   const matched = [];
   for (const [id, groups] of Object.entries(RULES)) {
-    if (groups.every((g) => g.some((stem) => hit(toks, stem)))) matched.push({ id, size: groups.length });
+    if (matches(toks, groups)) matched.push({ id, size: groups.length });
   }
   return matched.sort((a, b) => b.size - a.size);
 }

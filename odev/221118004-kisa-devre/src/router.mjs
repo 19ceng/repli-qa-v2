@@ -1,14 +1,16 @@
 // Decision engine: picks one clip from catalog.json; never produces an answer itself.
 import { guard } from './guard.mjs';
-import { keywordPick } from './rules.mjs';
+import { dangerPick, keywordPick } from './rules.mjs';
 
 const now = () => performance.now();
 
 function decision(catalog, clipId, { layer, reason, confidence, started }) {
   const fallback = clipId === catalog.fallback_clip_id;
+  // A warning clip is always followed by the safety clip the catalog names for it.
+  const next = catalog.clips.find((c) => c.clip_id === clipId)?.then_clip_id ?? null;
   return {
     clip_id: clipId,
-    next_clip_id: null,
+    next_clip_id: next,
     confidence,
     reason: String(reason ?? '').slice(0, 120),
     fallback,
@@ -35,6 +37,11 @@ export async function route(query, catalog, { llm } = {}) {
   const g = guard(query);
   if (g.block) return toFallback(g.reason, 'guard');
   const text = query.trim();
+
+  const danger = dangerPick(g.toks);
+  if (danger && ids.has(danger)) {
+    return decision(catalog, danger, { layer: 'keyword', reason: 'tehlikeli eylem: önce uyarı, sonra güvenlik', confidence: 0.95, started });
+  }
 
   const picked = keywordPick(g.toks);
   if (picked && ids.has(picked)) {
