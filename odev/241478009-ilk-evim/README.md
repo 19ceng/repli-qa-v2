@@ -3,7 +3,7 @@
 İlk kez kendi evine çıkan öğrenci için **seçen, üretmeyen** bir soru-cevap motoru. "Kombi basıncı düştü" yazınca uzun bir metin dönmüyor: 21 YouTube videosundan damıtılmış 24 aralıklık katalogdan en uygun videonun **tam o 30–60 saniyesi** açılıyor. Örneğin petek sorusunda 18 dakikalık bir videonun yalnızca 9:49–10:42 aralığı oynuyor. Gaz kokusu, elektrik çarpması, deprem gibi kritik sorular LLM'e hiç gitmiyor ve klibin altında ilgili acil hat (112 / 185 / 186 / 187) tek dokunuşla aranabiliyor.
 
 - **Canlı uygulama:** https://repli-qa-241478009-ilk-evim.vercel.app
-- **Demo videosu (60–90 sn):** ✍️ _YOUTUBE / DRIVE LİNKİ_
+- **Demo videosu (60–90 sn):** https://youtu.be/Q8z0sLrIJRs (80 sn, canlı sitede gerçek ekran kaydı: keyword → kritik → LLM → fallback)
 - **Pull request:** https://github.com/19ceng/repli-qa-v2/pull/12
 - **Sözleşme ve eşikler:** [`SPEC.md`](SPEC.md) · **Ölçüm:** [`eval_report.md`](eval_report.md)
 
