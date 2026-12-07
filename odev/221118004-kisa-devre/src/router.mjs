@@ -1,4 +1,5 @@
 // Decision engine: picks one clip from catalog.json; never produces an answer itself.
+import { guard } from './guard.mjs';
 
 const now = () => performance.now();
 
@@ -30,8 +31,9 @@ export async function route(query, catalog, { llm } = {}) {
   const toFallback = (reason, layer = 'fallback') =>
     decision(catalog, catalog.fallback_clip_id, { layer, reason, confidence: 0, started });
 
-  const text = typeof query === 'string' ? query.trim() : '';
-  if (!text) return toFallback('boş soru', 'guard');
+  const g = guard(query);
+  if (g.block) return toFallback(g.reason, 'guard');
+  const text = query.trim();
 
   if (!llm) return toFallback('model yok');
 
