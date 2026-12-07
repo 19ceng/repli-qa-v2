@@ -1,0 +1,26 @@
+#!/bin/sh
+# Regresyon kapısı: her commit'ten önce TÜM test takımı çalışır.
+#  - Takım yeşilse commit geçer.
+#  - Takım kırmızıysa commit REDDEDİLİR. Tek istisna TDD'nin kırmızı adımı:
+#    mesajı "test(red):" ile başlayan commit, yalnızca yeni yazılmış ve henüz
+#    kodu olmayan testi kayda geçirmek için kırmızı takımla atılabilir.
+# Kurulum (repo kökünde bir kez):  git config core.hooksPath odev/241478081-namaz-rehberi/githooks
+
+DIR="$(git rev-parse --show-toplevel)/odev/241478081-namaz-rehberi"
+MSG="$(head -n 1 "$1")"
+
+if (cd "$DIR" && python3 -m unittest discover -s tests -q >/tmp/namaz-tests.log 2>&1); then
+  echo "[regresyon] tüm testler yeşil ✓"
+  exit 0
+fi
+
+case "$MSG" in
+  "test(red):"*)
+    echo "[regresyon] takım kırmızı ama bu bir TDD 'test(red)' commit'i, izin verildi."
+    tail -n 3 /tmp/namaz-tests.log
+    exit 0 ;;
+esac
+
+echo "[regresyon] TEST TAKIMI KIRMIZI, commit reddedildi:"
+tail -n 15 /tmp/namaz-tests.log
+exit 1
