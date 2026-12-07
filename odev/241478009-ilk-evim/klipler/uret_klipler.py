@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Klip üreticisi: catalog.json'daki her klip için 1280x720 animasyonlu MP4 üretir.
+"""Bekleme döngüsü ve fallback klibi üreticisi (çevrimdışı, 1280x720 MP4).
+
+odev9 itibarıyla cevap klipleri YouTube kaynaklarının aralıklarıdır; bu script yalnızca
+kataloğun kendi hazırladığımız iki parçasını (BEKLEME_LOOP, FALLBACK_01) üretir.
 
 Her klip; kategoriye özel animasyonlu bir çizim, başlık ve transkriptin cümle cümle
 beliren adımlarından oluşur. Videolar sessizdir: arayüz klip oynarken transkripti
@@ -172,7 +175,7 @@ def render(page, doc: str, seconds: float, out: Path):
 
 def main():
     only = set(sys.argv[1:])
-    jobs = [(CATALOG["wait_loop"]["id"], loop_page())] + [(c["id"], clip_page(c)) for c in CATALOG["clips"]]
+    jobs = [(CATALOG["wait_loop"]["id"], loop_page())] + [(c["id"], clip_page(c)) for c in CATALOG["clips"] if "local_video" in c]
     with sync_playwright() as p:
         import os
         browser = p.chromium.launch(executable_path=os.environ.get("CHROME_PATH") or None)

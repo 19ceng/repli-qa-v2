@@ -20,9 +20,8 @@ LLM = None
 
 
 def public_catalog() -> dict:
-    clips = [{k: c[k] for k in ("id", "title", "category", "critical", "transcript")} for c in CATALOG["clips"]]
-    for c in clips:
-        c["video"] = f"klipler/{c['id']}.mp4"
+    # Arayüz klibi yalnızca katalogdan oynatır; anahtar kelimeler istemciye gönderilmez.
+    clips = [{k: v for k, v in c.items() if k != "keywords"} for c in CATALOG["clips"]]
     return {"domain": CATALOG["domain"], "wait_loop": CATALOG["wait_loop"], "clips": clips,
             "llm": LLM.name if LLM else None}
 
