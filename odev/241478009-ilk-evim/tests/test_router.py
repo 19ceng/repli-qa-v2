@@ -111,6 +111,34 @@ def _http_404(msg):
     return urllib.error.HTTPError("u", 404, "Not Found", {}, body)
 
 
+class TestCostAccounting(unittest.TestCase):
+    """Eval raporundaki 'sorgu başına token ve maliyet' satırı buradan beslenir."""
+
+    def test_keyword_layer_costs_nothing(self):
+        r = route("Sigorta attı, ışıklar yanmıyor", llm=ExplodingLLM())
+        self.assertEqual((r["tokens"], r["cost_usd"]), (0, 0.0))
+
+    def test_llm_layer_reports_tokens_and_cost_from_usage(self):
+        llm = MockLLM(default={"clip_id": "PETEK_01", "confidence": 0.9, "reason": "r"})
+        llm.last_usage = {"total_tokens": 812, "cost": 0.00004}
+        r = route("Kombi çalışıyor ama odam ısınmıyor", llm=llm)
+        self.assertEqual((r["layer"], r["tokens"], r["cost_usd"]), ("llm", 812, 0.00004))
+
+    def test_openrouter_client_asks_for_usage_and_keeps_it(self):
+        llm = OpenRouterLLM("x/y:free", api_key="test")
+        sent = {}
+
+        def fake_post(body, timeout_s):
+            sent.update(body)
+            return {"choices": [{"message": {"content": '{"clip_id": "PETEK_01", "confidence": 0.8, "reason": "r"}'}}],
+                    "usage": {"prompt_tokens": 700, "completion_tokens": 20, "total_tokens": 720, "cost": 0}}
+
+        llm._post = fake_post
+        llm.choose("q", CATALOG["clips"], 1)
+        self.assertEqual(sent.get("usage"), {"include": True})
+        self.assertEqual(llm.last_usage["total_tokens"], 720)
+
+
 class TestOpenRouterClient(unittest.TestCase):
     """Ağa çıkmadan: _post yerine sahte fonksiyon koyuyoruz."""
 
