@@ -1,9 +1,12 @@
 """Vercel serverless fonksiyonu: GET /api/catalog -> oynatılabilir katalog."""
 
+import sys
 from http.server import BaseHTTPRequestHandler
+from pathlib import Path
 
-from _common import send_json  # noqa: E402
-from app import public_catalog  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+
+from app import public_catalog, send_json  # noqa: E402
 
 
 class handler(BaseHTTPRequestHandler):

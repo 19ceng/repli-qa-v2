@@ -1,10 +1,13 @@
 """Vercel serverless fonksiyonu: POST /api/route  {"query": "..."}  -> yönlendirici JSON'u.
 API anahtarı yalnızca Vercel ortam değişkenlerindedir; istemciye hiç gönderilmez."""
 
+import sys
 from http.server import BaseHTTPRequestHandler
+from pathlib import Path
 
-from _common import send_json  # noqa: E402  (sys.path burada ayarlanıyor)
-from app import route_from_body  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+
+from app import route_from_body, send_json  # noqa: E402
 
 
 class handler(BaseHTTPRequestHandler):
