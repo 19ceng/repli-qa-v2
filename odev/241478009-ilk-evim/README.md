@@ -2,8 +2,9 @@
 
 İlk kez kendi evine çıkan öğrenci için **seçen, üretmeyen** bir soru-cevap motoru. "Kombi basıncı düştü" yazınca uzun bir metin dönmüyor: 21 YouTube videosundan damıtılmış 24 aralıklık katalogdan en uygun videonun **tam o 30–60 saniyesi** açılıyor. Örneğin petek sorusunda 18 dakikalık bir videonun yalnızca 9:49–10:42 aralığı oynuyor. Gaz kokusu, elektrik çarpması, deprem gibi kritik sorular LLM'e hiç gitmiyor ve klibin altında ilgili acil hat (112 / 185 / 186 / 187) tek dokunuşla aranabiliyor.
 
-- **Canlı uygulama:** ✍️ _VERCEL LİNKİ_
-- **Demo videosu (60–90 sn):** ✍️ _LİNK_
+- **Canlı uygulama:** https://repli-qa-241478009-ilk-evim.vercel.app
+- **Demo videosu (60–90 sn):** ✍️ _YOUTUBE / DRIVE LİNKİ_
+- **Pull request:** https://github.com/19ceng/repli-qa-v2/pull/12
 - **Sözleşme ve eşikler:** [`SPEC.md`](SPEC.md) · **Ölçüm:** [`eval_report.md`](eval_report.md)
 
 ## Kurulum (3 komut)
@@ -33,7 +34,7 @@ python3 eval/list_free_models.py            # OpenRouter'da şu an ücretsiz ola
 
 ## Kataloğu Nasıl Damıttık?
 
-Her konu için YouTube'da Türkçe arama yapıldı; resmi kurum videoları ve çok izlenen, konuyu doğrudan gösteren usta kanalları öne alındı. Adaylar, Claude'un Claude masaüstü uygulamasındaki tarayıcıyla YouTube'un kendi "transkripti göster" paneli okunarak tarandı. Uzun videolarda transkript anahtar kelimeyle ("hava al", "pürjör", "filtre"...) süzüldü ve konuşmanın o konuya girdiği ve çıktığı saniyeler aday aralık olarak işaretlendi. Gömülmeye izin vermeyen videolar ayıklandı. Ardından her aralık **Habibe tarafından izlenerek** kontrol edildi: ✍️ _X/24 aralık izlendi_. Bu kontrolde rutubet klibinin bitişi 3:53'e, e-Devlet klibinin başlangıcı 0:18'e, kombi donma klibi 0:16–0:40'a çekildi; 60 saniyeyi aşan sigorta (0:58–4:10) ve e-Devlet (0:18–2:08) anlatımları konularına göre 3 ve 2 aralığa bölündü; lavabo için önerilen iki aday beğenilmedi ve Habibe'nin bulduğu video kullanıldı. "Kapıda kaldım" konusu çıkarıldı, çünkü bulunan videoların hepsi anahtarsız kapı açmayı anlatıyordu. Transkriptler YouTube'un otomatik altyazısından alındı ve noktalama ile bariz hatalar elle düzeltildi.
+Her konu için YouTube'da Türkçe arama yapıldı; resmi kurum videoları ve çok izlenen, konuyu doğrudan gösteren usta kanalları öne alındı. Adaylar, Claude'un Claude masaüstü uygulamasındaki tarayıcıyla YouTube'un kendi "transkripti göster" paneli okunarak tarandı. Uzun videolarda transkript anahtar kelimeyle ("hava al", "pürjör", "filtre"...) süzüldü ve konuşmanın o konuya girdiği ve çıktığı saniyeler aday aralık olarak işaretlendi. Gömülmeye izin vermeyen videolar ayıklandı. Ardından **24 aralığın tamamı Habibe tarafından izlenerek** kontrol edildi. Bu kontrolde rutubet klibinin bitişi 3:53'e, e-Devlet klibinin başlangıcı 0:18'e, kombi donma klibi 0:16–0:40'a çekildi; 60 saniyeyi aşan sigorta (0:58–4:10) ve e-Devlet (0:18–2:08) anlatımları konularına göre 3 ve 2 aralığa bölündü; lavabo için önerilen iki aday beğenilmedi ve Habibe'nin bulduğu video kullanıldı. "Kapıda kaldım" konusu çıkarıldı, çünkü bulunan videoların hepsi anahtarsız kapı açmayı anlatıyordu. Transkriptler YouTube'un otomatik altyazısından alındı ve noktalama ile bariz hatalar elle düzeltildi.
 
 ## Regresyon: Kırmızı Takımla Commit Atılmıyor
 
@@ -59,14 +60,14 @@ git config core.hooksPath odev/241478009-ilk-evim/.githooks
 
 ## AI Ajan Beyanı
 
-✍️ _Bu bölümü kendi cümlelerinle yaz. Aşağıdaki maddeler gerçekte yaşanan olaylardan çıkarılmış bir taslaktır; yaşamadığın ya da hatırlamadığın bir şeyi bırakma._
+Kodlama ajanı olarak Claude kullandım. **Ajanı kullandığım yerler:** kod, testler, eval koşucusu, klip adaylarının YouTube transkriptlerinden bulunması, README/SPEC taslakları ve demo videosunun kurgusu (demo, canlı sitede benim tarayıcımda alınan ekran görüntülerinden hazırlandı). **Bende olanlar:** konu seçimi, her klip aralığının izlenip onaylanması, OpenRouter ve Vercel kurulumu, gerçek ortamda çalıştırma ve aşağıdaki hataların fark edilmesi.
 
-Kodlama ajanı olarak Claude kullandım. Alan seçimi, klip aralıklarının izlenip onaylanması, OpenRouter/Vercel kurulumu ve gerçek ortamda çalıştırma bende; kodun, testlerin ve klip adaylarının büyük kısmını ajan hazırladı.
+Ajanın "bitti / testler geçti" dediği ama gerçekte bitmemiş durumlar:
 
-1. **"100/100" yanıltıcıydı (odev8).** Ajan yerel puanlama scriptinden 100/100 aldığını söyledi; şüphelenip sorduğumda scriptin kodu hiç çalıştırmadığı, yalnızca dosya varlığına baktığı ortaya çıktı.
-2. **"Testler geçti" ama LLM hiç denenmemişti.** Testler sahte (mock) LLM ile geçiyordu. Kendi anahtarımla `py src/router.py "kombinin altindan su damliyor"` çalıştırınca sadece "HTTP 404" gördüm; hata mesajı sebebi gizliyordu. Düzeltilince önerilen ücretsiz modellerin artık ücretli olduğu çıktı.
-3. **"Router asla çökmez" tutmadı.** Aynı komutla NVIDIA modelini denerken program `TypeError` ile çöktü: model boş cevap dönünce hata mesajını yazan satır patlıyordu. Düzeltildi, regresyon testleri eklendi.
-4. **Klip adaylarının hepsi doğru değildi (odev9).** Ajanın önerdiği lavabo videosunu izleyince beğenmedim ve kendi bulduğum videoyu kullandım; rutubet ve e-Devlet kliplerinin başlangıç/bitiş saniyelerini izleyerek düzelttim.
-5. ✍️ _…_
+1. **"100/100" bir başarı ölçüsü değildi (odev8).** Ajan, yerel puanlama scriptinden 100/100 aldığını söyledi. Bana fazla iyi geldi, sorguladım. Scriptin kodu hiç çalıştırmadığı, yalnızca dosyaların var olup olmadığına baktığı ortaya çıktı.
+2. **"Testler geçti" ama LLM gerçekte hiç denenmemişti.** Testler sahte (mock) LLM ile geçiyordu. Kendi anahtarımla `py src/router.py "kombinin altindan su damliyor"` çalıştırınca sadece `HTTP 404` gördüm; hata mesajı asıl sebebi gizliyordu. Düzeltilince ajanın önerdiği ücretsiz modellerin artık ücretli olduğu çıktı.
+3. **"Router asla çökmez" sözü tutmadı.** Aynı komutu başka bir modelle çalıştırınca program `TypeError` ile çöktü: model boş cevap dönünce hata mesajını yazan satır patlıyordu. Düzeltildi ve bu durum için regresyon testleri eklendi.
+4. **Ajanın klip önerilerinin hepsi doğru değildi (odev9).** Önerilen 24 aralığı tek tek izledim. Lavabo için önerilen iki videoyu beğenmedim, kendi bulduğum videoyu (0:26–1:25) kullandık. Rutubet klibinin bitişini 3:53'e, e-Devlet klibinin başlangıcını 0:18'e, kombi donma klibini 0:16–0:40'a çektim. Sigorta anlatımının 4:10'da, e-Devlet anlatımının 2:08'de bittiğini fark ettim; 60 saniye sınırı yüzünden bunlar konusuna göre 3 ve 2 parçaya bölündü.
+5. **Eval tablosu bir modeli "ölçülmüş" gösteriyordu.** Raporda Gemma da keyword katmanıyla aynı skoru alıyordu. Sonuç dosyaları incelenince LLM'e giden soruların hepsinin `HTTP 429` (sağlayıcı yoğun) aldığı, yani Gemma'nın aslında hiç ölçülmediği görüldü. Bu durum raporda açıkça yazıyor.
 
 **Test dosyalarında yapılan değişiklikler** (hocanın "ajan testi kolaylaştırarak yeşile ulaşabilir" uyarısı için): `tests/test_router.py` içindeki iki iddia yalnızca yeni katman adlarına uyarlandı (`layer == "guvenlik"` → `(layer, rule) == ("keyword", "guvenlik-kritik")`), iddiaların gücü azaltılmadı. Diğer test değişiklikleri yeni test eklemedir; ayrıntılar commit mesajlarında.
