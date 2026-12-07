@@ -215,6 +215,9 @@ function renderHistory() {
 async function ask(q) {
   if (!q.trim()) return;
   $("send").disabled = true;
+  // Önceki cevabın acil şeridi ve klip bilgisi yeni soruda ekranda kalmasın
+  $("alarm").className = "alarm"; $("alarm").innerHTML = "";
+  $("result").innerHTML = '<h2>Seçilen klip</h2><p class="empty">Karar veriliyor…</p>';
   playLoop(true);
   const t0 = performance.now();
   try {
