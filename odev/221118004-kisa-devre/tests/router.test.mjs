@@ -62,3 +62,38 @@ test('konuya ait ama kurala uymayan soru modele ulaşır', async () => {
   assert.equal(d.clip_id, 'E24');
   assert.equal(d.layer, 'llm');
 });
+
+test('açık anahtar kelime eşleşmesi modele gitmeden doğru klibi seçer', async () => {
+  const cases = [
+    ['Pilin artısını eksisine kabloyla bağlarsam ne olur?', 'E01'],
+    ['pilin artisini eksisine baglarsam ne olur', 'E01'],
+    ["LED'i dirençsiz bağlarsam ne olur", 'E02'],
+    ['ledi direncsiz baglarsam yanar mi', 'E02'],
+    ['Kondansatörü ters bağlarsam ne olur?', 'E03'],
+    ['Kuşlar elektrik telinde neden çarpılmıyor?', 'E04'],
+    ['Seri bağlı lambalardan biri sönerse ne olur?', 'E05'],
+    ['Lambaları paralel bağlarsam parlaklık değişir mi?', 'E06'],
+    ['Topraklama ne işe yarıyor?', 'E07'],
+    ['Trafoya doğru akım verirsem ne olur?', 'E08'],
+    ['Sigorta neden atar?', 'E09'],
+    ['Kaçak akım rölesi beni nasıl korur?', 'E10'],
+    ['aküyü ters takarsam napar', 'E12'],
+    ['Mıknatısı bobinin içinde hareket ettirirsem ne olur?', 'E14'],
+    ['Lityum pili delersem ne olur?', 'E16'],
+    ['Pili aşırı şarj edersem şişer mi?', 'E17'],
+    ['Araba aküsünü kısa devre yaparsam ne olur?', 'E19'],
+    ['Faraday kafesinin içinde çarpılır mıyım?', 'E21'],
+    ['Uzatma kablosundan çok akım çekersem ne olur?', 'E23'],
+    ['AC ile DC farkı ne?', 'E24'],
+    ['Patates ile LED yakabilir miyim?', 'E25'],
+    ['mikrodalgaya catal koyarsam ne olur', 'E30'],
+  ];
+  for (const [q, id] of cases) {
+    const llm = replying(JSON.stringify({ clip_id: 'E01', reason: 'model çağrıldı' }));
+    const d = await route(q, catalog, { llm });
+    assert.equal(llm.calls, 0, `model çağrıldı: ${q}`);
+    assert.equal(d.clip_id, id, q);
+    assert.equal(d.layer, 'keyword', q);
+    assert.equal(d.fallback, false, q);
+  }
+});
