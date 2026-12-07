@@ -97,3 +97,37 @@ test('açık anahtar kelime eşleşmesi modele gitmeden doğru klibi seçer', as
     assert.equal(d.fallback, false, q);
   }
 });
+
+test('tehlikeli eylem önce uyarı, ardından güvenlik klibine gider; model çağrılmaz', async () => {
+  const cases = [
+    ['Prize çatal sokarsam ne olur?', 'U01'],
+    ['prize ataş soksam napar', 'U01'],
+    ['Prize iki teli birden sokarsam ne olur?', 'U01'],
+    ['prize parmagimi sokarsam ne olur', 'U01'],
+    ['Elektrik çarparsa vücuda ne olur?', 'U02'],
+    ['carpilirsam ne olur', 'U02'],
+    ['Elektrik çarpan birine dokunursam ne olur?', 'U02'],
+  ];
+  for (const [q, id] of cases) {
+    const llm = replying(JSON.stringify({ clip_id: 'E01', reason: 'model çağrıldı' }));
+    const d = await route(q, catalog, { llm });
+    assert.equal(llm.calls, 0, `model çağrıldı: ${q}`);
+    assert.equal(d.clip_id, id, q);
+    assert.equal(d.next_clip_id, 'G01', q);
+    assert.equal(d.layer, 'keyword', q);
+  }
+});
+
+test('güvenlik sorusu doğrudan güvenlik klibine gider', async () => {
+  const d = await route('Elektrik çarpan birine nasıl yardım ederim?', catalog, {});
+  assert.equal(d.clip_id, 'G01');
+  assert.equal(d.next_clip_id, null);
+  assert.equal(d.layer, 'keyword');
+});
+
+test('model bir uyarı klibi seçerse ardından katalogdaki güvenlik klibi gelir', async () => {
+  const d = await route(VAGUE, catalog, { llm: replying(JSON.stringify({ clip_id: 'U02', reason: 'çarpılma' })) });
+  assert.equal(d.clip_id, 'U02');
+  assert.equal(d.next_clip_id, 'G01');
+  assert.equal(d.layer, 'llm');
+});
