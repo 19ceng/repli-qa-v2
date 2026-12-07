@@ -191,6 +191,17 @@ class TestSafetyLayer(unittest.TestCase):
         r = route("lavabo çok kötü kokuyor", llm=ExplodingLLM())
         self.assertEqual(r["clip_id"], "LAVABO_01")
 
+    def test_too_long_input_never_reaches_llm(self):
+        # Uzun metin hem maliyet hem injection yüzeyi: ön katmanda kesilir.
+        q = "kombi basıncı düştü " + "lütfen yardım et " * 40
+        r = route(q, llm=ExplodingLLM())
+        self.assertEqual(r["clip_id"], FALLBACK_ID)
+        self.assertEqual((r["layer"], r["rule"]), ("keyword", "cok-uzun-girdi"))
+
+    def test_critical_still_wins_over_long_input(self):
+        q = "gaz kokusu var " + "acil yardım " * 60
+        self.assertEqual(route(q, llm=ExplodingLLM())["clip_id"], "ACIL_GAZ_01")
+
     def test_empty_input(self):
         for q in ["", "   ", "?", None]:
             self.assertEqual(route(q)["clip_id"], FALLBACK_ID)
