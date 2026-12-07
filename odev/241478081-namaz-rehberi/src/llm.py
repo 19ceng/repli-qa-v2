@@ -62,7 +62,7 @@ def build_request(query: str, clips: list[dict], model: str | None = None) -> di
         "model": model or os.environ.get("OPENROUTER_MODEL", DEFAULT_MODEL),
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
         "temperature": 0,
-        "max_tokens": 80,
+        "max_tokens": 600,  # "düşünen" modeller bütçenin bir kısmını gerekçelendirmeye harcar
         "response_format": {"type": "json_schema", "json_schema": {"name": "clip_choice", "strict": True, "schema": schema}},
         "provider": {"require_parameters": True},  # yalnızca yapılandırılmış çıktıyı destekleyen sağlayıcılar
         "usage": {"include": True},                # OpenRouter gerçek maliyeti ($) cevapta döndürür
@@ -110,7 +110,10 @@ def openrouter_choose(query: str, clips: list[dict], model: str | None = None, t
     headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
     try:
         payload = post(OPENROUTER_URL, body, headers, timeout_s)
-        text = payload["choices"][0]["message"]["content"]
+        choice = payload["choices"][0]
+        text = choice["message"].get("content")
+        if not text:
+            raise LLMError(f"Model boş içerik döndürdü (finish_reason={choice.get('finish_reason')})")
     except LLMError:
         raise
     except Exception as e:  # timeout, HTTP hatası, beklenmeyen gövde
