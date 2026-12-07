@@ -1,0 +1,17 @@
+#!/bin/sh
+# Regresyon kapısı: her commit'ten önce TÜM test takımı koşar.
+# Kırmızı takımla commit yalnızca TDD'nin bilinçli "kırmızı" adımında serbest:
+# commit mesajı "test(red):" ile başlamalı.
+# Kurulum (bir kez):  git config core.hooksPath odev/241478009-ilk-evim/.githooks
+DIR="$(git rev-parse --show-toplevel)/odev/241478009-ilk-evim"
+MSG="$(head -n1 "$1")"
+PY=python3; command -v python3 >/dev/null 2>&1 || PY=py
+if (cd "$DIR" && $PY -m unittest discover -s tests -q >/tmp/ilk-evim-tests.log 2>&1); then
+  exit 0
+fi
+case "$MSG" in
+  "test(red):"*) echo "[hook] Testler kırmızı, ama bu bilinçli bir TDD kırmızı adımı: commit'e izin verildi."; exit 0 ;;
+esac
+echo "[hook] Test takımı KIRMIZI, commit reddedildi. Ayrıntı: /tmp/ilk-evim-tests.log"
+tail -n 15 /tmp/ilk-evim-tests.log
+exit 1
