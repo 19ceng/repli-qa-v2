@@ -2,7 +2,7 @@
 
 Çocuk namazla ilgili bir soru yazar. Sistem **yeni bir cevap üretmez**: YouTube'daki hazır videolardan damıtılmış 37 parçalık katalogdan soruya karşılık gelen **tek parçayı seçer** ve onu tam aralığında (10–60 sn) oynatır. Karar verilirken bekleme döngüsü oynar. Klibin yanında kaynak linki, "Neden seçildi?" satırı, karar katmanı (`keyword` / `llm` / `fallback`) ve gecikme görünür.
 
-- **Canlı uygulama:** **(Vercel linki buraya eklenecek)**
+- **Canlı uygulama:** **https://repli-qa-241478081-namaz-rehberi.vercel.app**
 - **Demo video (60–90 sn):** **(link buraya eklenecek)**
 - Alan, kaynak havuzu, JSON sözleşmesi ve kabul eşikleri: [`SPEC.md`](SPEC.md) · Ölçüm: [`eval_report.md`](eval_report.md)
 
