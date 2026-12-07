@@ -1,5 +1,6 @@
 // Decision engine: picks one clip from catalog.json; never produces an answer itself.
 import { guard } from './guard.mjs';
+import { keywordPick } from './rules.mjs';
 
 const now = () => performance.now();
 
@@ -34,6 +35,11 @@ export async function route(query, catalog, { llm } = {}) {
   const g = guard(query);
   if (g.block) return toFallback(g.reason, 'guard');
   const text = query.trim();
+
+  const picked = keywordPick(g.toks);
+  if (picked && ids.has(picked)) {
+    return decision(catalog, picked, { layer: 'keyword', reason: 'anahtar kelime eşleşti', confidence: 0.9, started });
+  }
 
   if (!llm) return toFallback('model yok');
 
