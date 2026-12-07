@@ -1,0 +1,1132 @@
+{
+ "domain": "İlk Evim — Ev Acil Servisi (damıtılmış YouTube kataloğu)",
+ "wait_loop": {
+  "id": "BEKLEME_LOOP",
+  "local_video": "klipler/BEKLEME_LOOP.mp4",
+  "transcript": "Düşünüyorum... Sigorta mı, kombi mi, musluk mu?"
+ },
+ "clips": [
+  {
+   "id": "ACIL_GAZ_01",
+   "title": "Gaz kokusu aldığınızda yapmanız gerekenler",
+   "category": "acil",
+   "critical": true,
+   "source_url": "https://www.youtube.com/watch?v=_HhYjvqmNSE",
+   "video_id": "_HhYjvqmNSE",
+   "channel": "İGDAŞ",
+   "start_s": 0,
+   "end_s": 53,
+   "tags": [
+    "doğalgaz",
+    "gaz kaçağı",
+    "187"
+   ],
+   "keywords": [
+    [
+     "gaz koku",
+     3
+    ],
+    [
+     "dogalgaz koku",
+     3
+    ],
+    [
+     "gaz kacag",
+     3
+    ],
+    [
+     "gaz sizinti",
+     3
+    ],
+    [
+     "gaz kaciyor",
+     3
+    ],
+    [
+     "gaz geliyor",
+     3
+    ],
+    [
+     "koku gaz",
+     3
+    ]
+   ],
+   "transcript": "Kapalı alanda doğal gaz kokusu aldığınızda öncelikle kapı ve pencereleri açarak ortamı havalandırın, sayaç girişindeki vanayı kapatınız. Kesinlikle elektrik düğmelerine dokunmayın. Gaz kaçağı olan mekan içinde telefonunuzu kullanmayınız; kesinlikle çakmak, kibrit, sigara kullanmayınız. Cihazları fişe takmayınız, takılı olanları fişten çekmeyiniz. Gaz kokusu olan mekanı derhal boşaltınız, güvenli bir mekandan 187 Doğalgaz Acil hattını arayınız.",
+   "emergency": [
+    {
+     "number": "187",
+     "label": "Doğalgaz Acil"
+    },
+    {
+     "number": "112",
+     "label": "Acil Çağrı"
+    }
+   ]
+  },
+  {
+   "id": "ACIL_ELEKTRIK_01",
+   "title": "Elektrik çarpmasında ilk yardım",
+   "category": "acil",
+   "critical": true,
+   "source_url": "https://www.youtube.com/watch?v=Jcfvrnk8Qrs",
+   "video_id": "Jcfvrnk8Qrs",
+   "channel": "SIKANA Türkçe",
+   "start_s": 9,
+   "end_s": 55,
+   "tags": [
+    "elektrik çarpması",
+    "ilk yardım",
+    "yanık"
+   ],
+   "keywords": [
+    [
+     "elektrik carp",
+     3
+    ],
+    [
+     "carpildi",
+     3
+    ],
+    [
+     "carpildim",
+     3
+    ],
+    [
+     "carpti",
+     3
+    ],
+    [
+     "kivilcim",
+     3
+    ],
+    [
+     "yanik koku",
+     3
+    ],
+    [
+     "duman",
+     3
+    ],
+    [
+     "kablo eri",
+     3
+    ],
+    [
+     "priz yan",
+     3
+    ]
+   ],
+   "transcript": "Bu videoda elektrik çarpan birine ilk yardım uygulamayı öğreneceğiz. Hastaya dokunmadan önce her zaman fişi prizden çekerek veya elektriği anahtar veya şalterle keserek akım kaynağını kapatın. Hastanın durumuna bağlı olarak üç olası durum vardır. Birinci durum: hastanın bilinci yerindedir. Elektrik akımının giriş ve çıkış noktalarında yanık izi olup olmadığını anlamak için deriyi kontrol edin. Yanıkları en az 5 dakika veya acı dinene kadar akan suyun altında tutun. Elektrik akımı iç hasara yol açmış olabileceğinden her durumda acil sağlık hizmetlerini aramanız gerekir.",
+   "emergency": [
+    {
+     "number": "112",
+     "label": "Acil Çağrı"
+    },
+    {
+     "number": "186",
+     "label": "Elektrik Arıza"
+    }
+   ]
+  },
+  {
+   "id": "ACIL_CO_01",
+   "title": "Karbonmonoksit zehirlenmesi belirtileri",
+   "category": "acil",
+   "critical": true,
+   "source_url": "https://www.youtube.com/watch?v=y6CLUoo3qLU",
+   "video_id": "y6CLUoo3qLU",
+   "channel": "T.C. Sağlık Bakanlığı",
+   "start_s": 2,
+   "end_s": 40,
+   "tags": [
+    "karbonmonoksit",
+    "soba",
+    "zehirlenme"
+   ],
+   "keywords": [
+    [
+     "karbonmonoksit",
+     3
+    ],
+    [
+     "karbon monoksit",
+     3
+    ],
+    [
+     "zehirlen",
+     3
+    ],
+    [
+     "soba koku",
+     3
+    ],
+    [
+     "sobadan bas agri",
+     3
+    ]
+   ],
+   "transcript": "Karbonmonoksit renksiz ve kokusuz bir gazdır. Solunum yoluyla vücuda girer ve doğrudan kana karışarak zehirlenmeye sebep olur. Isınmanın sobayla sağlandığı alanlarda karbonmonoksit zehirlenmesi yaşanabilir. Karbonmonoksit zehirlenmesinin belirtileri: bulantı, baş ağrısı, baş dönmesi, uyku hali. Uykuya sebep olduğu için belirtiler çoğunlukla fark edilmez.",
+   "emergency": [
+    {
+     "number": "112",
+     "label": "Acil Çağrı"
+    }
+   ]
+  },
+  {
+   "id": "ACIL_112_01",
+   "title": "112'yi ararken ne söylemeli?",
+   "category": "acil",
+   "critical": true,
+   "source_url": "https://www.youtube.com/watch?v=cJh32UY44LU",
+   "video_id": "cJh32UY44LU",
+   "channel": "Usta Öğretici",
+   "start_s": 44,
+   "end_s": 82,
+   "tags": [
+    "112",
+    "ambulans",
+    "ihbar"
+   ],
+   "keywords": [
+    [
+     "112",
+     3
+    ],
+    [
+     "ambulans",
+     3
+    ],
+    [
+     "acil cagri",
+     3
+    ],
+    [
+     "yarali",
+     3
+    ],
+    [
+     "bayildi",
+     3
+    ],
+    [
+     "kaza oldu",
+     3
+    ]
+   ],
+   "transcript": "Öncelikle 112'yi aradığınızda ne ile karşı karşıya olduğunuzu söylemelisiniz. Ambulansa ihtiyacı olan yaralı sayısını söyleyin, hasta ya da yaralının durumunu bildirin, olay yerini bildirin ama bunu açık adres yapın; herkesin bildiği bir noktayı tarif edin. Aradığınız numarayı vermeniz gerekiyor ki geri dönüş gerekirse size dönebilsinler. Yapabileceğiniz bir şey olup olmadığını sorun. Ayrıca telefonu onlar kapatmadan sakın siz kapatmayın.",
+   "emergency": [
+    {
+     "number": "112",
+     "label": "Acil Çağrı"
+    }
+   ]
+  },
+  {
+   "id": "YANGIN_TUPU_01",
+   "title": "Yangın tüpü nasıl kullanılır?",
+   "category": "acil",
+   "critical": true,
+   "source_url": "https://www.youtube.com/watch?v=NP7JAGGLFy0",
+   "video_id": "NP7JAGGLFy0",
+   "channel": "PERPA TV",
+   "start_s": 10,
+   "end_s": 68,
+   "tags": [
+    "yangın",
+    "yangın tüpü",
+    "söndürme"
+   ],
+   "keywords": [
+    [
+     "yangin",
+     3
+    ],
+    [
+     "alev",
+     3
+    ],
+    [
+     "tup nasil",
+     2
+    ]
+   ],
+   "transcript": "Öncelikle gelin bir tüpü tanıyalım. Buradaki basınç göstergesi çok önemli; ortada ideal seviyede olması gerekir. Sola doğru yatıksa basıncı gitmiştir, yani bu tüp artık işe yaramaz. Tüp bu taraftan tutuluyor ve mandalı üst kısımdadır. Mandalın çalışabilmesi için pimini çıkarmanız gerekiyor. Şimdi bu tüp kullanıma hazırdır. Başlangıç yangınımız başladı: tüpümüzü alıp gidiyoruz, pimimizi çekiyoruz, lansımızı alıyoruz ve alevin dibine tutuyoruz. Gördüğünüz gibi yangınımız söndü.",
+   "emergency": [
+    {
+     "number": "112",
+     "label": "Acil Çağrı"
+    }
+   ]
+  },
+  {
+   "id": "DEPREM_01",
+   "title": "Deprem sırasında ne yapmalı?",
+   "category": "acil",
+   "critical": true,
+   "source_url": "https://www.youtube.com/watch?v=ujB0xV4uaD0",
+   "video_id": "ujB0xV4uaD0",
+   "channel": "AFAD",
+   "start_s": 0,
+   "end_s": 35,
+   "tags": [
+    "deprem",
+    "çök kapan tutun",
+    "AFAD"
+   ],
+   "keywords": [
+    [
+     "deprem",
+     3
+    ],
+    [
+     "sarsinti",
+     3
+    ],
+    [
+     "cok kapan",
+     3
+    ],
+    [
+     "zemin sallan",
+     3
+    ]
+   ],
+   "transcript": "İlk öncelikle sakin olun ve telaşa kapılmayın. Pencerelerden ve size zarar verebilecek eşyalardan uzak, güvenli bir yerde, sağlam bir eşyanın yanında çök-kapan-tutun hareketlerini yapın. Başınızı ve boynunuzu korumak için ellerinizle başınızı ve ensenizi kapatın. Kesinlikle balkon, merdiven ve asansörlerden uzak durun. Sarsıntı bitmeden kesinlikle dışarıya çıkmayın; çünkü deprem sırasında en fazla yaralanma ve ölüm binadan dışarı çıkış esnasında gerçekleşir.",
+   "emergency": [
+    {
+     "number": "112",
+     "label": "Acil Çağrı"
+    }
+   ]
+  },
+  {
+   "id": "SIGORTA_01",
+   "title": "Kaçak akım rölesi atıyor: tekli sigortaları sırayla kaldır",
+   "category": "elektrik",
+   "critical": false,
+   "source_url": "https://www.youtube.com/watch?v=z7-5906HO54",
+   "video_id": "z7-5906HO54",
+   "channel": "Koyunlu Elektrik06",
+   "start_s": 58,
+   "end_s": 100,
+   "tags": [
+    "kaçak akım rölesi",
+    "sigorta",
+    "şalter"
+   ],
+   "keywords": [
+    [
+     "kacak akim",
+     3
+    ],
+    [
+     "role",
+     2
+    ],
+    [
+     "kar atti",
+     2
+    ]
+   ],
+   "transcript": "Kaçak akım röleniz varsa ve diyelim ki sadece kaçak akım röleniz atıyorsa, yapmamız gereken ilk iş kaçak akım rölesinin yanında bulunan tekli sigortaları indirmek. Tekli sigortaları indirdikten sonra kaçak akım rölesini bir daha kaldırın. Bu şekilde kaçak akım rölesi tutuyorsa, yanındaki sigortaları tek tek kaldırın. Kaldırdığınız anda sigorta yine attıysa, en son kaldırdığınız sigortayı tekrar indirin, kaçak akım rölesini tekrar kaldırın. Bu şekilde tutuyorsa arıza o sigortanın bağlı olduğu hattadır; öncelik olarak oraya yönelmemiz gerekiyor.",
+   "emergency": [
+    {
+     "number": "186",
+     "label": "Elektrik Arıza"
+    }
+   ]
+  },
+  {
+   "id": "SIGORTA_02",
+   "title": "Sigorta attı: önce o hattaki bütün fişleri çek",
+   "category": "elektrik",
+   "critical": false,
+   "source_url": "https://www.youtube.com/watch?v=z7-5906HO54",
+   "video_id": "z7-5906HO54",
+   "channel": "Koyunlu Elektrik06",
+   "start_s": 100,
+   "end_s": 156,
+   "tags": [
+    "sigorta",
+    "şalter",
+    "elektrik gitti"
+   ],
+   "keywords": [
+    [
+     "sigorta",
+     2
+    ],
+    [
+     "salter",
+     2
+    ],
+    [
+     "elektrik gitti",
+     1.5
+    ],
+    [
+     "elektrik kesildi",
+     1.5
+    ],
+    [
+     "elektrik yok",
+     1.5
+    ],
+    [
+     "isiklar yanmiyor",
+     1.5
+    ],
+    [
+     "priz calismiyor",
+     1.5
+    ]
+   ],
+   "transcript": "Diyelim ki mutfak hattınızdaki prizlerde elektrik yok. Kaçak akım rölesi olsun olmasın, evinizde sigorta atması oluyorsa ilk yapmamız gereken şey o bölümdeki fişleri prizlerden çekmek olacaktır. Gittiğim arızaların yüzde 60'ında evin içindeki elektronik bir cihazda kaçak olduğunu tespit ettim: bir fırın, bir ankastre, bir bulaşık makinesi olabilir. Mutfağınıza gidip bütün fişleri çekin, sonra sigorta kutusunun başına gelip sigortayı bir daha kaldırın. Sigorta tutuyorsa çıkardığınız fişlerin kenarlarına bakın; lavabo altındaki prizlere ya da set üstü ocağın içine su kaçtığında da sigorta atabilir.",
+   "emergency": [
+    {
+     "number": "186",
+     "label": "Elektrik Arıza"
+    }
+   ]
+  },
+  {
+   "id": "SIGORTA_03",
+   "title": "Hangi cihaz sigortayı attırıyor? Fişleri tek tek tak",
+   "category": "elektrik",
+   "critical": false,
+   "source_url": "https://www.youtube.com/watch?v=z7-5906HO54",
+   "video_id": "z7-5906HO54",
+   "channel": "Koyunlu Elektrik06",
+   "start_s": 156,
+   "end_s": 206,
+   "tags": [
+    "sigorta",
+    "arızalı cihaz",
+    "priz"
+   ],
+   "keywords": [
+    [
+     "attiriyor",
+     3
+    ],
+    [
+     "takinca sigorta",
+     3
+    ],
+    [
+     "takinca atiyor",
+     3
+    ],
+    [
+     "hangi cihaz",
+     2.5
+    ],
+    [
+     "kettle",
+     2
+    ],
+    [
+     "su isitici",
+     2
+    ],
+    [
+     "fisi takinca",
+     2.5
+    ]
+   ],
+   "transcript": "Gözle görülür bir şey yoksa fişleri çıkardığınız şekilde, sigorta açıkken tek tek takın. Örnek olarak buzdolabını taktınız, sigorta atmadı; çamaşır makinesini taktınız, atmadı; bulaşık makinesini taktınız, atmadı; ama kettle'ı taktığınızda sigorta attı. Bunun anlamı: taktığınız kettle arızalıdır ya da taktığınız prizde problem var. Prizde sorun olup olmadığını anlamak için o arızalı prize başka bir cihazın fişini takın; sigorta atmıyorsa sorun cihazdadır.",
+   "emergency": [
+    {
+     "number": "186",
+     "label": "Elektrik Arıza"
+    }
+   ]
+  },
+  {
+   "id": "KOMBI_BASINC_01",
+   "title": "Kombiye su basma (basınç düştü)",
+   "category": "isitma",
+   "critical": false,
+   "source_url": "https://www.youtube.com/watch?v=HRm2-hjbleI",
+   "video_id": "HRm2-hjbleI",
+   "channel": "TamirİstaN",
+   "start_s": 27,
+   "end_s": 64,
+   "tags": [
+    "kombi",
+    "basınç",
+    "su basma",
+    "bar"
+   ],
+   "keywords": [
+    [
+     "basinc",
+     2
+    ],
+    [
+     "bar",
+     1
+    ],
+    [
+     "kombiye su",
+     2
+    ],
+    [
+     "kombi su bas",
+     2.5
+    ],
+    [
+     "kombiye su bas",
+     2.5
+    ],
+    [
+     "ibre",
+     1
+    ],
+    [
+     "gosterge",
+     1
+    ]
+   ],
+   "transcript": "Şimdi kombimize su basacağız. Kombinin altında bir tane vana bulunur, buradan kombimize su basabiliriz. Vanayı geriye doğru çekiyoruz, daha sonra sola doğru çevirerek vanayı açıp kombimize su basıyoruz; tekrar kapatıp yerine oturtuyoruz. Bazı kombilerde böyle aşağı doğru çekme yoktur, direkt çevirebilirsiniz. Kombimizin su ayarı bir buçukla iki arasında olması gerekir. Birin altına düşerse kombi arızaya geçer, ikinin üstüne çıkarsa da fazla basınç olabilir; onun için ikinin üstüne çıkarmamaya özen gösterin."
+  },
+  {
+   "id": "KOMBI_ARIZA_01",
+   "title": "Kombi arıza verdi (F37) ve reset",
+   "category": "isitma",
+   "critical": false,
+   "source_url": "https://www.youtube.com/watch?v=ygt2Gogsscs",
+   "video_id": "ygt2Gogsscs",
+   "channel": "Savaş İçli",
+   "start_s": 24,
+   "end_s": 82,
+   "tags": [
+    "kombi",
+    "arıza kodu",
+    "reset",
+    "sıcak su yok"
+   ],
+   "keywords": [
+    [
+     "kombi",
+     1
+    ],
+    [
+     "f37",
+     2.5
+    ],
+    [
+     "ariza kodu",
+     2.5
+    ],
+    [
+     "hata kodu",
+     2.5
+    ],
+    [
+     "reset",
+     1.5
+    ],
+    [
+     "kombi calismiyor",
+     2.5
+    ],
+    [
+     "sicak su yok",
+     2.5
+    ],
+    [
+     "sicak su gelmiyor",
+     2.5
+    ],
+    [
+     "kombi yanmiyor",
+     2.5
+    ]
+   ],
+   "transcript": "Gördüğün gibi gösterge kırmızı bölgeye geçmiş; kombide su yetersiz kaldığı için yeterli basınca ulaşamamış ve hataya geçmiş. Bu hatayı önlemek için hemen buradaki vanadan içeriye su veriyoruz. Sola doğru çevirip açıyorsunuz, kombi su almaya başladı. Gösterge ekranındaki yeşil alana gelene kadar dolduruyorum ve hemen vanayı kapatıyorum. Sonrasında gösterge ekranına bakıyorum; az önceki F37 uyarısı değişti. Buradan reset tuşuna basıyorum. Evet, kombimiz düzeldi, şu anda çalışıyor."
+  },
+  {
+   "id": "KOMBI_DONMA_01",
+   "title": "Kombiyi uzun süre kullanmayacaksanız",
+   "category": "isitma",
+   "critical": false,
+   "source_url": "https://www.youtube.com/watch?v=bHOK2hH0gC8",
+   "video_id": "bHOK2hH0gC8",
+   "channel": "Alarko Carrier",
+   "start_s": 16,
+   "end_s": 40,
+   "tags": [
+    "kombi",
+    "tatil",
+    "donma koruması"
+   ],
+   "keywords": [
+    [
+     "donma",
+     2.5
+    ],
+    [
+     "don koruma",
+     2.5
+    ],
+    [
+     "tatile",
+     2
+    ],
+    [
+     "uzun sure kullanmayacag",
+     2.5
+    ],
+    [
+     "kombiyi kapat",
+     2
+    ],
+    [
+     "kombi kapatilir mi",
+     2.5
+    ]
+   ],
+   "transcript": "Eğer kombinizi yaz aylarında uzun süre kullanmayacaksanız elektrik fişini çekin veya otomatik sigortası varsa kapatın, kombi gaz besleme vanasını kapatın, kullanım suyu şebeke giriş vanasını kapatın. Eğer kombinizi kış aylarında uzun süre kullanmayacaksanız kombiyi bekleme modunda, yani stand-by modunda; elektrik ve gaz bağlantısı takılı ve donma koruması aktif halde bırakın."
+  },
+  {
+   "id": "PETEK_01",
+   "title": "Petek ısınmıyor: havasını alma",
+   "category": "isitma",
+   "critical": false,
+   "source_url": "https://www.youtube.com/watch?v=PQDa80WSRmw",
+   "video_id": "PQDa80WSRmw",
+   "channel": "Yaşar Alanoğlu",
+   "start_s": 589,
+   "end_s": 642,
+   "tags": [
+    "petek",
+    "kalorifer",
+    "hava alma"
+   ],
+   "keywords": [
+    [
+     "petek",
+     2
+    ],
+    [
+     "kalorifer",
+     1.5
+    ],
+    [
+     "radyator",
+     2
+    ],
+    [
+     "hava al",
+     2
+    ],
+    [
+     "ustu soguk",
+     1.5
+    ],
+    [
+     "isinmiyor",
+     0.5
+    ]
+   ],
+   "transcript": "Eğer bir peteğin tamamı ya da bir kısmı ısınmıyorsa bunun en temel sebebi hava yapmış olmasıdır. Petek hava alma işlemi dairedeki tüm peteklerde yapılmalıdır. Peteğin üst köşesinde bulunan pürjörden hava alma işlemini gerçekleştireceğiz. Su tahliyesi tapa üzerindeki delikten olacaktır. Bu işlem için düz bir tornavida kullanabilirsiniz; vidayı çevirdiğimizde önce hava, sonra su gelecektir. Akacak su için hazırladığımız kovayı kullanacağız. Vidayı çevirdiğimizde sesli bir şekilde hava geliyorsa havanın bitmesini beklemeliyiz; hava bitince su gelecektir, su gelince vidayı tekrar sıkarak kapatalım."
+  },
+  {
+   "id": "MUSLUK_01",
+   "title": "Damlatan musluğun contasını değiştirme",
+   "category": "tesisat",
+   "critical": false,
+   "source_url": "https://www.youtube.com/watch?v=rdfq_dMhqKY",
+   "video_id": "rdfq_dMhqKY",
+   "channel": "Mynet",
+   "start_s": 2,
+   "end_s": 61,
+   "tags": [
+    "musluk",
+    "conta",
+    "damlatma"
+   ],
+   "keywords": [
+    [
+     "musluk",
+     2
+    ],
+    [
+     "damlat",
+     2
+    ],
+    [
+     "conta",
+     2
+    ],
+    [
+     "batarya",
+     1.5
+    ]
+   ],
+   "transcript": "Musluk contası nasıl değiştirilir? Musluğunuz kapalıyken su damlatıyorsa contasını değiştirme zamanı gelmiş demektir. İhtiyacınız olanlar: musluk contası, düz tornavida, kurbağacık veya 17 numara iki ağızlı anahtar. Birinci adım: evinize ait su vanasını kapatın. İkinci adım: vanayı kapattıktan sonra musluğu açıp suyun kesildiğinden emin olun. Üçüncü adım: musluk başlığının kapağını düz tornavida yardımıyla çıkarın. Dördüncü adım: kapağın altındaki vidayı sökerek musluk başlığını çıkarın. Beşinci adım: anahtarla musluk göbeğini sökün. Altıncı adım: contanın ortasındaki küçük somunu sökerek contayı yerinden çıkarın."
+  },
+  {
+   "id": "LAVABO_01",
+   "title": "Tıkalı lavaboyu karbonat, limon tuzu ve sirkeyle açma",
+   "category": "tesisat",
+   "critical": false,
+   "source_url": "https://www.youtube.com/watch?v=S157Nmus2r0",
+   "video_id": "S157Nmus2r0",
+   "channel": "Doğru Adres",
+   "start_s": 26,
+   "end_s": 85,
+   "tags": [
+    "lavabo",
+    "gider",
+    "tıkanıklık"
+   ],
+   "keywords": [
+    [
+     "lavabo",
+     2
+    ],
+    [
+     "gider",
+     1.5
+    ],
+    [
+     "tikandi",
+     1.5
+    ],
+    [
+     "tikanik",
+     1.5
+    ],
+    [
+     "su gitmiyor",
+     2
+    ],
+    [
+     "evye",
+     2
+    ]
+   ],
+   "transcript": "İlk olarak bir avuç karbonatı lavabonun içine döküyorum. Karbonat borulardaki yağ, kir ve kötü kokuları çözmeye yardımcı olur. Ardından üzerine bir miktar limon tuzu ekliyorum; karbonatla birleştiğinde güçlü bir köpürme etkisi oluşuyor. Bu reaksiyon tıkanıklığı gevşeterek suyun yolunu açmaya yardımcı oluyor. Şimdi bir bardak beyaz sirkeyi yavaş yavaş üzerine döküyorum; anında köpürmeye başlıyor. Bu aşama boruların içindeki sertleşmiş kirleri çözmeye yardımcı oluyor. Reaksiyonun tamamen bitmesini bekledikten sonra dikkatlice sıcak su döküyorum."
+  },
+  {
+   "id": "KLOZET_01",
+   "title": "Klozet şamandırası su kaçırıyor",
+   "category": "tesisat",
+   "critical": false,
+   "source_url": "https://www.youtube.com/watch?v=8Jz22xkRJCE",
+   "video_id": "8Jz22xkRJCE",
+   "channel": "Tesisatçı Genç",
+   "start_s": 76,
+   "end_s": 100,
+   "tags": [
+    "klozet",
+    "rezervuar",
+    "şamandıra"
+   ],
+   "keywords": [
+    [
+     "klozet",
+     2
+    ],
+    [
+     "tuvalet",
+     1.5
+    ],
+    [
+     "rezervuar",
+     2.5
+    ],
+    [
+     "samandira",
+     2.5
+    ],
+    [
+     "sifon surekli",
+     2.5
+    ],
+    [
+     "sifon cek",
+     2
+    ]
+   ],
+   "transcript": "Şuradaki kapak flatörü yandan kapağını sökerek temizleyebilirsiniz. Kesinlikle dikkat edin: şuradaki contaya bakın, iz yapmış. Bunu elinizle şöyle bir temizleyin. Temizliğinizi yaptıktan sonra bunu geri takarak düzgün bir şekilde takabilirsiniz; bu ürünümüzde bir sıkıntı çekmezsiniz."
+  },
+  {
+   "id": "SU_KACAK_01",
+   "title": "Evde su kaçağı var mı? Sayaç testi",
+   "category": "tesisat",
+   "critical": false,
+   "source_url": "https://www.youtube.com/watch?v=lR9hN7x6sGk",
+   "video_id": "lR9hN7x6sGk",
+   "channel": "Banyotrendy",
+   "start_s": 269,
+   "end_s": 310,
+   "tags": [
+    "su kaçağı",
+    "su sayacı",
+    "su faturası"
+   ],
+   "keywords": [
+    [
+     "su kacag",
+     2.5
+    ],
+    [
+     "su kaciyor",
+     2.5
+    ],
+    [
+     "su siziyor",
+     2.5
+    ],
+    [
+     "sayac donuyor",
+     2.5
+    ],
+    [
+     "su faturasi",
+     2.5
+    ],
+    [
+     "gizli kacak",
+     2.5
+    ],
+    [
+     "tavandan su",
+     2
+    ],
+    [
+     "alt kat",
+     1.5
+    ]
+   ],
+   "transcript": "Evde kaçak var mı, sayaçla nasıl anlarız? Kimsenin su kullanmayacağı iki saat seç. Bütün muslukları kapat, makineleri durdur. Sayacın fotoğrafını çek. İki saat sonra tekrar bak. Rakam değişmişse bir yerde su kaçıyor. Bazı sayaçlarda küçük bir çark var; o da dönüyorsa kaçak vardır.",
+   "emergency": [
+    {
+     "number": "185",
+     "label": "Su Arıza"
+    }
+   ]
+  },
+  {
+   "id": "RUTUBET_01",
+   "title": "Küf ve rutubet: evi her sabah havalandır",
+   "category": "ev-bakimi",
+   "critical": false,
+   "source_url": "https://www.youtube.com/watch?v=EDwLqOCPvao",
+   "video_id": "EDwLqOCPvao",
+   "channel": "Halime'nin Ev Taktikleri",
+   "start_s": 186,
+   "end_s": 233,
+   "tags": [
+    "küf",
+    "rutubet",
+    "nem",
+    "havalandırma"
+   ],
+   "keywords": [
+    [
+     "rutubet",
+     2.5
+    ],
+    [
+     "kuf",
+     2.5
+    ],
+    [
+     "nem",
+     1.5
+    ],
+    [
+     "cam terl",
+     2
+    ],
+    [
+     "camlar terl",
+     2
+    ],
+    [
+     "buglan",
+     2
+    ],
+    [
+     "havalandir",
+     1.5
+    ]
+   ],
+   "transcript": "Birinci usul: evi her sabah nefeslendir. Sabah kalkınca, daha kahvaltıdan önce karşılıklı iki pencere aç; biri salonda, biri mutfakta olsun. Hava evin bir ucundan girip öbür ucundan çıksın. Kombiyi o arada kıs. Beş on dakika yeter; kışın beş, baharda on. İnsanlar burada bir yanlış yapar: pencereyi bütün gün vasistas, aralık bırakır. Böyle olunca hava değişmez, sadece pencerenin etrafındaki duvar soğur; soğuyan duvar da nemi çeker."
+  },
+  {
+   "id": "FATURA_01",
+   "title": "Elektrik sayacı nasıl okunur?",
+   "category": "idari",
+   "critical": false,
+   "source_url": "https://www.youtube.com/watch?v=ZCb-9FLF8go",
+   "video_id": "ZCb-9FLF8go",
+   "channel": "Sesli Bilgiler TR Teknik",
+   "start_s": 31,
+   "end_s": 77,
+   "tags": [
+    "elektrik sayacı",
+    "endeks",
+    "fatura"
+   ],
+   "keywords": [
+    [
+     "elektrik faturasi",
+     2.5
+    ],
+    [
+     "endeks",
+     2
+    ],
+    [
+     "sayac oku",
+     2
+    ],
+    [
+     "elektrik sayac",
+     2.5
+    ],
+    [
+     "fatura",
+     1
+    ]
+   ],
+   "transcript": "Şu mavi buton genelde bütün sayaçlarda var. Buna bastığımızda ekran yanıyor ve her bastığınızda değişiyor. Bize lazım olan T yazan değer; noktadan sonrasını okumanıza gerek yok. Bu sizin şu anda sayaçtaki güncel tüketiminizi gösteriyor. T1, T2 yazanlar gündüz ve gece tüketimi olarak değişiyor; size lazım olan sadece T yazanı bulmak. Bu numaraya bakıp en son faturanızdaki endeksle karşılaştıracaksınız; aradaki fark, son faturadan bu yana yaptığınız tüketimdir."
+  },
+  {
+   "id": "ABONELIK_01",
+   "title": "e-Devlet'ten elektrik aboneliği: başvuru nerede?",
+   "category": "idari",
+   "critical": false,
+   "source_url": "https://www.youtube.com/watch?v=fpBMifJtxVU",
+   "video_id": "fpBMifJtxVU",
+   "channel": "Furkan Faruk Özcan",
+   "start_s": 18,
+   "end_s": 68,
+   "tags": [
+    "abonelik",
+    "e-Devlet",
+    "elektrik"
+   ],
+   "keywords": [
+    [
+     "abonelik",
+     2.5
+    ],
+    [
+     "abone ol",
+     2
+    ],
+    [
+     "e-devlet",
+     1.5
+    ],
+    [
+     "edevlet",
+     1.5
+    ],
+    [
+     "tasindim",
+     1.5
+    ],
+    [
+     "kendi adima",
+     2
+    ],
+    [
+     "elektrigi actir",
+     2.5
+    ]
+   ],
+   "transcript": "e-Devlet'e giriş yaptıktan sonra arama kısmına bireysel abonelik başvurusu yazıyorsunuz ve alt tarafta bireysel abonelik başvurusu seçeneği var. Buraya tıklayıp bulunduğunuz ildeki elektrik dağıtım şirketini seçiyorsunuz. Şirketin menüsünde bireysel abonelik başvurusuna tıklıyorsunuz; başvurunuz yoksa sağ üstte yeni başvuruya tıklıyorsunuz. Ön bilgilendirme metnini okudum deyip devam diyorsunuz. Abonelik alacağınız yerin sayaç numarasının, abonelik numarasının olması gerekiyor; aksi takdirde e-Devlet üzerinden bunu alamıyorsunuz."
+  },
+  {
+   "id": "ABONELIK_02",
+   "title": "e-Devlet abonelik formu: tarife, mesken, DASK, kiracı",
+   "category": "idari",
+   "critical": false,
+   "source_url": "https://www.youtube.com/watch?v=fpBMifJtxVU",
+   "video_id": "fpBMifJtxVU",
+   "channel": "Furkan Faruk Özcan",
+   "start_s": 68,
+   "end_s": 128,
+   "tags": [
+    "abonelik formu",
+    "DASK",
+    "tarife"
+   ],
+   "keywords": [
+    [
+     "dask",
+     4
+    ],
+    [
+     "tarife",
+     2.5
+    ],
+    [
+     "mesken",
+     2.5
+    ],
+    [
+     "abonelik formu",
+     3
+    ],
+    [
+     "kiraci misiniz",
+     2.5
+    ],
+    [
+     "tekil numara",
+     2.5
+    ],
+    [
+     "sayac numarasi",
+     2
+    ]
+   ],
+   "transcript": "Tekil numarayla sorgulama dedikten sonra bu kısma abonelik numarasını yazıyorsunuz ve devam diyorsunuz. Adres kısmı ve sayaçla ilgili bilgiler geliyor; bunlara bakıp devam diyorsunuz. Alt tarafta tarife seçenekleri çıkıyor: tek zamanlı ya da çok zamanlı, yani gündüz ve akşam tarifesine göre ücretlendirme. Ardından elektrik kullanım amacı olarak mesken seçiyorsunuz ve DASK poliçe numarasını yazıyorsunuz. Daha sonra talep yeriyle ilgili bilgiyi yazıyorsunuz: mal sahibi misiniz, kiracı mısınız? Devam dedikten sonra tekrar bir ön bilgilendirme geliyor ve kabul ediyorsunuz."
+  },
+  {
+   "id": "DEPOZITO_01",
+   "title": "Ev sahibi depozitoyu iade etmiyor",
+   "category": "idari",
+   "critical": false,
+   "source_url": "https://www.youtube.com/watch?v=ZT_5LaBHA5s",
+   "video_id": "ZT_5LaBHA5s",
+   "channel": "Av. Murat Tezcan",
+   "start_s": 366,
+   "end_s": 395,
+   "tags": [
+    "depozito",
+    "kira",
+    "ev sahibi"
+   ],
+   "keywords": [
+    [
+     "depozito",
+     3
+    ],
+    [
+     "teminat",
+     2
+    ],
+    [
+     "ev sahibi",
+     1.5
+    ],
+    [
+     "kira sozlesme",
+     2
+    ],
+    [
+     "evden cikiyorum",
+     1.5
+    ]
+   ],
+   "transcript": "Bu durumda sebepsiz zenginleşme hükümleri çerçevesinde kiracının, kiraya verene vermiş olduğu depozitoyu iade isteme hakkı olduğunu söyleyebiliriz. Peki kira bedeli ödenmedi ya da eve zarar verildi; bu depozitoyu kullanabilir miyiz? Evet, kullanabiliriz; ama ya kesinleşmiş bir mahkeme kararı ya da bir icra takibi sonrasında kullanabileceğimizi söyleyelim."
+  },
+  {
+   "id": "UZATMA_01",
+   "title": "Uzatma kablosuyla kullanılmaması gereken cihazlar",
+   "category": "elektrik",
+   "critical": false,
+   "source_url": "https://www.youtube.com/watch?v=jerjqTUIXrg",
+   "video_id": "jerjqTUIXrg",
+   "channel": "CNN TÜRK",
+   "start_s": 30,
+   "end_s": 80,
+   "tags": [
+    "uzatma kablosu",
+    "priz",
+    "ısıtıcı"
+   ],
+   "keywords": [
+    [
+     "uzatma",
+     2.5
+    ],
+    [
+     "coklu priz",
+     2.5
+    ],
+    [
+     "uclu priz",
+     2.5
+    ],
+    [
+     "isitici",
+     1
+    ],
+    [
+     "priz isin",
+     2
+    ]
+   ],
+   "transcript": "Bu kabloları kullanırken bizi bekleyen tehlikenin farkına bile varmıyoruz. Özellikle elektrikli ısıtıcılar, buzdolabı, klima, bilgisayar, saç kurutma makinesi ve elektrikli süpürge gibi cihazlar uzatma kablosuyla kullanılmamalı. Bakır değil de alüminyum kablo olduğunda ısınma yapıyor, kullandığımız cihazlar yanar, ömürleri kısalır. Uzatma kablosu alırken bakırdan, kaliteli, TSE belgeli bir ürün almak gerekiyor; ama yine de mecbur kalmadıkça uzatma kabloları kullanılmamalı ve en önemlisi arka arkaya eklenmemeli.",
+   "emergency": [
+    {
+     "number": "112",
+     "label": "Acil Çağrı"
+    }
+   ]
+  },
+  {
+   "id": "CAMASIR_01",
+   "title": "Çamaşır makinesi suyu boşaltmıyor: pompa kapağı",
+   "category": "ev-bakimi",
+   "critical": false,
+   "source_url": "https://www.youtube.com/watch?v=jJcrMPTWk5g",
+   "video_id": "jJcrMPTWk5g",
+   "channel": "TakTik Servis",
+   "start_s": 158,
+   "end_s": 215,
+   "tags": [
+    "çamaşır makinesi",
+    "pompa",
+    "filtre"
+   ],
+   "keywords": [
+    [
+     "camasir makinesi",
+     2.5
+    ],
+    [
+     "su bosaltmiyor",
+     2.5
+    ],
+    [
+     "suyu bosaltmiyor",
+     2.5
+    ],
+    [
+     "pompa kapag",
+     2.5
+    ],
+    [
+     "makine filtre",
+     2
+    ]
+   ],
+   "transcript": "İlk olarak burada bulunan pompa kapağı var. Burayı şu şekilde açıyoruz; zorlanıyor, açılmıyorsa bir aletin arkasıyla buraya takıp açıyoruz. İçerisinde muhtemelen bir şey var; bakın burada ne varmış: bozuk paralar. Bozuk paralar her zaman hepimizin ceplerinde bulunur; o yüzden pompa motoruna da kaçabiliyor. Makinemizin su boşaltma şikayeti bundanmış. Bunları çıkardıktan sonra makinenin içindeki su buraya akabilir, altına bir kap koyun."
+  },
+  {
+   "id": "FALLBACK_01",
+   "title": "Bunu bilmiyorum, ev konularını sor",
+   "category": "fallback",
+   "critical": false,
+   "channel": "İlk Evim (çevrimdışı hazırlanmış kendi klibimiz)",
+   "tags": [
+    "fallback"
+   ],
+   "keywords": [],
+   "transcript": "Bu konuda sana gösterebileceğim bir klip yok. Ben ilk evinin elektrik, su, kombi, güvenlik ve kira işlerine bakıyorum. Sorunu biraz daha anlatır mısın? Mesela 'kombi basıncı düştü' gibi.",
+   "local_video": "klipler/FALLBACK_01.mp4"
+  }
+ ]
+}

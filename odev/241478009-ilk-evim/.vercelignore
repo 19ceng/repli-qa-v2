@@ -1,0 +1,5 @@
+.env
+tests/
+eval/
+klipler/uret_klipler.py
+.githooks/
