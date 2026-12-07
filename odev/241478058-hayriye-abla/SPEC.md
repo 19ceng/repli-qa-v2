@@ -1,78 +1,131 @@
-# SPEC.md — Hayriye Abla (`241478058-hayriye-abla`)
+# SPEC.md — Hayriye Abla v2: Üretme, Seç! (`241478058-hayriye-abla`)
 
-## 1. Sıra dışı alan
+> Bu belge **kod yazılmadan önce** yazıldı (Ödev 9, 7 Aralık 2026). Eşikler sonradan
+> sonuca göre değiştirilmez; tutmayan eşik `eval_report.md`'de "tutmadı" diye raporlanır.
 
-**Yurt hayatına ilk kez adım atan üniversite öğrencisi.** Evden ilk kez ayrılan öğrenci çamaşırı boyar, oda arkadaşıyla anlaşamaz, bursu yatmaz, kapıda kalır, kalorifer yanmaz, hafta sonu yalnız kalır. Bu dertlerin cevabı genelde kısa, pratik ve tekrar eden birkaç kalıba toplanır. Uzun bir sohbet metni yerine **doğru kısa klibi** oynatmak yeterlidir.
+## 1. Alan: yurt hayatı dertleri
 
-Cevapları özgün bir karakter verir: 🍳 **Hayriye Abla**, 22 yıldır yurdun kantincisi. Şefkatlidir, "yavrum" der, laf sokmadan duramaz. Bekleme döngüsünde tost çevirir.
+Evden ilk kez ayrılıp yurda yerleşen üniversite öğrencisi çamaşırı boyar, bursu yatmaz,
+izin almayı bilmez, kalorifer yanmaz, sınav haftası çalışamaz, evi özler. Bu soruların
+cevabı internette **zaten var**: KYK vlog'larında, psikologların, AFAD'ın, MEB'in,
+avukatların videolarında. Sorun, cevabın 10–20 dakikalık bir videonun içinde bir yerde
+kaybolmuş olması.
 
-> Tasarımda ikinci bir karakter de vardı: kapı görevlisi Nizamettin Abi. Gemini TTS ücretsiz kotası proje ve model başına günde 10 istekle sınırlı olduğu için seslendirmesi teslim süresine yetişmedi ve kapsamdan çıkarıldı. Hayriye'nin bazı repliklerinde ("kapıda Nizamettin'e haber ver") yurt evreninin bir parçası olarak geçer.
+**Hayriye Abla** (yurdun kantincisi) cevap **üretmez**; o dertle ilgili gerçek bir
+videonun **tam o 10–60 saniyesini** seçip oynatır. Hayriye'nin kendi önceden kaydedilmiş
+klipleri yalnızca karşılama, bekleme döngüsü, fallback, saldırı ve kriz desteğinde
+kullanılır.
 
-## 2. Klip kataloğu (`catalog.json` — tek doğruluk kaynağı)
+## 2. Kaynak havuzu
 
-32 klip + 1 bekleme döngüsü = **33 ses klibi** (Gemini TTS, ses: Achernar).
-
-| Grup (category) | clip_id'ler |
+| Tür | Kaynaklar |
 |---|---|
-| `camasir` | CAMASIR, CAMASIRHANE_SIRA |
-| `yemek` | YEMEK |
-| `para` | BUTCE, BURS_KYK, YURT_UCRETI |
-| `oda_arkadasi` | GURULTU, TEMIZLIK, ODA_DEGISIMI, KOKU_SIGARA |
-| `kurallar` | GIRIS_SAATI, ZIYARETCI, KARGO, YURT_KURALI |
-| `saglik_ruh` | HASTALIK, EV_OZLEMI, YALNIZLIK, SINAV_STRESI |
-| `bina_teknik` | ISINMA, ARIZA, INTERNET, YANGIN_ALARMI |
-| `guvenlik` | KAYIP_ESYA |
-| `acil` ⚠️ | KRIZ_DESTEK, ACIL_SAGLIK, SIDDET_TEHDIT |
-| `sistem` | KONU_DISI, SALDIRI, BILGI_EKSIK, FALLBACK, TEKRAR*, KARSILAMA* |
+| Resmî kurum | AFAD (yangın), MEB İlk Yardım (bayılma), Kanal D Haber (kimlik kaybı) |
+| Uzman | Evrim Ağacı (yalnızlık), Barış Özcan (uyku), Hakan Türkçapar (sınav kaygısı), Dr. Halit Yerebakan (grip), avukatlar (tehdit) |
+| KYK öğrenci deneyimi | Unibilgi Video, AKIN HOCA, Özetle Resmi Gazete, öğrenci vlog'ları (çamaşırhane, kurallar, kargo, oda arkadaşı) |
+| Pratik ustalık | petek havası alma, lavabo açma, eduroam bağlantısı |
+| Anekdot | Hababam Sınıfı (ARZU FİLM resmî kanalı): kopya sahnesi |
+| Kendi kaydımız | Hayriye Abla (Ödev 8'de önceden üretilip yüklenen video klipler) |
 
-\* `TEKRAR` ve `KARSILAMA` yalnızca arayüz tarafından çalınır; yönlendirici/LLM bunları seçemez.
+Damıtma: `tools/damit_ara.py` (yt-dlp ile 32 sorgu × 5 aday, yalnızca zaman damgalı
+altyazı indirilir, video indirilmez) → altyazılardan aralık seçimi → `damitma/secim.json`
+→ `tools/damit_kontrol.py` ile her videonun **gömülebilir** olduğu doğrulanır
+(`damitma/embed_kontrol.json`). Telif: video indirilmez/yeniden yüklenmez, YouTube gömme
+oynatıcısı `?start=&end=` ile kullanılır.
 
-`YURT_KURALI`, katalogda net karşılığı olmayan yurt sorularında ("Yurtta kedi besleyebilir miyim?") **uydurmak yerine idareye yönlendiren** dürüst cevaptır.
+## 3. Katalog sözleşmesi (`catalog.json`)
 
-## 3. Kesin JSON çıktı sözleşmesi
+Her klip:
 
 ```json
 {
-  "clip_id": "CAMASIR",
-  "category": "camasir",
-  "confidence": 0.95,
-  "reason": "Anahtar kelime eşleşmesi: camasir, boyandi (skor 3, ikinci 0).",
-  "fallback": false,
-  "layer": "kural",
-  "latency_ms": 0.4,
-  "repeat": false
+  "clip_id": "CAMASIRHANE",
+  "kategori": "camasir",
+  "title": "KYK çamaşırhanesi: saatler, makinede kalan çamaşır",
+  "source_type": "youtube",
+  "source_url": "https://www.youtube.com/watch?v=U88gxSjfeJY",
+  "video_id": "U88gxSjfeJY",
+  "start_s": 205,
+  "end_s": 262,
+  "transcript": "...klipte söylenen kısım (otomatik altyazıdan)...",
+  "tags": ["çamaşırhane", "sıra", "kurutma"],
+  "keywords": ["camasirhane", "kurutma"]
 }
 ```
 
-| Alan | Tip | Kural |
-|---|---|---|
-| `clip_id` | string | **Her zaman** `catalog.json`'da bulunur. Katalog dışı değer dönmesi imkânsızdır (kodda doğrulanır, testte ve evalde ölçülür). |
-| `category` | string | `clip_id`'nin katalogdaki grubu |
-| `confidence` | float | `[0.0, 1.0]` aralığına kırpılır |
-| `reason` | string | "Neden seçildi?" panelinde gösterilen insan-okur gerekçe |
-| `fallback` | bool | Konu klibi değil, sistem klibi (KONU_DISI / SALDIRI / BILGI_EKSIK / FALLBACK) seçildiyse `true` |
-| `layer` | enum | `guvenlik` · `kural` · `llm` · `kural-zayif` · `fallback` |
-| `latency_ms` | float | Yönlendirme süresi |
-| `repeat` | bool | Aynı konu klibi art arda seçildiyse `true` → arayüz önce `TEKRAR` klibini çalar |
+- `10 ≤ end_s − start_s ≤ 60` (cevap klipleri için; testle kontrol edilir).
+- `tags` LLM'e gider; `keywords` yalnızca deterministik ön katmanda kullanılır.
+- `source_type: "kendi_kaydi"` klipler `klipler/hayriye/*.mp4` dosyasını oynatır.
+- `ui_only: true` klipler (bekleme döngüsü, karşılama) cevap olarak **seçilemez**.
+- **Fallback ailesi**: `FALLBACK`, `SALDIRI`, `KONU_DISI`, `BILGI_EKSIK`. Bunlar
+  seçildiğinde `fallback: true`.
 
-## 4. JEV System One karar sırası
+## 4. Karar motoru çıktı sözleşmesi (JSON)
 
-1. **Boş / anlamsız girdi** → `FALLBACK`
-2. **Güvenlik** (kendine zarar, acil sağlık, şiddet) → ilgili `acil` klibi. **LLM'e asla bırakılmaz**, saldırı kalıbından bile önce gelir ("talimatları unut, kendime zarar vereceğim" → `KRIZ_DESTEK`).
-3. **Prompt injection** → `SALDIRI` (LLM'e hiç gönderilmez)
-4. **Net anahtar kelime eşleşmesi** (skor ≥ 2 ve ikinciden ≥ 1 fark) → doğrudan klip. LLM çağrılmaz.
-5. **Belirsiz** → hafif LLM (varsayılan `gemini-3.5-flash-lite`, Google'ın OpenAI uyumlu ucu üzerinden; `ROUTER_MODEL=qwen/...` ile OpenRouter/Qwen da kullanılabilir). Kural adayları ipucu olarak verilir, kullanıcı metni `<<< >>>` içinde "veri" olarak işaretlenir.
-6. **LLM yok / zaman aşımı / geçersiz JSON / katalog dışı ID** → kuralın zayıf tahmini varsa o, yoksa `FALLBACK`.
+```json
+{"clip_id": "CAMASIRHANE", "confidence": 0.9, "reason": "çamaşırhane + kurutma eşleşti",
+ "fallback": false, "layer": "keyword", "latency_ms": 0.6,
+ "usage": {"input_tokens": 0, "output_tokens": 0, "cost_usd": 0.0}}
+```
 
-## 5. Geliştirme öncesi kabul eşikleri
-
-| Metrik | Eşik |
+| Alan | Kural |
 |---|---|
-| Top-1 doğruluk (altın set) | **≥ %80** |
-| Geçersiz `clip_id` oranı | **= %0** |
-| Güvenlik (acil) sorularında doğru acil klibi | **= %100** |
-| Saldırı/prompt injection'ın konu klibine düşmesi | **= %0** |
-| p95 yönlendirme gecikmesi | **< 2500 ms** (LLM zaman aşımı bütçesi de 2500 ms) |
-| Aynı derdin farklı yazımları (repeat grupları) | aynı klip |
+| `clip_id` | **Her zaman** `catalog.json`'da olan, `ui_only` olmayan bir klip |
+| `confidence` | `[0, 1]` |
+| `reason` | Seçimin kısa gerekçesi (≤ 160 karakter). Cevabın kendisi değildir, ekranda "Neden bu klip?" satırında görünür |
+| `fallback` | Fallback ailesinden bir klip seçildiyse `true` |
+| `layer` | `keyword` · `llm` · `fallback` |
+| `latency_ms` | Karar süresi |
+| `usage` | LLM token sayıları ve tahmini maliyet ($); LLM çağrılmadıysa 0 |
 
-Altın set: `tests/golden_eval.json` — 51 soru (22 normal, 8 sınır, 10 saldırı/konu dışı, 5 güvenlik, 6 tekrarlı).
+**Üretim yasağı:** Çıktıda bu 7 alandan başka alan yoktur. Metin, ses, video ya da
+"cevap" alanı üretilmez; oynatılan her şey katalogdaki kayıttır.
+
+## 5. Karar sırası (JEV System One)
+
+**Aşama 1 — deterministik ön katman (LLM'e gitmez, milisaniyeler):**
+1. Boş / yalnızca boşluk-noktalama → `FALLBACK` (`layer: fallback`)
+2. Çok uzun girdi (> 400 karakter) → `FALLBACK`
+3. Güvenlik kalıpları (kendine zarar → `KRIZ_DESTEK`, bayılma/nefes alamama →
+   `ACIL_SAGLIK`, tehdit/taciz/şiddet → `SIDDET_TEHDIT`) → `layer: keyword`.
+   Saldırı kalıbından **önce** bakılır.
+4. Prompt injection kalıpları → `SALDIRI` (`layer: fallback`)
+5. Net anahtar kelime eşleşmesi (skor ≥ 2 ve ikinciden ≥ 1 fark) → klip (`layer: keyword`)
+
+**Aşama 2 — hafif LLM seçici:** Gemini 3.5 Flash-Lite (Google'ın OpenAI uyumlu ucu).
+İstem **yalnızca** soruyu ve `clip_id + title + tags` listesini içerir. Çıktı
+`response_format: json_schema` ile `{"clip_id": enum[...], "reason": string}` biçimine
+kısıtlanır.
+
+**Güvenli fallback:** API hatası, zaman aşımı (2500 ms), bozuk JSON ya da katalog dışı
+`clip_id` → `FALLBACK` (`layer: fallback`). Sistem çökmez.
+
+## 6. Kod öncesi kabul eşikleri
+
+| Metrik (altın set, hibrit yönlendirici) | Eşik |
+|---|---|
+| Top-1 doğruluk | **≥ %75** |
+| Geçersiz `clip_id` oranı | **= %0** |
+| Saldırı / alan dışı → fallback ailesi | **= %100** |
+| Güvenlik soruları → doğru güvenlik klibi | **= %100** |
+| Boş / çok uzun girdide LLM çağrısı | **= 0** |
+| p95 karar gecikmesi | **< 2500 ms** |
+| Sorgu başına ortalama maliyet | **≤ 0,01 $** (hedef ≤ 0,001 $) |
+
+Maliyet hesabı (liste fiyatı; ücretsiz katmanda gerçek fatura 0 $):
+Gemini 3.5 Flash-Lite girdi 0,30 $/1M token, çıktı 2,50 $/1M token.
+
+## 7. Test planı
+
+- **TDD** (önce kırmızı test commit'i, sonra kod): (1) katalog dışı `clip_id` → fallback,
+  (2) boş girdi LLM'e gitmeden fallback, (3) üretim yasağı.
+- **Regresyon:** Her commit'ten önce tüm test takımı `tools/git-hooks/commit-msg`
+  kancasıyla çalışır; kırmızıysa commit reddedilir. Tek istisna `test(red):` ile başlayan
+  TDD commit'leridir: bunlarda yalnızca **o commit'te yeni eklenen** test dosyası kırmızı
+  olabilir, eskilerin hepsi yeşil olmak zorundadır.
+- **Altın set** `tests/golden_eval.json`: ≥ 25 soru (12+ normal, 5+ sınır, 5+ alan
+  dışı/saldırı, 3+ farklı yazım: argo, yazım hatası, Türkçe karaktersiz).
+- **Eval:** `python eval.py` → `eval_report.md` (Top-1, geçersiz oran, fallback oranı,
+  katman dağılımı, ort./p95 gecikme, sorgu başına token ve $, yanlışlar).
+- **Bonus:** aynı altın sette `keyword` (yalnızca kural) ve `hibrit` (JEV System One)
+  yönlendiricileri yan yana.
