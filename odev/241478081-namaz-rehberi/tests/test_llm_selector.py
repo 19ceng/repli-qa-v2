@@ -55,6 +55,10 @@ class TestRequestShape(unittest.TestCase):
     def test_usage_is_requested(self):
         self.assertEqual(self.req.get("usage"), {"include": True})
 
+    def test_output_budget_leaves_room_for_reasoning_models(self):
+        """Canlıda görülen hata: 'düşünen' bir model 80 token'ı düşünmeye harcayıp boş cevap döndürdü."""
+        self.assertGreaterEqual(self.req["max_tokens"], 400)
+
 
 class TestUsageAndCost(unittest.TestCase):
     def test_choose_returns_choice_and_usage(self):
@@ -71,6 +75,16 @@ class TestUsageAndCost(unittest.TestCase):
         out = llm.openrouter_choose("secde", CATALOG["clips"], api_key="k", post=post,
                                     price_in_per_m=0.05, price_out_per_m=0.10)
         self.assertAlmostEqual(out["_usage"]["cost_usd"], 0.05)
+
+    def test_empty_content_raises_clear_llm_error(self):
+        """Model içerik yerine null döndürürse anlaşılır bir LLMError fırlatılır (AttributeError değil)."""
+        def post(url, body, headers, timeout):
+            return {"choices": [{"message": {"content": None, "reasoning": "uzun düşünce..."}, "finish_reason": "length"}],
+                    "usage": {"prompt_tokens": 1500, "completion_tokens": 80}}
+        with self.assertRaises(llm.LLMError) as ctx:
+            llm.openrouter_choose("gülersem", CATALOG["clips"], api_key="k", post=post)
+        self.assertIn("boş içerik", str(ctx.exception))
+        self.assertIn("length", str(ctx.exception))
 
     def test_router_exposes_usage_without_leaking_it_into_the_answer(self):
         def chooser(q, clips):
