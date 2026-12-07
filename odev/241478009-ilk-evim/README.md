@@ -1,59 +1,72 @@
-# 🏠 İlk Evim — Ev Acil Servisi (`ilk-evim`)
+# 🏠 İlk Evim: Ev Acil Servisi (`ilk-evim`) · odev9
 
-İlk kez kendi evine çıkan öğrenci için klip seçen soru-cevap motoru. "Sigorta attı", "kombi basıncı düştü", "tavandan su damlıyor" gibi panik anlarında uzun metin yerine **15 saniyelik "ne yapmalıyım" klibi** açar. Gaz kokusu ve kıvılcım gibi güvenlik-kritik soruları LLM'e hiç sormadan, deterministik bir katmanda milisaniyeler içinde yakalar.
+İlk kez kendi evine çıkan öğrenci için **seçen, üretmeyen** bir soru-cevap motoru. "Kombi basıncı düştü" yazınca uzun bir metin dönmüyor: 21 YouTube videosundan damıtılmış katalogdan en uygun videonun **tam o 30–60 saniyesi** açılıyor. Örneğin petek sorusunda 18 dakikalık bir videonun yalnızca 9:49–10:42 aralığı oynuyor. Gaz kokusu, elektrik çarpması, deprem gibi kritik sorular LLM'e hiç gitmiyor ve klibin altında ilgili acil hat (112 / 185 / 186 / 187) tek dokunuşla aranabiliyor.
 
-- **Demo videosu (60–90 sn):** ✍️ _LİNKİ BURAYA EKLE_
-- **Sözleşme ve kabul eşikleri:** [`SPEC.md`](SPEC.md) · **Ölçüm sonuçları:** [`eval_report.md`](eval_report.md)
+- **Canlı uygulama:** ✍️ _VERCEL LİNKİ_
+- **Demo videosu (60–90 sn):** ✍️ _LİNK_
+- **Sözleşme ve eşikler:** [`SPEC.md`](SPEC.md) · **Ölçüm:** [`eval_report.md`](eval_report.md)
 
 ## Kurulum (3 komut)
 
-Gereksinim: Python 3.10+. Hiçbir paket kurulmaz (`pip install` yok, yalnızca standart kütüphane).
+Python 3.10+; hiçbir paket kurulmaz.
 
 ```bash
 cd odev/241478009-ilk-evim
-cp .env.example .env          # LLM için OPENROUTER_API_KEY yaz (boş kalırsa yalnızca kural katmanı çalışır)
-python3 src/server.py         # → http://localhost:8000
+cp .env.example .env            # OPENROUTER_API_KEY (boşsa yalnızca keyword katmanı çalışır)
+python3 src/server.py           # → http://localhost:8000
 ```
 
 ## Test ve Eval
 
 ```bash
-python3 -m unittest discover -s tests -v   # 24 deterministik test, ağ/anahtar gerekmez
-python3 eval/run_eval.py                   # 34 soruluk altın set → eval_report.md (kural-only + her LLM yan yana)
-python3 src/router.py "kombi basinci dustu"  # tek soru, JSON çıktısı
+python3 -m unittest discover -s tests -v    # birim + katalog + üretim yasağı + metamorfik testler (ağsız)
+python3 eval/run_eval.py                    # 36 soruluk altın set → eval_report.md (keyword-only + her LLM yan yana)
 python3 eval/list_free_models.py            # OpenRouter'da şu an ücretsiz olan modeller (liste sık değişiyor)
 ```
 
-## Mimari (JEV System One)
+## Canlı Yayın (Vercel)
 
+1. vercel.com'a GitHub ile giriş yap → **Add New → Project** → fork'u seç.
+2. **Root Directory:** `odev/241478009-ilk-evim`. Framework: *Other*. Build ayarlarına dokunma.
+3. **Environment Variables:** `OPENROUTER_API_KEY`, `OPENROUTER_MODELS`, `LLM_BUDGET_S=8`.
+4. **Deploy.** Arayüz statik (`web/index.html`), yönlendirici `api/route.py` serverless fonksiyonunda çalışır; anahtar tarayıcıya hiç gitmez.
+
+## Kataloğu Nasıl Damıttık?
+
+Her konu için YouTube'da Türkçe arama yapıldı; resmi kurum videoları ve çok izlenen, konuyu doğrudan gösteren usta kanalları öne alındı. Adaylar, Claude'un Claude masaüstü uygulamasındaki tarayıcıyla YouTube'un kendi "transkripti göster" paneli okunarak tarandı. Uzun videolarda transkript anahtar kelimeyle ("hava al", "pürjör", "filtre"...) süzüldü ve konuşmanın o konuya girdiği ve çıktığı saniyeler aday aralık olarak işaretlendi. Gömülmeye izin vermeyen videolar ayıklandı. Ardından her aralık **Habibe tarafından izlenerek** kontrol edildi: ✍️ _X/21 klip izlendi_. Bu kontrolde rutubet klibinin bitişi 3:53'e, e-Devlet klibinin başlangıcı 0:18'e çekildi; lavabo için önerilen iki aday beğenilmedi ve Habibe'nin bulduğu video kullanıldı. "Kapıda kaldım" konusu çıkarıldı, çünkü bulunan videoların hepsi anahtarsız kapı açmayı anlatıyordu. Transkriptler YouTube'un otomatik altyazısından alındı ve noktalama ile bariz hatalar elle düzeltildi.
+
+## Regresyon: Kırmızı Takımla Commit Atılmıyor
+
+`.githooks/commit-msg` her commit'te tüm test takımını koşar; takım kırmızıysa commit'i reddeder. Tek istisna, TDD'nin bilinçli kırmızı adımı: mesajı `test(red):` ile başlayan commit'ler. `git log` içinde her `test(red):` commit'inin hemen ardından onu yeşile çeviren `feat:` commit'i gelir. Kancayı bir kez etkinleştirmek için:
+
+```bash
+git config core.hooksPath odev/241478009-ilk-evim/.githooks
 ```
-soru → normalize → [güvenlik-kritik?] → [prompt injection?] → [anahtar kelime skoru emin mi?] → [hafif LLM] → [fallback]
-                      LLM'e gitmez          LLM'e gitmez          0 token, ~2 ms             enum'a kilitli JSON
-```
+
+## Mimari
 
 | Dosya | Sorumluluk |
 |---|---|
-| `src/catalog.json` | Klip kataloğu, tek doğruluk kaynağı (ID, kategori, anahtar kelimeler, transkript) |
-| `src/normalize.py` | Türkçe karakter katlama, harf uzatma kırpma ("DÜŞTÜÜÜ" → "dustu") |
-| `src/router.py` | Katmanlı karar motoru + LLM çıktısı doğrulama |
-| `src/llm.py` | OpenRouter istemcisi (JSON şema + enum) ve testler için `MockLLM` |
-| `src/server.py` | Bağımlılıksız web sunucusu, `/api/route` |
-| `web/index.html` | Bekleme döngüsü → klip geçişi, transkript, "Neden seçildi?", gecikme, acil şeridi |
-| `tests/` | Altın set + birim/metamorfik testler |
+| `src/catalog.json` | Damıtılmış katalog: tek doğruluk kaynağı |
+| `src/router.py` | JEV System One: deterministik ön katman → LLM seçici → fallback |
+| `src/llm.py` | OpenRouter istemcisi (enum'lu JSON şeması, usage/maliyet) + `MockLLM` |
+| `src/app.py` | Yerel sunucu ve Vercel fonksiyonlarının ortak giriş noktası |
+| `api/route.py`, `api/catalog.py` | Vercel serverless fonksiyonları |
+| `web/index.html` | Bekleme döngüsü → YouTube aralığı, kaynak linki, "Neden bu klip?", katman, gecikme, acil hatlar |
+| `klipler/` | Kendi hazırladığımız bekleme döngüsü ve fallback klibi (+ üreticisi) |
+| `tests/` | Altın set + birim, katalog, üretim yasağı ve metamorfik testler |
 | `eval/run_eval.py` | Tek komutluk eval + diferansiyel tablo |
-| `klipler/` | 15 klip + bekleme döngüsü (MP4) ve onları üreten `uret_klipler.py` |
-
-**Farklı yaptıklarımız**
-- **Asimetrik hata maliyeti:** Gaz/elektrik soruları kural katmanında yakalanır. Yanlış alarm kabul, kaçırma yok (`critical_recall = %100` kabul eşiği).
-- **LLM'e güvenme, doğrula:** `clip_id` JSON şemasında enum'a kilitli; dönüşte yine katalogla karşılaştırılıyor, kategori her zaman katalogdan okunuyor.
-- **Metamorfik test:** "kombi basinci dustu", "KOMBİ BASINCI DÜŞTÜ", "abi acil kombi basıncı düştü ne yapayım" aynı klibi almalı.
-- **Kod ile üretilmiş özgün klipler:** 15 klip + bekleme döngüsü `klipler/uret_klipler.py` ile üretildi (kategoriye özel animasyonlu çizim + adım adım talimat). Videolar sessiz; arayüz transkripti tarayıcının Türkçe sesiyle okur. **En doğal ses için demo Microsoft Edge'de açılmalı.** Katalogdaki metin değişirse `python3 klipler/uret_klipler.py` ile klipler yeniden üretilir, metin ile video hiç ayrışmaz.
-- **Klip yoksa da çalışır:** Video dosyası eksikse arayüz transkripti ekranda gösterir.
 
 ## AI Ajan Beyanı
 
-Kullanılan ajan: ✍️ _(ör. Claude)_. Ajanın ürettiği kodu satır satır okuyup çalıştırdım. Yakaladığım ve düzelttiğim hatalar:
+✍️ _Bu bölümü kendi cümlelerinle yaz. Aşağıdaki maddeler gerçekte yaşanan olaylardan çıkarılmış bir taslaktır; yaşamadığın ya da hatırlamadığın bir şeyi bırakma._
 
-- ✍️ _KENDİN YAZ: ajanın yaptığı bir hata ve senin düzeltmen_
-- ✍️ _KENDİN YAZ_
-- ✍️ _KENDİN YAZ_
+Kodlama ajanı olarak Claude kullandım. Alan seçimi, klip aralıklarının izlenip onaylanması, OpenRouter/Vercel kurulumu ve gerçek ortamda çalıştırma bende; kodun, testlerin ve klip adaylarının büyük kısmını ajan hazırladı.
+
+1. **"100/100" yanıltıcıydı (odev8).** Ajan yerel puanlama scriptinden 100/100 aldığını söyledi; şüphelenip sorduğumda scriptin kodu hiç çalıştırmadığı, yalnızca dosya varlığına baktığı ortaya çıktı.
+2. **"Testler geçti" ama LLM hiç denenmemişti.** Testler sahte (mock) LLM ile geçiyordu. Kendi anahtarımla `py src/router.py "kombinin altindan su damliyor"` çalıştırınca sadece "HTTP 404" gördüm; hata mesajı sebebi gizliyordu. Düzeltilince önerilen ücretsiz modellerin artık ücretli olduğu çıktı.
+3. **"Router asla çökmez" tutmadı.** Aynı komutla NVIDIA modelini denerken program `TypeError` ile çöktü: model boş cevap dönünce hata mesajını yazan satır patlıyordu. Düzeltildi, regresyon testleri eklendi.
+4. **Klip adaylarının hepsi doğru değildi (odev9).** Ajanın önerdiği lavabo videosunu izleyince beğenmedim ve kendi bulduğum videoyu kullandım; rutubet ve e-Devlet kliplerinin başlangıç/bitiş saniyelerini izleyerek düzelttim.
+5. ✍️ _…_
+
+**Test dosyalarında yapılan değişiklikler** (hocanın "ajan testi kolaylaştırarak yeşile ulaşabilir" uyarısı için): `tests/test_router.py` içindeki iki iddia yalnızca yeni katman adlarına uyarlandı (`layer == "guvenlik"` → `(layer, rule) == ("keyword", "guvenlik-kritik")`), iddiaların gücü azaltılmadı. Diğer test değişiklikleri yeni test eklemedir; ayrıntılar commit mesajlarında.

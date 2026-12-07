@@ -185,7 +185,7 @@ def main():
     args = ap.parse_args()
 
     load_env()
-    configs = [("kural-only", None)]
+    configs = [("keyword-only", None)]
     models = args.models or os.environ.get("OPENROUTER_MODELS", "")
     if not args.rules_only and os.environ.get("OPENROUTER_API_KEY"):
         configs += [(mdl.strip(), OpenRouterLLM(mdl.strip())) for mdl in models.split(",") if mdl.strip()]
