@@ -22,3 +22,14 @@ test('model katalog dışı clip_id döndürürse fallback klibi oynar', async (
   assert.equal(d.fallback, true);
   assert.equal(d.layer, 'fallback');
 });
+
+test('boş girdi modele gitmeden fallback klibine düşer', async () => {
+  for (const q of ['', '   ', '\n\t', null, undefined]) {
+    const llm = replying(JSON.stringify({ clip_id: 'E01', reason: 'model çağrıldı' }));
+    const d = await route(q, catalog, { llm });
+    assert.equal(llm.calls, 0, `model çağrıldı: ${JSON.stringify(q)}`);
+    assert.equal(d.clip_id, FALLBACK);
+    assert.equal(d.fallback, true);
+    assert.equal(d.layer, 'guard');
+  }
+});
