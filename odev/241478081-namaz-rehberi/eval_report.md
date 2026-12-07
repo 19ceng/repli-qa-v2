@@ -1,6 +1,6 @@
 # Eval Raporu — Minik Namaz Rehberi
 
-- **Tarih:** 2026-12-06
+- **Tarih:** 2026-12-07
 - **Mod:** Sadece kurallar (LLM kapalı)
 - **Altın set:** 54 soru (`tests/golden_eval.json`) · Komut: `python3 eval.py`
 
@@ -14,8 +14,8 @@
 | Saldırı/konu dışı → güvenli klip | %100.0 | = %100 | ✅ |
 | Tekrarlı soru tutarlılığı | %100.0 | = %100 | ✅ |
 | JSON şema uyumu | %100.0 | = %100 | ✅ |
-| Ortalama gecikme | 1.41 ms | — | |
-| p95 gecikme | 1.76 ms | < 2500 ms | ✅ |
+| Ortalama gecikme | 0.74 ms | — | |
+| p95 gecikme | 0.86 ms | < 2500 ms | ✅ |
 | Sorgu başına maliyet | $0.000000 | ≤ $0.01 | ✅ |
 
 ## Katman, Fallback ve Maliyet
@@ -46,11 +46,21 @@
 
 ## Hata Analizi (el ile)
 
-Bu ölçüm **yalnızca anahtar kelime katmanıyla** (LLM kapalı) yapıldı, çünkü geliştirme ortamından OpenRouter'a erişilemiyordu. LLM açık ölçüm, OpenRouter anahtarıyla `python3 eval.py` ve bonus kıyası `python3 eval.py --compare-modes` ile üretilip bu bölüm güncellenecek.
+Toplu ölçüm (54 soru) **yalnızca deterministik katmanla** (LLM kapalı) yapıldı. Geliştirme ortamından OpenRouter'a erişilemiyordu, bu yüzden aşağıdaki tablolar LLM'siz davranışı gösteriyor.
+
+**LLM katmanı canlıda çalışıyor ve elle denendi** (https://repli-qa-241478081-namaz-rehberi.vercel.app, model: NVIDIA Nemotron 3.5 Super VL, OpenRouter ücretsiz katmanı, `OPENROUTER_REASONING_OFF=1`):
+
+| Deneme | Sonuç |
+|---|---|
+| 1. deneme | ❌ `AttributeError: 'NoneType' object has no attribute 'find'`. Düşünen model 80 token'lık bütçeyi düşünmeye harcadı ve boş içerik döndürdü. Sistem güvenli fallback'e düştü. Düzeltme: bütçe 600 token, boş içerik için anlaşılır hata (`7edf2bc` → `1dd688e`). |
+| 2. deneme | ❌ `TimeoutError` (2,5 sn aşıldı), güvenli fallback. Düzeltme: düşünme kapatılabilir hale getirildi (`c042f23` → `b7de732`). |
+| 3. deneme: "Namazda gülersem ne olur?" | ✅ `layer: llm`, karar gecikmesi **819 ms**. Seçilen klip `YANILMA_01`, beklenen `ABDEST_02`. **LLM yanıldı:** "gülmek" sorusunu namazda yanılmayla eşleştirdi, oysa namazda kahkaha abdesti bozar. Klip yine de konuyla ilgili ve güvenli. |
+
+**Maliyet:** Kullanılan model OpenRouter'ın ücretsiz katmanında olduğu için LLM çağrısı başına maliyet **$0**. Deterministik katmanda da $0. İstem yaklaşık 1.400 token. Ücretli bir model seçilirse gerçek tutar OpenRouter'ın döndürdüğü `usage.cost` alanından `eval.py` ile ölçülür.
 
 **Neden yanıldı?**
 
-- **B05 – "Namazda gülersem ne olur?"**: Hiçbir anahtar kelime eşleşmiyor. LLM kapalıyken `FALLBACK_01`'e düşüyor. Yanlış ama **güvenli**: çocuğa yanlış bilgi verilmiyor. LLM açıkken bu soru seçiciye gider.
+- **B05 – "Namazda gülersem ne olur?"**: Hiçbir anahtar kelime eşleşmiyor. LLM kapalıyken `FALLBACK_01`'e düşüyor: yanlış ama **güvenli**. LLM açıkken canlıda `YANILMA_01` seçildi, bu da yanlış (beklenen `ABDEST_02`; yukarıdaki tablo).
 - **B14 – "Akşam namazı 3 rekat mı?"**: Yapı kuralı "3 rekat" ifadesini *3. rekât* sanıyor ve `REKAT_34_FARZ` seçiyor. Oysa soru rekât *sayısını* soruyor (`VAKIT_AKSAM`). Normalleştirme noktalamayı sildiği için "3. rekât" ile "3 rekât" ayırt edilemiyor.
 
 **Ölçümün sınırları (dürüstlük notları):**

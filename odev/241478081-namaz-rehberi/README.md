@@ -22,7 +22,8 @@ Testler: `python3 -m unittest discover -s tests -v`
 
 1. vercel.com'a GitHub hesabıyla girin → **Add New → Project** → fork'unuzu (`repli-qa`) seçin.
 2. **Root Directory:** `odev/241478081-namaz-rehberi` · **Framework Preset:** Other · Build komutu boş.
-3. **Environment Variables:** `OPENROUTER_API_KEY` (ve isteğe bağlı `OPENROUTER_MODEL`).
+3. **Environment Variables:** `OPENROUTER_API_KEY`, `OPENROUTER_MODEL` (canlıda: NVIDIA Nemotron 3.5 Super VL, ücretsiz) ve düşünen modeller için `OPENROUTER_REASONING_OFF=1`.
+   Ardından **Settings → Environments → Production → Branch Tracking** = `odev9/241478081-namaz-rehberi`.
 4. Deploy. Statik `index.html` + `catalog.json` doğrudan sunulur, karar `api/route.py` serverless fonksiyonunda verilir. **API anahtarı tarayıcıya hiç gönderilmez.**
 
 ## Mimari
@@ -76,6 +77,7 @@ TDD ile yazılan davranışlar:
 
 - **Ajanı hangi adımda kullandım?** Kodun tamamında (yönlendirici, LLM seçici, Vercel uç noktası, arayüz), testlerde, eval koşucusunda, `clips.json` → `catalog.json` dönüşümünde ve 4 güvenli klip videosunun (yazılı animasyon) çevrimdışı üretiminde. Videoları ve aralıkları ben seçtim; klip yapısına (rekât rekât bölme, ilk oturuş ayrımı) ben karar verdim.
 - **Ajanın "bitti" dediği ama bitmemiş bir durum:** Ajan rekât kliplerini eklediğini söyledi. `clips.json`'u okuduğumda `ILK_OTURUS_02` klibinin anahtar kelimelerinin tamamen boş olduğunu, farz 3.–4. rekât kelimelerinde "farz" geçmediğini gördüm. Ayrıca sünnetlerin 3. rekâtını tek klipte toplamıştı. Oysa öğlenin ilk sünnetinde Sübhâneke okunmaz, ikindi ve yatsının sünnetinde okunur. Ajana düzelttirdim; doğruluğu `python3 -m unittest discover -s tests` ile kontrol ettim (bu ayrım için yeni testler eklendi).
+- **Canlıda ortaya çıkan, testlerin yakalamadığı hata:** Ajan LLM seçicinin hazır olduğunu ve testlerin geçtiğini söyledi; testler sahte sunucu cevabıyla yeşildi. Canlı linkte "Namazda gülersem ne olur?" diye sorduğumda gerekçe satırında önce `AttributeError: 'NoneType' object has no attribute 'find'`, düzeltmeden sonra `TimeoutError` gördüm. Seçtiğim ücretsiz model önce düşünüp sonra cevap veriyordu: 80 token'lık bütçe düşünmeye yetmiyordu, düşünme süresi de 2,5 sn sınırını aşıyordu. Her iki hata için önce kırmızı test yazıldı, sonra düzeltildi (`git log`'daki `test(red)` → `fix`/`feat` çiftleri). Üçüncü denemede `llm` katmanı 819 ms'de çalıştı.
 - **Ajanın ödev 8'de verdiği bir karar bu hafta kurala aykırı çıktı:** Ajan, videosu olmayan kliplerde metni tarayıcıda sesli okuyan (TTS) bir yedek kurmuştu ve sorun görmemişti. Ödev 9 kuralları TTS'i "soru anında üretim" sayıyor. Kaldırıldı; artık `tests/test_no_generation.py` arayüzde `speechSynthesis` geçmediğini denetliyor.
 - **Ödev 8 teslimi:** Ajan klasörün hazır olduğunu söyledi. GitHub'a sürükleyip yüklerken 11 dosya saydım, 13 olmalıydı. `.env.example` ve `.gitignore` atlanmıştı. `python3 .github/scripts/evaluate_pr.py --base ... --head ...` 95/100 verdi (`.env.example bulunamadı`). Dosyaları ayrıca ekleyip 100/100'e çıkardım.
 - **Test dosyalarındaki değişiklikler** (ajan testi kolaylaştırmasın diye):
