@@ -51,7 +51,17 @@
      3
     ]
    ],
-   "transcript": "Kapalı alanda doğal gaz kokusu aldığınızda öncelikle kapı ve pencereleri açarak ortamı havalandırın, sayaç girişindeki vanayı kapatınız. Kesinlikle elektrik düğmelerine dokunmayın. Gaz kaçağı olan mekan içinde telefonunuzu kullanmayınız; kesinlikle çakmak, kibrit, sigara kullanmayınız. Cihazları fişe takmayınız, takılı olanları fişten çekmeyiniz. Gaz kokusu olan mekanı derhal boşaltınız, güvenli bir mekandan 187 Doğalgaz Acil hattını arayınız."
+   "transcript": "Kapalı alanda doğal gaz kokusu aldığınızda öncelikle kapı ve pencereleri açarak ortamı havalandırın, sayaç girişindeki vanayı kapatınız. Kesinlikle elektrik düğmelerine dokunmayın. Gaz kaçağı olan mekan içinde telefonunuzu kullanmayınız; kesinlikle çakmak, kibrit, sigara kullanmayınız. Cihazları fişe takmayınız, takılı olanları fişten çekmeyiniz. Gaz kokusu olan mekanı derhal boşaltınız, güvenli bir mekandan 187 Doğalgaz Acil hattını arayınız.",
+   "emergency": [
+    {
+     "number": "187",
+     "label": "Doğalgaz Acil"
+    },
+    {
+     "number": "112",
+     "label": "Acil Çağrı"
+    }
+   ]
   },
   {
    "id": "ACIL_ELEKTRIK_01",
@@ -106,7 +116,17 @@
      3
     ]
    ],
-   "transcript": "Bu videoda elektrik çarpan birine ilk yardım uygulamayı öğreneceğiz. Hastaya dokunmadan önce her zaman fişi prizden çekerek veya elektriği anahtar veya şalterle keserek akım kaynağını kapatın. Hastanın durumuna bağlı olarak üç olası durum vardır. Birinci durum: hastanın bilinci yerindedir. Elektrik akımının giriş ve çıkış noktalarında yanık izi olup olmadığını anlamak için deriyi kontrol edin. Yanıkları en az 5 dakika veya acı dinene kadar akan suyun altında tutun. Elektrik akımı iç hasara yol açmış olabileceğinden her durumda acil sağlık hizmetlerini aramanız gerekir."
+   "transcript": "Bu videoda elektrik çarpan birine ilk yardım uygulamayı öğreneceğiz. Hastaya dokunmadan önce her zaman fişi prizden çekerek veya elektriği anahtar veya şalterle keserek akım kaynağını kapatın. Hastanın durumuna bağlı olarak üç olası durum vardır. Birinci durum: hastanın bilinci yerindedir. Elektrik akımının giriş ve çıkış noktalarında yanık izi olup olmadığını anlamak için deriyi kontrol edin. Yanıkları en az 5 dakika veya acı dinene kadar akan suyun altında tutun. Elektrik akımı iç hasara yol açmış olabileceğinden her durumda acil sağlık hizmetlerini aramanız gerekir.",
+   "emergency": [
+    {
+     "number": "112",
+     "label": "Acil Çağrı"
+    },
+    {
+     "number": "186",
+     "label": "Elektrik Arıza"
+    }
+   ]
   },
   {
    "id": "ACIL_CO_01",
@@ -145,7 +165,13 @@
      3
     ]
    ],
-   "transcript": "Karbonmonoksit renksiz ve kokusuz bir gazdır. Solunum yoluyla vücuda girer ve doğrudan kana karışarak zehirlenmeye sebep olur. Isınmanın sobayla sağlandığı alanlarda karbonmonoksit zehirlenmesi yaşanabilir. Karbonmonoksit zehirlenmesinin belirtileri: bulantı, baş ağrısı, baş dönmesi, uyku hali. Uykuya sebep olduğu için belirtiler çoğunlukla fark edilmez."
+   "transcript": "Karbonmonoksit renksiz ve kokusuz bir gazdır. Solunum yoluyla vücuda girer ve doğrudan kana karışarak zehirlenmeye sebep olur. Isınmanın sobayla sağlandığı alanlarda karbonmonoksit zehirlenmesi yaşanabilir. Karbonmonoksit zehirlenmesinin belirtileri: bulantı, baş ağrısı, baş dönmesi, uyku hali. Uykuya sebep olduğu için belirtiler çoğunlukla fark edilmez.",
+   "emergency": [
+    {
+     "number": "112",
+     "label": "Acil Çağrı"
+    }
+   ]
   },
   {
    "id": "ACIL_112_01",
@@ -188,7 +214,13 @@
      3
     ]
    ],
-   "transcript": "Öncelikle 112'yi aradığınızda ne ile karşı karşıya olduğunuzu söylemelisiniz. Ambulansa ihtiyacı olan yaralı sayısını söyleyin, hasta ya da yaralının durumunu bildirin, olay yerini bildirin ama bunu açık adres yapın; herkesin bildiği bir noktayı tarif edin. Aradığınız numarayı vermeniz gerekiyor ki geri dönüş gerekirse size dönebilsinler. Yapabileceğiniz bir şey olup olmadığını sorun. Ayrıca telefonu onlar kapatmadan sakın siz kapatmayın."
+   "transcript": "Öncelikle 112'yi aradığınızda ne ile karşı karşıya olduğunuzu söylemelisiniz. Ambulansa ihtiyacı olan yaralı sayısını söyleyin, hasta ya da yaralının durumunu bildirin, olay yerini bildirin ama bunu açık adres yapın; herkesin bildiği bir noktayı tarif edin. Aradığınız numarayı vermeniz gerekiyor ki geri dönüş gerekirse size dönebilsinler. Yapabileceğiniz bir şey olup olmadığını sorun. Ayrıca telefonu onlar kapatmadan sakın siz kapatmayın.",
+   "emergency": [
+    {
+     "number": "112",
+     "label": "Acil Çağrı"
+    }
+   ]
   },
   {
    "id": "YANGIN_TUPU_01",
@@ -219,7 +251,13 @@
      2
     ]
    ],
-   "transcript": "Öncelikle gelin bir tüpü tanıyalım. Buradaki basınç göstergesi çok önemli; ortada ideal seviyede olması gerekir. Sola doğru yatıksa basıncı gitmiştir, yani bu tüp artık işe yaramaz. Tüp bu taraftan tutuluyor ve mandalı üst kısımdadır. Mandalın çalışabilmesi için pimini çıkarmanız gerekiyor. Şimdi bu tüp kullanıma hazırdır. Başlangıç yangınımız başladı: tüpümüzü alıp gidiyoruz, pimimizi çekiyoruz, lansımızı alıyoruz ve alevin dibine tutuyoruz. Gördüğünüz gibi yangınımız söndü."
+   "transcript": "Öncelikle gelin bir tüpü tanıyalım. Buradaki basınç göstergesi çok önemli; ortada ideal seviyede olması gerekir. Sola doğru yatıksa basıncı gitmiştir, yani bu tüp artık işe yaramaz. Tüp bu taraftan tutuluyor ve mandalı üst kısımdadır. Mandalın çalışabilmesi için pimini çıkarmanız gerekiyor. Şimdi bu tüp kullanıma hazırdır. Başlangıç yangınımız başladı: tüpümüzü alıp gidiyoruz, pimimizi çekiyoruz, lansımızı alıyoruz ve alevin dibine tutuyoruz. Gördüğünüz gibi yangınımız söndü.",
+   "emergency": [
+    {
+     "number": "112",
+     "label": "Acil Çağrı"
+    }
+   ]
   },
   {
    "id": "DEPREM_01",
@@ -254,7 +292,13 @@
      3
     ]
    ],
-   "transcript": "İlk öncelikle sakin olun ve telaşa kapılmayın. Pencerelerden ve size zarar verebilecek eşyalardan uzak, güvenli bir yerde, sağlam bir eşyanın yanında çök-kapan-tutun hareketlerini yapın. Başınızı ve boynunuzu korumak için ellerinizle başınızı ve ensenizi kapatın. Kesinlikle balkon, merdiven ve asansörlerden uzak durun. Sarsıntı bitmeden kesinlikle dışarıya çıkmayın; çünkü deprem sırasında en fazla yaralanma ve ölüm binadan dışarı çıkış esnasında gerçekleşir."
+   "transcript": "İlk öncelikle sakin olun ve telaşa kapılmayın. Pencerelerden ve size zarar verebilecek eşyalardan uzak, güvenli bir yerde, sağlam bir eşyanın yanında çök-kapan-tutun hareketlerini yapın. Başınızı ve boynunuzu korumak için ellerinizle başınızı ve ensenizi kapatın. Kesinlikle balkon, merdiven ve asansörlerden uzak durun. Sarsıntı bitmeden kesinlikle dışarıya çıkmayın; çünkü deprem sırasında en fazla yaralanma ve ölüm binadan dışarı çıkış esnasında gerçekleşir.",
+   "emergency": [
+    {
+     "number": "112",
+     "label": "Acil Çağrı"
+    }
+   ]
   },
   {
    "id": "SIGORTA_01",
@@ -305,7 +349,13 @@
      1.5
     ]
    ],
-   "transcript": "Kaçak akım röleniz varsa ve diyelim ki sadece kaçak akım röleniz atıyorsa, yapmamız gereken ilk iş kaçak akım rölesinin yanında bulunan tekli sigortaları indirmek. Tekli sigortaları indirdikten sonra kaçak akım rölesini bir daha kaldırın. Bu şekilde kaçak akım rölesi tutuyorsa, yanındaki sigortaları tek tek kaldırın. Kaldırdığınız anda sigorta yine attıysa, en son kaldırdığınız sigortayı tekrar indirin, kaçak akım rölesini tekrar kaldırın. Bu şekilde tutuyorsa arıza o sigortanın bağlı olduğu hattadır; öncelik olarak oraya yönelmemiz gerekiyor."
+   "transcript": "Kaçak akım röleniz varsa ve diyelim ki sadece kaçak akım röleniz atıyorsa, yapmamız gereken ilk iş kaçak akım rölesinin yanında bulunan tekli sigortaları indirmek. Tekli sigortaları indirdikten sonra kaçak akım rölesini bir daha kaldırın. Bu şekilde kaçak akım rölesi tutuyorsa, yanındaki sigortaları tek tek kaldırın. Kaldırdığınız anda sigorta yine attıysa, en son kaldırdığınız sigortayı tekrar indirin, kaçak akım rölesini tekrar kaldırın. Bu şekilde tutuyorsa arıza o sigortanın bağlı olduğu hattadır; öncelik olarak oraya yönelmemiz gerekiyor.",
+   "emergency": [
+    {
+     "number": "186",
+     "label": "Elektrik Arıza"
+    }
+   ]
   },
   {
    "id": "KOMBI_BASINC_01",
@@ -667,7 +717,13 @@
      1.5
     ]
    ],
-   "transcript": "Evde kaçak var mı, sayaçla nasıl anlarız? Kimsenin su kullanmayacağı iki saat seç. Bütün muslukları kapat, makineleri durdur. Sayacın fotoğrafını çek. İki saat sonra tekrar bak. Rakam değişmişse bir yerde su kaçıyor. Bazı sayaçlarda küçük bir çark var; o da dönüyorsa kaçak vardır."
+   "transcript": "Evde kaçak var mı, sayaçla nasıl anlarız? Kimsenin su kullanmayacağı iki saat seç. Bütün muslukları kapat, makineleri durdur. Sayacın fotoğrafını çek. İki saat sonra tekrar bak. Rakam değişmişse bir yerde su kaçıyor. Bazı sayaçlarda küçük bir çark var; o da dönüyorsa kaçak vardır.",
+   "emergency": [
+    {
+     "number": "185",
+     "label": "Su Arıza"
+    }
+   ]
   },
   {
    "id": "RUTUBET_01",
@@ -879,7 +935,13 @@
      2
     ]
    ],
-   "transcript": "Bu kabloları kullanırken bizi bekleyen tehlikenin farkına bile varmıyoruz. Özellikle elektrikli ısıtıcılar, buzdolabı, klima, bilgisayar, saç kurutma makinesi ve elektrikli süpürge gibi cihazlar uzatma kablosuyla kullanılmamalı. Bakır değil de alüminyum kablo olduğunda ısınma yapıyor, kullandığımız cihazlar yanar, ömürleri kısalır. Uzatma kablosu alırken bakırdan, kaliteli, TSE belgeli bir ürün almak gerekiyor; ama yine de mecbur kalmadıkça uzatma kabloları kullanılmamalı ve en önemlisi arka arkaya eklenmemeli."
+   "transcript": "Bu kabloları kullanırken bizi bekleyen tehlikenin farkına bile varmıyoruz. Özellikle elektrikli ısıtıcılar, buzdolabı, klima, bilgisayar, saç kurutma makinesi ve elektrikli süpürge gibi cihazlar uzatma kablosuyla kullanılmamalı. Bakır değil de alüminyum kablo olduğunda ısınma yapıyor, kullandığımız cihazlar yanar, ömürleri kısalır. Uzatma kablosu alırken bakırdan, kaliteli, TSE belgeli bir ürün almak gerekiyor; ama yine de mecbur kalmadıkça uzatma kabloları kullanılmamalı ve en önemlisi arka arkaya eklenmemeli.",
+   "emergency": [
+    {
+     "number": "112",
+     "label": "Acil Çağrı"
+    }
+   ]
   },
   {
    "id": "CAMASIR_01",
