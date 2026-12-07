@@ -67,30 +67,34 @@ class KeywordMatch:
     offtopic: bool
 
 
+_SHORT_NOUN_ENDINGS = ("", "u", "i", "a", "e", "un", "in", "una", "ine", "dan", "den", "tan", "ten", "la", "le")
+_SHORT_FOOTBALL_NOUNS = frozenset({"kol", "pas", "gol", "top", "tac", "aut"})
+
+
 def _tok_match(tok: str, kw: str, min_prefix: int = 4) -> bool:
-    """4+ harfli terimlerde Türkçe ekleri yakalamak için önek eşleşmesi; kısa terimlerde tam eşleşme."""
-    return tok.startswith(kw) if len(kw) >= min_prefix else tok == kw
+    """Türkçe ek çekimlerine dayanıklı kök eşleşmesi:
+    - 6+ harfli kelimelerde ilk 5 harflik gövde öneki (ör. dokunus/dokunursa -> dokun, cikarma/cikaran -> cikar)
+    - 4–5 harfli kelimelerde tam önek (ör. cizgi -> cizgisinin)
+    - 3 harfli temel futbol isimlerinde (kol, pas, gol, top, tac, aut) bilinen Türkçe hal/iyelik ekleri."""
+    if len(kw) >= 6:
+        return tok.startswith(kw[:5])
+    if len(kw) >= min_prefix:
+        return tok.startswith(kw)
+    if kw in _SHORT_FOOTBALL_NOUNS:
+        return any(tok == kw + suf for suf in _SHORT_NOUN_ENDINGS)
+    return tok == kw
 
 
 def _phrase_match(toks: list[str], parts: list[str], max_gap: int = 1) -> bool:
+    """Kısa tek cümlelik taraftar sorularında serbest kelime sırasıyla tüm etiket köklerinin bulunması."""
     if not parts:
         return False
-    for start, tok in enumerate(toks):
-        if not _tok_match(tok, parts[0], min_prefix=4):
-            continue
-        pos, ok = start, True
-        for part in parts[1:]:
-            nxt = next(
-                (j for j in range(pos + 1, min(len(toks), pos + 2 + max_gap)) if _tok_match(toks[j], part, 3)),
-                None,
-            )
-            if nxt is None:
-                ok = False
-                break
-            pos = nxt
-        if ok:
-            return True
-    return False
+    if max_gap == 0 and len(parts) > 1:
+        return any(
+            all(_tok_match(toks[i + k], parts[k]) for k in range(len(parts)))
+            for i in range(len(toks) - len(parts) + 1)
+        )
+    return all(any(_tok_match(t, p) for t in toks) for p in parts)
 
 
 def tag_weight(norm_tag: str) -> float:

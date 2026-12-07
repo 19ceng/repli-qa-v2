@@ -280,25 +280,18 @@
   ];
   const STATIC_OFFTOPIC = ["tarif", "corba", "yemek", "hava", "derece", "yagmur", "git", "commit", "branch", "dolar", "bitcoin"];
 
+  const SHORT_NOUNS = new Set(["kol", "pas", "gol", "top", "tac", "aut"]);
+  const SHORT_SUFS = ["", "u", "i", "a", "e", "un", "in", "una", "ine", "dan", "den", "tan", "ten", "la", "le"];
+
   function tokMatch(tok, kw, minP = 4) {
-    return kw.length >= minP ? tok.startsWith(kw) : tok === kw;
+    if (kw.length >= 6) return tok.startsWith(kw.slice(0, 5));
+    if (kw.length >= minP) return tok.startsWith(kw);
+    if (SHORT_NOUNS.has(kw)) return SHORT_SUFS.some((s) => tok === kw + s);
+    return tok === kw;
   }
 
-  function phraseMatch(toks, parts, maxGap = 1) {
-    for (let s = 0; s < toks.length; s++) {
-      if (!tokMatch(toks[s], parts[0], 4)) continue;
-      let pos = s, ok = true;
-      for (let i = 1; i < parts.length; i++) {
-        let nxt = -1;
-        for (let j = pos + 1; j < Math.min(toks.length, pos + 2 + maxGap); j++) {
-          if (tokMatch(toks[j], parts[i], 3)) { nxt = j; break; }
-        }
-        if (nxt < 0) { ok = false; break; }
-        pos = nxt;
-      }
-      if (ok) return true;
-    }
-    return false;
+  function phraseMatch(toks, parts) {
+    return parts.length > 0 && parts.every((p) => toks.some((t) => tokMatch(t, p)));
   }
 
   function decideStaticKeyword(question) {
