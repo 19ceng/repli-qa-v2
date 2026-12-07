@@ -92,10 +92,12 @@ def _http_error_text(e: "urllib.error.HTTPError") -> str:
 class OpenRouterLLM:
     def __init__(self, model: str, api_key: str | None = None):
         self.model = model
+        self.last_usage: dict = {}
         self.api_key = api_key or os.environ.get("OPENROUTER_API_KEY", "")
         self.name = model
 
     def choose(self, query: str, clips: list[dict], timeout_s: float) -> dict:
+        self.last_usage = {}
         if not self.api_key:
             raise LLMError("OPENROUTER_API_KEY tanımlı değil")
         body = {
@@ -105,6 +107,7 @@ class OpenRouterLLM:
             "reasoning": {"effort": "low", "exclude": True},  # destekleyen modelde kısa düşün
             "messages": build_messages(query, clips),
             "response_format": response_schema([c["id"] for c in clips]),
+            "usage": {"include": True},               # OpenRouter token + maliyet ($) bilgisini döndürsün
         }
         try:
             data = self._post(body, timeout_s)
@@ -124,6 +127,7 @@ class OpenRouterLLM:
                 raise LLMError(f"{type(e2).__name__}: {e2}") from e2
         except Exception as e:  # timeout, DNS, bağlantı...
             raise LLMError(f"{type(e).__name__}: {e}") from e
+        self.last_usage = data.get("usage") or {}
         try:
             choice = data["choices"][0]
             content = choice["message"].get("content")
@@ -177,6 +181,7 @@ class MockLLM:
         self.default = default or {"clip_id": "FALLBACK_01", "confidence": 0.5, "reason": "mock"}
         self.calls: list[str] = []
         self.name = "mock"
+        self.last_usage: dict = {}
 
     def choose(self, query: str, clips: list[dict], timeout_s: float) -> dict:
         self.calls.append(query)

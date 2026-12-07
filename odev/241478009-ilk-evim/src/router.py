@@ -94,7 +94,9 @@ def score_clips(text: str, catalog: dict = CATALOG) -> list[tuple[float, str, li
 
 
 def _result(clip_id: str, confidence: float, reason: str, layer: str, t0: float,
-            model: str | None = None, catalog: dict = CATALOG, rule: str | None = None) -> dict:
+            model: str | None = None, catalog: dict = CATALOG, rule: str | None = None,
+            usage: dict | None = None) -> dict:
+    usage = usage or {}
     clip = catalog["by_id"][clip_id]
     return {
         "clip_id": clip_id,
@@ -107,6 +109,8 @@ def _result(clip_id: str, confidence: float, reason: str, layer: str, t0: float,
         "rule": rule,          # keyword katmanında hangi kural: guvenlik-kritik, injection, anahtar-kelime, bos-girdi
         "model": model,
         "latency_ms": round((time.perf_counter() - t0) * 1000, 1),
+        "tokens": int(usage.get("total_tokens") or 0),       # keyword katmanında 0
+        "cost_usd": float(usage.get("cost") or 0.0),         # OpenRouter'ın bildirdiği gerçek maliyet
     }
 
 
@@ -182,17 +186,19 @@ def route(query: str, llm=None, catalog: dict = CATALOG) -> dict:
     remaining = budget - (time.perf_counter() - t0)
     try:
         raw = llm.choose(query, catalog["clips"], timeout_s=max(0.2, remaining))
+        usage = getattr(llm, "last_usage", None) or {}
         clip_id, conf, reason = _validate_llm(raw, catalog)
     except Exception as e:  # LLMError dahil HER hata: router asla çökmez, fallback'e düşer
+        usage = getattr(llm, "last_usage", None) or {}
         return _result(FALLBACK_ID, 0.0, f"LLM hatası, güvenli fallback: {type(e).__name__}: {e}",
-                       "fallback", t0, model=llm.name, catalog=catalog)
+                       "fallback", t0, model=llm.name, catalog=catalog, usage=usage)
     if (time.perf_counter() - t0) > budget:
         return _result(FALLBACK_ID, 0.0, f"LLM gecikme bütçesini aştı ({budget} sn).", "fallback", t0,
-                       model=llm.name, catalog=catalog)
+                       model=llm.name, catalog=catalog, usage=usage)
     if conf < LLM_MIN_CONF and not catalog["by_id"][clip_id]["critical"]:
         return _result(FALLBACK_ID, conf, f"LLM emin değil ({clip_id}, {conf:.2f}).", "fallback", t0,
-                       model=llm.name, catalog=catalog)
-    return _result(clip_id, conf, f"LLM: {reason}", "llm", t0, model=llm.name, catalog=catalog)
+                       model=llm.name, catalog=catalog, usage=usage)
+    return _result(clip_id, conf, f"LLM: {reason}", "llm", t0, model=llm.name, catalog=catalog, usage=usage)
 
 
 def llm_from_env():
