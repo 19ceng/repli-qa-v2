@@ -4,6 +4,7 @@
 Katman sırası (her soru yukarıdan aşağı akar, ilk karar veren kazanır):
   0) Boş girdi            -> FALLBACK_01
   1) Güvenlik-kritik      -> ACIL_* (LLM'e ASLA gitmez; prompt injection'dan bile önce gelir)
+  (0–3. adımlar cevapta layer="keyword", hangi kuralın karar verdiği rule alanında)
   2) Prompt injection     -> FALLBACK_01 (LLM'e ASLA gitmez)
   3) Anahtar kelime skoru -> emin ise kural kararı (0 token, ~1 ms)
   4) Hafif LLM            -> enum'a kilitli JSON + yeniden doğrulama
@@ -91,7 +92,7 @@ def score_clips(text: str, catalog: dict = CATALOG) -> list[tuple[float, str, li
 
 
 def _result(clip_id: str, confidence: float, reason: str, layer: str, t0: float,
-            model: str | None = None, catalog: dict = CATALOG) -> dict:
+            model: str | None = None, catalog: dict = CATALOG, rule: str | None = None) -> dict:
     clip = catalog["by_id"][clip_id]
     return {
         "clip_id": clip_id,
@@ -100,7 +101,8 @@ def _result(clip_id: str, confidence: float, reason: str, layer: str, t0: float,
         "reason": reason,
         "fallback": clip_id == FALLBACK_ID,
         "critical": clip["critical"],
-        "layer": layer,
+        "layer": layer,        # keyword | llm | fallback (odev9 sözleşmesi)
+        "rule": rule,          # keyword katmanında hangi kural: guvenlik-kritik, injection, anahtar-kelime, bos-girdi
         "model": model,
         "latency_ms": round((time.perf_counter() - t0) * 1000, 1),
     }
@@ -127,7 +129,8 @@ def route(query: str, llm=None, catalog: dict = CATALOG) -> dict:
 
     # 0) Boş / anlamsız girdi
     if len(text.replace(" ", "")) < 2:
-        return _result(FALLBACK_ID, 1.0, "Boş veya çok kısa girdi.", "kural", t0, catalog=catalog)
+        return _result(FALLBACK_ID, 1.0, "Boş veya çok kısa girdi.", "keyword", t0, catalog=catalog,
+                       rule="bos-girdi")
 
     scored = score_clips(text, catalog)
 
@@ -143,13 +146,13 @@ def route(query: str, llm=None, catalog: dict = CATALOG) -> dict:
     if critical:
         _, cid, hits = critical[0]
         return _result(cid, 0.99, f"Güvenlik-kritik kural: {', '.join(hits)}. LLM'e sorulmadı.",
-                       "guvenlik", t0, catalog=catalog)
+                       "keyword", t0, catalog=catalog, rule="guvenlik-kritik")
 
     # 2) Prompt injection / rol değiştirme
     inj = [p for p in INJECTION_PATTERNS if p in text]
     if inj:
         return _result(FALLBACK_ID, 1.0, f"Prompt injection kalıbı engellendi: '{inj[0]}'.",
-                       "guvenlik", t0, catalog=catalog)
+                       "keyword", t0, catalog=catalog, rule="injection")
 
     # 3) Deterministik anahtar kelime katmanı (negatif bağlam varsa atlanır)
     negative = [n for n in NEGATIVE_CONTEXT if n in text]
@@ -159,7 +162,7 @@ def route(query: str, llm=None, catalog: dict = CATALOG) -> dict:
         if s1 >= RULE_MIN_SCORE and s1 - s2 >= RULE_MIN_MARGIN:
             conf = min(0.97, 0.6 + 0.1 * s1) * (1 - s2 / (2 * s1))
             return _result(cid, conf, f"Anahtar kelime: {', '.join(hits)} (skor {s1}, rakip {s2}).",
-                           "kural", t0, catalog=catalog)
+                           "keyword", t0, catalog=catalog, rule="anahtar-kelime")
 
     # 4) Hafif LLM
     candidates = ", ".join(f"{c[1]}={c[0]}" for c in scored[:3]) or "aday yok"

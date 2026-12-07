@@ -20,7 +20,8 @@ class LLMError(Exception):
 
 
 def build_messages(query: str, clips: list[dict]) -> list[dict]:
-    menu = "\n".join(f"- {c['id']} ({c['category']}): {c['title']}" for c in clips)
+    # Yalnızca katalog dizini: clip_id + başlık + etiketler. Transkript ve link gönderilmez (odev9 kuralı).
+    menu = "\n".join(f"- {c['id']}: {c['title']} [{', '.join(c.get('tags', []))}]" for c in clips)
     system = (
         "Sen bir klip yönlendiricisisin. Kullanıcı yeni taşınmış bir öğrenci; evindeki "
         "bir sorunu soruyor. Görevin YALNIZCA aşağıdaki listeden en uygun klibi seçmek.\n"

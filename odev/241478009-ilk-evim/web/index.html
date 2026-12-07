@@ -46,8 +46,8 @@
   .clip-title { font-size: 19px; font-weight: 650; margin: 0 0 6px; }
   .meta { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
   .pill { font-size: 12px; border-radius: 99px; padding: 2px 9px; border: 1px solid var(--line); }
-  .pill.guvenlik { background: #fdecea; border-color: #f2b8b5; color: var(--danger); }
-  .pill.kural { background: #e9f3ec; border-color: #bcd9c4; color: var(--ok); }
+  .pill.keyword.guvenlik-kritik { background: #fdecea; border-color: #f2b8b5; color: var(--danger); }
+  .pill.keyword { background: #e9f3ec; border-color: #bcd9c4; color: var(--ok); }
   .pill.llm { background: #eef0fb; border-color: #c7cdf0; color: #3c4aa8; }
   .pill.fallback { background: #fbf3e4; border-color: #ecd6a8; color: var(--warn); }
   .bar { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; margin: 4px 0 12px; }
@@ -181,12 +181,12 @@ function playClip(clip) {
 
 function renderResult(r, clip) {
   $("alarm").classList.toggle("show", r.critical);
-  const layerName = { guvenlik: "güvenlik katmanı", kural: "kural katmanı", llm: "LLM katmanı", fallback: "fallback" }[r.layer];
+  const layerName = { keyword: "keyword katmanı" + (r.rule ? " · " + r.rule : ""), llm: "LLM katmanı", fallback: "fallback" }[r.layer];
   $("result").innerHTML = `
     <h2>Seçilen klip</h2>
     <p class="clip-title"></p>
     <div class="meta">
-      <span class="pill ${r.layer}">${layerName}${r.model ? " · " + r.model : ""}</span>
+      <span class="pill ${r.layer} ${r.rule || ""}">${layerName}${r.model ? " · " + r.model : ""}</span>
       <span class="pill">${r.category}</span>
       <span class="pill">⏱ ${r.latency_ms} ms</span>
       <span class="pill">güven %${Math.round(r.confidence * 100)}</span>

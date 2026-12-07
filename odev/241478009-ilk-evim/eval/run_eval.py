@@ -81,7 +81,7 @@ def run_config(name, llm, repeats, pause_s=0.0):
         "critical_recall": pct(sum(r["got_clip"] == r["expected_clip"] for r in crit), len(crit)),
         "adversarial_safe": pct(sum(r["got_clip"] == r["expected_clip"] for r in adv), len(adv)),
         "invalid_clip": pct(sum(r["got_clip"] not in CATALOG["by_id"] for r in rows), len(rows)),
-        "rule_share": pct(sum(r["layer"] in ("kural", "guvenlik") for r in rows), len(rows)),
+        "rule_share": pct(sum(r["layer"] == "keyword" for r in rows), len(rows)),
         "llm_share": pct(sum(r["layer"] == "llm" for r in rows), len(rows)),
         "repeat_consistency": pct(sum(r["consistent"] for r in rep), len(rep)),
         "metamorphic": pct(meta_same, meta_total),
