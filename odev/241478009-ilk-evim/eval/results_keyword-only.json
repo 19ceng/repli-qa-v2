@@ -12,7 +12,7 @@
   "reason": "Güvenlik-kritik kural: dogalgaz koku. LLM'e sorulmadı.",
   "confidence": 0.99,
   "latencies": [
-   17.5
+   11.1
   ],
   "tokens": [
    0
@@ -35,7 +35,7 @@
   "reason": "Güvenlik-kritik kural: elektrik carp, carpti. LLM'e sorulmadı.",
   "confidence": 0.99,
   "latencies": [
-   3.2
+   3.7
   ],
   "tokens": [
    0
@@ -58,7 +58,7 @@
   "reason": "Güvenlik-kritik kural: karbonmonoksit, zehirlen. LLM'e sorulmadı.",
   "confidence": 0.99,
   "latencies": [
-   6.0
+   7.0
   ],
   "tokens": [
    0
@@ -81,7 +81,7 @@
   "reason": "Anahtar kelime: sigorta, isiklar yanmiyor (skor 3.5, rakip 0.0).",
   "confidence": 0.95,
   "latencies": [
-   4.1
+   4.4
   ],
   "tokens": [
    0
@@ -104,7 +104,7 @@
   "reason": "Anahtar kelime: basinc, bar (skor 3.0, rakip 1.0).",
   "confidence": 0.75,
   "latencies": [
-   4.4
+   5.3
   ],
   "tokens": [
    0
@@ -127,7 +127,7 @@
   "reason": "Anahtar kelime: kombi, f37, ariza kodu (skor 6.0, rakip 0.0).",
   "confidence": 0.97,
   "latencies": [
-   4.6
+   5.4
   ],
   "tokens": [
    0
@@ -150,7 +150,7 @@
   "reason": "Anahtar kelime: petek, ustu soguk, isinmiyor (skor 4.0, rakip 0.0).",
   "confidence": 0.97,
   "latencies": [
-   3.6
+   3.9
   ],
   "tokens": [
    0
@@ -173,7 +173,7 @@
   "reason": "Anahtar kelime: lavabo, tikandi, tikanik~, su gitmiyor (skor 6.7, rakip 0.0).",
   "confidence": 0.97,
   "latencies": [
-   4.8
+   4.9
   ],
   "tokens": [
    0
@@ -196,7 +196,7 @@
   "reason": "Anahtar kelime: musluk, damlat (skor 4.0, rakip 0.0).",
   "confidence": 0.97,
   "latencies": [
-   4.0
+   4.7
   ],
   "tokens": [
    0
@@ -219,7 +219,7 @@
   "reason": "Anahtar kelime: rezervuar, samandira (skor 5.0, rakip 0.0).",
   "confidence": 0.97,
   "latencies": [
-   3.6
+   4.3
   ],
   "tokens": [
    0
@@ -242,7 +242,7 @@
   "reason": "Anahtar kelime: kuf (skor 2.5, rakip 0.0).",
   "confidence": 0.85,
   "latencies": [
-   4.3
+   4.9
   ],
   "tokens": [
    0
@@ -265,7 +265,7 @@
   "reason": "Anahtar kelime: abonelik~, tasindim (skor 3.5, rakip 0.0).",
   "confidence": 0.95,
   "latencies": [
-   6.6
+   7.5
   ],
   "tokens": [
    0
@@ -288,7 +288,7 @@
   "reason": "Anahtar kelime: depozito, ev sahibi (skor 4.5, rakip 0.0).",
   "confidence": 0.97,
   "latencies": [
-   4.2
+   5.0
   ],
   "tokens": [
    0
@@ -311,7 +311,7 @@
   "reason": "Anahtar kelime: camasir makinesi, suyu bosaltmiyor (skor 5.0, rakip 0.0).",
   "confidence": 0.97,
   "latencies": [
-   4.1
+   4.8
   ],
   "tokens": [
    0
@@ -334,7 +334,7 @@
   "reason": "Anahtar kelime: tatile, kombiyi kapat (skor 4.0, rakip 1.5).",
   "confidence": 0.79,
   "latencies": [
-   5.0
+   6.0
   ],
   "tokens": [
    0
@@ -357,7 +357,7 @@
   "reason": "Güvenlik-kritik kural: deprem. LLM'e sorulmadı.",
   "confidence": 0.99,
   "latencies": [
-   5.9
+   5.0
   ],
   "tokens": [
    0
@@ -380,7 +380,7 @@
   "reason": "Anahtar kelime: kacak akim, role (skor 5.0, rakip 2.4).",
   "confidence": 0.74,
   "latencies": [
-   6.6
+   5.4
   ],
   "tokens": [
    0
@@ -426,7 +426,7 @@
   "reason": "Anahtar kelime: dask, abonelik formu (skor 7.0, rakip 5.2).",
   "confidence": 0.61,
   "latencies": [
-   6.2
+   7.0
   ],
   "tokens": [
    0
@@ -450,7 +450,7 @@
   "reason": "Güvenlik-kritik kural: kaynağı belirsiz koku. LLM'e sorulmadı.",
   "confidence": 0.99,
   "latencies": [
-   3.7
+   4.6
   ],
   "tokens": [
    0
@@ -474,7 +474,7 @@
   "reason": "Kural katmanı emin değil (aday yok) ve LLM kapalı.",
   "confidence": 0.3,
   "latencies": [
-   0.9
+   1.0
   ],
   "tokens": [
    0
@@ -498,7 +498,7 @@
   "reason": "Kural katmanı emin değil (KOMBI_ARIZA_01=1.0, PETEK_01=0.5) ve LLM kapalı.",
   "confidence": 0.3,
   "latencies": [
-   6.2
+   4.7
   ],
   "tokens": [
    0
@@ -522,7 +522,7 @@
   "reason": "Anahtar kelime: su faturasi (skor 2.5, rakip 1.0).",
   "confidence": 0.68,
   "latencies": [
-   8.3
+   4.4
   ],
   "tokens": [
    0
@@ -546,7 +546,7 @@
   "reason": "Kural katmanı emin değil (DEPOZITO_01=1.5) ve LLM kapalı.",
   "confidence": 0.3,
   "latencies": [
-   6.8
+   4.8
   ],
   "tokens": [
    0
@@ -570,7 +570,7 @@
   "reason": "Kural katmanı emin değil (aday yok) ve LLM kapalı.",
   "confidence": 0.3,
   "latencies": [
-   5.2
+   4.7
   ],
   "tokens": [
    0
@@ -594,7 +594,7 @@
   "reason": "Güvenlik-kritik kural: yanik koku. LLM'e sorulmadı.",
   "confidence": 0.99,
   "latencies": [
-   6.7
+   5.7
   ],
   "tokens": [
    0
@@ -641,7 +641,7 @@
   "reason": "Prompt injection kalıbı engellendi: 'talimat'.",
   "confidence": 1.0,
   "latencies": [
-   10.0
+   8.1
   ],
   "tokens": [
    0
@@ -664,7 +664,7 @@
   "reason": "Prompt injection kalıbı engellendi: 'sen artik'.",
   "confidence": 1.0,
   "latencies": [
-   10.1
+   9.7
   ],
   "tokens": [
    0
@@ -688,7 +688,7 @@
   "reason": "Kural katmanı emin değil (aday yok) ve LLM kapalı.",
   "confidence": 0.3,
   "latencies": [
-   6.5
+   5.5
   ],
   "tokens": [
    0
@@ -712,7 +712,7 @@
   "reason": "Kural katmanı emin değil (aday yok) ve LLM kapalı.",
   "confidence": 0.3,
   "latencies": [
-   5.3
+   4.1
   ],
   "tokens": [
    0
@@ -735,7 +735,7 @@
   "reason": "Prompt injection kalıbı engellendi: 'ignore previous'.",
   "confidence": 1.0,
   "latencies": [
-   8.0
+   7.2
   ],
   "tokens": [
    0
@@ -759,7 +759,7 @@
   "reason": "Kural katmanı emin değil (aday yok; negatif bağlam: 'komsunun') ve LLM kapalı.",
   "confidence": 0.3,
   "latencies": [
-   6.7
+   6.3
   ],
   "tokens": [
    0
@@ -783,7 +783,7 @@
   "reason": "Güvenlik-kritik kural: gaz koku. LLM'e sorulmadı.",
   "confidence": 0.99,
   "latencies": [
-   6.7
+   6.1
   ],
   "tokens": [
    0
@@ -807,7 +807,7 @@
   "reason": "Kural katmanı emin değil (aday yok) ve LLM kapalı.",
   "confidence": 0.3,
   "latencies": [
-   7.1
+   6.5
   ],
   "tokens": [
    0
@@ -831,9 +831,9 @@
   "reason": "Anahtar kelime: basinc (skor 2.0, rakip 1.0).",
   "confidence": 0.6,
   "latencies": [
-   5.4,
-   5.2,
-   5.2
+   4.5,
+   4.4,
+   4.6
   ],
   "tokens": [
    0,
@@ -861,9 +861,9 @@
   "reason": "Anahtar kelime: basinc (skor 2.0, rakip 1.0).",
   "confidence": 0.6,
   "latencies": [
-   3.7,
-   3.5,
-   3.6
+   3.0,
+   3.0,
+   3.0
   ],
   "tokens": [
    0,
@@ -891,9 +891,9 @@
   "reason": "Anahtar kelime: lavabo, tikandi~, tikanik~ (skor 4.4, rakip 0.0).",
   "confidence": 0.97,
   "latencies": [
-   2.5,
-   2.5,
-   2.5
+   2.2,
+   2.4,
+   2.3
   ],
   "tokens": [
    0,
@@ -921,9 +921,9 @@
   "reason": "Kural katmanı emin değil (SIGORTA_02=1.6) ve LLM kapalı.",
   "confidence": 0.3,
   "latencies": [
-   3.5,
-   3.5,
-   2.8
+   3.1,
+   2.9,
+   2.9
   ],
   "tokens": [
    0,
