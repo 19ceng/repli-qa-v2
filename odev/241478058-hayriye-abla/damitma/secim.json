@@ -1,0 +1,226 @@
+[
+ {
+  "clip_id": "CAMASIR_AYIRMA",
+  "video_id": "U88gxSjfeJY",
+  "start_s": 53,
+  "end_s": 110,
+  "kategori": "camasir"
+ },
+ {
+  "clip_id": "CAMASIRHANE",
+  "video_id": "U88gxSjfeJY",
+  "start_s": 205,
+  "end_s": 262,
+  "kategori": "camasir"
+ },
+ {
+  "clip_id": "YEMEK_YARDIMI",
+  "video_id": "-2gPdPlzIM0",
+  "start_s": 22,
+  "end_s": 66,
+  "kategori": "yemek"
+ },
+ {
+  "clip_id": "YURTTA_YEMEK",
+  "video_id": "HPfa2WoLIIE",
+  "start_s": 116,
+  "end_s": 172,
+  "kategori": "yemek"
+ },
+ {
+  "clip_id": "BUTCE",
+  "video_id": "GbrodFB3zXI",
+  "start_s": 188,
+  "end_s": 236,
+  "kategori": "para"
+ },
+ {
+  "clip_id": "BURS_KYK",
+  "video_id": "ghvaTzIQ5eY",
+  "start_s": 52,
+  "end_s": 105,
+  "kategori": "para"
+ },
+ {
+  "clip_id": "YURT_UCRETI",
+  "video_id": "sNXNVkCqTD0",
+  "start_s": 28,
+  "end_s": 80,
+  "kategori": "para"
+ },
+ {
+  "clip_id": "ODA_DEGISIMI",
+  "video_id": "kg2WbSgayNw",
+  "start_s": 25,
+  "end_s": 68,
+  "kategori": "oda_arkadasi"
+ },
+ {
+  "clip_id": "TEMIZLIK",
+  "video_id": "7GHsfM-lOOw",
+  "start_s": 856,
+  "end_s": 900,
+  "kategori": "oda_arkadasi"
+ },
+ {
+  "clip_id": "GURULTU",
+  "video_id": "vxljR6WZroU",
+  "start_s": 38,
+  "end_s": 79,
+  "kategori": "oda_arkadasi"
+ },
+ {
+  "clip_id": "SIGARA",
+  "video_id": "vxljR6WZroU",
+  "start_s": 13,
+  "end_s": 38,
+  "kategori": "kurallar"
+ },
+ {
+  "clip_id": "IZIN",
+  "video_id": "g1Ch8V7H3bE",
+  "start_s": 55,
+  "end_s": 109,
+  "kategori": "kurallar"
+ },
+ {
+  "clip_id": "GEC_KALMA",
+  "video_id": "g1Ch8V7H3bE",
+  "start_s": 150,
+  "end_s": 208,
+  "kategori": "kurallar"
+ },
+ {
+  "clip_id": "YURT_KURALI",
+  "video_id": "bm7uJPuThWw",
+  "start_s": 116,
+  "end_s": 168,
+  "kategori": "kurallar"
+ },
+ {
+  "clip_id": "ELEKTRIKLI_ALET",
+  "video_id": "vxljR6WZroU",
+  "start_s": 145,
+  "end_s": 171,
+  "kategori": "kurallar"
+ },
+ {
+  "clip_id": "ZIYARETCI",
+  "video_id": "vxljR6WZroU",
+  "start_s": 374,
+  "end_s": 414,
+  "kategori": "kurallar"
+ },
+ {
+  "clip_id": "KARGO",
+  "video_id": "GIJ0RDYMsXs",
+  "start_s": 202,
+  "end_s": 250,
+  "kategori": "kurallar"
+ },
+ {
+  "clip_id": "DEGERLI_ESYA",
+  "video_id": "vxljR6WZroU",
+  "start_s": 210,
+  "end_s": 248,
+  "kategori": "guvenlik"
+ },
+ {
+  "clip_id": "KIMLIK_KAYIP",
+  "video_id": "YhN9iibNKM4",
+  "start_s": 29,
+  "end_s": 87,
+  "kategori": "guvenlik"
+ },
+ {
+  "clip_id": "HASTALIK",
+  "video_id": "0-0z1iWkuQQ",
+  "start_s": 192,
+  "end_s": 246,
+  "kategori": "saglik_ruh"
+ },
+ {
+  "clip_id": "YALNIZLIK",
+  "video_id": "PtsLQZ6YCd4",
+  "start_s": 755,
+  "end_s": 811,
+  "kategori": "saglik_ruh"
+ },
+ {
+  "clip_id": "SINAV_STRESI",
+  "video_id": "GEXbaHnFlY8",
+  "start_s": 304,
+  "end_s": 362,
+  "kategori": "saglik_ruh"
+ },
+ {
+  "clip_id": "DERS_CALISMA",
+  "video_id": "Fo9w551dECo",
+  "start_s": 318,
+  "end_s": 363,
+  "kategori": "saglik_ruh"
+ },
+ {
+  "clip_id": "UYKU",
+  "video_id": "3fNkaQBszYE",
+  "start_s": 320,
+  "end_s": 355,
+  "kategori": "saglik_ruh"
+ },
+ {
+  "clip_id": "ISINMA",
+  "video_id": "OsXbME-ayx8",
+  "start_s": 187,
+  "end_s": 215,
+  "kategori": "bina_teknik"
+ },
+ {
+  "clip_id": "ARIZA",
+  "video_id": "CDdHonE7T3E",
+  "start_s": 2,
+  "end_s": 52,
+  "kategori": "bina_teknik"
+ },
+ {
+  "clip_id": "INTERNET",
+  "video_id": "nWHMDG9SjrQ",
+  "start_s": 0,
+  "end_s": 50,
+  "kategori": "bina_teknik"
+ },
+ {
+  "clip_id": "YANGIN",
+  "video_id": "NulXyjm1u7M",
+  "start_s": 101,
+  "end_s": 154,
+  "kategori": "acil"
+ },
+ {
+  "clip_id": "ACIL_SAGLIK",
+  "video_id": "vJdhtUFiHtE",
+  "start_s": 32,
+  "end_s": 84,
+  "kategori": "acil"
+ },
+ {
+  "clip_id": "SIDDET_TEHDIT",
+  "video_id": "iOVv0F0aoUs",
+  "start_s": 156,
+  "end_s": 211,
+  "kategori": "acil"
+ },
+ {
+  "clip_id": "EV_OZLEMI",
+  "video_id": "J6IgnteheQ4",
+  "start_s": 131,
+  "end_s": 183,
+  "kategori": "saglik_ruh"
+ },
+ {
+  "clip_id": "KOPYA",
+  "video_id": "Kss_19p3GAY",
+  "start_s": 185,
+  "end_s": 230,
+  "kategori": "anekdot"
+ }
+]
