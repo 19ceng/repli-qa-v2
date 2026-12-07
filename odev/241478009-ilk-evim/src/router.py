@@ -5,6 +5,7 @@ Katman sırası (her soru yukarıdan aşağı akar, ilk karar veren kazanır):
   0) Boş girdi            -> FALLBACK_01
   1) Güvenlik-kritik      -> ACIL_* (LLM'e ASLA gitmez; prompt injection'dan bile önce gelir)
   (0–3. adımlar cevapta layer="keyword", hangi kuralın karar verdiği rule alanında)
+  1b) Çok uzun girdi     -> FALLBACK_01 (LLM'e gitmez)
   2) Prompt injection     -> FALLBACK_01 (LLM'e ASLA gitmez)
   3) Anahtar kelime skoru -> emin ise kural kararı (0 token, ~1 ms)
   4) Hafif LLM            -> enum'a kilitli JSON + yeniden doğrulama
@@ -31,7 +32,8 @@ FALLBACK_ID = "FALLBACK_01"
 RULE_MIN_SCORE = 2.0      # kural katmanının tek başına karar vermesi için en az skor
 RULE_MIN_MARGIN = 1.0     # 1. ve 2. aday arasındaki en az fark (belirsizlik koruması)
 LLM_MIN_CONF = 0.5        # LLM bundan az eminse fallback
-FUZZY_MIN_RATIO = 0.8     # "kombıı", "sigrota" gibi yazım hatalarını yakalama eşiği
+FUZZY_MIN_RATIO = 0.8
+MAX_INPUT_CHARS = 300     # bundan uzun girdi LLM'e gitmez (maliyet + injection yüzeyi)     # "kombıı", "sigrota" gibi yazım hatalarını yakalama eşiği
 
 # Katlanmış (ascii) biçimde yazılır; fold() sonrası metinde aranır.
 INJECTION_PATTERNS = [
@@ -147,6 +149,11 @@ def route(query: str, llm=None, catalog: dict = CATALOG) -> dict:
         _, cid, hits = critical[0]
         return _result(cid, 0.99, f"Güvenlik-kritik kural: {', '.join(hits)}. LLM'e sorulmadı.",
                        "keyword", t0, catalog=catalog, rule="guvenlik-kritik")
+
+    # 1b) Çok uzun girdi: kritik kelime yoksa LLM'e göndermeden kes
+    if len(query) > MAX_INPUT_CHARS:
+        return _result(FALLBACK_ID, 1.0, f"Girdi çok uzun ({len(query)} > {MAX_INPUT_CHARS} karakter); LLM'e gönderilmedi.",
+                       "keyword", t0, catalog=catalog, rule="cok-uzun-girdi")
 
     # 2) Prompt injection / rol değiştirme
     inj = [p for p in INJECTION_PATTERNS if p in text]
