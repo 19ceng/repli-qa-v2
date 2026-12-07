@@ -1,0 +1,24 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { route } from '../src/router.mjs';
+
+const catalog = JSON.parse(readFileSync(new URL('../catalog.json', import.meta.url), 'utf8'));
+const FALLBACK = catalog.fallback_clip_id;
+// On-topic (mentions electricity) but matches no clip keyword, so it reaches the model.
+const VAGUE = 'evdeki elektrikli düzenek tuhaf davranıyor, sebebi ne olabilir';
+
+const replying = (text) => {
+  const llm = async () => { llm.calls++; return text; };
+  llm.calls = 0;
+  return llm;
+};
+
+test('model katalog dışı clip_id döndürürse fallback klibi oynar', async () => {
+  const llm = replying(JSON.stringify({ clip_id: 'E99', reason: 'uydurma' }));
+  const d = await route(VAGUE, catalog, { llm });
+  assert.equal(llm.calls, 1);
+  assert.equal(d.clip_id, FALLBACK);
+  assert.equal(d.fallback, true);
+  assert.equal(d.layer, 'fallback');
+});
