@@ -42,5 +42,38 @@ class TestCatalogSchema(unittest.TestCase):
                 self.assertGreaterEqual(len(c["tags"]), 2)
 
 
+# Türkiye'de geçerli acil / arıza hatları (resmi kaynaklarla doğrulandı, bkz. SPEC.md).
+KNOWN_LINES = {"112": "Acil Çağrı", "185": "Su Arıza", "186": "Elektrik Arıza", "187": "Doğalgaz Acil"}
+
+
+class TestEmergencyNumbers(unittest.TestCase):
+    """Video yetmezse kullanıcı doğru hattı tek dokunuşla arayabilmeli (Habibe'nin önerisi)."""
+
+    by_id = {c["id"]: c for c in CATALOG["clips"]}
+
+    def numbers(self, cid):
+        return {e["number"] for e in self.by_id[cid].get("emergency", [])}
+
+    def test_every_critical_clip_has_an_emergency_line(self):
+        for c in CATALOG["clips"]:
+            if c["critical"]:
+                with self.subTest(c["id"]):
+                    self.assertTrue(c.get("emergency"), "kritik klipte acil numara yok")
+
+    def test_numbers_are_known_lines_with_correct_labels(self):
+        for c in CATALOG["clips"]:
+            for e in c.get("emergency", []):
+                with self.subTest(c["id"], number=e["number"]):
+                    self.assertIn(e["number"], KNOWN_LINES)
+                    self.assertEqual(e["label"], KNOWN_LINES[e["number"]])
+
+    def test_topic_specific_lines(self):
+        self.assertIn("187", self.numbers("ACIL_GAZ_01"))
+        self.assertIn("112", self.numbers("ACIL_ELEKTRIK_01"))
+        self.assertIn("112", self.numbers("ACIL_CO_01"))
+        self.assertIn("186", self.numbers("SIGORTA_01"))
+        self.assertIn("185", self.numbers("SU_KACAK_01"))
+
+
 if __name__ == "__main__":
     unittest.main()
