@@ -12,18 +12,10 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from router import CATALOG, llm_from_env, route  # noqa: E402
+from app import public_catalog, route_from_body  # noqa: E402
 from settings import ROOT, load_env  # noqa: E402
 
 STATIC_DIRS = {"web", "klipler"}
-LLM = None
-
-
-def public_catalog() -> dict:
-    # Arayüz klibi yalnızca katalogdan oynatır; anahtar kelimeler istemciye gönderilmez.
-    clips = [{k: v for k, v in c.items() if k != "keywords"} for c in CATALOG["clips"]]
-    return {"domain": CATALOG["domain"], "wait_loop": CATALOG["wait_loop"], "clips": clips,
-            "llm": LLM.name if LLM else None}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -60,12 +52,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if self.path != "/api/route":
             return self._send(404, b"not found", "text/plain")
-        try:
-            length = min(int(self.headers.get("Content-Length", 0)), 4096)
-            query = str(json.loads(self.rfile.read(length) or b"{}").get("query", ""))[:500]
-        except (ValueError, json.JSONDecodeError):
-            return self._json(400, {"error": "geçersiz JSON"})
-        self._json(200, route(query, llm=LLM))
+        length = min(int(self.headers.get("Content-Length", 0) or 0), 4096)
+        code, obj = route_from_body(self.rfile.read(length))
+        self._json(code, obj)
 
     def log_message(self, fmt, *args):
         if "/api/route" in (args[0] if args else ""):
@@ -73,11 +62,10 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
-    global LLM
     load_env()
-    LLM = llm_from_env()
     port = int(os.environ.get("PORT", 8000))
-    print(f"İlk Evim → http://localhost:{port}  (LLM: {LLM.name if LLM else 'kapalı, yalnızca kural katmanı'})")
+    llm = public_catalog()["llm"]
+    print(f"İlk Evim → http://localhost:{port}  (LLM: {llm or 'kapalı, yalnızca keyword katmanı'})")
     ThreadingHTTPServer(("127.0.0.1", port), Handler).serve_forever()
 
 

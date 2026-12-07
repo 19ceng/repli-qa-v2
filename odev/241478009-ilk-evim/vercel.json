@@ -1,0 +1,8 @@
+{
+  "functions": {
+    "api/*.py": { "includeFiles": "src/**", "maxDuration": 15 }
+  },
+  "rewrites": [
+    { "source": "/", "destination": "/web/index.html" }
+  ]
+}
