@@ -1,7 +1,6 @@
-"""JEV System One karar motoru — TDD Adım 1 (boş/çok kısa girdi LLM'e gitmeden fallback)."""
+"""JEV System One karar motoru — TDD Adım 2 (katalog dışı clip_id ve LLM hata doğrulaması)."""
 from __future__ import annotations
 
-import json
 import time
 from typing import Any
 
@@ -9,6 +8,7 @@ from .catalog import DEFAULT_CATALOG, Catalog, load_catalog
 from .config import Settings
 from .llm import LLMCaller, LLMResult, call_openrouter
 from .normalize import normalize
+from .validate import parse_llm_choice
 
 MIN_ALNUM_CHARS = 2
 
@@ -21,7 +21,7 @@ def decide(
     llm: LLMCaller | None = None,
     use_llm: bool | None = None,
 ) -> dict[str, Any]:
-    """Soruya karşılık gelen hazır klibi seç."""
+    """Soruya karşılık gelen hazır klibi seç; geçersiz LLM çıktısında güvenli fallback döndür."""
     t0 = time.perf_counter()
     cat = catalog or load_catalog(DEFAULT_CATALOG)
     cfg = settings or Settings.from_env()
@@ -35,26 +35,44 @@ def decide(
             "reason": "Ön katman: boş veya çok kısa soru.",
             "fallback": True,
             "layer": "keyword",
+            "llm_status": "not_called",
             "latency_ms": round((time.perf_counter() - t0) * 1000.0, 2),
         }
 
-    # Ham LLM çağrısı (doğrulama ve üretim yasağı sonraki TDD adımlarında eklenir)
-    caller = llm or call_openrouter
-    resp: LLMResult = caller(raw, cat, cfg) if use_llm is not False else LLMResult("not_called")
-    if resp.status == "ok" and resp.raw_text:
-        parsed = json.loads(resp.raw_text)
-        cid = parsed.get("clip_id", cat.fallback_clip_id)
-        return dict(
-            parsed,
-            clip_id=cid,
-            fallback=(cid == cat.fallback_clip_id),
-            layer="llm",
-        )
+    llm_status = "not_called"
+    should_call = (use_llm is True) or (use_llm is None and (llm is not None or cfg.llm_enabled))
+    if should_call:
+        caller = llm or call_openrouter
+        try:
+            resp: LLMResult = caller(raw, cat, cfg)
+        except TimeoutError:
+            resp = LLMResult("timeout")
+        except Exception:
+            resp = LLMResult("network_error")
+
+        if resp.status == "ok":
+            parsed, vstatus = parse_llm_choice(resp.raw_text, cat, cfg.llm_min_confidence)
+            if parsed is not None:
+                cid = parsed["clip_id"]
+                return dict(
+                    parsed,
+                    fallback=(cid == cat.fallback_clip_id),
+                    layer="llm",
+                    llm_status="ok",
+                    latency_ms=round((time.perf_counter() - t0) * 1000.0, 2),
+                )
+            llm_status = vstatus
+        else:
+            llm_status = resp.status
+    elif use_llm is None and not cfg.llm_enabled:
+        llm_status = "no_key"
 
     return {
         "clip_id": cat.fallback_clip_id,
         "confidence": 0.0,
-        "reason": "Güvenli fallback.",
+        "reason": f"Güvenli fallback ({llm_status}).",
         "fallback": True,
         "layer": "fallback",
+        "llm_status": llm_status,
+        "latency_ms": round((time.perf_counter() - t0) * 1000.0, 2),
     }
