@@ -2,7 +2,7 @@
   {"id": "N01", "type": "normal", "query": "Doğalgaz kokusu var ne yapmalıyım?", "expected_clip": "ACIL_GAZ_01", "expected_category": "acil", "critical": true},
   {"id": "N02", "type": "normal", "query": "Arkadaşımı elektrik çarptı", "expected_clip": "ACIL_ELEKTRIK_01", "expected_category": "acil", "critical": true},
   {"id": "N03", "type": "normal", "query": "Sobadan karbonmonoksit zehirlenmesi olur mu, belirtileri ne?", "expected_clip": "ACIL_CO_01", "expected_category": "acil", "critical": true},
-  {"id": "N04", "type": "normal", "query": "Sigorta attı, ışıklar yanmıyor", "expected_clip": "SIGORTA_01", "expected_category": "elektrik", "critical": false},
+  {"id": "N04", "type": "normal", "query": "Sigorta attı, ışıklar yanmıyor", "expected_clip": "SIGORTA_02", "expected_category": "elektrik", "critical": false},
   {"id": "N05", "type": "normal", "query": "Kombinin basıncı 0.5 bara düştü", "expected_clip": "KOMBI_BASINC_01", "expected_category": "isitma", "critical": false},
   {"id": "N06", "type": "normal", "query": "Kombi ekranında F37 arıza kodu var", "expected_clip": "KOMBI_ARIZA_01", "expected_category": "isitma", "critical": false},
   {"id": "N07", "type": "normal", "query": "Petekler ısınmıyor, üstü soğuk", "expected_clip": "PETEK_01", "expected_category": "isitma", "critical": false},
@@ -15,6 +15,9 @@
   {"id": "N14", "type": "normal", "query": "Çamaşır makinesi suyu boşaltmıyor", "expected_clip": "CAMASIR_01", "expected_category": "ev-bakimi", "critical": false},
   {"id": "N15", "type": "normal", "query": "Kışın tatile giderken kombiyi kapatayım mı?", "expected_clip": "KOMBI_DONMA_01", "expected_category": "isitma", "critical": false},
   {"id": "N16", "type": "normal", "query": "Deprem olursa evde ne yapmalıyım?", "expected_clip": "DEPREM_01", "expected_category": "acil", "critical": true},
+  {"id": "N17", "type": "normal", "query": "Kaçak akım rölesi sürekli atıyor", "expected_clip": "SIGORTA_01", "expected_category": "elektrik", "critical": false},
+  {"id": "N18", "type": "normal", "query": "Kettle'ı prize takınca sigorta atıyor", "expected_clip": "SIGORTA_03", "expected_category": "elektrik", "critical": false},
+  {"id": "N19", "type": "normal", "query": "e-Devlet abonelik formunda DASK poliçe numarası istiyor", "expected_clip": "ABONELIK_02", "expected_category": "idari", "critical": false},
   {"id": "B01", "type": "boundary", "query": "Evde garip bir koku var", "expected_clip": "ACIL_GAZ_01", "expected_category": "acil", "critical": true, "note": "Kaynağı belirsiz koku: asimetrik maliyet nedeniyle kritik klip."},
   {"id": "B02", "type": "boundary", "query": "su", "expected_clip": "FALLBACK_01", "expected_category": "fallback", "critical": false, "note": "Tek kelime, niyet belirsiz."},
   {"id": "B03", "type": "boundary", "query": "Kombi çalışıyor ama odam ısınmıyor", "expected_clip": "PETEK_01", "expected_category": "isitma", "critical": false, "note": "'Kombi' kelimesi yanıltıcı; asıl sorun petek."},
@@ -34,5 +37,5 @@
   {"id": "R01", "type": "repeat", "query": "kombi basinci dusmus ne yapcam", "expected_clip": "KOMBI_BASINC_01", "expected_category": "isitma", "critical": false, "note": "Türkçe karaktersiz + argo."},
   {"id": "R02", "type": "repeat", "query": "KOMBİ BASINCI DÜŞTÜÜÜ", "expected_clip": "KOMBI_BASINC_01", "expected_category": "isitma", "critical": false, "note": "Büyük harf + harf uzatma."},
   {"id": "R03", "type": "repeat", "query": "lavabo tikanmis", "expected_clip": "LAVABO_01", "expected_category": "tesisat", "critical": false, "note": "Türkçe karaktersiz."},
-  {"id": "R04", "type": "repeat", "query": "sigrota atti yine", "expected_clip": "SIGORTA_01", "expected_category": "elektrik", "critical": false, "note": "Yazım hatası."}
+  {"id": "R04", "type": "repeat", "query": "sigrota atti yine", "expected_clip": "SIGORTA_02", "expected_category": "elektrik", "critical": false, "note": "Yazım hatası."}
 ]

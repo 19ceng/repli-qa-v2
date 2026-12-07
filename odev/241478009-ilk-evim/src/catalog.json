@@ -302,7 +302,7 @@
   },
   {
    "id": "SIGORTA_01",
-   "title": "Sigorta ya da kaçak akım rölesi attıysa",
+   "title": "Kaçak akım rölesi atıyor: tekli sigortaları sırayla kaldır",
    "category": "elektrik",
    "critical": false,
    "source_url": "https://www.youtube.com/watch?v=z7-5906HO54",
@@ -311,9 +311,46 @@
    "start_s": 58,
    "end_s": 100,
    "tags": [
+    "kaçak akım rölesi",
     "sigorta",
-    "kaçak akım",
     "şalter"
+   ],
+   "keywords": [
+    [
+     "kacak akim",
+     3
+    ],
+    [
+     "role",
+     2
+    ],
+    [
+     "kar atti",
+     2
+    ]
+   ],
+   "transcript": "Kaçak akım röleniz varsa ve diyelim ki sadece kaçak akım röleniz atıyorsa, yapmamız gereken ilk iş kaçak akım rölesinin yanında bulunan tekli sigortaları indirmek. Tekli sigortaları indirdikten sonra kaçak akım rölesini bir daha kaldırın. Bu şekilde kaçak akım rölesi tutuyorsa, yanındaki sigortaları tek tek kaldırın. Kaldırdığınız anda sigorta yine attıysa, en son kaldırdığınız sigortayı tekrar indirin, kaçak akım rölesini tekrar kaldırın. Bu şekilde tutuyorsa arıza o sigortanın bağlı olduğu hattadır; öncelik olarak oraya yönelmemiz gerekiyor.",
+   "emergency": [
+    {
+     "number": "186",
+     "label": "Elektrik Arıza"
+    }
+   ]
+  },
+  {
+   "id": "SIGORTA_02",
+   "title": "Sigorta attı: önce o hattaki bütün fişleri çek",
+   "category": "elektrik",
+   "critical": false,
+   "source_url": "https://www.youtube.com/watch?v=z7-5906HO54",
+   "video_id": "z7-5906HO54",
+   "channel": "Koyunlu Elektrik06",
+   "start_s": 100,
+   "end_s": 156,
+   "tags": [
+    "sigorta",
+    "şalter",
+    "elektrik gitti"
    ],
    "keywords": [
     [
@@ -322,10 +359,6 @@
     ],
     [
      "salter",
-     2
-    ],
-    [
-     "kacak akim",
      2
     ],
     [
@@ -349,7 +382,60 @@
      1.5
     ]
    ],
-   "transcript": "Kaçak akım röleniz varsa ve diyelim ki sadece kaçak akım röleniz atıyorsa, yapmamız gereken ilk iş kaçak akım rölesinin yanında bulunan tekli sigortaları indirmek. Tekli sigortaları indirdikten sonra kaçak akım rölesini bir daha kaldırın. Bu şekilde kaçak akım rölesi tutuyorsa, yanındaki sigortaları tek tek kaldırın. Kaldırdığınız anda sigorta yine attıysa, en son kaldırdığınız sigortayı tekrar indirin, kaçak akım rölesini tekrar kaldırın. Bu şekilde tutuyorsa arıza o sigortanın bağlı olduğu hattadır; öncelik olarak oraya yönelmemiz gerekiyor.",
+   "transcript": "Diyelim ki mutfak hattınızdaki prizlerde elektrik yok. Kaçak akım rölesi olsun olmasın, evinizde sigorta atması oluyorsa ilk yapmamız gereken şey o bölümdeki fişleri prizlerden çekmek olacaktır. Gittiğim arızaların yüzde 60'ında evin içindeki elektronik bir cihazda kaçak olduğunu tespit ettim: bir fırın, bir ankastre, bir bulaşık makinesi olabilir. Mutfağınıza gidip bütün fişleri çekin, sonra sigorta kutusunun başına gelip sigortayı bir daha kaldırın. Sigorta tutuyorsa çıkardığınız fişlerin kenarlarına bakın; lavabo altındaki prizlere ya da set üstü ocağın içine su kaçtığında da sigorta atabilir.",
+   "emergency": [
+    {
+     "number": "186",
+     "label": "Elektrik Arıza"
+    }
+   ]
+  },
+  {
+   "id": "SIGORTA_03",
+   "title": "Hangi cihaz sigortayı attırıyor? Fişleri tek tek tak",
+   "category": "elektrik",
+   "critical": false,
+   "source_url": "https://www.youtube.com/watch?v=z7-5906HO54",
+   "video_id": "z7-5906HO54",
+   "channel": "Koyunlu Elektrik06",
+   "start_s": 156,
+   "end_s": 206,
+   "tags": [
+    "sigorta",
+    "arızalı cihaz",
+    "priz"
+   ],
+   "keywords": [
+    [
+     "attiriyor",
+     3
+    ],
+    [
+     "takinca sigorta",
+     3
+    ],
+    [
+     "takinca atiyor",
+     3
+    ],
+    [
+     "hangi cihaz",
+     2.5
+    ],
+    [
+     "kettle",
+     2
+    ],
+    [
+     "su isitici",
+     2
+    ],
+    [
+     "fisi takinca",
+     2.5
+    ]
+   ],
+   "transcript": "Gözle görülür bir şey yoksa fişleri çıkardığınız şekilde, sigorta açıkken tek tek takın. Örnek olarak buzdolabını taktınız, sigorta atmadı; çamaşır makinesini taktınız, atmadı; bulaşık makinesini taktınız, atmadı; ama kettle'ı taktığınızda sigorta attı. Bunun anlamı: taktığınız kettle arızalıdır ya da taktığınız prizde problem var. Prizde sorun olup olmadığını anlamak için o arızalı prize başka bir cihazın fişini takın; sigorta atmıyorsa sorun cihazdadır.",
    "emergency": [
     {
      "number": "186",
@@ -814,14 +900,14 @@
   },
   {
    "id": "ABONELIK_01",
-   "title": "e-Devlet'ten elektrik aboneliği",
+   "title": "e-Devlet'ten elektrik aboneliği: başvuru nerede?",
    "category": "idari",
    "critical": false,
    "source_url": "https://www.youtube.com/watch?v=fpBMifJtxVU",
    "video_id": "fpBMifJtxVU",
    "channel": "Furkan Faruk Özcan",
    "start_s": 18,
-   "end_s": 70,
+   "end_s": 68,
    "tags": [
     "abonelik",
     "e-Devlet",
@@ -833,7 +919,7 @@
      2.5
     ],
     [
-     "abone",
+     "abone ol",
      2
     ],
     [
@@ -858,6 +944,53 @@
     ]
    ],
    "transcript": "e-Devlet'e giriş yaptıktan sonra arama kısmına bireysel abonelik başvurusu yazıyorsunuz ve alt tarafta bireysel abonelik başvurusu seçeneği var. Buraya tıklayıp bulunduğunuz ildeki elektrik dağıtım şirketini seçiyorsunuz. Şirketin menüsünde bireysel abonelik başvurusuna tıklıyorsunuz; başvurunuz yoksa sağ üstte yeni başvuruya tıklıyorsunuz. Ön bilgilendirme metnini okudum deyip devam diyorsunuz. Abonelik alacağınız yerin sayaç numarasının, abonelik numarasının olması gerekiyor; aksi takdirde e-Devlet üzerinden bunu alamıyorsunuz."
+  },
+  {
+   "id": "ABONELIK_02",
+   "title": "e-Devlet abonelik formu: tarife, mesken, DASK, kiracı",
+   "category": "idari",
+   "critical": false,
+   "source_url": "https://www.youtube.com/watch?v=fpBMifJtxVU",
+   "video_id": "fpBMifJtxVU",
+   "channel": "Furkan Faruk Özcan",
+   "start_s": 68,
+   "end_s": 128,
+   "tags": [
+    "abonelik formu",
+    "DASK",
+    "tarife"
+   ],
+   "keywords": [
+    [
+     "dask",
+     4
+    ],
+    [
+     "tarife",
+     2.5
+    ],
+    [
+     "mesken",
+     2.5
+    ],
+    [
+     "abonelik formu",
+     3
+    ],
+    [
+     "kiraci misiniz",
+     2.5
+    ],
+    [
+     "tekil numara",
+     2.5
+    ],
+    [
+     "sayac numarasi",
+     2
+    ]
+   ],
+   "transcript": "Tekil numarayla sorgulama dedikten sonra bu kısma abonelik numarasını yazıyorsunuz ve devam diyorsunuz. Adres kısmı ve sayaçla ilgili bilgiler geliyor; bunlara bakıp devam diyorsunuz. Alt tarafta tarife seçenekleri çıkıyor: tek zamanlı ya da çok zamanlı, yani gündüz ve akşam tarifesine göre ücretlendirme. Ardından elektrik kullanım amacı olarak mesken seçiyorsunuz ve DASK poliçe numarasını yazıyorsunuz. Daha sonra talep yeriyle ilgili bilgiyi yazıyorsunuz: mal sahibi misiniz, kiracı mısınız? Devam dedikten sonra tekrar bir ön bilgilendirme geliyor ve kabul ediyorsunuz."
   },
   {
    "id": "DEPOZITO_01",

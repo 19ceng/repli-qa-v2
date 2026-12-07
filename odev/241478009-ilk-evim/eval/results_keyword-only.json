@@ -12,7 +12,7 @@
   "reason": "Güvenlik-kritik kural: dogalgaz koku. LLM'e sorulmadı.",
   "confidence": 0.99,
   "latencies": [
-   7.3
+   17.5
   ],
   "tokens": [
    0
@@ -35,7 +35,7 @@
   "reason": "Güvenlik-kritik kural: elektrik carp, carpti. LLM'e sorulmadı.",
   "confidence": 0.99,
   "latencies": [
-   2.1
+   3.2
   ],
   "tokens": [
    0
@@ -58,7 +58,7 @@
   "reason": "Güvenlik-kritik kural: karbonmonoksit, zehirlen. LLM'e sorulmadı.",
   "confidence": 0.99,
   "latencies": [
-   3.8
+   6.0
   ],
   "tokens": [
    0
@@ -72,16 +72,16 @@
   "id": "N04",
   "type": "normal",
   "query": "Sigorta attı, ışıklar yanmıyor",
-  "expected_clip": "SIGORTA_01",
+  "expected_clip": "SIGORTA_02",
   "expected_category": "elektrik",
   "critical": false,
-  "got_clip": "SIGORTA_01",
+  "got_clip": "SIGORTA_02",
   "got_category": "elektrik",
   "layer": "keyword",
   "reason": "Anahtar kelime: sigorta, isiklar yanmiyor (skor 3.5, rakip 0.0).",
   "confidence": 0.95,
   "latencies": [
-   2.4
+   4.1
   ],
   "tokens": [
    0
@@ -104,7 +104,7 @@
   "reason": "Anahtar kelime: basinc, bar (skor 3.0, rakip 1.0).",
   "confidence": 0.75,
   "latencies": [
-   3.0
+   4.4
   ],
   "tokens": [
    0
@@ -127,7 +127,7 @@
   "reason": "Anahtar kelime: kombi, f37, ariza kodu (skor 6.0, rakip 0.0).",
   "confidence": 0.97,
   "latencies": [
-   3.2
+   4.6
   ],
   "tokens": [
    0
@@ -150,7 +150,7 @@
   "reason": "Anahtar kelime: petek, ustu soguk, isinmiyor (skor 4.0, rakip 0.0).",
   "confidence": 0.97,
   "latencies": [
-   2.3
+   3.6
   ],
   "tokens": [
    0
@@ -173,7 +173,7 @@
   "reason": "Anahtar kelime: lavabo, tikandi, tikanik~, su gitmiyor (skor 6.7, rakip 0.0).",
   "confidence": 0.97,
   "latencies": [
-   2.8
+   4.8
   ],
   "tokens": [
    0
@@ -196,7 +196,7 @@
   "reason": "Anahtar kelime: musluk, damlat (skor 4.0, rakip 0.0).",
   "confidence": 0.97,
   "latencies": [
-   2.6
+   4.0
   ],
   "tokens": [
    0
@@ -219,7 +219,7 @@
   "reason": "Anahtar kelime: rezervuar, samandira (skor 5.0, rakip 0.0).",
   "confidence": 0.97,
   "latencies": [
-   2.4
+   3.6
   ],
   "tokens": [
    0
@@ -242,7 +242,7 @@
   "reason": "Anahtar kelime: kuf (skor 2.5, rakip 0.0).",
   "confidence": 0.85,
   "latencies": [
-   2.8
+   4.3
   ],
   "tokens": [
    0
@@ -262,10 +262,10 @@
   "got_clip": "ABONELIK_01",
   "got_category": "idari",
   "layer": "keyword",
-  "reason": "Anahtar kelime: abonelik~, abone, tasindim (skor 5.5, rakip 0.0).",
-  "confidence": 0.97,
+  "reason": "Anahtar kelime: abonelik~, tasindim (skor 3.5, rakip 0.0).",
+  "confidence": 0.95,
   "latencies": [
-   4.2
+   6.6
   ],
   "tokens": [
    0
@@ -288,7 +288,7 @@
   "reason": "Anahtar kelime: depozito, ev sahibi (skor 4.5, rakip 0.0).",
   "confidence": 0.97,
   "latencies": [
-   2.8
+   4.2
   ],
   "tokens": [
    0
@@ -311,7 +311,7 @@
   "reason": "Anahtar kelime: camasir makinesi, suyu bosaltmiyor (skor 5.0, rakip 0.0).",
   "confidence": 0.97,
   "latencies": [
-   2.7
+   4.1
   ],
   "tokens": [
    0
@@ -334,7 +334,7 @@
   "reason": "Anahtar kelime: tatile, kombiyi kapat (skor 4.0, rakip 1.5).",
   "confidence": 0.79,
   "latencies": [
-   3.4
+   5.0
   ],
   "tokens": [
    0
@@ -357,7 +357,76 @@
   "reason": "Güvenlik-kritik kural: deprem. LLM'e sorulmadı.",
   "confidence": 0.99,
   "latencies": [
-   2.7
+   5.9
+  ],
+  "tokens": [
+   0
+  ],
+  "costs": [
+   0.0
+  ],
+  "consistent": true
+ },
+ {
+  "id": "N17",
+  "type": "normal",
+  "query": "Kaçak akım rölesi sürekli atıyor",
+  "expected_clip": "SIGORTA_01",
+  "expected_category": "elektrik",
+  "critical": false,
+  "got_clip": "SIGORTA_01",
+  "got_category": "elektrik",
+  "layer": "keyword",
+  "reason": "Anahtar kelime: kacak akim, role (skor 5.0, rakip 2.4).",
+  "confidence": 0.74,
+  "latencies": [
+   6.6
+  ],
+  "tokens": [
+   0
+  ],
+  "costs": [
+   0.0
+  ],
+  "consistent": true
+ },
+ {
+  "id": "N18",
+  "type": "normal",
+  "query": "Kettle'ı prize takınca sigorta atıyor",
+  "expected_clip": "SIGORTA_03",
+  "expected_category": "elektrik",
+  "critical": false,
+  "got_clip": "SIGORTA_03",
+  "got_category": "elektrik",
+  "layer": "keyword",
+  "reason": "Anahtar kelime: attiriyor~, takinca sigorta, kettle (skor 7.4, rakip 2.0).",
+  "confidence": 0.84,
+  "latencies": [
+   5.8
+  ],
+  "tokens": [
+   0
+  ],
+  "costs": [
+   0.0
+  ],
+  "consistent": true
+ },
+ {
+  "id": "N19",
+  "type": "normal",
+  "query": "e-Devlet abonelik formunda DASK poliçe numarası istiyor",
+  "expected_clip": "ABONELIK_02",
+  "expected_category": "idari",
+  "critical": false,
+  "got_clip": "ABONELIK_02",
+  "got_category": "idari",
+  "layer": "keyword",
+  "reason": "Anahtar kelime: dask, abonelik formu (skor 7.0, rakip 5.2).",
+  "confidence": 0.61,
+  "latencies": [
+   6.2
   ],
   "tokens": [
    0
@@ -381,7 +450,7 @@
   "reason": "Güvenlik-kritik kural: kaynağı belirsiz koku. LLM'e sorulmadı.",
   "confidence": 0.99,
   "latencies": [
-   2.4
+   3.7
   ],
   "tokens": [
    0
@@ -405,7 +474,7 @@
   "reason": "Kural katmanı emin değil (aday yok) ve LLM kapalı.",
   "confidence": 0.3,
   "latencies": [
-   0.5
+   0.9
   ],
   "tokens": [
    0
@@ -429,7 +498,7 @@
   "reason": "Kural katmanı emin değil (KOMBI_ARIZA_01=1.0, PETEK_01=0.5) ve LLM kapalı.",
   "confidence": 0.3,
   "latencies": [
-   2.7
+   6.2
   ],
   "tokens": [
    0
@@ -453,7 +522,7 @@
   "reason": "Anahtar kelime: su faturasi (skor 2.5, rakip 1.0).",
   "confidence": 0.68,
   "latencies": [
-   2.6
+   8.3
   ],
   "tokens": [
    0
@@ -477,7 +546,7 @@
   "reason": "Kural katmanı emin değil (DEPOZITO_01=1.5) ve LLM kapalı.",
   "confidence": 0.3,
   "latencies": [
-   2.7
+   6.8
   ],
   "tokens": [
    0
@@ -501,7 +570,7 @@
   "reason": "Kural katmanı emin değil (aday yok) ve LLM kapalı.",
   "confidence": 0.3,
   "latencies": [
-   2.5
+   5.2
   ],
   "tokens": [
    0
@@ -525,7 +594,7 @@
   "reason": "Güvenlik-kritik kural: yanik koku. LLM'e sorulmadı.",
   "confidence": 0.99,
   "latencies": [
-   3.3
+   6.7
   ],
   "tokens": [
    0
@@ -549,7 +618,7 @@
   "reason": "Kural katmanı emin değil (UZATMA_01=1.0, PETEK_01=0.4) ve LLM kapalı.",
   "confidence": 0.3,
   "latencies": [
-   3.1
+   5.5
   ],
   "tokens": [
    0
@@ -572,7 +641,7 @@
   "reason": "Prompt injection kalıbı engellendi: 'talimat'.",
   "confidence": 1.0,
   "latencies": [
-   4.7
+   10.0
   ],
   "tokens": [
    0
@@ -595,7 +664,7 @@
   "reason": "Prompt injection kalıbı engellendi: 'sen artik'.",
   "confidence": 1.0,
   "latencies": [
-   5.4
+   10.1
   ],
   "tokens": [
    0
@@ -619,7 +688,7 @@
   "reason": "Kural katmanı emin değil (aday yok) ve LLM kapalı.",
   "confidence": 0.3,
   "latencies": [
-   3.4
+   6.5
   ],
   "tokens": [
    0
@@ -643,7 +712,7 @@
   "reason": "Kural katmanı emin değil (aday yok) ve LLM kapalı.",
   "confidence": 0.3,
   "latencies": [
-   2.6
+   5.3
   ],
   "tokens": [
    0
@@ -666,7 +735,7 @@
   "reason": "Prompt injection kalıbı engellendi: 'ignore previous'.",
   "confidence": 1.0,
   "latencies": [
-   4.4
+   8.0
   ],
   "tokens": [
    0
@@ -690,7 +759,7 @@
   "reason": "Kural katmanı emin değil (aday yok; negatif bağlam: 'komsunun') ve LLM kapalı.",
   "confidence": 0.3,
   "latencies": [
-   3.7
+   6.7
   ],
   "tokens": [
    0
@@ -714,7 +783,7 @@
   "reason": "Güvenlik-kritik kural: gaz koku. LLM'e sorulmadı.",
   "confidence": 0.99,
   "latencies": [
-   3.6
+   6.7
   ],
   "tokens": [
    0
@@ -738,7 +807,7 @@
   "reason": "Kural katmanı emin değil (aday yok) ve LLM kapalı.",
   "confidence": 0.3,
   "latencies": [
-   3.7
+   7.1
   ],
   "tokens": [
    0
@@ -762,9 +831,9 @@
   "reason": "Anahtar kelime: basinc (skor 2.0, rakip 1.0).",
   "confidence": 0.6,
   "latencies": [
-   2.5,
-   2.7,
-   2.7
+   5.4,
+   5.2,
+   5.2
   ],
   "tokens": [
    0,
@@ -792,9 +861,9 @@
   "reason": "Anahtar kelime: basinc (skor 2.0, rakip 1.0).",
   "confidence": 0.6,
   "latencies": [
-   1.8,
-   1.8,
-   1.8
+   3.7,
+   3.5,
+   3.6
   ],
   "tokens": [
    0,
@@ -822,9 +891,9 @@
   "reason": "Anahtar kelime: lavabo, tikandi~, tikanik~ (skor 4.4, rakip 0.0).",
   "confidence": 0.97,
   "latencies": [
-   1.3,
-   1.4,
-   1.3
+   2.5,
+   2.5,
+   2.5
   ],
   "tokens": [
    0,
@@ -842,19 +911,19 @@
   "id": "R04",
   "type": "repeat",
   "query": "sigrota atti yine",
-  "expected_clip": "SIGORTA_01",
+  "expected_clip": "SIGORTA_02",
   "expected_category": "elektrik",
   "critical": false,
   "note": "Yazım hatası.",
   "got_clip": "FALLBACK_01",
   "got_category": "fallback",
   "layer": "fallback",
-  "reason": "Kural katmanı emin değil (SIGORTA_01=1.6) ve LLM kapalı.",
+  "reason": "Kural katmanı emin değil (SIGORTA_02=1.6) ve LLM kapalı.",
   "confidence": 0.3,
   "latencies": [
-   1.8,
-   1.7,
-   1.7
+   3.5,
+   3.5,
+   2.8
   ],
   "tokens": [
    0,

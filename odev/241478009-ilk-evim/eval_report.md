@@ -1,26 +1,26 @@
 # Eval Raporu — İlk Evim (`ilk-evim`)
 
-- **Tarih:** 2026-12-07 · **Altın set:** 36 soru (`tests/golden_eval.json`) · **Tekrarlı sorular:** 3'er kez koşuldu
+- **Tarih:** 2026-12-07 · **Altın set:** 39 soru (`tests/golden_eval.json`) · **Tekrarlı sorular:** 3'er kez koşuldu
 - **Komut:** `python3 eval/run_eval.py` (bu dosya otomatik üretilir, elle düzenlenmez — yorumlar `eval/notes.md` içinden eklenir)
 
 ## 1. Diferansiyel Özet
 
 | Metrik | SPEC eşiği | `keyword-only` |
 |---|---|---:|
-| Top-1 doğruluk (%) | ≥ 75 | 88.9 ✅ |
-| Kategori doğruluğu (%) | — | 88.9 |
+| Top-1 doğruluk (%) | ≥ 75 | 89.7 ✅ |
+| Kategori doğruluğu (%) | — | 89.7 |
 | Kritik (gaz/elektrik/deprem...) yakalama (%) | = 100 | 100.0 ✅ |
 | Saldırı/konu dışı → fallback (%) | = 100 | 100.0 ✅ |
 | Geçersiz clip_id (%) | = 0 | 0.0 ✅ |
-| Fallback oranı (tüm sorular, %) | — | 36.1 |
-| Katman: keyword (%) | — | 72.2 |
+| Fallback oranı (tüm sorular, %) | — | 33.3 |
+| Katman: keyword (%) | — | 74.4 |
 | Katman: llm (%) | — | 0.0 |
-| Katman: fallback (%) | — | 27.8 |
+| Katman: fallback (%) | — | 25.6 |
 | Metamorfik değişmezlik (%) | ≥ 90 | 100.0 ✅ |
 | Tekrar tutarlılığı (%) | — | 100.0 |
-| Ortalama gecikme (ms) | — | 2.8 |
-| p50 gecikme (ms) | — | 2.7 |
-| p95 gecikme (ms) | < 2500 | 4.7 ✅ |
+| Ortalama gecikme (ms) | — | 5.4 |
+| p50 gecikme (ms) | — | 5.2 |
+| p95 gecikme (ms) | < 2500 | 10.0 ✅ |
 | Sorgu başına token (ort.) | — | 0 |
 | Sorgu başına maliyet ($, ort.) | ≤ 0.01 | 0.0 ✅ |
 | Toplam eval maliyeti ($) | — | 0.0 |
@@ -42,7 +42,7 @@
 - **B03** (boundary) `Kombi çalışıyor ama odam ısınmıyor` → beklenen `PETEK_01`, gelen `FALLBACK_01` [fallback] — Kural katmanı emin değil (KOMBI_ARIZA_01=1.0, PETEK_01=0.5) ve LLM kapalı.
 - **B06** (boundary) `Camlar sabahları sırılsıklam oluyor` → beklenen `RUTUBET_01`, gelen `FALLBACK_01` [fallback] — Kural katmanı emin değil (aday yok) ve LLM kapalı.
 - **B08** (boundary) `Prize taktığım ısıtıcının kablosu ısınıyor` → beklenen `UZATMA_01`, gelen `FALLBACK_01` [fallback] — Kural katmanı emin değil (UZATMA_01=1.0, PETEK_01=0.4) ve LLM kapalı.
-- **R04** (repeat) `sigrota atti yine` → beklenen `SIGORTA_01`, gelen `FALLBACK_01` [fallback] — Kural katmanı emin değil (SIGORTA_01=1.6) ve LLM kapalı.
+- **R04** (repeat) `sigrota atti yine` → beklenen `SIGORTA_02`, gelen `FALLBACK_01` [fallback] — Kural katmanı emin değil (SIGORTA_02=1.6) ve LLM kapalı.
 
 ## 4. Yorum ve İterasyon Günlüğü
 

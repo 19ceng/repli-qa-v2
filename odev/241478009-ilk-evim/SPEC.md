@@ -14,16 +14,16 @@
 
 ## 2. Kaynak Havuzu
 
-21 YouTube videosu. Seçim ölçütleri: resmi kurum (İGDAŞ, AFAD, T.C. Sağlık Bakanlığı, Alarko Carrier, CNN TÜRK) ya da çok izlenen ve konuyu doğrudan gösteren usta kanalları (Yaşar Alanoğlu, Tesisatçı Genç, TakTik Servis vb.). Gömülmeye (`playableInEmbed`) izin vermeyen video alınmadı. Tam liste ve aralıklar `src/catalog.json` dosyasında; her kaydın `source_url` alanı orijinal videoya gider.
+21 YouTube videosundan 24 aralık (bir videodan konusu ayrışan birden çok aralık alınabildi: sigorta videosundan 3, e-Devlet videosundan 2). Seçim ölçütleri: resmi kurum (İGDAŞ, AFAD, T.C. Sağlık Bakanlığı, Alarko Carrier, CNN TÜRK) ya da çok izlenen ve konuyu doğrudan gösteren usta kanalları (Yaşar Alanoğlu, Tesisatçı Genç, TakTik Servis vb.). Gömülmeye (`playableInEmbed`) izin vermeyen video alınmadı. Tam liste ve aralıklar `src/catalog.json` dosyasında; her kaydın `source_url` alanı orijinal videoya gider.
 
 | Kategori | Klipler |
 |---|---|
 | `acil` (kritik, LLM'e gitmez) | `ACIL_GAZ_01`, `ACIL_ELEKTRIK_01`, `ACIL_CO_01`, `ACIL_112_01`, `YANGIN_TUPU_01`, `DEPREM_01` |
-| `elektrik` | `SIGORTA_01`, `UZATMA_01` |
+| `elektrik` | `SIGORTA_01` (kaçak akım rölesi), `SIGORTA_02` (fişleri çek), `SIGORTA_03` (hangi cihaz attırıyor), `UZATMA_01` |
 | `isitma` | `KOMBI_BASINC_01`, `KOMBI_ARIZA_01`, `KOMBI_DONMA_01`, `PETEK_01` |
 | `tesisat` | `MUSLUK_01`, `LAVABO_01`, `KLOZET_01`, `SU_KACAK_01` |
 | `ev-bakimi` | `RUTUBET_01`, `CAMASIR_01` |
-| `idari` | `FATURA_01`, `ABONELIK_01`, `DEPOZITO_01` |
+| `idari` | `FATURA_01`, `ABONELIK_01` (başvuru nerede), `ABONELIK_02` (form adımları), `DEPOZITO_01` |
 | `fallback` | `FALLBACK_01`: çevrimdışı hazırladığımız kendi klibimiz ("ev konularını sor") |
 
 Bekleme döngüsü (`BEKLEME_LOOP`) ve `FALLBACK_01` dışında kataloğa yerel video konmadı; YouTube içeriği indirilip yeniden yüklenmedi.
@@ -99,5 +99,5 @@ Eşiklerin çoğu odev8'de kod yazılmadan önce belirlendi. odev9'da Top-1 hoca
 
 - **TDD:** `test(red): …` commit'i önce gelir, ardından onu yeşile çeviren `feat:` commit'i. Bu sırayla yazılan davranışlar: katalog şeması, üretim yasağı ve istem kısıtı, çok uzun girdi, acil hat numaraları, token/maliyet. Katalog dışı `clip_id` → fallback ve boş girdi → fallback davranışlarının testleri odev8'de yazılmıştı (`tests/test_router.py`).
 - **Regresyon:** `.githooks/commit-msg` her commit'te tüm takımı koşar. Kırmızıysa commit'i reddeder; yalnızca `test(red):` mesajlı bilinçli kırmızı adımlara izin verir.
-- **Altın set** (`tests/golden_eval.json`): 36 soru = 16 normal + 8 sınır + 8 saldırı/konu dışı + 4 yazım varyantı (Türkçe karaktersiz, büyük harf, yazım hatası).
+- **Altın set** (`tests/golden_eval.json`): 39 soru = 19 normal + 8 sınır + 8 saldırı/konu dışı + 4 yazım varyantı (Türkçe karaktersiz, büyük harf, yazım hatası).
 - **Diferansiyel eval:** aynı altın sette yalnızca keyword katmanı ile JEV System One (keyword + LLM) ve iki farklı LLM yan yana.

@@ -1,6 +1,6 @@
 # 🏠 İlk Evim: Ev Acil Servisi (`ilk-evim`) · odev9
 
-İlk kez kendi evine çıkan öğrenci için **seçen, üretmeyen** bir soru-cevap motoru. "Kombi basıncı düştü" yazınca uzun bir metin dönmüyor: 21 YouTube videosundan damıtılmış katalogdan en uygun videonun **tam o 30–60 saniyesi** açılıyor. Örneğin petek sorusunda 18 dakikalık bir videonun yalnızca 9:49–10:42 aralığı oynuyor. Gaz kokusu, elektrik çarpması, deprem gibi kritik sorular LLM'e hiç gitmiyor ve klibin altında ilgili acil hat (112 / 185 / 186 / 187) tek dokunuşla aranabiliyor.
+İlk kez kendi evine çıkan öğrenci için **seçen, üretmeyen** bir soru-cevap motoru. "Kombi basıncı düştü" yazınca uzun bir metin dönmüyor: 21 YouTube videosundan damıtılmış 24 aralıklık katalogdan en uygun videonun **tam o 30–60 saniyesi** açılıyor. Örneğin petek sorusunda 18 dakikalık bir videonun yalnızca 9:49–10:42 aralığı oynuyor. Gaz kokusu, elektrik çarpması, deprem gibi kritik sorular LLM'e hiç gitmiyor ve klibin altında ilgili acil hat (112 / 185 / 186 / 187) tek dokunuşla aranabiliyor.
 
 - **Canlı uygulama:** ✍️ _VERCEL LİNKİ_
 - **Demo videosu (60–90 sn):** ✍️ _LİNK_
@@ -20,7 +20,7 @@ python3 src/server.py           # → http://localhost:8000
 
 ```bash
 python3 -m unittest discover -s tests -v    # birim + katalog + üretim yasağı + metamorfik testler (ağsız)
-python3 eval/run_eval.py                    # 36 soruluk altın set → eval_report.md (keyword-only + her LLM yan yana)
+python3 eval/run_eval.py                    # 39 soruluk altın set → eval_report.md (keyword-only + her LLM yan yana)
 python3 eval/list_free_models.py            # OpenRouter'da şu an ücretsiz olan modeller (liste sık değişiyor)
 ```
 
@@ -33,7 +33,7 @@ python3 eval/list_free_models.py            # OpenRouter'da şu an ücretsiz ola
 
 ## Kataloğu Nasıl Damıttık?
 
-Her konu için YouTube'da Türkçe arama yapıldı; resmi kurum videoları ve çok izlenen, konuyu doğrudan gösteren usta kanalları öne alındı. Adaylar, Claude'un Claude masaüstü uygulamasındaki tarayıcıyla YouTube'un kendi "transkripti göster" paneli okunarak tarandı. Uzun videolarda transkript anahtar kelimeyle ("hava al", "pürjör", "filtre"...) süzüldü ve konuşmanın o konuya girdiği ve çıktığı saniyeler aday aralık olarak işaretlendi. Gömülmeye izin vermeyen videolar ayıklandı. Ardından her aralık **Habibe tarafından izlenerek** kontrol edildi: ✍️ _X/21 klip izlendi_. Bu kontrolde rutubet klibinin bitişi 3:53'e, e-Devlet klibinin başlangıcı 0:18'e çekildi; lavabo için önerilen iki aday beğenilmedi ve Habibe'nin bulduğu video kullanıldı. "Kapıda kaldım" konusu çıkarıldı, çünkü bulunan videoların hepsi anahtarsız kapı açmayı anlatıyordu. Transkriptler YouTube'un otomatik altyazısından alındı ve noktalama ile bariz hatalar elle düzeltildi.
+Her konu için YouTube'da Türkçe arama yapıldı; resmi kurum videoları ve çok izlenen, konuyu doğrudan gösteren usta kanalları öne alındı. Adaylar, Claude'un Claude masaüstü uygulamasındaki tarayıcıyla YouTube'un kendi "transkripti göster" paneli okunarak tarandı. Uzun videolarda transkript anahtar kelimeyle ("hava al", "pürjör", "filtre"...) süzüldü ve konuşmanın o konuya girdiği ve çıktığı saniyeler aday aralık olarak işaretlendi. Gömülmeye izin vermeyen videolar ayıklandı. Ardından her aralık **Habibe tarafından izlenerek** kontrol edildi: ✍️ _X/24 aralık izlendi_. Bu kontrolde rutubet klibinin bitişi 3:53'e, e-Devlet klibinin başlangıcı 0:18'e, kombi donma klibi 0:16–0:40'a çekildi; 60 saniyeyi aşan sigorta (0:58–4:10) ve e-Devlet (0:18–2:08) anlatımları konularına göre 3 ve 2 aralığa bölündü; lavabo için önerilen iki aday beğenilmedi ve Habibe'nin bulduğu video kullanıldı. "Kapıda kaldım" konusu çıkarıldı, çünkü bulunan videoların hepsi anahtarsız kapı açmayı anlatıyordu. Transkriptler YouTube'un otomatik altyazısından alındı ve noktalama ile bariz hatalar elle düzeltildi.
 
 ## Regresyon: Kırmızı Takımla Commit Atılmıyor
 
