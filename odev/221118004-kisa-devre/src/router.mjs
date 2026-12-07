@@ -10,7 +10,7 @@ function decision(catalog, clipId, { layer, reason, confidence, started }) {
     confidence,
     reason: String(reason ?? '').slice(0, 120),
     fallback,
-    layer: fallback ? 'fallback' : layer,
+    layer,
     latency_ms: Math.round(now() - started),
   };
 }
@@ -27,14 +27,17 @@ function parseModelReply(text) {
 export async function route(query, catalog, { llm } = {}) {
   const started = now();
   const ids = new Set(catalog.clips.map((c) => c.clip_id));
-  const toFallback = (reason) =>
-    decision(catalog, catalog.fallback_clip_id, { layer: 'fallback', reason, confidence: 0, started });
+  const toFallback = (reason, layer = 'fallback') =>
+    decision(catalog, catalog.fallback_clip_id, { layer, reason, confidence: 0, started });
+
+  const text = typeof query === 'string' ? query.trim() : '';
+  if (!text) return toFallback('boş soru', 'guard');
 
   if (!llm) return toFallback('model yok');
 
   let reply;
   try {
-    reply = parseModelReply(await llm({ query, catalog }));
+    reply = parseModelReply(await llm({ query: text, catalog }));
   } catch {
     return toFallback('model hatası');
   }
