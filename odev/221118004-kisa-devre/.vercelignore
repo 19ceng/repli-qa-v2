@@ -1,7 +1,0 @@
-tools/
-tests/
-server.mjs
-eval.mjs
-.env
-.env.*
-!.env.example
