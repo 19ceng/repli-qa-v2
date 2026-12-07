@@ -1,6 +1,7 @@
 """Hafif LLM seçici sözleşmesi: istem yalnızca soru + clip_id/title/tags; çıktı enum ile kısıtlı; token/maliyet ölçülür."""
 
 import json
+import os
 import sys
 import unittest
 from pathlib import Path
@@ -58,6 +59,21 @@ class TestRequestShape(unittest.TestCase):
     def test_output_budget_leaves_room_for_reasoning_models(self):
         """Canlıda görülen hata: 'düşünen' bir model 80 token'ı düşünmeye harcayıp boş cevap döndürdü."""
         self.assertGreaterEqual(self.req["max_tokens"], 400)
+
+
+class TestReasoningSwitch(unittest.TestCase):
+    """Canlıda görülen hata: düşünen model 2,5 sn sınırını aştı. Düşünme .env/Vercel ayarıyla kapatılabilmeli."""
+
+    def tearDown(self):
+        os.environ.pop("OPENROUTER_REASONING_OFF", None)
+
+    def test_reasoning_param_absent_by_default(self):
+        os.environ.pop("OPENROUTER_REASONING_OFF", None)
+        self.assertNotIn("reasoning", llm.build_request("secde", CATALOG["clips"]))
+
+    def test_reasoning_disabled_when_env_set(self):
+        os.environ["OPENROUTER_REASONING_OFF"] = "1"
+        self.assertEqual(llm.build_request("secde", CATALOG["clips"])["reasoning"], {"enabled": False})
 
 
 class TestUsageAndCost(unittest.TestCase):
