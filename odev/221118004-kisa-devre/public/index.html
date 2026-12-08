@@ -48,14 +48,17 @@
         <ul id="ornekler" class="chips" aria-label="Örnek sorular"></ul>
       </section>
 
-      <section class="browse" aria-labelledby="katalog-baslik">
-        <div class="browse-h">
-          <h2 id="katalog-baslik">Katalog</h2>
-          <span id="katalog-sayi" class="tag num"></span>
+      <section class="pick" aria-labelledby="katalog-baslik">
+        <div class="pick-h">
+          <h2 id="katalog-baslik"><label for="katalog">Ya da katalogdan bir deney seç</label></h2>
+          <span id="katalog-sayi" class="count num"></span>
         </div>
-        <div id="filtre" class="seg" role="group" aria-label="Kataloğu süz"></div>
-        <ul id="katalog" class="clip-list" aria-label="Deney klipleri"></ul>
-        <button id="tumu" type="button" class="btn btn-line more" hidden></button>
+        <div class="select-wrap">
+          <select id="katalog">
+            <option value="">Deney seç…</option>
+          </select>
+          <svg class="i select-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
       </section>
     </div>
 
@@ -84,12 +87,12 @@
 
       <article id="klip" class="panel clip" hidden>
         <p id="uyari-bandi" class="band band-warn" hidden>
-          <span class="badge-solid badge-warn">Önce uyarı</span>
-          <span>Bu klipten sonra güvenlik klibi oynar.</span>
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg>
+          <span><strong>Önce uyarı.</strong> Bu klipten sonra güvenlik klibi oynar.</span>
         </p>
         <p id="yedek-bandi" class="band band-note" hidden>
-          <span class="badge-solid badge-note">Yedek klip</span>
-          <span>Bu soruya uyan bir deney bulamadım; elektriğin temelinden başlayan bir klip açıldı.</span>
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+          <span><strong>Yedek klip.</strong> Bu soruya uyan bir deney bulamadım; elektriğin temelinden başlayan bir klip açıldı.</span>
         </p>
         <h2 id="klip-baslik" tabindex="-1"></h2>
         <div class="frame">
@@ -97,20 +100,20 @@
                   allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
         </div>
         <p class="source">
-          <span id="klip-aralik" class="tag num"></span>
+          <span id="klip-aralik" class="range num"></span>
           <a id="kaynak" target="_blank" rel="noopener noreferrer"></a>
         </p>
 
         <div id="sonraki" class="next" hidden>
-          <p><span class="tag tag-ok">Sıradaki</span> <strong id="sonraki-baslik"></strong></p>
-          <button id="sonrakine-gec" type="button" class="btn btn-accent">Güvenlik klibine geç</button>
+          <p><span class="next-label">Sıradaki</span> <strong id="sonraki-baslik"></strong></p>
+          <button id="sonrakine-gec" type="button" class="btn btn-line">Güvenlik klibine geç</button>
         </div>
 
         <details class="why">
           <summary>Neden bu klip?</summary>
           <dl class="kv">
             <div><dt>Gerekçe</dt><dd id="gerekce"></dd></div>
-            <div><dt>Karar veren katman</dt><dd><span id="katman" class="tag"></span></dd></div>
+            <div><dt>Karar veren katman</dt><dd id="katman"></dd></div>
             <div><dt>Güven</dt><dd id="guven" class="num"></dd></div>
             <div><dt>Karar süresi</dt><dd id="sure" class="num"></dd></div>
           </dl>
@@ -121,7 +124,7 @@
     </section>
   </main>
 
-  <div id="bildirim" class="toast" role="status" aria-live="polite"></div>
+  <div id="bildirim" class="sr-only" role="status" aria-live="polite"></div>
 
   <footer class="ftr">
     <p>Videolar YouTube'dan gömülü oynatılır; indirilmez ve kopyalanmaz. Her klibin kaynağı altında bağlantılıdır.</p>

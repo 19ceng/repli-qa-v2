@@ -1,5 +1,5 @@
 // Browser UI. State lives here only; everything shown comes from catalog.json plus the decision ids.
-import { FILTERS, KIND_TAG, PREVIEW_COUNT, browseList, browseView, clipRange, embedUrl, isEndedMessage, viewModel } from './player.mjs';
+import { browseList, browseView, clipRange, embedUrl, isEndedMessage, viewModel } from './player.mjs';
 
 const $ = (id) => document.getElementById(id);
 const EXAMPLES = [
@@ -13,9 +13,6 @@ let catalog = null;
 let inflight = null;       // AbortController of the running request (double-submit lock)
 let lastQuery = '';
 let pendingNext = null;    // safety clip to play after a warning clip ends
-let filter = 'all';
-let expanded = false;   // catalog list shows PREVIEW_COUNT cards until "show all"
-let toastTimer = 0;
 
 function show(state) {
   $('bos').hidden = state !== 'idle';
@@ -31,19 +28,14 @@ function fail(message) {
   show('error');
 }
 
-function toast(message) {
-  const t = $('bildirim');
-  t.textContent = message;
-  t.classList.add('on');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('on'), 3200);
+// Screen-reader announcement only; the visible change is the new title and video.
+function announce(message) {
+  $('bildirim').textContent = message;
 }
 
 function markCurrent(clipId) {
-  for (const b of document.querySelectorAll('#katalog .clip-card')) {
-    if (b.dataset.id === clipId) b.setAttribute('aria-current', 'true');
-    else b.removeAttribute('aria-current');
-  }
+  const select = $('katalog');
+  select.value = [...select.options].some((o) => o.value === clipId) ? clipId : '';
 }
 
 function play(clip) {
@@ -83,7 +75,7 @@ function playNext() {
   $('uyari-bandi').hidden = true;
   $('sonraki').hidden = true;
   $('klip-baslik').focus?.();
-  toast(`Sıradaki klip: ${next.title}`);
+  announce(`Sıradaki klip: ${next.title}`);
 }
 
 async function ask(query) {
@@ -118,65 +110,16 @@ function validate(value) {
   return !message;
 }
 
-function renderFilters() {
-  const box = $('filtre');
-  box.replaceChildren();
-  for (const [key, label] of Object.entries(FILTERS)) {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.dataset.filter = key;
-    b.textContent = label;
-    b.setAttribute('aria-pressed', String(key === filter));
-    b.addEventListener('click', () => {
-      filter = key;
-      expanded = false;
-      renderFilters();
-      renderCatalog();
-      box.querySelector(`[data-filter="${key}"]`).focus();
-    });
-    box.append(b);
-  }
-}
-
 function renderCatalog() {
-  const list = $('katalog');
-  const clips = browseList(catalog, filter);
-  const current = list.querySelector('[aria-current="true"]')?.dataset.id;
-  const visible = expanded ? clips : clips.slice(0, PREVIEW_COUNT);
-  list.replaceChildren();
-  for (const clip of visible) {
-    const li = document.createElement('li');
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'clip-card';
-    b.dataset.id = clip.clip_id;
-    if (clip.clip_id === current) b.setAttribute('aria-current', 'true');
-    const t = document.createElement('span');
-    t.className = 't';
-    t.textContent = clip.title;
-    const m = document.createElement('span');
-    m.className = 'm';
-    if (KIND_TAG[clip.kind]) {
-      const tag = document.createElement('span');
-      tag.className = `tag ${clip.kind === 'uyari' ? 'tag-warn' : 'tag-ok'}`;
-      tag.textContent = KIND_TAG[clip.kind];
-      m.append(tag);
-    }
-    m.append(clip.channel);
-    const d = document.createElement('span');
-    d.className = 'd num';
-    d.textContent = `${clip.end_s - clip.start_s} sn`;
-    b.append(t, m, d);
-    b.addEventListener('click', () => {
-      inflight?.abort();
-      present(browseView(clip.clip_id, catalog));
-    });
-    li.append(b);
-    list.append(li);
+  const select = $('katalog');
+  const groups = [['Deneyler', browseList(catalog, 'normal')], ['Uyarı ve güvenlik', browseList(catalog, 'safety')]];
+  for (const [label, clips] of groups) {
+    const group = document.createElement('optgroup');
+    group.label = label;
+    for (const clip of clips) group.append(new Option(`${clip.title} · ${clip.end_s - clip.start_s} sn`, clip.clip_id));
+    select.append(group);
   }
-  $('katalog-sayi').textContent = String(clips.length);
-  $('tumu').hidden = visible.length === clips.length;
-  $('tumu').textContent = `Tümünü göster (${clips.length})`;
+  $('katalog-sayi').textContent = String(browseList(catalog, 'all').length);
 }
 
 function bind() {
@@ -192,12 +135,10 @@ function bind() {
   });
   $('tekrar').addEventListener('click', () => (catalog ? ask(lastQuery) : loadCatalog()));
   $('sonrakine-gec').addEventListener('click', playNext);
-  $('tumu').addEventListener('click', () => {
-    const first = browseList(catalog, filter)[PREVIEW_COUNT]?.clip_id;
-    expanded = true;
-    renderCatalog();
-    // Keyboard users continue from the first newly shown card.
-    document.querySelector(`#katalog [data-id="${first}"]`)?.focus();
+  $('katalog').addEventListener('change', (e) => {
+    if (!e.target.value) return;
+    inflight?.abort();
+    present(browseView(e.target.value, catalog));
   });
 
   for (const q of EXAMPLES) {
@@ -230,7 +171,6 @@ async function loadCatalog() {
     const res = await fetch('/catalog.json');
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     catalog = await res.json();
-    renderFilters();
     renderCatalog();
     show('idle');
   } catch {

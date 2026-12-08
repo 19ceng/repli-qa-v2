@@ -69,13 +69,7 @@ export function isEndedMessage(data) {
   return false;
 }
 
-export const FILTERS = {
-  all: 'Tümü',
-  normal: 'Deneyler',
-  safety: 'Uyarı ve güvenlik',
-};
-
-/** Catalog clips for the browse list (never the fallback clip), filtered by kind. */
+/** Catalog clips for the picker (never the fallback clip), filtered by kind. */
 export function browseList(catalog, filter = 'all') {
   const clips = catalog.clips.filter((c) => c.clip_id !== catalog.fallback_clip_id);
   if (filter === 'normal') return clips.filter((c) => c.kind === 'normal');
@@ -83,7 +77,7 @@ export function browseList(catalog, filter = 'all') {
   return clips;
 }
 
-/** View model for a clip picked from the catalog list by the user: no routing decision was made. */
+/** View model for a clip the user picked from the catalog: no routing decision was made. */
 export function browseView(clipId, catalog) {
   const byId = new Map(catalog.clips.map((c) => [c.clip_id, c]));
   const clip = byId.get(clipId) ?? byId.get(catalog.fallback_clip_id);
@@ -95,11 +89,7 @@ export function browseView(clipId, catalog) {
     layer: 'katalogdan seçim',
     latency: '-',
     confidence: '-',
-    reason: 'Bu klibi katalog listesinden sen seçtin.',
+    reason: 'Bu klibi katalogdan sen seçtin.',
   };
 }
 
-/** How many catalog cards are shown before "show all". */
-export const PREVIEW_COUNT = 8;
-
-export const KIND_TAG = { uyari: 'Uyarı', guvenlik: 'Güvenlik' };
