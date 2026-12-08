@@ -23,12 +23,11 @@ _TAG_SANITIZE = re.compile(r"</?\s*soru\s*>", re.IGNORECASE)
 
 # OpenRouter yayınlanmış yaklaşık birim fiyatlar ($ / 1M token) — yanıt zarfında `usage.cost` yoksa kullanılır.
 MODEL_PRICING_PER_1M: dict[str, tuple[float, float]] = {
-    "qwen/qwen-2.5-7b-instruct": (0.05, 0.10),
-    "meta-llama/llama-3.1-8b-instruct": (0.05, 0.08),
-    "google/gemini-2.0-flash-001": (0.10, 0.40),
-    "google/gemini-2.5-flash-lite": (0.10, 0.40),
+    "qwen/qwen3.8-flash": (0.15, 0.47),
+    "google/gemini-3.5-flash-lite": (0.34, 1.50),
+    "google/gemini-3.8-flash": (0.30, 2.50),
 }
-DEFAULT_PRICING_PER_1M = (0.10, 0.30)
+DEFAULT_PRICING_PER_1M = (0.15, 0.60)
 
 
 @dataclass(frozen=True)
@@ -140,18 +139,25 @@ def call_openrouter(question: str, catalog: Catalog, settings: Settings) -> LLMR
         "model": settings.model,
         "messages": build_messages(question, catalog),
         "temperature": 0.0,
-        "max_tokens": 90,
+        "max_tokens": 160,
         "response_format": build_response_schema(catalog),
     }
+    # Hibrit düşünme (thinking) modellerinde hızlı System-1 seçimi için ek akıl yürütme tokenlarını kapat
+    if settings.model.startswith("qwen/qwen3") or settings.model.startswith("qwen/qwen4"):
+        base_payload["reasoning"] = {"enabled": False}
+
     timeout_s = max(0.15, settings.timeout_ms / 1000.0)
     t0 = time.perf_counter()
     try:
         raw_body = _post_openrouter(base_payload, settings.api_key, timeout_s)
     except urllib.error.HTTPError as exc:
-        # Sağlayıcı strict json_schema desteklemiyorsa kalan sürede json_object ile tek yedek deneme
+        # Sağlayıcı strict json_schema veya reasoning alanını desteklemiyorsa kalan sürede sade json_object dene
         elapsed = time.perf_counter() - t0
-        if exc.code == 400 and (timeout_s - elapsed) > 0.25:
-            fallback_payload = dict(base_payload, response_format={"type": "json_object"})
+        if exc.code in (400, 404) and (timeout_s - elapsed) > 0.25:
+            fallback_payload = {
+                k: v for k, v in base_payload.items() if k != "reasoning"
+            }
+            fallback_payload["response_format"] = {"type": "json_object"}
             try:
                 raw_body = _post_openrouter(fallback_payload, settings.api_key, timeout_s - elapsed)
             except (TimeoutError, socket.timeout):

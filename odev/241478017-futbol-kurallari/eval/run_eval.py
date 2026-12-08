@@ -281,7 +281,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Futbol Kuralları altın set eval koşucusu")
     parser.add_argument("--keyword-only", action="store_true", help="Yalnızca anahtar kelime modunu koştur")
     parser.add_argument("--compare-models", action="store_true", help="İkinci bir LLM modelini de kıyas tablosuna ekle")
-    parser.add_argument("--model-b", default=os.environ.get("OPENROUTER_MODEL_B", "meta-llama/llama-3.1-8b-instruct"))
+    parser.add_argument("--model-b", default=os.environ.get("OPENROUTER_MODEL_B", "google/gemini-3.5-flash-lite"))
     parser.add_argument("--no-write", action="store_true", help="eval_report.md dosyasını yazma")
     args = parser.parse_args(argv)
 

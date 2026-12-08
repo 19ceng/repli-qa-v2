@@ -136,8 +136,8 @@ flowchart TD
 | Değişken | Varsayılan | Anlam |
 |---|---|---|
 | `OPENROUTER_API_KEY` | — | Yoksa Aşama 2 atlanır (`llm_status=no_key`). |
-| `OPENROUTER_MODEL` | `qwen/qwen-2.5-7b-instruct` | Seçici model (varsayım: slug teslim günü doğrulanır). |
-| `TIMEOUT_MS` | `2000` | LLM zaman aşımı. |
+| `OPENROUTER_MODEL` | `qwen/qwen3.8-flash` | Seçici model (OpenRouter aktif model listesiyle doğrulandı). |
+| `TIMEOUT_MS` | `2400` | LLM zaman aşımı. |
 | `LLM_MIN_CONFIDENCE` | `0.5` | LLM seçiminin kabulü için alt sınır. |
 | `KEYWORD_FAST_THRESHOLD` | `0.6` | LLM'siz doğrudan karar eşiği. |
 | `KEYWORD_MIN` | `0.3` | LLM başarısızken anahtar kelime adayına güvenme eşiği. |

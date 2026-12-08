@@ -58,7 +58,7 @@ python -m unittest discover -s tests -v
 python eval/run_eval.py
 
 # Bonus (+10): Anahtar kelime vs. JEV System One + ikinci LLM modelini yan yana kıyaslama
-python eval/run_eval.py --compare-models --model-b google/gemini-2.0-flash-001
+python eval/run_eval.py --compare-models --model-b google/gemini-3.5-flash-lite
 ```
 
 ---
@@ -68,8 +68,8 @@ python eval/run_eval.py --compare-models --model-b google/gemini-2.0-flash-001
 Bu klasör bağımsız bir Vercel projesi olarak doğrudan yayınlanmaya hazırdır (`vercel.json`, `index.html`, `web/*`, `catalog.json` ve Python serverless fonksiyonları `api/route.py` + `api/health.py`):
 
 1. Vercel'de `repli-qa-v2` fork'unuzu içe aktarın ve **Root Directory** olarak `odev/241478017-futbol-kurallari` seçin.
-2. **Environment Variables** bölümüne `OPENROUTER_API_KEY` (ve isteğe bağlı `OPENROUTER_MODEL=qwen/qwen-2.5-7b-instruct`) ekleyin.
-3. Deploy sonrası gizli pencerede linki açıp üst rozette **`JEV System One · qwen/qwen-2.5-7b-instruct`** yazdığını ve seçilen klibin `start_s` saniyesinden başladığını doğrulayın.
+2. **Environment Variables** bölümüne `OPENROUTER_API_KEY` (ve isteğe bağlı `OPENROUTER_MODEL=qwen/qwen3.8-flash`) ekleyin.
+3. Deploy sonrası gizli pencerede linki açıp üst rozette **`JEV System One · qwen/qwen3.8-flash`** yazdığını ve seçilen klibin `start_s` saniyesinden başladığını doğrulayın.
 
 ---
 
@@ -118,4 +118,5 @@ odev/241478017-futbol-kurallari/
 1. **Ajanı hangi adımlarda kullandım?** Antigravity kodlama ajanını `SPEC.md` şemasının kurgulanmasında, TDD test iskeleti ve JEV System One karar motorunun (`src/`) yazımında, YouTube resmi transkript panelinden zaman damgalarının okunmasında, `api/route.py` Vercel fonksiyonunda ve `eval/run_eval.py` maliyet raporlayıcısında kullandım.
 2. **Pre-commit kancasında yakalanan `git diff --cached` hatası:** Ajanın yazdığı ilk `tools/hooks/pre-commit` betiği, geçici test klasörüne `cd` yaptıktan sonra `git diff --cached` çalıştırmaya kalktığı için `git commit` esnasında `error: unknown option 'cached'` hatası üretti; staged dosya kontrolü `cd` öncesine alınarak düzeltildi.
 3. **TDD 3. adımda kırılan eski regresyon testi (`test_unknown_clip_id_from_llm_triggers_fallback`):** Ajan Aşama 1 etiket skorlamasını motora bağladığında tüm testlerin geçeceğini varsaydı; ancak `python -m unittest discover -s tests -v` komutu çalıştırıldığında, sahte LLM katalog dışı `HAYALI_KLIP_999` döndürdüğünde motorun yedek klip yerine düşük güvenli `PENALTI_TEST` adayını seçtiği yakalandı (`AssertionError: 'PENALTI_TEST' != 'FB_TEST'`). Test kolaylaştırılmadı; Kural 4 gereği `src/engine.py` düzeltilerek LLM hatalarında doğrudan yedek klibe düşülmesi sağlandı.
-4. **Birim testleri `11/11 OK` iken altın eval'in `%55.3` çıkması (`python eval/run_eval.py`):** Tüm birim testler yeşil olmasına rağmen `python eval/run_eval.py` çalıştırıldığında, ilk etiket eşleştiricinin sabit kelime sırası ve dar önek kuralı yüzünden Türkçe ek çekimlerinde (`"kolu ... ofsayt"`, `"kalecinin"`, `"saniyeden"`) `%55.3` doğrulukta kaldığı görüldü. `golden_eval.json` sorularına dokunulmadan `src/rules.py` içinde serbest kelime sırası ve Türkçe gövde/ek eşleşmesi yazılarak yalnızca anahtar kelime doğruluğu `%81.6` (31/38) seviyesine çıkarıldı; kalan 7 anlamsal hata `eval_report.md` içinde dürüstçe raporlandı.
+4. **Birim testleri `11/11 OK` iken altın eval'in `%55.3` çıkması (`python eval/run_eval.py`):** Tüm birim testler yeşil olmasına rağmen `python eval/run_eval.py` çalıştırıldığında, ilk etiket eşleştiricinin sabit kelime sırası ve dar önek kuralı yüzünden Türkçe ek çekimlerinde (`"kolu ... ofsayt"`, `"kalecinin"`, `"saniyeden"`) `%55.3` doğrulukta kaldığı görüldü. `golden_eval.json` sorularına dokunulmadan `src/rules.py` içinde serbest kelime sırası ve Türkçe gövde/ek eşleşmesi yazılarak yalnızca anahtar kelime doğruluğu `%81.6` (31/38) seviyesine çıkarıldı.
+5. **Emekli edilmiş OpenRouter model slug'ları ve düşünme (thinking) bütçesi hatası:** Ajan eğitim verisinden kalma eski `qwen/qwen-2.5-7b-instruct` ve `google/gemini-2.0-flash-001` model adlarını varsayılan yazmıştı; canlı `python eval/run_eval.py --compare-models` koşusunda `cost=$0.000000` ve `http_error (HTTP 404)` dönmesinden yakalandı. OpenRouter `/api/v1/models` listesi sorgulanarak aktif `qwen/qwen3.8-flash` (`reasoning.enabled=false`) ve `google/gemini-3.5-flash-lite` modellerine geçildi.
