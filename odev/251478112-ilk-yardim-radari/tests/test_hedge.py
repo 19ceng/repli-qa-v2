@@ -5,7 +5,6 @@ import pytest
 from src.catalog import load_catalog
 from src.llm import LLMError
 
-pytestmark = pytest.mark.xfail(strict=True, reason="TDD-red: yedekli istek (Gemini -> OpenRouter) henüz yok")
 CAT = load_catalog()
 
 
