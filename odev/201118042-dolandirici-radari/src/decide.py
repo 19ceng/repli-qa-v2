@@ -65,6 +65,11 @@ def _ask_llm(query, catalog, llm, started):
         return _fallback(catalog, "llm_yok", started)
     try:
         answer = llm(query, llm_choices(catalog))
+    except TimeoutError:
+        return _fallback(catalog, "llm_zaman_asimi", started)
+    except OSError as exc:  # ağ hatası; "timed out" mesajı da zaman aşımıdır
+        reason = "llm_zaman_asimi" if "timed out" in str(exc).lower() else "llm_hata"
+        return _fallback(catalog, reason, started)
     except Exception:  # API hatası, bozuk JSON vb.: sistem çökmez
         return _fallback(catalog, "llm_hata", started)
     if not isinstance(answer, dict):

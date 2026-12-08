@@ -110,7 +110,6 @@ class PreLayerTests(unittest.TestCase):
 
 
 class TimeoutTests(unittest.TestCase):
-    @unittest.expectedFailure  # TDD kırmızı: zaman aşımı ayrı ele alınmıyor
     def test_llm_timeout_falls_back(self):
         from src.decide import decide
         for err in [TimeoutError("2.5 sn"), OSError("timed out")]:
