@@ -48,5 +48,5 @@ def test_no_key_means_rules_only(env):
 def test_hedge_delay_is_configurable_and_short_by_default(env):
     from src.app import make_llm
     both = "GEMINI_API_KEY=a\nOPENROUTER_API_KEY=b\n"
-    assert make_llm(env(both)).hedge_after_s == pytest.approx(0.6)   # Gemini 0.6 s + Qwen ~1.6 s < 2.5 s budget
+    assert make_llm(env(both)).hedge_after_s == pytest.approx(0.2)   # eval: 0.6 s -> %84.8 / p95 2.51 s, 0.2 s -> %93.9 / p95 2.05 s
     assert make_llm(env(both + "HEDGE_AFTER_MS=300\n")).hedge_after_s == pytest.approx(0.3)

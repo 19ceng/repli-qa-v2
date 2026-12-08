@@ -1,6 +1,6 @@
 """One-command eval: golden set (and holdout if present) -> eval_report.md + eval_results.json.
 
-    python eval.py               # keyword-only router + every model in .env (OPENROUTER_MODEL, OPENROUTER_MODEL_B)
+    python eval.py               # keyword-only + OpenRouter + free Gemini + the live hedged setup (keys from .env)
     python eval.py --no-llm      # keyword-only router (System One without the LLM)
     python eval.py --model qwen/qwen3.7-flash --model google/gemini-3.5-flash-lite
 """
@@ -16,6 +16,8 @@ from pathlib import Path
 
 from src.catalog import FALLBACK_ID, ROOT, load_catalog
 from src.config import get_settings
+from src.app import make_llm
+from src.gemini import GeminiClient
 from src.llm import OpenRouterClient
 from src.router import Router
 
@@ -174,10 +176,18 @@ def main(argv=None) -> int:
     catalog = load_catalog()
     plan = [("yalnız-keyword", None)]
     if not args.no_llm:
-        if s.api_key:
-            plan += [(m, OpenRouterClient(s.api_key, m, s.timeout_ms / 1000)) for m in (args.model or [s.model, s.model_b]) if m]
+        t = s.timeout_ms / 1000
+        if args.model:
+            plan += [(m, OpenRouterClient(s.api_key, m, t)) for m in args.model]
         else:
-            print("Uyarı: OPENROUTER_API_KEY yok; yalnızca anahtar kelime yönlendiricisi koşuluyor.")
+            if s.api_key:
+                plan.append((f"openrouter · {s.model}", OpenRouterClient(s.api_key, s.model, t)))
+            if s.gemini_api_key:
+                plan.append((f"gemini (ücretsiz) · {s.gemini_model.split(',')[0]}", GeminiClient(s.gemini_api_key, s.gemini_model, t)))
+            if s.api_key and s.gemini_api_key:
+                plan.append(("canlı: gemini → openrouter", make_llm(s)))
+        if len(plan) == 1:
+            print("Uyarı: LLM anahtarı yok; yalnızca anahtar kelime yönlendiricisi koşuluyor.")
     golden = json.loads(GOLDEN.read_text(encoding="utf-8"))
     holdout = json.loads(HOLDOUT.read_text(encoding="utf-8")) if HOLDOUT.exists() else []
     runs, holdout_runs = [], []

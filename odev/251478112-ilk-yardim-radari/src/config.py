@@ -22,7 +22,7 @@ class Settings:
     gemini_api_key: str | None = None
     gemini_model: str = "gemini-flash-lite-latest,gemini-3.1-flash-lite"
     llm_provider: str = ""  # "gemini" | "openrouter" | "" (= gemini if its key exists, else openrouter)
-    hedge_after_ms: int = 600  # ask the backup if Gemini has not answered by then
+    hedge_after_ms: int = 200  # ask the backup if Gemini has not answered by then (measured, see eval_report)
 
 
 def load_env(path: Path) -> dict[str, str]:
@@ -57,5 +57,5 @@ def get_settings(env_path: Path = ENV_PATH) -> Settings:
         gemini_api_key=get("GEMINI_API_KEY") or None,
         gemini_model=get("GEMINI_MODEL", "gemini-flash-lite-latest,gemini-3.1-flash-lite") or "gemini-flash-lite-latest,gemini-3.1-flash-lite",
         llm_provider=get("LLM_PROVIDER").lower(),
-        hedge_after_ms=int(get("HEDGE_AFTER_MS", "600") or 600),
+        hedge_after_ms=int(get("HEDGE_AFTER_MS", "200") or 200),
     )
