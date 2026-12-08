@@ -19,6 +19,8 @@ window.onYouTubeIframeAPIReady = () => {
     },
   });
 };
+// iframe_api app.js'ten önce yüklendiyse (önbellek) geri çağrı kaçmış olur: elle başlat
+if (window.YT && window.YT.Player && window.YT.loaded) window.onYouTubeIframeAPIReady();
 
 function play(clip) {
   if (!playerReady) { pending = clip; return; }
@@ -121,11 +123,14 @@ async function react(d, clip) {
   if (d.layer === "guard" && /Talimat|üretme/.test(d.reason)) s = "guard";
   else if (d.fallback) s = "offtopic";
   scene.dataset.tool = TOOL[clip.category] || "toolbox";
+  if (!d.fallback) scene.dataset.cat = clip.category;  // sahne de soruya göre: kalorifer, pano, duvar...
   setState(s);
   $("scene-title").textContent = REACT[s][0];
   $("scene-sub").textContent = REACT[s][1];
-  await wait(s === "ok" ? 1300 : 2200);
+  // Animasyon bitmeden video açılmasın: tepki tam oynar, sonra kısa bir nefes
+  await wait(s === "ok" ? 2600 : 3400);
   setState(null);
+  await wait(250);
 }
 
 // Boşta kalma: çay molası -> saate bakıp acele işareti -> uyuyakalma. Yazmaya başlayınca irkilir.
@@ -133,13 +138,25 @@ const IDLE = [[25000, "tea", "Çay molası", "Derdin yoksa usta çayını içiyo
               [50000, "watch", "Usta saatine bakıyor", "Hadi, ne bozuldu?"],
               [80000, "sleep", "Usta uyuyakaldı", "Yazmaya başlarsan uyanır."]];
 let idleTimers = [];
+const SLEEP_MS = 20000;  // uyuyakaldıktan 20 sn sonra kendiliğinden irkilip uyanır, döngü baştan
 function armIdle() {
   idleTimers.forEach(clearTimeout);
   idleTimers = IDLE.map(([ms, st, t, sub]) => setTimeout(() => {
     if (scene.hidden || scene.classList.contains("busy")) return;
     setState(st); $("scene-title").textContent = t; $("scene-sub").textContent = sub;
   }, ms));
+  idleTimers.push(setTimeout(() => { if (scene.dataset.state === "sleep") wake(); }, IDLE[2][0] + SLEEP_MS));
 }
+
+// Boşta iş döngüsü: her 12 sn'lik turda usta başka bir işe geçer (lavabo -> kalorifer -> pano -> duvar)
+const CATS = ["tesisat", "isitma", "elektrik", "duvar"];
+let catIdx = 0;
+setInterval(() => {
+  if (scene.hidden || scene.dataset.state || scene.classList.contains("busy")) return;
+  catIdx = (catIdx + 1) % CATS.length;
+  scene.dataset.cat = CATS[catIdx];
+  scene.dataset.tool = TOOL[CATS[catIdx]];
+}, 12000);
 function wake() {
   const st = scene.dataset.state;
   if (st === "tea" || st === "watch" || st === "sleep") {

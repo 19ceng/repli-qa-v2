@@ -158,3 +158,16 @@ a { color: var(--hat); }
 .scene[data-state="ask"] .usta { transform: translateX(-18%); }
 @media (max-width: 700px) { .triage { position: static; width: auto; margin: 0 10px; } }
 .badge.layer[data-layer="triyaj"] { color: var(--hat); }
+
+/* iş sahnesi kategoriye göre: varsayılan tesisat; boşta döngüde sırayla değişir */
+.usta .prop { display: none; }
+.scene:not([data-cat]) .prop-tesisat, .scene[data-cat="tesisat"] .prop-tesisat, .scene[data-cat="isitma"] .prop-isitma,
+.scene[data-cat="elektrik"] .prop-elektrik, .scene[data-cat="duvar"] .prop-duvar { display: inline; }
+.scene[data-cat="kapi"] .prop-duvar, .scene[data-cat="beyaz-esya"] .prop-tesisat { display: inline; }
+.usta .heat { animation: steam 1.8s ease-in-out infinite; }
+.usta .bolt { animation: spark 1.2s infinite; }
+.usta .lever { animation: lever 2.4s steps(1) infinite; }
+@keyframes lever { 50% { transform: translateY(10px); } }
+.usta .dust { animation: drip 1.6s ease-in infinite; }
+.usta .prop-isitma .nut, .usta .prop-elektrik .nut, .usta .prop-duvar .nut { animation: none; }
+.usta .prop-isitma .nut { animation: spin 2.4s ease-in-out infinite alternate; }
