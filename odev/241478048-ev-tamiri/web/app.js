@@ -43,6 +43,7 @@ function backToUsta(title = "Usta Somun hazır", sub = "Başka bir derdin varsa 
   scene.classList.remove("busy");
   delete scene.dataset.state;
   $("triage").hidden = true;
+  $("danger").hidden = true;
   if (typeof armIdle === "function") armIdle();
   $("scene-title").textContent = title;
   $("scene-sub").textContent = sub;
@@ -70,8 +71,21 @@ async function ask(text) {
   show(q, res.decision, res.clip, res.alternatives || [], rtt);
   scene.classList.remove("busy");
   if (res.triage) { startTriage(res.triage, res.clip); return; }  // belirsiz: önce geri dönüş
+  if (res.decision.layer === "guard" && /^Tehlikeli/.test(res.decision.reason)) { showDanger(q); return; }
   await react(res.decision, res.clip);
   play(res.clip);
+}
+
+// --- Tehlike (gaz/yanık/çarpılma): video açılmaz, önceden yazılmış acil durum adımları gösterilir
+function showDanger(q) {
+  const gas = /gaz|tup|tüp|koku/i.test(q);
+  $("danger-gas").hidden = !gas;
+  $("danger-elec").hidden = gas;
+  setState("offtopic");
+  $("scene-title").textContent = "Dur, kendin uğraşma!";
+  $("scene-sub").textContent = gas ? "Gaz kokusu acil durumdur." : "Yanık, duman, çarpılma acil durumdur.";
+  $("danger").hidden = false;
+  $("danger-ok").onclick = () => backToUsta();
 }
 
 // --- Triyaj: katalogdaki SABİT soru ağacı (oda -> belirti -> klip). LLM yok, metin üretilmez.
