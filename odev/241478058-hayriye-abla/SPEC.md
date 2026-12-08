@@ -100,6 +100,17 @@ kısıtlanır.
 **Güvenli fallback:** API hatası, zaman aşımı (2500 ms), bozuk JSON ya da katalog dışı
 `clip_id` → `FALLBACK` (`layer: fallback`). Sistem çökmez.
 
+> **Uygulama notu (8 Aralık 2026, kod yazıldıktan sonra ölçüme dayanarak):**
+> `tools/gemini_hiz.py` ile 5 istek ayarı × 4 soru ölçüldü. 3.5 Flash-Lite ortalama 6–8 sn
+> sürdü ve bir kez 503 "model yoğun" döndü. 3.1 Flash-Lite + `reasoning_effort: none`
+> ortalama 2559 ms, en kötü 3886 ms ile en hızlısıydı. Bu yüzden model **3.1 Flash-Lite**,
+> zaman aşımı önce 4000 ms yapıldı (2500 ms'de isteklerin yaklaşık yarısı kesiliyordu).
+> Aynı gün yerel arayüz denemesinde 4421 ms süren bir istek kesilip FALLBACK oynayınca
+> zaman aşımı **7000 ms**'ye çıkarıldı. Gerekçe: derste "anlayamadım" klibi, 1–2 sn fazla
+> beklemekten daha kötü bir deneyim; bekleme sırasında Hayriye'nin bekleme döngüsü oynuyor.
+> 503'te sıradaki anahtara geçilir. **§6'daki eşikler değiştirilmedi**: p95 < 2500 ms eşiği
+> tutmazsa `eval_report.md`'de "tutmadı" olarak raporlanır.
+
 ## 6. Kod öncesi kabul eşikleri
 
 | Metrik (altın set, hibrit yönlendirici) | Eşik |
@@ -113,7 +124,8 @@ kısıtlanır.
 | Sorgu başına ortalama maliyet | **≤ 0,01 $** (hedef ≤ 0,001 $) |
 
 Maliyet hesabı (liste fiyatı; ücretsiz katmanda gerçek fatura 0 $):
-Gemini 3.5 Flash-Lite girdi 0,30 $/1M token, çıktı 2,50 $/1M token.
+Gemini 3.5 Flash-Lite girdi 0,30 $/1M token, çıktı 2,50 $/1M token;
+Gemini 3.1 Flash-Lite girdi 0,25 $/1M token, çıktı 1,50 $/1M token.
 
 ## 7. Test planı
 

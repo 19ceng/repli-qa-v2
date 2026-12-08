@@ -43,7 +43,8 @@ class Istem(unittest.TestCase):
 class GeminiCagrisi(unittest.TestCase):
     def setUp(self):
         p = mock.patch.dict(os.environ, {"GEMINI_API_KEY": "test-anahtari",
-                                         "GEMINI_API_KEY_2": "", "GEMINI_API_KEY_3": ""})
+                                         "GEMINI_API_KEY_2": "", "GEMINI_API_KEY_3": "",
+                                         "ROUTER_MODEL": secici.VARSAYILAN_MODEL})
         p.start()
         self.addCleanup(p.stop)
 
@@ -58,7 +59,8 @@ class GeminiCagrisi(unittest.TestCase):
         self.assertEqual(r["clip_id"], "ISINMA")
         self.assertEqual(r["layer"], "llm")
         self.assertEqual(r["usage"]["input_tokens"], 1000)
-        beklenen = (1000 * 0.30 + 15 * 2.50) / 1_000_000
+        girdi_f, cikti_f = secici.FIYAT[secici.model_adi()]
+        beklenen = (1000 * girdi_f + 15 * cikti_f) / 1_000_000
         self.assertAlmostEqual(r["usage"]["cost_usd"], beklenen)
         self.assertLessEqual(r["usage"]["cost_usd"], 0.01)  # SPEC eşiği
 
@@ -81,6 +83,14 @@ class GeminiCagrisi(unittest.TestCase):
             r = secici.sec("gece gözümü bir türlü kapatamıyorum")
         self.assertEqual(r["clip_id"], "UYKU")
         self.assertEqual(m.call_count, 2)
+
+    def test_model_yogunsa_503_sonraki_anahtar(self):
+        os.environ["GEMINI_API_KEY_2"] = "ikinci-anahtar"
+        yogun = urllib.error.HTTPError(secici.GEMINI_URL, 503, "high demand", {}, None)
+        with mock.patch("urllib.request.urlopen",
+                        side_effect=[yogun, sahte_yanit({"clip_id": "UYKU", "reason": "uyku"})]):
+            r = secici.sec("gece gözümü bir türlü kapatamıyorum")
+        self.assertEqual(r["clip_id"], "UYKU")
 
     def test_yer_tutucu_anahtar_gercek_sayilmaz(self):
         with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "your_gemini_key_here"}):
