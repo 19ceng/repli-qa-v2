@@ -106,3 +106,36 @@ class RetryTests(unittest.TestCase):
         from src.llm import DEFAULT_MODEL, PRICE_PER_M
         self.assertEqual(DEFAULT_MODEL, "gemini-3.5-flash-lite")
         self.assertEqual(PRICE_PER_M[DEFAULT_MODEL], (0.30, 2.50))
+
+
+class BackupModelTests(unittest.TestCase):
+    """Ana model 503/429 verirse yeniden deneme AYNI modele değil, ayrı kapasitesi olan yedek modele gider."""
+
+    def _http_error(self, code):
+        import io
+        import urllib.error
+        return urllib.error.HTTPError("u", code, "busy", {}, io.BytesIO(b"{}"))
+
+    @unittest.expectedFailure
+    def test_503_switches_to_backup_model_and_prices_it(self):
+        urls = []
+
+        def post(url, body, headers, timeout):
+            urls.append(url)
+            if len(urls) == 1:
+                raise self._http_error(503)
+            return fake_payload(tin=1000, tout=20)
+
+        llm = make_gemini(api_key="k", model="gemini-3.5-flash-lite",
+                          backup_model="gemini-3.1-flash-lite", timeout=7, post=post)
+        ans = llm("x", llm_choices(CATALOG))
+        self.assertIn("gemini-3.5-flash-lite:generateContent", urls[0])
+        self.assertIn("gemini-3.1-flash-lite:generateContent", urls[1])
+        self.assertAlmostEqual(ans["cost_usd"], (1000 * 0.25 + 20 * 1.5) / 1e6)  # yedeğin fiyatı
+
+    @unittest.expectedFailure
+    def test_default_backup_model(self):
+        from src.llm import DEFAULT_BACKUP_MODEL
+        self.assertEqual(DEFAULT_BACKUP_MODEL, "gemini-3.1-flash-lite")
+        llm = make_gemini(api_key="k", post=lambda *a: fake_payload())
+        self.assertEqual(llm.backup_model, "gemini-3.1-flash-lite")
