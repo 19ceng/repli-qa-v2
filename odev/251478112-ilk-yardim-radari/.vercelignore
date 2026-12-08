@@ -1,0 +1,8 @@
+tests/
+tools/
+docs/
+demo/
+eval.py
+eval_results.json
+.githooks/
+.env
