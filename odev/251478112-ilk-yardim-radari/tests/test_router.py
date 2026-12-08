@@ -8,7 +8,6 @@ CAT = small_catalog()
 VAGUE = "dedem birden fenalaştı ne yapmalıyım"  # no tag matches -> goes to the LLM selector
 
 
-@pytest.mark.xfail(strict=True, reason="TDD-red: katalog dışı clip_id koruması henüz yok")
 def test_llm_unknown_clip_id_falls_back():
     llm = FakeLLM({"clip_id": "UYDURMA_KLIP_99", "confidence": 0.99, "reason": "uydurdum"})
     got = Router(CAT, llm).route(VAGUE)
