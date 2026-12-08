@@ -5,7 +5,6 @@ from tests.helpers import CATALOG, FALLBACK, FakeLLM
 
 
 class EmptyInputTests(unittest.TestCase):
-    @unittest.expectedFailure  # TDD kırmızı: src/decide.py henüz yok
     def test_empty_input_falls_back_without_calling_llm(self):
         from src.decide import decide
         llm = FakeLLM({"clip_id": "KARGO_SMS_LINK", "confidence": 0.9, "reason": "x"})
