@@ -22,11 +22,22 @@ async function readJson(request) {
 }
 
 /** POST /api/route */
-export function createRouteHandler({ catalog, llm }) {
+export function createRouteHandler({ catalog, llm, log = console.error }) {
+  // The router turns a model error into the fallback clip; the function log keeps the reason.
+  const logged =
+    llm &&
+    (async (input) => {
+      try {
+        return await llm(input);
+      } catch (err) {
+        log(`[model] ${err?.name ?? 'Error'}: ${err?.message ?? err}`);
+        throw err;
+      }
+    });
   return async (request) => {
     if (request.method !== 'POST') return json(405, { error: 'POST only' }, { allow: 'POST' });
     try {
-      return json(200, await handleRoute(await readJson(request), { catalog, llm }));
+      return json(200, await handleRoute(await readJson(request), { catalog, llm: logged }));
     } catch (err) {
       if (err instanceof RangeError) return json(413, { error: 'body too large' });
       return json(500, { error: 'internal error' });
