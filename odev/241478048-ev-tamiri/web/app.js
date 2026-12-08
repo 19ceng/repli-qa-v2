@@ -74,6 +74,11 @@ async function ask(text) {
   const dk = res.decision.layer === "guard" && /^Tehlikeli durum \((\w+)\)/.exec(res.decision.reason);
   if (dk) { showDanger(dk[1]); return; }
   await react(res.decision, res.clip);
+  // Saldırı / içerik ürettirme denemesi: reddet, video açma
+  if (res.decision.layer === "guard" && /Talimat|üretme/.test(res.decision.reason)) {
+    backToUsta("Olmaz öyle şey 💢", "Talimat değiştirme ya da içerik ürettirme yok. Evdeki arızayı yaz, sana doğru videoyu açayım.");
+    return;
+  }
   play(res.clip);
 }
 
