@@ -9,7 +9,7 @@ E07	P-W42tk-fWc	345	392	normal		Topraklama ne işe yarıyor?	Topraklama kaçak a
 E08	jcY4QN7awEc	483	527	normal		Trafoya doğru akım verirsem ne olur?	Transformatör neden doğru akımla çalışmaz	trafo,transformatör,doğru akım,dc	altyazi
 E09	wGFnooeA6Iw	16	59	normal		Sigorta neden atar?	Sigortanın atması ağır çekimde	sigorta,şalter,aşırı akım,devre kesici	altyazi
 E10	ILBjnZq0n8s	147	191	normal		Kaçak akım rölesi beni nasıl korur?	Kaçak akım rölesi giden ve dönen akımı karşılaştırır	kaçak akım rölesi,rcd,gfci,çarpılma koruması	altyazi
-E11	Qi0ynSQw-wc	69	124	normal		Prize iki teli birden sokarsam ne olur?	Faz teli toprağa değince ne olur	faz,nötr,toprak,kısa devre,priz teli	altyazi
+E11	Qi0ynSQw-wc	69	124	normal		Faz teli toprağa değerse ne olur?	Faz teli toprağa değince ne olur	faz,nötr,toprak,kısa devre,priz teli	altyazi
 E12	keuRJgOMfK4	165	210	normal		Arabanın aküsünü ters bağlarsam ne olur?	Ters bağlanan akünün verdiği hasar	akü,ters bağlama,araba,kutup	goruntu
 E13	pRqRduAqNKM	193	238	normal		İnce bir tele çok büyük akım verirsem ne olur?	İnce tel büyük akımla buharlaşıyor	ince tel,büyük akım,buharlaşma,erime	goruntu
 E14	vwIdZjjd8fo	65	108	normal		Mıknatısı bobinin içinde hareket ettirirsem ne olur?	Hareket eden mıknatıs bobinde akım doğurur	mıknatıs,bobin,indüksiyon,faraday yasası	altyazi
