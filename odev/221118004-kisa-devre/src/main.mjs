@@ -31,7 +31,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   loadEnv();
   const catalog = JSON.parse(readFileSync(new URL('catalog.json', root), 'utf8'));
   const llm = llmFromEnv(process.env);
-  const server = createAppServer({ catalog, llm });
+  const server = createAppServer({ catalog, llm, publicDir: fileURLToPath(new URL('public/', root)) });
   const host = process.env.HOST || '127.0.0.1';
   server.listen(Number(process.env.PORT ?? 3000), host, () => {
     const { port } = server.address();

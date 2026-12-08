@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kısa Devre: bunu yaparsam ne olur?</title>
+  <meta name="description" content="Elektrikle ilgili 'yaparsam ne olur' sorularına gerçek deney videolarının 10–60 saniyelik kesitiyle cevap.">
+  <link rel="preload" href="/fonts/inter-latin-ext-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#soru">Soruya geç</a>
+  <header class="masthead">
+    <p class="kicker">Elektrik deneyleri</p>
+    <h1>Kısa Devre</h1>
+    <p class="lede">Bir şeyi yaparsan ne olacağını sor. Cevap yazılmaz; o deneyi gerçekten yapan bir videonun ilgili saniyeleri oynatılır.</p>
+  </header>
+
+  <main>
+    <form id="ask" class="ask" novalidate>
+      <label for="soru">Ne yaparsan ne olacağını merak ediyorsun?</label>
+      <div class="ask-row">
+        <input id="soru" name="soru" type="text" autocomplete="off" maxlength="300"
+               placeholder="Örneğin: LED'i dirençsiz bağlarsam ne olur?" aria-describedby="soru-ipucu soru-hata">
+        <button id="gonder" type="submit">Klibi bul</button>
+      </div>
+      <p id="soru-ipucu" class="hint">En fazla 300 karakter. Tehlikeli sorularda önce uyarı, ardından güvenlik klibi oynar.</p>
+      <p id="soru-hata" class="field-error" hidden></p>
+    </form>
+
+    <section class="examples" aria-labelledby="ornek-baslik">
+      <h2 id="ornek-baslik">Ya da birini dene</h2>
+      <ul id="ornekler" class="example-list"></ul>
+    </section>
+
+    <section id="sonuc" class="result" aria-live="polite" aria-busy="false">
+      <div id="bekleme" class="waiting" hidden>
+        <div class="wire" aria-hidden="true"><span class="spark"></span></div>
+        <p>Katalogda uygun klip aranıyor…</p>
+      </div>
+
+      <div id="hata" class="error" hidden>
+        <p id="hata-metin"></p>
+        <button id="tekrar" type="button" class="secondary">Tekrar dene</button>
+      </div>
+
+      <article id="klip" class="clip" hidden>
+        <p id="uyari-bandi" class="warning-band" hidden>Önce uyarı. Bu klipten sonra güvenlik klibi oynar.</p>
+        <p id="yedek-bandi" class="fallback-band" hidden>Bu soruya uyan bir deney bulamadım. Elektriğin temelinden başlayan bir klip açıldı.</p>
+        <h2 id="klip-baslik" tabindex="-1"></h2>
+        <div class="frame">
+          <iframe id="oynatici" title="Seçilen deney videosu" allow="autoplay; encrypted-media; picture-in-picture"
+                  allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+        <p class="source">
+          <span id="klip-aralik" class="range"></span>
+          <a id="kaynak" target="_blank" rel="noopener noreferrer"></a>
+        </p>
+
+        <div id="sonraki" class="next" hidden>
+          <p>Sıradaki: <strong id="sonraki-baslik"></strong></p>
+          <button id="sonrakine-gec" type="button">Güvenlik klibine geç</button>
+        </div>
+
+        <details class="why">
+          <summary>Neden bu klip?</summary>
+          <dl class="facts">
+            <dt>Gerekçe</dt><dd id="gerekce"></dd>
+            <dt>Karar veren katman</dt><dd id="katman"></dd>
+            <dt>Güven</dt><dd id="guven" class="num"></dd>
+            <dt>Karar süresi</dt><dd id="sure" class="num"></dd>
+          </dl>
+          <h3>Klipte söylenen</h3>
+          <p id="transkript" class="transcript"></p>
+        </details>
+      </article>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <p>Videolar YouTube'dan gömülü oynatılır; indirilmez ve kopyalanmaz. Her klibin kaynağı altında bağlantılıdır.</p>
+  </footer>
+</body>
+</html>

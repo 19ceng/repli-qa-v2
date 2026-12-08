@@ -1,6 +1,7 @@
 // Shared test helpers: real HTTP servers on random ports, no mocks of our own code.
 import { createServer } from 'node:http';
 import { readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { createAppServer } from '../../src/server.mjs';
 
 export const catalog = JSON.parse(readFileSync(new URL('../../catalog.json', import.meta.url), 'utf8'));
@@ -19,7 +20,9 @@ async function listen(server) {
 }
 
 /** The app's own HTTP server with the given model function. */
-export const startApp = (llm) => listen(createAppServer({ catalog, llm }));
+export const publicDir = fileURLToPath(new URL('../../public/', import.meta.url));
+export const startApp = (llm, { withUi = false } = {}) =>
+  listen(createAppServer({ catalog, llm, publicDir: withUi ? publicDir : undefined }));
 
 /**
  * A stand-in for an OpenAI-compatible endpoint. `handler(req, body, res)` decides the reply;

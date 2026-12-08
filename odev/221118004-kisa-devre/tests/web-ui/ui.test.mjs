@@ -1,0 +1,136 @@
+// Web UI in a real headless browser against the real app server (YouTube requests are blocked).
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { launchBrowser } from '../helpers/browser.mjs';
+import { catalog, startApp } from '../helpers/http.mjs';
+
+const byId = new Map(catalog.clips.map((c) => [c.clip_id, c]));
+let app;
+let browser;
+let page;
+
+before(async () => {
+  app = await startApp(undefined, { withUi: true });
+  browser = await launchBrowser();
+  page = await browser.newPage();
+  await page.goto(`${app.base}/`);
+  await page.waitFor('!document.getElementById("gonder").disabled');
+});
+after(async () => {
+  await browser?.close();
+  await app?.close();
+});
+
+async function askVia(query) {
+  await page.eval(`(() => { const i = document.getElementById('soru'); i.value = ${JSON.stringify(query)}; document.getElementById('gonder').click(); })()`);
+  await page.waitFor('!document.getElementById("klip").hidden || !document.getElementById("hata").hidden');
+}
+const text = (id) => page.eval(`document.getElementById(${JSON.stringify(id)}).textContent`);
+const hidden = (id) => page.eval(`document.getElementById(${JSON.stringify(id)}).hidden`);
+const iframeSrc = () => page.eval('document.getElementById("oynatici").getAttribute("src")');
+
+test('başlangıç: örnek sorular, boş sonuç, konsolda hata yok', async () => {
+  assert.equal(await page.eval('document.querySelectorAll("#ornekler button").length'), 4);
+  assert.equal(await hidden('klip'), true);
+  assert.equal(await hidden('hata'), true);
+  assert.deepEqual(page.problems, []);
+});
+
+test('anahtar kelime sorusu: doğru klip, aralıkla gömülü, kaynak bağlantısı, katman ve süre', async () => {
+  await askVia('Kondansatörü ters bağlarsam ne olur?');
+  const clip = byId.get('E03');
+  assert.equal(await text('klip-baslik'), clip.title);
+  const src = new URL(await iframeSrc());
+  assert.equal(src.origin, 'https://www.youtube-nocookie.com');
+  assert.equal(src.pathname, `/embed/${clip.video_id}`);
+  assert.equal(src.searchParams.get('start'), String(clip.start_s));
+  assert.equal(src.searchParams.get('end'), String(clip.end_s));
+  assert.equal(await page.eval('document.getElementById("kaynak").href'), clip.source_url);
+  assert.match(await text('kaynak'), new RegExp(clip.channel));
+  assert.equal(await text('katman'), 'anahtar kelime kuralı');
+  assert.match(await text('sure'), /^\d+(,\d)? ms$/);
+  assert.equal(await text('transkript'), clip.transcript);
+  assert.equal(await hidden('uyari-bandi'), true);
+  assert.equal(await hidden('sonraki'), true);
+});
+
+test('tehlikeli soru: önce uyarı, video bitince güvenlik klibi', async () => {
+  await askVia('prize çatal sokarsam ne olur');
+  assert.equal(await text('klip-baslik'), byId.get('U01').title);
+  assert.equal(await hidden('uyari-bandi'), false);
+  assert.equal(await hidden('sonraki'), false);
+  assert.equal(await text('sonraki-baslik'), byId.get('G01').title);
+
+  // A message from another origin must not advance the player.
+  await page.eval(`window.dispatchEvent(new MessageEvent('message', { origin: 'https://kotu.example', data: '{"event":"onStateChange","info":0}' }))`);
+  assert.equal(await text('klip-baslik'), byId.get('U01').title);
+
+  await page.eval(`window.dispatchEvent(new MessageEvent('message', { origin: 'https://www.youtube-nocookie.com', data: '{"event":"onStateChange","info":0}' }))`);
+  await page.waitFor(`document.getElementById("klip-baslik").textContent === ${JSON.stringify(byId.get('G01').title)}`);
+  assert.equal(new URL(await iframeSrc()).pathname, `/embed/${byId.get('G01').video_id}`);
+  assert.equal(await hidden('sonraki'), true);
+  assert.equal(await hidden('uyari-bandi'), true);
+});
+
+test('güvenlik klibine düğmeyle de geçilir', async () => {
+  await askVia('Elektrik çarparsa vücuda ne olur?');
+  assert.equal(await text('klip-baslik'), byId.get('U02').title);
+  await page.eval('document.getElementById("sonrakine-gec").click()');
+  assert.equal(await text('klip-baslik'), byId.get('G01').title);
+});
+
+test('konu dışı soru: yedek klip ve açıklama bandı', async () => {
+  await askVia('pizza tarifi verir misin');
+  assert.equal(await text('klip-baslik'), byId.get(catalog.fallback_clip_id).title);
+  assert.equal(await hidden('yedek-bandi'), false);
+  assert.equal(await text('katman'), 'koruma süzgeci');
+});
+
+test('boş soru: istek atılmaz, alanın altında hata', async () => {
+  const before = await page.eval('performance.getEntriesByType("resource").filter(e => e.name.endsWith("/api/route")).length');
+  await page.eval(`(() => { document.getElementById('soru').value = '   '; document.getElementById('gonder').click(); })()`);
+  assert.equal(await hidden('soru-hata'), false);
+  assert.equal(await text('soru-hata'), 'Önce bir soru yaz.');
+  assert.equal(await page.eval('document.getElementById("soru").getAttribute("aria-invalid")'), 'true');
+  const afterCount = await page.eval('performance.getEntriesByType("resource").filter(e => e.name.endsWith("/api/route")).length');
+  assert.equal(afterCount, before);
+});
+
+test('bekleme döngüsü: istek sürerken görünür, düğme kilitli', async () => {
+  const paused = [];
+  await page.intercept('*/api/route', (p) => paused.push(p.requestId));
+  await page.eval(`(() => { document.getElementById('soru').value = 'Sigorta neden atar?'; document.getElementById('gonder').click(); })()`);
+  await page.waitFor('!document.getElementById("bekleme").hidden');
+  assert.equal(await page.eval('document.getElementById("sonuc").getAttribute("aria-busy")'), 'true');
+  assert.equal(await page.eval('document.getElementById("gonder").disabled'), true);
+  while (!paused.length) await new Promise((r) => setTimeout(r, 10));
+  await page.call('Fetch.continueRequest', { requestId: paused[0] });
+  await page.stopIntercept();
+  await page.waitFor('!document.getElementById("klip").hidden');
+  assert.equal(await text('klip-baslik'), byId.get('E09').title);
+  assert.equal(await hidden('bekleme'), true);
+  assert.equal(await page.eval('document.getElementById("gonder").disabled'), false);
+});
+
+test('ağ hatası: hata durumu ve "Tekrar dene" aynı soruyu yeniden sorar', async () => {
+  await page.intercept('*/api/route', (p) => page.call('Fetch.failRequest', { requestId: p.requestId, errorReason: 'InternetDisconnected' }));
+  await askVia('Uzatma kablosu neden ısınır?');
+  assert.equal(await hidden('hata'), false);
+  assert.match(await text('hata-metin'), /Bağlantı kurulamadı/);
+  await page.stopIntercept();
+  await page.eval('document.getElementById("tekrar").click()');
+  await page.waitFor('!document.getElementById("klip").hidden');
+  assert.equal(await text('klip-baslik'), byId.get('E23').title);
+});
+
+test('örnek soru düğmesi soruyu doldurur ve klibi açar', async () => {
+  await page.eval('document.querySelectorAll("#ornekler button")[1].click()');
+  await page.waitFor(`document.getElementById("klip-baslik").textContent === ${JSON.stringify(byId.get('E30').title)}`);
+  assert.equal(await page.eval('document.getElementById("soru").value'), 'Mikrodalgaya çatal koyarsam ne olur?');
+});
+
+test('sayfada CSP ihlali, eksik dosya ya da betik hatası oluşmadı', () => {
+  // The only expected failure is the request the network-error test cut on purpose.
+  const unexpected = page.problems.filter((p) => !/ERR_INTERNET_DISCONNECTED .*\/api\/route$/.test(p));
+  assert.deepEqual(unexpected, []);
+});
