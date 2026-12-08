@@ -35,3 +35,16 @@ def test_vague_question_returns_triage_not_generated_text(monkeypatch):
 def test_clear_question_has_no_triage(monkeypatch):
     monkeypatch.setattr(service, "client", lambda: None)
     assert service.handle("musluk damlatıyor")["triage"] is None
+
+
+class _BoomLLM:
+    def complete(self, *a, **k):
+        raise AssertionError("belirsiz soru LLM'e gitmemeli")
+
+
+def test_vague_question_is_deterministic_even_with_llm(monkeypatch):
+    monkeypatch.setattr(service, "client", lambda: _BoomLLM())
+    for q in ["Evde bir şeyler ters gidiyor", "evde bir sorun var", "bir şey bozuldu ne yapayım"]:
+        r = service.handle(q)
+        assert r["decision"]["layer"] == "guard", q
+        assert r["triage"] is not None, q
