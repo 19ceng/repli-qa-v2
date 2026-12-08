@@ -17,7 +17,6 @@ def test_llm_unknown_clip_id_falls_back():
     assert "katalog" in got["reason"].lower()
 
 
-@pytest.mark.xfail(strict=True, reason="TDD-red: deterministik ön katman (boş girdi) henüz yok")
 @pytest.mark.parametrize("q", ["", "   ", "\n\t", None, 123, "??!!", "a"])
 def test_empty_input_falls_back_without_llm(q):
     llm = FakeLLM({"clip_id": "YANIK", "confidence": 0.9, "reason": "x"})

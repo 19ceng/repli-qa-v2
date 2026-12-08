@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import time
 
+from src import guard
 from src.catalog import FALLBACK_ID, Clip
+from src.textnorm import normalize
 
 
 class Router:
@@ -19,6 +21,9 @@ class Router:
         return {**decision, "latency_ms": round((time.perf_counter() - t0) * 1000, 2)}
 
     def _decide(self, text: str) -> dict:
+        hit = guard.check(text, normalize(text))
+        if hit:
+            return self._make(FALLBACK_ID, 1.0, hit.reason, "guard")
         if self.llm is None:
             return self._fallback("LLM yapılandırılmadı")
         choice = self.llm.choose(text, self.catalog)
