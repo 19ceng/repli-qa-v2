@@ -6,6 +6,8 @@ katalogdaki id'lerin enum'udur. İsteme yalnızca soru ve clip_id + title + tags
 import json
 import os
 import time
+import sys
+import urllib.error
 import urllib.request
 
 DEFAULT_MODEL = "gemini-3.1-flash-lite"
@@ -70,8 +72,14 @@ def parse_response(payload, model):
 
 def http_post(url, body, headers, timeout):
     req = urllib.request.Request(url, data=json.dumps(body).encode("utf-8"), headers=headers)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        # Sunucu loguna yalnızca durum kodu ve hata mesajı yazılır (anahtar asla).
+        detail = exc.read().decode("utf-8", "replace")[:300]
+        print(f"[llm] HTTP {exc.code}: {detail}", file=sys.stderr)
+        raise
 
 
 def make_gemini(api_key=None, model=None, timeout=None, fallback_id="FALLBACK_GENEL_SUPHE", post=http_post):
