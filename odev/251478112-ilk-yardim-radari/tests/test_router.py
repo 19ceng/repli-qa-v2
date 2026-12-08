@@ -54,3 +54,12 @@ def test_no_generation_response_is_only_a_catalog_reference(query, llm_reply):
     assert isinstance(got["reason"], str) and 0 < len(got["reason"]) <= MAX_REASON_CHARS
     # 4) no URL or media of any kind in the decision object
     assert "http" not in str(got)
+
+
+@pytest.mark.xfail(strict=True, reason="TDD-red: çok uzun girdi koruması henüz yok")
+def test_too_long_input_falls_back_without_llm():
+    llm = FakeLLM({"clip_id": "YANIK", "confidence": 0.9, "reason": "x"})
+    got = Router(CAT, llm).route("yanık " * 200)  # 1200 characters
+    assert llm.calls == 0
+    assert got["clip_id"] == FALLBACK_ID and got["layer"] == "guard"
+    assert "uzun" in got["reason"]
