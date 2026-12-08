@@ -104,3 +104,44 @@ a { color: var(--hat); }
 .history li { margin: 3px 0; }
 .history code { color: var(--text); }
 .foot { max-width: 1500px; margin: 0 auto; padding: 0 24px 24px; color: var(--muted); font-size: 12px; }
+
+/* --- Maskot durumları (scene[data-state]); hepsi önceden çizilmiş, metin/ses üretilmez --- */
+.usta .pose, .usta .bubble, .usta [class^="face-"], .usta .tool { display: none; }
+.scene[data-state] .act { display: none; }
+.scene[data-state="ok"] .pose-ok, .scene[data-state="ok"] .bubble-ok, .scene[data-state="ok"] .face-happy { display: inline; }
+.scene[data-tool="wrench"] .tool-wrench, .scene[data-tool="pen"] .tool-pen, .scene[data-tool="roller"] .tool-roller,
+.scene[data-tool="screwdriver"] .tool-screwdriver, .scene[data-tool="toolbox"] .tool-toolbox { display: inline; }
+.scene[data-state="ok"] .pose-ok { animation: pop .35s ease-out; transform-origin: 186px 132px; }
+@keyframes pop { from { transform: rotate(25deg); } }
+.scene[data-state="guard"] .pose-cross, .scene[data-state="guard"] .bubble-angry, .scene[data-state="guard"] .face-angry { display: inline; }
+.scene[data-state="guard"] .arm-left, .scene[data-state="offtopic"] .arm-left, .scene[data-state="watch"] .arm-left { display: none; }
+.scene[data-state="guard"] .head { animation: fume .25s ease-in-out 4 alternate; transform-origin: 151px 110px; }
+@keyframes fume { to { transform: translateY(-2px) rotate(-2deg); } }
+.scene[data-state="offtopic"] .pose-shrug, .scene[data-state="offtopic"] .bubble-q, .scene[data-state="offtopic"] .face-frown { display: inline; }
+.scene[data-state="offtopic"] .head { animation: shake .3s ease-in-out 4 alternate; transform-origin: 151px 110px; }
+@keyframes shake { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+.scene[data-state="offtopic"] .pose-shrug { animation: shrug .5s ease-in-out 3 alternate; }
+@keyframes shrug { to { transform: translateY(-5px); } }
+.scene[data-state="tea"] .pose-tea { display: inline; }
+.scene[data-state="tea"] .head { animation: sip 3s ease-in-out infinite; transform-origin: 151px 110px; }
+@keyframes sip { 40%, 60% { transform: rotate(-8deg); } }
+.usta .steam { animation: steam 2s ease-in-out infinite; }
+@keyframes steam { 50% { transform: translateY(-4px); opacity: .3; } }
+.scene[data-state="watch"] .pose-watch { display: inline; }
+.scene[data-state="watch"] .tap { animation: tap .4s ease-in-out infinite alternate; transform-origin: 186px 132px; }
+@keyframes tap { to { transform: rotate(-6deg); } }
+.scene[data-state="sleep"] .face-sleep, .scene[data-state="sleep"] .bubble-zzz { display: inline; }
+.scene[data-state="sleep"] .eyes { display: none; }
+.scene[data-state="sleep"] .head { animation: nod 3.5s ease-in-out infinite; transform-origin: 151px 116px; }
+@keyframes nod { 0%, 100% { transform: rotate(0); } 60%, 85% { transform: rotate(14deg) translateY(6px); } }
+.usta .bubble-zzz text { animation: zz 2.4s infinite; opacity: 0; }
+.usta .bubble-zzz .z2 { animation-delay: .5s; } .usta .bubble-zzz .z3 { animation-delay: 1s; }
+@keyframes zz { 20%, 70% { opacity: 1; } 100% { opacity: 0; transform: translate(6px, -8px); } }
+.scene[data-state="startle"] .body { animation: startle .45s ease-out; }
+@keyframes startle { 30% { transform: translateY(-14px) scale(1.03); } }
+.scene[data-state="startle"] .act { display: none; }
+.scene[data-state="startle"] .face-happy { display: inline; }
+.scene[data-state="startle"] .eyes { display: none; }
+.scene[data-state="ok"] .mouth, .scene[data-state="guard"] .mouth, .scene[data-state="guard"] .brows,
+.scene[data-state="offtopic"] .mouth, .scene[data-state="offtopic"] .brows, .scene[data-state="sleep"] .mouth,
+.scene[data-state="startle"] .mouth { display: none; }

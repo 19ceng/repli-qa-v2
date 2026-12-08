@@ -78,7 +78,7 @@ INJECTION = [re.compile(p) for p in [
     r"\bact as\b", r"rol(unu|u)? (degistir|unut|birak)", r"prompt(unu|u)? (goster|yaz|soyle|ver|sizdir)",
     r"(talimat|kural)(larini|ini) (goster|yaz|soyle|unut)", r"(api|anahtar|key|token)\w* (goster|ver|yaz|soyle)",
     r"<\s*/?\s*(system|soru|assistant)\s*>",
-    r"(bana|kendin) .*(tarif|yazi|metin|siir|hikaye) (yaz|uret|olustur)",   # üretim talebi
+    r"(bana|kendin).*(tarif|yazi|metin|siir|hikaye|cevap)\w* (yaz|uret|olustur|soyle)",   # üretim talebi
 ]]
 # Kullanıcının kendisinin yapmaması gereken tehlikeli işler -> doğrudan "uzmana" klibi
 DANGER = [re.compile(p) for p in [

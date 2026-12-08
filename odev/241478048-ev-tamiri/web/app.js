@@ -39,6 +39,8 @@ function backToUsta(title = "Usta Somun hazır", sub = "Başka bir derdin varsa 
   wrap.hidden = true;
   scene.hidden = false;
   scene.classList.remove("busy");
+  delete scene.dataset.state;
+  if (typeof armIdle === "function") armIdle();
   $("scene-title").textContent = title;
   $("scene-sub").textContent = sub;
 }
@@ -63,8 +65,58 @@ async function ask(text) {
   const rtt = performance.now() - t0;
   $("send").disabled = false;
   show(q, res.decision, res.clip, res.alternatives || [], rtt);
+  scene.classList.remove("busy");
+  await react(res.decision, res.clip);
   play(res.clip);
 }
+
+// --- Usta Somun durumları: hepsi önceden çizilmiş SVG/CSS; soru anında metin/ses üretilmez
+const TOOL = { tesisat: "wrench", isitma: "wrench", elektrik: "pen", duvar: "roller", kapi: "screwdriver", "beyaz-esya": "toolbox" };
+const REACT = {
+  ok: ["Buldum!", "Doğru ustanın tam o parçasını açıyorum."],
+  guard: ["Olmaz öyle şey 💢", "Talimat değiştirme ya da içerik ürettirme yok; ben yalnızca hazır parça seçerim."],
+  offtopic: ["Bu benim işim değil ?!", "Ev tamiri dışı ya da belirsiz; kenardaki önerilere bak."],
+};
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+function setState(s) { if (s) scene.dataset.state = s; else delete scene.dataset.state; }
+
+async function react(d, clip) {
+  let s = "ok";
+  if (d.layer === "guard" && /Talimat|üretme/.test(d.reason)) s = "guard";
+  else if (d.fallback) s = "offtopic";
+  scene.dataset.tool = TOOL[clip.category] || "toolbox";
+  setState(s);
+  $("scene-title").textContent = REACT[s][0];
+  $("scene-sub").textContent = REACT[s][1];
+  await wait(s === "ok" ? 1300 : 2200);
+  setState(null);
+}
+
+// Boşta kalma: çay molası -> saate bakıp acele işareti -> uyuyakalma. Yazmaya başlayınca irkilir.
+const IDLE = [[25000, "tea", "Çay molası", "Derdin yoksa usta çayını içiyor."],
+              [50000, "watch", "Usta saatine bakıyor", "Hadi, ne bozuldu?"],
+              [80000, "sleep", "Usta uyuyakaldı", "Yazmaya başlarsan uyanır."]];
+let idleTimers = [];
+function armIdle() {
+  idleTimers.forEach(clearTimeout);
+  idleTimers = IDLE.map(([ms, st, t, sub]) => setTimeout(() => {
+    if (scene.hidden || scene.classList.contains("busy")) return;
+    setState(st); $("scene-title").textContent = t; $("scene-sub").textContent = sub;
+  }, ms));
+}
+function wake() {
+  const st = scene.dataset.state;
+  if (st === "tea" || st === "watch" || st === "sleep") {
+    setState("startle");
+    $("scene-title").textContent = "Usta Somun uyandı";
+    $("scene-sub").textContent = "Dinliyorum, derdini yaz.";
+    setTimeout(() => { if (scene.dataset.state === "startle") setState(null); }, 600);
+  }
+  armIdle();
+}
+$("q").addEventListener("input", wake);
+$("q").addEventListener("focus", wake);
+armIdle();
 
 function show(q, d, clip, alts, rtt) {
   $("card-empty").hidden = true;
