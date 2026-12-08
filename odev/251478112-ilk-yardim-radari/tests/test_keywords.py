@@ -6,7 +6,6 @@ import pytest
 from src.catalog import load_catalog
 from src.textnorm import normalize
 
-pytestmark = pytest.mark.xfail(strict=True, reason="TDD-red: anahtar kelime katmanı henüz yok")
 CAT = load_catalog()
 DEV = json.loads((Path(__file__).parent / "dev_queries.json").read_text(encoding="utf-8"))
 
