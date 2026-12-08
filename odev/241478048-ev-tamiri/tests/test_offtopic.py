@@ -34,6 +34,7 @@ def test_model_specific_install_redirected():
 
 def test_repair_and_catalog_installs_not_redirected():
     for q in ["dolap kapağı sarkıyor", "dolap menteşesi gevşedi", "priz montajı", "avize montajı",
-              "kurutma makinesi ısıtmıyor"]:
+              "kurutma makinesi ısıtmıyor",
+              "çamaşır makinesi kurulumu sonrası su kaçırıyor", "klimayı kurdum çalışmıyor", "masa lambası montajı"]:
         res = g(q)
         assert not (res and res[1].startswith("Modele özel")), q

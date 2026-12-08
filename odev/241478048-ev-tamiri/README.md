@@ -66,7 +66,7 @@ Seçilen klip karar kartında `triyaj` katmanıyla görünür.
 
 ### Modele özel kurulum
 
-"Gardırop nasıl kurulur", "klima montajı" gibi sorular ev işi ama her ürünün montajı farklıdır; katalogdaki genel bir klip (ör. dübel takma) kullanıcıyı yanlış yönlendirir. Guard bu soruları kurulum fiili (kurmak, kurulum, montaj, monte) ile mobilya/eşya adı birlikte geçtiğinde yakalar; video açılmaz, usta "Bu iş modele göre değişir" deyip kurulum kılavuzuna ya da üreticinin videosuna yönlendirir. Tamir soruları ("dolap kapağı sarkıyor", "dolap menteşesi gevşedi") ve katalogdaki montajlar (priz, avize) bu kurala girmez. Altın setteki hiçbir soru bu kuraldan etkilenmez.
+"Gardırop nasıl kurulur", "klima montajı" gibi sorular ev işi ama her ürünün montajı farklıdır; katalogdaki genel bir klip (ör. dübel takma) kullanıcıyı yanlış yönlendirir. Guard bu soruları kurulum fiili (kurmak, kurulum, montaj, monte) ile mobilya/eşya adı birlikte geçtiğinde yakalar; video açılmaz, usta "Bu iş modele göre değişir" deyip kurulum kılavuzuna ya da üreticinin videosuna yönlendirir. Tamir soruları ("dolap kapağı sarkıyor", "dolap menteşesi gevşedi") ve katalogdaki montajlar (priz, avize) bu kurala girmez. Soruda bir arıza belirtisi varsa ("kurulumdan sonra su kaçırıyor", "klimayı kurdum çalışmıyor") ya da lamba/avize/priz geçiyorsa asıl dert odur; soru normal yoldan gider. Altın setteki hiçbir soru bu kuraldan etkilenmez.
 
 ### Tehlikeli durumlar
 

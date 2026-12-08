@@ -96,8 +96,10 @@ DANGER = [(kind, re.compile(p)) for kind, p in [
 DANGER_REASON = "Tehlikeli durum ({}): kendin yapma, acil durum adımlarını uygula ve ilgili hattı ara."
 # Ev işi ama modele özel kurulum/montaj (dolap, mobilya, klima...): genel klip yanlış yönlendirir -> kılavuza yönlendir
 INSTALL_VERB = re.compile(r"\b(kurulum\w*|kurulu[rs]\w*|kurmak|kurma|kurdum|kuruyorum|kurac\w*|kurar\w*|kurabil\w*|montaj\w*|monte)\b")
-INSTALL_OBJ = re.compile(r"\b(dolab\w*|dolap\w*|gardirob\w*|gardirop\w*|mobilya\w*|ikea|baza\w*|yatag\w*|yatak\w*|masa\w*|komodin\w*|kitaplik\w*|tv unite\w*|unite\w*|klima\w*|"
+INSTALL_OBJ = re.compile(r"\b(dolab\w*|dolap\w*|gardirob\w*|gardirop\w*|mobilya\w*|ikea|baza\w*|yatag\w*|yatak\w*|masa|masas\w*|masay\w*|komodin\w*|kitaplik\w*|tv unite\w*|unite\w*|klima\w*|"
                          r"bulasik makine\w*|camasir makine\w*|kurutma makine\w*|buzdolab\w*|televizyon\w*|tv aski\w*|aski aparat\w*|vestiyer\w*|sifonyer\w*|portmanto\w*)\b")
+# Kurulumdan sonra çıkan arıza (sızıntı, çalışmama...) asıl dert odur; lamba/avize/priz elektrik işidir -> kural devreye girmez
+SYMPTOM = re.compile(r"\b(kacir\w*|sizdir\w*|akit\w*|damla\w*|calismi\w*|calismaz\w*|tikan\w*|isitmi\w*|sogutmu\w*|atiyor|atti|yanmiyor|ses yapiyor|titre\w*|bozul\w*|ariza\w*|lamba\w*|avize\w*|priz\w*)\b")
 INSTALL_REASON = "Modele özel kurulum: her ürünün montajı farklı; video açılmadı, kurulum kılavuzu/üretici videosu önerildi."
 
 # Bariz konu dışı (LLM'e gitmeden; ücretsiz model 429 verse de doğru yanıt) -> video açılmaz, usta "alanım değil" der
@@ -146,7 +148,7 @@ def guard(norm: str, catalog: dict) -> Optional[tuple[str, str]]:
     for kind, rx in DANGER:
         if rx.search(norm):
             return fb["offtopic"], DANGER_REASON.format(kind)
-    if INSTALL_VERB.search(norm) and INSTALL_OBJ.search(norm):
+    if INSTALL_VERB.search(norm) and INSTALL_OBJ.search(norm) and not SYMPTOM.search(norm):
         return fb["offtopic"], INSTALL_REASON
     if not room_of(norm, catalog):
         for kind, rx in OFFTOPIC:
