@@ -1,0 +1,544 @@
+{
+  "fallback_clip_id": "FALLBACK_GENEL_SUPHE",
+  "distillation": "Transkriptler YouTube'un otomatik Türkçe transkript panelinden alındı; aralıklar transkript zaman damgalarına göre seçildi, metinler hafifçe düzeltildi (özel adlar, noktalama).",
+  "clips": [
+    {
+      "clip_id": "KARGO_SMS_LINK",
+      "source_url": "https://www.youtube.com/watch?v=_iZI8nTdPuE",
+      "video_id": "_iZI8nTdPuE",
+      "start_s": 46,
+      "end_s": 101,
+      "title": "Kargo SMS'indeki linke tıklayınca ne oluyor?",
+      "transcript": "Konuyla ilgili şikayet vara girilmiş. Bu şikayette olduğu gibi Aras Kargodan geldiğini düşündüğüm mesajdaki linke tıkladım. 1790 ödemem gerekiyordu. Kredi kart bilgilerimi girdim. 2874 çekildi. Hem bankayı hem kargoyu aradım. Hiçbiri sorumluluk almadı. Genellikle resmiyet intibası uyandıran uzantılarla biten linklere tıkladığınızda karşınıza gerçek bir kargo firması sayfasının tıpa tıp aynısı çıkıyor. Logo, yazı dili, kurumsal imaj, renk paleti, arayüz hatta ödeme ekranı bile. Kart bilgilerini toplamak için yapılmış ödeme ekranı kullanıcıyı 3D güvenlikle kandıracak kadar ustaca taklit ediliyor. İşlem onay kodu bile gerçek bankadan geliyor. Çünkü dolandırıcılar anlık olarak işlemi sizin adınıza giriyor. Siz onayladığınızdaysa para çoktan başka bir hesaba transfer olmuş oluyor.",
+      "tags": [
+        "kargo",
+        "sms",
+        "link",
+        "ptt",
+        "aras",
+        "teslim edilemedi",
+        "ödeme sayfası",
+        "kart bilgisi",
+        "3d secure"
+      ],
+      "channel": "Şikayetvar",
+      "video_title": "Kargo SMS Dolandırıcılığı: Sahte Mesajı Anlamanın 4 Yolu | Şikayetvar"
+    },
+    {
+      "clip_id": "KARGO_SMS_ONLEM",
+      "source_url": "https://www.youtube.com/watch?v=_iZI8nTdPuE",
+      "video_id": "_iZI8nTdPuE",
+      "start_s": 241,
+      "end_s": 274,
+      "title": "Kargo SMS'i geldiğinde ne yapmalı?",
+      "transcript": "Alınabilecek en temel önlemse SMS'ten gelen linklere tıklamamak. Bir sipariş bekliyor olmanız o mesajın doğru olduğu anlamına gelmez. PTT, Aras ya da Yurtiçi hiçbir kargo firması sizden linkle vergi ya da adres güncellemesi istemez. Son olarak da bu tip şüpheli mesajları ciddiye almadan önce şikayetvar.com'da benzeri bir şikayet olup olmadığını kontrol etmek sizi dolandırılmaktan kurtarabilir. Sadece mesajlara değil, hızla tıkladığımız alışkanlıklarımıza da şüpheyle bakmak gerekiyor.",
+      "tags": [
+        "kargo",
+        "sms",
+        "adres güncelleme",
+        "gümrük",
+        "link",
+        "ne yapmalı",
+        "önlem"
+      ],
+      "channel": "Şikayetvar",
+      "video_title": "Kargo SMS Dolandırıcılığı: Sahte Mesajı Anlamanın 4 Yolu | Şikayetvar"
+    },
+    {
+      "clip_id": "BANKA_2YE_BAS",
+      "source_url": "https://www.youtube.com/watch?v=38gSZCB3bUQ",
+      "video_id": "38gSZCB3bUQ",
+      "start_s": 51,
+      "end_s": 83,
+      "title": "“Reddetmek için 2'ye basın” araması",
+      "transcript": "Sonra kritik an geliyor. Sizden işlemi onaylamanız değil, reddetmeniz isteniyor. Örneğin reddetmek için ikiye basmanız. Tuş sizi sözde bir temsilciye bağlıyor. Artık o gözünüzde paranızı kurtaran kişi. İptal için verdiği her talimatı uyguluyorsunuz. Aslında ortada şüpheli işlem bile yok.",
+      "tags": [
+        "banka",
+        "bankadan arıyoruz",
+        "2'ye basın",
+        "otomatik ses",
+        "şüpheli işlem",
+        "telefon",
+        "müşteri temsilcisi"
+      ],
+      "channel": "Şikayetvar",
+      "video_title": "“Bankadan Arıyoruz, 2'ye Basın” Diyorlarsa Bildirimi Onaylamayın!"
+    },
+    {
+      "clip_id": "BANKA_BILDIRIM_ONAY",
+      "source_url": "https://www.youtube.com/watch?v=38gSZCB3bUQ",
+      "video_id": "38gSZCB3bUQ",
+      "start_s": 107,
+      "end_s": 142,
+      "title": "İptal diye bildirim onaylatma ve SMS kodu",
+      "transcript": "Peki para nasıl gidiyor? Sahte temsilci iptal için sizden talepte bulunuyor. Telefonunuza gelen SMS kodunu söylemenizi ya da banka uygulamanıza düşen bildirimi onaylamanızı istiyor. O bildirim kendi bankanızın gerçek uygulamasından geliyor. Ekranda bir işlem onayı beliriyor. Temsilci bunun iptal ekranı olduğunu söylüyor. Oysa o ekranda onayladığınız şey iptal değil, bir para transferi ya da ödeme.",
+      "tags": [
+        "sms kodu",
+        "doğrulama kodu",
+        "onay kodu",
+        "bildirim onaylama",
+        "mobil onay",
+        "banka uygulaması",
+        "kod söyleme"
+      ],
+      "channel": "Şikayetvar",
+      "video_title": "“Bankadan Arıyoruz, 2'ye Basın” Diyorlarsa Bildirimi Onaylamayın!"
+    },
+    {
+      "clip_id": "BANKA_ARAMA_NE_YAPMALI",
+      "source_url": "https://www.youtube.com/watch?v=38gSZCB3bUQ",
+      "video_id": "38gSZCB3bUQ",
+      "start_s": 181,
+      "end_s": 220,
+      "title": "Bankadan arandıysan ne yapmalısın?",
+      "transcript": "Arayanın kart bilgilerinizi bilmesi, numaranın 0850 ile başlaması, sesin inandırıcılığı. Hiçbiri bankadan arandığınızı kanıtlamıyor. Böyle bir aramada görüşmeyi mutlaka sonlandırın. Hesap hareketlerinizi bankanızın uygulamasından kendiniz kontrol edin. Şüpheli bir işlem varsa bankayı siz arayın. Telefondaki ses ne kadar inandırıcı olursa olsun kimseye kod söylemeyin. Arayanın yönlendirmesiyle uygulamanızda hiçbir işlemi onaylamayın.",
+      "tags": [
+        "bankadan arandım",
+        "0850",
+        "güvenli hesap",
+        "bddk",
+        "ne yapmalı",
+        "görüşmeyi kapat"
+      ],
+      "channel": "Şikayetvar",
+      "video_title": "“Bankadan Arıyoruz, 2'ye Basın” Diyorlarsa Bildirimi Onaylamayın!"
+    },
+    {
+      "clip_id": "VERGI_BORCU_KUMAR",
+      "source_url": "https://www.youtube.com/watch?v=z5fe4njN_Xs",
+      "video_id": "z5fe4njN_Xs",
+      "start_s": 237,
+      "end_s": 264,
+      "title": "“Yasaklı sitelere girmişsin, cezan var” araması",
+      "transcript": "Beni arayıp yasaklı sitelere girmişsin dediler. Hatta adıma dava bile açılmış. Bir de üstüne 7 yıl ceza ve 280.000 lira ceza alabilirmişim. Ama sonra dediler ki 55.000 lira ödersem hiç ceza almayacakmışım. Telefonda beni bir siteye yönlendirdiler. Burada e-devlet şifremi girmeye zorladılar. Neyse ki dolandırıcı olduklarını anladım.",
+      "tags": [
+        "vergi borcu",
+        "maliye",
+        "kumar sitesi",
+        "yasaklı site",
+        "ceza",
+        "dava",
+        "e-devlet şifresi",
+        "uzlaşma"
+      ],
+      "channel": "Şikayetvar",
+      "video_title": "Vergi Borcunuz Var Diye Aradılarsa Dikkat! “Vergi Dairesi Arar mı?”"
+    },
+    {
+      "clip_id": "VERGI_DAIRESI_ARAR_MI",
+      "source_url": "https://www.youtube.com/watch?v=z5fe4njN_Xs",
+      "video_id": "z5fe4njN_Xs",
+      "start_s": 264,
+      "end_s": 320,
+      "title": "Vergi dairesi telefonla arar mı?",
+      "transcript": "Vergi dairesi vatandaşı telefonla arar mı? Sizi gerçekten de arayabilirler. Gelir İdaresi Başkanlığı vergi iletişim merkezinin mükellefleri telefonla bilgilendirebildiğini resmi sitesinde açıklıyor. Asıl fark borcun resmi kayıtta olup olmadığında ve ödemenin nereye istendiğinde. Gerçek bir vergi borcunu devletin yetkilendirdiği kanallardan sorgulayıp ödeyebilirsiniz. Dolandırıcılarsa sizi sahte ödeme sayfalarına yönlendirebilir, kart bilgilerinizi isteyebilir ya da kişisel bir IBAN'a para göndermenizi talep edebilir. Böyle bir arama aldığınızda telefonda hiçbir bilgi vermeyin. Dijital vergi dairesi ya da e-devlete girerek borcunuzu kendiniz sorgulayın. Telefonla sormak isterseniz 189'u arayın.",
+      "tags": [
+        "vergi dairesi",
+        "gib",
+        "189",
+        "hazine ve maliye",
+        "e-devlet",
+        "borç sorgulama",
+        "vergi iadesi"
+      ],
+      "channel": "Şikayetvar",
+      "video_title": "Vergi Borcunuz Var Diye Aradılarsa Dikkat! “Vergi Dairesi Arar mı?”"
+    },
+    {
+      "clip_id": "ICRA_SMS_TUZAK",
+      "source_url": "https://www.youtube.com/watch?v=rtZvIKD5rMg",
+      "video_id": "rtZvIKD5rMg",
+      "start_s": 142,
+      "end_s": 179,
+      "title": "“Bugün öde, icra dosyan kapansın” tuzağı",
+      "transcript": "Telefonda 150.000 liralık bir borçtan bahsettiler ama sonra dediler ki bugün 5.000 lira ödersem dosya kapanacakmış. Hatta birkaç saatimin kaldığını da söylediler. İşte bu noktada oyun biraz daha netleşiyor. Önce size yüksek bir rakam söyleniyor. Sonra daha düşük bir ödeme çıkarılıyor. O düşük rakam size sanki bir çıkış yolu gibi geliyor. Çünkü az önce çok daha büyük bir rakam duydunuz. Ama bu bir indirim değil. Bu bir pazarlık da değil. Bu panik halindeki insana ödeme yaptırma yöntemi.",
+      "tags": [
+        "icra",
+        "hukuk bürosu",
+        "avukat",
+        "dosya numarası",
+        "dava",
+        "bugün öde",
+        "haciz",
+        "borç"
+      ],
+      "channel": "Şikayetvar",
+      "video_title": "Sahte Hukuk Bürosu Tuzağı: İcra SMS’iyle Nasıl Dolandırıyorlar?"
+    },
+    {
+      "clip_id": "ICRA_UYAP_KONTROL",
+      "source_url": "https://www.youtube.com/watch?v=rtZvIKD5rMg",
+      "video_id": "rtZvIKD5rMg",
+      "start_s": 207,
+      "end_s": 233,
+      "title": "İcra ya da dava SMS'i geldiyse nereden kontrol edilir?",
+      "transcript": "Önce korkutuyorlar, sonra sıkıştırıyorlar. En sonunda da ödeme istiyorlar. Hakkınızda gerçekten bir dava veya icra varsa bunu rastgele bir SMS'ten öğrenemezsiniz. Yapacağınız şey çok basit. Hemen e-devlete girmelisiniz. UYAP üzerinden adınıza açılmış gerçek bir dosya var mı? Kendiniz bakmalısınız. Borç HGS borcu mu deniyor? Yine resmi e-Devlet ekranından kontrol etmelisiniz.",
+      "tags": [
+        "uyap",
+        "icra",
+        "dava",
+        "e-devlet",
+        "hgs borcu",
+        "kontrol",
+        "sorgulama"
+      ],
+      "channel": "Şikayetvar",
+      "video_title": "Sahte Hukuk Bürosu Tuzağı: İcra SMS’iyle Nasıl Dolandırıyorlar?"
+    },
+    {
+      "clip_id": "DOLANDIRILDIM_DELIL",
+      "source_url": "https://www.youtube.com/watch?v=rtZvIKD5rMg",
+      "video_id": "rtZvIKD5rMg",
+      "start_s": 233,
+      "end_s": 270,
+      "title": "Ödeme yaptıysan ya da kart bilgisi verdiysen ne yapmalı?",
+      "transcript": "Mesajdaki numaradan değil. Eğer bir anlık boşlukla kart bilgilerinizi girdiyseniz hemen bankanızı arayıp kartınızı kapatın. Ve en önemlisi eğer ödeme yaptıysanız o dekontu, mesajı ve numarayı sakın silmeyin. Hemen ekran görüntüsü alın. Çünkü panikle ilk yapılan şey genelde o mesajları silmek oluyor. Oysa o mesaj savcılığa gittiğinizde elinizdeki en önemli delil olacak. Özetle dolandırıcı sizi her zaman acele ettirir. Gerçek yasal işlemse kontrol edilmekten asla kaçmaz.",
+      "tags": [
+        "dolandırıldım",
+        "ödeme yaptım",
+        "kart bilgisi girdim",
+        "kartı kapat",
+        "dekont",
+        "ekran görüntüsü",
+        "delil",
+        "savcılık",
+        "şikayet"
+      ],
+      "channel": "Şikayetvar",
+      "video_title": "Sahte Hukuk Bürosu Tuzağı: İcra SMS’iyle Nasıl Dolandırıyorlar?"
+    },
+    {
+      "clip_id": "YATIRIM_TELEGRAM_GRUP",
+      "source_url": "https://www.youtube.com/watch?v=CodNEKJQvCM",
+      "video_id": "CodNEKJQvCM",
+      "start_s": 132,
+      "end_s": 187,
+      "title": "Telegram/WhatsApp yatırım grubunun 4 adımı",
+      "transcript": "Burası tamamen psikolojik bir manipülasyon alanı. Bakın tuzağın dört adımlık kusursuz bir planı var. Birinci adım reklamı gördünüz. Tıkladınız ve kendinizi bir anda hararetli bir WhatsApp ya da Telegram grubunda buldunuz. İkinci adım grupta profesör, doktor gibi havalı unvanlara sahip sahte bir uzman analizler, grafikler paylaşıyor. Herkes sürekli kazandığını yazıyor. Tabii onların hepsi de ekibin bir parçası. Üçüncü adım. Kendisini profesörün asistanı olarak tanıtan biri size özelden yazıyor. Çok ilgililer, çok yardımcılar. Sizi özel hissettiriyorlar. Ve geldik son vuruşa. Dördüncü adım. Size diyelim ki 1.000 lira gibi küçük bir yatırım yaptırıyorlar ve ertesi gün hesabınız artmış oluyor ve o parayı çekmenize izin veriliyor. İşte o an bütün şüpheleriniz yok oluyor.",
+      "tags": [
+        "yatırım",
+        "telegram",
+        "whatsapp grubu",
+        "borsa uzmanı",
+        "profesör",
+        "asistan",
+        "kripto",
+        "vip grup",
+        "kazanç"
+      ],
+      "channel": "Şikayetvar",
+      "video_title": "Garantili Kazanç Tuzağı: En Yaygın Yatırım Dolandırıcılığı Yöntemleri"
+    },
+    {
+      "clip_id": "YATIRIM_5_ISARET",
+      "source_url": "https://www.youtube.com/watch?v=CodNEKJQvCM",
+      "video_id": "CodNEKJQvCM",
+      "start_s": 258,
+      "end_s": 291,
+      "title": "Yatırım teklifinin dolandırıcılık olduğunu gösteren 5 işaret",
+      "transcript": "Bir paylaşımın dolandırıcılık olabileceğini anlamanın yolları var. İşte dikkat etmeniz gereken beş önemli nokta. Garantili veya risksiz kazanç vaatleri, acele ettiren bugün son gün diyen mesajlar, kimliği belirsiz veya doğrulanmamış hesaplar, para çekmek için ekstra ücret isteyen siteler, kişisel bilgi veya kimlik isteyen kişiler. Bundan sonra sosyal medyada karşınıza o parlak yatırım fırsatı çıktığında durup kendinize soracağınız o ilk soru ne olacak? Bu gerçek olamayacak kadar iyi mi?",
+      "tags": [
+        "garanti kazanç",
+        "risksiz",
+        "yüksek getiri",
+        "bugün son gün",
+        "yatırım fırsatı",
+        "sosyal medya reklamı",
+        "işaret"
+      ],
+      "channel": "Şikayetvar",
+      "video_title": "Garantili Kazanç Tuzağı: En Yaygın Yatırım Dolandırıcılığı Yöntemleri"
+    },
+    {
+      "clip_id": "BORSA_PARA_CEKEMIYORUM",
+      "source_url": "https://www.youtube.com/watch?v=TfrXgu--tDs",
+      "video_id": "TfrXgu--tDs",
+      "start_s": 169,
+      "end_s": 210,
+      "title": "Kazancı çekmek için vergi, komisyon ya da blokaj ücreti isteniyor",
+      "transcript": "Hisse alım satımı vaadiyle bir web sitesinde hesap açtım. Komisyon alınmayacak dediler. Kişisel bir IBAN numarasına 840.000 lira para transfer ettim. Param bir anda 1 milyon liraya yükseldi uygulamada. Parayı çekmek istediğimde başkasını sisteme dahil et, sonra paranı öderiz dediler. Bakiyeyi çekmek istediğinizde ise vergi, komisyon ya da bloke kaldırma ücreti adıyla yeni bir ödeme isteniyor. Bir şikayette blokajı kaldırmak için istenen tutar yaklaşık 2.500.000 lira. Açıkçası kaybı durdurmak için gönderilen para kaybı daha da büyütüyor.",
+      "tags": [
+        "borsa uygulaması",
+        "para çekemiyorum",
+        "blokaj ücreti",
+        "komisyon",
+        "vergi ödemesi",
+        "kişisel iban",
+        "hisse",
+        "yatırım sitesi"
+      ],
+      "channel": "Şikayetvar",
+      "video_title": "Paranızı Çekemiyorsanız Dikkat! “Sahte Borsa Uygulaması”"
+    },
+    {
+      "clip_id": "BORSA_SAHTE_MI_KONTROL",
+      "source_url": "https://www.youtube.com/watch?v=TfrXgu--tDs",
+      "video_id": "TfrXgu--tDs",
+      "start_s": 210,
+      "end_s": 264,
+      "title": "Borsa uygulaması sahte mi? e-Yatırımcı ve SPK kontrolü",
+      "transcript": "Özellikle ödeme yapacağınız IBAN'ın gerçekten yetkili aracı kuruma ait olup olmadığını mutlaka kontrol edin. Bir borsa uygulamasının sahte olduğu nasıl anlaşılır? İki kesin kural var. Borsa İstanbul'daki hisseleriniz için merkezi kayıt kuruluşunun e-Yatırımcı hizmetine e-devletle girebilirsiniz. Orada adınıza açılmış hesapları, hangi aracı kurumda olduklarını, hisselerinizi ve adetlerini görürsünüz. Eğer uygulama size bir şirketten 2.000 lot hisse aldığınızı gösteriyorsa aynı hisseyi orada arayın. Eğer bulamıyorsanız bu ciddi bir uyarı işaretidir. İkinci kontrol için bakmanız gereken yer Sermaye Piyasası Kurulu. SPK'nın sitesinde yetkili aracı kurumların listesi var ama sahte uygulamalar gerçek bir kurumun adını ve logosunu taklit edebiliyor. Bu yüzden WhatsApp'tan gelen bağlantıyı değil kurumun resmi sitesini kullanın.",
+      "tags": [
+        "spk",
+        "e-yatırımcı",
+        "mkk",
+        "aracı kurum",
+        "borsa uygulaması sahte mi",
+        "hisse kontrol",
+        "yetkili kurum"
+      ],
+      "channel": "Şikayetvar",
+      "video_title": "Paranızı Çekemiyorsanız Dikkat! “Sahte Borsa Uygulaması”"
+    },
+    {
+      "clip_id": "GOREV_BEGENI_EK_GELIR",
+      "source_url": "https://www.youtube.com/watch?v=P-b_pe9K4TY",
+      "video_id": "P-b_pe9K4TY",
+      "start_s": 54,
+      "end_s": 101,
+      "title": "“Evden ek gelir, ürün beğen para kazan” görev tuzağı",
+      "transcript": "İlk temas bazen Instagram ya da TikTok reklamıyla, bazen WhatsApp mesajıyla, bazen de internette karşılaşılan ek gelir ilanıyla başlıyor. Mesajların dili benzer. Trendyol'la para kazanın. Evden ek gelir elde edin. Günde sadece 10 dakika çalışın. İlanlara tıklayanlardan sahte sitede form doldurması ya da iletişim bilgisini bırakması isteniyor. Sonra WhatsApp'tan mesaj geliyor ama sohbet orada kalmıyor. Telegram'dan bana mesaj attılar. Söyledikleri görevleri yaparsam para kazanacağımı söylediler. Trendyol ismiyle bana görev verdiler. Başta para kazandığımı sandım. Kazancı çekmek için daha fazla para istediler. Parça parça 568.000 lira gönderdim. Sonradan anladım ki Trendyol'la hiç alakaları yokmuş.",
+      "tags": [
+        "ek gelir",
+        "evden çalış",
+        "iş ilanı",
+        "görev",
+        "ürün beğen",
+        "telegram",
+        "trendyol",
+        "günlük kazanç",
+        "part time"
+      ],
+      "channel": "Şikayetvar",
+      "video_title": "Trendyol Adıyla Para Kazanma Tuzağı: Telegram’da Beğeni Dolandırıcılığı"
+    },
+    {
+      "clip_id": "GOREV_SAHTE_PANEL",
+      "source_url": "https://www.youtube.com/watch?v=P-b_pe9K4TY",
+      "video_id": "P-b_pe9K4TY",
+      "start_s": 205,
+      "end_s": 259,
+      "title": "Küçük ödeme, sonra sahte sipariş paneli ve “son bir adım”",
+      "transcript": "Dediklerini yaparsanız önce küçük bir ödeme geliyor. Hesabınıza gerçekten de para gönderiyorlar. Parayı görünce şüphe azalıyor. Sistem de tam o anda değişiyor. Artık sadece beğeni yetmiyor. Karşınıza VIP aşama, sipariş tamamlama gibi ifadeler çıkıyor. Bu kez size sahte bir alışveriş paneli gönderiliyor. Gerçek bir e-ticaret sitesi gibi tasarlanmış bu ekranda ürünler, fiyatlar, sipariş butonu var. Buradaki ürünleri satın alıyormuş gibi işlemler yapmanız isteniyor. Sistemi test ediyoruz. Bu siparişi tamamlayın. İşlem bitince paranız komisyonuyla ödenecek deniyor. Mağdur bu noktada geri adım atmayı düşünmüyor bile. Çünkü daha önce para almış, talimatları yerine getirmiş ve kazancın artık çok yakın olduğuna inandırılmış.",
+      "tags": [
+        "vip aşama",
+        "sipariş tamamlama",
+        "komisyon",
+        "görev paneli",
+        "telegram görev",
+        "kazancı çekmek",
+        "son bir adım"
+      ],
+      "channel": "Şikayetvar",
+      "video_title": "Trendyol Adıyla Para Kazanma Tuzağı: Telegram’da Beğeni Dolandırıcılığı"
+    },
+    {
+      "clip_id": "ROBOT_DEGILIM_KOMUT",
+      "source_url": "https://www.youtube.com/watch?v=8z24CLmORDg",
+      "video_id": "8z24CLmORDg",
+      "start_s": 77,
+      "end_s": 122,
+      "title": "Sahte “Ben robot değilim”: Windows+R ile komut çalıştırma tuzağı",
+      "transcript": "Şimdi ekranda gördüğünüz kutucuğa tıklamak tek başına bilgisayarınızı ele geçirmiyor. Buraya tıkladığınızda bilgisayarınızın kopyala yapıştır kullandığı geçici hafızaya farkınız olmadan zararlı bir komut kopyalanıyor. Bu komut aslında bilgisayara verilen yazılı bir talimat. Sahte ekran doğrulamayı bitirmeniz için Windows ve R tuşlarına basıp çalıştır penceresini açmanızı ardından da komutu çalıştırmanızı istiyor. Siz o sırada bunu güvenlik kontrolü sanıp yapıyorsunuz.",
+      "tags": [
+        "ben robot değilim",
+        "captcha",
+        "doğrulama",
+        "windows r",
+        "çalıştır",
+        "komut",
+        "clickfix",
+        "zararlı yazılım"
+      ],
+      "channel": "Şikayetvar",
+      "video_title": "Dolandırıcıların Yeni Tuzağı: Sahte \"Ben Robot Değilim\" Ekranı!"
+    },
+    {
+      "clip_id": "ROBOT_DEGILIM_NE_YAPMALI",
+      "source_url": "https://www.youtube.com/watch?v=8z24CLmORDg",
+      "video_id": "8z24CLmORDg",
+      "start_s": 207,
+      "end_s": 243,
+      "title": "Sahte doğrulamadaki komutu çalıştırdıysan ne yapmalı?",
+      "transcript": "Sadece doğrulama kutusuna tıkladıysanız sayfayı kapatın ve güvenlik taraması yapın. Komut kopyalandı ama çalıştırılmadıysa pencereyi kapatın ve bilgisayarınızın pano geçmişini temizleyin. Çalıştırdıysanız ilk olarak internet bağlantısını kesin. Başka bir cihazdan şifrelerinizi değiştirip açık oturumları sonlandırın. İki aşamalı doğrulamayı mutlaka açın. Emin olana kadar o cihazdan banka ya da e-postanıza girmeyin.",
+      "tags": [
+        "komut çalıştırdım",
+        "virüs",
+        "şifre değiştir",
+        "iki aşamalı doğrulama",
+        "internet bağlantısını kes",
+        "bilgisayar ele geçirildi"
+      ],
+      "channel": "Şikayetvar",
+      "video_title": "Dolandırıcıların Yeni Tuzağı: Sahte \"Ben Robot Değilim\" Ekranı!"
+    },
+    {
+      "clip_id": "SAHTE_MARKET_REKLAMI",
+      "source_url": "https://www.youtube.com/watch?v=v_pzIMTej1s",
+      "video_id": "v_pzIMTej1s",
+      "start_s": 57,
+      "end_s": 112,
+      "title": "Sosyal medyada çok ucuz market ürünü reklamı",
+      "transcript": "Aslında tüm bu hikayelerin başlangıç noktası hep aynı. Instagram'da, TikTok'ta ya da oynadığınız sıradan bir mobil oyunun içinde karşınıza sponsorlu bir reklam çıkıyor. Ürün A101, Carrefour, Şok ya da BİM logosu taşıyor ve normal fiyatının çok ama çok altında satılıyor. Düşünün 2.000 liralık bir ürün bugüne özel diyerek 350 liraya inmiş. O hevesle reklama tıklıyorsunuz. Açılan sayfa da gerçekten o marketin resmi sitesine birebir benziyor. Ama gerçek şu ki o site marketin değil. Bahsettiğimiz zincir marketlerin o reklamlarla uzaktan yakından hiçbir ilgisi yok. Bu tamamen markaların arkasına saklanan bir kredi kartı dolandırıcılığı.",
+      "tags": [
+        "sahte site",
+        "market",
+        "a101",
+        "bim",
+        "şok",
+        "sponsorlu reklam",
+        "indirim",
+        "ucuz ürün",
+        "alışveriş sitesi",
+        "instagram reklamı"
+      ],
+      "channel": "Şikayetvar",
+      "video_title": "Sahte A101, BİM, Şok Sitesi: 999 TL Derken Kartınızdan 24 Bin Çekilir"
+    },
+    {
+      "clip_id": "SAHTE_SITE_3D_KONTROL",
+      "source_url": "https://www.youtube.com/watch?v=v_pzIMTej1s",
+      "video_id": "v_pzIMTej1s",
+      "start_s": 192,
+      "end_s": 249,
+      "title": "Alışverişte 3D Secure ekranındaki tutarı kontrol et",
+      "transcript": "Bazı işlemlerde bankanız SMS, mobil uygulama veya 3D Secure ekranı üzerinden sizden doğrulama isteyebilir. Doğrulama ekranında gösterilen bilgileri sahte sitede gördüğünüz fiyatlarla karşılaştırın. Tutar, para birimi, iş yeri ve işlem açıklaması uyuşmuyorsa onay vermeyin. Mesela sayfada 199 lira yazarken cebinize gelen mesajda on binlerce liralık bir tutar çıkabiliyor. Bu yüzden o onay kodunu ezbere girmeden önce mesajın tamamını okuyun. Tutar ya da iş yeri adı bir an bile şüphe uyandırıyorsa o işlemi asla onaylamayın.",
+      "tags": [
+        "3d secure",
+        "onay kodu",
+        "tutar farklı",
+        "para birimi",
+        "iş yeri adı",
+        "alışveriş",
+        "kart"
+      ],
+      "channel": "Şikayetvar",
+      "video_title": "Sahte A101, BİM, Şok Sitesi: 999 TL Derken Kartınızdan 24 Bin Çekilir"
+    },
+    {
+      "clip_id": "SAHIS_IBAN_KONTROL",
+      "source_url": "https://www.youtube.com/watch?v=4S6tbCBPif8",
+      "video_id": "4S6tbCBPif8",
+      "start_s": 171,
+      "end_s": 208,
+      "title": "Şahıs IBAN'ına para isteniyor: şirket yetkili mi?",
+      "transcript": "Bunu anlamanın yolu uygulamanın ana ekranından geçmiyor. Önce kullanım koşullarında veya sözleşmede şirketin tam unvanını bulun. Ardından bu şirketi Merkez Bankası'nın ödeme ve elektronik para kuruluşları listelerinde arayın. Marka başka lisanslı bir şirketin altyapısını kullanıyor olabilir ama bu ilişkinin doğrulanabilmesi gerekir. Bir de para gönderdiğiniz IBAN'daki alıcı adına bakın. İlgisiz bir kişi adına ödeme istenmesi tek başına dolandırıcılık kanıtı değildir ama ciddi bir uyarı işaretidir. Bu yüzden paranızı göndermeden önce ekrana değil ekranın arkasındaki şirkete bakın.",
+      "tags": [
+        "şahıs iban",
+        "kişisel iban",
+        "dijital cüzdan",
+        "ödeme uygulaması",
+        "merkez bankası",
+        "lisans",
+        "para çekim",
+        "alıcı adı"
+      ],
+      "channel": "Şikayetvar",
+      "video_title": "Sahte Dijital Cüzdan Tuzağı: Şahıs IBAN'ına Para Göndermeyin!"
+    },
+    {
+      "clip_id": "WHATSAPP_YENI_NUMARA",
+      "source_url": "https://www.youtube.com/watch?v=6Tov76fG9xo",
+      "video_id": "6Tov76fG9xo",
+      "start_s": 131,
+      "end_s": 160,
+      "title": "“Numaram değişti, acil para gönderir misin?” mesajı",
+      "transcript": "Ardından sahte bir ödeme bağlantısı gönderebilir, kart bilgilerinizi ya da doğrulama kodunuzu isteyebilir. Üstelik risk yalnızca markalarla da sınırlı değil. Arkadaşınızın adını ve fotoğrafını kullanan bir hesaptan da mesaj alabilirsiniz. Yeni hesabım bu, numaram değişti ya da acil para gönderebilir misin gibi bir mesaj tanıdığınız birinden gelmiş gibi görünebilir.",
+      "tags": [
+        "whatsapp",
+        "yeni numara",
+        "numaram değişti",
+        "acil para",
+        "tanıdık",
+        "arkadaş",
+        "anne",
+        "kardeş",
+        "fotoğraf"
+      ],
+      "channel": "Şikayetvar",
+      "video_title": "WhatsApp Kullanıcı Adı Nasıl Alınır? Sahte Hesaplardan Korunmanın 5 Yolu"
+    },
+    {
+      "clip_id": "WHATSAPP_DOGRULAMA_KURALLARI",
+      "source_url": "https://www.youtube.com/watch?v=6Tov76fG9xo",
+      "video_id": "6Tov76fG9xo",
+      "start_s": 260,
+      "end_s": 294,
+      "title": "WhatsApp'ta sahte hesaba karşı kurallar: kodu paylaşma, başka kanaldan doğrula",
+      "transcript": "Numarası görünmeyen bir hesaba nasıl yaklaşmak gerekir? Bir arkadaşınızın adı ve fotoğrafıyla mesaj gelirse ne yapılmalı? Yeni dönemde birkaç basit kurala mutlaka dikkat edin. Para ve bilgi taleplerini başka bir kanaldan doğrulayın. Kurumun kullanıcı adını resmi internet sitesinden kontrol edin. Doğrulama kodu paylaşmayın. Tanımadığınız QR kodlarını okutmayın. Kullanıcı adı rezervasyonu için internet sitelerine ödeme yapmayın. Şüpheli hesabı engelleyip WhatsApp'a bildirin.",
+      "tags": [
+        "whatsapp",
+        "doğrulama kodu",
+        "qr kod",
+        "sahte hesap",
+        "kurum taklidi",
+        "engelle",
+        "bildir",
+        "6 haneli kod"
+      ],
+      "channel": "Şikayetvar",
+      "video_title": "WhatsApp Kullanıcı Adı Nasıl Alınır? Sahte Hesaplardan Korunmanın 5 Yolu"
+    },
+    {
+      "clip_id": "SAHTE_SAVCI_POLIS_YAKALADI",
+      "source_url": "https://www.youtube.com/watch?v=gAv8f0cKHI4",
+      "video_id": "gAv8f0cKHI4",
+      "start_s": 300,
+      "end_s": 347,
+      "title": "Gerçek kayıt: “başsavcıyım” diyen dolandırıcıya telefonda polis cevap veriyor",
+      "transcript": "Alo, polis memuru, ilçe emniyetten. Siz kimsiniz, nerenin savcısısınız beyefendi? Yanınızdaki şahsı bir adliyeye gönderebilir misiniz? Nereye göndereyim, hangi adliyeye göndereyim? Biz gerekli işlemler için karakola götüreceğiz. İlk arayan numara dahil tüm numaralar bizde kayıtlı. Hakkınızda dolandırıcılıktan suç duyurusunda bulunacağız, bilginiz olsun beyefendi. Sicil numaranızı söyler misiniz? Sen kimsin? Ben sana sicil numaramı söyleyeyim, ismini söyle, TC'ni söyle, bilgilerini ver bize, biz bir bakalım. Vatandaşı arayıp da telefondan bloke koydum, bunu yaptım, şunu yaptım, savcıyım falan; bu dolandırıcılıklar sürekli.",
+      "tags": [
+        "savcı",
+        "başsavcı",
+        "polis",
+        "emniyet",
+        "soruşturma",
+        "terör örgütü",
+        "fetö",
+        "telefon",
+        "kimliğiniz kullanılmış",
+        "gizli operasyon"
+      ],
+      "channel": "Demirören Haber Ajansı",
+      "video_title": "Kendini başsavcı olarak tanıtan dolandırıcı, telefona cevap veren polisin sicil numarasını sordu"
+    },
+    {
+      "clip_id": "SAHTE_SAVCI_MAGDUR_UYARI",
+      "source_url": "https://www.youtube.com/watch?v=gAv8f0cKHI4",
+      "video_id": "gAv8f0cKHI4",
+      "start_s": 446,
+      "end_s": 478,
+      "title": "Savcı/polis diye arandıysan: kapat, emniyete git",
+      "transcript": "Çünkü bir panik yaratıyorlar, FETÖ örgütü, bilmem ne filan. Bu şekilde insanlara bir korkuyu yaratmaya çalışıyorlar. Kesinlikle inanmayınız. Ne olursa olsun öyle bir durumda direkt emniyete bilgi veriniz. Telefonlarınızı gerekirse kapatın, emniyete gidin, emniyette böyle bir şey var mı yok mu öğreniniz. Çünkü devletin hakimi, savcısı, polisi kesinlikle sizinle böyle bir muhabbete girmez. Çağıracaksa kolluk güçleri gelir alır sizi.",
+      "tags": [
+        "savcı aradı",
+        "polis aradı",
+        "emniyet",
+        "112",
+        "kapat",
+        "panik",
+        "soruşturma",
+        "ne yapmalı",
+        "hakim"
+      ],
+      "channel": "Demirören Haber Ajansı",
+      "video_title": "Kendini başsavcı olarak tanıtan dolandırıcı, telefona cevap veren polisin sicil numarasını sordu"
+    },
+    {
+      "clip_id": "FALLBACK_GENEL_SUPHE",
+      "source_url": "https://www.youtube.com/watch?v=CodNEKJQvCM",
+      "video_id": "CodNEKJQvCM",
+      "start_s": 50,
+      "end_s": 67,
+      "title": "Genel kural: gerçek olamayacak kadar iyiyse, muhtemelen değildir",
+      "transcript": "İşte kendimize her zaman sormamız gereken kilit soru bu. Eğer bir teklif, bir fırsat gerçek olamayacak kadar iyi görünüyorsa bilin ki muhtemelen gerçek değildir. Bu basit ama güçlü şüphe sizi on binlerce hatta yüz binlerce liralık bir kayıptan kurtarabilir.",
+      "tags": [
+        "genel",
+        "şüphe",
+        "fallback"
+      ],
+      "channel": "Şikayetvar",
+      "video_title": "Garantili Kazanç Tuzağı: En Yaygın Yatırım Dolandırıcılığı Yöntemleri"
+    }
+  ]
+}

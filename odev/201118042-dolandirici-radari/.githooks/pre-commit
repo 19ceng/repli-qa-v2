@@ -1,0 +1,12 @@
+#!/bin/sh
+# Regresyon kapısı: her commit'ten önce bütün test takımı yeşil olmalı.
+# Kurulum (bir kez): git config core.hooksPath odev/201118042-dolandirici-radari/.githooks
+DIR="$(git rev-parse --show-toplevel)/odev/201118042-dolandirici-radari"
+cd "$DIR" || exit 1
+echo "pre-commit: test takımı çalışıyor..."
+if ! python3 -m unittest discover -s tests -t . 2>/tmp/precommit_tests.log; then
+  tail -25 /tmp/precommit_tests.log
+  echo "pre-commit: TEST TAKIMI KIRMIZI, commit iptal edildi."
+  exit 1
+fi
+tail -3 /tmp/precommit_tests.log
