@@ -47,6 +47,7 @@ Karar motoru her çağrıda **tam olarak** şu alanları döndürür:
 ```json
 {
   "clip_id": "TIKANMA_YETISKIN",
+  "category": "tikanma",
   "confidence": 0.9,
   "reason": "'boğuldu' ve 'nefes alamıyor' ifadeleri tıkanma klibiyle eşleşti.",
   "fallback": false,
@@ -60,6 +61,7 @@ Karar motoru her çağrıda **tam olarak** şu alanları döndürür:
 | Alan | Kural |
 |---|---|
 | `clip_id` | **Daima** `catalog.json`'daki bir kayıt. Katalog dışı id asla dönmez. |
+| `category` | Seçilen klibin katalogdaki kategorisi. LLM'den değil, `catalog.json`'dan okunur. *(8. bölüme bakın.)* |
 | `confidence` | 0.0–1.0 |
 | `reason` | Seçimin kısa gerekçesi. Kullanıcıya cevap olarak değil, "Neden bu klip?" satırında gösterilir. |
 | `fallback` | `clip_id == "FALLBACK_112"` ise `true`. |
@@ -112,3 +114,13 @@ Karar motoru her çağrıda **tam olarak** şu alanları döndürür:
 
 Anahtar kelime ayarları ayrı bir geliştirme setiyle (`tests/dev_queries.json`) yapılır. Kurallar ayarlandıktan sonra ayrı bir
 **holdout** seti yazılır; bu set, sonuçlar görülmeden commit'lenir.
+
+## 8. Değişiklik notları (kod yazıldıktan sonra)
+
+Yukarıdaki bölümler kod öncesi hâliyle korunur; sonradan yapılan değişiklikler burada tarih ve gerekçesiyle yazılır.
+Kabul eşiklerinin hiçbiri değiştirilmedi.
+
+| Tarih | Değişiklik | Gerekçe |
+|---|---|---|
+| 2026-12-08 | **LLM seçici:** birincil model ücretsiz Gemini (Google AI Studio), 200 ms içinde cevap gelmezse paralel yedek Qwen (OpenRouter). İlk akla gelen "varsayılan Qwen" yerine bu yapılandırma canlıda. | Ücretsiz Gemini zaman zaman 503 ve zaman aşımı verdi; yedek istek p95'i eşiğin altında tutuyor. Ölçümler `eval_report.md`'de. |
+| 2026-12-08 | **Çıktı sözleşmesine `category` eklendi.** | Ders reposundaki sözleşme (`clip_id`, `category`, `confidence`, `reason`, `fallback`) bu alanı istiyor. Değer katalogdan okunur, üretilmez. TDD ile eklendi (kırmızı → yeşil commit). |

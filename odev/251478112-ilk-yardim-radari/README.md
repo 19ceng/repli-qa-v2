@@ -40,7 +40,7 @@ soru ─► normalize ─► önbellek ─► ön katman ───────�
                                     alan dışı)            LLM'e gitmez)        enum JSON şeması)       → FALLBACK_112)
 ```
 
-- **Cevap nesnesi bir katalog referansıdır:** `clip_id`, `confidence`, `reason`, `fallback`, `layer`, `latency_ms`, `cost_usd`, `tokens`.
+- **Cevap nesnesi bir katalog referansıdır:** `clip_id`, `category`, `confidence`, `reason`, `fallback`, `layer`, `latency_ms`, `cost_usd`, `tokens`.
   Metin, ses, link ya da aralık taşımaz. Arayüz videoyu, aralığı ve transkripti **`catalog.json`'daki kayıttan** okur.
 - **LLM'e giden istem yalnızca şunları içerir:** soru ve `clip_id | başlık | etiketler` listesi. Transkript ve link gönderilmez.
   Çıktı JSON şemasıyla kısıtlanır: `clip_id` bir **enum**'dur. Model katalog dışına çıkamaz; çıksa bile doğrulama katmanı yakalar.
