@@ -124,7 +124,6 @@ bir koşuda hiç cevap veremedi. Canlı sistem bu yüzden yedekli çalışıyor.
 - Karar motoru, Vercel fonksiyonları ve arayüz kodu.
 - Damıtma araçları (`tools/`).
 - Testler ve eval koşucusu.
-- Vercel kurulumunda adım adım yönlendirme.
 
 **Kendi kararlarım ve işlerim:**
 - Alanı (ilk yardım) seçtim.
