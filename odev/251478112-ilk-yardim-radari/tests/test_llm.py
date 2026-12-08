@@ -7,7 +7,6 @@ import pytest
 
 from src.catalog import load_catalog
 
-pytestmark = pytest.mark.xfail(strict=True, reason="TDD-red: OpenRouter seçici (enum şeması, maliyet) henüz yok")
 CAT = load_catalog()
 
 
