@@ -4,7 +4,6 @@ from src.catalog import FALLBACK_ID
 from tests.helpers import clip, small_catalog
 
 
-@pytest.mark.xfail(strict=True, reason="TDD-red: katalog doğrulayıcı henüz yok")
 def test_validate_catalog_rules():
     from src.catalog import validate_catalog
 

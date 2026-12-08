@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG_PATH = ROOT / "catalog.json"
 FALLBACK_ID = "FALLBACK_112"
+MIN_CLIP_S, MAX_CLIP_S = 10, 60
 
 
 @dataclass(frozen=True)
@@ -31,3 +32,23 @@ class Clip:
     @property
     def is_fallback(self) -> bool:
         return self.clip_id == FALLBACK_ID
+
+
+def validate_catalog(catalog: dict[str, Clip]) -> list[str]:
+    """Return rule violations (empty list = valid catalog)."""
+    errors = []
+    if FALLBACK_ID not in catalog:
+        errors.append(f"{FALLBACK_ID} fallback klibi yok")
+    for key, c in catalog.items():
+        if key != c.clip_id:
+            errors.append(f"{key}: anahtar ile clip_id farklı")
+        if not MIN_CLIP_S <= c.duration_s <= MAX_CLIP_S:
+            errors.append(f"{c.clip_id}: süre {c.duration_s} sn ({MIN_CLIP_S}-{MAX_CLIP_S} dışında)")
+        if not c.source_url.startswith("https://www.youtube.com/watch?v=") or c.video_id not in c.source_url:
+            errors.append(f"{c.clip_id}: source_url / video_id tutarsız")
+        for name in ("title", "transcript", "channel", "category"):
+            if not str(getattr(c, name)).strip():
+                errors.append(f"{c.clip_id}: {name} boş")
+        if not c.tags:
+            errors.append(f"{c.clip_id}: tags boş")
+    return errors
