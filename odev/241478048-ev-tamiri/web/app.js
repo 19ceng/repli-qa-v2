@@ -2,7 +2,7 @@
 // Yalnızca /api/route'un döndürdüğü KATALOG kaydını oynatır: YouTube gömme oynatıcısı, start_s–end_s aralığı.
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), wrap = $("player-wrap");
-let player = null, playerReady = false, pending = null, endTimer = null;
+let player = null, playerReady = false, pending = null, endTimer = null, revealTimer = null, waitingPlay = false;
 
 const fmt = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 const LAYER = { triyaj: "triyaj (sabit sorular)", keyword: "anahtar kelime", llm: "LLM seçici", guard: "guard", fallback: "fallback", kullanıcı: "kullanıcı seçti" };
@@ -15,7 +15,10 @@ window.onYouTubeIframeAPIReady = () => {
     playerVars: { rel: 0, modestbranding: 1, playsinline: 1 },
     events: {
       onReady: () => { playerReady = true; if (pending) play(pending); },
-      onStateChange: (e) => { if (e.data === YT.PlayerState.ENDED) backToUsta(); },
+      onStateChange: (e) => {
+        if (e.data === YT.PlayerState.PLAYING && waitingPlay) reveal();
+        if (e.data === YT.PlayerState.ENDED) backToUsta();
+      },
     },
   });
 };
@@ -25,8 +28,12 @@ if (window.YT && window.YT.Player && window.YT.loaded) window.onYouTubeIframeAPI
 function play(clip) {
   if (!playerReady) { pending = clip; return; }
   pending = null;
-  scene.hidden = true;
+  // Video arkada yüklenirken usta sahnesi önde kalır; oynamaya başlayınca kısa geçişle çekilir
   wrap.hidden = false;
+  waitingPlay = true;
+  $("scene-sub").textContent = "Video hazırlanıyor…";
+  clearTimeout(revealTimer);
+  revealTimer = setTimeout(reveal, 6000);  // oynatma olayı gelmezse yine de göster
   player.loadVideoById({ videoId: clip.video_id, startSeconds: clip.start_s, endSeconds: clip.end_s });
   // Bazı tarayıcılarda endSeconds sonrası ENDED gelmeyebilir: yedek zamanlayıcı
   clearInterval(endTimer);
@@ -36,8 +43,19 @@ function play(clip) {
   }, 400);
 }
 
+function reveal() {
+  if (!waitingPlay) return;
+  waitingPlay = false;
+  clearTimeout(revealTimer);
+  scene.classList.add("fade");
+  setTimeout(() => { if (!waitingPlay && scene.classList.contains("fade")) { scene.hidden = true; scene.classList.remove("fade"); } }, 300);
+}
+
 function backToUsta(title = "Usta Somun hazır", sub = "Başka bir derdin varsa yaz.") {
   clearInterval(endTimer);
+  clearTimeout(revealTimer);
+  waitingPlay = false;
+  scene.classList.remove("fade");
   wrap.hidden = true;
   scene.hidden = false;
   scene.classList.remove("busy");
@@ -192,6 +210,11 @@ function wake() {
   }
   armIdle();
 }
+// Açılışta usta el sallayarak karşılar
+setState("wave");
+$("scene-title").textContent = "Merhaba, ben Usta Somun!";
+setTimeout(() => { if (scene.dataset.state === "wave") { setState(null); $("scene-title").textContent = "Usta Somun hazır"; } }, 2600);
+
 $("q").addEventListener("input", wake);
 $("q").addEventListener("focus", wake);
 armIdle();
