@@ -94,6 +94,16 @@ DANGER = [(kind, re.compile(p)) for kind, p in [
     ("yapi", r"(kolon|kiris|tasiyici)\w* .*catla|deprem\w* .*(catla|hasar|yikil)"),
 ]]
 DANGER_REASON = "Tehlikeli durum ({}): kendin yapma, acil durum adımlarını uygula ve ilgili hattı ara."
+# Bariz konu dışı (LLM'e gitmeden; ücretsiz model 429 verse de doğru yanıt) -> video açılmaz, usta "alanım değil" der
+OFFTOPIC = [(k, re.compile(p)) for k, p in [
+    ("yemek", r"\b(tarif\w*|yemek tarif\w*|kek|pasta\w*|kurabiye\w*|borek\w*|corba\w*|pilav\w*|makarna\w*|ekmek\w*|menemen|ne pisir\w*)\b"),
+    ("spor", r"\b(mac|maci\w*|macta|maclar\w*|futbol\w*|basketbol\w*|skor\w*|super lig\w*)\b"),
+    ("saglik", r"\b(bas\w* agri\w*|ilac\w*|doktor\w*|hastalik\w*|grip\w*)\b"),
+    ("ders", r"\b(odev\w*|matematik\w*|sinav\w*|kod yaz\w*|python\w*)\b"),
+    ("hava", r"\b(hava durumu\w*|yagmur yagacak\w*)\b"),
+]]
+OFFTOPIC_REASON = "Konu dışı ({}): ev tamiri değil; video açılmadı."
+
 # Nesnesi/odası belli olmayan genel şikayet -> triyaj (oda -> belirti sorusu)
 VAGUE = [re.compile(p) for p in [
     r"^(evde |evimde )?(bir ?seyler?|bir ?sey|bir sorun|sorun|ariza|bir ariza)( var| ters gidiyor| bozuldu| oldu| cikti)\b",
@@ -130,6 +140,10 @@ def guard(norm: str, catalog: dict) -> Optional[tuple[str, str]]:
     for kind, rx in DANGER:
         if rx.search(norm):
             return fb["offtopic"], DANGER_REASON.format(kind)
+    if not room_of(norm, catalog):
+        for kind, rx in OFFTOPIC:
+            if rx.search(norm):
+                return fb["offtopic"], OFFTOPIC_REASON.format(kind)
     if only_room(norm, catalog):
         return fb["unsure"], "Yalnızca yer/cihaz belli; neyin bozulduğunu sormak için triyaj açılıyor."
     if any(rx.search(norm) for rx in VAGUE):

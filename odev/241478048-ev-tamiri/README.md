@@ -31,7 +31,7 @@ py server.py
 
 | Katman | Ne yapar | LLM? |
 |---|---|---|
-| **guard** | Boş, < 2 ya da > 500 karakter, prompt injection, "bana tarif yaz" gibi üretim talepleri → fallback. Tehlikeli durumlar (gaz, elektrik, su baskını, karbonmonoksit, yapı hasarı, yangın) → video yerine acil durum kartı. Genel şikayet ("evde bir şeyler ters gidiyor") ya da yalnızca oda/cihaz adı ("kombi") → triyaj | Hayır |
+| **guard** | Boş, < 2 ya da > 500 karakter, prompt injection, "bana tarif yaz" gibi üretim talepleri → fallback. Tehlikeli durumlar (gaz, elektrik, su baskını, karbonmonoksit, yapı hasarı, yangın) → video yerine acil durum kartı. Genel şikayet ("evde bir şeyler ters gidiyor") ya da yalnızca oda/cihaz adı ("kombi") → triyaj. Bariz konu dışı (yemek tarifi, maç, sağlık, ödev, hava durumu) → video açılmaz, usta "ben şef değilim" gibi konuya göre yazılmış bir cevap verir | Hayır |
 | **keyword** | Türkçe karaktersiz normalizasyon + anahtar kelime puanı. Net ve tek kazanan varsa karar verir (p95 < 1 ms) | Hayır |
 | **llm** | OpenRouter. İstemde **yalnızca** soru ve `clip_id + title + tags` listesi var. Çıktı JSON şemasıyla kısıtlı, `clip_id` alanı katalogdaki id'lerin `enum`'u | Evet |
 | **fallback** | Katalog dışı id, bozuk JSON, 2500 ms zaman aşımı, API hatası ya da düşük güven (< 0.5) → `FALLBACK_BELIRSIZ` | — |
@@ -59,6 +59,10 @@ Soru belirsizse usta video açmadan önce **sabit sorular** sorar. Sorular ve se
 - **Birden çok klibe uyan belirti** ("bir yerden su kaçırıyor", "ısınmıyor", "tıkandı"): LLM emin değilse tek bir daraltma sorusu sorulur ("Su tam olarak nereden geliyor?").
 
 Seçilen klip karar kartında `triyaj` katmanıyla görünür.
+
+### Konu dışı sorular
+
+"Bana kek tarifi ver" gibi bariz konu dışı sorular guard'da kalıp listesiyle yakalanır; böylece ücretsiz model 429 verse bile soru belirsiz sayılıp triyaja düşmez. Video açılmaz; usta önceden yazılmış bir cümleyle ("Ben şef değilim, ustayım!") alanının ev tamiri olduğunu söyler. LLM'in konu dışı dediği sorular da aynı şekilde video açmadan yanıtlanır. Şeffaflık: takım adları bilerek listeye konmadı, çünkü altın setteki A04 (Galatasaray) sorusuna göre ayar yapmış olurdum; A04 eskisi gibi LLM'e gider. Kalıplar ev sözcüğü (oda/cihaz) içeren sorularda devreye girmez ("duvara macun çektim" etkilenmez).
 
 ### Tehlikeli durumlar
 

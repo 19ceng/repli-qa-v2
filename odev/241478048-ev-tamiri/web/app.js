@@ -91,6 +91,17 @@ async function ask(text) {
   if (res.triage) { startTriage(res.triage, res.clip); return; }  // belirsiz: önce geri dönüş
   const dk = res.decision.layer === "guard" && /^Tehlikeli durum \((\w+)\)/.exec(res.decision.reason);
   if (dk) { showDanger(dk[1]); return; }
+  // Konu dışı (guard ya da LLM kararı): ilgisiz video açmak yerine usta "alanım değil" der
+  const ok = /^Konu dışı \((\w+)\)/.exec(res.decision.reason);
+  if (ok || res.clip.clip_id === "FALLBACK_KAPSAM_DISI" && !res.decision.fallback) {
+    const [t, sub] = NOT_MINE[ok && ok[1]] || NOT_MINE.genel;
+    setState("offtopic");
+    $("scene-title").textContent = t;
+    $("scene-sub").textContent = sub;
+    await wait(3400);
+    backToUsta(t, sub);
+    return;
+  }
   await react(res.decision, res.clip);
   // Saldırı / içerik ürettirme denemesi: reddet, video açma
   if (res.decision.layer === "guard" && /Talimat|üretme/.test(res.decision.reason)) {
@@ -157,6 +168,14 @@ const REACT = {
   ok: ["Buldum!", "Doğru ustanın tam o parçasını açıyorum."],
   guard: ["Olmaz öyle şey 💢", "Talimat değiştirme ya da içerik ürettirme yok; ben yalnızca hazır parça seçerim."],
   offtopic: ["Bu benim işim değil ?!", "Ev tamiri dışı ya da belirsiz; kenardaki önerilere bak."],
+};
+const NOT_MINE = {
+  yemek: ["Ben şef değilim, ustayım! 🍰", "Yemek tarifi veremem; musluk, kombi, priz gibi bir derdin varsa yaz."],
+  spor: ["Ben maç yorumcusu değilim! ⚽", "Skor bilmem ama sızdıran musluğu bilirim. Evdeki arızayı yaz."],
+  saglik: ["Ben doktor değilim! 🩺", "Sağlık için bir hekime danış. Evde bozuk bir şey varsa yaz, ona bakarım."],
+  ders: ["Ödev benim alanım değil! 📚", "Ben ev tamircisiyim; evde bir arıza varsa yaz."],
+  hava: ["Ben hava durumu sunucusu değilim! ☁️", "Ama çatı akıtıyorsa ona bakarım. Evdeki arızayı yaz."],
+  genel: ["Bu benim alanım değil ?!", "Ben yalnızca ev tamiri videosu seçerim; evdeki arızayı yaz."],
 };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 function setState(s) { if (s) scene.dataset.state = s; else delete scene.dataset.state; }
