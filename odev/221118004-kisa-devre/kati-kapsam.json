@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "apps": {
+    "odev/221118004-kisa-devre": {
+      "areas": {
+        "regression": true,
+        "unit": true,
+        "integration": true,
+        "system": true,
+        "api": true,
+        "load": true,
+        "security": true,
+        "recovery": true,
+        "acceptance": true,
+        "database": {
+          "reason": "Veritabanı yok; klipler salt okunur katalog JSON dosyasından okunur ve çalışma anında yazılmaz.",
+          "source": "odev/221118004-kisa-devre/catalog.json"
+        },
+        "migration": {
+          "reason": "Taşınacak kalıcı veri veya şema yok; katalog derleme betiğiyle baştan üretilir.",
+          "source": "odev/221118004-kisa-devre/tools/build_catalog.mjs"
+        },
+        "session": {
+          "reason": "Oturum, giriş, çerez veya kullanıcı hesabı yok; her istek bağımsız bir karardır.",
+          "source": "odev/221118004-kisa-devre/src/server.mjs"
+        },
+        "privacy": {
+          "reason": "Kişisel veri toplanmaz, soru kaydedilmez ve yanıta yansıtılmaz; yalnız klip seçimi için modele gider.",
+          "source": "odev/221118004-kisa-devre/src/server.mjs"
+        },
+        "dependencies": {
+          "reason": "Üçüncü taraf paket yok; yalnız Node.js yerleşik modülleri kullanılır.",
+          "source": "odev/221118004-kisa-devre/package.json"
+        },
+        "web-ui": {
+          "reason": "Arayüz henüz yok; arayüz eklendiği commit'te bu alan testli olarak açılacak.",
+          "source": "odev/221118004-kisa-devre/SPEC.md"
+        },
+        "accessibility": {
+          "reason": "Arayüz henüz yok; arayüzle birlikte klavye ve ekran okuyucu testleri eklenecek.",
+          "source": "odev/221118004-kisa-devre/SPEC.md"
+        },
+        "ios": {
+          "reason": "Yerel iOS uygulaması yok; teslim web uygulamasıdır.",
+          "source": "odev/221118004-kisa-devre/package.json"
+        },
+        "android": {
+          "reason": "Yerel Android uygulaması yok; teslim web uygulamasıdır.",
+          "source": "odev/221118004-kisa-devre/package.json"
+        }
+      },
+      "load": {
+        "pre-commit": {
+          "min_requests": 300,
+          "min_concurrency": 10,
+          "p95_ms": 200,
+          "min_duration_ms": 100,
+          "max_error_rate": 0
+        },
+        "final": {
+          "min_requests": 1000,
+          "min_concurrency": 20,
+          "p95_ms": 300,
+          "min_duration_ms": 300,
+          "max_error_rate": 0
+        }
+      }
+    }
+  }
+}
