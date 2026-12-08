@@ -10,10 +10,13 @@ import sys
 import urllib.error
 import urllib.request
 
-DEFAULT_MODEL = "gemini-3.1-flash-lite"
-# Ücretli katman fiyatı (USD / 1M token), ai.google.dev/gemini-api/docs/pricing, Aralık 2026.
-# Ücretsiz katmanda fiyat 0'dır; raporda "ücretli olsaydı" maliyeti gösterilir.
-PRICE_PER_M = {"gemini-3.1-flash-lite": (0.25, 1.50)}
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
+# Ücretli katman fiyatı (USD / 1M token), Aralık 2026. Ücretsiz katmanda gerçek ödeme 0'dır;
+# raporda "ücretli katman olsaydı" maliyeti gösterilir.
+# 3.1-flash-lite ücretsiz katmanda sürekli 503 (yoğun talep) verdiği için varsayılan 3.5-flash-lite (README).
+PRICE_PER_M = {"gemini-3.5-flash-lite": (0.30, 2.50), "gemini-3.1-flash-lite": (0.25, 1.50)}
+RETRY_CODES = (429, 503)
+MIN_RETRY_BUDGET = 1.5  # ikinci deneme için en az bu kadar saniye kalmalı
 ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
 SYSTEM = (
@@ -89,12 +92,21 @@ def make_gemini(api_key=None, model=None, timeout=None, fallback_id="FALLBACK_GE
     if not api_key:
         return None
     model = model or os.environ.get("GEMINI_MODEL", DEFAULT_MODEL)
-    timeout = float(timeout or os.environ.get("LLM_TIMEOUT", "4"))
+    timeout = float(timeout or os.environ.get("LLM_TIMEOUT", "7"))
 
     def call(query, choices):
         started = time.perf_counter()
-        payload = post(ENDPOINT.format(model=model), build_request(query, choices, fallback_id),
-                       {"Content-Type": "application/json", "x-goog-api-key": api_key}, timeout)
+        url = ENDPOINT.format(model=model)
+        body = build_request(query, choices, fallback_id)
+        headers = {"Content-Type": "application/json", "x-goog-api-key": api_key}
+        try:
+            payload = post(url, body, headers, timeout)
+        except urllib.error.HTTPError as exc:
+            left = timeout - (time.perf_counter() - started)
+            if exc.code not in RETRY_CODES or left < MIN_RETRY_BUDGET:
+                raise
+            time.sleep(0.2)
+            payload = post(url, body, headers, max(0.5, left - 0.2))  # tek yeniden deneme, kalan süreyle
         if time.perf_counter() - started > timeout:
             raise TimeoutError("llm yavaş")
         return parse_response(payload, model)

@@ -75,7 +75,6 @@ class RetryTests(unittest.TestCase):
         import urllib.error
         return urllib.error.HTTPError("u", code, "busy", {}, io.BytesIO(b"{}"))
 
-    @unittest.expectedFailure  # TDD kırmızı: yeniden deneme ve yeni model henüz yok
     def test_retries_once_on_503_then_succeeds(self):
         calls = []
 
@@ -90,7 +89,6 @@ class RetryTests(unittest.TestCase):
         self.assertEqual(len(calls), 2)
         self.assertLess(calls[1], 7)  # ikinci deneme kalan süreyle sınırlı
 
-    @unittest.expectedFailure  # TDD kırmızı: yeniden deneme ve yeni model henüz yok
     def test_does_not_retry_on_404_or_twice(self):
         for code, expected_calls in [(404, 1), (503, 2)]:
             calls = []
@@ -104,7 +102,6 @@ class RetryTests(unittest.TestCase):
                 llm("x", llm_choices(CATALOG))
             self.assertEqual(len(calls), expected_calls, code)
 
-    @unittest.expectedFailure  # TDD kırmızı: yeniden deneme ve yeni model henüz yok
     def test_default_model_and_price(self):
         from src.llm import DEFAULT_MODEL, PRICE_PER_M
         self.assertEqual(DEFAULT_MODEL, "gemini-3.5-flash-lite")
