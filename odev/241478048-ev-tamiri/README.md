@@ -4,7 +4,7 @@
 > Emirhan Dede · 241478048
 
 **Canlı uygulama:** https://ev-tamiri-acil-hatti.vercel.app
-**Demo video:** _(eklenecek)_
+**Demo video (77 sn):** _(YouTube linki eklenecek)_ · yedek: [demo/demo.mp4](demo/demo.mp4). Canlı siteden [`tools/record_demo.py`](tools/record_demo.py) ile otomatik kaydedildi (sahneleme yok). Üstteki adım başlığı karar kartındaki gerçek katmanı okur; konu dışı adımında ücretsiz modelin `429` hız sınırı verdiği ve sistemin güvenli fallback'e düştüğü an da olduğu gibi görünür. Playwright ses kaydetmediği için videoda YouTube klibinin sesi yok.
 
 "Musluk kapalıyken bile damlatıyor", "sigorta sürekli atıyor", "kombinin basıncı düştü"… Evde bir şey bozulduğunda YouTube'da binlerce video var. Ama kimse 8 dakikalık videonun içinde aradığı 40 saniyeyi bulmakla uğraşmak istemez. Bu sistem derdi alır, önceden damıtılmış **24 parçalık** katalogdan (22 yanıt + 2 fallback) birini seçer ve o parçayı gerçek ustanın videosundan **tam `start`–`end` aralığında** oynatır.
 
