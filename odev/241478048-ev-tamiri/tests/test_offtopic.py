@@ -23,3 +23,17 @@ def test_home_repair_not_offtopic():
               "mutfakta lavabo tıkandı", "sigorta atıyor"]:
         res = g(q)
         assert not (res and res[1].startswith("Konu dışı")), q
+
+
+def test_model_specific_install_redirected():
+    for q in ["gardırop nasıl kurulur", "IKEA dolabını monte edemiyorum", "klima montajı nasıl yapılır",
+              "bulaşık makinesi kurulumu"]:
+        clip, reason = g(q)
+        assert clip == CAT["fallbacks"]["offtopic"] and reason.startswith("Modele özel kurulum"), q
+
+
+def test_repair_and_catalog_installs_not_redirected():
+    for q in ["dolap kapağı sarkıyor", "dolap menteşesi gevşedi", "priz montajı", "avize montajı",
+              "kurutma makinesi ısıtmıyor"]:
+        res = g(q)
+        assert not (res and res[1].startswith("Modele özel")), q

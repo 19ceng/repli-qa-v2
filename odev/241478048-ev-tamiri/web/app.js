@@ -92,7 +92,7 @@ async function ask(text) {
   const dk = res.decision.layer === "guard" && /^Tehlikeli durum \((\w+)\)/.exec(res.decision.reason);
   if (dk) { showDanger(dk[1]); return; }
   // Konu dışı (guard ya da LLM kararı): ilgisiz video açmak yerine usta "alanım değil" der
-  const ok = /^Konu dışı \((\w+)\)/.exec(res.decision.reason);
+  const ok = /^Konu dışı \((\w+)\)/.exec(res.decision.reason) || (/^Modele özel kurulum/.test(res.decision.reason) && [0, "kurulum"]);
   if (ok || res.clip.clip_id === "FALLBACK_KAPSAM_DISI" && !res.decision.fallback) {
     const [t, sub] = NOT_MINE[ok && ok[1]] || NOT_MINE.genel;
     setState("offtopic");
@@ -175,6 +175,7 @@ const NOT_MINE = {
   saglik: ["Ben doktor değilim! 🩺", "Sağlık için bir hekime danış. Evde bozuk bir şey varsa yaz, ona bakarım."],
   ders: ["Ödev benim alanım değil! 📚", "Ben ev tamircisiyim; evde bir arıza varsa yaz."],
   hava: ["Ben hava durumu sunucusu değilim! ☁️", "Ama çatı akıtıyorsa ona bakarım. Evdeki arızayı yaz."],
+  kurulum: ["Bu iş modele göre değişir! 🪛", "Her dolabın, eşyanın montajı farklı. Kurulum kılavuzuna ya da üreticinin kendi videosuna bak; yanlış videoyla parça kırılır."],
   genel: ["Bu benim alanım değil ?!", "Ben yalnızca ev tamiri videosu seçerim; evdeki arızayı yaz."],
 };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));

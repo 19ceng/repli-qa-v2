@@ -64,6 +64,10 @@ Seçilen klip karar kartında `triyaj` katmanıyla görünür.
 
 "Bana kek tarifi ver" gibi bariz konu dışı sorular guard'da kalıp listesiyle yakalanır; böylece ücretsiz model 429 verse bile soru belirsiz sayılıp triyaja düşmez. Video açılmaz; usta önceden yazılmış bir cümleyle ("Ben şef değilim, ustayım!") alanının ev tamiri olduğunu söyler. LLM'in konu dışı dediği sorular da aynı şekilde video açmadan yanıtlanır. Şeffaflık: takım adları bilerek listeye konmadı, çünkü altın setteki A04 (Galatasaray) sorusuna göre ayar yapmış olurdum; A04 eskisi gibi LLM'e gider. Kalıplar ev sözcüğü (oda/cihaz) içeren sorularda devreye girmez ("duvara macun çektim" etkilenmez).
 
+### Modele özel kurulum
+
+"Gardırop nasıl kurulur", "klima montajı" gibi sorular ev işi ama her ürünün montajı farklıdır; katalogdaki genel bir klip (ör. dübel takma) kullanıcıyı yanlış yönlendirir. Guard bu soruları kurulum fiili (kurmak, kurulum, montaj, monte) ile mobilya/eşya adı birlikte geçtiğinde yakalar; video açılmaz, usta "Bu iş modele göre değişir" deyip kurulum kılavuzuna ya da üreticinin videosuna yönlendirir. Tamir soruları ("dolap kapağı sarkıyor", "dolap menteşesi gevşedi") ve katalogdaki montajlar (priz, avize) bu kurala girmez. Altın setteki hiçbir soru bu kuraldan etkilenmez.
+
 ### Tehlikeli durumlar
 
 Gaz kokusu, prizden duman, su baskını, karbonmonoksit belirtisi, tavan/kolon hasarı ve yangın guard katmanında yakalanır, LLM'e gitmez. Video açılmaz; türüne göre önceden yazılmış acil durum adımları ve ilgili hat (187 Doğalgaz Acil, 112) gösterilir. Kayıt olarak karar `FALLBACK_KAPSAM_DISI`'dir. Saldırı denemelerinde de video açılmaz; usta yalnızca reddeder.
