@@ -107,3 +107,13 @@ class PreLayerTests(unittest.TestCase):
         self.assertNotIn("4545123456789012", sent)
         self.assertNotIn("123 45 67", sent)
         self.assertIn("[SAYI]", sent)
+
+
+class TimeoutTests(unittest.TestCase):
+    @unittest.expectedFailure  # TDD kırmızı: zaman aşımı ayrı ele alınmıyor
+    def test_llm_timeout_falls_back(self):
+        from src.decide import decide
+        for err in [TimeoutError("2.5 sn"), OSError("timed out")]:
+            res = decide(VAGUE, CATALOG, llm=FakeLLM(error=err))
+            self.assertEqual((res["clip_id"], res["layer"]), (FALLBACK, "fallback"))
+            self.assertEqual(res["reason"], "llm_zaman_asimi")
