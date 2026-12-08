@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -32,6 +33,22 @@ class Clip:
     @property
     def is_fallback(self) -> bool:
         return self.clip_id == FALLBACK_ID
+
+
+def load_catalog(path: Path = CATALOG_PATH) -> dict[str, Clip]:
+    """Read catalog.json (a list of records) into {clip_id: Clip}, keeping file order."""
+    records = json.loads(Path(path).read_text(encoding="utf-8"))
+    catalog: dict[str, Clip] = {}
+    for r in records:
+        clip = Clip(
+            clip_id=r["clip_id"], category=r["category"], title=r["title"], source_url=r["source_url"],
+            video_id=r["video_id"], channel=r["channel"], start_s=int(r["start_s"]), end_s=int(r["end_s"]),
+            transcript=r["transcript"], tags=tuple(r["tags"]), verified=bool(r.get("verified", False)),
+        )
+        if clip.clip_id in catalog:
+            raise ValueError(f"tekrarlanan clip_id: {clip.clip_id}")
+        catalog[clip.clip_id] = clip
+    return catalog
 
 
 def validate_catalog(catalog: dict[str, Clip]) -> list[str]:

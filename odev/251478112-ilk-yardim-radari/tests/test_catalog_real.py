@@ -3,7 +3,6 @@ import pytest
 from src.catalog import FALLBACK_ID
 
 
-@pytest.mark.xfail(strict=True, reason="TDD-red: catalog.json yükleyici henüz yok")
 def test_real_catalog_loads_and_is_valid():
     from src.catalog import load_catalog, validate_catalog
 
