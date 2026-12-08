@@ -35,7 +35,7 @@ function failureReason(err) {
   if (status) return `model hatası (HTTP ${status})`;
   const code = err?.cause?.code;
   if (code === 'ERR_INVALID_URL') return 'model adresi geçersiz';
-  if (err?.message === 'model boş yanıt verdi') return err.message;
+  if (err?.message === 'model boş yanıt verdi' || err?.message === 'model anahtarı geçersiz karakter içeriyor') return err.message;
   if (err?.name === 'SyntaxError') return 'model yanıtı okunamadı';
   if (typeof code === 'string' && /^[A-Z][A-Z_]+$/.test(code)) return `model bağlantı hatası (${code})`;
   return 'model hatası';

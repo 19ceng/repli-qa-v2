@@ -65,21 +65,39 @@ async function providerMessage(res, apiKey) {
   return text.replace(/\s+/g, ' ').trim().slice(0, 300) || 'boş gövde';
 }
 
+export const KEY_CHARS = 'model anahtarı geçersiz karakter içeriyor';
+
 /**
  * @returns {(input: { query: string, catalog: object }) => Promise<string>}
  * Throws on timeout, HTTP error or an empty reply; the router turns that into the fallback clip.
  */
 export function createLlm({ apiKey, model, baseUrl, timeoutMs = 2200, responseFormat, fetch = globalThis.fetch, onUsage }) {
   const url = `${baseUrl.replace(/\/+$/, '')}/chat/completions`;
+  // A pasted key with a line break or a non-ASCII character cannot go into a header; Node's error
+  // message would quote the key, so the request is refused here with a key-free message.
+  const badKey = Boolean(apiKey) && /[^\x21-\x7e]/.test(apiKey);
+  const mask = (text) => (apiKey ? String(text).split(apiKey).join('[anahtar]') : String(text));
   return async ({ query, catalog }) => {
+    if (badKey) throw new Error(KEY_CHARS);
     const headers = { 'content-type': 'application/json' };
     if (apiKey) headers.authorization = `Bearer ${apiKey}`;
-    const res = await fetch(url, {
-      method: 'POST',
-      headers,
-      body: JSON.stringify(buildRequest(query, catalog, model, { responseFormat })),
-      signal: AbortSignal.timeout(timeoutMs),
-    });
+    let res;
+    try {
+      res = await fetch(url, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(buildRequest(query, catalog, model, { responseFormat })),
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+    } catch (err) {
+      // Keep name and cause (timeout, connection codes) but never the key.
+      if (err && typeof err.message === 'string' && apiKey && err.message.includes(apiKey)) {
+        const safe = new Error(mask(err.message), { cause: err.cause });
+        safe.name = err.name;
+        throw safe;
+      }
+      throw err;
+    }
     if (!res.ok) throw new Error(`model HTTP ${res.status}: ${await providerMessage(res, apiKey)}`);
     const data = await res.json();
     if (data.usage) onUsage?.(data.usage);
