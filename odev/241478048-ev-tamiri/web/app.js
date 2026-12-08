@@ -5,7 +5,7 @@ const scene = $("scene"), wrap = $("player-wrap");
 let player = null, playerReady = false, pending = null, endTimer = null, revealTimer = null, waitingPlay = false;
 
 const fmt = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
-const LAYER = { triyaj: "triyaj (sabit sorular)", keyword: "anahtar kelime", llm: "LLM seçici", guard: "guard", fallback: "fallback", kullanıcı: "kullanıcı seçti" };
+const LAYER = { triyaj: "netleştirme soruları", keyword: "anahtar kelime", llm: "LLM seçici", guard: "guard", fallback: "fallback", kullanıcı: "kullanıcı seçti" };
 
 // --- YouTube IFrame API
 window.onYouTubeIframeAPIReady = () => {
@@ -156,7 +156,7 @@ async function pickTriage(leaf, room) {
   $("triage").hidden = true;
   const clip = await (await fetch("api/route?clip=" + encodeURIComponent(leaf.clip_id))).json();
   const d = { clip_id: clip.clip_id, layer: "triyaj", fallback: false, confidence: 1, latency_ms: 0, cost_usd: 0,
-              reason: `Triyajda seçildi: ${room} → ${leaf.label}` };
+              reason: `Netleştirme sorularında seçildi: ${room} → ${leaf.label}` };
   show(`${room} → ${leaf.label}`, d, clip, [], null);
   await react(d, clip);
   play(clip);

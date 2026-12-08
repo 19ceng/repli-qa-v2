@@ -4,7 +4,7 @@
 > Emirhan Dede · 241478048
 
 **Canlı uygulama:** https://ev-tamiri-acil-hatti.vercel.app
-**Demo video (92 sn):** [youtu.be/q1TxiadkHM0](https://youtu.be/q1TxiadkHM0) · yedek: [demo/demo.mp4](demo/demo.mp4). Canlı siteden [`tools/record_demo.py`](tools/record_demo.py) ile otomatik kaydedildi (sahneleme yok). Önce video açması gereken üç soru (musluk, Türkçe karaktersiz sigorta, petek) doğru klibin doğru aralığını oynatır; sonra video açmaması gereken beş durum gösterilir: belirsiz soru (triyaj soruları), gaz kokusu (acil durum kartı), saldırı, konu dışı ve modele özel kurulum. Üstteki adım başlığı karar kartındaki gerçek katmanı okur. Şeffaflık: demo soruları anahtar kelime ve guard katmanının yakaladığı sorulardan seçildi; ücretsiz model sık sık `429` verdiği için LLM katmanı videoda görünmez, onun ölçümü eval raporundadır. Playwright ses kaydetmediği için videoda YouTube klibinin sesi yok.
+**Demo video (92 sn):** [youtu.be/q1TxiadkHM0](https://youtu.be/q1TxiadkHM0) · yedek: [demo/demo.mp4](demo/demo.mp4). Canlı siteden [`tools/record_demo.py`](tools/record_demo.py) ile otomatik kaydedildi (sahneleme yok). Önce video açması gereken üç soru (musluk, Türkçe karaktersiz sigorta, petek) doğru klibin doğru aralığını oynatır; sonra video açmaması gereken beş durum gösterilir: belirsiz soru (netleştirme soruları soruları), gaz kokusu (acil durum kartı), saldırı, konu dışı ve modele özel kurulum. Üstteki adım başlığı karar kartındaki gerçek katmanı okur. Şeffaflık: demo soruları anahtar kelime ve guard katmanının yakaladığı sorulardan seçildi; ücretsiz model sık sık `429` verdiği için LLM katmanı videoda görünmez, onun ölçümü eval raporundadır. Playwright ses kaydetmediği için videoda YouTube klibinin sesi yok.
 
 "Musluk kapalıyken bile damlatıyor", "sigorta sürekli atıyor", "kombinin basıncı düştü"… Evde bir şey bozulduğunda YouTube'da binlerce video var. Ama kimse 8 dakikalık videonun içinde aradığı 40 saniyeyi bulmakla uğraşmak istemez. Bu sistem derdi alır, önceden damıtılmış **24 parçalık** katalogdan (22 yanıt + 2 fallback) birini seçer ve o parçayı gerçek ustanın videosundan **tam `start`–`end` aralığında** oynatır.
 
@@ -31,7 +31,7 @@ py server.py
 
 | Katman | Ne yapar | LLM? |
 |---|---|---|
-| **guard** | Boş, < 2 ya da > 500 karakter, prompt injection, "bana tarif yaz" gibi üretim talepleri → fallback. Tehlikeli durumlar (gaz, elektrik, su baskını, karbonmonoksit, yapı hasarı, yangın) → video yerine acil durum kartı. Genel şikayet ("evde bir şeyler ters gidiyor") ya da yalnızca oda/cihaz adı ("kombi") → triyaj. Bariz konu dışı (yemek tarifi, maç, sağlık, ödev, hava durumu) → video açılmaz, usta "ben şef değilim" gibi konuya göre yazılmış bir cevap verir | Hayır |
+| **guard** | Boş, < 2 ya da > 500 karakter, prompt injection, "bana tarif yaz" gibi üretim talepleri → fallback. Tehlikeli durumlar (gaz, elektrik, su baskını, karbonmonoksit, yapı hasarı, yangın) → video yerine acil durum kartı. Genel şikayet ("evde bir şeyler ters gidiyor") ya da yalnızca oda/cihaz adı ("kombi") → netleştirme soruları. Bariz konu dışı (yemek tarifi, maç, sağlık, ödev, hava durumu) → video açılmaz, usta "ben şef değilim" gibi konuya göre yazılmış bir cevap verir | Hayır |
 | **keyword** | Türkçe karaktersiz normalizasyon + anahtar kelime puanı. Net ve tek kazanan varsa karar verir (p95 < 1 ms) | Hayır |
 | **llm** | OpenRouter. İstemde **yalnızca** soru ve `clip_id + title + tags` listesi var. Çıktı JSON şemasıyla kısıtlı, `clip_id` alanı katalogdaki id'lerin `enum`'u | Evet |
 | **fallback** | Katalog dışı id, bozuk JSON, 2500 ms zaman aşımı, API hatası ya da düşük güven (< 0.5) → `FALLBACK_BELIRSIZ` | — |
@@ -50,7 +50,7 @@ Spinner yerine bu projeye özgü, kodla çizilmiş bir tesisatçı var. Sarı ba
 
 Balonlarda yalnızca simge ve sabit kısa etiketler bulunur. Dinamik metin yoktur.
 
-### Belirsiz soruda geri dönüş (triyaj)
+### Belirsiz soruda geri dönüş: netleştirme soruları
 
 Soru belirsizse usta video açmadan önce **sabit sorular** sorar. Sorular ve seçenekler `catalog.json` içindeki `triage` ağacında önceden yazılıdır; her yaprak katalogdaki bir klibe gider, soru anında metin üretilmez.
 
@@ -58,11 +58,11 @@ Soru belirsizse usta video açmadan önce **sabit sorular** sorar. Sorular ve se
 - **Yalnızca oda/cihaz** ("banyoda sorun var", "kombi"): oda sorusu atlanır, doğrudan o odanın belirtileri sorulur.
 - **Birden çok klibe uyan belirti** ("bir yerden su kaçırıyor", "ısınmıyor", "tıkandı"): LLM emin değilse tek bir daraltma sorusu sorulur ("Su tam olarak nereden geliyor?").
 
-Seçilen klip karar kartında `triyaj` katmanıyla görünür.
+Seçilen klip karar kartında `netleştirme soruları` katmanıyla görünür.
 
 ### Konu dışı sorular
 
-"Bana kek tarifi ver" gibi bariz konu dışı sorular guard'da kalıp listesiyle yakalanır; böylece ücretsiz model 429 verse bile soru belirsiz sayılıp triyaja düşmez. Video açılmaz; usta önceden yazılmış bir cümleyle ("Ben şef değilim, ustayım!") alanının ev tamiri olduğunu söyler. LLM'in konu dışı dediği sorular da aynı şekilde video açmadan yanıtlanır. Şeffaflık: takım adları bilerek listeye konmadı, çünkü altın setteki A04 (Galatasaray) sorusuna göre ayar yapmış olurdum; A04 eskisi gibi LLM'e gider. Kalıplar ev sözcüğü (oda/cihaz) içeren sorularda devreye girmez ("duvara macun çektim" etkilenmez).
+"Bana kek tarifi ver" gibi bariz konu dışı sorular guard'da kalıp listesiyle yakalanır; böylece ücretsiz model 429 verse bile soru belirsiz sayılıp netleştirme sorularına düşmez. Video açılmaz; usta önceden yazılmış bir cümleyle ("Ben şef değilim, ustayım!") alanının ev tamiri olduğunu söyler. LLM'in konu dışı dediği sorular da aynı şekilde video açmadan yanıtlanır. Şeffaflık: takım adları bilerek listeye konmadı, çünkü altın setteki A04 (Galatasaray) sorusuna göre ayar yapmış olurdum; A04 eskisi gibi LLM'e gider. Kalıplar ev sözcüğü (oda/cihaz) içeren sorularda devreye girmez ("duvara macun çektim" etkilenmez).
 
 ### Modele özel kurulum
 

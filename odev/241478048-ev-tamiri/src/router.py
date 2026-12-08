@@ -155,9 +155,9 @@ def guard(norm: str, catalog: dict) -> Optional[tuple[str, str]]:
             if rx.search(norm):
                 return fb["offtopic"], OFFTOPIC_REASON.format(kind)
     if only_room(norm, catalog):
-        return fb["unsure"], "Yalnızca yer/cihaz belli; neyin bozulduğunu sormak için triyaj açılıyor."
+        return fb["unsure"], "Yalnızca yer/cihaz belli; neyin bozulduğunu sormak için netleştirme soruları açılıyor."
     if any(rx.search(norm) for rx in VAGUE):
-        return fb["unsure"], "Genel şikayet: sorunun hangi odada/nerede olduğu belli değil; triyaj soruları soruluyor."
+        return fb["unsure"], "Genel şikayet: sorunun hangi odada/nerede olduğu belli değil; netleştirme soruları soruluyor."
     return None
 
 

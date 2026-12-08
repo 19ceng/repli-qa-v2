@@ -116,7 +116,7 @@ def main():
         ask_video(page, "Peteğin üstü soğuk, altı sıcak", "3 · Isıtma sorusu → sahne de değişir")
 
         # Video açmaması gerekenler: hiçbirinde video yok
-        ask(page, "Evde bir şeyler ters gidiyor", "4 · Belirsiz soru → video yok, önce sabit triyaj soruları", 3)
+        ask(page, "Evde bir şeyler ters gidiyor", "4 · Belirsiz soru → video yok, önce sabit netleştirme soruları", 3)
         page.click("#tri-opts button >> text=Kombi")
         banner(page, "4 · Oda seçildi → belirtisi soruluyor (video hâlâ yok)")
         time.sleep(3.5)
