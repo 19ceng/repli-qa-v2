@@ -35,7 +35,9 @@
    "çocuk",
    "çocuğum",
    "oğlum",
-   "kızım"
+   "kızım",
+   "yuttu",
+   "oyuncak"
   ]
  },
  {
@@ -204,7 +206,9 @@
    "derin kesik",
    "bıçak kesti",
    "çok kan kaybı",
-   "yaradan kan akıyor"
+   "yaradan kan akıyor",
+   "kesik var",
+   "kan akıyor"
   ]
  },
  {
@@ -345,7 +349,8 @@
    "ayağını burktu",
    "bileğini burktu",
    "şişti",
-   "incindi"
+   "incindi",
+   "burktu"
   ],
   "transcript": "Peki arkadaşınızın ya da çocuğunuzun bir yeri burkulursa ne yaparsınız? Burkulan eklem, sıkıştırıcı bir bandajla dolaşımı engellemeyecek şekilde sarılır. Şişliği azaltmak için bölge yukarı kaldırılır, soğuk uygulama yapılır, hareket ettirilmez. Uzun süre geçmiyorsa tıbbi yardım alınır."
  },

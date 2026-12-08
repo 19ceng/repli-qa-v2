@@ -42,7 +42,9 @@
       "çocuk",
       "çocuğum",
       "oğlum",
-      "kızım"
+      "kızım",
+      "yuttu",
+      "oyuncak"
     ],
     "verified": false
   },
@@ -251,7 +253,9 @@
       "derin kesik",
       "bıçak kesti",
       "çok kan kaybı",
-      "yaradan kan akıyor"
+      "yaradan kan akıyor",
+      "kesik var",
+      "kan akıyor"
     ],
     "verified": false
   },
@@ -426,7 +430,8 @@
       "ayağını burktu",
       "bileğini burktu",
       "şişti",
-      "incindi"
+      "incindi",
+      "burktu"
     ],
     "verified": false
   },
