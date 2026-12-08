@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SPEC = ROOT / "tools" / "catalog_spec.json"
 SOURCES = ROOT / "tools" / "sources"
 OUT = ROOT / "catalog.json"
+CHANNEL_TR = {"Turkish Red Crescent Academy": "Türk Kızılay Akademi", "Turkish Red Crescent": "Türk Kızılay"}
 
 
 def transcript(cues: list[dict], start: float, end: float) -> str:
@@ -42,7 +43,8 @@ def main() -> int:
             "title": item["title"],
             "source_url": src["source_url"],
             "video_id": item["video_id"],
-            "channel": src["channel"],
+            # yt-dlp may return a localized (English) channel name; use the channel's Turkish name
+            "channel": CHANNEL_TR.get(src["channel"], src["channel"]),
             "start_s": item["start_s"],
             "end_s": item["end_s"],
             # hand-corrected transcript (unpunctuated or wrong auto-captions) wins over the raw captions
