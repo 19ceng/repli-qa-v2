@@ -7,6 +7,7 @@ import json
 from src.catalog import load_catalog
 from src.config import Settings, get_settings
 from src.gemini import GeminiClient
+from src.hedge import HedgedLLM
 from src.limits import BudgetedLLM, RateLimiter
 from src.llm import OpenRouterClient
 from src.router import Router
@@ -15,13 +16,17 @@ MAX_BODY = 4 * 1024
 
 
 def make_llm(s: Settings):
-    """Gemini (AI Studio free tier) by default when its key exists; OpenRouter when chosen or the only key."""
-    provider = s.llm_provider or ("gemini" if s.gemini_api_key else "openrouter")
-    if provider == "gemini" and s.gemini_api_key:
-        return GeminiClient(s.gemini_api_key, s.gemini_model, s.timeout_ms / 1000)
-    if s.api_key:
-        return OpenRouterClient(s.api_key, s.model, s.timeout_ms / 1000)
-    return None
+    """Both keys: free Gemini hedged by OpenRouter. One key: that provider. No key: rules only.
+    LLM_PROVIDER=gemini|openrouter forces a single provider (used by the eval to compare them)."""
+    gemini = GeminiClient(s.gemini_api_key, s.gemini_model, s.timeout_ms / 1000) if s.gemini_api_key else None
+    openrouter = OpenRouterClient(s.api_key, s.model, s.timeout_ms / 1000) if s.api_key else None
+    if s.llm_provider == "gemini":
+        return gemini
+    if s.llm_provider == "openrouter":
+        return openrouter
+    if gemini and openrouter:
+        return HedgedLLM(gemini, openrouter, hedge_after_s=1.0)
+    return gemini or openrouter
 
 
 class App:

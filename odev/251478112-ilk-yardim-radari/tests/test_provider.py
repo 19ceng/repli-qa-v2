@@ -23,7 +23,6 @@ def test_gemini_alone_when_only_its_key_exists(env):
     assert isinstance(llm, GeminiClient) and llm.model == "gm"
 
 
-@pytest.mark.xfail(strict=True, reason="TDD-red: iki anahtar varken yedekli seçici henüz bağlanmadı")
 def test_both_keys_mean_gemini_hedged_by_openrouter(env):
     from src.app import make_llm
     from src.gemini import GeminiClient
