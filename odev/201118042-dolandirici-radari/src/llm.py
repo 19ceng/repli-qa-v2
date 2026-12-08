@@ -89,7 +89,7 @@ def make_gemini(api_key=None, model=None, timeout=None, fallback_id="FALLBACK_GE
     if not api_key:
         return None
     model = model or os.environ.get("GEMINI_MODEL", DEFAULT_MODEL)
-    timeout = float(timeout or os.environ.get("LLM_TIMEOUT", "2.5"))
+    timeout = float(timeout or os.environ.get("LLM_TIMEOUT", "4"))
 
     def call(query, choices):
         started = time.perf_counter()
