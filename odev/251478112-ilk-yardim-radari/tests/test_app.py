@@ -5,7 +5,6 @@ import pytest
 from src.catalog import FALLBACK_ID
 from src.router import CONTRACT_KEYS
 
-pytestmark = pytest.mark.xfail(strict=True, reason="TDD-red: HTTP katmanı (src/app.py) henüz yok")
 
 
 def test_route_returns_contract():
@@ -42,5 +41,5 @@ def test_daily_llm_budget_falls_back_without_calling_model():
 def test_health_never_leaks_key():
     from src.app import App
     from tests.helpers import FakeLLM
-    status, body = App(llm=FakeLLM({}), api_key_for_test="sk-or-v1-gizli").handle_health()
+    status, body = App(llm=FakeLLM({}), api_key="sk-or-v1-gizli").handle_health()
     assert status == 200 and body["llm"] is True and "gizli" not in json.dumps(body)
