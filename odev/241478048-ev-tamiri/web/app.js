@@ -94,7 +94,11 @@ function startTriage(tree, fallbackClip) {
     }
   };
   $("tri-skip").onclick = () => { box.hidden = true; setState(null); play(fallbackClip); };
-  render(tree, null);
+  // Nereden başlanacak: belirti çok anlamlıysa daraltılmış soru, oda belliyse o odanın sorusu, yoksa en baş
+  const room = tree.start && tree.options.find((o) => o.label === tree.start);
+  if (tree.narrow) render({ ...tree.narrow, label: room ? room.label : "Belirti" }, tree);
+  else if (room) render(room, tree);
+  else render(tree, null);
   box.hidden = false;
 }
 

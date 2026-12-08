@@ -29,7 +29,8 @@ def test_vague_question_returns_triage_not_generated_text(monkeypatch):
     monkeypatch.setattr(service, "client", lambda: None)
     r = service.handle("Evde bir şeyler ters gidiyor")
     assert r["decision"]["clip_id"] == CATALOG["fallbacks"]["unsure"]
-    assert r["triage"] == CATALOG["triage"]  # birebir katalogdaki sabit ağaç
+    for k in ("question", "options"):
+        assert r["triage"][k] == CATALOG["triage"][k]  # birebir katalogdaki sabit ağaç
 
 
 def test_clear_question_has_no_triage(monkeypatch):
@@ -74,3 +75,9 @@ def test_ambiguous_symptom_narrows_to_catalog_candidates(monkeypatch):
     assert 2 <= len(narrow["options"]) <= 5
     assert {o["clip_id"] for o in narrow["options"]} <= ANSWER_IDS
     assert narrow["question"]  # sabit metin
+
+
+def test_symptom_questions_point_to_catalog_clips():
+    for sym in CATALOG["triage"]["symptoms"]:
+        assert sym["keys"] and sym["question"] and len(sym["options"]) >= 2
+        assert {o["clip_id"] for o in sym["options"]} <= ANSWER_IDS

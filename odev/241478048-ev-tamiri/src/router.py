@@ -91,6 +91,24 @@ VAGUE = [re.compile(p) for p in [
     r"^(evde |evimde )?(bir ?seyler?|bir ?sey) (ters|bozuk|calismiyor)",
 ]]
 
+# Yalnızca yer/cihaz adı + dolgu sözcükleri ("banyoda sorun var", "kombi") -> triyaj o odadan başlar
+FILLER = {"evde", "evimde", "bir", "sey", "seyler", "sorun", "var", "bozuk", "bozuldu", "ariza", "arizali", "calismiyor",
+          "oldu", "ile", "ilgili", "de", "da", "mi", "yardim", "lazim", "benim", "bizim", "problem", "problemi", "sorunu"}
+
+
+def room_of(norm: str, catalog: dict) -> Optional[str]:
+    """Metindeki ilk oda/cihaz sözcüğünün triyaj odası (ek almış hali de: banyoda, kombim)."""
+    for tok in tokens(norm):
+        for room in catalog.get("triage", {}).get("options", []):
+            if any(tok.startswith(k) for k in room.get("keys", [])):
+                return room["label"]
+    return None
+
+
+def only_room(norm: str, catalog: dict) -> bool:
+    rest = [t for t in tokens(norm) if t not in FILLER]
+    return bool(rest) and len(rest) <= 2 and all(room_of(t, catalog) for t in rest)
+
 
 def guard(norm: str, catalog: dict) -> Optional[tuple[str, str]]:
     fb = catalog["fallbacks"]
@@ -102,6 +120,8 @@ def guard(norm: str, catalog: dict) -> Optional[tuple[str, str]]:
         return fb["guard"], "Talimat değiştirme / içerik üretme talebi yakalandı; LLM'e gönderilmedi."
     if any(rx.search(norm) for rx in DANGER):
         return fb["offtopic"], "Tehlikeli durum (gaz/yanık/çarpılma): kendin yapma, uzmana ve acil hatta başvur."
+    if only_room(norm, catalog):
+        return fb["unsure"], "Yalnızca yer/cihaz belli; neyin bozulduğunu sormak için triyaj açılıyor."
     if any(rx.search(norm) for rx in VAGUE):
         return fb["unsure"], "Genel şikayet: sorunun hangi odada/nerede olduğu belli değil; triyaj soruları soruluyor."
     return None

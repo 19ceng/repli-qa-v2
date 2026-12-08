@@ -99,35 +99,62 @@ SEGMENTS = [
 TRIAGE = {
     "question": "Sorun evin neresinde?",
     "options": [
-        {"label": "Banyo / tuvalet", "question": "Banyoda ne oluyor?", "options": [
+        {"label": "Banyo / tuvalet", "keys": ["banyo", "tuvalet", "klozet", "dus", "wc"], "question": "Banyoda ne oluyor?", "options": [
             {"label": "Musluk kapalıyken damlatıyor", "clip_id": "MUSLUK_CONTA_01"},
             {"label": "Tek kollu batarya su kaçırıyor", "clip_id": "BATARYA_KARTUS_01"},
             {"label": "Klozet tıkandı, su gitmiyor", "clip_id": "KLOZET_TIKALI_01"},
             {"label": "Duştan su az / dağınık akıyor", "clip_id": "DUS_KIREC_01"},
             {"label": "Köşelerde siyah küf var", "clip_id": "KUF_TEMIZLIK_01"}]},
-        {"label": "Mutfak", "question": "Mutfakta ne oluyor?", "options": [
+        {"label": "Mutfak", "keys": ["mutfak", "evye", "bulasik"], "question": "Mutfakta ne oluyor?", "options": [
             {"label": "Lavabodan su aşağı gitmiyor", "clip_id": "LAVABO_TIKALI_01"},
             {"label": "Musluk damlatıyor", "clip_id": "MUSLUK_CONTA_01"},
             {"label": "Bir cihazı takınca sigorta atıyor", "clip_id": "SIGORTA_ATIYOR_01"}]},
-        {"label": "Kombi / kalorifer", "question": "Isıtmada ne oluyor?", "options": [
+        {"label": "Kombi / kalorifer", "keys": ["kombi", "kalorifer", "petek", "isitma", "radyator"], "question": "Isıtmada ne oluyor?", "options": [
             {"label": "Kombi basıncı düştü (1 barın altı)", "clip_id": "KOMBI_BASINC_01"},
             {"label": "Musluğu açıyorum ama basınç yükselmiyor", "clip_id": "KOMBI_SU_ALMIYOR_01"},
             {"label": "Kombi arıza kodu verdi / çalışmıyor", "clip_id": "KOMBI_RESET_01"},
             {"label": "Peteğin üstü soğuk", "clip_id": "PETEK_HAVA_01"},
             {"label": "Peteğin altı soğuk", "clip_id": "PETEK_ALT_SOGUK_01"}]},
-        {"label": "Elektrik", "question": "Elektrikte ne oluyor?", "options": [
+        {"label": "Elektrik", "keys": ["elektrik", "priz", "sigorta", "lamba", "avize", "isik"], "question": "Elektrikte ne oluyor?", "options": [
             {"label": "Sigorta atıyor", "clip_id": "SIGORTA_ATIYOR_01"},
             {"label": "Kaçak akım rölesi tutmuyor", "clip_id": "KACAK_AKIM_01"},
             {"label": "Priz kırıldı / değişecek", "clip_id": "PRIZ_DEGISTIRME_01"},
             {"label": "Priz kablolarını bağlayamıyorum", "clip_id": "PRIZ_KABLO_01"},
             {"label": "Avize / lamba takacağım", "clip_id": "AVIZE_BAGLANTI_01"}]},
-        {"label": "Duvar / tavan", "question": "Duvarda ne oluyor?", "options": [
+        {"label": "Duvar / tavan", "keys": ["duvar", "tavan", "siva", "boya"], "question": "Duvarda ne oluyor?", "options": [
             {"label": "Bir şey asacağım, dübel lazım", "clip_id": "DUBEL_01"},
             {"label": "Dübel boşta dönüyor", "clip_id": "DUBEL_GEVSEK_01"},
             {"label": "Delikleri kapatmak istiyorum", "clip_id": "DUVAR_DELIK_01"},
             {"label": "Çatlak oluştu", "clip_id": "DUVAR_CATLAK_01"},
             {"label": "Boyayacağım / boya pütür oldu", "clip_id": "BOYA_RULO_01"},
             {"label": "Duvar terliyor, kararıyor", "clip_id": "KUF_NEDEN_01"}]},
+    ],
+    # Çok anlamlı belirtiler: adayları önceden yazılmış tek soruyla daralt (LLM emin değilse devreye girer)
+    "symptoms": [
+        {"keys": ["su kacir", "su siz", "damla", "su akit", "su geliyor"], "question": "Su tam olarak nereden geliyor?", "options": [
+            {"label": "Musluğun ağzından damlıyor", "clip_id": "MUSLUK_CONTA_01"},
+            {"label": "Tek kollu bataryanın gövdesinden", "clip_id": "BATARYA_KARTUS_01"},
+            {"label": "Kombinin altından / basınç düşüyor", "clip_id": "KOMBI_BASINC_01"},
+            {"label": "Duvar ya da tavan nemli, kararıyor", "clip_id": "KUF_NEDEN_01"}]},
+        {"keys": ["isinmiyor", "soguk", "sicak su yok", "isitmiyor"], "question": "Ne ısınmıyor?", "options": [
+            {"label": "Peteğin üstü soğuk", "clip_id": "PETEK_HAVA_01"},
+            {"label": "Peteğin altı soğuk", "clip_id": "PETEK_ALT_SOGUK_01"},
+            {"label": "Kombi basıncı düşük", "clip_id": "KOMBI_BASINC_01"},
+            {"label": "Kombi arıza veriyor, hiç yanmıyor", "clip_id": "KOMBI_RESET_01"}]},
+        {"keys": ["tikan", "gitmiyor", "tasiyor", "su birik"], "question": "Nerede su gitmiyor?", "options": [
+            {"label": "Mutfak / banyo lavabosu", "clip_id": "LAVABO_TIKALI_01"},
+            {"label": "Klozet", "clip_id": "KLOZET_TIKALI_01"},
+            {"label": "Duş başlığından su az geliyor", "clip_id": "DUS_KIREC_01"}]},
+        {"keys": ["elektrik git", "elektrik kes", "isik yok", "atiyor", "kesiliyor"], "question": "Panoda hangisi indi?", "options": [
+            {"label": "Bir cihazı takınca sigorta iniyor", "clip_id": "SIGORTA_ATIYOR_01"},
+            {"label": "Kaçak akım rölesi iniyor, kalkmıyor", "clip_id": "KACAK_AKIM_01"}]},
+        {"keys": ["leke", "karar", "nem", "kuf"], "question": "Lekeyi ne yapmak istiyorsun?", "options": [
+            {"label": "Temizlemek", "clip_id": "KUF_TEMIZLIK_01"},
+            {"label": "Neden oluştuğunu anlamak", "clip_id": "KUF_NEDEN_01"}]},
+        {"keys": ["asamiyorum", "duvara as", "vida tutmuyor", "dubel"], "question": "Duvarda durum ne?", "options": [
+            {"label": "Yeni dübel takacağım", "clip_id": "DUBEL_01"},
+            {"label": "Dübel boşta dönüyor", "clip_id": "DUBEL_GEVSEK_01"},
+            {"label": "Eski delikleri kapatacağım", "clip_id": "DUVAR_DELIK_01"}]},
     ],
 }
 

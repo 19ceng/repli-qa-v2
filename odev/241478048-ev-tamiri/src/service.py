@@ -43,6 +43,28 @@ def health() -> dict:
             "clips": len(router.answer_clips(cat)), "domain": cat.get("domain")}
 
 
+NARROW_Q = "Hangisine benziyor?"
+
+
+def triage_for(question: str, decision: dict, cat: dict, alts: list) -> Optional[dict]:
+    """Sabit soru ağacı + nereden başlanacağı. Metin üretilmez: etiketler ağaçtan ya da klip başlığından."""
+    tree = cat.get("triage")
+    if not tree:
+        return None
+    labels = {o["clip_id"]: o["label"] for room in tree["options"] for o in room["options"]}
+    norm = router.normalize(question)
+    narrow = None
+    if decision["layer"] != "guard":
+        for sym in tree.get("symptoms", []):
+            if any(k in norm for k in sym["keys"]):
+                narrow = {"question": sym["question"], "options": sym["options"]}
+                break
+    if narrow is None and decision["layer"] != "guard" and len(alts) >= 2:  # belirti birden çok klibe uyuyor
+        narrow = {"question": NARROW_Q,
+                  "options": [{"label": labels.get(a["clip_id"], a["title"]), "clip_id": a["clip_id"]} for a in alts[:5]]}
+    return {**tree, "start": router.room_of(norm, cat), "narrow": narrow}
+
+
 def handle(question: str) -> dict:
     t0 = time.perf_counter()
     cat = catalog()
@@ -51,7 +73,7 @@ def handle(question: str) -> dict:
     alts, triage = [], None
     if decision["clip_id"] == cat["fallbacks"]["unsure"]:
         alts = [public(by_id[i]) for i in router.suggest(question or "", cat)]
-        triage = cat.get("triage")  # sabit, önceden yazılmış soru ağacı
+        triage = triage_for(question or "", decision, cat, alts)
     return {"decision": decision, "clip": public(by_id[decision["clip_id"]]), "alternatives": alts, "triage": triage,
             "server_ms": round((time.perf_counter() - t0) * 1000, 2)}
 
