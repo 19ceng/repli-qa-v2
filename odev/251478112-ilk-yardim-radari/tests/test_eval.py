@@ -1,6 +1,5 @@
 import pytest
 
-pytestmark = pytest.mark.xfail(strict=True, reason="TDD-red: eval koşucusu henüz yok")
 
 
 def _row(id_, type_, expected, got, layer, ms, cost=0.0, p=0, c=0, acceptable=()):
