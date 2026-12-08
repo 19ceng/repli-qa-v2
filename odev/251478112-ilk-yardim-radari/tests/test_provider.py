@@ -45,7 +45,6 @@ def test_no_key_means_rules_only(env):
     assert make_llm(env("")) is None
 
 
-@pytest.mark.xfail(strict=True, reason="TDD-red: yedeğin devreye girme süresi ayarlanamıyor")
 def test_hedge_delay_is_configurable_and_short_by_default(env):
     from src.app import make_llm
     both = "GEMINI_API_KEY=a\nOPENROUTER_API_KEY=b\n"

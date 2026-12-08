@@ -25,7 +25,7 @@ def make_llm(s: Settings):
     if s.llm_provider == "openrouter":
         return openrouter
     if gemini and openrouter:
-        return HedgedLLM(gemini, openrouter, hedge_after_s=1.0)
+        return HedgedLLM(gemini, openrouter, hedge_after_s=s.hedge_after_ms / 1000)
     return gemini or openrouter
 
 
