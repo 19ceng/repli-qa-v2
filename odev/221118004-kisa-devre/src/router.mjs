@@ -28,6 +28,13 @@ function parseModelReply(text) {
   }
 }
 
+// Shown under "Neden bu klip?": the kind of failure only (status code or timeout), never the provider's text.
+function failureReason(err) {
+  if (err?.name === 'TimeoutError') return 'model zaman aşımı';
+  const status = /^model HTTP (\d{3})\b/.exec(err?.message ?? '')?.[1];
+  return status ? `model hatası (HTTP ${status})` : 'model hatası';
+}
+
 export async function route(query, catalog, { llm } = {}) {
   const started = now();
   const ids = new Set(catalog.clips.map((c) => c.clip_id));
@@ -55,8 +62,8 @@ export async function route(query, catalog, { llm } = {}) {
   let reply;
   try {
     reply = parseModelReply(await llm({ query: text, catalog }));
-  } catch {
-    return toFallback('model hatası');
+  } catch (err) {
+    return toFallback(failureReason(err));
   }
   if (!reply || !ids.has(reply.clip_id)) return toFallback('model katalog dışı yanıt verdi');
 
