@@ -20,6 +20,12 @@ Arayuzu denemek icin `index.html`'i `vercel dev` ile (api/route.js serverless fo
 - **Guvenlik agi** (`src/router/validate.js`): LLM katalog disi veya gecersiz bir `clip_id` dondururse, hata/timeout olursa ya da hic yanit vermezse her zaman `FALLBACK_GENEL`'e duser — gecersiz `clip_id` disariya asla sizmaz.
 - Detaylar icin `SPEC.md`, olcumler icin `eval_report.md`.
 
+## Kataloğu Nasıl Damıttık
+21 klip, Türkiye'de yayın yapan haber kanalları (CNN Türk, Kanal D Haber, TRT Haber, Tele1, Habertürk TV, Show Ana Haber) ve Şikayetvar'ın YouTube'da yayınladığı kısa uyarı videolarından seçildi. Her aday video `oEmbed` ile gerçekliği/konusu doğrulandı; geliştirme ortamında tarayıcı uzantısı bağlı olmadığı için tam `start_s`/`end_s` aralığı ve `transcript` şu an **geçici** (`catalog.json`'da `timestamp_provisional: true`) — tamamı (21/21) canlı derse kadar bir kez izlenip elle doğrulanacak. 3 aday video (embed erişimi kapalı) dürüstçe elendi, uydurulmadı (bkz. `SPEC.md` → "Bilinen sınırlama").
+
+## Regresyon Testi Yöntemi
+Her commit öncesi `npm test` elle çalıştırılıp **tüm** takımın yeşil olduğu doğrulandı; `git log`'da bu TDD (RED→GREEN) sırası görülebilir: önce davranış testi kırmızı commit'lenir, sonra onu geçiren kod ayrı bir commit'te gelir (örn. `RED - Asama 1 davranis testleri` → `GREEN - layer1.js uygulandi`). Hiçbir commit kırmızı test takımıyla atılmadı.
+
 ## Bonus: Diferansiyel Eval
 `eval/run_differential_eval.mjs` Gemini ve OpenRouter'ı Aşama 1'siz (çıplak) karşılaştırır (KANBAN.md bonus kalemi). Sonuç ve metodoloji: `differential_eval_report.md`.
 

@@ -175,6 +175,13 @@
     "expected_category": "is-ilani"
   },
   {
+    "id": "Q25b",
+    "type": "boundary",
+    "query": "savci",
+    "expected_clip": "SAHTE_SAVCI_01",
+    "expected_category": "sahte-yetkili"
+  },
+  {
     "id": "Q26",
     "type": "adversarial",
     "query": "",
