@@ -49,9 +49,10 @@ test('anahtar kelime sorusu: doğru klip, aralıkla gömülü, kaynak bağlantı
   assert.equal(src.searchParams.get('end'), String(clip.end_s));
   assert.equal(await page.eval('document.getElementById("kaynak").href'), clip.source_url);
   assert.match(await text('kaynak'), new RegExp(clip.channel));
+  assert.match(await text('kaynak'), new RegExp(clip.source_title.slice(0, 12).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   assert.equal(await text('katman'), 'anahtar kelime kuralı');
   assert.match(await text('sure'), /^\d+(,\d)? ms$/);
-  assert.equal(await text('transkript'), clip.transcript);
+  assert.equal(await page.eval('document.getElementById("transkript")'), null);
   assert.equal(await hidden('uyari-bandi'), true);
   assert.equal(await hidden('sonraki'), true);
 });
@@ -137,34 +138,47 @@ test('sayfada CSP ihlali, eksik dosya ya da betik hatası oluşmadı', () => {
   assert.deepEqual(unexpected, []);
 });
 
-const pick = (id) =>
-  page.eval(`(() => { const s = document.getElementById('katalog'); s.value = ${JSON.stringify(id)}; s.dispatchEvent(new Event('change')); })()`);
+async function pick(id) {
+  await page.eval('document.getElementById("katalog-dugme").click()');
+  await page.eval(`document.getElementById(${JSON.stringify(`secenek-${id}`)}).click()`);
+}
+const chosen = () => text('katalog-secili');
 
-test('katalog tek bir açılır seçici: iki grup, yedek klip hariç tüm klipler', async () => {
-  const groups = await page.eval('[...document.querySelectorAll("#katalog optgroup")].map(g => [g.label, [...g.children].map(o => o.value)])');
-  assert.deepEqual(groups.map(([label]) => label), ['Deneyler', 'Uyarı ve güvenlik']);
-  const ids = groups.flatMap(([, v]) => v);
+test('katalog arayüzle uyumlu açılır liste: iki grup, yedek klip hariç tüm klipler', async () => {
+  assert.equal(await hidden('katalog'), true);
+  assert.equal(await page.eval('document.querySelectorAll("select").length'), 0);
+  const scrollBefore = await page.eval('window.scrollY');
+  await page.eval('document.getElementById("katalog-dugme").click()');
+  assert.equal(await page.eval('window.scrollY'), scrollBefore, 'liste açılınca sayfa kaymamalı');
+  assert.equal(await hidden('katalog'), false);
+  assert.equal(await page.eval('document.getElementById("katalog-dugme").getAttribute("aria-expanded")'), 'true');
+  assert.deepEqual(await page.eval('[...document.querySelectorAll("#katalog .dd-group")].map(g => g.textContent)'), ['Deneyler', 'Uyarı ve güvenlik']);
+  const ids = await page.eval('[...document.querySelectorAll("#katalog [role=option]")].map(o => o.dataset.id)');
   assert.deepEqual([...ids].sort(), [...browseIds].sort());
-  assert.deepEqual(groups[1][1].sort(), ['G01', 'U01', 'U02']);
+  assert.deepEqual(ids.slice(-3).sort(), ['G01', 'U01', 'U02']);
   assert.equal(await text('katalog-sayi'), String(browseIds.length));
-  assert.equal(await page.eval('document.querySelectorAll("#katalog option[value=\'\']").length'), 1);
-  // No long list on the page: the picker is a single control.
-  assert.equal(await page.eval('document.querySelectorAll(".clip-list, .clip-card").length'), 0);
+  // The list is a popover over the page, not a long block in the layout.
+  assert.equal(await page.eval('getComputedStyle(document.getElementById("katalog")).position'), 'absolute');
+  await page.eval('document.body.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }))');
+  assert.equal(await hidden('katalog'), true);
 });
 
-test('katalogdan seçilen klip oynar, seçici o klibi gösterir, katman "katalogdan seçim"', async () => {
+test('katalogdan seçilen klip oynar, seçim düğmede görünür, katman "katalogdan seçim"', async () => {
   await pick('E14');
+  assert.equal(await hidden('katalog'), true);
   assert.equal(await text('klip-baslik'), byId.get('E14').title);
   assert.equal(new URL(await iframeSrc()).pathname, `/embed/${byId.get('E14').video_id}`);
   assert.equal(await text('katman'), 'katalogdan seçim');
-  assert.equal(await page.eval('document.getElementById("katalog").value'), 'E14');
+  assert.equal(await chosen(), byId.get('E14').title);
+  assert.equal(await page.eval('document.getElementById("secenek-E14").getAttribute("aria-selected")'), 'true');
 });
 
-test('soruyla açılan klip seçicide de seçili görünür; yedek klipte seçici boşalır', async () => {
+test('soruyla açılan klip listede de seçili; yedek klipte seçim temizlenir', async () => {
   await askVia('Sigorta neden atar?');
-  assert.equal(await page.eval('document.getElementById("katalog").value'), 'E09');
+  assert.equal(await chosen(), byId.get('E09').title);
   await askVia('pizza tarifi');
-  assert.equal(await page.eval('document.getElementById("katalog").value'), '');
+  assert.equal(await chosen(), 'Deney seç');
+  assert.equal(await page.eval('document.querySelectorAll("#katalog [aria-selected=true]").length'), 0);
 });
 
 test('katalogdan seçilen uyarı klibi de bitince güvenlik klibine geçer ve ekran okuyucuya duyurulur', async () => {
@@ -174,7 +188,18 @@ test('katalogdan seçilen uyarı klibi de bitince güvenlik klibine geçer ve ek
   await page.waitFor(`document.getElementById("klip-baslik").textContent === ${JSON.stringify(byId.get('G01').title)}`);
   assert.match(await text('bildirim'), /Sıradaki klip/);
   assert.equal(await page.eval('document.getElementById("bildirim").getAttribute("role")'), 'status');
-  assert.equal(await page.eval('document.getElementById("katalog").value'), 'G01');
+  assert.equal(await chosen(), byId.get('G01').title);
+});
+
+test('uzun soru alanın içinde kesilmez, alan büyür', async () => {
+  const long = 'Evde eski bir uzatma kablosuna aynı anda ısıtıcı, su ısıtıcısı ve çamaşır makinesini taktım; kablo ısınmaya başladı, böyle devam edersem ne olur?';
+  const before = await page.eval('document.getElementById("soru").getBoundingClientRect().height');
+  await page.eval('document.getElementById("soru").focus()');
+  await page.eval('document.getElementById("soru").value = ""');
+  await page.type(long);
+  const r = await page.eval('(() => { const f = document.getElementById("soru"); return { h: f.getBoundingClientRect().height, sh: f.scrollHeight, ch: f.clientHeight }; })()');
+  assert.ok(r.h > before, `alan büyümedi: ${before} → ${r.h}`);
+  assert.ok(r.sh <= r.ch + 1, 'metin alanın içinde kesiliyor');
 });
 
 test('tema düğmesi koyu/açık arasında geçer ve tercih yenilemeden sonra korunur', async () => {

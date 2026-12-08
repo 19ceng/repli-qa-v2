@@ -66,7 +66,7 @@
       "clip_id": "E04",
       "kind": "normal",
       "question": "Kuşlar elektrik telinde neden çarpılmıyor?",
-      "title": "Teldeki kuş neden çarpılmaz: potansiyel farkı yok",
+      "title": "Teldeki kuş çarpılmıyor: iki ayağı arasında potansiyel farkı yok",
       "tags": [
         "kuş",
         "elektrik teli",
@@ -126,7 +126,7 @@
       "clip_id": "E07",
       "kind": "normal",
       "question": "Topraklama ne işe yarıyor?",
-      "title": "Topraklama kaçak akımı nasıl güvenle akıtır",
+      "title": "Topraklama kaçak akımı güvenle toprağa akıtıyor",
       "tags": [
         "topraklama",
         "toprak hattı",
@@ -146,7 +146,7 @@
       "clip_id": "E08",
       "kind": "normal",
       "question": "Trafoya doğru akım verirsem ne olur?",
-      "title": "Transformatör neden doğru akımla çalışmaz",
+      "title": "Transformatör doğru akımla çalışmıyor",
       "tags": [
         "trafo",
         "transformatör",
@@ -206,7 +206,7 @@
       "clip_id": "E11",
       "kind": "normal",
       "question": "Faz teli toprağa değerse ne olur?",
-      "title": "Faz teli toprağa değince ne olur",
+      "title": "Faz teli toprağa değince kısa devre oluyor",
       "tags": [
         "faz",
         "nötr",
@@ -347,7 +347,7 @@
       "clip_id": "E18",
       "kind": "normal",
       "question": "Ampulün içindeki tel neden yanmıyor?",
-      "title": "Ampul teli neden yanıp kül olmaz",
+      "title": "Ampulün tungsten teli yanmadan akkor ışık veriyor",
       "tags": [
         "ampul",
         "flaman",
@@ -466,7 +466,7 @@
       "clip_id": "E24",
       "kind": "normal",
       "question": "Alternatif akım ile doğru akım farkı ne?",
-      "title": "AC ile DC farkı",
+      "title": "Alternatif akım ile doğru akımın farkı",
       "tags": [
         "alternatif akım",
         "doğru akım",
@@ -486,7 +486,7 @@
       "clip_id": "E25",
       "kind": "normal",
       "question": "Patates ile LED yakabilir miyim?",
-      "title": "Patates pili LED'i yakmaya yeter mi",
+      "title": "Patates pili ile LED yakma denemesi",
       "tags": [
         "patates pili",
         "meyve pili",
@@ -506,7 +506,7 @@
       "clip_id": "E27",
       "kind": "normal",
       "question": "Açık alanda yıldırıma yakalanırsam ne yapmalıyım?",
-      "title": "Yıldırımdan korunmak için ne yapılır",
+      "title": "Yıldırımdan korunma yolları",
       "tags": [
         "yıldırım",
         "şimşek",
@@ -566,7 +566,7 @@
       "clip_id": "E30",
       "kind": "normal",
       "question": "Mikrodalgaya metal koyarsam ne olur?",
-      "title": "Mikrodalgaya metal konunca gerçekte ne oluyor",
+      "title": "Mikrodalgadaki metalin gerçek etkisi",
       "tags": [
         "mikrodalga",
         "metal",
@@ -648,7 +648,7 @@
       "clip_id": "F01",
       "kind": "fallback",
       "question": "Bu soruya uyan klip yok; temelden başlayalım.",
-      "title": "Sorunu katalogda bulamadım: elektriğe en baştan başlayalım",
+      "title": "Elektriğe en baştan giriş",
       "tags": [
         "genel",
         "giriş",

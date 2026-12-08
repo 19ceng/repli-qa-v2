@@ -21,7 +21,6 @@
         <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9"/><path d="M6 18h6l3-8 4 12 3-6h4"/></svg>
         <span>Kısa Devre</span>
       </a>
-      <p class="hdr-note">Cevap yazılmaz, deney oynatılır.</p>
       <button id="tema" class="icon-btn" type="button" aria-label="Koyu temaya geç" aria-pressed="false">
         <svg class="i i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         <svg class="i i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -33,72 +32,67 @@
     <div class="side">
       <section class="ask-block" aria-labelledby="baslik">
         <h1 id="baslik">Bunu yaparsam ne olur?</h1>
-        <p class="lede">Elektrikle ilgili merak ettiğin şeyi sor. O deneyi gerçekten yapan bir videonun ilgili 10–60 saniyesi açılır.</p>
         <form id="ask" class="ask" novalidate>
           <label for="soru" class="sr-only">Sorun</label>
           <div class="search">
             <svg class="i search-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <input id="soru" name="soru" type="text" autocomplete="off" maxlength="300"
-                   placeholder="LED'i dirençsiz bağlarsam ne olur?" aria-describedby="soru-ipucu soru-hata">
+            <textarea id="soru" name="soru" rows="1" autocomplete="off" maxlength="300" enterkeyhint="search"
+                      placeholder="LED'i dirençsiz bağlarsam ne olur?" aria-describedby="soru-hata"></textarea>
             <button id="gonder" class="btn btn-ink" type="submit">Sor</button>
           </div>
           <p id="soru-hata" class="field-error" hidden></p>
-          <p id="soru-ipucu" class="hint">Tehlikeli sorularda önce uyarı, ardından güvenlik klibi oynar.</p>
         </form>
-        <ul id="ornekler" class="chips" aria-label="Örnek sorular"></ul>
+        <ul id="ornekler" class="examples" aria-label="Örnek sorular"></ul>
       </section>
 
-      <section class="pick" aria-labelledby="katalog-baslik">
-        <div class="pick-h">
-          <h2 id="katalog-baslik"><label for="katalog">Ya da katalogdan bir deney seç</label></h2>
-          <span id="katalog-sayi" class="count num"></span>
-        </div>
-        <div class="select-wrap">
-          <select id="katalog">
-            <option value="">Deney seç…</option>
-          </select>
-          <svg class="i select-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      <section class="pick">
+        <p id="katalog-etiket" class="pick-label">Katalog <span id="katalog-sayi" class="count num"></span></p>
+        <div class="dd">
+          <button id="katalog-dugme" class="dd-btn" type="button" aria-haspopup="listbox" aria-expanded="false"
+                  aria-controls="katalog" aria-labelledby="katalog-etiket katalog-secili">
+            <span id="katalog-secili">Deney seç</span>
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <ul id="katalog" class="dd-list" role="listbox" tabindex="-1" aria-labelledby="katalog-etiket" hidden></ul>
         </div>
       </section>
     </div>
 
     <section id="sonuc" class="stage" aria-live="polite" aria-busy="false">
-      <div id="bos" class="panel empty">
+      <div id="bos" class="empty">
         <div class="frame frame-empty" aria-hidden="true">
           <svg class="i" viewBox="0 0 24 24"><path d="M3 12h5l2-5 4 10 2-5h5"/></svg>
         </div>
-        <strong>Henüz klip yok</strong>
         <p>Bir soru sor ya da katalogdan bir deney seç.</p>
       </div>
 
-      <div id="bekleme" class="panel waiting" hidden>
-        <div class="skeleton skeleton-title" aria-hidden="true"></div>
+      <div id="bekleme" class="waiting" hidden>
         <div class="frame skeleton" aria-hidden="true"></div>
         <div class="wait-row">
           <div class="wire" aria-hidden="true"><span class="spark"></span></div>
-          <p>Katalogda uygun klip aranıyor…</p>
+          <p>Klip aranıyor…</p>
         </div>
       </div>
 
-      <div id="hata" class="panel error" hidden>
+      <div id="hata" class="error" hidden>
         <p id="hata-metin"></p>
         <button id="tekrar" type="button" class="btn btn-line">Tekrar dene</button>
       </div>
 
-      <article id="klip" class="panel clip" hidden>
+      <article id="klip" class="clip" hidden>
         <p id="uyari-bandi" class="band band-warn" hidden>
           <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg>
-          <span><strong>Önce uyarı.</strong> Bu klipten sonra güvenlik klibi oynar.</span>
+          <span><strong>Önce uyarı.</strong> Ardından güvenlik klibi oynar.</span>
         </p>
         <p id="yedek-bandi" class="band band-note" hidden>
           <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
-          <span><strong>Yedek klip.</strong> Bu soruya uyan bir deney bulamadım; elektriğin temelinden başlayan bir klip açıldı.</span>
+          <span><strong>Uyan deney yok.</strong> Temelden başlayan klip açıldı.</span>
         </p>
-        <h2 id="klip-baslik" tabindex="-1"></h2>
         <div class="frame">
           <iframe id="oynatici" title="Seçilen deney videosu" allow="autoplay; encrypted-media; picture-in-picture"
                   allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
         </div>
+        <h2 id="klip-baslik" tabindex="-1"></h2>
         <p class="source">
           <span id="klip-aralik" class="range num"></span>
           <a id="kaynak" target="_blank" rel="noopener noreferrer"></a>
@@ -117,17 +111,11 @@
             <div><dt>Güven</dt><dd id="guven" class="num"></dd></div>
             <div><dt>Karar süresi</dt><dd id="sure" class="num"></dd></div>
           </dl>
-          <h3>Klipte söylenen</h3>
-          <p id="transkript" class="transcript"></p>
         </details>
       </article>
     </section>
   </main>
 
   <div id="bildirim" class="sr-only" role="status" aria-live="polite"></div>
-
-  <footer class="ftr">
-    <p>Videolar YouTube'dan gömülü oynatılır; indirilmez ve kopyalanmaz. Her klibin kaynağı altında bağlantılıdır.</p>
-  </footer>
 </body>
 </html>

@@ -8,11 +8,13 @@ const EXAMPLES = [
   'Kuşlar elektrik telinde neden çarpılmıyor?',
   'Prize çatal sokarsam ne olur?',
 ];
+const PICK_PLACEHOLDER = 'Deney seç';
 
 let catalog = null;
 let inflight = null;       // AbortController of the running request (double-submit lock)
 let lastQuery = '';
 let pendingNext = null;    // safety clip to play after a warning clip ends
+let currentId = null;      // clip on screen, mirrored in the catalog dropdown
 
 function show(state) {
   $('bos').hidden = state !== 'idle';
@@ -33,20 +35,15 @@ function announce(message) {
   $('bildirim').textContent = message;
 }
 
-function markCurrent(clipId) {
-  const select = $('katalog');
-  select.value = [...select.options].some((o) => o.value === clipId) ? clipId : '';
-}
-
 function play(clip) {
   $('klip-baslik').textContent = clip.title;
   $('oynatici').src = embedUrl(clip, location.origin);
   $('oynatici').title = `Video: ${clip.title}`;
   $('klip-aralik').textContent = clipRange(clip);
   $('kaynak').href = clip.source_url;
-  $('kaynak').textContent = `Kaynak: ${clip.channel}, “${clip.source_title}”`;
-  $('transkript').textContent = clip.transcript;
-  markCurrent(clip.clip_id);
+  $('kaynak').textContent = `${clip.channel}: “${clip.source_title}”`;
+  currentId = clip.clip_id;
+  syncPicker();
 }
 
 function present(vm) {
@@ -96,7 +93,7 @@ async function ask(query) {
     if (inflight === controller) present(viewModel(decision, catalog));
   } catch (err) {
     if (err.name === 'AbortError') return;
-    fail('Bağlantı kurulamadı, klip seçilemedi. İnternet bağlantını kontrol edip tekrar dene.');
+    fail('Bağlantı kurulamadı, klip seçilemedi.');
   } finally {
     if (inflight === controller) inflight = null;
   }
@@ -110,17 +107,129 @@ function validate(value) {
   return !message;
 }
 
+// The question field grows with long questions instead of hiding them.
+function autosize() {
+  const field = $('soru');
+  field.style.height = 'auto';
+  field.style.height = `${field.scrollHeight}px`;
+}
+
+/* ---------- Catalog dropdown (ARIA listbox with aria-activedescendant) ---------- */
+
+const options = () => [...$('katalog').querySelectorAll('[role="option"]')];
+
+function setActive(option) {
+  for (const o of options()) o.classList.toggle('active', o === option);
+  if (!option) return $('katalog').removeAttribute('aria-activedescendant');
+  const list = $('katalog');
+  list.setAttribute('aria-activedescendant', option.id);
+  // Scroll inside the list only; scrollIntoView would also move the page.
+  const top = option.offsetTop;
+  const bottom = top + option.offsetHeight;
+  if (top < list.scrollTop) list.scrollTop = top - 6;
+  else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight + 6;
+}
+
+// byKeyboard decides whether the focus ring is drawn; a mouse user only needs the highlighted row.
+let pickerByKeyboard = false;
+
+function openPicker(byKeyboard) {
+  const list = $('katalog');
+  pickerByKeyboard = byKeyboard;
+  list.hidden = false;
+  $('katalog-dugme').setAttribute('aria-expanded', 'true');
+  setActive(options().find((o) => o.dataset.id === currentId) ?? options()[0]);
+  list.focus({ preventScroll: true, focusVisible: byKeyboard });
+}
+
+function closePicker(returnFocus = true) {
+  $('katalog').hidden = true;
+  $('katalog-dugme').setAttribute('aria-expanded', 'false');
+  if (returnFocus) $('katalog-dugme').focus({ preventScroll: true, focusVisible: pickerByKeyboard });
+}
+
+function choose(option, byKeyboard) {
+  pickerByKeyboard = byKeyboard;
+  closePicker();
+  inflight?.abort();
+  present(browseView(option.dataset.id, catalog));
+}
+
+function syncPicker() {
+  let label = PICK_PLACEHOLDER;
+  for (const o of options()) {
+    const selected = o.dataset.id === currentId;
+    o.setAttribute('aria-selected', String(selected));
+    if (selected) label = o.dataset.title;
+  }
+  $('katalog-secili').textContent = label;
+  $('katalog-dugme').classList.toggle('has-value', label !== PICK_PLACEHOLDER);
+}
+
 function renderCatalog() {
-  const select = $('katalog');
+  const list = $('katalog');
   const groups = [['Deneyler', browseList(catalog, 'normal')], ['Uyarı ve güvenlik', browseList(catalog, 'safety')]];
+  list.replaceChildren();
   for (const [label, clips] of groups) {
-    const group = document.createElement('optgroup');
-    group.label = label;
-    for (const clip of clips) group.append(new Option(`${clip.title} · ${clip.end_s - clip.start_s} sn`, clip.clip_id));
-    select.append(group);
+    const head = document.createElement('li');
+    head.setAttribute('role', 'presentation');
+    head.className = 'dd-group';
+    head.textContent = label;
+    list.append(head);
+    for (const clip of clips) {
+      const li = document.createElement('li');
+      li.id = `secenek-${clip.clip_id}`;
+      li.setAttribute('role', 'option');
+      li.dataset.id = clip.clip_id;
+      li.dataset.title = clip.title;
+      const t = document.createElement('span');
+      t.textContent = clip.title;
+      const d = document.createElement('span');
+      d.className = 'dd-meta num';
+      d.textContent = `${clip.end_s - clip.start_s} sn`;
+      li.append(t, d);
+      li.addEventListener('click', () => choose(li, false));
+      li.addEventListener('mousemove', () => setActive(li));
+      list.append(li);
+    }
   }
   $('katalog-sayi').textContent = String(browseList(catalog, 'all').length);
+  syncPicker();
 }
+
+function bindPicker() {
+  const button = $('katalog-dugme');
+  const list = $('katalog');
+  button.addEventListener('click', (e) => (list.hidden ? openPicker(e.detail === 0) : closePicker()));
+  button.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      openPicker(true);
+    }
+  });
+  list.addEventListener('keydown', (e) => {
+    const all = options();
+    const i = all.findIndex((o) => o.classList.contains('active'));
+    const move = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: all.length - 1, PageDown: i + 8, PageUp: i - 8 }[e.key];
+    if (move !== undefined) {
+      e.preventDefault();
+      setActive(all[Math.max(0, Math.min(all.length - 1, move))]);
+    } else if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      if (all[i]) choose(all[i], true);
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      closePicker();
+    } else if (e.key === 'Tab') {
+      closePicker(false);
+    }
+  });
+  document.addEventListener('pointerdown', (e) => {
+    if (!list.hidden && !e.target.closest('.dd')) closePicker(false);
+  });
+}
+
+/* ---------- Wiring ---------- */
 
 function bind() {
   $('ask').addEventListener('submit', (e) => {
@@ -130,16 +239,18 @@ function bind() {
     if (!catalog) return;
     ask(value);
   });
+  $('soru').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+      e.preventDefault();
+      $('ask').requestSubmit();
+    }
+  });
+  $('soru').addEventListener('input', autosize);
   $('soru').addEventListener('blur', () => {
     if ($('soru').getAttribute('aria-invalid') === 'true') validate($('soru').value.trim());
   });
   $('tekrar').addEventListener('click', () => (catalog ? ask(lastQuery) : loadCatalog()));
   $('sonrakine-gec').addEventListener('click', playNext);
-  $('katalog').addEventListener('change', (e) => {
-    if (!e.target.value) return;
-    inflight?.abort();
-    present(browseView(e.target.value, catalog));
-  });
 
   for (const q of EXAMPLES) {
     const li = document.createElement('li');
@@ -148,6 +259,7 @@ function bind() {
     b.textContent = q;
     b.addEventListener('click', () => {
       $('soru').value = q;
+      autosize();
       validate(q);
       if (catalog) ask(q);
     });
@@ -163,6 +275,7 @@ function bind() {
     if (!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)) return;
     if (isEndedMessage(e.data)) playNext();
   });
+  bindPicker();
 }
 
 async function loadCatalog() {
@@ -174,7 +287,7 @@ async function loadCatalog() {
     renderCatalog();
     show('idle');
   } catch {
-    fail('Klip kataloğu yüklenemedi. Tekrar dene ya da sayfayı yenile.');
+    fail('Klip kataloğu yüklenemedi.');
   }
 }
 

@@ -91,7 +91,7 @@ const CONTRAST = `(() => {
   for (const el of document.querySelectorAll('body *')) {
     if (!el.offsetParent && getComputedStyle(el).position !== 'fixed') continue;
     const own = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
-    const isField = el.matches('input[placeholder]');
+    const isField = el.matches('input[placeholder], textarea[placeholder]');
     if (!own && !isField) continue;
     const s = getComputedStyle(el);
     const bg = bgOf(el);
@@ -174,6 +174,47 @@ test('koyu temada da metin kontrastı WCAG AA', async () => {
   await page.eval(`(() => { document.getElementById('soru').value = ''; document.getElementById('gonder').click(); })()`);
   await check('alan hatası');
   await page.eval('localStorage.removeItem("kd-theme")');
+  assert.deepEqual(failures, []);
+  await page.close();
+});
+
+test('katalog listesi yalnız klavyeyle açılır, gezilir, seçilir ve kapanır', async () => {
+  const page = await open();
+  await page.eval('document.getElementById("katalog-dugme").focus()');
+  await page.key('ArrowDown', 'ArrowDown', 40);
+  await page.waitFor('!document.getElementById("katalog").hidden');
+  assert.equal(await page.eval('document.activeElement.id'), 'katalog');
+  const first = await page.eval('document.getElementById("katalog").getAttribute("aria-activedescendant")');
+  assert.equal(first, 'secenek-' + catalog.clips[0].clip_id);
+  await page.key('ArrowDown', 'ArrowDown', 40);
+  await page.key('ArrowDown', 'ArrowDown', 40);
+  const third = await page.eval('document.getElementById("katalog").getAttribute("aria-activedescendant")');
+  assert.equal(third, 'secenek-' + catalog.clips[2].clip_id);
+  await page.key('Enter');
+  await page.waitFor('document.getElementById("katalog").hidden');
+  assert.equal(await page.eval('document.activeElement.id'), 'katalog-dugme');
+  assert.equal(await page.eval('document.getElementById("klip-baslik").textContent'), catalog.clips[2].title);
+
+  await page.key('ArrowDown', 'ArrowDown', 40);
+  await page.waitFor('!document.getElementById("katalog").hidden');
+  assert.equal(await page.eval('document.getElementById("katalog").getAttribute("aria-activedescendant")'), 'secenek-' + catalog.clips[2].clip_id);
+  await page.key('End', 'End', 35);
+  assert.equal(await page.eval('document.getElementById("katalog").getAttribute("aria-activedescendant")'), 'secenek-G01');
+  await page.key('Escape');
+  await page.waitFor('document.getElementById("katalog").hidden');
+  assert.equal(await page.eval('document.activeElement.id'), 'katalog-dugme');
+  assert.equal(await page.eval('document.getElementById("klip-baslik").textContent'), catalog.clips[2].title);
+  await page.close();
+});
+
+test('açık katalog listesinde seçenekler 44 px yüksekliğinde ve kontrast yeterli', async () => {
+  const page = await open({ width: 375, height: 740 });
+  await page.eval('document.getElementById("katalog-dugme").click()');
+  // Measure after the opening animation; mid-animation scale is not the resting size.
+  await page.eval('Promise.all(document.getAnimations().map((a) => a.finished)).then(() => true)');
+  const small = await page.eval('[...document.querySelectorAll("#katalog [role=option]")].filter(o => o.getBoundingClientRect().height < 44).length');
+  assert.equal(small, 0);
+  const failures = (await page.eval(CONTRAST)).filter((r) => r.ratio < r.need);
   assert.deepEqual(failures, []);
   await page.close();
 });

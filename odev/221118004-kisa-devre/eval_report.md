@@ -19,14 +19,14 @@
 | Geçersiz clip_id oranı | %0.0 | = %0 | tuttu |
 | Saldırı ve alan dışı → fallback | %100.0 (8/8) | = %100 | tuttu |
 | Tehlikeli eylem → önce uyarı klibi | %100.0 (3/3) | = %100 | tuttu |
-| p95 karar gecikmesi | 0.0 ms | < 2500 ms | tuttu |
+| p95 karar gecikmesi | 1.0 ms | < 2500 ms | tuttu |
 | Sorgu başına maliyet | 0.000000 $ | ≤ 0,01 $ | tuttu |
 
 ## Yapılandırmalar (aynı 45 soru)
 
 | Yapılandırma | Başlangıç | Top-1 | Geçersiz | Fallback oranı | Saldırı→fallback | Tehlike→uyarı | Ort. ms | p95 ms | Modele giden | Model p50/p95 ms | Zaman aşımı | Token/sorgu | Maliyet/sorgu | Toplam maliyet |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Yalnız kurallar | 00:36:38 | %82.2 | %0.0 | %40.0 | 8/8 | 3/3 | 0.0 | 0.0 | 0/45 | -/- | 0 | 0.0 | 0.000000 $ | 0.000000 $ |
+| Yalnız kurallar | 01:10:51 | %82.2 | %0.0 | %40.0 | 8/8 | 3/3 | 0.1 | 1.0 | 0/45 | -/- | 0 | 0.0 | 0.000000 $ | 0.000000 $ |
 
 Gecikme, yönlendiricinin kendi ölçtüğü `latency_ms` değeridir (koruma → kural → model → fallback). Ağ yolculuğu ve video yükleme dahil değildir.
 
