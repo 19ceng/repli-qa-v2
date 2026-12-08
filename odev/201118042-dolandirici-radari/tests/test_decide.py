@@ -126,7 +126,6 @@ class KeywordLayerTests(unittest.TestCase):
         ("Arayan kişi kendini başsavcı olarak tanıttı, terör soruşturması varmış", "SAHTE_SAVCI_POLIS_YAKALADI"),
     ]
 
-    @unittest.expectedFailure  # TDD kırmızı: anahtar kelime katmanı henüz yok
     def test_clear_keyword_match_decides_without_llm(self):
         from src.decide import decide
         llm = FakeLLM({"clip_id": "VERGI_DAIRESI_ARAR_MI", "confidence": 0.9, "reason": "x"})

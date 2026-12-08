@@ -1,0 +1,62 @@
+"""Aşama 1'in anahtar kelime tablosu. Anahtarlar normalize edilmiş (ASCII, küçük harf) ifadelerdir.
+
+Her klip için iki tür kelime var: konu kelimeleri (kargo, savcı...) ve niyet kelimeleri
+(tıkladım = olan oldu, ne yapmalı = önlem). Konunun iki klibi arasında kararı niyet kelimeleri verir.
+Tablo kod olarak tutulur; böylece her değişiklik testten ve code review'dan geçer.
+"""
+
+NE_YAPMALI = {" ne yapmali": 2, " ne yapayim": 2, " ne yapmam ": 2, " ne yapacagim": 2, " nasil korun": 2, " onlem": 2}
+
+KEYWORDS = {
+    "KARGO_SMS_LINK": {" kargo": 2, " ptt ": 1, " aras ": 1, "teslim edilemedi": 2, "adres guncelle": 1,
+                       " tikladim": 2, " linke tikla": 1, " kart bilgi": 1, " cekildi": 1},
+    "KARGO_SMS_ONLEM": {" kargo": 2, " ptt ": 1, "teslim edilemedi": 2, "adres guncelle": 1, **NE_YAPMALI,
+                        " tiklamali miyim": 2, " gercek mi": 1, " sahte mi": 1},
+    "BANKA_2YE_BAS": {"bankadan ariyoruz": 3, " 2 ye bas": 3, " ikiye bas": 3, "otomatik ses": 2,
+                      " reddetmek icin": 2, " supheli islem": 1, " musteri temsilci": 1},
+    "BANKA_BILDIRIM_ONAY": {" bildirim": 2, " onaylamami": 2, " onayla": 1, " sms kod": 2, " dogrulama kod": 2,
+                            " onay kod": 2, " kodu soyle": 3, " kodu iste": 2, " iptal ekran": 2, " mobil onay": 2},
+    "BANKA_ARAMA_NE_YAPMALI": {"bankadan arandim": 3, "bankadan aradilar": 3, " 0850": 2, " guvenli hesap": 2,
+                               " bddk": 2, **NE_YAPMALI},
+    "VERGI_BORCU_KUMAR": {" vergi borc": 2, " maliye": 2, " kumar": 3, " yasakli site": 3, " bahis": 2,
+                          " ceza": 1, " uzlasma": 2},
+    "VERGI_DAIRESI_ARAR_MI": {" vergi borc": 2, " vergi daire": 3, " gib ": 2, " 189": 2, " vergi iade": 3,
+                              " gelir idare": 3, " arar mi": 2},
+    "ICRA_SMS_TUZAK": {" icra": 3, " hukuk burosu": 3, " avukat": 2, " dosya numara": 2, " haciz": 2,
+                       " bugun ode": 2, " dava": 1},
+    "ICRA_UYAP_KONTROL": {" icra": 3, " uyap": 4, " hgs borc": 3, " dava var mi": 2, " gercekten dava": 2,
+                          " nereden kontrol": 2, " sorgula": 1},
+    "DOLANDIRILDIM_DELIL": {" dolandirildim": 4, " dolandirildik": 4, " para gonderdim": 2, " odeme yaptim": 3,
+                            " kart bilgimi girdim": 3, " dekont": 2, " savciliga": 2, " sikayet": 1,
+                            " kaptirdim": 3},
+    "YATIRIM_TELEGRAM_GRUP": {" yatirim grub": 3, " telegram": 1, " vip grup": 3, " borsa uzman": 3,
+                              " profesor": 2, " asistan": 2, " kripto": 2, " sinyal": 2},
+    "YATIRIM_5_ISARET": {" garanti kazanc": 3, " garantili": 3, " risksiz": 3, " yuksek getiri": 2,
+                         " gunluk getiri": 2, " yatirim firsat": 2, " gercek olamayacak": 2},
+    "BORSA_PARA_CEKEMIYORUM": {" cekemiyorum": 3, " para cekme": 2, " cekmek icin": 2, " blokaj": 3,
+                               " bloke kaldirma": 3, " komisyon": 1, " borsa uygulama": 2},
+    "BORSA_SAHTE_MI_KONTROL": {" borsa uygulama": 2, " spk": 3, " e yatirimci": 4, " araci kurum": 3,
+                               " hisse": 1, " lot": 2},
+    "GOREV_BEGENI_EK_GELIR": {" ek gelir": 3, " evden calis": 3, " evden para": 2, " urun begen": 3,
+                              " begeni": 2, " gorev": 2, " trendyol": 2, " part time": 2, " is ilani": 2},
+    "GOREV_SAHTE_PANEL": {" vip asama": 3, " siparis tamamla": 3, " gorev panel": 3, " son bir adim": 2,
+                          " gorev": 1, " komisyon": 1},
+    "ROBOT_DEGILIM_KOMUT": {" robot degilim": 4, " captcha": 3, " kepca": 3, " windows r": 3, " win r": 3,
+                            " calistir pencere": 3, " komut": 1, " dogrulama ekran": 2},
+    "ROBOT_DEGILIM_NE_YAPMALI": {" robot degilim": 3, " captcha": 2, " komutu calistirdim": 4,
+                                 " calistirdim": 2, **NE_YAPMALI},
+    "SAHTE_MARKET_REKLAMI": {" a101": 3, " bim ": 3, " sok ": 2, " carrefour": 3, " market": 2,
+                             " sponsorlu": 2, " cok ucuz": 2, " indirimli": 1, " reklam": 1},
+    "SAHTE_SITE_3D_KONTROL": {" 3d": 3, " 3 d secure": 3, " tutar farkli": 3, " para birimi": 2,
+                              " onay mesaj": 2, " is yeri": 2},
+    "SAHIS_IBAN_KONTROL": {" sahis iban": 4, " kisisel iban": 3, " sahsi iban": 4, " dijital cuzdan": 3,
+                           " odeme uygulama": 2, " baskasinin adina": 2, " alici adi": 2},
+    "WHATSAPP_YENI_NUMARA": {" yeni numaram": 4, " numaram degisti": 4, " numarami degistirdim": 3,
+                             " acil para": 3, " whatsapp": 1, " anne": 1, " kardes": 1},
+    "WHATSAPP_DOGRULAMA_KURALLARI": {" whatsapp": 1, " 6 haneli kod": 3, " alti haneli": 3,
+                                     " yanlislikla kod": 3, " kodu ilet": 3, " qr kod": 3, " sahte hesap": 2},
+    "SAHTE_SAVCI_POLIS_YAKALADI": {" savci": 3, " bassavci": 4, " polis": 2, " emniyet": 2, " teror": 3,
+                                   " sorusturma": 2, " feto": 3, " gizli operasyon": 3},
+    "SAHTE_SAVCI_MAGDUR_UYARI": {" savci": 3, " polis": 2, " emniyet": 2, **NE_YAPMALI,
+                                 " aradi ne": 2, " kapatayim mi": 2},
+}
