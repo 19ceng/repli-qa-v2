@@ -16,11 +16,22 @@ def env(tmp_path, monkeypatch):
     return write
 
 
-def test_gemini_is_default_when_its_key_exists(env):
+def test_gemini_alone_when_only_its_key_exists(env):
     from src.app import make_llm
     from src.gemini import GeminiClient
-    llm = make_llm(env("GEMINI_API_KEY=AIza-x\nOPENROUTER_API_KEY=sk-or-v1-x\nGEMINI_MODEL=gm\n"))
+    llm = make_llm(env("GEMINI_API_KEY=AIza-x\nGEMINI_MODEL=gm\n"))
     assert isinstance(llm, GeminiClient) and llm.model == "gm"
+
+
+@pytest.mark.xfail(strict=True, reason="TDD-red: iki anahtar varken yedekli seçici henüz bağlanmadı")
+def test_both_keys_mean_gemini_hedged_by_openrouter(env):
+    from src.app import make_llm
+    from src.gemini import GeminiClient
+    from src.hedge import HedgedLLM
+    from src.llm import OpenRouterClient
+    llm = make_llm(env("GEMINI_API_KEY=AIza-x\nOPENROUTER_API_KEY=sk-or-v1-x\n"))
+    assert isinstance(llm, HedgedLLM)
+    assert isinstance(llm.primary, GeminiClient) and isinstance(llm.secondary, OpenRouterClient)
 
 
 def test_openrouter_when_chosen_or_only_key(env):
