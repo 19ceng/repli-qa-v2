@@ -116,3 +116,28 @@ class TimeoutTests(unittest.TestCase):
             res = decide(VAGUE, CATALOG, llm=FakeLLM(error=err))
             self.assertEqual((res["clip_id"], res["layer"]), (FALLBACK, "fallback"))
             self.assertEqual(res["reason"], "llm_zaman_asimi")
+
+
+class KeywordLayerTests(unittest.TestCase):
+    CLEAR = [
+        ("PTT: Kargonuz teslim edilemedi, adres güncellemek için linke tıklayın. Tıkladım ve kart bilgimi girdim", "KARGO_SMS_LINK"),
+        ("kargo sms i geldi linke tikladim kartimdan para cekildi", "KARGO_SMS_LINK"),
+        ("Bankadan arıyoruz dediler, işlemi reddetmek için 2'ye basın dedi otomatik ses", "BANKA_2YE_BAS"),
+        ("Arayan kişi kendini başsavcı olarak tanıttı, terör soruşturması varmış", "SAHTE_SAVCI_POLIS_YAKALADI"),
+    ]
+
+    @unittest.expectedFailure  # TDD kırmızı: anahtar kelime katmanı henüz yok
+    def test_clear_keyword_match_decides_without_llm(self):
+        from src.decide import decide
+        llm = FakeLLM({"clip_id": "VERGI_DAIRESI_ARAR_MI", "confidence": 0.9, "reason": "x"})
+        for q, expected in self.CLEAR:
+            res = decide(q, CATALOG, llm=llm)
+            self.assertEqual((res["clip_id"], res["layer"]), (expected, "keyword"), q)
+            self.assertEqual(res["tokens"], {"input": 0, "output": 0})
+        self.assertEqual(llm.calls, [])
+
+    def test_vague_query_goes_to_llm(self):
+        from src.decide import decide
+        llm = FakeLLM({"clip_id": "BANKA_2YE_BAS", "confidence": 0.8, "reason": "x"})
+        decide(VAGUE, CATALOG, llm=llm)
+        self.assertEqual(len(llm.calls), 1)
