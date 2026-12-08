@@ -137,3 +137,38 @@ class BackupModelTests(unittest.TestCase):
         self.assertEqual(DEFAULT_BACKUP_MODEL, "gemini-3.1-flash-lite")
         llm = make_gemini(api_key="k", post=lambda *a: fake_payload())
         self.assertEqual(llm.backup_model, "gemini-3.1-flash-lite")
+
+
+class HedgeTests(unittest.TestCase):
+    """Ana model hata vermeden yavaş kalırsa (ücretsiz katmanda sık), hedge_after saniye sonra
+    yedek model paralel başlatılır; önce cevap veren kullanılır."""
+
+    @unittest.expectedFailure
+    def test_slow_primary_is_overtaken_by_backup(self):
+        import time as _t
+
+        def post(url, body, headers, timeout):
+            if "gemini-3.5-flash-lite" in url:
+                _t.sleep(0.8)
+                return fake_payload(clip_id="BANKA_2YE_BAS")
+            return fake_payload(clip_id="KARGO_SMS_LINK", tin=1000, tout=20)
+
+        llm = make_gemini(api_key="k", model="gemini-3.5-flash-lite", backup_model="gemini-3.1-flash-lite",
+                          timeout=3, hedge_after=0.1, post=post)
+        started = _t.perf_counter()
+        ans = llm("x", llm_choices(CATALOG))
+        self.assertLess(_t.perf_counter() - started, 0.6)
+        self.assertEqual(ans["clip_id"], "KARGO_SMS_LINK")
+        self.assertAlmostEqual(ans["cost_usd"], (1000 * 0.25 + 20 * 1.5) / 1e6)
+
+    @unittest.expectedFailure
+    def test_fast_primary_does_not_start_backup(self):
+        urls = []
+
+        def post(url, body, headers, timeout):
+            urls.append(url)
+            return fake_payload()
+
+        llm = make_gemini(api_key="k", timeout=3, hedge_after=0.5, post=post)
+        llm("x", llm_choices(CATALOG))
+        self.assertEqual(len(urls), 1)
