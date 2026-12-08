@@ -32,7 +32,13 @@ function parseModelReply(text) {
 function failureReason(err) {
   if (err?.name === 'TimeoutError') return 'model zaman aşımı';
   const status = /^model HTTP (\d{3})\b/.exec(err?.message ?? '')?.[1];
-  return status ? `model hatası (HTTP ${status})` : 'model hatası';
+  if (status) return `model hatası (HTTP ${status})`;
+  const code = err?.cause?.code;
+  if (code === 'ERR_INVALID_URL') return 'model adresi geçersiz';
+  if (err?.message === 'model boş yanıt verdi') return err.message;
+  if (err?.name === 'SyntaxError') return 'model yanıtı okunamadı';
+  if (typeof code === 'string' && /^[A-Z][A-Z_]+$/.test(code)) return `model bağlantı hatası (${code})`;
+  return 'model hatası';
 }
 
 export async function route(query, catalog, { llm } = {}) {
