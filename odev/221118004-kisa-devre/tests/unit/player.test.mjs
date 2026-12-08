@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { clipRange, embedUrl, formatLatency, isEndedMessage, viewModel } from '../../public/player.mjs';
+import { catalogStats, clipRange, embedUrl, formatLatency, isEndedMessage, viewModel } from '../../public/player.mjs';
 import { catalog } from '../helpers/http.mjs';
 
 const clip = { video_id: 'abc_DEF-123', start_s: 69, end_s: 124 };
@@ -46,4 +46,16 @@ test('isEndedMessage: yalnız bitti durumu', () => {
   assert.equal(isEndedMessage('{"event":"infoDelivery","info":{"currentTime":3}}'), false);
   assert.equal(isEndedMessage('bozuk'), false);
   assert.equal(isEndedMessage(null), false);
+});
+
+test('catalogStats: yedek klip sayılmaz, süre aralığı katalogdan', () => {
+  const stats = catalogStats({
+    fallback_clip_id: 'F01',
+    clips: [
+      { clip_id: 'E01', channel: 'A', start_s: 10, end_s: 40 },
+      { clip_id: 'E02', channel: 'A', start_s: 0, end_s: 12 },
+      { clip_id: 'F01', channel: 'B', start_s: 0, end_s: 59 },
+    ],
+  });
+  assert.deepEqual(stats, { clips: 2, channels: 1, minSeconds: 12, maxSeconds: 30 });
 });

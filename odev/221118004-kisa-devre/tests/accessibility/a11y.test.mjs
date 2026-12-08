@@ -155,3 +155,25 @@ test('azaltılmış hareket tercihinde bekleme döngüsü yer değiştirmez', as
   assert.equal(await normal.eval('getComputedStyle(document.querySelector(".spark")).animationName'), 'run');
   await normal.close();
 });
+
+test('koyu temada da metin kontrastı WCAG AA', async () => {
+  const page = await open();
+  await page.eval('document.getElementById("tema").click()');
+  const failures = [];
+  const check = async (label) => {
+    for (const r of await page.eval(CONTRAST)) if (r.ratio < r.need) failures.push(`${label} ${r.el}: ${r.ratio} < ${r.need}`);
+  };
+  await check('başlangıç');
+  await page.eval(`(() => { document.getElementById('soru').value = 'prize çatal sokarsam ne olur'; document.getElementById('gonder').click(); })()`);
+  await page.waitFor('!document.getElementById("klip").hidden');
+  await page.eval('document.querySelector(".why").open = true');
+  await check('uyarı');
+  await page.eval(`(() => { document.getElementById('soru').value = 'pizza tarifi'; document.getElementById('gonder').click(); })()`);
+  await page.waitFor('!document.getElementById("yedek-bandi").hidden');
+  await check('yedek');
+  await page.eval(`(() => { document.getElementById('soru').value = ''; document.getElementById('gonder').click(); })()`);
+  await check('alan hatası');
+  await page.eval('localStorage.removeItem("kd-theme")');
+  assert.deepEqual(failures, []);
+  await page.close();
+});

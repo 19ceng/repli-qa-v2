@@ -68,3 +68,15 @@ export function isEndedMessage(data) {
   if (msg.event === 'infoDelivery') return msg.info?.playerState === 0;
   return false;
 }
+
+/** Figures for the hero, computed from the catalog itself (the fallback clip is not counted). */
+export function catalogStats(catalog) {
+  const clips = catalog.clips.filter((c) => c.clip_id !== catalog.fallback_clip_id);
+  const lengths = clips.map((c) => c.end_s - c.start_s);
+  return {
+    clips: clips.length,
+    channels: new Set(clips.map((c) => c.channel)).size,
+    minSeconds: Math.min(...lengths),
+    maxSeconds: Math.max(...lengths),
+  };
+}

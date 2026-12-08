@@ -3,74 +3,104 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kısa Devre: bunu yaparsam ne olur?</title>
+  <title>Kısa Devre: yaparsam ne olur?</title>
   <meta name="description" content="Elektrikle ilgili 'yaparsam ne olur' sorularına gerçek deney videolarının 10–60 saniyelik kesitiyle cevap.">
-  <link rel="preload" href="/fonts/inter-latin-ext-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="color-scheme" content="light dark">
+  <script src="/theme.js"></script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/inter-latin-ext-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
   <script type="module" src="/app.mjs"></script>
 </head>
 <body>
   <a class="skip" href="#soru">Soruya geç</a>
-  <header class="masthead">
-    <p class="kicker">Elektrik deneyleri</p>
-    <h1>Kısa Devre</h1>
-    <p class="lede">Bir şeyi yaparsan ne olacağını sor. Cevap yazılmaz; o deneyi gerçekten yapan bir videonun ilgili saniyeleri oynatılır.</p>
+
+  <header class="hdr">
+    <div class="hdr-in">
+      <a class="logo" href="/" aria-label="Kısa Devre ana sayfa">
+        <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9"/><path d="M6 18h6l3-8 4 12 3-6h4"/></svg>
+        <span>KISA<b>DEVRE</b></span>
+      </a>
+      <button id="tema" class="icon-btn" type="button" aria-label="Koyu temaya geç" aria-pressed="false">
+        <svg class="i i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg class="i i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+    </div>
   </header>
 
   <main>
-    <form id="ask" class="ask" novalidate>
-      <label for="soru">Ne yaparsan ne olacağını merak ediyorsun?</label>
-      <div class="ask-row">
-        <input id="soru" name="soru" type="text" autocomplete="off" maxlength="300"
-               placeholder="Örneğin: LED'i dirençsiz bağlarsam ne olur?" aria-describedby="soru-ipucu soru-hata">
-        <button id="gonder" type="submit">Klibi bul</button>
-      </div>
-      <p id="soru-ipucu" class="hint">En fazla 300 karakter. Tehlikeli sorularda önce uyarı, ardından güvenlik klibi oynar.</p>
-      <p id="soru-hata" class="field-error" hidden></p>
-    </form>
+    <section class="hero" aria-labelledby="baslik">
+      <p class="kicker">Elektrik deneyleri, gerçek videolar</p>
+      <h1 id="baslik">Yaparsam <em>ne olur?</em></h1>
+      <p class="lede">Cevap yazılmaz. Sorduğun deneyi gerçekten yapan bir videonun ilgili saniyeleri oynatılır.</p>
 
-    <section class="examples" aria-labelledby="ornek-baslik">
-      <h2 id="ornek-baslik">Ya da birini dene</h2>
-      <ul id="ornekler" class="example-list"></ul>
+      <form id="ask" class="ask" novalidate>
+        <label for="soru" class="sr-only">Ne yaparsan ne olacağını merak ediyorsun?</label>
+        <div class="search">
+          <svg class="i search-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="soru" name="soru" type="text" autocomplete="off" maxlength="300"
+                 placeholder="Örneğin: LED'i dirençsiz bağlarsam ne olur?" aria-describedby="soru-ipucu soru-hata">
+          <button id="gonder" class="btn btn-ink" type="submit">Klibi bul</button>
+        </div>
+        <p id="soru-hata" class="field-error" hidden></p>
+        <p id="soru-ipucu" class="hint">Tehlikeli sorularda önce uyarı, ardından güvenlik klibi oynar.</p>
+      </form>
+
+      <ul id="ornekler" class="chips" aria-label="Örnek sorular"></ul>
+
+      <dl id="sayilar" class="stats" hidden>
+        <div><dt>Deney klibi</dt><dd id="sayi-klip" class="num"></dd><dd class="stat-note">katalogda</dd></div>
+        <div><dt>Kaynak kanal</dt><dd id="sayi-kanal" class="num"></dd><dd class="stat-note">YouTube'dan gömülü</dd></div>
+        <div><dt>Klip uzunluğu</dt><dd id="sayi-sure" class="num"></dd><dd class="stat-note">saniye</dd></div>
+      </dl>
     </section>
 
     <section id="sonuc" class="result" aria-live="polite" aria-busy="false">
-      <div id="bekleme" class="waiting" hidden>
+      <div id="bekleme" class="panel waiting" hidden>
         <div class="wire" aria-hidden="true"><span class="spark"></span></div>
         <p>Katalogda uygun klip aranıyor…</p>
+        <div class="skeleton" aria-hidden="true"></div>
       </div>
 
-      <div id="hata" class="error" hidden>
+      <div id="hata" class="panel error" hidden>
         <p id="hata-metin"></p>
-        <button id="tekrar" type="button" class="secondary">Tekrar dene</button>
+        <button id="tekrar" type="button" class="btn btn-line">Tekrar dene</button>
       </div>
 
-      <article id="klip" class="clip" hidden>
-        <p id="uyari-bandi" class="warning-band" hidden>Önce uyarı. Bu klipten sonra güvenlik klibi oynar.</p>
-        <p id="yedek-bandi" class="fallback-band" hidden>Bu soruya uyan bir deney bulamadım. Elektriğin temelinden başlayan bir klip açıldı.</p>
+      <article id="klip" class="panel clip" hidden>
+        <p id="uyari-bandi" class="band band-warn" hidden>
+          <span class="pill pill-warn">Önce uyarı</span>
+          <span>Bu klipten sonra güvenlik klibi oynar.</span>
+        </p>
+        <p id="yedek-bandi" class="band band-note" hidden>
+          <span class="pill pill-note">Yedek klip</span>
+          <span>Bu soruya uyan bir deney bulamadım; elektriğin temelinden başlayan bir klip açıldı.</span>
+        </p>
         <h2 id="klip-baslik" tabindex="-1"></h2>
         <div class="frame">
           <iframe id="oynatici" title="Seçilen deney videosu" allow="autoplay; encrypted-media; picture-in-picture"
                   allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
         </div>
         <p class="source">
-          <span id="klip-aralik" class="range"></span>
+          <span id="klip-aralik" class="range num"></span>
           <a id="kaynak" target="_blank" rel="noopener noreferrer"></a>
         </p>
 
         <div id="sonraki" class="next" hidden>
-          <p>Sıradaki: <strong id="sonraki-baslik"></strong></p>
-          <button id="sonrakine-gec" type="button">Güvenlik klibine geç</button>
+          <div>
+            <span class="pill pill-ok">Sıradaki</span>
+            <strong id="sonraki-baslik"></strong>
+          </div>
+          <button id="sonrakine-gec" type="button" class="btn btn-accent">Güvenlik klibine geç</button>
         </div>
 
         <details class="why">
           <summary>Neden bu klip?</summary>
-          <dl class="facts">
-            <dt>Gerekçe</dt><dd id="gerekce"></dd>
-            <dt>Karar veren katman</dt><dd id="katman"></dd>
-            <dt>Güven</dt><dd id="guven" class="num"></dd>
-            <dt>Karar süresi</dt><dd id="sure" class="num"></dd>
+          <dl class="kv">
+            <div><dt>Gerekçe</dt><dd id="gerekce"></dd></div>
+            <div><dt>Karar veren katman</dt><dd><span id="katman" class="pill pill-line"></span></dd></div>
+            <div><dt>Güven</dt><dd id="guven" class="num"></dd></div>
+            <div><dt>Karar süresi</dt><dd id="sure" class="num"></dd></div>
           </dl>
           <h3>Klipte söylenen</h3>
           <p id="transkript" class="transcript"></p>
@@ -79,7 +109,7 @@
     </section>
   </main>
 
-  <footer class="colophon">
+  <footer class="ftr">
     <p>Videolar YouTube'dan gömülü oynatılır; indirilmez ve kopyalanmaz. Her klibin kaynağı altında bağlantılıdır.</p>
   </footer>
 </body>

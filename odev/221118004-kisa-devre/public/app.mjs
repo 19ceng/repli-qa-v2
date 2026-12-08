@@ -1,5 +1,5 @@
 // Browser UI. State lives here only; everything shown comes from catalog.json plus the decision ids.
-import { clipRange, embedUrl, isEndedMessage, viewModel } from './player.mjs';
+import { catalogStats, clipRange, embedUrl, isEndedMessage, viewModel } from './player.mjs';
 
 const $ = (id) => document.getElementById(id);
 const EXAMPLES = [
@@ -50,6 +50,8 @@ function render(decision) {
   $('sonraki').hidden = !vm.next;
   if (vm.next) $('sonraki-baslik').textContent = vm.next.title;
   show('success');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('sonuc').scrollIntoView?.({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
 }
 
 function playNext() {
@@ -140,11 +142,38 @@ async function loadCatalog() {
     const res = await fetch('/catalog.json');
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     catalog = await res.json();
+    const stats = catalogStats(catalog);
+    $('sayi-klip').textContent = String(stats.clips);
+    $('sayi-kanal').textContent = String(stats.channels);
+    $('sayi-sure').textContent = `${stats.minSeconds}–${stats.maxSeconds}`;
+    $('sayilar').hidden = false;
     show('idle');
   } catch {
     fail('Klip kataloğu yüklenemedi. Tekrar dene ya da sayfayı yenile.');
   }
 }
 
+function currentTheme() {
+  const set = document.documentElement.dataset.theme;
+  if (set) return set;
+  return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+function syncThemeButton() {
+  const dark = currentTheme() === 'dark';
+  $('tema').setAttribute('aria-pressed', String(dark));
+  $('tema').setAttribute('aria-label', dark ? 'Açık temaya geç' : 'Koyu temaya geç');
+}
+
+$('tema').addEventListener('click', () => {
+  const next = currentTheme() === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  try {
+    localStorage.setItem('kd-theme', next);
+  } catch {}
+  syncThemeButton();
+});
+
+syncThemeButton();
 bind();
 loadCatalog();

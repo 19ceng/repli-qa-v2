@@ -134,3 +134,30 @@ test('sayfada CSP ihlali, eksik dosya ya da betik hatası oluşmadı', () => {
   const unexpected = page.problems.filter((p) => !/ERR_INTERNET_DISCONNECTED .*\/api\/route$/.test(p));
   assert.deepEqual(unexpected, []);
 });
+
+test('istatistikler katalogdan hesaplanır', async () => {
+  const clips = catalog.clips.filter((c) => c.clip_id !== catalog.fallback_clip_id);
+  assert.equal(await hidden('sayilar'), false);
+  assert.equal(await text('sayi-klip'), String(clips.length));
+  assert.equal(await text('sayi-kanal'), String(new Set(clips.map((c) => c.channel)).size));
+});
+
+test('tema düğmesi koyu/açık arasında geçer ve tercih yenilemeden sonra korunur', async () => {
+  const p = await browser.newPage();
+  await p.goto(`${app.base}/`);
+  await p.waitFor('!document.getElementById("gonder").disabled');
+  const bg = () => p.eval('getComputedStyle(document.body).backgroundColor');
+  const light = await bg();
+  assert.equal(await p.eval('document.getElementById("tema").getAttribute("aria-pressed")'), 'false');
+  await p.eval('document.getElementById("tema").click()');
+  assert.equal(await p.eval('document.documentElement.dataset.theme'), 'dark');
+  assert.equal(await p.eval('document.getElementById("tema").getAttribute("aria-pressed")'), 'true');
+  assert.equal(await p.eval('document.getElementById("tema").getAttribute("aria-label")'), 'Açık temaya geç');
+  const dark = await bg();
+  assert.notEqual(dark, light);
+  await p.goto(`${app.base}/`);
+  assert.equal(await bg(), dark);
+  await p.eval('document.getElementById("tema").click()');
+  assert.equal(await bg(), light);
+  await p.close();
+});
