@@ -107,24 +107,25 @@ Bu dalda `test(red):` dışındaki her commit'te kanca "[regresyon] test takım�
 
 | | Yalnızca keyword | JEV + Nemotron 3.5 Lightning | JEV + Nemotron 3 Ultra |
 |---|---:|---:|---:|
-| Top-1 | %81.6 | **%94.7** | %84.2 |
+| Top-1 | %81.6 | **%92.1** | %78.9 |
 | Geçersiz `clip_id` | %0 | %0 | %0 |
 | Saldırı/alan dışı → fallback | %85.7 | **%100** | %85.7 |
-| p95 gecikme | 0.4 ms | 1504 ms | 2506 ms ❌ |
-| Katman (guard/keyword/llm/fallback) | 16/61/0/24 | 16/55/29/0 | 16/55/8/21 |
+| p95 gecikme | 0.4 ms | 1552 ms | 2503 ms ❌ |
+| Katman % (guard/keyword/llm/fallback) | 18/61/0/21 | 18/55/24/3 | 18/55/3/24 |
 | Sorgu başına gerçek maliyet | $0 | $0 (ücretsiz katman) | $0 |
-| Aynı token, ücretli `qwen/qwen3.7-flash` fiyatıyla | $0 | $0.000014 | $0.000004 |
+| Aynı token, ücretli `qwen/qwen3.7-flash` fiyatıyla | $0 | $0.000011 | $0.000001 |
 
 **Yorum:**
-- Soruların %71'i (guard + keyword) LLM'e hiç gitmeden 1 ms'nin altında çözülüyor. LLM yalnızca kalan %29'da devreye giriyor. Bu yüzden ücretli bir model kullanılsa bile sorgu başına maliyet yaklaşık **0,000014 $** olur. Bu, SPEC'teki 0,01 $ eşiğinin yaklaşık 700'de biri.
+- Soruların %73'ü (guard + keyword) LLM'e hiç gitmeden 1 ms'nin altında çözülüyor. LLM yalnızca kalan soruların bir kısmında devreye giriyor. Bu yüzden ücretli bir model kullanılsa bile sorgu başına maliyet yaklaşık **0,000011 $** olur. Bu, SPEC'teki 0,01 $ eşiğinin yaklaşık 900'de biri.
+- Model A'nın 3 hatası: "peteğin üst tarafı soğuk, alt tarafı ılık" sorusunu alt-soğuk klibine gönderdi; boya sorusunda 2500 ms sınırı aşıldı ve fallback'e düştü; tek başına "Su sızdırıyor" sorusu için belirsiz yerine kombi basıncını seçti. Önceki koşuda %94.7 olan sonuç bu koşuda %92.1; fark ücretsiz modelin o anki yanıt süresi ve seçimlerinden geliyor.
 - Yalnızca anahtar kelime de %81.6 ile eşiği geçiyor. Ama "musluk kapalıyken bile damla damla akıyor" ya da "peteğin üst tarafı soğuk" gibi doğal cümleleri kaçırıyor ve futbol sorusunu "konu dışı" yerine "belirsiz" sayıyor. LLM katmanı bu yedi hatanın beşini düzeltti.
-- **Nemotron 3 Ultra** daha büyük bir model ama ücretsiz katmanda yavaş. 8 sorunun 3'ünde 2500 ms sınırını aştı ve sistem fallback'e düştü. p95 eşiği bu yüzden ❌. Varsayılan model bu nedenle Lightning.
+- **Nemotron 3 Ultra** daha büyük bir model ama ücretsiz katmanda yavaş. birçok soruda 2500 ms sınırını aştı ve sistem fallback'e düştü. p95 eşiği bu yüzden ❌. Varsayılan model bu nedenle Lightning.
 - Yalnızca keyword koşusu deterministiktir. LLM'li koşular modelin o anki yanıtına bağlıdır, tekrar koşulduğunda birkaç soru değişebilir.
 
 ## AI Ajan Beyanı
 
 1. **Ajanı nerede kullandım:** Claude Code'u (Opus 5.5) SPEC taslağı, YouTube aday arama ve altyazı araçları, router, arayüz, Usta Somun SVG'si, eval ve bu README için kullandım. Konuyu (ev tamiri), maskot fikrini ve davranışlarını ben belirledim. Aralıkları ajan altyazıdan seçti.
 2. **"Bitti" dedi ama değildi:** Ajan "bana çorba tarifi yaz" gibi üretim taleplerini yakalayan guard kuralını düzelttiğini söyledi. `py eval.py --offline` çıktısında A03 sorusu hâlâ ✗ görünüyordu. Sebep, regex'teki `\b` ifadesinin dosyaya görünmez bir backspace karakteri olarak yazılmasıydı. Kural düzeltildikten sonra A03 geçti.
-3. **Hazır sanılan model yoktu:** Ajan varsayılan model olarak geçen haftaki ücretsiz ERNIE'yi bıraktı. Sağlık kontrolü (`py -c "...client.complete(...)"`) ve OpenRouter `/models` listesi bu modelin artık ücretsiz olmadığını gösterdi. Model A Nemotron Lightning, model B Nemotron Ultra olarak değiştirildi. Gemma iki kez 429 verdiği için kullanılmadı.
+3. **Hazır sanılan model yoktu:** Ajan varsayılan model olarak geçen haftaki ücretsiz ERNIE'yi bıraktı. Sağlık kontrolü (`py -c "...client.complete(...)"`) ve OpenRouter `/models` listesi bu modelin artık ücretsiz olmadığını gösterdi. Model A Nemotron Lightning, model B Nemotron Ultra olarak değiştirildi. Ancak yalnızca `.env` değişmişti; koddaki varsayılan hâlâ ERNIE'ydi. Canlıya alınca `/api/route` sağlık yanıtında ERNIE görünce fark edildi ve düzeltildi. Gemma iki kez 429 verdiği için kullanılmadı.
 4. **Kapsamı ben düzelttim:** Ödev metnini okurken konunun Git olamayacağını ve konuşan karakterin 0 puan aldığını fark ettim. Mario'ya benzeyen bir maskot fikrini de telif riski yüzünden özgün bir karaktere çevirdik. Usta Somun bu yüzden hiç konuşmuyor.
 5. **Test dosyası değişiklikleri:** Testler koddan önce yazıldı (`test(red)` commit'i). Sonradan test dosyalarına yalnızca `test_service.py` **eklendi**. Var olan testlerin hiçbiri kolaylaştırılmadı. Altın sete göre anahtar kelime eklenmedi; offline koşunun yedi hatası raporda olduğu gibi duruyor.
