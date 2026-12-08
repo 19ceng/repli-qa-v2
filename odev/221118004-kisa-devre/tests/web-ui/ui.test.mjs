@@ -5,6 +5,7 @@ import { launchBrowser } from '../helpers/browser.mjs';
 import { catalog, startApp } from '../helpers/http.mjs';
 
 const byId = new Map(catalog.clips.map((c) => [c.clip_id, c]));
+const browseIds = catalog.clips.filter((c) => c.clip_id !== catalog.fallback_clip_id).map((c) => c.clip_id);
 let app;
 let browser;
 let page;
@@ -33,6 +34,7 @@ test('başlangıç: örnek sorular, boş sonuç, konsolda hata yok', async () =>
   assert.equal(await page.eval('document.querySelectorAll("#ornekler button").length'), 4);
   assert.equal(await hidden('klip'), true);
   assert.equal(await hidden('hata'), true);
+  assert.equal(await hidden('bos'), false);
   assert.deepEqual(page.problems, []);
 });
 
@@ -135,11 +137,46 @@ test('sayfada CSP ihlali, eksik dosya ya da betik hatası oluşmadı', () => {
   assert.deepEqual(unexpected, []);
 });
 
-test('istatistikler katalogdan hesaplanır', async () => {
-  const clips = catalog.clips.filter((c) => c.clip_id !== catalog.fallback_clip_id);
-  assert.equal(await hidden('sayilar'), false);
-  assert.equal(await text('sayi-klip'), String(clips.length));
-  assert.equal(await text('sayi-kanal'), String(new Set(clips.map((c) => c.channel)).size));
+test('katalog önce 8 klip gösterir, "Tümünü göster" yedek hariç hepsini açar', async () => {
+  const n = catalog.clips.length - 1;
+  await page.eval('document.querySelector("#filtre [data-filter=all]").click()');
+  assert.equal(await page.eval('document.querySelectorAll("#katalog .clip-card").length'), 8);
+  assert.equal(await text('katalog-sayi'), String(n));
+  assert.equal(await text('tumu'), `Tümünü göster (${n})`);
+  await page.eval('document.getElementById("tumu").click()');
+  assert.equal(await page.eval('document.querySelectorAll("#katalog .clip-card").length'), n);
+  assert.equal(await hidden('tumu'), true);
+  assert.equal(await page.eval('document.activeElement.dataset.id'), browseIds[8]);
+});
+
+test('süzgeç: uyarı ve güvenlik klipleri ayrı listelenir', async () => {
+  await page.eval('document.querySelector("#filtre [data-filter=safety]").click()');
+  assert.equal(await hidden('tumu'), true);
+  const ids = await page.eval('[...document.querySelectorAll("#katalog .clip-card")].map(b => b.dataset.id).sort()');
+  assert.deepEqual(ids, ['G01', 'U01', 'U02']);
+  assert.equal(await page.eval('document.querySelector("#filtre [data-filter=safety]").getAttribute("aria-pressed")'), 'true');
+  assert.equal(await page.eval('document.querySelector("#filtre [data-filter=all]").getAttribute("aria-pressed")'), 'false');
+  await page.eval('document.querySelector("#filtre [data-filter=all]").click()');
+});
+
+test('katalogdan seçilen klip oynar, kart işaretlenir, katman "katalogdan seçim"', async () => {
+  await page.eval('document.getElementById("tumu").hidden || document.getElementById("tumu").click()');
+  await page.eval('document.querySelector("#katalog [data-id=E14]").click()');
+  assert.equal(await text('klip-baslik'), byId.get('E14').title);
+  assert.equal(new URL(await iframeSrc()).pathname, `/embed/${byId.get('E14').video_id}`);
+  assert.equal(await text('katman'), 'katalogdan seçim');
+  assert.equal(await page.eval('document.querySelector("#katalog [data-id=E14]").getAttribute("aria-current")'), 'true');
+  assert.equal(await page.eval('document.querySelectorAll("#katalog [aria-current=true]").length'), 1);
+});
+
+test('katalogdan seçilen uyarı klibi de bitince güvenlik klibine geçer ve bildirim gösterir', async () => {
+  await page.eval('document.querySelector("#katalog [data-id=U01]").click()');
+  assert.equal(await hidden('sonraki'), false);
+  await page.eval(`window.dispatchEvent(new MessageEvent('message', { origin: 'https://www.youtube.com', data: '{"event":"infoDelivery","info":{"playerState":0}}' }))`);
+  await page.waitFor(`document.getElementById("klip-baslik").textContent === ${JSON.stringify(byId.get('G01').title)}`);
+  assert.equal(await page.eval('document.getElementById("bildirim").classList.contains("on")'), true);
+  assert.match(await text('bildirim'), /Sıradaki klip/);
+  assert.equal(await page.eval('document.querySelector("#katalog [data-id=G01]").getAttribute("aria-current")'), 'true');
 });
 
 test('tema düğmesi koyu/açık arasında geçer ve tercih yenilemeden sonra korunur', async () => {

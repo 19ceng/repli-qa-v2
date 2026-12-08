@@ -69,14 +69,37 @@ export function isEndedMessage(data) {
   return false;
 }
 
-/** Figures for the hero, computed from the catalog itself (the fallback clip is not counted). */
-export function catalogStats(catalog) {
+export const FILTERS = {
+  all: 'Tümü',
+  normal: 'Deneyler',
+  safety: 'Uyarı ve güvenlik',
+};
+
+/** Catalog clips for the browse list (never the fallback clip), filtered by kind. */
+export function browseList(catalog, filter = 'all') {
   const clips = catalog.clips.filter((c) => c.clip_id !== catalog.fallback_clip_id);
-  const lengths = clips.map((c) => c.end_s - c.start_s);
+  if (filter === 'normal') return clips.filter((c) => c.kind === 'normal');
+  if (filter === 'safety') return clips.filter((c) => c.kind === 'uyari' || c.kind === 'guvenlik');
+  return clips;
+}
+
+/** View model for a clip picked from the catalog list by the user: no routing decision was made. */
+export function browseView(clipId, catalog) {
+  const byId = new Map(catalog.clips.map((c) => [c.clip_id, c]));
+  const clip = byId.get(clipId) ?? byId.get(catalog.fallback_clip_id);
   return {
-    clips: clips.length,
-    channels: new Set(clips.map((c) => c.channel)).size,
-    minSeconds: Math.min(...lengths),
-    maxSeconds: Math.max(...lengths),
+    clip,
+    next: clip.then_clip_id ? byId.get(clip.then_clip_id) ?? null : null,
+    isFallback: false,
+    isWarning: clip.kind === 'uyari',
+    layer: 'katalogdan seçim',
+    latency: '-',
+    confidence: '-',
+    reason: 'Bu klibi katalog listesinden sen seçtin.',
   };
 }
+
+/** How many catalog cards are shown before "show all". */
+export const PREVIEW_COUNT = 8;
+
+export const KIND_TAG = { uyari: 'Uyarı', guvenlik: 'Güvenlik' };

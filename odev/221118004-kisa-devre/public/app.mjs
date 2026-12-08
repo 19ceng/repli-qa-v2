@@ -1,5 +1,5 @@
 // Browser UI. State lives here only; everything shown comes from catalog.json plus the decision ids.
-import { catalogStats, clipRange, embedUrl, isEndedMessage, viewModel } from './player.mjs';
+import { FILTERS, KIND_TAG, PREVIEW_COUNT, browseList, browseView, clipRange, embedUrl, isEndedMessage, viewModel } from './player.mjs';
 
 const $ = (id) => document.getElementById(id);
 const EXAMPLES = [
@@ -13,8 +13,12 @@ let catalog = null;
 let inflight = null;       // AbortController of the running request (double-submit lock)
 let lastQuery = '';
 let pendingNext = null;    // safety clip to play after a warning clip ends
+let filter = 'all';
+let expanded = false;   // catalog list shows PREVIEW_COUNT cards until "show all"
+let toastTimer = 0;
 
 function show(state) {
+  $('bos').hidden = state !== 'idle';
   $('bekleme').hidden = state !== 'loading';
   $('hata').hidden = state !== 'error';
   $('klip').hidden = state !== 'success';
@@ -27,6 +31,21 @@ function fail(message) {
   show('error');
 }
 
+function toast(message) {
+  const t = $('bildirim');
+  t.textContent = message;
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('on'), 3200);
+}
+
+function markCurrent(clipId) {
+  for (const b of document.querySelectorAll('#katalog .clip-card')) {
+    if (b.dataset.id === clipId) b.setAttribute('aria-current', 'true');
+    else b.removeAttribute('aria-current');
+  }
+}
+
 function play(clip) {
   $('klip-baslik').textContent = clip.title;
   $('oynatici').src = embedUrl(clip, location.origin);
@@ -35,10 +54,10 @@ function play(clip) {
   $('kaynak').href = clip.source_url;
   $('kaynak').textContent = `Kaynak: ${clip.channel}, “${clip.source_title}”`;
   $('transkript').textContent = clip.transcript;
+  markCurrent(clip.clip_id);
 }
 
-function render(decision) {
-  const vm = viewModel(decision, catalog);
+function present(vm) {
   play(vm.clip);
   $('uyari-bandi').hidden = !vm.isWarning;
   $('yedek-bandi').hidden = !vm.isFallback;
@@ -50,8 +69,10 @@ function render(decision) {
   $('sonraki').hidden = !vm.next;
   if (vm.next) $('sonraki-baslik').textContent = vm.next.title;
   show('success');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  $('sonuc').scrollIntoView?.({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  if (matchMedia('(max-width: 900px)').matches) {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    $('sonuc').scrollIntoView?.({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }
 }
 
 function playNext() {
@@ -62,6 +83,7 @@ function playNext() {
   $('uyari-bandi').hidden = true;
   $('sonraki').hidden = true;
   $('klip-baslik').focus?.();
+  toast(`Sıradaki klip: ${next.title}`);
 }
 
 async function ask(query) {
@@ -79,7 +101,7 @@ async function ask(query) {
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const decision = await res.json();
-    if (inflight === controller) render(decision);
+    if (inflight === controller) present(viewModel(decision, catalog));
   } catch (err) {
     if (err.name === 'AbortError') return;
     fail('Bağlantı kurulamadı, klip seçilemedi. İnternet bağlantını kontrol edip tekrar dene.');
@@ -89,12 +111,72 @@ async function ask(query) {
 }
 
 function validate(value) {
-  const input = $('soru');
   const message = !value ? 'Önce bir soru yaz.' : value.length > 300 ? 'Soru en fazla 300 karakter olabilir.' : '';
   $('soru-hata').textContent = message;
   $('soru-hata').hidden = !message;
-  input.setAttribute('aria-invalid', String(Boolean(message)));
+  $('soru').setAttribute('aria-invalid', String(Boolean(message)));
   return !message;
+}
+
+function renderFilters() {
+  const box = $('filtre');
+  box.replaceChildren();
+  for (const [key, label] of Object.entries(FILTERS)) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.filter = key;
+    b.textContent = label;
+    b.setAttribute('aria-pressed', String(key === filter));
+    b.addEventListener('click', () => {
+      filter = key;
+      expanded = false;
+      renderFilters();
+      renderCatalog();
+      box.querySelector(`[data-filter="${key}"]`).focus();
+    });
+    box.append(b);
+  }
+}
+
+function renderCatalog() {
+  const list = $('katalog');
+  const clips = browseList(catalog, filter);
+  const current = list.querySelector('[aria-current="true"]')?.dataset.id;
+  const visible = expanded ? clips : clips.slice(0, PREVIEW_COUNT);
+  list.replaceChildren();
+  for (const clip of visible) {
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'clip-card';
+    b.dataset.id = clip.clip_id;
+    if (clip.clip_id === current) b.setAttribute('aria-current', 'true');
+    const t = document.createElement('span');
+    t.className = 't';
+    t.textContent = clip.title;
+    const m = document.createElement('span');
+    m.className = 'm';
+    if (KIND_TAG[clip.kind]) {
+      const tag = document.createElement('span');
+      tag.className = `tag ${clip.kind === 'uyari' ? 'tag-warn' : 'tag-ok'}`;
+      tag.textContent = KIND_TAG[clip.kind];
+      m.append(tag);
+    }
+    m.append(clip.channel);
+    const d = document.createElement('span');
+    d.className = 'd num';
+    d.textContent = `${clip.end_s - clip.start_s} sn`;
+    b.append(t, m, d);
+    b.addEventListener('click', () => {
+      inflight?.abort();
+      present(browseView(clip.clip_id, catalog));
+    });
+    li.append(b);
+    list.append(li);
+  }
+  $('katalog-sayi').textContent = String(clips.length);
+  $('tumu').hidden = visible.length === clips.length;
+  $('tumu').textContent = `Tümünü göster (${clips.length})`;
 }
 
 function bind() {
@@ -110,8 +192,14 @@ function bind() {
   });
   $('tekrar').addEventListener('click', () => (catalog ? ask(lastQuery) : loadCatalog()));
   $('sonrakine-gec').addEventListener('click', playNext);
+  $('tumu').addEventListener('click', () => {
+    const first = browseList(catalog, filter)[PREVIEW_COUNT]?.clip_id;
+    expanded = true;
+    renderCatalog();
+    // Keyboard users continue from the first newly shown card.
+    document.querySelector(`#katalog [data-id="${first}"]`)?.focus();
+  });
 
-  const list = $('ornekler');
   for (const q of EXAMPLES) {
     const li = document.createElement('li');
     const b = document.createElement('button');
@@ -123,7 +211,7 @@ function bind() {
       if (catalog) ask(q);
     });
     li.append(b);
-    list.append(li);
+    $('ornekler').append(li);
   }
 
   // YouTube iframe API: ask the player to report state, then move on to the safety clip when the warning ends.
@@ -142,11 +230,8 @@ async function loadCatalog() {
     const res = await fetch('/catalog.json');
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     catalog = await res.json();
-    const stats = catalogStats(catalog);
-    $('sayi-klip').textContent = String(stats.clips);
-    $('sayi-kanal').textContent = String(stats.channels);
-    $('sayi-sure').textContent = `${stats.minSeconds}–${stats.maxSeconds}`;
-    $('sayilar').hidden = false;
+    renderFilters();
+    renderCatalog();
     show('idle');
   } catch {
     fail('Klip kataloğu yüklenemedi. Tekrar dene ya da sayfayı yenile.');

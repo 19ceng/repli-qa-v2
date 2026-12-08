@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { catalogStats, clipRange, embedUrl, formatLatency, isEndedMessage, viewModel } from '../../public/player.mjs';
+import { browseList, browseView, clipRange, embedUrl, formatLatency, isEndedMessage, viewModel } from '../../public/player.mjs';
 import { catalog } from '../helpers/http.mjs';
 
 const clip = { video_id: 'abc_DEF-123', start_s: 69, end_s: 124 };
@@ -48,14 +48,23 @@ test('isEndedMessage: yalnız bitti durumu', () => {
   assert.equal(isEndedMessage(null), false);
 });
 
-test('catalogStats: yedek klip sayılmaz, süre aralığı katalogdan', () => {
-  const stats = catalogStats({
-    fallback_clip_id: 'F01',
-    clips: [
-      { clip_id: 'E01', channel: 'A', start_s: 10, end_s: 40 },
-      { clip_id: 'E02', channel: 'A', start_s: 0, end_s: 12 },
-      { clip_id: 'F01', channel: 'B', start_s: 0, end_s: 59 },
-    ],
-  });
-  assert.deepEqual(stats, { clips: 2, channels: 1, minSeconds: 12, maxSeconds: 30 });
+test('browseList: yedek klip listede yok, süzgeçler türe göre ayırır', () => {
+  const all = browseList(catalog, 'all');
+  assert.ok(!all.some((c) => c.clip_id === catalog.fallback_clip_id));
+  assert.equal(all.length, catalog.clips.length - 1);
+  const normal = browseList(catalog, 'normal');
+  const safety = browseList(catalog, 'safety');
+  assert.ok(normal.every((c) => c.kind === 'normal'));
+  assert.deepEqual(safety.map((c) => c.clip_id).sort(), ['G01', 'U01', 'U02']);
+  assert.equal(normal.length + safety.length, all.length);
+});
+
+test('browseView: listeden seçilen uyarı klibi de güvenlik klibine bağlanır', () => {
+  const vm = browseView('U02', catalog);
+  assert.equal(vm.clip.clip_id, 'U02');
+  assert.equal(vm.next.clip_id, 'G01');
+  assert.equal(vm.isWarning, true);
+  assert.equal(vm.layer, 'katalogdan seçim');
+  assert.equal(browseView('E05', catalog).next, null);
+  assert.equal(browseView('Z99', catalog).clip.clip_id, catalog.fallback_clip_id);
 });
