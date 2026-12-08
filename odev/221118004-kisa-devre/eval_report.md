@@ -176,3 +176,6 @@ Bu 5 soru 20 sn zaman aşımıyla ayrıca ölçüldü (laptopta, eval dışında
 Sonuç: gecikme Google tarafındaki dalgalanma ve yoğunluktan geliyor, modelin yanlışından değil. Gemini, yanıt verdiğinde
 qwen2.5:3b'den daha isabetli ama gecikmesi öngörülemez. Zaman aşımı ve 503 durumunda sistem çökmeden yedek klibi açıyor.
 Gemini'nin "thinking" özelliği 3.x modellerde kapatılamıyor; 3.5 Flash-Lite zaten en düşük seviyede (`minimal`) çalışıyor.
+
+Canlı sitede (Vercel) `ROUTER_TIMEOUT_MS=7000` kullanılıyor: ölçülen en uzun cevap 6,1 sn'ydi ve arayüz beklerken bekleme
+döngüsünü oynatıyor. Bu rapordaki tablolar 4000 ms ile ölçüldü; canlıda zaman aşımı daha seyrek, en kötü bekleme 7 sn olur.
