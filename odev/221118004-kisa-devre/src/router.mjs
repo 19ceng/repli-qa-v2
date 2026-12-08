@@ -48,6 +48,8 @@ export async function route(query, catalog, { llm } = {}) {
     return decision(catalog, picked, { layer: 'keyword', reason: 'anahtar kelime eşleşti', confidence: 0.9, started });
   }
 
+  // One word ("akım", "voltaj") names a topic but asks nothing; the model would only guess.
+  if (g.toks.length < 2) return toFallback('soru tek kelime, modele gönderilmedi');
   if (!llm) return toFallback('model yok');
 
   let reply;
