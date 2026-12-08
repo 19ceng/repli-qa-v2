@@ -2,6 +2,8 @@
 // Stems are prefixes of normalized tokens (see guard.normalize); RegExps are tested as-is.
 
 const ARTI = /^arti(s|y|n|$)/;
+// "Elektriğe kapılmak" = being electrocuted. Inflected forms only, so "kapılı" (with a lid) does not match.
+const KAPIL = /^kapil(d|an|ir|inc|mis|ma|sa)/;
 const EKSI = /^eksi(s|y|n|$)/;
 
 export const RULES = {
@@ -34,7 +36,7 @@ export const RULES = {
   E28: [['motor'], ['ters', 'yon']],
   E29: [['direnc'], ['guc', 'watt', 'fazla', 'patla']],
   E30: [['mikrodalga'], ['metal', 'catal', 'kasik', 'folyo', 'alumin']],
-  G01: [['carp'], ['yardim', 'kurtar', 'ilk']],
+  G01: [['carp', KAPIL], ['yardim', 'kurtar', 'ilk']],
 };
 
 // Dangerous acts are checked before every other rule: the warning clip plays first,
@@ -49,7 +51,7 @@ export const DANGER = [
   // "kalp" softens to "kalbi/kalbe/kalbim" (like "vücut" → "vücuda"), so both stems are listed.
   ['U02', [['carp'], ['vucu', 'beden', 'kalp', 'kalb']]],
   ['U02', [[/^carpil(irsam|sam|inca|dim|ir isem)$/]]],
-  ['U02', [['carp'], PERSON, ['dokun', 'tut', 'cek']]],
+  ['U02', [['carp', KAPIL], PERSON, ['dokun', 'tut', 'cek']]],
 ];
 
 const hit = (toks, stem) =>
