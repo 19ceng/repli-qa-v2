@@ -13,7 +13,10 @@ export function llmFromEnv(env, { onUsage } = {}) {
   const apiKey = (env.LLM_API_KEY || env.OPENROUTER_API_KEY || '').trim();
   const baseUrl = (env.LLM_BASE_URL ?? '').trim();
   const hasKey = !PLACEHOLDER.test(apiKey);
-  if (!hasKey && !baseUrl) return undefined; // no model configured: keyword layer + fallback only
+  // A local server (Ollama on this machine) needs no key; a remote endpoint without a real key would
+  // fail every call, so the model stays off and the keyword layer + fallback answer alone.
+  const isLocal = /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?(\/|$)/.test(baseUrl);
+  if (!hasKey && !isLocal) return undefined;
   return createLlm({
     apiKey: hasKey ? apiKey : undefined,
     baseUrl: baseUrl || 'https://openrouter.ai/api/v1',
