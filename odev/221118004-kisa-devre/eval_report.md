@@ -126,3 +126,10 @@ A07, N25 ve B05 hibrit koşunun yanlışları görülerek bulundu. Her biri ayr�
 
 Testteki ifadeler altın setteki sorulardan farklı tutuldu. Kayıtlı ham model yanıtlarıyla yapılan simülasyonda hibrit
 Top-1 39/45 → 42/45 oldu ve yeni bir yanlış çıkmadı. Bu sonuç **bağımsız ölçüm değildir**. Gerçek koşu laptopta tekrarlanacak.
+
+### Gerçek koşu (2026-12-08, düzeltmelerden sonra)
+
+Laptopta yeniden koşuldu. Sonuç simülasyonla aynı: hibrit Top-1 42/45 (%93,3), bütün kabul eşikleri tuttu.
+Yalnız kurallar da %82,2 → %84,4 oldu (N25 artık kuralla G01'e gidiyor). Model 8 soruya karar verdi ve 3'ünde
+yanıldı (N01, N08, N21). Seçilen klipler ilk koşuyla aynı; N01'in gerekçe metni ise sıcaklık 0'a rağmen
+değişti. Modelin p95 gecikmesi 1539 ms; 2200 ms zaman aşımına yakın, zayıf makinede zaman aşımı görülebilir.
