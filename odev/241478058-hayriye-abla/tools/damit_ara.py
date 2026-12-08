@@ -5,6 +5,7 @@ Kullanım (proje klasöründe, Git Bash):
     pip install yt-dlp
     python tools/damit_ara.py            # tüm sorgular (kaldığı yerden devam eder)
     python tools/damit_ara.py --n 3      # sorgu başına 3 aday
+    python tools/damit_ara.py --ek       # yalnızca EK_SORGULAR (2. tur: ayrılık + komik anekdotlar)
 
 Çıktı:
     damitma/ham/<video_id>.<dil>.json3   -> zaman damgalı altyazı
@@ -71,6 +72,21 @@ SORGULAR = [
 ]
 
 
+# 2. tur (8 Ara): canlı denemede "sevgilimden ayrıldım" yalnızlık klibine gitti ve
+# alakasız bulundu -> ayrılığa özel klip; ayrıca dizi/film/stand-up anekdotları.
+EK_SORGULAR = [
+    ("AYRILIK", "ayrılık acısı nasıl geçer psikolog"),
+    ("AYRILIK", "sevgiliden ayrıldıktan sonra ne yapmalı"),
+    ("ANEKDOT", "leyla ile mecnun ayrılık sahnesi"),
+    ("ANEKDOT", "cem yılmaz sevgiliden ayrılmak"),
+    ("ANEKDOT", "cem yılmaz yurt öğrenci"),
+    ("ANEKDOT", "leyla ile mecnun komik sahneler"),
+    ("ANEKDOT", "kemal sunal sınav sahnesi"),
+    ("ANEKDOT", "avrupa yakası komik sahne"),
+    ("ANEKDOT", "çok güzel hareketler bunlar öğrenci evi"),
+]
+
+
 def yapilmis_sorgular(adaylar: Path) -> set:
     if not adaylar.exists():
         return set()
@@ -81,7 +97,9 @@ def yapilmis_sorgular(adaylar: Path) -> set:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=5, help="sorgu başına aday sayısı")
+    ap.add_argument("--ek", action="store_true", help="yalnızca EK_SORGULAR'ı çalıştır")
     args = ap.parse_args()
+    sorgular = EK_SORGULAR if args.ek else SORGULAR
 
     HAM.mkdir(parents=True, exist_ok=True)
     adaylar = HAM / "adaylar.jsonl"
@@ -102,11 +120,11 @@ def main() -> None:
     }
 
     with YoutubeDL(ayar) as ydl:
-        for i, (konu, sorgu) in enumerate(SORGULAR, 1):
+        for i, (konu, sorgu) in enumerate(sorgular, 1):
             if sorgu in bitti:
-                print(f"[{i}/{len(SORGULAR)}] atlandı (zaten var): {sorgu}")
+                print(f"[{i}/{len(sorgular)}] atlandı (zaten var): {sorgu}")
                 continue
-            print(f"[{i}/{len(SORGULAR)}] {konu}: {sorgu} ...", flush=True)
+            print(f"[{i}/{len(sorgular)}] {konu}: {sorgu} ...", flush=True)
             sonuc = ydl.extract_info(f"ytsearch{args.n}:{sorgu}", download=True) or {}
             satirlar = []
             for e in sonuc.get("entries") or []:
@@ -117,9 +135,11 @@ def main() -> None:
                     "konu": konu, "sorgu": sorgu, "id": e["id"],
                     "baslik": e.get("title"), "kanal": e.get("channel"),
                     "sure_s": e.get("duration"), "izlenme": e.get("view_count"),
+                    "gomulebilir": e.get("playable_in_embed"),
                     "altyazi": altyazi,
                 })
-                print(f"     {'✓' if altyazi else '✗'} {e.get('title')}")
+                gom = "" if e.get("playable_in_embed") is not False else "  [GÖMÜLEMEZ]"
+                print(f"     {'✓' if altyazi else '✗'} {e.get('title')}{gom}")
             with adaylar.open("a", encoding="utf-8") as f:
                 for s in satirlar:
                     f.write(json.dumps(s, ensure_ascii=False) + "\n")

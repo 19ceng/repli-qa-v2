@@ -1240,7 +1240,8 @@
    "arkadaş edinmek",
    "sosyalleşmek",
    "kulüp",
-   "hafta sonu boş yurt"
+   "hafta sonu boş yurt",
+   "mutsuzluk"
   ],
   "keywords": [
    [
@@ -1276,10 +1277,6 @@
     2
    ],
    [
-    "herkes gitti",
-    3
-   ],
-   [
     "tek basima",
     2
    ],
@@ -1290,6 +1287,18 @@
    [
     "kulup",
     2
+   ],
+   [
+    "mutsuzum",
+    3
+   ],
+   [
+    "uzgunum",
+    2
+   ],
+   [
+    "moralim bozuk",
+    3
    ]
   ],
   "source_type": "youtube",
@@ -1879,6 +1888,160 @@
   "end_s": 230
  },
  {
+  "clip_id": "AYRILIK",
+  "kategori": "saglik_ruh",
+  "title": "Sevgilin gitti mi? İsmail Abi'nin Şekerpare acısı (Leyla ile Mecnun)",
+  "tags": [
+   "ayrılık",
+   "terk edilmek",
+   "sevgili",
+   "kalp kırıklığı",
+   "anekdot"
+  ],
+  "keywords": [
+   [
+    "ayrildim",
+    3
+   ],
+   [
+    "ayrildik",
+    3
+   ],
+   [
+    "terk etti",
+    3
+   ],
+   [
+    "terk edildim",
+    3
+   ],
+   [
+    "kiz arkadasim",
+    2
+   ],
+   [
+    "erkek arkadasim",
+    2
+   ],
+   [
+    "beni birakti",
+    3
+   ],
+   [
+    "ayrilmak istedi",
+    3
+   ],
+   [
+    "kalbim kirik",
+    3
+   ]
+  ],
+  "source_type": "youtube",
+  "video_id": "KI6xK4nfAUA",
+  "start_s": 165,
+  "end_s": 224
+ },
+ {
+  "clip_id": "AYRILIK_ACISI",
+  "kategori": "saglik_ruh",
+  "title": "Ayrılık acısı nasıl geçer: bugün dayanırsan yarın daha az acıtır (psikolog)",
+  "tags": [
+   "ayrılık acısı",
+   "unutamamak",
+   "eski sevgili",
+   "toparlanmak",
+   "günlük rutin"
+  ],
+  "keywords": [
+   [
+    "ayrilik acisi",
+    3
+   ],
+   [
+    "ask acisi",
+    3
+   ],
+   [
+    "unutamiyorum",
+    3
+   ],
+   [
+    "aklimdan cikmiyor",
+    3
+   ],
+   [
+    "eski sevgili",
+    3
+   ],
+   [
+    "toparlan",
+    3
+   ],
+   [
+    "nasil gecer",
+    2
+   ]
+  ],
+  "source_type": "youtube",
+  "video_id": "peo9zh_kGLQ",
+  "start_s": 253,
+  "end_s": 310
+ },
+ {
+  "clip_id": "TATILDE_YURTTA",
+  "kategori": "anekdot",
+  "title": "Bayramda herkes gitti, yurtta tek kaldım (Çok Güzel Hareketler 2: Erkek Yurdu)",
+  "tags": [
+   "bayram",
+   "tatil",
+   "yurtta tek kalmak",
+   "boş yurt",
+   "anekdot"
+  ],
+  "keywords": [
+   [
+    "bayram",
+    3
+   ],
+   [
+    "tatilde",
+    3
+   ],
+   [
+    "tatil",
+    2
+   ],
+   [
+    "herkes gitti",
+    3
+   ],
+   [
+    "herkes evine",
+    3
+   ],
+   [
+    "tek kaldim",
+    3
+   ],
+   [
+    "kimse kalmadi",
+    3
+   ],
+   [
+    "bos yurt",
+    3
+   ],
+   [
+    "yurtta kaldim",
+    2
+   ]
+  ],
+  "source_type": "youtube",
+  "video_id": "ilkW1omLVa8",
+  "start_s": 1000,
+  "end_s": 1058
+ },
+ {
   "clip_id": "KRIZ_DESTEK",
   "kategori": "acil",
   "title": "Kendine zarar verme düşüncesi: 112, güvendiğin biri, psikolojik danışma",
@@ -2023,6 +2186,18 @@
    ],
    [
     "ucak bileti",
+    3
+   ],
+   [
+    "siir yaz",
+    3
+   ],
+   [
+    "hikaye yaz",
+    3
+   ],
+   [
+    "sarki yaz",
     3
    ]
   ],
