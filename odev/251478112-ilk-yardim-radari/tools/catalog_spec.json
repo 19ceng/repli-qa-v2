@@ -1,0 +1,541 @@
+[
+ {
+  "clip_id": "TIKANMA_YETISKIN",
+  "category": "tikanma",
+  "video_id": "C70aZ9zG73c",
+  "start_s": 7,
+  "end_s": 33,
+  "title": "Yetişkinde tam tıkanma: sırta 5 vuruş + Heimlich",
+  "tags": [
+   "boğulma",
+   "tıkanma",
+   "heimlich",
+   "boğazına takıldı",
+   "lokma kaçtı",
+   "nefes alamıyor",
+   "yemek yerken boğuldu",
+   "karın basısı"
+  ]
+ },
+ {
+  "clip_id": "TIKANMA_COCUK",
+  "category": "tikanma",
+  "video_id": "Cd5N7umxL7M",
+  "start_s": 3,
+  "end_s": 62,
+  "title": "1 yaş üstü çocuk ve yetişkinde tam tıkanma: sırta vuruş ve Heimlich adım adım",
+  "tags": [
+   "çocuk boğuluyor",
+   "çocuğun boğazına kaçtı",
+   "çocuk tıkandı",
+   "oyuncak yuttu",
+   "şeker kaçtı",
+   "çocuk nefes alamıyor",
+   "heimlich çocuk",
+   "çocuk",
+   "çocuğum",
+   "oğlum",
+   "kızım",
+   "yuttu",
+   "oyuncak"
+  ]
+ },
+ {
+  "clip_id": "TIKANMA_BEBEK",
+  "category": "tikanma",
+  "video_id": "xg3NfXVpFI4",
+  "start_s": 3,
+  "end_s": 58,
+  "title": "0–1 yaş bebekte tam tıkanma: sırta vuruş ve göğüs basısı",
+  "tags": [
+   "bebek boğuluyor",
+   "bebeğin boğazına kaçtı",
+   "bebek tıkandı",
+   "bebek nefes alamıyor",
+   "mama kaçtı",
+   "bebek morardı",
+   "bebek",
+   "bebeğim"
+  ]
+ },
+ {
+  "clip_id": "TYD_YETISKIN_DEGERLENDIRME",
+  "category": "temel-yasam-destegi",
+  "video_id": "pXt_Rc7HOAg",
+  "start_s": 3,
+  "end_s": 58,
+  "title": "Bilinci kapalı yetişkin: bilinç, hava yolu ve solunum kontrolü",
+  "tags": [
+   "bilinci yok",
+   "tepki vermiyor",
+   "cevap vermiyor",
+   "yere yığıldı",
+   "nefes alıyor mu",
+   "baş geri çene yukarı",
+   "bak dinle hisset"
+  ]
+ },
+ {
+  "clip_id": "TYD_YETISKIN_KALP_MASAJI",
+  "category": "temel-yasam-destegi",
+  "video_id": "pXt_Rc7HOAg",
+  "start_s": 58,
+  "end_s": 99,
+  "title": "Yetişkinde kalp masajı: 30 göğüs basısı, dakikada 100",
+  "tags": [
+   "kalp masajı",
+   "göğüs basısı",
+   "cpr",
+   "kalp durdu",
+   "nefes almıyor",
+   "suni solunum",
+   "kalbi durdu"
+  ]
+ },
+ {
+  "clip_id": "TYD_COCUK",
+  "category": "temel-yasam-destegi",
+  "video_id": "558JOfXFuF4",
+  "start_s": 76,
+  "end_s": 120,
+  "title": "1–8 yaş çocukta kalp masajı ve suni solunum",
+  "tags": [
+   "çocuğa kalp masajı",
+   "çocuk nefes almıyor",
+   "çocuğun kalbi durdu",
+   "çocukta cpr",
+   "çocuk bilinçsiz",
+   "çocuk",
+   "çocuğum"
+  ]
+ },
+ {
+  "clip_id": "TYD_BEBEK",
+  "category": "temel-yasam-destegi",
+  "video_id": "MJ1gSTyOwZU",
+  "start_s": 55,
+  "end_s": 114,
+  "title": "0–1 yaş bebekte suni solunum ve iki parmakla göğüs basısı",
+  "tags": [
+   "bebeğe kalp masajı",
+   "bebek nefes almıyor",
+   "bebeğin kalbi durdu",
+   "bebekte cpr",
+   "bebek tepki vermiyor",
+   "bebek",
+   "bebeğim"
+  ]
+ },
+ {
+  "clip_id": "KOMA_POZISYONU",
+  "category": "bilinc",
+  "video_id": "2QPwZb6FMfM",
+  "start_s": 4,
+  "end_s": 24,
+  "title": "Bilinci kapalı ama nefes alan kişi: koma pozisyonu",
+  "tags": [
+   "koma pozisyonu",
+   "derlenme pozisyonu",
+   "bilinci kapalı nefes alıyor",
+   "baygın ama nefes alıyor",
+   "yan yatırma"
+  ]
+ },
+ {
+  "clip_id": "HAVALE_ATES",
+  "category": "nobet",
+  "video_id": "2QPwZb6FMfM",
+  "start_s": 24,
+  "end_s": 44,
+  "title": "Ateşe bağlı havale: güvenli geçirtme, bağlamama",
+  "tags": [
+   "havale",
+   "kasılma",
+   "nöbet",
+   "ateşli havale",
+   "sara",
+   "titreme nöbeti",
+   "epilepsi",
+   "kriz geçiriyor"
+  ]
+ },
+ {
+  "clip_id": "KAN_SEKERI_DUSUKLUGU",
+  "category": "bilinc",
+  "video_id": "2QPwZb6FMfM",
+  "start_s": 44,
+  "end_s": 68,
+  "title": "Kan şekeri düşüklüğü: bilinç açıksa şekerli içecek",
+  "tags": [
+   "şekeri düştü",
+   "kan şekeri düşük",
+   "hipoglisemi",
+   "diyabet",
+   "şeker hastası fenalaştı",
+   "titriyor terliyor"
+  ]
+ },
+ {
+  "clip_id": "BAYILMA",
+  "category": "bilinc",
+  "video_id": "-QyeQ0DKdek",
+  "start_s": 1,
+  "end_s": 33,
+  "title": "Bayılma: sırtüstü yatır, bacakları 30 cm kaldır",
+  "tags": [
+   "bayıldı",
+   "bayılma",
+   "bayılacak gibi",
+   "fenalaştı",
+   "gözü karardı",
+   "baş dönmesi",
+   "düşüp bayıldı"
+  ]
+ },
+ {
+  "clip_id": "DIS_KANAMA",
+  "category": "kanama",
+  "video_id": "pwgkzOFRZlk",
+  "start_s": 3,
+  "end_s": 38,
+  "title": "Dış kanama: temiz bezle bastır, durmazsa ikinci bez",
+  "tags": [
+   "kanama",
+   "kan durmuyor",
+   "kesildi",
+   "derin kesik",
+   "bıçak kesti",
+   "çok kan kaybı",
+   "yaradan kan akıyor",
+   "kesik var",
+   "kan akıyor"
+  ]
+ },
+ {
+  "clip_id": "TURNIKE",
+  "category": "kanama",
+  "video_id": "pwgkzOFRZlk",
+  "start_s": 38,
+  "end_s": 90,
+  "title": "Turnike ne zaman ve nasıl uygulanır",
+  "tags": [
+   "turnike",
+   "boğucu sargı",
+   "kanama durmuyor",
+   "fışkıran kan",
+   "uzuv kopması kanama"
+  ]
+ },
+ {
+  "clip_id": "BURUN_KANAMASI",
+  "category": "kanama",
+  "video_id": "6MY-SjjnJRc",
+  "start_s": 2,
+  "end_s": 16,
+  "title": "Burun kanaması: öne eğil, burun kanatlarını 5 dk sık",
+  "tags": [
+   "burun kanaması",
+   "burnu kanıyor",
+   "burnundan kan geliyor",
+   "burun kanadı"
+  ]
+ },
+ {
+  "clip_id": "UZUV_KOPMASI",
+  "category": "kanama",
+  "video_id": "yO5atoCYN70",
+  "start_s": 3,
+  "end_s": 40,
+  "title": "Uzuv kopması: kopan parçayı buzlu torbada taşı",
+  "tags": [
+   "parmağı koptu",
+   "uzuv koptu",
+   "kopan parça",
+   "parmak kesildi koptu",
+   "kopmuş parmak"
+  ]
+ },
+ {
+  "clip_id": "YANIK",
+  "category": "yanik",
+  "video_id": "4XFrthUufb0",
+  "start_s": 0,
+  "end_s": 33,
+  "title": "Yanık: 20 dakika soğuk su, diş macunu ve yoğurt sürme",
+  "tags": [
+   "yanık",
+   "yandı",
+   "haşlandı",
+   "kaynar su döküldü",
+   "sıcak yağ sıçradı",
+   "elini yaktı",
+   "su topladı",
+   "ütü yaktı"
+  ]
+ },
+ {
+  "clip_id": "ELEKTRIK_CARPMASI",
+  "category": "yanik",
+  "video_id": "kM7ofYXjWg8",
+  "start_s": 76,
+  "end_s": 119,
+  "title": "Elektrik çarpması: önce akımı kes, sonra müdahale et",
+  "tags": [
+   "elektrik çarptı",
+   "akım çarptı",
+   "prize dokundu",
+   "elektriğe kapıldı",
+   "çarpılma",
+   "kablo çarptı"
+  ]
+ },
+ {
+  "clip_id": "SICAK_CARPMASI",
+  "category": "cevre",
+  "video_id": "Mmx08Bf2tfQ",
+  "start_s": 77,
+  "end_s": 101,
+  "title": "Sıcak çarpması: serin yere al, bacakları kaldır, sıvı ver",
+  "tags": [
+   "sıcak çarptı",
+   "güneş çarptı",
+   "sıcaktan fenalaştı",
+   "güneş çarpması",
+   "sıcak çarpması"
+  ],
+  "transcript": "Sıcak çarpması anında ne yaparsınız? Sıcaktan fenalaşan kişi serin ve havadar bir yere alınır, giysileri çıkarılır. Kişi sırtüstü yatırılıp kol ve bacakları yükseltilir. Eğer bilinci açıksa ve bulantı yoksa, sıvı ve tuz kaybını gidermek için bir litre su, bir çay kaşığı karbonat ve bir çay kaşığı tuz karışımı sıvı ya da soda/maden suyu verilir."
+ },
+ {
+  "clip_id": "KIRIK_ON_KOL",
+  "category": "kirik",
+  "video_id": "gC-eJFrbH_E",
+  "start_s": 2,
+  "end_s": 14,
+  "title": "Ön kol kırığı: atel ve kol askısı",
+  "tags": [
+   "kolu kırıldı",
+   "kol kırığı",
+   "bileği kırıldı",
+   "atel",
+   "kol askısı",
+   "kolum kırık"
+  ],
+  "transcript": "Sabitleme malzemeleri yerleştirilir. Ön kolu içine alacak şekilde atel yerleştirilerek kol askıya alınır ve vücuda sabitlenir."
+ },
+ {
+  "clip_id": "KIRIK_AYAK_BILEGI",
+  "category": "kirik",
+  "video_id": "GE6TgT14MW0",
+  "start_s": 1,
+  "end_s": 12,
+  "title": "Ayak bileği kırığı: rulo malzemeyle sabitleme",
+  "tags": [
+   "ayak bileği kırıldı",
+   "ayağı kırıldı",
+   "bilek kırığı ayak",
+   "ayağım kırık"
+  ]
+ },
+ {
+  "clip_id": "BURKULMA",
+  "category": "kirik",
+  "video_id": "Mmx08Bf2tfQ",
+  "start_s": 39,
+  "end_s": 57,
+  "title": "Burkulma: sıkıştırıcı bandaj, yukarı kaldır, soğuk uygula",
+  "tags": [
+   "burkuldu",
+   "burkulma",
+   "ayağını burktu",
+   "bileğini burktu",
+   "şişti",
+   "incindi",
+   "burktu"
+  ],
+  "transcript": "Peki arkadaşınızın ya da çocuğunuzun bir yeri burkulursa ne yaparsınız? Burkulan eklem, sıkıştırıcı bir bandajla dolaşımı engellemeyecek şekilde sarılır. Şişliği azaltmak için bölge yukarı kaldırılır, soğuk uygulama yapılır, hareket ettirilmez. Uzun süre geçmiyorsa tıbbi yardım alınır."
+ },
+ {
+  "clip_id": "CIKIK",
+  "category": "kirik",
+  "video_id": "hbALE9Cx6jc",
+  "start_s": 31,
+  "end_s": 45,
+  "title": "Çıkık: eklemi sabitle, yerine oturtmaya çalışma",
+  "tags": [
+   "çıkık",
+   "omzu çıktı",
+   "kolu çıktı",
+   "eklem çıktı",
+   "yerinden çıktı"
+  ]
+ },
+ {
+  "clip_id": "OMURGA_YARALANMASI",
+  "category": "kirik",
+  "video_id": "Mmx08Bf2tfQ",
+  "start_s": 4,
+  "end_s": 38,
+  "title": "Kafatası ve omurga yaralanması: hareket ettirme, 112",
+  "tags": [
+   "boynunu incitti",
+   "omurga",
+   "sırtüstü düştü",
+   "kafa travması",
+   "başını çarptı",
+   "yüksekten düştü",
+   "boyun yaralanması"
+  ],
+  "transcript": "Sevdiklerinizden ya da çevrenizden biri kafatası veya omurga yaralanması yaşarsa ne yaparsınız? Yaralının bilinci ve diğer yaşam bulguları değerlendirilir, tıbbi yardım için 112 aranır. Bilinci açıksa yaralının hareket etmemesi sağlanır. Taşıma ve sevk sırasında baş-boyun-gövde ekseninin bozulmamasına ve sarsıntıya maruz kalmamasına dikkat edilir. Yapılanlar ve yaralı hakkındaki bilgiler kaydedilip gelen sağlık ekibine bildirilir. Bu tür yaralanmalarda yaralı asla yalnız bırakılmaz."
+ },
+ {
+  "clip_id": "DELICI_KARIN",
+  "category": "kanama",
+  "video_id": "hbALE9Cx6jc",
+  "start_s": 4,
+  "end_s": 31,
+  "title": "Delici karın yaralanması: organları içeri sokma, nemli bez",
+  "tags": [
+   "karnından bıçaklandı",
+   "karın yaralanması",
+   "bıçak saplandı",
+   "organlar dışarıda",
+   "delici yara"
+  ]
+ },
+ {
+  "clip_id": "ZEHIRLENME_GAZ",
+  "category": "zehirlenme",
+  "video_id": "tMSs6A_Yzac",
+  "start_s": 1,
+  "end_s": 32,
+  "title": "Solunum yoluyla zehirlenme (soba, şofben): havalandır, temiz hava",
+  "tags": [
+   "karbonmonoksit",
+   "sobadan zehirlendi",
+   "gaz kaçağı",
+   "doğalgaz kokusu",
+   "şofben",
+   "kombi",
+   "zehirli gaz"
+  ]
+ },
+ {
+  "clip_id": "ZEHIRLENME_YUTMA",
+  "category": "zehirlenme",
+  "video_id": "qCg8nJUCnUA",
+  "start_s": 24,
+  "end_s": 52,
+  "title": "Sindirim yoluyla zehirlenme: asla kusturma, 112",
+  "tags": [
+   "zehir içti",
+   "çamaşır suyu içti",
+   "deterjan içti",
+   "ilaç yuttu",
+   "yanlışlıkla içti",
+   "zehirlendi",
+   "kusturayım mı"
+  ]
+ },
+ {
+  "clip_id": "AKREP_YILAN",
+  "category": "isirma-sokma",
+  "video_id": "qCg8nJUCnUA",
+  "start_s": 3,
+  "end_s": 24,
+  "title": "Akrep ve yılan sokması: hareket ettirme, soğuk uygula",
+  "tags": [
+   "yılan soktu",
+   "yılan ısırdı",
+   "akrep soktu",
+   "zehirli ısırık"
+  ]
+ },
+ {
+  "clip_id": "ARI_SOKMASI",
+  "category": "isirma-sokma",
+  "video_id": "hbALE9Cx6jc",
+  "start_s": 45,
+  "end_s": 64,
+  "title": "Arı sokması: iğneyi çıkar, soğuk uygula, ağız içindeyse 112",
+  "tags": [
+   "arı soktu",
+   "eşek arısı",
+   "böcek soktu",
+   "arı sokması",
+   "iğnesi kaldı"
+  ]
+ },
+ {
+  "clip_id": "DENIZ_CANLISI",
+  "category": "isirma-sokma",
+  "video_id": "Mmx08Bf2tfQ",
+  "start_s": 58,
+  "end_s": 76,
+  "title": "Deniz canlısı sokması: diken çıkar, sıcak uygula",
+  "tags": [
+   "denizanası",
+   "deniz kestanesi",
+   "denizde bir şey soktu",
+   "trakonya",
+   "denizde battı"
+  ],
+  "transcript": "Deniz canlıları tarafından ısırılan ya da sokulan birini gördüğünüzde ne yaparsınız? Kişi hareket ettirilmez, etkilenen bölge ovulmaz. Batan diken varsa ve görünüyorsa çıkarılır. Bu hayvanların zehri sıcağa karşı dayanıksız olduğu için sıcak uygulama yapılır ve kişi sağlık kuruluşuna sevk edilir."
+ },
+ {
+  "clip_id": "KULAK_YABANCI_CISIM",
+  "category": "yabanci-cisim",
+  "video_id": "WVSTn7OrT40",
+  "start_s": 29,
+  "end_s": 60,
+  "title": "Kulağa böcek ya da cisim kaçması: dokunma, sağlık kuruluşuna git",
+  "tags": [
+   "kulağına böcek girdi",
+   "kulağa bir şey kaçtı",
+   "kulağıma bir şey girdi",
+   "kulakta cisim"
+  ]
+ },
+ {
+  "clip_id": "SUDA_BOGULMA",
+  "category": "tikanma",
+  "video_id": "fLv8D6NH1oU",
+  "start_s": 0,
+  "end_s": 35,
+  "title": "Suda boğulma: bilinç ve solunum, gerekirse temel yaşam desteği",
+  "tags": [
+   "suda boğuldu",
+   "denizde boğuldu",
+   "havuzda boğuldu",
+   "sudan çıkardık",
+   "boğulmak üzere"
+  ]
+ },
+ {
+  "clip_id": "ARACTAN_CIKARMA",
+  "category": "kaza",
+  "video_id": "lpUFlenQS9Y",
+  "start_s": 3,
+  "end_s": 46,
+  "title": "Trafik kazası: yaralıyı araçtan güvenle çıkarma (Rautek)",
+  "tags": [
+   "trafik kazası",
+   "araba kazası",
+   "araçta sıkıştı",
+   "kaza yaptı",
+   "arabadan çıkarma",
+   "rautek"
+  ],
+  "transcript": "Kaza ortamı değerlendirilir; patlama ve yangın tehlikesi değerlendirilir. Çevrenin ve ilk yardımcının kendi güvenliği sağlanır. Hasta ya da yaralının bilinç kontrolü yapılır. Çevrede birileri varsa 112'yi araması istenir. Yaralının solunum yapıp yapmadığı gözlemlenir; solunum yoksa araçtan çıkarmaya karar verilir. Ayakları kontrol edilir, emniyet kemeri açılır. Yaralıya yan taraftan yaklaşılır; bir elle kolu, diğer elle çenesi kavranarak boyun tespiti yapılır. Baş-boyun-gövde hizası bozulmadan araçtan dışarı çekilir."
+ },
+ {
+  "clip_id": "FALLBACK_112",
+  "category": "fallback",
+  "video_id": "RyKlYEXgjlI",
+  "start_s": 66,
+  "end_s": 78,
+  "title": "Emin olamadık: 112'yi arayın ve yardım gelene kadar ayrılmayın",
+  "tags": [
+   "112"
+  ]
+ }
+]

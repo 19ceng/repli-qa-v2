@@ -1,0 +1,11 @@
+#!/bin/sh
+# Regression gate: the whole test suite must be green before every commit.
+# Enable once per clone:  git config core.hooksPath odev/251478112-ilk-yardim-radari/.githooks
+# TDD red tests are committed with @pytest.mark.xfail(strict=True), so the suite stays green.
+cd "$(git rev-parse --show-toplevel)/odev/251478112-ilk-yardim-radari" || exit 1
+PY=python3; command -v python3 >/dev/null 2>&1 && python3 -c "" 2>/dev/null || PY=python
+"$PY" -m pytest -q -p no:cacheprovider
+rc=$?
+[ "$rc" -eq 5 ] && rc=0   # 5 = no tests collected (only before the first test exists)
+[ "$rc" -ne 0 ] && echo "pre-commit: test takımı kırmızı (pytest çıkış kodu $rc), commit engellendi." >&2
+exit "$rc"
