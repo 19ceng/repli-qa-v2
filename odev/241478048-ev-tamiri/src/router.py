@@ -229,7 +229,7 @@ def client_from_env(model: Optional[str] = None) -> Optional[OpenRouterClient]:
     key = os.environ.get("OPENROUTER_API_KEY", "").strip()
     if not key or key.startswith("your_"):
         return None
-    return OpenRouterClient(key, model or os.environ.get("OPENROUTER_MODEL", "baidu/ernie-5.5-flash-preview:free"),
+    return OpenRouterClient(key, model or os.environ.get("OPENROUTER_MODEL", "nvidia/nemotron-3.5-lightning:free"),
                             float(os.environ.get("PRICE_IN_PER_M", "0")), float(os.environ.get("PRICE_OUT_PER_M", "0")))
 
 
