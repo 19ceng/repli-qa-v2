@@ -8,7 +8,7 @@ Sistem **hiçbir içerik üretmez**. Türk Kızılay'ın resmi YouTube eğitim v
 Altında kaynak linki, "Neden bu klip?", karar katmanı, gecikme ve sorgu maliyeti görünür.
 
 🌐 **Canlı uygulama:** https://repli-qa-odev.vercel.app (giriş gerektirmez)
-▶ **Demo video (60–90 sn):** _(eklenecek)_
+▶ **Demo video (60–90 sn):** https://drive.google.com/file/d/1BXjKpcju3k3AJqbXjbvcuLAl9lEVLwLb/view?usp=sharing (sessiz, ekranda Türkçe açıklama yazıları var; `tools/demo_video.py` canlı siteden kaydeder)
 📄 **Sözleşme ve eşikler:** [SPEC.md](SPEC.md) · **Ölçümler:** [eval_report.md](eval_report.md) · **Tasarım:** [docs/TASARIM.md](docs/TASARIM.md)
 
 > ⚠️ Acil durumda önce 112'yi arayın. Bu sistem tıbbi tavsiye üretmez; yalnızca resmi eğitim videolarından kesit gösterir.
