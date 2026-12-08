@@ -8,7 +8,7 @@ import { createLlm } from './llm.mjs';
 const root = new URL('../', import.meta.url);
 const PLACEHOLDER = /^your_|^$/;
 
-export function llmFromEnv(env) {
+export function llmFromEnv(env, { onUsage } = {}) {
   const apiKey = (env.OPENROUTER_API_KEY ?? '').trim();
   const baseUrl = (env.LLM_BASE_URL ?? '').trim();
   const hasKey = !PLACEHOLDER.test(apiKey);
@@ -18,10 +18,11 @@ export function llmFromEnv(env) {
     baseUrl: baseUrl || 'https://openrouter.ai/api/v1',
     model: env.LLM_MODEL || 'qwen/qwen3.7-flash',
     timeoutMs: Number(env.ROUTER_TIMEOUT_MS) || 2200,
+    onUsage,
   });
 }
 
-function loadEnv() {
+export function loadEnv() {
   const file = process.env.ENV_FILE ?? fileURLToPath(new URL('.env', root));
   if (file !== 'none' && existsSync(file)) process.loadEnvFile(file);
 }
