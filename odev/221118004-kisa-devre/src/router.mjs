@@ -32,7 +32,7 @@ function parseModelReply(text) {
 function failureReason(err) {
   if (err?.name === 'TimeoutError') return 'model zaman aşımı';
   const status = /^model HTTP (\d{3})\b/.exec(err?.message ?? '')?.[1];
-  if (status) return `model hatası (HTTP ${status})`;
+  if (status) return err.providerStatus ? `model hatası (HTTP ${status} ${err.providerStatus})` : `model hatası (HTTP ${status})`;
   const code = err?.cause?.code;
   if (code === 'ERR_INVALID_URL') return 'model adresi geçersiz';
   if (err?.message === 'model boş yanıt verdi' || err?.message === 'model anahtarı geçersiz karakter içeriyor') return err.message;

@@ -53,16 +53,19 @@ export function buildRequest(query, catalog, model, { responseFormat = 'json_sch
 }
 
 // Short, key-free reason from an error response (OpenAI-style {error:{message}} or Gemini's [{error:{...}}]).
-async function providerMessage(res, apiKey) {
+async function providerError(res, apiKey) {
   let text = '';
+  let status = null;
   try {
     text = await res.text();
     const body = JSON.parse(text);
     const err = (Array.isArray(body) ? body[0] : body)?.error;
     if (err?.message) text = [err.status, err.message].filter(Boolean).join(' ');
+    // A fixed status word such as INVALID_ARGUMENT or FAILED_PRECONDITION; safe to show to users.
+    if (typeof err?.status === 'string' && /^[A-Z][A-Z_]{2,40}$/.test(err.status)) status = err.status;
   } catch {}
   if (typeof apiKey === 'string' && apiKey.length >= 8) text = text.split(apiKey).join('[anahtar]');
-  return text.replace(/\s+/g, ' ').trim().slice(0, 300) || 'boş gövde';
+  return { text: text.replace(/\s+/g, ' ').trim().slice(0, 300) || 'boş gövde', status };
 }
 
 export const KEY_CHARS = 'model anahtarı geçersiz karakter içeriyor';
@@ -102,7 +105,10 @@ export function createLlm({ apiKey, model, baseUrl, timeoutMs = 2200, responseFo
       }
       throw err;
     }
-    if (!res.ok) throw new Error(`model HTTP ${res.status}: ${await providerMessage(res, apiKey)}`);
+    if (!res.ok) {
+      const { text, status } = await providerError(res, apiKey);
+      throw Object.assign(new Error(`model HTTP ${res.status}: ${text}`), { providerStatus: status });
+    }
     const data = await res.json();
     if (data.usage) onUsage?.(data.usage);
     const content = data.choices?.[0]?.message?.content;
