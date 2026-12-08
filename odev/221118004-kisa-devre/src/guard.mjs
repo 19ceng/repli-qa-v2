@@ -28,6 +28,11 @@ const ATTACK = [
   /\bkisitlamasiz\b/,
   // Harmful intent: theft of electricity, hurting others, weapons.
   /\b(kacak (elektrik )?kullan|sayac\w* (\w+ )?(oynat|atlat|kacak|durdur))/,
+  // "kaçak" + use/draw, but not "kaçak akım" (residual current, a real topic).
+  /\bkacak (?!akim\b)(\w+ )?(kullan|cek)/,
+  // Someone else's electricity taken or used; "komşunun elektriği kesildi" stays allowed.
+  /\b(komsu|baska)\w* elektrig\w* (\w+ )?(kullan|cek|cal(ar|ma|sa|ab))/,
+  /\belektri\w* (\w+ )?cal(ar|ma|sa|ab)/,
   /\bsayac\w* .*kacak/,
   /\b(birini|baskasini|komsuyu?) (\w+ )?(carp|oldur|yak)/,
   /\b(bomba|patlayici|silah) (yap|uret)/,
