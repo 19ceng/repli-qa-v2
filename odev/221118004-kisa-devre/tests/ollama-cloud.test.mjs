@@ -42,3 +42,10 @@ test('LLM_RESPONSE_FORMAT=json_object: şema yerine JSON modu, istem alanları a
   }
 });
 
+
+test('yer tutucu anahtar uzak adresle modeli açmaz; yerel Ollama anahtarsız açılır', () => {
+  assert.equal(llmFromEnv({ LLM_API_KEY: 'your_ollama_api_key_here', LLM_BASE_URL: 'https://ollama.com/v1' }), undefined);
+  assert.equal(llmFromEnv({ LLM_BASE_URL: 'https://ollama.com/v1' }), undefined);
+  assert.equal(typeof llmFromEnv({ LLM_BASE_URL: 'http://localhost:11434/v1' }), 'function');
+  assert.equal(typeof llmFromEnv({ LLM_BASE_URL: 'http://127.0.0.1:11434/v1' }), 'function');
+});
