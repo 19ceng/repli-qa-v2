@@ -87,3 +87,37 @@ def test_timeout_and_blocked_answer(monkeypatch):
     _capture(monkeypatch, {"promptFeedback": {"blockReason": "SAFETY"}})
     with pytest.raises(gemini.LLMError):
         gemini.GeminiClient("k", "m", 1).choose("q", CAT)
+
+
+FAILOVER_RED = pytest.mark.xfail(strict=True, reason="TDD-red: 503/429'da yedek modele geçiş henüz yok")
+
+
+@FAILOVER_RED
+def test_failover_to_next_model_on_overload(monkeypatch):
+    from src import gemini
+    calls = []
+
+    def opener(req, timeout):
+        model = req.full_url.split("/models/")[1].split(":")[0]
+        calls.append(model)
+        if model == "ilk-model":
+            raise urllib.error.HTTPError(req.full_url, 503, "overloaded", {}, io.BytesIO(b"{}"))
+        return _Resp(json.dumps(_ok("BAYILMA")).encode())
+    monkeypatch.setattr(gemini.urllib.request, "urlopen", opener)
+    client = gemini.GeminiClient("k", "ilk-model,yedek-model", 3.0)
+    got = client.choose("q", CAT)
+    assert calls == ["ilk-model", "yedek-model"] and got["clip_id"] == "BAYILMA"
+    assert got["model"] == "yedek-model"
+
+
+def test_no_failover_on_client_errors(monkeypatch):
+    from src import gemini
+    calls = []
+
+    def opener(req, timeout):
+        calls.append(1)
+        raise urllib.error.HTTPError(req.full_url, 400, "bad", {}, io.BytesIO(b"{}"))
+    monkeypatch.setattr(gemini.urllib.request, "urlopen", opener)
+    with pytest.raises(gemini.LLMError, match="400"):
+        gemini.GeminiClient("k", "a,b", 3.0).choose("q", CAT)
+    assert len(calls) == 1
