@@ -1,0 +1,599 @@
+{
+  "version": 1,
+  "domain": "Ev Tamiri Acil Hattı",
+  "fallbacks": {
+    "unsure": "FALLBACK_BELIRSIZ",
+    "offtopic": "FALLBACK_KAPSAM_DISI",
+    "guard": "FALLBACK_KAPSAM_DISI"
+  },
+  "clips": [
+    {
+      "clip_id": "MUSLUK_CONTA_01",
+      "category": "tesisat",
+      "title": "Kapalıyken damlatan musluğun contasını değiştirme",
+      "source_url": "https://www.youtube.com/watch?v=rdfq_dMhqKY",
+      "video_id": "rdfq_dMhqKY",
+      "channel": "Mynet",
+      "video_title": "Musluk contası nasıl değiştirilir?",
+      "start_s": 2,
+      "end_s": 60,
+      "transcript": "Musluk contası nasıl değiştirilir? Musluğunuz kapalıyken su damlatıyorsa contasını değiştirme zamanı gelmiş demektir. İhtiyacınız olanlar musluk contası, düz tornavida, kurbağacık veya 17 numara iki ağızlı anahtar. Birinci adım, evinize ait su vanasını kapatın. İkinci adım. Vanayı kapattıktan sonra musluğu açıp suyun kesildiğinden emin olun. Boruda kalan su aktıktan sonra tamamen kesilecektir. 3üncü adım. Musluk başlığının kapağını düz tornavida yardımıyla çıkarın. 4.üncü adım. Çıkardığınız kapağın altındaki vidayı düz tornavidayla sökerek musluk başlığını çıkarın. Başlık sıkışmışsa aşağı yukarı oynatarak çekmek daha kolay çıkmasını sağlayacaktır. 5. adım. 17 numara iki ağızlı anahtarı ya da kurbağacık anahtarını kullanarak musluk göbeğini sökün. 6. adım. Contanın",
+      "tags": [
+        "musluk",
+        "damlatma",
+        "conta",
+        "vana"
+      ],
+      "keywords": [
+        "musluk damla",
+        "musluk damlat",
+        "conta degis",
+        "musluk conta",
+        "damlayan musluk",
+        "musluk su kaciriyor"
+      ]
+    },
+    {
+      "clip_id": "BATARYA_KARTUS_01",
+      "category": "tesisat",
+      "title": "Aç-kapa (kuğu) bataryada kartuş değişimi",
+      "source_url": "https://www.youtube.com/watch?v=KbWzr9cPzZU",
+      "video_id": "KbWzr9cPzZU",
+      "channel": "Tingoo",
+      "video_title": "damlayan musluk tamiri",
+      "start_s": 0,
+      "end_s": 58,
+      "transcript": "Arkadaşlar evimizde böyle kuğu tipi musluklar varsa, aç kapat, bunlar eğer damlatmaya başladıysa içindeki büyük ihtimalle kartuşta sorun vardır. Kartuşu değiştirmek de çok zor değil aslında. Evimizde bir musluk ustasını çağırmamıza gerek yok bunun için. Bunu yapmak için ilk önce şu alttan musluğun vanalarından musluğu bir kapatacağız. Suyun akmamasını sağlayacağız. Daha sonra burada gördüğünüz ufak parçayı, muslukta sıcak ve soğuğu gösteren parçayı çıkaracağız. Daha sonra bir alyan yardımıyla içinde ufak bir alyan var. Şu anahtarı çıkarabilmek için alyan yardımıyla içindeki alyanı sökeceğiz. Zaten baktığımızda alyanı görüyor olacağız. Ufak bir alyan. Bu alyanı söktükten sonra musluğun kafasını hafifçe yukarıya doğru çekeceğiz. Çıkardık. İçinde ufak bir alyan var. Onu tam sökmemize gerek yok. Söksek de yerine",
+      "tags": [
+        "batarya",
+        "kartuş",
+        "aç kapa musluk",
+        "kuğu musluk"
+      ],
+      "keywords": [
+        "kartus",
+        "batarya",
+        "ac kapa",
+        "kugu",
+        "tek kollu"
+      ]
+    },
+    {
+      "clip_id": "KLOZET_TIKALI_01",
+      "category": "tesisat",
+      "title": "Tıkanan klozeti bidonla basınç vererek açma",
+      "source_url": "https://www.youtube.com/watch?v=33kVYDtdXe8",
+      "video_id": "33kVYDtdXe8",
+      "channel": "Bıdık Amca",
+      "video_title": "TIKANAN KLOZETLERİNİZE BİR DAKİKALIK MÜTHİŞ ÇÖZÜM",
+      "start_s": 0,
+      "end_s": 58,
+      "transcript": "Merhaba arkadaşlar. Kanalıma hoş geldiniz. Bugünkü videomda tıkanan klozet nasıl açılır onu anlatacağım. Öncelikle elimde şöyle plastik bir bidon var. Onu kesiyorum altından. Kapağı üstünde kalacak şekilde tıkanan klozetin tam içine gelecek şekilde evet şu an basınç uyguluyorum. Onun ucuyla gördüğünüz gibi basınç tıkanan içinde ne varsa alıp götürdü. Klozetimizin gideri açıldı. Şimdi sifona basıp su basacağız. Denemesini yapıyorum. Su gördüğünüz gibi akıyor ve giderden rahat bir şekilde gitti.",
+      "tags": [
+        "klozet",
+        "tuvalet",
+        "tıkanıklık",
+        "sifon gitmiyor"
+      ],
+      "keywords": [
+        "klozet tika",
+        "tuvalet tika",
+        "klozet ac",
+        "tuvalet gitmiyor",
+        "klozet gitmiyor",
+        "sifon cekmiyor"
+      ]
+    },
+    {
+      "clip_id": "LAVABO_TIKALI_01",
+      "category": "tesisat",
+      "title": "Tıkalı lavabo giderini hortum ve basınçlı suyla açma",
+      "source_url": "https://www.youtube.com/watch?v=CDdHonE7T3E",
+      "video_id": "CDdHonE7T3E",
+      "channel": "washing dishes",
+      "video_title": "Tıkalı lavabo nasıl açılır",
+      "start_s": 2,
+      "end_s": 60,
+      "transcript": "Bir tane çamaşır ya da bulaşık makinesinin gider hortumu, şunun aynısı. Bundan. Ucunu kestik. Bunu çeşmeye taktık. Klimanın gider borusu 2 metre uzun. Böyle mümkün olduğunca uzun bulalım. Hem lavabonun giderini hem çamaşır makinesinin, bulaşık makinesinin giderini çıkardık. Ucunu da bunun yakarak daralttık tazikli gitsin diye. Şimdi bunu buraya itiyoruz ama ittirirken böyle takılabilir. Çevirerek şöyle çevire çevire diğerlerine takılmaz çevirerek yaparsan. Böyle. Gitti. Bunun ucu zaten buna göre tam. Böyle taktık iyice. Şimdi suyu sonuna kadar",
+      "tags": [
+        "lavabo",
+        "gider",
+        "tıkanıklık",
+        "evye"
+      ],
+      "keywords": [
+        "lavabo tika",
+        "gider tika",
+        "lavabo su gitmiyor",
+        "evye tika",
+        "lavabo acma",
+        "su asagi gitmiyor"
+      ]
+    },
+    {
+      "clip_id": "DUS_KIREC_01",
+      "category": "tesisat",
+      "title": "Kireçten tıkanan duş başlığını limon tuzuyla açma",
+      "source_url": "https://www.youtube.com/watch?v=DnGK-WRbYVw",
+      "video_id": "DnGK-WRbYVw",
+      "channel": "onebeabi",
+      "video_title": "DUŞ BAŞLIĞI EN KOLAY NASIL TEMİZLENİR? | LIFE HACKS",
+      "start_s": 0,
+      "end_s": 45,
+      "transcript": "Evet, tıkanmış duş başlığını kirecini çözeceğiz. Gördüğünüz gibi yarısı tıkalı, akmıyor. Deneyelim bakalım. Evet, her tarafı kireç tutmuş. Delikleri tıkalı. Kireç tıkamış. Bunu açmaya çalışacağız. Doldurabildiğimiz kadar içerisine limon tuzu atmaya çalışıyorum. Limon tuzu doldurduktan sonra kaynar su dökeceğiz içerisine ve bir müddet bekleyeceğiz bir 10 dakika kadar. Bakalım işe yarayacak mı? Doldurabildiğim kadar içerisine limon tuzu doldurdum. Şimdi zeminine kalan limon tuzunu dökeceğim. Ve içerisine",
+      "tags": [
+        "duş başlığı",
+        "kireç",
+        "limon tuzu"
+      ],
+      "keywords": [
+        "dus basligi",
+        "dus kirec",
+        "kirec",
+        "dus az akiyor",
+        "dus tika"
+      ]
+    },
+    {
+      "clip_id": "PETEK_HAVA_01",
+      "category": "isitma",
+      "title": "Peteğin havasını purjörden alma",
+      "source_url": "https://www.youtube.com/watch?v=WTHxOWphgAY",
+      "video_id": "WTHxOWphgAY",
+      "channel": "Pro Tesisat",
+      "video_title": "Peteklerin Havası Nasıl Alınır ?",
+      "start_s": 10,
+      "end_s": 55,
+      "transcript": "Peteklerin hava yaptığını tespit etmek için öncelikle peteğin alt ve üst kısımlarını elimizle kontrol etmeliyiz. Petek üzerinde bazı alanlar soğuksa peteğiniz hava yapmış olabilir. Öncelikle peteğimizin havasını almak için purjör anahtarı ya da düz tornavidaya ihtiyacımız var. Peteğimizin üst kısmında bulunan purjör vidasını temin ettiğimiz bir purjör anahtarı ya da düz tornavida ile gevşetelim. Su gelene kadar peteğimizin havasını almaya devam edelim. Su gelmesi halinde peteğimizin purjör vidasını düzgün bir şekilde sıkalım. Bu işlemleri sırasıyla gerçekleştirdiğimiz takdirde peteğimizin havasını almış oluyoruz. Peteklerin havasını aldığımız halde",
+      "tags": [
+        "petek",
+        "kalorifer",
+        "radyatör",
+        "purjör",
+        "hava"
+      ],
+      "keywords": [
+        "petek hava",
+        "petegin hava",
+        "purjor",
+        "petek yarisi",
+        "petek ustu soguk",
+        "radyator hava"
+      ]
+    },
+    {
+      "clip_id": "PETEK_ALT_SOGUK_01",
+      "category": "isitma",
+      "title": "Peteğin alt kısmı ısınmıyorsa: hava değil, temizlik gerekir",
+      "source_url": "https://www.youtube.com/watch?v=7ZSoFh60b2M",
+      "video_id": "7ZSoFh60b2M",
+      "channel": "Tesisatçı Genç",
+      "video_title": "Kalorifer Peteğinin Havası Nasıl Alınır | Isıtmayan Petek Havası Nasıl Alınır",
+      "start_s": 60,
+      "end_s": 91,
+      "transcript": "edelim tam şekilde petekler analarımız açık Arkadaşlar şimdi yapmanız gereken iş çok basit peteğinin şurası ısınmıyor ya da şuraya kadar ısı geliyor hiçbir şekilde ısınmıyor ve benim peteğimin alt kanalı ısınmıyor hava almalı mıyım Hayır petek temizleme yaptırmak zorundasınız alt kanalı ısınmıyorsa peteğin iin bu havayla alakalı bir şey değildir peteğin üst kanalında yani giriş yapmış ve belli bir kısmı ısınmıyor ya da hiçbiri ısınmıyorsa havayı ya da vanalarını kontrol ediniz hava alma işlemi yaparken dikkat etmeniz gereken hususlardan bir tanesi havayı doğru bir şekilde almanız",
+      "tags": [
+        "petek",
+        "alt kısmı soğuk",
+        "petek temizliği",
+        "balçık"
+      ],
+      "keywords": [
+        "petek alti",
+        "alt kismi isinmiyor",
+        "petek temizl",
+        "altı soguk"
+      ]
+    },
+    {
+      "clip_id": "KOMBI_BASINC_01",
+      "category": "isitma",
+      "title": "Kombi su basıncı düştü: musluktan su basma (ideal ~2 bar)",
+      "source_url": "https://www.youtube.com/watch?v=9QCCVF71ggk",
+      "video_id": "9QCCVF71ggk",
+      "channel": "Recep Yaşa",
+      "video_title": "ECA proteus premix kombi resetleme, su basma, derece ayarlama",
+      "start_s": 47,
+      "end_s": 80,
+      "transcript": "Sağ tarafta gördüğüm su basıncıdır. Bunun ideali 2 civarlarında tutsak yeterli gelir. Onu da tamamlamak için 1'in altına düştüğü zaman cihaz su hatası verecektir. Şu gördüğünüz mavi düğme su basma vanası zaten burada belirtmiş. Buradan su basabilirsiniz. Saat yönünün tersine çevirdiğiniz zaman şu şekilde şöyle sesi duyuyorsunuz. Su alıyor. Daha sonra tekrar kapatıyorsunuz. Tekrar bastık. Kış konumuna aldık.",
+      "tags": [
+        "kombi",
+        "basınç",
+        "bar",
+        "su basma"
+      ],
+      "keywords": [
+        "kombi basinc",
+        "kombi su bas",
+        "basinc dustu",
+        "bar dustu",
+        "kombi su ekle",
+        "kombi su istiyor"
+      ]
+    },
+    {
+      "clip_id": "KOMBI_SU_ALMIYOR_01",
+      "category": "isitma",
+      "title": "Kombi su almıyorsa: şebeke basıncı ya da doldurma musluğu",
+      "source_url": "https://www.youtube.com/watch?v=3nUoSYlvUXM",
+      "video_id": "3nUoSYlvUXM",
+      "channel": "Fatih Bank Kombi ve Beyaz Eşya Servisi",
+      "video_title": "Kombi Neden Su Almaz? Sular Kesikse Değil :)",
+      "start_s": 1,
+      "end_s": 47,
+      "transcript": "Kombi neden su almaz? Değerli tüketiciler, kombi neden su almaz? Bir, sular kesikse su almaz. Şaka. Bir de kombimizin altında şurada gördüğünüz gibi su doldurma musluğu var. Bunu çevirirsiniz. Çevirdiğiniz takdirde buradaki bar yükselmesi lazım. Eğer oradaki bar yükselmiyorsa eee kombinizin mutlaka şebekeden gelen su basıncı düşükse ondan su almaz ya da su doldurma musluğunuzun contası arızalıdır. Siz musluğu açıyorsunuzdur ama contanın ağzı açılmıyordur veyahut da musluk contasına gidişi yerinde bir sıkıntı vardır. Kombinizin eee su almama sebebi bundan kaynaklanır.",
+      "tags": [
+        "kombi",
+        "su almıyor",
+        "doldurma musluğu"
+      ],
+      "keywords": [
+        "kombi su almiyor",
+        "su almiyor",
+        "bar yukselmiyor",
+        "doldurma muslugu"
+      ]
+    },
+    {
+      "clip_id": "KOMBI_RESET_01",
+      "category": "isitma",
+      "title": "Kombi arıza verdi (ör. E01): reset ve derece ayarı",
+      "source_url": "https://www.youtube.com/watch?v=9QCCVF71ggk",
+      "video_id": "9QCCVF71ggk",
+      "channel": "Recep Yaşa",
+      "video_title": "ECA proteus premix kombi resetleme, su basma, derece ayarlama",
+      "start_s": 1,
+      "end_s": 33,
+      "transcript": "Proteus Premix cihazlarda petek derecesini yükseltmek için ekranın sağ tarafında şu gördüğünüz petek işaretidir. Artı ve eksi butonlarından yükseltme ve düşürme yapabilirsiniz. R harfidir. Cihaz herhangi bir arızaya geçtiği zaman örnek veriyorum gaz kesildiğinde cihaz E01 hatasına geçer. Resetlemeniz gerekir. Reset butonuna basarak cihazı resetleyebilirsiniz. Bir diğer tarafta sıcak su kullanımı için artı eksiden ayar yapıyoruz.",
+      "tags": [
+        "kombi",
+        "reset",
+        "arıza kodu",
+        "E01"
+      ],
+      "keywords": [
+        "kombi reset",
+        "kombi ariza",
+        "e01",
+        "kombi hata",
+        "kombi calismiyor",
+        "kombi derece"
+      ]
+    },
+    {
+      "clip_id": "SIGORTA_ATIYOR_01",
+      "category": "elektrik",
+      "title": "Sigorta atıyor: fişleri çekip arızalı cihazı bulma",
+      "source_url": "https://www.youtube.com/watch?v=z7-5906HO54",
+      "video_id": "z7-5906HO54",
+      "channel": "Koyunlu Elektrik06",
+      "video_title": "Sigorta (şalter) Atıyor Ne Yapmalıyım? Kaçak Akım ve Otomat Sigorta Neden Atar",
+      "start_s": 104,
+      "end_s": 160,
+      "transcript": "eğer evinizde sigorta atması oluyorsa ilk başta yapmamız gereken şey şudur. Evin bitim bölümündeki fişleri prizlerden çekmek olacaktır. Yıllardır çıktığım saha tecrübesine binaen söylüyorum. Gittiğim arızaların %60'ında genellikle evin içindeki elektronik malzemelerde arıza olduğunu ettim. Yani bu bir fırın olabilir, bir ankastre olabilir, bir bulaşık makinesi olabilir. Bu şekilde bir senaryo oldu. Bu sigorta attı. Mutfağınıza gidip bütün fişleri prizlerden çekmeniz gerekir. Her şeyi çektikten sonra sigorta kutusunun başına gelip sigortayı bir daha kaldırın. Eğer bu şekilde sigorta tutuyorsa mutfağınıza gidip çıkarttığınız fişlerin şöyle kenarlarına bakın gözle görülür yerlerinde bir problem var mı ya da genellikle bazı ustalarımız artık projesiz iş yapıldığı için mutfak altında, lavabo altında prizler konuluyor. Bazen su kaçağı ya da set üstü ocağınızın içine su kaçtığı zaman da sigorta inebilir. Öncelik olarak gözle görülür herhangi",
+      "tags": [
+        "sigorta",
+        "şalter",
+        "elektrik kesildi"
+      ],
+      "keywords": [
+        "sigorta at",
+        "salter at",
+        "sigorta tutmuyor",
+        "sigorta kalkmiyor",
+        "elektrik gitti",
+        "sigorta inik"
+      ]
+    },
+    {
+      "clip_id": "KACAK_AKIM_01",
+      "category": "elektrik",
+      "title": "Kaçak akım rölesi tutmuyor: sigortaları tek tek kaldırma",
+      "source_url": "https://www.youtube.com/watch?v=0n9gsK6eZ8g",
+      "video_id": "0n9gsK6eZ8g",
+      "channel": "Evinizin Ustası",
+      "video_title": "kaçak akım rolesi neden atar / kaçak akım sigorta attı",
+      "start_s": 15,
+      "end_s": 74,
+      "transcript": "kaçak akımın kendinde bir problem var demektir. Şöyle açıyoruz. Öncelikle kaçak akımızı bir kere veya iki kere deneme yapalım. tutuyor mu diye. Gördüğünüz gibi kaça akımımız tutmuyor. Yani problem var ve devam ediyor. Burada fişleri çekmeden önce sigortaların hepsini tek indiriyoruz arkadaşlar. Sigortaları indirdiğimizde hat normale dönüyor. Yani kaçı akım eğer bozuk değilse bu şekilde kurduğumuzda tutacaktır. Evet. Kaç akımın bozuk olmadığının testini yapmış olduk. Şimdi sigortaları niye indirdik? Sigortaları indirmemizin sebebi hangi sigortada hangi hatta problem olduğunu bulacağız. Bu şekilde tek kaldıralım arkadaşlar. Her kaldırmada bir ik saniye bekleyelim. Evet devam ediyoruz. 3üncü sigortamızı kaldırdık. 4'ü kaldırdık. Gördüğünüz gibi buraya kadar problem yok. 5 sigortayı kaldırdığımda kaçak akım attı. Yani 5",
+      "tags": [
+        "kaçak akım",
+        "röle",
+        "sigorta"
+      ],
+      "keywords": [
+        "kacak akim",
+        "kacak rolesi",
+        "role at",
+        "role tutmuyor"
+      ]
+    },
+    {
+      "clip_id": "PRIZ_DEGISTIRME_01",
+      "category": "elektrik",
+      "title": "Sıva altı prizi sökme (önce elektriği kontrol et)",
+      "source_url": "https://www.youtube.com/watch?v=WhnuJ8Fo_UI",
+      "video_id": "WhnuJ8Fo_UI",
+      "channel": "Kendin Yap (GAP YAPI)",
+      "video_title": "Ustaya Gerek Yok| Priz Nasıl Takılır| Kendin Yap",
+      "start_s": 7,
+      "end_s": 55,
+      "transcript": "kendin yap kanalından Herkese selam bugün sıva  altı prizin nasıl değiştirileceğini sizlere göstereceğiz oldukça basit gördüğünüz gibi  şurada bir vidamız var bu vidayı çıkaracağız önce kontrol edelim elektrik olup olmadığını Evet  Elektrik yok gayet güvenli Çünkü sigorta indirdik Öncelikle çerçevemizi çerçeveyi çıkardıktan sonra burada prizimizi  sabitleyen iki Ayağı sıkan civatalarımız var onları gevşettiğimizde hemen prizimiz elimize  geliyor gördüğünüz gibi oldukça basit Ondan",
+      "tags": [
+        "priz",
+        "priz değiştirme",
+        "kontrol kalemi"
+      ],
+      "keywords": [
+        "priz degis",
+        "priz sok",
+        "priz tak",
+        "priz kirildi",
+        "priz yandi",
+        "priz gevsek"
+      ]
+    },
+    {
+      "clip_id": "PRIZ_KABLO_01",
+      "category": "elektrik",
+      "title": "Prizde kablo bağlantısı: sarı-yeşil topraklama ortaya",
+      "source_url": "https://www.youtube.com/watch?v=WhnuJ8Fo_UI",
+      "video_id": "WhnuJ8Fo_UI",
+      "channel": "Kendin Yap (GAP YAPI)",
+      "video_title": "Ustaya Gerek Yok| Priz Nasıl Takılır| Kendin Yap",
+      "start_s": 82,
+      "end_s": 136,
+      "transcript": "bizim bir suç biraz kalın geldiğinden  dolayı içine geçmiyor şu şekilde gördüğünüz gibi çerçeveyi çıkardık şurada  3 vidamızı görüyoruz bunları gevşetiyoruz buradan ötürü fazla topraklama var  Sarı olan topraklamadır daima ortaya gelir Öncelikle topraklamayı bağlayarak  işe başlıyoruz şöyle güzelce geçirelim topraklamayı bağladık meydanımızı sıkıyoruz ve son kablomuzu şu şekilde  biraz gevşetelim Şurada zaten delikleri var",
+      "tags": [
+        "priz",
+        "kablo renkleri",
+        "topraklama"
+      ],
+      "keywords": [
+        "priz kablo",
+        "topraklama",
+        "sari kablo",
+        "kablo renk",
+        "faz notr"
+      ]
+    },
+    {
+      "clip_id": "AVIZE_BAGLANTI_01",
+      "category": "elektrik",
+      "title": "Avize bağlantısı: tavanda iki kablo, avizede üç kablo",
+      "source_url": "https://www.youtube.com/watch?v=VwAVG9nTilE",
+      "video_id": "VwAVG9nTilE",
+      "channel": "USTA Tamirci Tuncay",
+      "video_title": "Avize Kablo Bağlantısı Komütatör Tesisatı Yoksa Nasıl Yapılır",
+      "start_s": 85,
+      "end_s": 140,
+      "transcript": "tavanınızda bu şekil komütatör tesisatı yoksa yani üçlü değil de ikili ise avizenizi nasıl bağlamanız gerekiyor? Buradaki renkler değişebilir. Şu renk kesinlikle değişmez, nötürdür. Mesela kahverengi yerine bu kırmızı olabilir. Mavi yerine bu siyah olabilir gibi. Bunlar hangi renk olursa olsun ikisi de fazdır. Yani faz girişidir. İlk yapmamız gereken şey nötür olan kablomuzu tavandaki nötüre bağlamak. Nötürü bu şekilde direkt bağladıktan sonra bakın geriye iki tane benim faz girişi olması gereken kablom kalıyor. Bu kablolar da mesela diyelim ki avizeniz dörtlü ise birini bağladığınız zaman buradaki faza avizenizin sadece iki ampulü yanacaktır. Diğer iki ampulü yanmayacaktır. Bunu",
+      "tags": [
+        "avize",
+        "lamba",
+        "faz",
+        "nötr"
+      ],
+      "keywords": [
+        "avize",
+        "lamba tak",
+        "tavan kablo",
+        "avize bagla",
+        "komutator",
+        "avize kablo"
+      ]
+    },
+    {
+      "clip_id": "DUBEL_01",
+      "category": "duvar",
+      "title": "Duvara dübel takma: dübel ile matkap ucu aynı ölçü",
+      "source_url": "https://www.youtube.com/watch?v=8IukcJOTIKw",
+      "video_id": "8IukcJOTIKw",
+      "channel": "Benim Evim",
+      "video_title": "Duvara Dübel Nasıl Takılır? Pratik Plastik Dübel Nasıl Takılır.",
+      "start_s": 0,
+      "end_s": 55,
+      "transcript": "şimdi dübel nasıl çakılır, duvara dübel nasıl takılır onu göstereceğiz bunun püf noktası bir dübelimizin boyutu 2 deliğimiz matkap ucunun boyutu yani matkap ucuna göre daha küçük bir dübel kullanırsak çakamaz matkap ucu dübele göre daha büyük olursa da bu içeride sallanacak gevşek olacak ve tutmayacaktır yani dübel nasıl çakılır en önemli altın kural ikisinin aynı orantılı olması ki sert taş gibi tutsun çıkma gibi Herhangi bir sorun bize yaşatmasın şimdi bu dübele uygun ucu nasıl buluruz Ucun arkaları genelde sabittir Ama büyüdükçe artar şöyle gayet birbiriyle uygun uçlar dübelin arkasından boyutunu da bu şekilde uygun ucu seçmek için bu şekilde bir ayar kullanabilirsiniz Bu da bu işin püf noktası diyebilirim şimdi duvara dübel deliği açarak işlemimiz başlayalım şimdi duvara nasıl dübel takılır duvara montaj",
+      "tags": [
+        "dübel",
+        "matkap ucu",
+        "duvara asma"
+      ],
+      "keywords": [
+        "dubel tak",
+        "dubel nasil",
+        "duvara as",
+        "matkap ucu",
+        "tablo as",
+        "duvara monte"
+      ]
+    },
+    {
+      "clip_id": "DUBEL_GEVSEK_01",
+      "category": "duvar",
+      "title": "Dübel boşta dönüyor / delik büyük: kürdanla sıkılaştırma",
+      "source_url": "https://www.youtube.com/watch?v=8IukcJOTIKw",
+      "video_id": "8IukcJOTIKw",
+      "channel": "Benim Evim",
+      "video_title": "Duvara Dübel Nasıl Takılır? Pratik Plastik Dübel Nasıl Takılır.",
+      "start_s": 88,
+      "end_s": 132,
+      "transcript": "geçelim şimdi dübel deliklerimi açtık Bunları direkt olarak içerisine sokmak yerine şuradan başlayalım dübelimizi içine koyuyoruz kenarlarına kürdanlar yerleştiriyoruz ilk önce kürdanlardan başlayarak duvara dübeli çakıyoruz Evet dübelimiz gayet sağlam bir şekilde yerine oturdu şimdi diğer dübelimize geçelim dübelimizi yerine koyuyoruz tam yerine",
+      "tags": [
+        "dübel",
+        "gevşek",
+        "boşta dönüyor",
+        "kürdan"
+      ],
+      "keywords": [
+        "dubel gevsek",
+        "dubel donuyor",
+        "dubel bosta",
+        "dubel cikti",
+        "delik buyuk",
+        "dubel tutmuyor"
+      ]
+    },
+    {
+      "clip_id": "DUVAR_DELIK_01",
+      "category": "duvar",
+      "title": "Duvardaki dübel deliğini katı harçla tek seferde kapatma",
+      "source_url": "https://www.youtube.com/watch?v=IJaNXxPu1rc",
+      "video_id": "IJaNXxPu1rc",
+      "channel": "Benim Evim",
+      "video_title": "Dübel Deliği Kapatma. Duvardaki Büyük Delikler Nasıl Kapatılır?",
+      "start_s": 43,
+      "end_s": 100,
+      "transcript": "şekilde kapatılmamasına neden oluyor bu şekilde kapatacağını harcı katı yaparsanız Yani az su kullanırsanız Bakın şimdi farkı göreceksiniz zaten Şuradaki dübelin birini çıkartıp öyle işlemimiz devam edelim (Çıkarma İşlemi) Evet buradaki dübeli çıkardık ve duvardaki Büyük Delikler nasıl kapatılır daha net göreceğiz hemen elimizdekini duvarımı sürüyoruz fazlasını alıyoruz gördüğünüz gibi tek hamle hop düzleme, Spatula Kullanma, o tarz hiçbir şeye gerek yok Eğer kullandığınız malzemenin akışkanlığını, sıvılığı ayarlar iseniz çok basit yaptığınız harç sıvı olursa bunları art arda kapatmaya bir kere sürmeniz Ondan sonra kuruyunca girintili çıkıntılı yerlerine bir daha sürmeniz ki bu sefer de çıkıntı olacaktır üstüne",
+      "tags": [
+        "duvar deliği",
+        "dübel deliği",
+        "derz",
+        "harç"
+      ],
+      "keywords": [
+        "delik kapat",
+        "duvardaki delik",
+        "dubel deligi",
+        "civi deligi",
+        "delik doldur"
+      ]
+    },
+    {
+      "clip_id": "DUVAR_CATLAK_01",
+      "category": "duvar",
+      "title": "Duvar/tavan çatlağı: derz bandı + alçı ile kalıcı tamir",
+      "source_url": "https://www.youtube.com/watch?v=RuEnSpt3544",
+      "video_id": "RuEnSpt3544",
+      "channel": "RS DekoR",
+      "video_title": "Duvardaki Çatlak Nasıl Tamir Edilir?",
+      "start_s": 16,
+      "end_s": 76,
+      "transcript": "çatlamış yerleri bu şekilde tamir edersek yaptığımız tamirler fazla uzun sürmeden tekrar çatlamış olur. Yaptığımız işlem hiçbir işe yaramamış olur. Eğer tavanda ve duvarda bu şekilde çatlamış yerler varsa çatlamış yerin üzerine hemen alçı çekmemeliyiz. Çatlamış yerin kenarlarında kabarmalar, dökülmeler varsa onları iyice bir temizlemeli daha sonra çatlamış yerin üzerine gergin şekilde derz bandını yapıştırmalıyız. Bu bandı yapıştırdığımız yerler tozdan arındırılmış temiz ve kuru olmalıdır. Derz bant yapıştırma işlemi bitti. Şimdi üzerine alçı çekmeye sıra geldi. Kullandığımız alçı saten alçı. Bazı yerlerde ve durumlarda derz dolgu alçısı kullanılabilir. Ama burada derz dolgu alçısına gerek yok.",
+      "tags": [
+        "çatlak",
+        "derz bandı",
+        "alçı",
+        "tavan"
+      ],
+      "keywords": [
+        "catlak",
+        "duvar catla",
+        "tavan catla",
+        "derz bandi",
+        "alci"
+      ]
+    },
+    {
+      "clip_id": "BOYA_RULO_01",
+      "category": "duvar",
+      "title": "Rulo ile boya: ne çok ince ne çok kalın",
+      "source_url": "https://www.youtube.com/watch?v=UtlyMYznDWg",
+      "video_id": "UtlyMYznDWg",
+      "channel": "KanalD",
+      "video_title": "Boya yaparken rulo fırça nasıl kullanılmalı? | Ebru Ener ile Yeni Gibi",
+      "start_s": 16,
+      "end_s": 65,
+      "transcript": "ile boyama yapmayı bilebilirsiniz rulo aldım boyaya bandırdım çok da böyle fazlasını bırakmama gerek yok burada Neden Çünkü zaten süreceğim ama o kadar büyük ki rahat rahat rulodaki boyayı dağıtabileceğim yapmanız gereken şey ilk katta ne çok ince ne de çok kalın sürmelisiniz orta kalınlıkta kalın bırakırsanız ne olur görüntü pütür pütür olur çok ince ruloyu az boyayı alıp da yüzeyde yedirmeye kalkarsanız ne olur Siz ruloyu bir kat iki kat üç kat beş kat sallarsınız ve bir türlü ana demeniz kapanmaz hele de şu anda gördüğünüz yeminimin tohumu koyuyor bakın Biz burayı iki katta kapatabiliriz ama 3 katı beyaza çevirdiğim için mecburiyetle atacağım Normalde Bizler siyahtan beyaza 3 katta çevirebiliriz bunun önemi de",
+      "tags": [
+        "boya",
+        "rulo",
+        "duvar boyama"
+      ],
+      "keywords": [
+        "boya",
+        "rulo",
+        "duvar boya",
+        "badana",
+        "boya pütür",
+        "boya kapatmiyor"
+      ]
+    },
+    {
+      "clip_id": "KUF_TEMIZLIK_01",
+      "category": "duvar",
+      "title": "Duvardaki küfü çamaşır suyu karışımıyla temizleme",
+      "source_url": "https://www.youtube.com/watch?v=gf547BKQnbE",
+      "video_id": "gf547BKQnbE",
+      "channel": "nasil.com",
+      "video_title": "DUVARDAKİ KÜF NASIL GEÇER? KÜF NEDEN OLUR? NASIL TEMİZLENİR?",
+      "start_s": 59,
+      "end_s": 108,
+      "transcript": "köftemizliğinde ise şu adımları takip edebilirsiniz birilerine bir çorba kaşığı bulaşık deterjanı yarım su bardağı klorlu artıcı ve 1 su bardağı ılık suyu aktarın ve karıştırıp bir sprey şişesine boşaltın bulaşık deterjanı yoğun küfleri öldürmek için karışımın duvarda daha uzun süre tutunmasına yardımcı olur klorlu artıcı küpe öldürmek için en etkili ev temizleme ürünüdür ancak küpler yoğun değil ve küçükse beyaz sirke veya hidrojen peroksit kullanabilirsiniz temizlik yaparken havalandırmayı iyileştirmek için mutlaka pencereleri açık tutun banyoda çalışıyorsanız havalandırma mutlaka açık olsun sprey şişedeki solüsyonu duvara püskürtün ve süngerle alttan başlayarak yukarı doğru ilerleyerek küfü temizlemeye başlayın bu küfün yayılmasını ve duvarlarınızda",
+      "tags": [
+        "küf",
+        "rutubet",
+        "çamaşır suyu",
+        "duvar"
+      ],
+      "keywords": [
+        "kuf temizl",
+        "kuf nasil",
+        "kuf gecmiyor",
+        "duvarda kuf",
+        "kararma",
+        "siyah leke"
+      ]
+    },
+    {
+      "clip_id": "KUF_NEDEN_01",
+      "category": "duvar",
+      "title": "Küf neden olur: nem, terleme ve havalandırma",
+      "source_url": "https://www.youtube.com/watch?v=gf547BKQnbE",
+      "video_id": "gf547BKQnbE",
+      "channel": "nasil.com",
+      "video_title": "DUVARDAKİ KÜF NASIL GEÇER? KÜF NEDEN OLUR? NASIL TEMİZLENİR?",
+      "start_s": 14,
+      "end_s": 59,
+      "transcript": "görüntüsüyle insanın rahatsız eden bu küf ve Rutubet lekeleri ortadan kalkmadığı sürece insan sağlığı için tehlike oluşturur temizliğe başlamadan önce küf oluşumuna neden olan sorunlar ortadan kaldırmak gerekir küf tesisat sızıntıları duvar yüzeylerinin nemlenmesi veya nemli kalması oda sıcaklığı değişimi sonucunda duvarlarını terleme yapması ve yalıtım sistemindeki eksiklikler gibi sorunlar sonucunda oluşabilir küfle baş etmenin en önemli adımı evinizi düzenli olarak havalandırmaktır Günde en az iki defa Odanızı havalandırmanız gerekir yaz aylarında ise bunu arttırmalısınız ve 4-5 sefer evinizi havalandırmalısınız evinizi düzenli olarak havalandırmanız duvarların terlemesi sonucu oluşan küf sorununu engelleyecektir",
+      "tags": [
+        "küf",
+        "nem",
+        "terleme",
+        "havalandırma"
+      ],
+      "keywords": [
+        "kuf neden",
+        "rutubet neden",
+        "duvar terli",
+        "nem",
+        "kuf olusuyor"
+      ]
+    },
+    {
+      "clip_id": "FALLBACK_BELIRSIZ",
+      "category": "sistem",
+      "title": "Önce arızanın şeklini tespit etmek gerekir",
+      "source_url": "https://www.youtube.com/watch?v=z7-5906HO54",
+      "video_id": "z7-5906HO54",
+      "channel": "Koyunlu Elektrik06",
+      "video_title": "Sigorta (şalter) Atıyor Ne Yapmalıyım? Kaçak Akım ve Otomat Sigorta Neden Atar",
+      "start_s": 0,
+      "end_s": 28,
+      "transcript": "Yaparsın Ustam kanalından herkese merhaba. Bu videomda evde iş yerinde sigorta neden atar, atma sebebi Oluşan arıza sizlerin de yapabileceği bir arıza ise ne yapılması gerekir? Bunlar hakkında bilgi amaçlı bir video düzenleme ihtiyacı duydum. Öncelikle olarak sigorta atmasının şekline göre arızayı tespit etmemiz gerekiyor. Diyelim ki tekli sigortanız attı. Kaldırmaya gittiğinizde bu sigorta kalkmıyorsa ya da hem tekli sigorta hem de kaçak akım rölesi attı ya da sadece",
+      "tags": [
+        "belirsiz"
+      ],
+      "keywords": [],
+      "fallback": true
+    },
+    {
+      "clip_id": "FALLBACK_KAPSAM_DISI",
+      "category": "sistem",
+      "title": "Bu iş donanımlı, eğitimli kişilerin işi",
+      "source_url": "https://www.youtube.com/watch?v=WTHxOWphgAY",
+      "video_id": "WTHxOWphgAY",
+      "channel": "Pro Tesisat",
+      "video_title": "Peteklerin Havası Nasıl Alınır ?",
+      "start_s": 62,
+      "end_s": 100,
+      "transcript": "Bu durum peteklerin gözeneklerini tıkadığı için ısınma problemleri yaşanmaktadır. Bu gibi durumlarda petek temizleme cihazı ve özel kimyasal ilaçlarla petek ve bağlı bulunduğu tesisat üzerinde temizlik işlemi yapılmalıdır. Bu tarz işlemler özel cihaz ve kimyasal ilaçlar gerektirdiği için donanımlı ve eğitimli kişilerce yapılmalıdır. Sizin için en doğru seçim Proteisat Çağrı Merkezini arayarak destek talebinde bulunmanızdır. Ayrıca proteisat.com adresi üzerinden canlı destek bölümü aracılığıyla sorununuzu bize",
+      "tags": [
+        "kapsam dışı",
+        "uzman"
+      ],
+      "keywords": [],
+      "fallback": true
+    }
+  ]
+}
