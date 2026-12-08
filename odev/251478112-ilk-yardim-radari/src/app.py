@@ -5,12 +5,23 @@ from __future__ import annotations
 import json
 
 from src.catalog import load_catalog
-from src.config import get_settings
+from src.config import Settings, get_settings
+from src.gemini import GeminiClient
 from src.limits import BudgetedLLM, RateLimiter
 from src.llm import OpenRouterClient
 from src.router import Router
 
 MAX_BODY = 4 * 1024
+
+
+def make_llm(s: Settings):
+    """Gemini (AI Studio free tier) by default when its key exists; OpenRouter when chosen or the only key."""
+    provider = s.llm_provider or ("gemini" if s.gemini_api_key else "openrouter")
+    if provider == "gemini" and s.gemini_api_key:
+        return GeminiClient(s.gemini_api_key, s.gemini_model, s.timeout_ms / 1000)
+    if s.api_key:
+        return OpenRouterClient(s.api_key, s.model, s.timeout_ms / 1000)
+    return None
 
 
 class App:
@@ -25,9 +36,8 @@ class App:
     @classmethod
     def from_env(cls) -> "App":
         s = get_settings()
-        llm = OpenRouterClient(s.api_key, s.model, s.timeout_ms / 1000) if s.api_key else None
-        return cls(llm=llm, rate_limit_per_min=s.rate_limit_per_min, llm_daily_budget=s.llm_daily_budget,
-                   timeout_ms=s.timeout_ms, api_key=s.api_key)
+        return cls(llm=make_llm(s), rate_limit_per_min=s.rate_limit_per_min, llm_daily_budget=s.llm_daily_budget,
+                   timeout_ms=s.timeout_ms, api_key=s.gemini_api_key or s.api_key)
 
     def handle_route(self, raw: bytes, client_ip: str) -> tuple[int, dict]:
         if len(raw) > MAX_BODY:

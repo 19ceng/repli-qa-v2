@@ -19,6 +19,9 @@ class Settings:
     timeout_ms: int
     rate_limit_per_min: int
     llm_daily_budget: int
+    gemini_api_key: str | None = None
+    gemini_model: str = "gemini-2.5-flash-lite"
+    llm_provider: str = ""  # "gemini" | "openrouter" | "" (= gemini if its key exists, else openrouter)
 
 
 def load_env(path: Path) -> dict[str, str]:
@@ -50,4 +53,7 @@ def get_settings(env_path: Path = ENV_PATH) -> Settings:
         timeout_ms=int(get("ROUTER_TIMEOUT_MS", "2500") or 2500),
         rate_limit_per_min=int(get("RATE_LIMIT_PER_MIN", "20") or 20),
         llm_daily_budget=int(get("LLM_DAILY_BUDGET", "0") or 0),
+        gemini_api_key=get("GEMINI_API_KEY") or None,
+        gemini_model=get("GEMINI_MODEL", "gemini-2.5-flash-lite") or "gemini-2.5-flash-lite",
+        llm_provider=get("LLM_PROVIDER").lower(),
     )

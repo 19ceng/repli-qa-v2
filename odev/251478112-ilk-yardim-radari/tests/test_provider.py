@@ -1,6 +1,5 @@
 import pytest
 
-pytestmark = pytest.mark.xfail(strict=True, reason="TDD-red: sağlayıcı seçimi henüz yok")
 KEYS = ("OPENROUTER_API_KEY", "GEMINI_API_KEY", "LLM_PROVIDER", "GEMINI_MODEL", "OPENROUTER_MODEL")
 
 
