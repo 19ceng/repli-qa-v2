@@ -24,8 +24,34 @@ def _fallback(catalog, reason, started, tokens=None, cost=0.0):
     return _result(catalog["fallback_clip_id"], 0.0, reason, "fallback", started, catalog, tokens, cost)
 
 
+LLM_MIN_CONFIDENCE = 0.5
+
+
+def llm_choices(catalog):
+    """LLM'e giden tek bilgi: clip_id + title + tags (SPEC §5). Fallback klibi de seçilebilir."""
+    return [{"clip_id": c["clip_id"], "title": c["title"], "tags": c["tags"]} for c in catalog["clips"]]
+
+
+def _ask_llm(query, catalog, llm, started):
+    if llm is None:
+        return _fallback(catalog, "llm_yok", started)
+    answer = llm(query, llm_choices(catalog))
+    tokens = answer.get("tokens") or {"input": 0, "output": 0}
+    cost = answer.get("cost_usd", 0.0)
+    cid = answer.get("clip_id")
+    valid = {c["clip_id"] for c in catalog["clips"]}
+    if cid not in valid:
+        return _fallback(catalog, "katalog_disi_clip_id", started, tokens, cost)
+    if cid == catalog["fallback_clip_id"]:
+        return _fallback(catalog, "llm_emin_degil", started, tokens, cost)
+    conf = float(answer.get("confidence", 0))
+    if conf < LLM_MIN_CONFIDENCE:
+        return _fallback(catalog, "llm_dusuk_guven", started, tokens, cost)
+    return _result(cid, conf, answer.get("reason", ""), "llm", started, catalog, tokens, cost)
+
+
 def decide(query, catalog, llm=None):
     started = time.perf_counter()
     if not isinstance(query, str) or not query.strip():
         return _fallback(catalog, "bos_girdi", started)
-    return _fallback(catalog, "henuz_uygulanmadi", started)
+    return _ask_llm(query, catalog, llm, started)

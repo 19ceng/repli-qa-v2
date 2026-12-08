@@ -24,7 +24,6 @@ VAGUE = "Bir mesaj geldi ama ne olduğunu anlamadım, bakar mısın"
 
 
 class LlmChoiceTests(unittest.TestCase):
-    @unittest.expectedFailure  # TDD kırmızı: LLM katmanı henüz yok
     def test_valid_llm_choice_is_used(self):
         from src.decide import decide
         llm = FakeLLM({"clip_id": "BANKA_2YE_BAS", "confidence": 0.8, "reason": "banka araması"})
@@ -32,7 +31,6 @@ class LlmChoiceTests(unittest.TestCase):
         self.assertEqual((res["clip_id"], res["layer"], res["fallback"]), ("BANKA_2YE_BAS", "llm", False))
         self.assertEqual(len(llm.calls), 1)
 
-    @unittest.expectedFailure  # TDD kırmızı: katalog dışı id koruması henüz yok
     def test_clip_id_outside_catalog_falls_back(self):
         from src.decide import decide
         llm = FakeLLM({"clip_id": "UYDURMA_KLIP_99", "confidence": 0.99, "reason": "x"})
