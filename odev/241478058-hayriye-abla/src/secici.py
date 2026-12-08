@@ -243,6 +243,25 @@ def _post(govde: dict, anahtar: str, timeout_s: float) -> dict:
         return json.loads(yanit.read().decode("utf-8"))
 
 
+def _post_ikinci_sansli(govde: dict, anahtar: str, butce_s: float) -> dict:
+    """Ücretsiz katmanda istekler arada bir takılıp hiç dönmüyor (8 Ara eval: 3 zaman aşımı,
+    başarılı çağrılar 1,4-3,7 sn). Tüm bütçeyi tek isteğe harcamak yerine ilk deneme bütçenin
+    yarısında kesilir, kalan sürede bir kez daha denenir. En kötü süre yine bütçe kadardır."""
+    bitis = time.monotonic() + butce_s
+    son_hata: Exception = TimeoutError("bütçe bitti")
+    for deneme in range(2):
+        kalan = bitis - time.monotonic()
+        if kalan <= 0.3:
+            break
+        try:
+            return _post(govde, anahtar, kalan / 2 if deneme == 0 else kalan)
+        except urllib.error.HTTPError:
+            raise  # HTTP cevabı geldi: takılma değil, üst katman karar verir
+        except (TimeoutError, urllib.error.URLError) as hata:
+            son_hata = hata
+    raise son_hata
+
+
 def gemini_sec(soru: str, secenekler: list[dict], model: Optional[str] = None,
                timeout_s: Optional[float] = None) -> dict:
     model = model or model_adi()
@@ -258,12 +277,12 @@ def gemini_sec(soru: str, secenekler: list[dict], model: Optional[str] = None,
     for anahtar in anahtarlar:  # kota dolarsa sıradaki anahtar
         try:
             try:
-                veri = _post(govde, anahtar, timeout_s)
+                veri = _post_ikinci_sansli(govde, anahtar, timeout_s)
             except urllib.error.HTTPError as h:
                 if h.code != 400:
                     raise
                 govde.pop("reasoning_effort", None)  # bazı modeller bu alanı kabul etmiyor
-                veri = _post(govde, anahtar, timeout_s)
+                veri = _post_ikinci_sansli(govde, anahtar, timeout_s)
             secim = json.loads(veri["choices"][0]["message"]["content"])
             kullanim = veri.get("usage") or {}
             girdi, cikti = int(kullanim.get("prompt_tokens", 0)), int(kullanim.get("completion_tokens", 0))

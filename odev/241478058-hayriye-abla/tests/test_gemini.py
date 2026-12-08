@@ -69,6 +69,15 @@ class GeminiCagrisi(unittest.TestCase):
             r = secici.sec("odamın peteği akşamları çalışmıyor gibi")
         self.assertEqual((r["clip_id"], r["layer"]), ("FALLBACK", "fallback"))
 
+    def test_takilan_istege_ikinci_sans(self):
+        with mock.patch("urllib.request.urlopen",
+                        side_effect=[TimeoutError(), sahte_yanit({"clip_id": "ISINMA", "reason": "petek"})]) as m:
+            r = secici.sec("odamın peteği akşamları çalışmıyor gibi")
+        self.assertEqual((r["clip_id"], r["layer"]), ("ISINMA", "llm"))
+        self.assertEqual(m.call_count, 2)
+        ilk, ikinci = (c.kwargs.get("timeout", c.args[1] if len(c.args) > 1 else None) for c in m.call_args_list)
+        self.assertLess(ilk, ikinci + 0.5)  # ilk deneme bütçenin yarısıyla sınırlı
+
     def test_bozuk_json_fallback(self):
         bozuk = io.BytesIO(json.dumps({"choices": [{"message": {"content": "petek diyorum"}}]}).encode())
         with mock.patch("urllib.request.urlopen", return_value=bozuk):
