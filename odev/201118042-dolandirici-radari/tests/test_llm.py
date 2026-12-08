@@ -143,7 +143,6 @@ class HedgeTests(unittest.TestCase):
     """Ana model hata vermeden yavaş kalırsa (ücretsiz katmanda sık), hedge_after saniye sonra
     yedek model paralel başlatılır; önce cevap veren kullanılır."""
 
-    @unittest.expectedFailure
     def test_slow_primary_is_overtaken_by_backup(self):
         import time as _t
 
@@ -161,7 +160,6 @@ class HedgeTests(unittest.TestCase):
         self.assertEqual(ans["clip_id"], "KARGO_SMS_LINK")
         self.assertAlmostEqual(ans["cost_usd"], (1000 * 0.25 + 20 * 1.5) / 1e6)
 
-    @unittest.expectedFailure
     def test_fast_primary_does_not_start_backup(self):
         urls = []
 

@@ -40,7 +40,7 @@ Kaynak havuzu Şikayetvar'ın YouTube'daki 11 dolandırıcılık dosyası ve Dem
 
 ## Bilinen sınırlar
 
-- Ücretsiz katmanda Gemini gecikmesi oynak: `gemini-3.1-flash-lite` ölçüm sırasında sürekli 503 (yoğun talep) verdi, `gemini-2.5-flash-lite` yeni kullanıcılara kapalıydı (404). `gemini-3.5-flash-lite`'a geçildi ve LLM zaman aşımı 2,5 sn'den 7 sn'ye çıkarıldı. Ana model 503/429 verirse tek yeniden deneme ayrı kapasiteli yedek modele (`gemini-3.1-flash-lite`, `GEMINI_BACKUP_MODEL`) gider. p95 eşiği (2,5 sn) bu yüzden **karşılanmadı**; ayrıntı `eval_report.md`'de.
+- Ücretsiz katmanda Gemini gecikmesi oynak: `gemini-3.1-flash-lite` ölçüm sırasında sürekli 503 (yoğun talep) verdi, `gemini-2.5-flash-lite` yeni kullanıcılara kapalıydı (404). `gemini-3.5-flash-lite`'a geçildi ve LLM zaman aşımı 2,5 sn'den 7 sn'ye çıkarıldı. Dayanıklılık için ana model 503/429 verirse ya da 3 sn'de (`LLM_HEDGE_AFTER`) cevap vermezse ayrı kapasiteli yedek model (`gemini-3.1-flash-lite`, `GEMINI_BACKUP_MODEL`) paralel başlatılır ve önce gelen cevap kullanılır. Bu durumda iki istek gidebilir; ücretli katmanda bu, o sorgunun maliyetini en fazla iki katına çıkarır (raporda yalnızca kullanılan cevabın token'ı sayılır). p95 eşiği (2,5 sn) bu yüzden **karşılanmadı**; ayrıntı `eval_report.md`'de.
 - Romantik dolandırıcılık ve ilan/kapora tuzağı için katalogda klip yok; bu sorular bilerek fallback'e düşer.
 - Sistem bir mesajın güvenli olduğunu söylemez; hukuki tavsiye yerine geçmez.
 

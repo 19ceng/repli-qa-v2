@@ -9,6 +9,7 @@ import time
 import sys
 import urllib.error
 import urllib.request
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
 # Ana model 503/429 (yoğun talep) verirse yeniden deneme ayrı kapasiteli bu modele gider.
@@ -88,33 +89,62 @@ def http_post(url, body, headers, timeout):
 
 
 def make_gemini(api_key=None, model=None, timeout=None, fallback_id="FALLBACK_GENEL_SUPHE", post=http_post,
-                backup_model=None):
+                backup_model=None, hedge_after=None):
     """(query, choices) -> {clip_id, confidence, reason, tokens, cost_usd} çağrısı döndürür.
-    API anahtarı yoksa None döner; karar motoru o zaman fallback'e düşer."""
+    API anahtarı yoksa None döner; karar motoru o zaman fallback'e düşer.
+
+    Dayanıklılık: ana model 503/429 verirse ya da `hedge_after` saniyede cevap vermezse yedek model
+    (ayrı kapasite) paralel başlatılır; önce gelen geçerli cevap kullanılır. Toplam süre `timeout`'u geçemez."""
     api_key = api_key if api_key is not None else os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         return None
     model = model or os.environ.get("GEMINI_MODEL", DEFAULT_MODEL)
     backup_model = backup_model or os.environ.get("GEMINI_BACKUP_MODEL", DEFAULT_BACKUP_MODEL)
     timeout = float(timeout or os.environ.get("LLM_TIMEOUT", "7"))
+    hedge_after = float(hedge_after if hedge_after is not None else os.environ.get("LLM_HEDGE_AFTER", "3"))
 
     def call(query, choices):
         started = time.perf_counter()
-        used = model
+        left = lambda: timeout - (time.perf_counter() - started)
         body = build_request(query, choices, fallback_id)
         headers = {"Content-Type": "application/json", "x-goog-api-key": api_key}
+        pool = ThreadPoolExecutor(max_workers=2)
+        submit = lambda m: pool.submit(post, ENDPOINT.format(model=m), body, headers, max(0.5, left()))
+        running = {submit(model): model}
+        backup_started = False
+        last_error = None
         try:
-            payload = post(ENDPOINT.format(model=used), body, headers, timeout)
-        except urllib.error.HTTPError as exc:
-            left = timeout - (time.perf_counter() - started)
-            if exc.code not in RETRY_CODES or left < MIN_RETRY_BUDGET:
-                raise
-            used = backup_model  # tek yeniden deneme: yedek model, kalan süreyle
-            print(f"[llm] {model} HTTP {exc.code}; yedek model deneniyor: {used}", file=sys.stderr)
-            payload = post(ENDPOINT.format(model=used), body, headers, max(0.5, left - 0.1))
-        if time.perf_counter() - started > timeout:
+            while running and left() > 0:
+                wait_for = left() if backup_started else min(left(), max(0.0, hedge_after - (time.perf_counter() - started)))
+                done, _ = wait(list(running), timeout=wait_for, return_when=FIRST_COMPLETED)
+                for fut in done:
+                    used = running.pop(fut)
+                    try:
+                        return parse_response(fut.result(), used)
+                    except urllib.error.HTTPError as exc:
+                        last_error = exc
+                        if exc.code not in RETRY_CODES or backup_started or left() < MIN_RETRY_BUDGET:
+                            if not running:
+                                raise
+                            continue
+                        print(f"[llm] {used} HTTP {exc.code}; yedek model: {backup_model}", file=sys.stderr)
+                    except Exception as exc:  # zaman aşımı vb.: diğer istek varsa onu bekle
+                        last_error = exc
+                        if running:
+                            continue
+                        raise
+                    if not backup_started:
+                        backup_started = True
+                        running[submit(backup_model)] = backup_model
+                if not done and not backup_started and left() > 0:
+                    print(f"[llm] {model} {hedge_after:.1f} sn'de cevap vermedi; yedek paralel: {backup_model}", file=sys.stderr)
+                    backup_started = True
+                    running[submit(backup_model)] = backup_model
+            if last_error is not None and not isinstance(last_error, urllib.error.HTTPError):
+                raise last_error
             raise TimeoutError("llm yavaş")
-        return parse_response(payload, used)
+        finally:
+            pool.shutdown(wait=False, cancel_futures=True)
 
     call.model = model
     call.backup_model = backup_model
