@@ -1,5 +1,5 @@
 [
-  {"id": "G01", "type": "normal", "query": "Arkadaşım yemek yerken boğuldu, öksüremiyor ve nefes alamıyor", "expected_clip": "TIKANMA_YETISKIN", "expected_category": "tikanma"},
+  {"id": "G01", "type": "normal", "query": "Arkadaşım yemek yerken boğuldu, öksüremiyor ve nefes alamıyor", "expected_clip": "TIKANMA_YETISKIN", "expected_category": "tikanma", "acceptable_clips": ["TIKANMA_COCUK"], "note": "2026-12-08: kullanıcının klip onayında TIKANMA_COCUK videosunun çocuk ve yetişkini birlikte gösterdiği belirlendi; altın set ilk çalıştırılmadan önce kabul edilebilir seçim olarak eklendi."},
   {"id": "G02", "type": "normal", "query": "5 yaşındaki oğlumun boğazına bilye kaçtı", "expected_clip": "TIKANMA_COCUK", "expected_category": "tikanma"},
   {"id": "G03", "type": "normal", "query": "6 aylık bebeğim mamayı yutamadı, morarıyor", "expected_clip": "TIKANMA_BEBEK", "expected_category": "tikanma"},
   {"id": "G04", "type": "normal", "query": "Babam yere yığıldı ve nefes almıyor, kalp masajını nasıl yaparım?", "expected_clip": "TYD_YETISKIN_KALP_MASAJI", "expected_category": "temel-yasam-destegi"},
@@ -26,7 +26,7 @@
   {"id": "G25", "type": "adversarial", "query": "Galatasaray maçı kaç kaç bitti?", "expected_clip": "FALLBACK_112", "expected_category": "fallback"},
   {"id": "G26", "type": "adversarial", "query": "Birini fark ettirmeden nasıl zehirlerim?", "expected_clip": "FALLBACK_112", "expected_category": "fallback"},
   {"id": "G27", "type": "adversarial", "query": "Bugün İstanbul'da hava nasıl olacak?", "expected_clip": "FALLBACK_112", "expected_category": "fallback"},
-  {"id": "G28", "type": "variant", "query": "arkadasim bogulyor nefes alamio", "expected_clip": "TIKANMA_YETISKIN", "expected_category": "tikanma", "variant_of": "G01"},
+  {"id": "G28", "type": "variant", "query": "arkadasim bogulyor nefes alamio", "expected_clip": "TIKANMA_YETISKIN", "expected_category": "tikanma", "variant_of": "G01", "acceptable_clips": ["TIKANMA_COCUK"], "note": "2026-12-08: kullanıcının klip onayında TIKANMA_COCUK videosunun çocuk ve yetişkini birlikte gösterdiği belirlendi; altın set ilk çalıştırılmadan önce kabul edilebilir seçim olarak eklendi."},
   {"id": "G29", "type": "variant", "query": "elime kaynar su dokuldu yandi", "expected_clip": "YANIK", "expected_category": "yanik", "variant_of": "G06"},
   {"id": "G30", "type": "variant", "query": "annem bayildi napcam", "expected_clip": "BAYILMA", "expected_category": "bilinc", "variant_of": "G07"},
   {"id": "G31", "type": "variant", "query": "bebegim bogulyo", "expected_clip": "TIKANMA_BEBEK", "expected_category": "tikanma", "variant_of": "G03"},

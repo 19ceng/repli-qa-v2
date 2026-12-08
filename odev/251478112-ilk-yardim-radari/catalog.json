@@ -19,12 +19,12 @@
       "yemek yerken boğuldu",
       "karın basısı"
     ],
-    "verified": false
+    "verified": true
   },
   {
     "clip_id": "TIKANMA_COCUK",
     "category": "tikanma",
-    "title": "1–8 yaş çocukta tam tıkanma: sırta vuruş ve Heimlich adım adım",
+    "title": "1 yaş üstü çocuk ve yetişkinde tam tıkanma: sırta vuruş ve Heimlich adım adım",
     "source_url": "https://www.youtube.com/watch?v=Cd5N7umxL7M",
     "video_id": "Cd5N7umxL7M",
     "channel": "Türk Kızılay",
@@ -46,7 +46,7 @@
       "yuttu",
       "oyuncak"
     ],
-    "verified": false
+    "verified": true
   },
   {
     "clip_id": "TIKANMA_BEBEK",
@@ -68,7 +68,7 @@
       "bebek",
       "bebeğim"
     ],
-    "verified": false
+    "verified": true
   },
   {
     "clip_id": "TYD_YETISKIN_DEGERLENDIRME",
@@ -89,7 +89,7 @@
       "baş geri çene yukarı",
       "bak dinle hisset"
     ],
-    "verified": false
+    "verified": true
   },
   {
     "clip_id": "TYD_YETISKIN_KALP_MASAJI",
@@ -110,7 +110,7 @@
       "suni solunum",
       "kalbi durdu"
     ],
-    "verified": false
+    "verified": true
   },
   {
     "clip_id": "TYD_COCUK",
@@ -131,7 +131,7 @@
       "çocuk",
       "çocuğum"
     ],
-    "verified": false
+    "verified": true
   },
   {
     "clip_id": "TYD_BEBEK",
@@ -152,7 +152,7 @@
       "bebek",
       "bebeğim"
     ],
-    "verified": false
+    "verified": true
   },
   {
     "clip_id": "KOMA_POZISYONU",
@@ -171,7 +171,7 @@
       "baygın ama nefes alıyor",
       "yan yatırma"
     ],
-    "verified": false
+    "verified": true
   },
   {
     "clip_id": "HAVALE_ATES",
@@ -193,7 +193,7 @@
       "epilepsi",
       "kriz geçiriyor"
     ],
-    "verified": false
+    "verified": true
   },
   {
     "clip_id": "KAN_SEKERI_DUSUKLUGU",
@@ -213,7 +213,7 @@
       "şeker hastası fenalaştı",
       "titriyor terliyor"
     ],
-    "verified": false
+    "verified": true
   },
   {
     "clip_id": "BAYILMA",
@@ -234,7 +234,7 @@
       "baş dönmesi",
       "düşüp bayıldı"
     ],
-    "verified": false
+    "verified": true
   },
   {
     "clip_id": "DIS_KANAMA",
@@ -257,7 +257,7 @@
       "kesik var",
       "kan akıyor"
     ],
-    "verified": false
+    "verified": true
   },
   {
     "clip_id": "TURNIKE",
@@ -276,7 +276,7 @@
       "fışkıran kan",
       "uzuv kopması kanama"
     ],
-    "verified": false
+    "verified": true
   },
   {
     "clip_id": "BURUN_KANAMASI",
@@ -294,7 +294,7 @@
       "burnundan kan geliyor",
       "burun kanadı"
     ],
-    "verified": false
+    "verified": true
   },
   {
     "clip_id": "UZUV_KOPMASI",
@@ -313,7 +313,7 @@
       "parmak kesildi koptu",
       "kopmuş parmak"
     ],
-    "verified": false
+    "verified": true
   },
   {
     "clip_id": "YANIK",
@@ -335,7 +335,7 @@
       "su topladı",
       "ütü yaktı"
     ],
-    "verified": false
+    "verified": true
   },
   {
     "clip_id": "ELEKTRIK_CARPMASI",
@@ -355,7 +355,7 @@
       "çarpılma",
       "kablo çarptı"
     ],
-    "verified": false
+    "verified": true
   },
   {
     "clip_id": "SICAK_CARPMASI",
@@ -374,7 +374,7 @@
       "güneş çarpması",
       "sıcak çarpması"
     ],
-    "verified": false
+    "verified": true
   },
   {
     "clip_id": "KIRIK_ON_KOL",
@@ -394,7 +394,7 @@
       "kol askısı",
       "kolum kırık"
     ],
-    "verified": false
+    "verified": true
   },
   {
     "clip_id": "KIRIK_AYAK_BILEGI",
@@ -412,7 +412,7 @@
       "bilek kırığı ayak",
       "ayağım kırık"
     ],
-    "verified": false
+    "verified": true
   },
   {
     "clip_id": "BURKULMA",
@@ -433,7 +433,7 @@
       "incindi",
       "burktu"
     ],
-    "verified": false
+    "verified": true
   },
   {
     "clip_id": "CIKIK",
@@ -452,7 +452,7 @@
       "eklem çıktı",
       "yerinden çıktı"
     ],
-    "verified": false
+    "verified": true
   },
   {
     "clip_id": "OMURGA_YARALANMASI",
@@ -473,7 +473,7 @@
       "yüksekten düştü",
       "boyun yaralanması"
     ],
-    "verified": false
+    "verified": true
   },
   {
     "clip_id": "DELICI_KARIN",
@@ -492,7 +492,7 @@
       "organlar dışarıda",
       "delici yara"
     ],
-    "verified": false
+    "verified": true
   },
   {
     "clip_id": "ZEHIRLENME_GAZ",
@@ -513,7 +513,7 @@
       "kombi",
       "zehirli gaz"
     ],
-    "verified": false
+    "verified": true
   },
   {
     "clip_id": "ZEHIRLENME_YUTMA",
@@ -534,7 +534,7 @@
       "zehirlendi",
       "kusturayım mı"
     ],
-    "verified": false
+    "verified": true
   },
   {
     "clip_id": "AKREP_YILAN",
@@ -552,7 +552,7 @@
       "akrep soktu",
       "zehirli ısırık"
     ],
-    "verified": false
+    "verified": true
   },
   {
     "clip_id": "ARI_SOKMASI",
@@ -571,7 +571,7 @@
       "arı sokması",
       "iğnesi kaldı"
     ],
-    "verified": false
+    "verified": true
   },
   {
     "clip_id": "DENIZ_CANLISI",
@@ -590,7 +590,7 @@
       "trakonya",
       "denizde battı"
     ],
-    "verified": false
+    "verified": true
   },
   {
     "clip_id": "KULAK_YABANCI_CISIM",
@@ -608,7 +608,7 @@
       "kulağıma bir şey girdi",
       "kulakta cisim"
     ],
-    "verified": false
+    "verified": true
   },
   {
     "clip_id": "SUDA_BOGULMA",
@@ -627,7 +627,7 @@
       "sudan çıkardık",
       "boğulmak üzere"
     ],
-    "verified": false
+    "verified": true
   },
   {
     "clip_id": "ARACTAN_CIKARMA",
@@ -647,7 +647,7 @@
       "arabadan çıkarma",
       "rautek"
     ],
-    "verified": false
+    "verified": true
   },
   {
     "clip_id": "FALLBACK_112",
@@ -662,6 +662,6 @@
     "tags": [
       "112"
     ],
-    "verified": false
+    "verified": true
   }
 ]
