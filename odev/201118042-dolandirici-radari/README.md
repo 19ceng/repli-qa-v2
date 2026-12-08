@@ -3,7 +3,7 @@
 YZM301 · Ödev 9 · Ali İhsan Okan · 201118042
 
 **Canlı uygulama:** https://dolandirici-radari.vercel.app
-**Demo video:** TODO
+**Demo video:** https://youtu.be/tI3-qqnVSo0
 
 Kullanıcı aldığı şüpheli SMS'i, WhatsApp mesajını ya da telefon aramasını anlatır. Sistem **hiçbir metin, ses ya da video üretmez**: önceden damıtılmış 25 klipten (12 YouTube videosu) bu duruma karşılık gelen **tek bir 10–60 saniyelik parçayı seçer** ve YouTube gömme oynatıcısıyla `start`–`end` aralığında oynatır. Klibin altında kaynak linki, "Neden bu klip?", karar katmanı (`keyword` / `llm` / `fallback`), gecikme, token ve maliyet görünür.
 
