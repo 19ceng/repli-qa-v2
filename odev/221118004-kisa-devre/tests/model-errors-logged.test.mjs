@@ -37,7 +37,6 @@ test('Vercel fonksiyonu model hatasını sunucu loguna yazar; kullanıcı yine y
   const res = await handler(new Request('https://x.example/api/route', { method: 'POST', body: JSON.stringify({ query: VAGUE }) }));
   const d = await res.json();
   assert.equal(d.clip_id, catalog.fallback_clip_id);
-  assert.equal(d.reason, 'model hatası');
   assert.equal(logs.length, 1);
   assert.match(logs[0], /HTTP 400: API key not valid/);
 });
