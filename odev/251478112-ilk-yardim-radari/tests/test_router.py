@@ -62,3 +62,47 @@ def test_too_long_input_falls_back_without_llm():
     assert llm.calls == 0
     assert got["clip_id"] == FALLBACK_ID and got["layer"] == "guard"
     assert "uzun" in got["reason"]
+
+
+ROUTER_RED = pytest.mark.xfail(strict=True, reason="TDD-red: keyword/LLM katmanları router'a bağlanmadı")
+
+
+@ROUTER_RED
+def test_keyword_layer_skips_llm():
+    llm = FakeLLM({"clip_id": "BAYILMA", "confidence": 1, "reason": "x"})
+    got = Router(CAT, llm).route("elime kaynar su döküldü yandı")
+    assert llm.calls == 0 and got["clip_id"] == "YANIK" and got["layer"] == "keyword"
+    assert got["cost_usd"] == 0.0
+
+
+@ROUTER_RED
+def test_llm_layer_reports_cost_and_tokens():
+    llm = FakeLLM({"clip_id": "BAYILMA", "confidence": 0.7, "reason": "fenalaşma",
+                   "cost_usd": 0.00004, "tokens": {"prompt": 700, "completion": 20}})
+    got = Router(CAT, llm).route(VAGUE)
+    assert got["layer"] == "llm" and got["clip_id"] == "BAYILMA"
+    assert got["cost_usd"] == pytest.approx(0.00004) and got["tokens"] == {"prompt": 700, "completion": 20}
+
+
+@ROUTER_RED
+def test_llm_timeout_falls_back_within_budget():
+    import time
+
+    class SlowLLM(FakeLLM):
+        def choose(self, query, catalog):
+            time.sleep(1.0)
+            return {"clip_id": "BAYILMA", "confidence": 1, "reason": "geç"}
+    t0 = time.perf_counter()
+    got = Router(CAT, SlowLLM(), timeout_ms=200).route(VAGUE)
+    assert time.perf_counter() - t0 < 0.6
+    assert got["clip_id"] == FALLBACK_ID and "zaman" in got["reason"]
+
+
+@ROUTER_RED
+def test_repeat_query_served_from_cache():
+    llm = FakeLLM({"clip_id": "BAYILMA", "confidence": 0.7, "reason": "r", "cost_usd": 0.00004,
+                   "tokens": {"prompt": 700, "completion": 20}})
+    r = Router(CAT, llm)
+    r.route(VAGUE)
+    again = r.route("  " + VAGUE.upper())
+    assert llm.calls == 1 and again["layer"] == "cache" and again["cost_usd"] == 0.0
