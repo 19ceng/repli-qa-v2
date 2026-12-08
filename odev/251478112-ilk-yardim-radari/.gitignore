@@ -4,3 +4,4 @@ __pycache__/
 .vercel/
 tools/.cache/
 demo/raw/
+demo/*.mp4
