@@ -116,7 +116,6 @@ class BackupModelTests(unittest.TestCase):
         import urllib.error
         return urllib.error.HTTPError("u", code, "busy", {}, io.BytesIO(b"{}"))
 
-    @unittest.expectedFailure
     def test_503_switches_to_backup_model_and_prices_it(self):
         urls = []
 
@@ -133,7 +132,6 @@ class BackupModelTests(unittest.TestCase):
         self.assertIn("gemini-3.1-flash-lite:generateContent", urls[1])
         self.assertAlmostEqual(ans["cost_usd"], (1000 * 0.25 + 20 * 1.5) / 1e6)  # yedeğin fiyatı
 
-    @unittest.expectedFailure
     def test_default_backup_model(self):
         from src.llm import DEFAULT_BACKUP_MODEL
         self.assertEqual(DEFAULT_BACKUP_MODEL, "gemini-3.1-flash-lite")

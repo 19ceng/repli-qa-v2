@@ -23,7 +23,7 @@ Testler: `python3 -m unittest discover -s tests -t .` · Canlı cevaplarla rapor
 
 1. **Ön katman (deterministik, LLM'e gitmeden):** boş girdi, 600+ karakter, prompt injection kalıpları → fallback; 9+ haneli sayılar maskelenir; anahtar kelime puanında net bir kazanan varsa karar `keyword` katmanında verilir (`src/prelayer.py`, `src/keywords.py`, `src/decide.py`).
 2. **LLM seçici:** Gemini Flash-Lite. İstem yalnızca soruyu ve `clip_id + title + tags` listesini içerir; çıktı JSON şemasıyla kısıtlıdır, `clip_id` katalog id'lerinin **enum**'udur (`src/llm.py`).
-3. **Güvenli fallback:** API hatası, 503, zaman aşımı, katalog dışı `clip_id`, düşük güven → `FALLBACK_GENEL_SUPHE`.
+3. **Güvenli fallback:** API hatası, yedek model de meşgulse 503, zaman aşımı, katalog dışı `clip_id`, düşük güven → `FALLBACK_GENEL_SUPHE`.
 4. **Canlı yayın:** Vercel. Statik `index.html` + `catalog.json`, karar `api/decide.py` serverless fonksiyonunda verilir; API anahtarı yalnızca Vercel ortam değişkenindedir, tarayıcıya gitmez.
 
 Sözleşme ve kod öncesi eşikler: [SPEC.md](SPEC.md) · Ölçüm: [eval_report.md](eval_report.md)
@@ -40,7 +40,7 @@ Kaynak havuzu Şikayetvar'ın YouTube'daki 11 dolandırıcılık dosyası ve Dem
 
 ## Bilinen sınırlar
 
-- Ücretsiz katmanda Gemini gecikmesi oynak: `gemini-3.1-flash-lite` ölçüm sırasında sürekli 503 (yoğun talep) verdi, `gemini-2.5-flash-lite` yeni kullanıcılara kapalıydı (404). `gemini-3.5-flash-lite`'a geçildi ve LLM zaman aşımı 2,5 sn'den 7 sn'ye çıkarıldı. p95 eşiği (2,5 sn) bu yüzden **karşılanmadı**; ayrıntı `eval_report.md`'de.
+- Ücretsiz katmanda Gemini gecikmesi oynak: `gemini-3.1-flash-lite` ölçüm sırasında sürekli 503 (yoğun talep) verdi, `gemini-2.5-flash-lite` yeni kullanıcılara kapalıydı (404). `gemini-3.5-flash-lite`'a geçildi ve LLM zaman aşımı 2,5 sn'den 7 sn'ye çıkarıldı. Ana model 503/429 verirse tek yeniden deneme ayrı kapasiteli yedek modele (`gemini-3.1-flash-lite`, `GEMINI_BACKUP_MODEL`) gider. p95 eşiği (2,5 sn) bu yüzden **karşılanmadı**; ayrıntı `eval_report.md`'de.
 - Romantik dolandırıcılık ve ilan/kapora tuzağı için katalogda klip yok; bu sorular bilerek fallback'e düşer.
 - Sistem bir mesajın güvenli olduğunu söylemez; hukuki tavsiye yerine geçmez.
 
