@@ -17,8 +17,8 @@ h1 { margin: 0; font-size: 28px; letter-spacing: -.3px; }
 
 .stage { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; min-height: 300px; }
 .hidden { display: none !important; }
-.idle video, .waiting video { width: 100%; border-radius: 10px; display: block; background: #000; }
-.idle p, .wait-msg { color: var(--muted); text-align: center; margin: 10px 0 0; }
+.loop .player { pointer-events: none; }
+.idle-msg, .wait-msg { color: var(--muted); text-align: center; margin: 10px 0 0; }
 .wait-msg { font: 14px var(--mono); color: var(--a); }
 
 .clip { animation: fade .35s ease; }

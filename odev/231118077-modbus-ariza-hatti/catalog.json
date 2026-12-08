@@ -1,7 +1,11 @@
 {
  "domain": "STM32 + RS-485 Modbus RTU arıza teşhisi",
  "fallback_clip_id": "FALLBACK_01",
- "wait_video": "clips/WAIT_LOOP.mp4",
+ "wait_loop": {
+  "video_id": "9GQtqdugvRM",
+  "start_s": 0,
+  "end_s": 14
+ },
  "clips": [
   {
    "clip_id": "NO_RESPONSE_01",
@@ -1112,21 +1116,23 @@
   {
    "clip_id": "FALLBACK_01",
    "category": "fallback",
-   "title": "Nöbetçi teknisyen: bu soru için katalogda klip yok",
-   "summary_tr": "Soru Modbus RTU, RS-485 ya da STM32 UART kapsamında değil ya da güvenlik kuralına takıldı. Belirtiyi bu terimlerle yeniden yazın ya da hattan yakaladığınız çerçeveyi yapıştırın.",
+   "title": "Eşleşen klip yok: her RS-485 hattında geçerli 5 temel kontrol",
+   "summary_tr": "Soru katalogdaki belirtilerle eşleşmedi ya da güvenlik kuralına takıldı. Cevap uydurmak yerine her RS-485 hattında geçerli 5 temel kontrolü anlatan kesit oynar. Belirtiyi Modbus/RS-485/STM32 terimleriyle yeniden yazın ya da hattan yakaladığınız çerçeveyi yapıştırın.",
    "tags": [
     "fallback",
     "kapsam dışı",
-    "güvenli cevap"
+    "güvenli cevap",
+    "kontrol listesi"
    ],
    "keywords": {},
-   "kind": "local",
-   "video": "clips/FALLBACK_01.mp4",
-   "source_url": "https://github.com/abdulkadirelaldi/repli-qa/blob/odev9/231118077-modbus-ariza-hatti/odev/231118077-modbus-ariza-hatti/clips/FALLBACK_01.mp4",
-   "channel": "Modbus Arıza Hattı (kendi kaydımız, çevrimdışı üretildi)",
-   "start_s": 0,
-   "end_s": 19,
-   "transcript": "Bunu katalogda bulamadım. Ben yalnızca Modbus RTU, RS-485 ve STM32 UART arızalarına bakıyorum. Belirtiyi bu terimlerle anlat ya da hattan yakaladığın çerçeveyi yapıştır; doğru videonun doğru saniyesini açayım."
+   "kind": "youtube",
+   "video_id": "9GQtqdugvRM",
+   "source_url": "https://www.youtube.com/watch?v=9GQtqdugvRM&t=601s",
+   "channel": "ControlPath Lab",
+   "video_title": "Fix RS485 Modbus Timeouts in 5 Wiring Checks (60-Ohm Test)",
+   "start_s": 601,
+   "end_s": 640,
+   "transcript": "Before you energize your next RS485 network, sign off five checks in order. One: a continuous daisy-chain trunk with short drops and zero star branches. Two: exactly two 120-ohm end terminators measuring roughly 60 Ω with power locked out. Three: polarity verified from each datasheet's plus and minus symbols, never the letters. Four: third-wire Signal Common across every node earthed at one point, plus the outer shield earthed at one end only. Five: unique slave IDs and identical framing across every device."
   }
  ]
 }

@@ -129,10 +129,14 @@ class TestCatalogIsDistilled(unittest.TestCase):
                 self.assertTrue(10 <= c["end_s"] - c["start_s"] <= 60)
                 for k in ("title", "transcript", "tags", "source_url", "category"):
                     self.assertTrue(c[k], k)
-                if c["kind"] == "youtube":
-                    self.assertTrue(c["source_url"].startswith(f"https://www.youtube.com/watch?v={c['video_id']}"))
-                else:
-                    self.assertTrue((ROOT / c["video"]).exists(), c["video"])
+                # fallback dahil her klip kaynak videonun bir kesiti; kendi ürettiğimiz video yok
+                self.assertEqual(c["kind"], "youtube")
+                self.assertTrue(c["source_url"].startswith(f"https://www.youtube.com/watch?v={c['video_id']}"))
+
+    def test_wait_loop_is_a_source_video_range(self):
+        w = self.data["wait_loop"]
+        self.assertRegex(w["video_id"], r"^[A-Za-z0-9_-]{11}$")
+        self.assertTrue(0 < w["end_s"] - w["start_s"] <= 30)
 
 
 if __name__ == "__main__":

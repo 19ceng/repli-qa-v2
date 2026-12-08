@@ -37,8 +37,10 @@ tarayıcı (web/router.js)                           Vercel (api/select.js, anah
   içerir; oynatılan her şey `resolve()` ile `catalog.json` kaydından okunur (birim testiyle zorlanır).
 - LLM'e giden istem yalnızca soru + `clip_id/title/tags` listesidir; çıktı JSON şemasında `enum` ile
   katalog kimliklerine kısıtlanır. Python (`src/`) ve JS (`web/`) aynı istemi/şemayı üretir (`tests/parity.mjs`).
-- Bekleme döngüsü ve fallback klibi kendi maskotumuzdur (nöbetçi teknisyen): `tools/make_mascot.py` ile
-  **bir kez, çevrimdışı** üretildi. Soru anında hiçbir metin, ses ya da video üretilmez.
+- **Ekranda oynayan her şey kaynak videoların kesitidir; kendi ürettiğimiz video, ses ya da metin yoktur.**
+  Bekleme döngüsü: ControlPath Lab videosunun 0:00–0:14 aralığı (canlı Modbus logu + osiloskop), sessiz ve
+  tekrar eden (YouTube IFrame API, `catalog.json → wait_loop`). Fallback (`FALLBACK_01`): aynı videonun
+  10:01–10:40 aralığı, "her RS-485 hattında geçerli 5 temel kontrol"; soru eşleşmezse cevap uydurmak yerine bu oynar.
 
 ## Katalog nasıl damıtıldı?
 
@@ -97,15 +99,15 @@ fallback. Bu açık holdout'a göre anahtar kelime eklenerek kapatılmadı.
 ## AI Ajan Beyanı
 
 1. Kodlama ajanı (Claude Code) kaynak videoların aranması, transkriptlerin çekilmesi, aralık seçimi,
-   kod, testler ve maskot üretiminde kullanıldı; eşikler ve TDD sırası ajana kod yazdırılmadan önce SPEC'e yazıldı.
+   kod ve testlerde kullanıldı; eşikler ve TDD sırası ajana kod yazdırılmadan önce SPEC'e yazıldı.
 2. **"Bitti" dediği ama bitmemiş durum:** ajan pre-commit kancasına `node --test tests/` yazıp JS testlerinin
    kancaya eklendiğini söyledi. Elle çalıştırınca Node 22'nin klasör argümanını kabul etmediği
    (`Cannot find module …/tests`), yani testlerin hiç koşmadığı görüldü → `node --test tests/web.test.mjs`.
 3. Ajan `/api/select` cevabına "kolaylık olsun" diye `model` alanı ekledi; bu, SPEC'teki sözleşmeyi
    (yalnız 8 alan) bozuyordu. `tests/web.test.mjs`'deki sözleşme testi ve gözden geçirme ile model adı
    `X-Selector-Model` başlığına taşındı.
-4. Ödev 8'de verilen OpenRouter anahtarının süresinin dolduğu ajan LLM'in "çalışmadığını" söylediğinde
-   `curl https://openrouter.ai/api/v1/key` ile doğrulandı (401 expired); anahtar yalnızca `.env` ve Vercel
-   ortam değişkeninde tutulur, `.vercelignore` `.env`'i yüklemeden hariç tutar.
+4. İlk sürümde ajan bekleme döngüsü ve fallback için Pillow + `say` ile kendi "maskot" videomuzu üretmişti.
+   Ödevin "üretme, seç" kuralına aykırı olduğunu fark edip kaldırttım; ikisi de artık kaynak videonun
+   YouTube kesiti ve bunu `test_every_clip_is_a_short_range_with_source` / `test_wait_loop_is_a_source_video_range` zorluyor.
 5. Holdout sonucu eşiğin altında kalınca ajanın holdout sorularına göre anahtar kelime eklemesine izin
    verilmedi; yalnızca altın setteki kaçak (`kopuyor`) düzeltildi ve bu commit mesajında yazıldı.

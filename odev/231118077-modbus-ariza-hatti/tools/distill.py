@@ -22,24 +22,22 @@ HERE = Path(__file__).resolve().parent.parent
 CACHE = HERE / ".cache" / "transcripts"
 MIN_S, MAX_S = 10, 60
 
-FALLBACK = {
+# Fallback ve bekleme döngüsü de kaynak videolardan alınan kesitlerdir; hiçbir şey üretilmez.
+FALLBACK_SPEC = {
     "clip_id": "FALLBACK_01",
+    "video_id": "9GQtqdugvRM",
+    "start": 602,
+    "end": 640,
     "category": "fallback",
-    "title": "Nöbetçi teknisyen: bu soru için katalogda klip yok",
-    "summary_tr": "Soru Modbus RTU, RS-485 ya da STM32 UART kapsamında değil ya da güvenlik kuralına takıldı. "
-                  "Belirtiyi bu terimlerle yeniden yazın ya da hattan yakaladığınız çerçeveyi yapıştırın.",
-    "tags": ["fallback", "kapsam dışı", "güvenli cevap"],
+    "title": "Eşleşen klip yok: her RS-485 hattında geçerli 5 temel kontrol",
+    "summary_tr": "Soru katalogdaki belirtilerle eşleşmedi ya da güvenlik kuralına takıldı. Cevap uydurmak yerine "
+                  "her RS-485 hattında geçerli 5 temel kontrolü anlatan kesit oynar. Belirtiyi Modbus/RS-485/STM32 "
+                  "terimleriyle yeniden yazın ya da hattan yakaladığınız çerçeveyi yapıştırın.",
+    "tags": ["fallback", "kapsam dışı", "güvenli cevap", "kontrol listesi"],
     "keywords": {},
-    "kind": "local",
-    "video": "clips/FALLBACK_01.mp4",
-    "source_url": "https://github.com/abdulkadirelaldi/repli-qa/blob/odev9/231118077-modbus-ariza-hatti/odev/231118077-modbus-ariza-hatti/clips/FALLBACK_01.mp4",
-    "channel": "Modbus Arıza Hattı (kendi kaydımız, çevrimdışı üretildi)",
-    "start_s": 0,
-    "end_s": 19,
-    "transcript": "Bunu katalogda bulamadım. Ben yalnızca Modbus RTU, RS-485 ve STM32 UART arızalarına bakıyorum. "
-                  "Belirtiyi bu terimlerle anlat ya da hattan yakaladığın çerçeveyi yapıştır; doğru videonun "
-                  "doğru saniyesini açayım.",
 }
+# Boştayken ve karar beklenirken sessiz döngüde oynayan kesit (canlı Modbus logu + osiloskop görüntüsü).
+WAIT_LOOP = {"video_id": "9GQtqdugvRM", "start_s": 0, "end_s": 14}
 
 
 def transcript(video_id: str) -> list[dict]:
@@ -85,11 +83,11 @@ def distill(spec: dict) -> dict:
 
 def main():
     spec = json.loads((HERE / "data" / "distill_spec.json").read_text(encoding="utf-8"))
-    clips = [distill(s) for s in spec["clips"]] + [FALLBACK]
+    clips = [distill(s) for s in spec["clips"]] + [distill(FALLBACK_SPEC)]
     out = {
         "domain": "STM32 + RS-485 Modbus RTU arıza teşhisi",
         "fallback_clip_id": "FALLBACK_01",
-        "wait_video": "clips/WAIT_LOOP.mp4",
+        "wait_loop": WAIT_LOOP,
         "clips": clips,
     }
     (HERE / "catalog.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

@@ -1,6 +1,6 @@
 // Arayüz: soru → bekleme döngüsü → seçilen parça tam aralığında oynar.
 // Aşama 1 tarayıcıda (web/router.js); eşik altındaki sorular /api/select'e (Vercel) gider.
-// Oynatılan her şey router.resolve() ile catalog.json kaydından okunur.
+// Oynatılan her şey router.resolve() ile catalog.json kaydından okunur; bekleme döngüsü dahil hepsi YouTube kesiti.
 import { createRouter, hex2 } from "./router.js";
 
 const $ = (id) => document.getElementById(id);
@@ -16,8 +16,32 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
-function show(id) {
-  for (const s of ["idle", "waiting", "result"]) $(s).classList.toggle("hidden", s !== id);
+// Bekleme döngüsü: kaynak videonun kısa bir kesiti, sessiz ve tekrar eden (YouTube IFrame API).
+const W = catalog.wait_loop;
+let loopPlayer = null;
+window.onYouTubeIframeAPIReady = () => {
+  loopPlayer = new YT.Player("loopPlayer", {
+    videoId: W.video_id, host: "https://www.youtube-nocookie.com",
+    playerVars: { autoplay: 1, mute: 1, controls: 0, start: W.start_s, end: W.end_s, playsinline: 1, rel: 0, disablekb: 1, modestbranding: 1, cc_load_policy: 0, iv_load_policy: 3 },
+    events: {
+      onReady: (e) => { e.target.mute(); e.target.unloadModule?.("captions"); e.target.playVideo(); },
+      onStateChange: (e) => { if (e.data === YT.PlayerState.ENDED) e.target.seekTo(W.start_s, true); },
+    },
+  });
+};
+const api = document.createElement("script");
+api.src = "https://www.youtube.com/iframe_api";
+document.head.append(api);
+
+function show(mode) {  // "idle" | "waiting" | "result"
+  $("loop").classList.toggle("hidden", mode === "result");
+  $("result").classList.toggle("hidden", mode !== "result");
+  $("idleMsg").classList.toggle("hidden", mode !== "idle");
+  $("waitMsg").classList.toggle("hidden", mode !== "waiting");
+  try {
+    if (mode === "result") loopPlayer?.pauseVideo();
+    else { loopPlayer?.seekTo(W.start_s, true); loopPlayer?.playVideo(); }
+  } catch { /* oynatıcı henüz hazır değil */ }
 }
 
 async function askServer(query) {
@@ -50,14 +74,9 @@ async function decide(query) {
 }
 
 function renderPlayer(clip) {
-  const box = $("player");
-  if (clip.kind === "youtube") {
-    const src = `https://www.youtube-nocookie.com/embed/${clip.video_id}?start=${clip.start_s}&end=${clip.end_s}`
-      + "&autoplay=1&rel=0&modestbranding=1&playsinline=1";
-    box.innerHTML = `<iframe src="${src}" title="${esc(clip.title)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
-  } else {
-    box.innerHTML = `<video src="${esc(clip.video)}#t=${clip.start_s},${clip.end_s}" controls autoplay playsinline></video>`;
-  }
+  const src = `https://www.youtube-nocookie.com/embed/${clip.video_id}?start=${clip.start_s}&end=${clip.end_s}`
+    + "&autoplay=1&rel=0&modestbranding=1&playsinline=1";
+  $("player").innerHTML = `<iframe src="${src}" title="${esc(clip.title)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
 }
 
 function renderFrame(found) {
@@ -74,10 +93,8 @@ function render({ out, frame, e2e, model }) {
   const clip = router.resolve(out);
   renderPlayer(clip);
   $("clipTitle").textContent = clip.title;
-  $("clipSrc").innerHTML = clip.kind === "youtube"
-    ? `Kaynak: <a href="${esc(clip.source_url)}" target="_blank" rel="noopener">${esc(clip.video_title)}</a> · ${esc(clip.channel)} · `
-      + `<span class="range">${mmss(clip.start_s)}–${mmss(clip.end_s)} (${clip.end_s - clip.start_s} sn)</span>`
-    : `Kaynak: <a href="${esc(clip.source_url)}" target="_blank" rel="noopener">${esc(clip.channel)}</a> · ${clip.end_s - clip.start_s} sn`;
+  $("clipSrc").innerHTML = `Kaynak: <a href="${esc(clip.source_url)}" target="_blank" rel="noopener">${esc(clip.video_title)}</a> · ${esc(clip.channel)} · `
+    + `<span class="range">${mmss(clip.start_s)}–${mmss(clip.end_s)} (${clip.end_s - clip.start_s} sn)</span>`;
   const badges = [
     `<span class="badge layer-${out.layer}">katman: ${LAYER_TR[out.layer] || out.layer}</span>`,
     `<span class="badge">karar: ${out.latency_ms} ms</span>`,
@@ -95,15 +112,11 @@ function render({ out, frame, e2e, model }) {
 
 async function ask(query) {
   $("askBtn").disabled = true;
-  show("waiting");
-  const wait = $("waitVideo");
-  wait.currentTime = 0;
-  wait.play().catch(() => {});
   $("player").innerHTML = "";
+  show("waiting");
   const t0 = performance.now();
   const decision = await decide(query);
   await sleep(Math.max(0, MIN_WAIT_MS - (performance.now() - t0)));
-  wait.pause();
   render(decision);
   $("askBtn").disabled = false;
 }
@@ -120,6 +133,5 @@ for (const b of $("chips").querySelectorAll("button")) {
 }
 
 $("catalogList").innerHTML = catalog.clips.map((c) => `<li><b>${esc(c.title)}</b><br><small>${esc(c.clip_id)} · `
-  + (c.kind === "youtube"
-    ? `<a href="${esc(c.source_url)}" target="_blank" rel="noopener">${esc(c.channel)}</a> · ${mmss(c.start_s)}–${mmss(c.end_s)}`
-    : `kendi kaydımız · ${c.end_s - c.start_s} sn`) + "</small></li>").join("");
+  + `<a href="${esc(c.source_url)}" target="_blank" rel="noopener">${esc(c.channel)}</a> · ${mmss(c.start_s)}–${mmss(c.end_s)}</small></li>`).join("");
+show("idle");

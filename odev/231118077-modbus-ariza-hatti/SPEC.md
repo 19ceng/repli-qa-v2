@@ -30,8 +30,8 @@ Her klibin orijinal linki (`source_url`, `?t=` ile), `start_s`/`end_s` ve o aral
 (`transcript`) `catalog.json`'dadır. Videolar indirilmez/yeniden yüklenmez; YouTube gömme oynatıcısı
 `start`/`end` parametreleriyle kullanılır.
 
-Kendi ürettiğimiz tek içerik **maskot** (nöbetçi teknisyen) klipleridir: bekleme döngüsü ve güvenli
-fallback klibi. Bunlar çevrimdışı, bir kez üretilip yüklenmiştir; soru anında hiçbir şey üretilmez.
+Bekleme döngüsü ve güvenli fallback klibi de kaynak videoların kesitidir (ControlPath Lab, 0:00–0:14 sessiz
+döngü ve 10:01–10:40 "5 temel kontrol"). Kendi ürettiğimiz video, ses ya da metin yoktur.
 
 ## 3. JSON çıktı sözleşmesi
 Karar motoru **yalnızca** şu nesneyi döner (başka alan yok; özellikle serbest metin "cevap" alanı yok):

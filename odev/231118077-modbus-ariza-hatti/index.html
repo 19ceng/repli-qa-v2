@@ -15,19 +15,16 @@
       <span class="pill">decision, not generate</span>
     </header>
     <p class="sub">
-      Sahadaki belirtiyi yaz ya da hattan yakaladığın çerçeveyi yapıştır. Nöbetçi teknisyen hiçbir şey
+      Sahadaki belirtiyi yaz ya da hattan yakaladığın çerçeveyi yapıştır. Sistem hiçbir cevap
       <b>üretmez</b>: <span id="clipCount">33</span> gerçek uzman videosundan damıtılmış katalogdan
       doğru videonun <b>tam o 10–60 saniyesini</b> açar.
     </p>
 
     <section class="stage" id="stage" aria-live="polite">
-      <div class="screen idle" id="idle">
-        <video src="clips/WAIT_LOOP.mp4" muted loop playsinline autoplay></video>
-        <p>Sor; nöbetçi teknisyen hattı dinleyip doğru klibi bulsun.</p>
-      </div>
-      <div class="screen waiting hidden" id="waiting">
-        <video id="waitVideo" src="clips/WAIT_LOOP.mp4" muted loop playsinline></video>
-        <p class="wait-msg" id="waitMsg">hat dinleniyor…</p>
+      <div class="screen loop" id="loop">
+        <div class="player"><div id="loopPlayer"></div></div>
+        <p class="idle-msg" id="idleMsg">Sor; hattı dinleyip doğru videonun doğru saniyesini açayım.</p>
+        <p class="wait-msg hidden" id="waitMsg">hat dinleniyor… katalogdan klip seçiliyor</p>
       </div>
       <article class="screen clip hidden" id="result">
         <div class="player" id="player"></div>
