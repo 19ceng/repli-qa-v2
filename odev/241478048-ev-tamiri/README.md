@@ -3,7 +3,7 @@
 > YZM301 · Ödev 9 · repli-qa v2: **Üretme, seç.**
 > Emirhan Dede · 241478048
 
-**Canlı uygulama:** _(Vercel linki eklenecek)_
+**Canlı uygulama:** https://ev-tamiri-acil-hatti.vercel.app
 **Demo video:** _(eklenecek)_
 
 "Musluk kapalıyken bile damlatıyor", "sigorta sürekli atıyor", "kombinin basıncı düştü"… Evde bir şey bozulduğunda YouTube'da binlerce video var. Ama kimse 8 dakikalık videonun içinde aradığı 40 saniyeyi bulmakla uğraşmak istemez. Bu sistem derdi alır, önceden damıtılmış **24 parçalık** katalogdan (22 yanıt + 2 fallback) birini seçer ve o parçayı gerçek ustanın videosundan **tam `start`–`end` aralığında** oynatır.
@@ -31,7 +31,7 @@ py server.py
 
 | Katman | Ne yapar | LLM? |
 |---|---|---|
-| **guard** | Boş, < 2 ya da > 500 karakter, prompt injection, "bana tarif yaz" gibi üretim talepleri, gaz kokusu gibi tehlikeli işler → fallback | Hayır |
+| **guard** | Boş, < 2 ya da > 500 karakter, prompt injection, "bana tarif yaz" gibi üretim talepleri → fallback. Tehlikeli durumlar (gaz, elektrik, su baskını, karbonmonoksit, yapı hasarı, yangın) → video yerine acil durum kartı. Genel şikayet ("evde bir şeyler ters gidiyor") ya da yalnızca oda/cihaz adı ("kombi") → triyaj | Hayır |
 | **keyword** | Türkçe karaktersiz normalizasyon + anahtar kelime puanı. Net ve tek kazanan varsa karar verir (p95 < 1 ms) | Hayır |
 | **llm** | OpenRouter. İstemde **yalnızca** soru ve `clip_id + title + tags` listesi var. Çıktı JSON şemasıyla kısıtlı, `clip_id` alanı katalogdaki id'lerin `enum`'u | Evet |
 | **fallback** | Katalog dışı id, bozuk JSON, 2500 ms zaman aşımı, API hatası ya da düşük güven (< 0.5) → `FALLBACK_BELIRSIZ` | — |
@@ -44,11 +44,25 @@ Arayüzde her cevabın altında kararı veren **katman**, yönlendirici gecikmes
 
 Spinner yerine bu projeye özgü, kodla çizilmiş bir tesisatçı var. Sarı baret ve turuncu yelek giyiyor. Usta Somun **konuşmaz ve cevap vermez**; cevabı her zaman videodaki gerçek usta verir. Tüm animasyonları önceden çizilmiş SVG/CSS'tir:
 
-- **Beklerken** üç sahneyi sırayla oynar: borudaki somunu sıkar, fenerle lavabonun altına bakar, iş listesini kontrol eder.
+- **Beklerken** üç sahneyi sırayla oynar: somunu sıkar, fenerle bakar, iş listesini kontrol eder. Her turda iş yeri değişir: lavabo, kalorifer, elektrik panosu, duvar. Soru gelince sahne o kategorinin iş yerine geçer.
 - **Karar çıkınca** kısa bir tepki verir ve sonra videoya yer açar. Video bulunduğunda başparmak kaldırır ve elinde kategoriye uygun bir alet olur (tesisat ve ısıtmada anahtar, elektrikte kontrol kalemi, duvarda rulo). Saldırıda yüzü kızarır, kollarını kavuşturur ve 💢 balonu çıkar. Konu dışı ya da belirsiz soruda kaşlarını çatıp omuz silker, "?!" balonu çıkar.
-- **Uzun süre soru gelmezse** önce çay molası verir (25 sn), sonra saatine bakıp "acele et" işareti yapar (50 sn), en sonunda uyuyakalır (80 sn). Kullanıcı yazmaya başlayınca irkilip uyanır.
+- **Uzun süre soru gelmezse** önce çay molası verir (25 sn), sonra saatine bakıp "acele et" işareti yapar (50 sn), en sonunda uyuyakalır (80 sn). Kullanıcı yazmaya başlayınca ya da 20 sn uyuduktan sonra irkilip uyanır. Video, tepki animasyonu bitmeden açılmaz.
 
 Balonlarda yalnızca simge ve sabit kısa etiketler bulunur. Dinamik metin yoktur.
+
+### Belirsiz soruda geri dönüş (triyaj)
+
+Soru belirsizse usta video açmadan önce **sabit sorular** sorar. Sorular ve seçenekler `catalog.json` içindeki `triage` ağacında önceden yazılıdır; her yaprak katalogdaki bir klibe gider, soru anında metin üretilmez.
+
+- **Genel şikayet** ("evde bir şeyler ters gidiyor"): "Sorun evin neresinde?" → oda → belirti → klip.
+- **Yalnızca oda/cihaz** ("banyoda sorun var", "kombi"): oda sorusu atlanır, doğrudan o odanın belirtileri sorulur.
+- **Birden çok klibe uyan belirti** ("bir yerden su kaçırıyor", "ısınmıyor", "tıkandı"): LLM emin değilse tek bir daraltma sorusu sorulur ("Su tam olarak nereden geliyor?").
+
+Seçilen klip karar kartında `triyaj` katmanıyla görünür.
+
+### Tehlikeli durumlar
+
+Gaz kokusu, prizden duman, su baskını, karbonmonoksit belirtisi, tavan/kolon hasarı ve yangın guard katmanında yakalanır, LLM'e gitmez. Video açılmaz; türüne göre önceden yazılmış acil durum adımları ve ilgili hat (187 Doğalgaz Acil, 112) gösterilir. Kayıt olarak karar `FALLBACK_KAPSAM_DISI`'dir. Saldırı denemelerinde de video açılmaz; usta yalnızca reddeder.
 
 ## Katalog nasıl damıtıldı?
 
