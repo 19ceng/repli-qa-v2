@@ -1,0 +1,6 @@
+.env
+__pycache__/
+.pytest_cache/
+.vercel/
+tools/.cache/
+demo/raw/
