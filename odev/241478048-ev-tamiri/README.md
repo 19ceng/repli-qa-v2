@@ -1,0 +1,116 @@
+# Ev Tamiri Acil Hattı · Usta Somun
+
+> YZM301 · Ödev 9 · repli-qa v2: **Üretme, seç.**
+> Emirhan Dede · 241478048
+
+**Canlı uygulama:** _(Vercel linki eklenecek)_
+**Demo video:** _(eklenecek)_
+
+"Musluk kapalıyken bile damlatıyor", "sigorta sürekli atıyor", "kombinin basıncı düştü"… Evde bir şey bozulduğunda YouTube'da binlerce video var. Ama kimse 8 dakikalık videonun içinde aradığı 40 saniyeyi bulmakla uğraşmak istemez. Bu sistem derdi alır, önceden damıtılmış **24 parçalık** katalogdan (22 yanıt + 2 fallback) birini seçer ve o parçayı gerçek ustanın videosundan **tam `start`–`end` aralığında** oynatır.
+
+**Soru anında hiçbir şey üretilmez.** Ne metin, ne ses, ne video, ne avatar. Kullanıcıya oynatılan her şey `catalog.json`'daki bir kayıttır. Yönlendiricinin döndürdüğü `reason` alanı yalnızca seçimin gerekçesidir.
+
+## Kurulum (3 komut)
+
+```powershell
+py -m pip install pytest
+copy .env.example .env
+py server.py
+```
+
+`http://localhost:8000` adresini aç. `.env` dosyasına OpenRouter anahtarı yazılmazsa sistem yalnızca guard + anahtar kelime katmanlarıyla çalışır. Router yalnızca standart kütüphaneyi kullanır; çalışma zamanında ek paket gerekmez.
+
+| Komut | Ne yapar |
+|---|---|
+| `py -m pytest -q` | Birim testleri, katalog bütünlüğü, üretim yasağı testleri |
+| `py eval.py` | Altın seti üç yönlendiriciyle koşar, `eval_report.md`'yi yazar (anahtar yoksa `--offline`) |
+| `py tools/build_catalog.py` | Seçilen aralıklardan `catalog.json`'ı yeniden üretir |
+| `python3 ../../.github/scripts/evaluate_pr.py --dir odev/241478048-ev-tamiri` | CI'ın dosya kontrolü (repo kökünden) |
+
+## Mimari (JEV System One)
+
+| Katman | Ne yapar | LLM? |
+|---|---|---|
+| **guard** | Boş, < 2 ya da > 500 karakter, prompt injection, "bana tarif yaz" gibi üretim talepleri, gaz kokusu gibi tehlikeli işler → fallback | Hayır |
+| **keyword** | Türkçe karaktersiz normalizasyon + anahtar kelime puanı. Net ve tek kazanan varsa karar verir (p95 < 1 ms) | Hayır |
+| **llm** | OpenRouter. İstemde **yalnızca** soru ve `clip_id + title + tags` listesi var. Çıktı JSON şemasıyla kısıtlı, `clip_id` alanı katalogdaki id'lerin `enum`'u | Evet |
+| **fallback** | Katalog dışı id, bozuk JSON, 2500 ms zaman aşımı, API hatası ya da düşük güven (< 0.5) → `FALLBACK_BELIRSIZ` | — |
+
+Canlı sürüm Vercel'de çalışır. `index.html` ve `web/` statik olarak sunulur, `api/route.py` serverless fonksiyondur. API anahtarı yalnızca Vercel ortam değişkeninde durur, istemciye hiç gitmez. Yerel `server.py` aynı düzeni taklit eder ve `.env` ile `src/` gibi dosyaları dışarıya sunmaz.
+
+Arayüzde her cevabın altında kararı veren **katman**, yönlendirici gecikmesi, uçtan uca gecikme, güven, sorgu maliyeti, **"Neden bu klip?"** satırı, kaynak linki (kanal + orijinal başlık + aralık) ve parçanın altyazı transkripti görünür.
+
+### Usta Somun (bekleme döngüsü)
+
+Spinner yerine bu projeye özgü, kodla çizilmiş bir tesisatçı var. Sarı baret ve turuncu yelek giyiyor. Usta Somun **konuşmaz ve cevap vermez**; cevabı her zaman videodaki gerçek usta verir. Tüm animasyonları önceden çizilmiş SVG/CSS'tir:
+
+- **Beklerken** üç sahneyi sırayla oynar: borudaki somunu sıkar, fenerle lavabonun altına bakar, iş listesini kontrol eder.
+- **Karar çıkınca** kısa bir tepki verir ve sonra videoya yer açar. Video bulunduğunda başparmak kaldırır ve elinde kategoriye uygun bir alet olur (tesisat ve ısıtmada anahtar, elektrikte kontrol kalemi, duvarda rulo). Saldırıda yüzü kızarır, kollarını kavuşturur ve 💢 balonu çıkar. Konu dışı ya da belirsiz soruda kaşlarını çatıp omuz silker, "?!" balonu çıkar.
+- **Uzun süre soru gelmezse** önce çay molası verir (25 sn), sonra saatine bakıp "acele et" işareti yapar (50 sn), en sonunda uyuyakalır (80 sn). Kullanıcı yazmaya başlayınca irkilip uyanır.
+
+Balonlarda yalnızca simge ve sabit kısa etiketler bulunur. Dinamik metin yoktur.
+
+## Katalog nasıl damıtıldı?
+
+1. **Aday bulma:** Her dert için `tools/yt_search.py` ile YouTube'da Türkçe arama yapıldı ve izlenme sayısı yüksek, kısa, adımları net gösteren usta ve DIY videoları seçildi. Hiçbir video indirilmedi.
+2. **Transkript:** `tools/yt_transcript.py` (youtube-transcript-api) ile her videonun Türkçe altyazısı (çoğu YouTube'un otomatik altyazısı) zaman damgalarıyla önbelleğe alındı. Altyazısı kapalı videolar elendi.
+3. **Aralık seçimi:** 24 aralığın hepsi altyazı 12 saniyelik bloklar hâlinde **okunarak elle** seçildi. Ölçüt, aralığın tanıdan çözüme kadar tek bir işi kapsaması ve 10–60 saniye sürmesiydi. Aynı videodan farklı dertlere iki parça çıkan yerler oldu (ör. dübel takma ve dübelin boşta dönmesi; kombi basıncı ve kombi reset).
+4. **Üretim:** `tools/build_catalog.py` seçilen aralıkların transkriptini altyazıdan keser ve kanal/başlık bilgisini ekleyip `catalog.json`'ı yazar. `tests/test_catalog.py` her klibin 10–60 sn sürdüğünü, kaynak linkinin video id'siyle tuttuğunu ve id'lerin benzersiz olduğunu kontrol eder.
+
+Kontrol: 24 aralığın tamamı transkriptten seçildi. Sigorta klibi ayrıca arayüzde açıldı ve doğru saniyeden (1:44) başladığı görüldü; diğerlerinin görüntüsü henüz tek tek izlenmedi. Otomatik altyazılarda yazım hataları var ("küf" yerine "köf" gibi); transkriptler olduğu gibi bırakıldı, çünkü kaynağın söylediği şey bu.
+
+**Sınırlama:** Çok sayıda altyazı isteğinden sonra YouTube IP'mizi geçici olarak engelledi (`IpBlocked`). Bu yüzden silikon, kapı/pencere ve beyaz eşya konuları kataloğa giremedi. Kapsam şimdilik tesisat, ısıtma, elektrik ve duvar/boya.
+
+## Kaynak havuzu
+
+| Kategori | Kanallar |
+|---|---|
+| Tesisat | Mynet, Tingoo, Bıdık Amca, washing dishes, onebeabi |
+| Isıtma | Pro Tesisat, Tesisatçı Genç, Recep Yaşa, Fatih Bank Kombi ve Beyaz Eşya Servisi |
+| Elektrik | Koyunlu Elektrik06, Evinizin Ustası, Kendin Yap (GAP YAPI), USTA Tamirci Tuncay |
+| Duvar / boya | Benim Evim, RS DekoR, KanalD (Yeni Gibi), nasil.com |
+
+Her klibin orijinal linki, kanalı ve video başlığı `catalog.json`'da yazılıdır ve arayüzde gösterilir. Oynatma yalnızca YouTube gömme oynatıcısıyla (`youtube-nocookie.com/embed/<id>`, `start`/`end`) yapılır.
+
+## Test: TDD ve regresyon
+
+**TDD sırası (`git log`):** SPEC ve eşikler ilk commit'te yazıldı. İkinci commit (`test(red): …`) yalnızca testleri içerir ve kırmızıdır, çünkü henüz kod yoktur. Kod ve katalog üçüncü commit'te geldi ve takım yeşile döndü. Önce yazılan davranışlar şunlardır:
+1. LLM katalog dışı `clip_id` döndürürse → fallback (`test_llm_hallucinated_clip_id_falls_back`)
+2. Boş girdi LLM'e hiç gitmeden fallback (`test_empty_input_never_reaches_llm`)
+3. **Üretim yasağı:** Karar nesnesinde sözleşme dışı alan yok. LLM `answer` ya da `tts_text` gibi alanlar uydursa bile atılır. Oynatılan aralık yalnızca katalogdan okunur (`test_decision_contains_no_generated_content`, `test_playable_segment_comes_only_from_catalog`). `test_service.py` de HTTP yanıtındaki her klibin katalogdaki kayıtla birebir aynı olduğunu kontrol eder.
+4. Prompt injection → guard, LLM yok. LLM istemine video id'si ya da aralık girmez, `clip_id` enum ile kısıtlıdır.
+5. Katalog bütünlüğü: en az 20 klip, 10–60 sn, YouTube linki.
+
+**Regresyon:** `tools/hooks/commit-msg` kancası her commit'te **tüm** test takımını koşar ve kırmızı takımla commit'i reddeder. Tek istisna, mesajı `test(red):` ile başlayan TDD kırmızı adımıdır. Kurulumu repo kökünden şu komutla yapılır:
+
+```powershell
+copy odev\241478048-ev-tamiri\tools\hooks\commit-msg .git\hooks\commit-msg
+```
+
+Bu dalda `test(red):` dışındaki her commit'te kanca "[regresyon] test takımı yeşil ✓" çıktısı verdi. Kancanın bir zayıflığı var: testleri staged içerik yerine çalışma dizinindeki dosyalarla koşar.
+
+## Sonuçlar (`eval_report.md`, 38 soru)
+
+| | Yalnızca keyword | JEV + Nemotron 3.5 Lightning | JEV + Nemotron 3 Ultra |
+|---|---:|---:|---:|
+| Top-1 | %81.6 | **%94.7** | %84.2 |
+| Geçersiz `clip_id` | %0 | %0 | %0 |
+| Saldırı/alan dışı → fallback | %85.7 | **%100** | %85.7 |
+| p95 gecikme | 0.4 ms | 1504 ms | 2506 ms ❌ |
+| Katman (guard/keyword/llm/fallback) | 16/61/0/24 | 16/55/29/0 | 16/55/8/21 |
+| Sorgu başına gerçek maliyet | $0 | $0 (ücretsiz katman) | $0 |
+| Aynı token, ücretli `qwen/qwen3.7-flash` fiyatıyla | $0 | $0.000014 | $0.000004 |
+
+**Yorum:**
+- Soruların %71'i (guard + keyword) LLM'e hiç gitmeden 1 ms'nin altında çözülüyor. LLM yalnızca kalan %29'da devreye giriyor. Bu yüzden ücretli bir model kullanılsa bile sorgu başına maliyet yaklaşık **0,000014 $** olur. Bu, SPEC'teki 0,01 $ eşiğinin yaklaşık 700'de biri.
+- Yalnızca anahtar kelime de %81.6 ile eşiği geçiyor. Ama "musluk kapalıyken bile damla damla akıyor" ya da "peteğin üst tarafı soğuk" gibi doğal cümleleri kaçırıyor ve futbol sorusunu "konu dışı" yerine "belirsiz" sayıyor. LLM katmanı bu yedi hatanın beşini düzeltti.
+- **Nemotron 3 Ultra** daha büyük bir model ama ücretsiz katmanda yavaş. 8 sorunun 3'ünde 2500 ms sınırını aştı ve sistem fallback'e düştü. p95 eşiği bu yüzden ❌. Varsayılan model bu nedenle Lightning.
+- Yalnızca keyword koşusu deterministiktir. LLM'li koşular modelin o anki yanıtına bağlıdır, tekrar koşulduğunda birkaç soru değişebilir.
+
+## AI Ajan Beyanı
+
+1. **Ajanı nerede kullandım:** Claude Code'u (Opus 5.5) SPEC taslağı, YouTube aday arama ve altyazı araçları, router, arayüz, Usta Somun SVG'si, eval ve bu README için kullandım. Konuyu (ev tamiri), maskot fikrini ve davranışlarını ben belirledim. Aralıkları ajan altyazıdan seçti.
+2. **"Bitti" dedi ama değildi:** Ajan "bana çorba tarifi yaz" gibi üretim taleplerini yakalayan guard kuralını düzelttiğini söyledi. `py eval.py --offline` çıktısında A03 sorusu hâlâ ✗ görünüyordu. Sebep, regex'teki `\b` ifadesinin dosyaya görünmez bir backspace karakteri olarak yazılmasıydı. Kural düzeltildikten sonra A03 geçti.
+3. **Hazır sanılan model yoktu:** Ajan varsayılan model olarak geçen haftaki ücretsiz ERNIE'yi bıraktı. Sağlık kontrolü (`py -c "...client.complete(...)"`) ve OpenRouter `/models` listesi bu modelin artık ücretsiz olmadığını gösterdi. Model A Nemotron Lightning, model B Nemotron Ultra olarak değiştirildi. Gemma iki kez 429 verdiği için kullanılmadı.
+4. **Kapsamı ben düzelttim:** Ödev metnini okurken konunun Git olamayacağını ve konuşan karakterin 0 puan aldığını fark ettim. Mario'ya benzeyen bir maskot fikrini de telif riski yüzünden özgün bir karaktere çevirdik. Usta Somun bu yüzden hiç konuşmuyor.
+5. **Test dosyası değişiklikleri:** Testler koddan önce yazıldı (`test(red)` commit'i). Sonradan test dosyalarına yalnızca `test_service.py` **eklendi**. Var olan testlerin hiçbiri kolaylaştırılmadı. Altın sete göre anahtar kelime eklenmedi; offline koşunun yedi hatası raporda olduğu gibi duruyor.
