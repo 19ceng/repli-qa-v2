@@ -9,7 +9,8 @@ const root = new URL('../', import.meta.url);
 const PLACEHOLDER = /^your_|^$/;
 
 export function llmFromEnv(env, { onUsage } = {}) {
-  const apiKey = (env.OPENROUTER_API_KEY ?? '').trim();
+  // LLM_API_KEY is the generic name (Ollama Cloud etc.); OPENROUTER_API_KEY stays for OpenRouter setups.
+  const apiKey = (env.LLM_API_KEY || env.OPENROUTER_API_KEY || '').trim();
   const baseUrl = (env.LLM_BASE_URL ?? '').trim();
   const hasKey = !PLACEHOLDER.test(apiKey);
   if (!hasKey && !baseUrl) return undefined; // no model configured: keyword layer + fallback only
@@ -18,6 +19,7 @@ export function llmFromEnv(env, { onUsage } = {}) {
     baseUrl: baseUrl || 'https://openrouter.ai/api/v1',
     model: env.LLM_MODEL || 'qwen/qwen3.7-flash',
     timeoutMs: Number(env.ROUTER_TIMEOUT_MS) || 2200,
+    responseFormat: env.LLM_RESPONSE_FORMAT === 'json_object' ? 'json_object' : 'json_schema',
     onUsage,
   });
 }

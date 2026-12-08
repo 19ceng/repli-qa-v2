@@ -2,10 +2,15 @@
 // The model only ever sees the question and clip_id + title + tags; it can only pick an id.
 
 const SYSTEM = [
-  'Sen bir klip seçicisin. Elektrikle ilgili "... yaparsam ne olur?" sorusuna en uygun klibi listeden seç.',
+  'Sen bir klip seçicisin. Elektrikle ilgili "bunu yaparsam ne olur" türü bir soruya en uygun klibi listeden seç.',
   'Yalnız listedeki clip_id değerlerinden birini döndür. Hiçbir klip uymuyorsa yedek klibi seç.',
   'Kendi cevabını yazma; reason alanına en fazla bir kısa cümleyle neden bu klibi seçtiğini yaz.',
 ].join('\n');
+
+// JSON mode (no schema) for providers without structured outputs, e.g. Ollama Cloud.
+// Names the fields only; no sample values the model could copy.
+const JSON_MODE_RULE =
+  'Yanıtı yalnız bir JSON nesnesi olarak ver. Nesnede iki alan olsun: clip_id (listedeki kimliklerden biri) ve reason (kısa gerekçe).';
 
 /** Catalog lines the model may see: id, title and tags only. */
 export function catalogLines(catalog) {
@@ -17,17 +22,18 @@ export function catalogLines(catalog) {
     .join('\n');
 }
 
-export function buildRequest(query, catalog, model) {
+export function buildRequest(query, catalog, model, { responseFormat = 'json_schema' } = {}) {
   const ids = catalog.clips.map((c) => c.clip_id);
+  const jsonMode = responseFormat === 'json_object';
   return {
     model,
     temperature: 0,
     max_tokens: 120,
     messages: [
-      { role: 'system', content: SYSTEM },
+      { role: 'system', content: jsonMode ? `${SYSTEM}\n${JSON_MODE_RULE}` : SYSTEM },
       { role: 'user', content: `Klipler:\n${catalogLines(catalog)}\n\nSoru: ${query}` },
     ],
-    response_format: {
+    response_format: jsonMode ? { type: 'json_object' } : {
       type: 'json_schema',
       json_schema: {
         name: 'clip_choice',
@@ -50,7 +56,7 @@ export function buildRequest(query, catalog, model) {
  * @returns {(input: { query: string, catalog: object }) => Promise<string>}
  * Throws on timeout, HTTP error or an empty reply; the router turns that into the fallback clip.
  */
-export function createLlm({ apiKey, model, baseUrl, timeoutMs = 2200, fetch = globalThis.fetch, onUsage }) {
+export function createLlm({ apiKey, model, baseUrl, timeoutMs = 2200, responseFormat, fetch = globalThis.fetch, onUsage }) {
   const url = `${baseUrl.replace(/\/+$/, '')}/chat/completions`;
   return async ({ query, catalog }) => {
     const headers = { 'content-type': 'application/json' };
@@ -58,7 +64,7 @@ export function createLlm({ apiKey, model, baseUrl, timeoutMs = 2200, fetch = gl
     const res = await fetch(url, {
       method: 'POST',
       headers,
-      body: JSON.stringify(buildRequest(query, catalog, model)),
+      body: JSON.stringify(buildRequest(query, catalog, model, { responseFormat })),
       signal: AbortSignal.timeout(timeoutMs),
     });
     if (!res.ok) throw new Error(`model HTTP ${res.status}`);
