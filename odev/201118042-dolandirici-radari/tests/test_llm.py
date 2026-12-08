@@ -65,3 +65,47 @@ class ResponseTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RetryTests(unittest.TestCase):
+    """Ücretsiz katmanda Gemini sık sık 503 (yoğun talep) dönüyor: süre kalmışsa bir kez yeniden denenir."""
+
+    def _http_error(self, code):
+        import io
+        import urllib.error
+        return urllib.error.HTTPError("u", code, "busy", {}, io.BytesIO(b"{}"))
+
+    @unittest.expectedFailure  # TDD kırmızı: yeniden deneme ve yeni model henüz yok
+    def test_retries_once_on_503_then_succeeds(self):
+        calls = []
+
+        def post(url, body, headers, timeout):
+            calls.append(timeout)
+            if len(calls) == 1:
+                raise self._http_error(503)
+            return fake_payload()
+
+        llm = make_gemini(api_key="k", model="gemini-3.5-flash-lite", timeout=7, post=post)
+        self.assertEqual(llm("x", llm_choices(CATALOG))["clip_id"], "BANKA_2YE_BAS")
+        self.assertEqual(len(calls), 2)
+        self.assertLess(calls[1], 7)  # ikinci deneme kalan süreyle sınırlı
+
+    @unittest.expectedFailure  # TDD kırmızı: yeniden deneme ve yeni model henüz yok
+    def test_does_not_retry_on_404_or_twice(self):
+        for code, expected_calls in [(404, 1), (503, 2)]:
+            calls = []
+
+            def post(url, body, headers, timeout, code=code):
+                calls.append(1)
+                raise self._http_error(code)
+
+            llm = make_gemini(api_key="k", timeout=7, post=post)
+            with self.assertRaises(Exception):
+                llm("x", llm_choices(CATALOG))
+            self.assertEqual(len(calls), expected_calls, code)
+
+    @unittest.expectedFailure  # TDD kırmızı: yeniden deneme ve yeni model henüz yok
+    def test_default_model_and_price(self):
+        from src.llm import DEFAULT_MODEL, PRICE_PER_M
+        self.assertEqual(DEFAULT_MODEL, "gemini-3.5-flash-lite")
+        self.assertEqual(PRICE_PER_M[DEFAULT_MODEL], (0.30, 2.50))
