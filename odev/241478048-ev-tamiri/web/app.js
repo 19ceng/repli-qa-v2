@@ -71,19 +71,21 @@ async function ask(text) {
   show(q, res.decision, res.clip, res.alternatives || [], rtt);
   scene.classList.remove("busy");
   if (res.triage) { startTriage(res.triage, res.clip); return; }  // belirsiz: önce geri dönüş
-  if (res.decision.layer === "guard" && /^Tehlikeli/.test(res.decision.reason)) { showDanger(q); return; }
+  const dk = res.decision.layer === "guard" && /^Tehlikeli durum \((\w+)\)/.exec(res.decision.reason);
+  if (dk) { showDanger(dk[1]); return; }
   await react(res.decision, res.clip);
   play(res.clip);
 }
 
 // --- Tehlike (gaz/yanık/çarpılma): video açılmaz, önceden yazılmış acil durum adımları gösterilir
-function showDanger(q) {
-  const gas = /gaz|tup|tüp|koku/i.test(q);
-  $("danger-gas").hidden = !gas;
-  $("danger-elec").hidden = gas;
+const DANGER_SUB = { gaz: "Gaz kokusu acil durumdur.", elektrik: "Yanık, duman, çarpılma acil durumdur.",
+  su: "Önce suyu ve elektriği kes.", co: "Karbonmonoksit kokusuzdur ve öldürür.", yapi: "Taşıyıcı hasar uzman işidir.",
+  yangin: "Önce kendini kurtar." };
+function showDanger(kind) {
+  for (const ul of document.querySelectorAll(".danger-list")) ul.hidden = ul.dataset.kind !== kind;
   setState("offtopic");
   $("scene-title").textContent = "Dur, kendin uğraşma!";
-  $("scene-sub").textContent = gas ? "Gaz kokusu acil durumdur." : "Yanık, duman, çarpılma acil durumdur.";
+  $("scene-sub").textContent = DANGER_SUB[kind] || "Bu acil bir durum.";
   $("danger").hidden = false;
   $("danger-ok").onclick = () => backToUsta();
 }

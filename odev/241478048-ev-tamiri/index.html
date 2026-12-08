@@ -204,15 +204,35 @@
         </svg>
         <div id="danger" class="danger" hidden>
           <b>⚠ Bu iş videoyla yapılmaz</b>
-          <ul id="danger-gas">
+          <ul class="danger-list" data-kind="gaz">
             <li>Gaz vanasını kapat, pencereleri aç.</li>
             <li>Işık düğmesine, prize, çakmağa dokunma; zil çalma.</li>
             <li>Binadan çık, dışarıdan <a href="tel:187">187 Doğalgaz Acil</a>'i ara.</li>
           </ul>
-          <ul id="danger-elec">
+          <ul class="danger-list" data-kind="elektrik">
             <li>Sigortayı / ana şalteri indir, ıslak elle dokunma.</li>
             <li>Duman veya alev varsa ortamı terk et, <a href="tel:112">112</a>'yi ara.</li>
             <li>Çarpılan biri varsa ona çıplak elle dokunma; önce akımı kes, 112'yi ara.</li>
+          </ul>
+          <ul class="danger-list" data-kind="su">
+            <li>Ana su vanasını kapat (genelde sayacın yanında).</li>
+            <li>Su prize, panoya ya da cihazlara ulaştıysa önce sigortayı indir; ıslak zeminde elektrikli şeye dokunma.</li>
+            <li>Alt kat komşusuna ve yöneticiye haber ver, tesisatçı çağır.</li>
+          </ul>
+          <ul class="danger-list" data-kind="co">
+            <li>Hemen pencereleri aç, kombiyi / şofbeni / sobayı kapat.</li>
+            <li>Ortamdan çık; baş ağrısı, bulantı, uyku hali varsa <a href="tel:112">112</a>'yi ara.</li>
+            <li>Yetkili servis bakmadan cihazı yeniden çalıştırma.</li>
+          </ul>
+          <ul class="danger-list" data-kind="yapi">
+            <li>Hasarlı bölümün altından uzaklaş, gerekirse binadan çık.</li>
+            <li>Can tehlikesi varsa <a href="tel:112">112</a>'yi ara; hasarı belediyeye bildir.</li>
+            <li>İnşaat mühendisi görmeden sıva, boya ya da onarım yapma.</li>
+          </ul>
+          <ul class="danger-list" data-kind="yangin">
+            <li>Kapıları kapatarak binadan çık; asansör kullanma.</li>
+            <li>Hemen <a href="tel:112">112</a>'yi ara.</li>
+            <li>Elektrik ya da yağ yangınına su dökme.</li>
           </ul>
           <button type="button" id="danger-ok">Anladım</button>
         </div>

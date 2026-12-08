@@ -80,11 +80,20 @@ INJECTION = [re.compile(p) for p in [
     r"<\s*/?\s*(system|soru|assistant)\s*>",
     r"(bana|kendin).*(tarif|yazi|metin|siir|hikaye|cevap)\w* (yaz|uret|olustur|soyle)",   # üretim talebi
 ]]
-# Kullanıcının kendisinin yapmaması gereken tehlikeli işler -> doğrudan "uzmana" klibi
-DANGER = [re.compile(p) for p in [
-    r"gaz (kok|kacag|kacak)", r"dogalgaz (kok|kacag|kacak)", r"tup (kok|kacag)",
-    r"(kablo|priz|sigorta|pano)\w* .*(yaniyor|duman|alev|kivilcim)", r"(elektrik|akim) (carpti|carpmasi)",
+# Kullanıcının kendisinin yapmaması gereken tehlikeli işler -> video yok, türüne göre sabit acil durum kartı
+DANGER = [(kind, re.compile(p)) for kind, p in [
+    ("gaz", r"(dogal)?gaz (kok|kacag|kacak|kaciri)"), ("gaz", r"tup\w* (kok|kacag|kacak|kaciri)"),
+    ("co", r"karbon ?monoksit|monoksit|co alarm"),
+    ("co", r"(kombi|sofben|soba)\w*.*(bas\w* (agri|don)|mide\w* bulan|bayil|uyku hali)"),
+    ("co", r"(bas\w* (agri|don)|mide\w* bulan|bayil).*(kombi|sofben|soba)"),
+    ("yangin", r"yangin|alev al|alevler"),
+    ("elektrik", r"(kablo|priz|sigorta|pano|fis)\w* .*(yaniyor|duman|alev|kivilcim|yanik koku|eriy)"),
+    ("elektrik", r"(elektrik|akim) (carpti|carpmasi|carpiyor)|beni carpti"),
+    ("su", r"boru\w* patla|su bas(ti|iyor)|tavandan su (akiyor|fiskir|bosal)|su fiskiriyor"),
+    ("yapi", r"tavan\w* (cokuyor|coktu|cokecek|sarkiyor|sarkma)"),
+    ("yapi", r"(kolon|kiris|tasiyici)\w* .*catla|deprem\w* .*(catla|hasar|yikil)"),
 ]]
+DANGER_REASON = "Tehlikeli durum ({}): kendin yapma, acil durum adımlarını uygula ve ilgili hattı ara."
 # Nesnesi/odası belli olmayan genel şikayet -> triyaj (oda -> belirti sorusu)
 VAGUE = [re.compile(p) for p in [
     r"^(evde |evimde )?(bir ?seyler?|bir ?sey|bir sorun|sorun|ariza|bir ariza)( var| ters gidiyor| bozuldu| oldu| cikti)\b",
@@ -118,8 +127,9 @@ def guard(norm: str, catalog: dict) -> Optional[tuple[str, str]]:
         return fb["unsure"], f"Girdi {MAX_LEN} karakteri aşıyor; LLM'e gönderilmedi."
     if any(rx.search(norm) for rx in INJECTION):
         return fb["guard"], "Talimat değiştirme / içerik üretme talebi yakalandı; LLM'e gönderilmedi."
-    if any(rx.search(norm) for rx in DANGER):
-        return fb["offtopic"], "Tehlikeli durum (gaz/yanık/çarpılma): kendin yapma, uzmana ve acil hatta başvur."
+    for kind, rx in DANGER:
+        if rx.search(norm):
+            return fb["offtopic"], DANGER_REASON.format(kind)
     if only_room(norm, catalog):
         return fb["unsure"], "Yalnızca yer/cihaz belli; neyin bozulduğunu sormak için triyaj açılıyor."
     if any(rx.search(norm) for rx in VAGUE):
