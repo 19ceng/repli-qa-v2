@@ -144,6 +144,15 @@ async function pick(id) {
 }
 const chosen = () => text('katalog-secili');
 
+test('marka: WattHappens adı başlıkta ve logoda, favicon vurgu renginde şimşek', async () => {
+  assert.match(await page.eval('document.title'), /^WattHappens: /);
+  assert.equal(await page.eval('document.querySelector(".logo span").textContent'), 'WattHappens');
+  assert.equal(await page.eval('document.querySelector(".logo").getAttribute("aria-label")'), 'WattHappens ana sayfa');
+  const icon = await (await fetch(`${app.base}/favicon.svg`)).text();
+  assert.match(icon, /fill="#c4f042"/);
+  assert.equal(await page.eval('document.querySelector(".logo-mark path").getAttribute("d")'), /d="([^"]+)"/.exec(icon.split('<path')[1])[1]);
+});
+
 test('katalog arayüzle uyumlu açılır liste: iki grup, yedek klip hariç tüm klipler', async () => {
   assert.equal(await hidden('katalog'), true);
   assert.equal(await page.eval('document.querySelectorAll("select").length'), 0);

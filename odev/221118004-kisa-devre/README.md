@@ -1,4 +1,4 @@
-# Kısa Devre — "Bunu yaparsam ne olur?"
+# WattHappens — "Bunu yaparsam ne olur?"
 
 Elektrikle ilgili "… yaparsam ne olur?" sorusuna cevap yazılmaz; gerçek bir deney
 videosunun sonucu gösteren 10–60 saniyesi oynatılır. Sözleşme ve eşikler: [SPEC.md](SPEC.md).

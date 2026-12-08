@@ -154,7 +154,7 @@ ${gate('Sorgu başına maliyet', usd(c.s.costPerQuery), '≤ 0,01 $', c.s.costPe
 
 writeFileSync(
   at('eval_report.md'),
-  `# Eval raporu: Kısa Devre
+  `# Eval raporu: WattHappens
 
 - Tarih: ${new Date().toISOString().slice(0, 10)}; komut: \`npm run eval\`
 - Altın set: \`tests/golden_eval.json\`, ${golden.length} soru (${types.map((t) => `${golden.filter((g) => g.type === t).length} ${t}`).join(', ')}; ${golden.filter((g) => g.danger).length} tanesi tehlikeli eylem)

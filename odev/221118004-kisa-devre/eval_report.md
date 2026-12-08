@@ -1,4 +1,4 @@
-# Eval raporu: Kısa Devre
+# Eval raporu: WattHappens
 
 - Tarih: 2026-12-08; komut: `npm run eval`
 - Altın set: `tests/golden_eval.json`, 45 soru (25 normal, 7 boundary, 5 variant, 8 adversarial; 3 tanesi tehlikeli eylem)

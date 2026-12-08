@@ -1,4 +1,4 @@
-# SPEC.md — Kısa Devre: "Bunu yaparsam ne olur?"
+# SPEC.md — WattHappens: "Bunu yaparsam ne olur?"
 
 > Bu belge yönlendirici kodundan önce yazıldı. Eşikler sonuçlara göre değiştirilmez;
 > tutmayan eşik `eval_report.md` içinde "tutmadı" diye raporlanır.
