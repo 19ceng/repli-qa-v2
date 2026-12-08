@@ -38,3 +38,12 @@ def test_variants_point_to_same_intent():
 
 def test_dev_set_disjoint_from_golden():
     assert not {c["query"].lower() for c in GOLDEN} & {d["query"].lower() for d in DEV}
+
+
+def test_holdout_schema_and_disjoint():
+    hold = json.loads((HERE / "holdout_eval.json").read_text(encoding="utf-8"))
+    assert len(hold) >= 12
+    for c in hold:
+        assert c["expected_clip"] in CAT and all(a in CAT for a in c.get("acceptable_clips", []))
+    seen = {c["query"].lower() for c in GOLDEN} | {d["query"].lower() for d in DEV}
+    assert not seen & {c["query"].lower() for c in hold}
