@@ -48,3 +48,29 @@ def test_vague_question_is_deterministic_even_with_llm(monkeypatch):
         r = service.handle(q)
         assert r["decision"]["layer"] == "guard", q
         assert r["triage"] is not None, q
+
+
+def _labels(node):
+    return [o["label"] for o in node["options"]]
+
+
+def test_room_only_question_starts_triage_at_that_room(monkeypatch):
+    monkeypatch.setattr(service, "client", lambda: _BoomLLM())
+    for q, room in [("banyoda bir sorun var", "Banyo / tuvalet"), ("kombi", "Kombi / kalorifer"),
+                    ("mutfakta bir şey bozuldu", "Mutfak"), ("priz", "Elektrik")]:
+        r = service.handle(q)
+        assert r["triage"] is not None, q
+        assert r["triage"]["start"] == room, q
+
+
+def test_ambiguous_symptom_narrows_to_catalog_candidates(monkeypatch):
+    class Unsure:
+        def complete(self, *a, **k):
+            return {"content": json.dumps({"clip_id": "MUSLUK_CONTA_01", "confidence": 0.3, "reason": "x"}),
+                    "usage": {"prompt_tokens": 1, "completion_tokens": 1}}
+    monkeypatch.setattr(service, "client", lambda: Unsure())
+    r = service.handle("su kaçırıyor musluk mu batarya mı bilmiyorum")
+    narrow = r["triage"]["narrow"]
+    assert 2 <= len(narrow["options"]) <= 5
+    assert {o["clip_id"] for o in narrow["options"]} <= ANSWER_IDS
+    assert narrow["question"]  # sabit metin
