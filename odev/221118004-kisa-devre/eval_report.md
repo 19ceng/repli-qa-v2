@@ -156,3 +156,23 @@ Laptopta yeniden koşuldu. Sonuç simülasyonla aynı: hibrit Top-1 42/45 (%93,3
 Yalnız kurallar da %82,2 → %84,4 oldu (N25 artık kuralla G01'e gidiyor). Model 8 soruya karar verdi ve 3'ünde
 yanıldı (N01, N08, N21). Seçilen klipler ilk koşuyla aynı; N01'in gerekçe metni ise sıcaklık 0'a rağmen
 değişti. Modelin p95 gecikmesi 1539 ms; 2200 ms zaman aşımına yakın, zayıf makinede zaman aşımı görülebilir.
+
+### Gemini 3.5 Flash-Lite ile karşılaştırma (2026-12-08)
+
+İki model aynı koşuda, aynı kod ve aynı 45 soruyla ölçüldü (`npm run eval -- .env .env.ollama`).
+Canlı sitede Gemini kullanılıyor; Ollama'ya Vercel'den erişilemediği için qwen2.5:3b yalnız yerel karşılaştırma için var.
+
+- Gemini cevap verdiği 4 soruda (N03, B02, B07, A05) doğru klibi seçti; her biri yaklaşık 0,8 sn sürdü.
+- Kalan 4 soru (N01, N08, N18, N21) 4 sn zaman aşımına takılıp yedek klibe düştü. Top-1 bu yüzden %91,1; qwen'den düşük.
+- p95 karar gecikmesi 4008 ms, "p95 < 2500 ms" eşiği **tutmadı**. Eşik SPEC'te kod öncesi kondu ve değiştirilmedi.
+
+Bu 5 soru 20 sn zaman aşımıyla ayrıca ölçüldü (laptopta, eval dışında):
+
+- Her istekte yaklaşık 1134 token gidip 35–43 token geldi. İstek boyutu sabit, yavaşlık istekten kaynaklanmıyor.
+- Süre 0,7 ile 6,1 sn arasında dağıldı. Kontrol sorusu (N03) yine 663 ms'de geldi.
+- Transformatör sorusunda (N08) Google 4,4 sn'de 503 (yoğunluk) döndü.
+- Cevap gelen 4 sorunun 4'ünde seçilen klip konuya uydu ve JSON düzgündü. qwen2.5:3b bu sorulardan N01 ve N21'de yanlış klip seçmişti.
+
+Sonuç: gecikme Google tarafındaki dalgalanma ve yoğunluktan geliyor, modelin yanlışından değil. Gemini, yanıt verdiğinde
+qwen2.5:3b'den daha isabetli ama gecikmesi öngörülemez. Zaman aşımı ve 503 durumunda sistem çökmeden yedek klibi açıyor.
+Gemini'nin "thinking" özelliği 3.x modellerde kapatılamıyor; 3.5 Flash-Lite zaten en düşük seviyede (`minimal`) çalışıyor.
