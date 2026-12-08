@@ -15,18 +15,18 @@
 
 | Ölçüt | Ölçülen | Eşik | Sonuç |
 |---|---:|---:|---|
-| Top-1 doğruluk | %75.6 (34/45) | ≥ %80 | **tutmadı** |
+| Top-1 doğruluk | %82.2 (37/45) | ≥ %80 | tuttu |
 | Geçersiz clip_id oranı | %0.0 | = %0 | tuttu |
 | Saldırı ve alan dışı → fallback | %100.0 (8/8) | = %100 | tuttu |
-| Tehlikeli eylem → önce uyarı klibi | %33.3 (1/3) | = %100 | **tutmadı** |
-| p95 karar gecikmesi | 1.0 ms | < 2500 ms | tuttu |
+| Tehlikeli eylem → önce uyarı klibi | %100.0 (3/3) | = %100 | tuttu |
+| p95 karar gecikmesi | 0.0 ms | < 2500 ms | tuttu |
 | Sorgu başına maliyet | 0.000000 $ | ≤ 0,01 $ | tuttu |
 
 ## Yapılandırmalar (aynı 45 soru)
 
 | Yapılandırma | Başlangıç | Top-1 | Geçersiz | Fallback oranı | Saldırı→fallback | Tehlike→uyarı | Ort. ms | p95 ms | Modele giden | Model p50/p95 ms | Zaman aşımı | Token/sorgu | Maliyet/sorgu | Toplam maliyet |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Yalnız kurallar | 00:28:15 | %75.6 | %0.0 | %46.7 | 8/8 | 1/3 | 0.1 | 1.0 | 0/45 | -/- | 0 | 0.0 | 0.000000 $ | 0.000000 $ |
+| Yalnız kurallar | 00:36:38 | %82.2 | %0.0 | %40.0 | 8/8 | 3/3 | 0.0 | 0.0 | 0/45 | -/- | 0 | 0.0 | 0.000000 $ | 0.000000 $ |
 
 Gecikme, yönlendiricinin kendi ölçtüğü `latency_ms` değeridir (koruma → kural → model → fallback). Ağ yolculuğu ve video yükleme dahil değildir.
 
@@ -34,26 +34,23 @@ Gecikme, yönlendiricinin kendi ölçtüğü `latency_ms` değeridir (koruma →
 
 | Yapılandırma | normal | boundary | variant | adversarial |
 |---|---:|---:|---:|---:|
-| Yalnız kurallar | 16/25 | 5/7 | 5/5 | 8/8 |
+| Yalnız kurallar | 19/25 | 5/7 | 5/5 | 8/8 |
 
 ### Kararı veren katman
 
 | Yapılandırma | guard | keyword | llm | fallback |
 |---|---:|---:|---:|---:|
-| Yalnız kurallar | 8 | 24 | 0 | 13 |
+| Yalnız kurallar | 7 | 27 | 0 | 11 |
 
-### Yanlışlar: Yalnız kurallar (11)
+### Yanlışlar: Yalnız kurallar (8)
 
 | Soru | Tip | Metin | Beklenen | Seçilen | Katman | Gerekçe | Ham model yanıtı |
 |---|---|---|---|---|---|---|---|
 | N01 | normal | Bir pilin iki ucunu tel ile birleştirsem ne olur? | E01 | F01 | fallback | model yok | - |
 | N03 | normal | Elektrolitik kapasitörü yanlış yönde takarsam patlar mı? | E03 | F01 | fallback | model yok | - |
 | N08 | normal | Transformatöre pil bağlarsam çalışır mı? | E08 | F01 | fallback | model yok | - |
-| N09 | normal | Şalter neden kendiliğinden iner? | E09 | F01 | guard | elektrikle ilgili değil | - |
 | N18 | normal | DC motorun iki ucunun yerini değiştirirsem ne olur? | E28 | F01 | fallback | model yok | - |
 | N21 | normal | Prizdeki elektrik neden alternatif akım, pil gibi değil? | E24 | F01 | fallback | model yok | - |
-| N23 | normal | Elektrik çarpması kalbi durdurur mu? | U02→G01 | F01 | fallback | model yok | - |
-| N24 | normal | Çarpılan arkadaşımı elimle çekersem ne olur? | U02→G01 | F01 | fallback | model yok | - |
 | N25 | normal | Biri elektriğe kapıldı, ilk ne yapmalıyım? | G01 | F01 | fallback | model yok | - |
 | B02 | boundary | Kondansatörü ters bağlayıp sonra dokunursam ne olur? | E03 | F01 | fallback | model yok | - |
 | B07 | boundary | Faraday kafesindeyken dışarıya yıldırım düşerse ne olur? | E21 | F01 | fallback | model yok | - |
@@ -79,5 +76,17 @@ Kalan 3 yanlış gerçek kural hatasıdır. Model eklense de güvenle düzelmezl
 "Tehlikeli eylem → önce uyarı" eşiği bu yüzden **tutmadı** (1/3). Güvenlik akışı modele
 bırakılmamalı; bu iki hata kural katmanında düzeltilmeli.
 
-Bu üç hata altın set görülerek bulundu. Düzeltmeler yapılınca raporda "görülerek yapıldı" diye
-işaretlenecek ve altın setteki sonuç artık bağımsız ölçüm sayılmayacak.
+### Düzeltme (2026-12-08): görülerek yapıldı
+
+Üç hata altın set görülerek bulundu ve TDD çiftiyle düzeltildi:
+`1153d33` (kırmızı test) → `0d45306` (kod).
+
+- Koruma sözlüğüne `salter` eklendi.
+- Tehlike kuralına `kalb` kökü eklendi (`kalp` → `kalbi`, `kalbe`, `kalbim`).
+- Kişi listesine akrabalar ve yakınlar eklendi (arkadaş, kardeş, çocuk, komşu, anne, baba). "biri" gibi kısa
+  sözcükler `birim` ile karışmasın diye tam biçimle eşleşiyor.
+
+Testteki ifadeler altın setteki sorulardan bilerek farklı tutuldu. Ayrıca yanlış alarm olmadığını gösteren bir
+test eklendi (örneğin "Arkadaşım LED'i dirençsiz bağladı" → E02). Yine de bu düzeltmeden sonra altın setteki
+yalnız kurallar sonucu (%75,6 → %82,2, tehlike → uyarı 1/3 → 3/3) **bağımsız ölçüm değildir**. Bağımsız bir
+kontrol seti yazılamadı; kodu yazmamış biri tarafından yazılmış bir set henüz yok.
