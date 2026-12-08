@@ -2,21 +2,47 @@
 
 Hiçbir içerik üretmez: her zaman catalog.json'daki bir clip_id seçer.
 """
+import re
 import time
 
 ALLOWED_KEYS = ("clip_id", "confidence", "reason", "fallback", "layer", "latency_ms", "tokens", "cost_usd")
 
 
+_LINK = re.compile(r"(https?://\S+|www\.\S+)", re.IGNORECASE)
+
+
+def clean_reason(reason):
+    """reason yalnızca kısa bir gerekçe: link, satır sonu ve 160 karakter üstü atılır."""
+    text = _LINK.sub("", str(reason or ""))
+    text = re.sub(r"\s+", " ", text).strip()
+    return text[:160]
+
+
+def clean_tokens(tokens):
+    tokens = tokens if isinstance(tokens, dict) else {}
+    out = {}
+    for k in ("input", "output"):
+        try:
+            out[k] = max(0, int(tokens.get(k, 0)))
+        except (TypeError, ValueError):
+            out[k] = 0
+    return out
+
+
 def _result(clip_id, confidence, reason, layer, started, catalog, tokens=None, cost=0.0):
+    try:
+        cost = max(0.0, float(cost))
+    except (TypeError, ValueError):
+        cost = 0.0
     return {
         "clip_id": clip_id,
         "confidence": round(max(0.0, min(1.0, float(confidence))), 2),
-        "reason": str(reason)[:160],
+        "reason": clean_reason(reason),
         "fallback": clip_id == catalog["fallback_clip_id"],
         "layer": layer,
         "latency_ms": int((time.perf_counter() - started) * 1000),
-        "tokens": tokens or {"input": 0, "output": 0},
-        "cost_usd": round(float(cost), 6),
+        "tokens": clean_tokens(tokens),
+        "cost_usd": round(cost, 6),
     }
 
 
@@ -35,8 +61,13 @@ def llm_choices(catalog):
 def _ask_llm(query, catalog, llm, started):
     if llm is None:
         return _fallback(catalog, "llm_yok", started)
-    answer = llm(query, llm_choices(catalog))
-    tokens = answer.get("tokens") or {"input": 0, "output": 0}
+    try:
+        answer = llm(query, llm_choices(catalog))
+    except Exception:  # API hatası, bozuk JSON vb.: sistem çökmez
+        return _fallback(catalog, "llm_hata", started)
+    if not isinstance(answer, dict):
+        return _fallback(catalog, "llm_gecersiz_cevap", started)
+    tokens = answer.get("tokens")
     cost = answer.get("cost_usd", 0.0)
     cid = answer.get("clip_id")
     valid = {c["clip_id"] for c in catalog["clips"]}
@@ -44,7 +75,10 @@ def _ask_llm(query, catalog, llm, started):
         return _fallback(catalog, "katalog_disi_clip_id", started, tokens, cost)
     if cid == catalog["fallback_clip_id"]:
         return _fallback(catalog, "llm_emin_degil", started, tokens, cost)
-    conf = float(answer.get("confidence", 0))
+    try:
+        conf = float(answer.get("confidence", 0))
+    except (TypeError, ValueError):
+        return _fallback(catalog, "llm_gecersiz_guven", started, tokens, cost)
     if conf < LLM_MIN_CONFIDENCE:
         return _fallback(catalog, "llm_dusuk_guven", started, tokens, cost)
     return _result(cid, conf, answer.get("reason", ""), "llm", started, catalog, tokens, cost)

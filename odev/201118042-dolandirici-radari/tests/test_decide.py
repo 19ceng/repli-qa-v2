@@ -50,7 +50,6 @@ class NoGenerationTests(unittest.TestCase):
                "video_url": "https://youtube.com/watch?v=uydurma1234",
                "tokens": {"input": 120, "output": 15, "secret": "x"}}
 
-    @unittest.expectedFailure  # TDD kırmızı: reason/tokens temizliği henüz yok
     def test_response_has_only_contract_fields_and_no_smuggled_content(self):
         from src.decide import ALLOWED_KEYS, decide
         res = decide(VAGUE, CATALOG, llm=FakeLLM(self.SMUGGLE))
@@ -61,7 +60,6 @@ class NoGenerationTests(unittest.TestCase):
         self.assertLessEqual(len(res["reason"]), 160)
         self.assertEqual(set(res["tokens"]), {"input", "output"})
 
-    @unittest.expectedFailure  # TDD kırmızı: reason/tokens temizliği henüz yok
     def test_every_response_points_to_a_catalog_record(self):
         from src.decide import decide
         ids = {c["clip_id"] for c in CATALOG["clips"]}
