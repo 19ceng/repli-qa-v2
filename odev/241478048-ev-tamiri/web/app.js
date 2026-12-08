@@ -5,7 +5,7 @@ const scene = $("scene"), wrap = $("player-wrap");
 let player = null, playerReady = false, pending = null, endTimer = null;
 
 const fmt = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
-const LAYER = { keyword: "anahtar kelime", llm: "LLM seçici", guard: "guard", fallback: "fallback", kullanıcı: "kullanıcı seçti" };
+const LAYER = { triyaj: "triyaj (sabit sorular)", keyword: "anahtar kelime", llm: "LLM seçici", guard: "guard", fallback: "fallback", kullanıcı: "kullanıcı seçti" };
 
 // --- YouTube IFrame API
 window.onYouTubeIframeAPIReady = () => {
@@ -40,6 +40,7 @@ function backToUsta(title = "Usta Somun hazır", sub = "Başka bir derdin varsa 
   scene.hidden = false;
   scene.classList.remove("busy");
   delete scene.dataset.state;
+  $("triage").hidden = true;
   if (typeof armIdle === "function") armIdle();
   $("scene-title").textContent = title;
   $("scene-sub").textContent = sub;
@@ -66,8 +67,43 @@ async function ask(text) {
   $("send").disabled = false;
   show(q, res.decision, res.clip, res.alternatives || [], rtt);
   scene.classList.remove("busy");
+  if (res.triage) { startTriage(res.triage, res.clip); return; }  // belirsiz: önce geri dönüş
   await react(res.decision, res.clip);
   play(res.clip);
+}
+
+// --- Triyaj: katalogdaki SABİT soru ağacı (oda -> belirti -> klip). LLM yok, metin üretilmez.
+function startTriage(tree, fallbackClip) {
+  setState("ask");
+  $("scene-title").textContent = "Biraz daha anlat";
+  $("scene-sub").textContent = "Usta not alıyor: sorunun yerini ve belirtisini seç.";
+  const box = $("triage"), opts = $("tri-opts");
+  const render = (node, parent) => {
+    $("tri-q").textContent = node.question;
+    opts.innerHTML = "";
+    $("tri-back").hidden = !parent;
+    $("tri-back").onclick = () => render(tree, null);
+    for (const o of node.options) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = o.label;
+      b.onclick = () => (o.options ? render(o, node) : pickTriage(o, parent ? node.label : ""));
+      opts.append(b);
+    }
+  };
+  $("tri-skip").onclick = () => { box.hidden = true; setState(null); play(fallbackClip); };
+  render(tree, null);
+  box.hidden = false;
+}
+
+async function pickTriage(leaf, room) {
+  $("triage").hidden = true;
+  const clip = await (await fetch("api/route?clip=" + encodeURIComponent(leaf.clip_id))).json();
+  const d = { clip_id: clip.clip_id, layer: "triyaj", fallback: false, confidence: 1, latency_ms: 0, cost_usd: 0,
+              reason: `Triyajda seçildi: ${room} → ${leaf.label}` };
+  show(`${room} → ${leaf.label}`, d, clip, [], null);
+  await react(d, clip);
+  play(clip);
 }
 
 // --- Usta Somun durumları: hepsi önceden çizilmiş SVG/CSS; soru anında metin/ses üretilmez

@@ -85,6 +85,11 @@ DANGER = [re.compile(p) for p in [
     r"gaz (kok|kacag|kacak)", r"dogalgaz (kok|kacag|kacak)", r"tup (kok|kacag)",
     r"(kablo|priz|sigorta|pano)\w* .*(yaniyor|duman|alev|kivilcim)", r"(elektrik|akim) (carpti|carpmasi)",
 ]]
+# Nesnesi/odası belli olmayan genel şikayet -> triyaj (oda -> belirti sorusu)
+VAGUE = [re.compile(p) for p in [
+    r"^(evde |evimde )?(bir ?seyler?|bir ?sey|bir sorun|sorun|ariza|bir ariza)( var| ters gidiyor| bozuldu| oldu| cikti)\b",
+    r"^(evde |evimde )?(bir ?seyler?|bir ?sey) (ters|bozuk|calismiyor)",
+]]
 
 
 def guard(norm: str, catalog: dict) -> Optional[tuple[str, str]]:
@@ -97,6 +102,8 @@ def guard(norm: str, catalog: dict) -> Optional[tuple[str, str]]:
         return fb["guard"], "Talimat değiştirme / içerik üretme talebi yakalandı; LLM'e gönderilmedi."
     if any(rx.search(norm) for rx in DANGER):
         return fb["offtopic"], "Tehlikeli durum (gaz/yanık/çarpılma): kendin yapma, uzmana ve acil hatta başvur."
+    if any(rx.search(norm) for rx in VAGUE):
+        return fb["unsure"], "Genel şikayet: sorunun hangi odada/nerede olduğu belli değil; triyaj soruları soruluyor."
     return None
 
 

@@ -25,6 +25,11 @@ class handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
+        from urllib.parse import parse_qs, urlparse
+        cid = parse_qs(urlparse(self.path).query).get("clip", [""])[0]
+        if cid:
+            clip = service.clip_by_id(cid)
+            return self._send(200 if clip else 404, clip or {"error": "katalogda yok"})
         self._send(200, service.health())
 
     def do_POST(self):

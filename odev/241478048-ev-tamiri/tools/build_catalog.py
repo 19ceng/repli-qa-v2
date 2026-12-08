@@ -95,6 +95,43 @@ SEGMENTS = [
 ]
 
 
+# Belirsiz sorularda gösterilen SABİT triyaj ağacı (önceden yazıldı; soru anında üretilmez)
+TRIAGE = {
+    "question": "Sorun evin neresinde?",
+    "options": [
+        {"label": "Banyo / tuvalet", "question": "Banyoda ne oluyor?", "options": [
+            {"label": "Musluk kapalıyken damlatıyor", "clip_id": "MUSLUK_CONTA_01"},
+            {"label": "Tek kollu batarya su kaçırıyor", "clip_id": "BATARYA_KARTUS_01"},
+            {"label": "Klozet tıkandı, su gitmiyor", "clip_id": "KLOZET_TIKALI_01"},
+            {"label": "Duştan su az / dağınık akıyor", "clip_id": "DUS_KIREC_01"},
+            {"label": "Köşelerde siyah küf var", "clip_id": "KUF_TEMIZLIK_01"}]},
+        {"label": "Mutfak", "question": "Mutfakta ne oluyor?", "options": [
+            {"label": "Lavabodan su aşağı gitmiyor", "clip_id": "LAVABO_TIKALI_01"},
+            {"label": "Musluk damlatıyor", "clip_id": "MUSLUK_CONTA_01"},
+            {"label": "Bir cihazı takınca sigorta atıyor", "clip_id": "SIGORTA_ATIYOR_01"}]},
+        {"label": "Kombi / kalorifer", "question": "Isıtmada ne oluyor?", "options": [
+            {"label": "Kombi basıncı düştü (1 barın altı)", "clip_id": "KOMBI_BASINC_01"},
+            {"label": "Musluğu açıyorum ama basınç yükselmiyor", "clip_id": "KOMBI_SU_ALMIYOR_01"},
+            {"label": "Kombi arıza kodu verdi / çalışmıyor", "clip_id": "KOMBI_RESET_01"},
+            {"label": "Peteğin üstü soğuk", "clip_id": "PETEK_HAVA_01"},
+            {"label": "Peteğin altı soğuk", "clip_id": "PETEK_ALT_SOGUK_01"}]},
+        {"label": "Elektrik", "question": "Elektrikte ne oluyor?", "options": [
+            {"label": "Sigorta atıyor", "clip_id": "SIGORTA_ATIYOR_01"},
+            {"label": "Kaçak akım rölesi tutmuyor", "clip_id": "KACAK_AKIM_01"},
+            {"label": "Priz kırıldı / değişecek", "clip_id": "PRIZ_DEGISTIRME_01"},
+            {"label": "Priz kablolarını bağlayamıyorum", "clip_id": "PRIZ_KABLO_01"},
+            {"label": "Avize / lamba takacağım", "clip_id": "AVIZE_BAGLANTI_01"}]},
+        {"label": "Duvar / tavan", "question": "Duvarda ne oluyor?", "options": [
+            {"label": "Bir şey asacağım, dübel lazım", "clip_id": "DUBEL_01"},
+            {"label": "Dübel boşta dönüyor", "clip_id": "DUBEL_GEVSEK_01"},
+            {"label": "Delikleri kapatmak istiyorum", "clip_id": "DUVAR_DELIK_01"},
+            {"label": "Çatlak oluştu", "clip_id": "DUVAR_CATLAK_01"},
+            {"label": "Boyayacağım / boya pütür oldu", "clip_id": "BOYA_RULO_01"},
+            {"label": "Duvar terliyor, kararıyor", "clip_id": "KUF_NEDEN_01"}]},
+    ],
+}
+
+
 def cut(rows: list[dict], start: float, end: float) -> str:
     words = [r["text"].replace("\n", " ").strip() for r in rows if start - 0.5 <= r["start"] < end - 0.3]
     return " ".join(w for w in words if w and not w.startswith("[")).replace("  ", " ")
@@ -116,6 +153,7 @@ def main():
         "domain": "Ev Tamiri Acil Hattı",
         "fallbacks": {"unsure": "FALLBACK_BELIRSIZ", "offtopic": "FALLBACK_KAPSAM_DISI", "guard": "FALLBACK_KAPSAM_DISI"},
         "clips": clips,
+        "triage": TRIAGE,
     }
     out = ROOT / "catalog.json"
     out.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

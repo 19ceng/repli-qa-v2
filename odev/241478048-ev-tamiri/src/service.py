@@ -48,10 +48,11 @@ def handle(question: str) -> dict:
     cat = catalog()
     decision = router.route(question or "", cat, client())
     by_id = {c["clip_id"]: c for c in cat["clips"]}
-    alts = []
+    alts, triage = [], None
     if decision["clip_id"] == cat["fallbacks"]["unsure"]:
         alts = [public(by_id[i]) for i in router.suggest(question or "", cat)]
-    return {"decision": decision, "clip": public(by_id[decision["clip_id"]]), "alternatives": alts,
+        triage = cat.get("triage")  # sabit, önceden yazılmış soru ağacı
+    return {"decision": decision, "clip": public(by_id[decision["clip_id"]]), "alternatives": alts, "triage": triage,
             "server_ms": round((time.perf_counter() - t0) * 1000, 2)}
 
 

@@ -38,6 +38,11 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         path = self.path.split("?")[0]
         if path == "/api/route":
+            from urllib.parse import parse_qs, urlparse
+            cid = parse_qs(urlparse(self.path).query).get("clip", [""])[0]
+            if cid:
+                clip = service.clip_by_id(cid)
+                return self._json(200 if clip else 404, clip or {"error": "katalogda yok"})
             return self._json(200, service.health())
         if path in STATIC or path.startswith(STATIC_PREFIX):  # .env, src/ vb. asla servis edilmez
             return super().do_GET()

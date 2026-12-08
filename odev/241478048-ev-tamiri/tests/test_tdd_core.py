@@ -3,7 +3,7 @@
 import router
 
 CONTRACT = {"clip_id", "confidence", "reason", "fallback", "layer", "latency_ms", "tokens", "cost_usd"}
-AMBIGUOUS = "evde bir şeyler ters gidiyor galiba"  # anahtar kelime yok -> LLM'e gider
+AMBIGUOUS = "salonda tuhaf bir tıkırtı var galiba"  # anahtar kelime yok -> LLM'e gider
 
 
 def ids(cat):

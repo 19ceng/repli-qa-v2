@@ -145,3 +145,16 @@ a { color: var(--hat); }
 .scene[data-state="ok"] .mouth, .scene[data-state="guard"] .mouth, .scene[data-state="guard"] .brows,
 .scene[data-state="offtopic"] .mouth, .scene[data-state="offtopic"] .brows, .scene[data-state="sleep"] .mouth,
 .scene[data-state="startle"] .mouth { display: none; }
+
+/* --- Triyaj: belirsiz soruda sabit soru ağacı --- */
+.triage { position: absolute; right: 14px; top: 14px; width: min(54%, 430px); background: rgba(31,25,18,.96); border: 1px solid var(--hat); border-radius: 12px; padding: 12px 14px; box-shadow: 0 6px 24px rgba(0,0,0,.45); }
+.tri-q { font-weight: 700; color: var(--hat); margin-bottom: 8px; }
+.tri-opts { display: grid; gap: 6px; }
+.tri-opts button, .tri-foot button { text-align: left; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: #2b2219; color: var(--text); font: 14px "Segoe UI", system-ui, sans-serif; cursor: pointer; }
+.tri-opts button:hover { border-color: var(--hat); }
+.tri-foot { display: flex; gap: 8px; margin-top: 8px; }
+.tri-foot button { background: transparent; color: var(--muted); font-size: 12px; }
+.scene[data-state="ask"] .act-c { display: inline; opacity: 1; animation: none; }
+.scene[data-state="ask"] .usta { transform: translateX(-18%); }
+@media (max-width: 700px) { .triage { position: static; width: auto; margin: 0 10px; } }
+.badge.layer[data-layer="triyaj"] { color: var(--hat); }
