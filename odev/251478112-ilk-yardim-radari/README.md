@@ -25,7 +25,7 @@ Anahtar girilmezse sistem yine çalışır; yalnızca deterministik katmanlar (�
 
 | İş | Komut |
 |---|---|
-| Testler (90 test, ağ gerektirmez) | `python -m pytest` |
+| Testler (94 test, ağ gerektirmez) | `python -m pytest` |
 | Eval + rapor | `python eval.py` (altın set + holdout · yalnız-keyword, Qwen, ücretsiz Gemini, canlı yapılandırma) |
 | Yalnız kurallarla eval | `python eval.py --no-llm` |
 | Kataloğu yeniden üret | `python tools/build_catalog.py` |
