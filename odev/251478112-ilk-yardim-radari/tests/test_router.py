@@ -101,7 +101,6 @@ def test_repeat_query_served_from_cache():
     assert llm.calls == 1 and again["layer"] == "cache" and again["cost_usd"] == 0.0
 
 
-@pytest.mark.xfail(strict=True, reason="TDD-red: decision does not carry the catalog category yet")
 @pytest.mark.parametrize("query,llm_reply", [
     ("elime kaynar su döküldü", None),                                              # keyword layer
     (VAGUE, {"clip_id": "YANIK", "confidence": 0.8, "reason": "yanık"}),            # llm layer

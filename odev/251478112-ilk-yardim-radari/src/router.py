@@ -17,7 +17,8 @@ from src.llm import LLMError
 from src.textnorm import normalize
 
 # The decision object is a reference into the catalog, nothing else (no text answer, no media, no URL).
-CONTRACT_KEYS = frozenset({"clip_id", "confidence", "reason", "fallback", "layer", "latency_ms", "cost_usd", "tokens"})
+CONTRACT_KEYS = frozenset({"clip_id", "category", "confidence", "reason", "fallback", "layer",
+                           "latency_ms", "cost_usd", "tokens"})
 MAX_REASON_CHARS = 160  # a justification for the choice, never the answer itself
 CACHE_SIZE = 512
 _URL = re.compile(r"(?:https?://|www\.)\S+", re.IGNORECASE)
@@ -105,6 +106,7 @@ class Router:
         tokens = tokens or {}
         return {
             "clip_id": clip_id,
+            "category": self.catalog[clip_id].category,  # read from the catalog, never from the LLM
             "confidence": round(conf, 2),
             "reason": short_reason(reason) or "Seçim gerekçesi yok.",
             "fallback": clip_id == FALLBACK_ID,
