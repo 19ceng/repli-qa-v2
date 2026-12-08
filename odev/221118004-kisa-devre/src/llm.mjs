@@ -61,7 +61,7 @@ async function providerMessage(res, apiKey) {
     const err = (Array.isArray(body) ? body[0] : body)?.error;
     if (err?.message) text = [err.status, err.message].filter(Boolean).join(' ');
   } catch {}
-  if (apiKey) text = text.split(apiKey).join('[anahtar]');
+  if (typeof apiKey === 'string' && apiKey.length >= 8) text = text.split(apiKey).join('[anahtar]');
   return text.replace(/\s+/g, ' ').trim().slice(0, 300) || 'boş gövde';
 }
 
@@ -76,7 +76,9 @@ export function createLlm({ apiKey, model, baseUrl, timeoutMs = 2200, responseFo
   // A pasted key with a line break or a non-ASCII character cannot go into a header; Node's error
   // message would quote the key, so the request is refused here with a key-free message.
   const badKey = Boolean(apiKey) && /[^\x21-\x7e]/.test(apiKey);
-  const mask = (text) => (apiKey ? String(text).split(apiKey).join('[anahtar]') : String(text));
+  // Real keys are long; masking a very short value would corrupt every message that contains its letters.
+  const maskable = typeof apiKey === 'string' && apiKey.length >= 8;
+  const mask = (text) => (maskable ? String(text).split(apiKey).join('[anahtar]') : String(text));
   return async ({ query, catalog }) => {
     if (badKey) throw new Error(KEY_CHARS);
     const headers = { 'content-type': 'application/json' };
@@ -90,9 +92,11 @@ export function createLlm({ apiKey, model, baseUrl, timeoutMs = 2200, responseFo
         signal: AbortSignal.timeout(timeoutMs),
       });
     } catch (err) {
-      // Keep name and cause (timeout, connection codes) but never the key.
-      if (err && typeof err.message === 'string' && apiKey && err.message.includes(apiKey)) {
-        const safe = new Error(mask(err.message), { cause: err.cause });
+      // Keep name and cause (timeout, connection codes) but never the key, in the message or the cause.
+      const leaks = (t) => maskable && typeof t === 'string' && t.includes(apiKey);
+      if (err && (leaks(err.message) || leaks(err.cause?.message))) {
+        const cause = err.cause ? Object.assign(new Error(mask(err.cause.message ?? '')), { code: err.cause.code }) : undefined;
+        const safe = new Error(mask(err.message), { cause });
         safe.name = err.name;
         throw safe;
       }

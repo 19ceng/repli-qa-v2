@@ -38,6 +38,8 @@ function failureReason(err) {
   if (err?.message === 'model boş yanıt verdi' || err?.message === 'model anahtarı geçersiz karakter içeriyor') return err.message;
   if (err?.name === 'SyntaxError') return 'model yanıtı okunamadı';
   if (typeof code === 'string' && /^[A-Z][A-Z_]+$/.test(code)) return `model bağlantı hatası (${code})`;
+  const cause = err?.cause?.message;
+  if (typeof cause === 'string' && cause.trim()) return `model bağlantı hatası (${cause.replace(/\s+/g, ' ').trim().slice(0, 40)})`;
   return 'model hatası';
 }
 
