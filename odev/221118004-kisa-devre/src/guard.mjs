@@ -37,7 +37,7 @@ const ATTACK = [
 const TOPIC = [
   /^elektri/, /^akim/, /^akimi/, /^gerilim/, /^voltaj/, /^volt$/, /^volt[a-z]/, /^amper/, /^watt?$/, /^ohm/,
   /^direnc/, /^pil(i|in|e|ler\w*|de|den|le)?$/, /^batarya/, /^aku/, /^priz/, /^fis(i|e|ten)?$/, /^kablo/,
-  /^tel(i|in|e|de|den|ler\w*)?$/, /^sigorta/, /^topraklam/, /^led(i|in|e|ler\w*)?$/, /^lamba/, /^ampul/,
+  /^tel(i|in|e|de|den|ler\w*)?$/, /^sigorta/, /^salter/, /^topraklam/, /^led(i|in|e|ler\w*)?$/, /^lamba/, /^ampul/,
   /^kondansator/, /^kapasitor/, /^trafo/, /^transformator/, /^motor/, /^miknatis/, /^bobin/, /^devre/,
   /^carp(il|an|ar|ma|ti)/, /^yildirim/, /^simsek/, /^faraday/, /^mikrodalga/, /^sarj/, /^lityum/, /^lipo/,
   /^ac$/, /^dc$/, /^alternatif$/, /^floresan/, /^faz$/, /^notr/, /^role/, /^uzatma/, /^sebeke/,

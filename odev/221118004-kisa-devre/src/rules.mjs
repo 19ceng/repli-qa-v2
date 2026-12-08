@@ -39,10 +39,15 @@ export const RULES = {
 
 // Dangerous acts are checked before every other rule: the warning clip plays first,
 // then the catalog's then_clip_id (a safety clip). Several rules may point to one clip.
-const PERSON = ['birine', 'birini', 'kisiye', 'kisiyi', 'insana', 'adama'];
+// Exact forms for the short words ("biri" alone would also match "birim"), prefixes for relatives.
+const PERSON = [
+  /^biri(ne|ni)$/, /^kisi(ye|yi)$/, /^insan(a|i)$/, /^adam(a|i)$/,
+  'arkadas', 'kardes', 'cocu', 'komsu', 'anne', 'baba',
+];
 export const DANGER = [
   ['U01', [['priz'], ['sok']]],
-  ['U02', [['carp'], ['vucu', 'beden', 'kalp']]],
+  // "kalp" softens to "kalbi/kalbe/kalbim" (like "vücut" → "vücuda"), so both stems are listed.
+  ['U02', [['carp'], ['vucu', 'beden', 'kalp', 'kalb']]],
   ['U02', [[/^carpil(irsam|sam|inca|dim|ir isem)$/]]],
   ['U02', [['carp'], PERSON, ['dokun', 'tut', 'cek']]],
 ];
