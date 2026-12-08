@@ -2,8 +2,10 @@
 
 TDD adım 1 (yeşil): LLM'in seçtiği clip_id katalogda değilse ya da LLM hata verirse
 sistem çökmez, FALLBACK klibi oynar.
+TDD adım 2 (yeşil): boş / anlamsız / çok uzun girdi LLM'e gitmeden FALLBACK'e düşer.
 """
 import json
+import re
 import time
 from pathlib import Path
 from typing import Callable, Optional
@@ -11,8 +13,22 @@ from typing import Callable, Optional
 KOK = Path(__file__).resolve().parent.parent
 KATALOG_YOLU = KOK / "catalog.json"
 
+MAKS_GIRDI = 400  # karakter; üstü LLM'e gitmeden fallback
+
 # llm_fn(soru, secenekler) -> {"clip_id": str, "reason": str}
 LLMFn = Callable[[str, list], dict]
+
+
+_TR = str.maketrans({"ç": "c", "Ç": "c", "ğ": "g", "Ğ": "g", "ı": "i", "I": "i",
+                     "İ": "i", "ö": "o", "Ö": "o", "ş": "s", "Ş": "s", "ü": "u",
+                     "Ü": "u", "â": "a", "Â": "a", "î": "i", "û": "u"})
+
+
+def fold(metin: str) -> str:
+    """'Çamaşırlarım BOYANDI!' -> 'camasirlarim boyandi' (Türkçe karaktersiz yazımı da yakalar)."""
+    t = (metin or "").translate(_TR).lower()
+    t = re.sub(r"[^a-z0-9<_ ]+", " ", t)
+    return re.sub(r"\s+", " ", t).strip()
 
 
 class Katalog:
@@ -48,6 +64,9 @@ def _gecen_ms(t0: float) -> float:
 def sec(soru: str, *, llm_fn: Optional[LLMFn] = None, katalog: Optional[Katalog] = None) -> dict:
     t0 = time.perf_counter()
     kat = katalog or katalog_yukle()
+    if not fold(soru) or len(soru) > MAKS_GIRDI:  # LLM'e hiç gitmez
+        return {"clip_id": "FALLBACK", "confidence": 1.0, "reason": "Boş, anlamsız ya da çok uzun girdi",
+                "fallback": True, "layer": "fallback", "latency_ms": _gecen_ms(t0)}
     try:
         cevap = llm_fn(soru, kat.secenekler())
     except Exception as hata:  # zaman aşımı, ağ, bozuk JSON: sistem çökmez
