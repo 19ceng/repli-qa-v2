@@ -2,11 +2,22 @@
 
 from __future__ import annotations
 
+import re
 import time
 
 from src import guard
 from src.catalog import FALLBACK_ID, Clip
 from src.textnorm import normalize
+
+# The decision object is a reference into the catalog, nothing else (no text answer, no media, no URL).
+CONTRACT_KEYS = frozenset({"clip_id", "confidence", "reason", "fallback", "layer", "latency_ms", "cost_usd", "tokens"})
+MAX_REASON_CHARS = 160  # a justification for the choice, never the answer itself
+_URL = re.compile(r"(?:https?://|www\.)\S+", re.IGNORECASE)
+
+
+def short_reason(text: str) -> str:
+    text = _URL.sub("[bağlantı]", " ".join(str(text or "").split()))
+    return text if len(text) <= MAX_REASON_CHARS else text[: MAX_REASON_CHARS - 1].rstrip() + "…"
 
 
 class Router:
@@ -39,7 +50,7 @@ class Router:
         return {
             "clip_id": clip_id,
             "confidence": round(float(confidence), 2),
-            "reason": reason,
+            "reason": short_reason(reason) or "Seçim gerekçesi yok.",
             "fallback": clip_id == FALLBACK_ID,
             "layer": layer,
             "cost_usd": 0.0,

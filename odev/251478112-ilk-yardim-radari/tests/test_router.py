@@ -36,7 +36,6 @@ SMUGGLING_REPLY = {
 }
 
 
-@pytest.mark.xfail(strict=True, reason="TDD-red: üretim yasağı (sabit sözleşme + kısa gerekçe) henüz yok")
 @pytest.mark.parametrize("query,llm_reply", [
     ("elime kaynar su döküldü", SMUGGLING_REPLY),
     (VAGUE, SMUGGLING_REPLY),
