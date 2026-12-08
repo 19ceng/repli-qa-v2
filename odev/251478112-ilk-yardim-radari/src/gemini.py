@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import socket
+import time
 import urllib.error
 import urllib.request
 
@@ -16,6 +17,7 @@ from src.catalog import Clip
 from src.llm import MAX_QUERY_CHARS, SYSTEM_TEMPLATE, LLMError, _catalog_lines, parse_choice
 
 API = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+RETRYABLE = {429, 500, 502, 503, 504}  # overloaded / quota: try the next model in the chain
 
 
 def _schema(catalog: dict[str, Clip]) -> dict:
@@ -35,7 +37,9 @@ class GeminiClient:
     def __init__(self, api_key: str, model: str, timeout_s: float,
                  price_in_per_m: float = 0.0, price_out_per_m: float = 0.0):
         self.api_key = api_key
-        self.model = model
+        # "a,b,c": a failover chain; free-tier models are often overloaded (HTTP 503)
+        self.models = [m.strip() for m in model.split(",") if m.strip()]
+        self.model = self.models[0]
         self.timeout_s = timeout_s
         # Google AI Studio free tier: nothing is billed, so the real cost per query is 0 $.
         # A paid price per million tokens can be given to compute the equivalent paid cost.
@@ -53,17 +57,32 @@ class GeminiClient:
                 "responseSchema": _schema(catalog),
             },
         }
+        deadline = time.monotonic() + self.timeout_s
+        for i, model in enumerate(self.models):
+            last = i == len(self.models) - 1
+            try:
+                payload = self._post(model, body, max(0.1, deadline - time.monotonic()))
+                break
+            except urllib.error.HTTPError as exc:
+                if exc.code in RETRYABLE and not last and deadline - time.monotonic() > 0.3:
+                    continue
+                if exc.code == 429:
+                    raise LLMError("Gemini ücretsiz kota sınırına ulaşıldı (HTTP 429)") from exc
+                raise LLMError(f"Gemini HTTP {exc.code} hatası.") from exc
+        choice = self._parse(payload)
+        choice["model"] = model
+        return choice
+
+    def _post(self, model: str, body: dict, timeout: float) -> dict:
         req = urllib.request.Request(
-            API.format(model=self.model), data=json.dumps(body).encode("utf-8"), method="POST",
+            API.format(model=model), data=json.dumps(body).encode("utf-8"), method="POST",
             headers={"Content-Type": "application/json", "x-goog-api-key": self.api_key},
         )
         try:
-            with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
-                payload = json.loads(resp.read().decode("utf-8"))
-        except urllib.error.HTTPError as exc:
-            if exc.code == 429:
-                raise LLMError("Gemini ücretsiz kota sınırına ulaşıldı (HTTP 429)") from exc
-            raise LLMError(f"Gemini HTTP {exc.code} hatası.") from exc
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError:
+            raise
         except (socket.timeout, TimeoutError) as exc:
             raise LLMError("LLM zaman aşımına uğradı.") from exc
         except urllib.error.URLError as exc:
@@ -73,6 +92,7 @@ class GeminiClient:
         except (json.JSONDecodeError, UnicodeDecodeError) as exc:
             raise LLMError("Gemini yanıtı JSON değil.") from exc
 
+    def _parse(self, payload: dict) -> dict:
         try:
             text = "".join(p.get("text", "") for p in payload["candidates"][0]["content"]["parts"])
         except (KeyError, IndexError, TypeError) as exc:

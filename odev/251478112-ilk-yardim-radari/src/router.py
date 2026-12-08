@@ -90,7 +90,7 @@ class Router:
         if clip_id not in self.catalog:
             return self._fallback(f"LLM katalog dışı bir id döndürdü ({str(clip_id)[:40]})", cost, tokens), False
         layer = "fallback" if clip_id == FALLBACK_ID else "llm"
-        reason = f"LLM ({self.model}): {choice.get('reason') or 'bu klibi seçti'}"
+        reason = f"LLM ({choice.get('model') or self.model}): {choice.get('reason') or 'bu klibi seçti'}"
         return self._make(clip_id, choice.get("confidence", 0.5), reason, layer, cost, tokens), True
 
     def _fallback(self, why: str, cost: float = 0.0, tokens: dict | None = None) -> dict:

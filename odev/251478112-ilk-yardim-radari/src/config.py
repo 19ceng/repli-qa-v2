@@ -20,7 +20,7 @@ class Settings:
     rate_limit_per_min: int
     llm_daily_budget: int
     gemini_api_key: str | None = None
-    gemini_model: str = "gemini-2.5-flash-lite"
+    gemini_model: str = "gemini-flash-lite-latest,gemini-3.1-flash-lite"
     llm_provider: str = ""  # "gemini" | "openrouter" | "" (= gemini if its key exists, else openrouter)
 
 
@@ -54,6 +54,6 @@ def get_settings(env_path: Path = ENV_PATH) -> Settings:
         rate_limit_per_min=int(get("RATE_LIMIT_PER_MIN", "20") or 20),
         llm_daily_budget=int(get("LLM_DAILY_BUDGET", "0") or 0),
         gemini_api_key=get("GEMINI_API_KEY") or None,
-        gemini_model=get("GEMINI_MODEL", "gemini-2.5-flash-lite") or "gemini-2.5-flash-lite",
+        gemini_model=get("GEMINI_MODEL", "gemini-flash-lite-latest,gemini-3.1-flash-lite") or "gemini-flash-lite-latest,gemini-3.1-flash-lite",
         llm_provider=get("LLM_PROVIDER").lower(),
     )

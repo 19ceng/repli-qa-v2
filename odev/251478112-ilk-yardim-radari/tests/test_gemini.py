@@ -89,10 +89,6 @@ def test_timeout_and_blocked_answer(monkeypatch):
         gemini.GeminiClient("k", "m", 1).choose("q", CAT)
 
 
-FAILOVER_RED = pytest.mark.xfail(strict=True, reason="TDD-red: 503/429'da yedek modele geçiş henüz yok")
-
-
-@FAILOVER_RED
 def test_failover_to_next_model_on_overload(monkeypatch):
     from src import gemini
     calls = []
