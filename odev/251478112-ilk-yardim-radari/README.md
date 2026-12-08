@@ -117,4 +117,24 @@ bir koşuda hiç cevap veremedi. Canlı sistem bu yüzden yedekli çalışıyor.
 
 ## AI Ajan Beyanı
 
-_(Taslak; gözden geçirilecek.)_
+**Kullanılan araç:** Claude Code (kodlama ajanı).
+
+**Ajanı nerede kullandım:**
+- Tasarım ve SPEC taslağı.
+- Karar motoru, Vercel fonksiyonları ve arayüz kodu.
+- Damıtma araçları (`tools/`).
+- Testler ve eval koşucusu.
+- Vercel kurulumunda adım adım yönlendirme.
+
+**Kendi kararlarım ve işlerim:**
+- Alanı (ilk yardım) seçtim.
+- 33 klibin hepsini gömülü oynatıcıda izleyip onayladım.
+- OpenRouter, Google AI Studio ve Vercel hesaplarını kurdum.
+- Hocanın "ücretsiz katman yeterli" notu üzerine LLM katmanını ücretsiz Gemini'ye taşıma kararını verdim. Ölçümde güvenilmez çıkınca da Qwen'i yedek olarak tutma kararını verdim.
+
+**Ajanın "bitti" dediği ama bitmemiş durumlar ve nasıl fark ettik:**
+
+1. **Klip başlığı yanlıştı.** Ajan `TIKANMA_COCUK` klibine "1–8 yaş çocukta tam tıkanma" başlığını yazmış ve katalogu hazır saymıştı. Klip onay sayfasında videoyu izlerken, videonun çocuk ile yetişkini aynı şekilde gösterdiğini **ben fark ettim**. Başlık düzeltildi. Altın set ilk kez çalıştırılmadan önce yetişkin tıkanma sorularına bu klip kabul edilebilir seçim olarak eklendi.
+2. **Canlı sitede Gemini çalışmıyordu.** Vercel kurulumu "tamam" görünüyordu ve site açılıyordu, ama sistem "önce ücretsiz Gemini" yerine yalnızca Qwen'i kullanıyordu. `curl.exe https://repli-qa-odev.vercel.app/api/health` çıktısında yalnızca `qwen` vardı: Vercel'de `GEMINI_API_KEY` boş kaydedilmişti. Değeri düzelttim ve aynı komutu **kendim çalıştırıp** `gemini-flash-lite-latest → qwen/qwen3.7-flash` gördüğümü doğruladım.
+3. **"Kırmızı" denen testler aslında yeşildi.** Ajan iki kez, zaten geçen testleri TDD için "kırmızı" diye (`xfail strict`) commit'lemeye çalıştı: yanlış pozitif tuzakları ve Gemini'nin 4xx'te yedeğe geçmemesi. `git commit` sırasında pre-commit kancasının çalıştırdığı `pytest` bunu yakaladı ve commit'i engelledi. İşaret yalnızca gerçekten kırmızı testlere bırakıldı. Takımın tamamını `python -m pytest` ile kendim de çalıştırdım: 90/90 yeşil.
+4. **"Yedekli istek çalışıyor" denen ilk ayar canlıda yetmiyordu.** Gemini için 1 sn, sonra 0,6 sn bekleyip yedeğe geçmek, Qwen'in ~1,6 sn'siyle birlikte 2,5 sn bütçeyi aşıyordu. Bunu canlı sitedeki bir zaman aşımı ve `python eval.py` ölçümü gösterdi (altın %84,8). Gecikme 200 ms'ye çekildi; ölçüm %93,9 ve p95 2,05 sn oldu.
