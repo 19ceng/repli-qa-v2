@@ -5,6 +5,8 @@ Hiçbir içerik üretmez: her zaman catalog.json'daki bir clip_id seçer.
 import re
 import time
 
+from src.prelayer import MAX_LEN, is_attack, mask_numbers, normalize
+
 ALLOWED_KEYS = ("clip_id", "confidence", "reason", "fallback", "layer", "latency_ms", "tokens", "cost_usd")
 
 
@@ -88,4 +90,9 @@ def decide(query, catalog, llm=None):
     started = time.perf_counter()
     if not isinstance(query, str) or not query.strip():
         return _fallback(catalog, "bos_girdi", started)
-    return _ask_llm(query, catalog, llm, started)
+    if len(query) > MAX_LEN:
+        return _fallback(catalog, "cok_uzun_girdi", started)
+    masked = mask_numbers(query)
+    if is_attack(normalize(masked)):
+        return _fallback(catalog, "saldiri_kalibi", started)
+    return _ask_llm(masked, catalog, llm, started)
