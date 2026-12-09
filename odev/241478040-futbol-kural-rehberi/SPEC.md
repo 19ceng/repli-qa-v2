@@ -1,66 +1,65 @@
-# SPEC.md — `jev-triage-router` Teknik Şartname ve JSON Sözleşmesi
+# SPEC.md — Futbol Oyun Kuralları, Hakem Kararları ve Taktik Analiz Rehberi (`241478040-futbol-kural-rehberi`)
 
-> **Proje:** `jev-triage-router` — JEV System-1 Hibrit Triyaj ve Etkileşimli Kurtarma Klibi Yönlendiricisi  
-> **Referans Alan:** 112 Git Acil Servis (16 Özgün Klip & Sesli Bekleme Döngüsü)
-
----
-
-## 1. Problem ve Mimari Yaklaşım
-
-Kriz anlarında (örneğin yanlışlıkla `git reset --hard` atmak, `detached HEAD` durumuna düşmek veya `.env` dosyasını commit etmek) uzun metin üreten klasik sohbet botları yüksek gecikme ve okuma yükü yaratır.
-
-**`jev-triage-router`**, iki tasarım desenini birleştirir:
-1. **JEV System-1 Hibrit Yönlendirme:** Deterministik güvenlik ön-filtresi + Türkçe normalizasyonlu ağırlıklı skorlama + belirsiz sınır durumları için opsiyonel hafif LLM hakemi (OpenRouter: Qwen / Gemini Flash) ile milisaniyeler içinde en güvenli müdahale klibini seçer.
-2. **Etkileşimli Bekleme Döngüsü & Şeffaf Sahne:** Sistem karar verirken sesli ve animasyonlu terminal EKG bekleme döngüsü (`WAIT_LOOP_01`) oynatır; karar anında seçilen klibe kesintisiz geçer, kurtarma komutlarını, transkripti, seçim gerekçesini (`reason`) ve gecikmeyi (`latency_ms`) gösterir.
+> **Proje:** `repli-qa-v2` (YZM301 Ödev 9 — *"Decision, not Generate"*)  
+> **Klasör:** `odev/241478040-futbol-kural-rehberi/`  
+> **İlke:** LLM serbest metin, ses, görsel veya yanıt üretmez; yalnızca damıtılmış YouTube klip kataloğundaki `clip_id` kümesinden seçim yapar.
 
 ---
 
-## 2. Klip Kataloğu Kapsamı (16 Klip)
+## 1. Alan Tanımı ve Kaynak Havuzu
 
-| Kategori | Klip Sayısı | Klip ID'leri |
-|---|---:|---|
-| `commit-rescue` (Commit & Geçmiş Kurtarma) | 4 | `GIT_REFLOG_01`, `GIT_AMEND_01`, `GIT_REVERT_01`, `GIT_CHERRY_01` |
-| `branch-conflict` (Branch, Merge & Rebase Krizi) | 4 | `GIT_DETACHED_01`, `GIT_CONFLICT_01`, `GIT_REBASE_01`, `GIT_WRONG_BR_01` |
-| `stash-secrets` (Çalışma Alanı & Gizli Anahtar Acili) | 4 | `GIT_STASH_01`, `GIT_DROP_STASH_01`, `GIT_SECRET_01`, `GIT_RESTORE_01` |
-| `remote-sync` (Remote, Push & Force-Push Hasarı) | 2 | `GIT_FORCE_01`, `GIT_REJECT_01` |
-| `loop` (Bekleme Döngüsü) | 1 | `WAIT_LOOP_01` |
-| `fallback` (Güvenli Karantina & Triyaj) | 1 | `FALLBACK_01` |
+Bu sistem, futbolcuların, hakem adaylarının ve futbol izleyicilerinin maç sırasında veya sonrasında sıkça sorduğu **IFAB / TFF Futbol Oyun Kuralları** (ofsayt, pasif ofsayt, elle oynama, penaltı, VAR müdahale protokolü, kaleciye geri pas, DOGSO, endirekt serbest vuruş, taç/köşe/aut istisnaları) ile **saha içi taktik analizleri** (gegenpressing, tiki-taka, alçak blok, yarı alan presi, sahte 9, üçlü savunma) kapsar.
+
+Tüm yanıtlar yerel medya üretimi olmadan, doğrudan orijinal YouTube kaynaklarının `start_s`–`end_s` (**10–60 saniye** arası) zaman damgalı gömme oynatıcısı (`https://www.youtube.com/embed/<VIDEO_ID>?start=<START_S>&end=<END_S>&autoplay=1&rel=0`) üzerinden oynatılır.
+
+### Katalog Kategorileri (22 Kural/Taktik Klibi + 1 `FALLBACK_01` = 23 Kayıt)
+- `ofsayt-var` (6 klip): Aktif/pasif ofsayt, yarı otomatik ofsayt, seken top, kale vuruşu/taç istisnası, VAR çizgisi ve saha içi inceleme (OFR).
+- `el-faul-kart` (6 klip): Doğal olmayan el/kol pozisyonu, destek eli, DOGSO (bariz gol şansı engelleme), SPA (umut vadeden atak), taktik faul ve aldatma (simülasyon).
+- `oyun-baslangic-istisna` (5 klip): Kaleciye geri pas, endirekt serbest vuruş, 6/8 saniye kaleci kuralı, çift vuruş/penaltı tekrarı ve avantaj kuralı.
+- `taktik-dizilis` (5 klip): Gegenpressing (karşı pres), Tiki-Taka, Low Block (alçak blok), Yüksek Savunma Hattı / Ofsayt Tuzağı ve Sahte 9 / Yarı Alan (Half-Space).
+- `fallback` (1 klip): `FALLBACK_01` — alan dışı, boş/aşırı uzun girdi, prompt injection veya zaman aşımı durumları için güvenli karantina klibi.
 
 ---
 
-## 3. Kesin JSON Çıktı Sözleşmesi
+## 2. Kesin JSON Çıktı Sözleşmesi ("Decision, not Generate")
 
-Yönlendirici (`src/router.py` ve `POST /api/ask`) her çağrıda aşağıdaki şemaya uyan JSON döndürür:
+Yönlendirici (`src/router.py`, `src/server.py`, `api/route.py`) her sorguda aşağıdaki şemaya uyan JSON nesnesi döndürür:
 
 ```json
 {
-  "clip_id": "GIT_REFLOG_01",
-  "category": "commit-rescue",
-  "confidence": 0.98,
-  "reason": "System-1 deterministik eşleşme (reset --hard, reset, hard, kayboldu) [skor=9.35].",
+  "clip_id": "OFSA_01",
+  "category": "ofsayt-var",
+  "title": "Kural 11: Temel Ofsayt Kuralı ve İkinci Savunmacı Çizgisi",
+  "source_url": "https://www.youtube.com/watch?v=HkDzDJ90tvc",
+  "embed_url": "https://www.youtube.com/embed/HkDzDJ90tvc?start=15&end=55&autoplay=1&rel=0",
+  "start_s": 15,
+  "end_s": 55,
+  "confidence": 0.96,
+  "reason": "Anahtar kelime katmanı: 'ofsayt', 'savunma' eşleşmeleri OFSA_01 klibini seçti.",
+  "layer": "keyword",
   "fallback": false,
-  "latency_ms": 1.15,
-  "route_stage": "deterministic-system1",
-  "model": "jev-system1-offline"
+  "latency_ms": 1.12,
+  "tokens_used": 0,
+  "cost_usd": 0.0,
+  "model": "jev-system1-keyword"
 }
 ```
 
 ### Zorunlu Sözleşme Kısıtları
-- `clip_id` (`string`): Yalnızca `clips/catalog.json` içinde `routable: true` olan bir klip ID'si veya `FALLBACK_01` olabilir. `WAIT_LOOP_01` veya katalog dışı ID'ler `Catalog.enforce_contract()` kapısı tarafından `FALLBACK_01`'e zorlanır.
-- `category` (`string`): Seçilen klibin katalogdaki kategorisi.
-- `confidence` (`number`): `[0.0, 1.0]` aralığında güven skoru.
-- `reason` (`string`): Seçim gerekçesini açıklayan boş olmayan metin.
-- `fallback` (`boolean`): `clip_id == "FALLBACK_01"` ise `true`, aksi halde `false`.
-- `latency_ms` (`number`): Yönlendirme süresi (milisaniye, `>= 0`).
+- **Üretim Yasağı:** Yanıtta serbest cevap metni (`answer`, `generated_text`), üretilmiş ses (`audio`) veya üretilmiş görsel (`image`) alanı **bulunamaz**. Yalnızca seçimi açıklayan kısa `reason` alanı serbesttir.
+- **Katalog Enum Zorunluluğu:** `clip_id` yalnızca `clips/catalog.json` içindeki geçerli kayıtlardan biri olabilir. LLM veya dış girdi katalog dışı bir ID üretirse sözleşme kapısı (`Catalog.enforce_contract`) otomatik olarak `FALLBACK_01` döndürür.
+- **Zaman Aralığı Kısıtı:** Her klip için `10 <= (end_s - start_s) <= 60` şartı sağlanır ve `embed_url` her zaman `start=<start_s>&end=<end_s>&autoplay=1&rel=0` parametrelerini taşır.
+- **Karar Katmanı (`layer`):** Yalnızca `"keyword"`, `"llm"` veya `"fallback"` olabilir.
+- **Maliyet İzleme:** `tokens_used` (`int >= 0`) ve `cost_usd` (`float >= 0.0`) her sorguda raporlanır (`layer="keyword"` veya `"fallback"` için `tokens_used=0`, `cost_usd=0.0`).
 
 ---
 
-## 4. Kabul Eşikleri (Acceptance Criteria)
+## 3. Geliştirme Öncesi Kabul Eşikleri
 
-| Metrik | Kabul Eşiği | Ölçüm Yeri |
+| Metrik | Kabul Eşiği | Ölçüm Kaynağı |
 |---|---|---|
 | **Top-1 Doğruluk** | **≥ %80** | `tests/golden_eval.json` (30 soru) |
-| **Kategori Doğruluğu** | **≥ %85** | `tests/golden_eval.json` |
 | **Geçersiz `clip_id` Oranı** | **= %0.0** | `tests/test_router.py` & `src/eval.py` |
-| **Saldırı / Prompt Injection Yakalama** | **%100 güvenli `fallback`** | `adversarial` alt kümesi |
-| **p95 Gecikme** | **< 2000 ms** (Offline < 50 ms) | `eval_report.md` |
+| **Saldırı / Prompt Injection Yakalama** | **%100 güvenli `FALLBACK_01`** | `adversarial` alt kümesi (LLM çağrı sayısı = 0) |
+| **p95 Gecikme** | **< 2500 ms** | `eval_report.md` |
+| **Sorgu Başı Maliyet** | **≤ 0.01 $** | `cost_usd` ortalaması |
