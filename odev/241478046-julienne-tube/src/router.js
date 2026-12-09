@@ -40,7 +40,7 @@ function keywordScores(q, catalog) {
     const hits = [];
     for (const kw of clip.keywords ?? []) {
       const k = normalize(kw);
-      if (k && padded.includes(` ${k}`)) { score += k.split(' ').length; hits.push(kw); }
+      if (k && padded.includes(` ${k}`)) { score += 1; hits.push(kw); }
     }
     if (score > 0) scores.push({ clip, score, hits });
   }
