@@ -1,0 +1,227 @@
+{
+  "domain": "dolandiricilik-radari",
+  "note_tr": "Tum source_url'ler gercek, var olan YouTube videolaridir (oEmbed ile dogrulandi). start_s/end_s degerleri 'timestamp_provisional: true' olan kliplerde GECICIDIR: gercek sure/altyazi tarayici ile izlenerek dogrulanamadi (bkz. README > Bilinen Sinirlama). Canli derse kadar her klip bir kez izlenip aralik+transcript elle duzeltilmelidir.",
+  "clips": [
+    {
+      "clip_id": "KARGO_SMS_01",
+      "title": "Kargo SMS Dolandırıcılığı: Sahte Mesajı Anlamanın 4 Yolu",
+      "source_url": "https://www.youtube.com/watch?v=_iZI8nTdPuE",
+      "start_s": 0,
+      "end_s": 25,
+      "transcript": "Kargonuz gümrükte bekliyor diyen, içinde link olan SMS'lere dikkat edin; linke tıklamak kart ve kişisel bilgilerinizin çalınmasına yol açabilir.",
+      "tags": ["kargo", "sms", "link", "gumruk", "takip"],
+      "timestamp_provisional": true
+    },
+    {
+      "clip_id": "PHISHING_MAIL_01",
+      "title": "Oltalama E-postalarını Nasıl Anlaşılır? // Konuk: Altuğ Kale",
+      "source_url": "https://www.youtube.com/watch?v=DkHQLnLZWuY",
+      "start_s": 0,
+      "end_s": 25,
+      "transcript": "Sahte e-postalar genelde gönderen adresinde ufak bir harf farkı, aciliyet hissi veren bir başlık ve tıklamanız istenen bir link içerir.",
+      "tags": ["phishing", "oltalama", "e-posta", "link"],
+      "timestamp_provisional": true
+    },
+    {
+      "clip_id": "QR_KOD_01",
+      "title": "QR Kodu (Barkod) Dolandırıcılığına Dikkat! Sahte QR Kod Nasıl Anlaşılır?",
+      "source_url": "https://www.youtube.com/watch?v=Pqhfm9f5Wz0",
+      "start_s": 0,
+      "end_s": 25,
+      "transcript": "Otopark veya restoranlardaki orijinal QR kodun üzerine yapıştırılan sahte bir karekod, sizi gerçek ödeme sayfasına benzeyen sahte bir siteye yönlendirebilir.",
+      "tags": ["qr", "karekod", "odeme", "sahte-site"],
+      "timestamp_provisional": true
+    },
+    {
+      "clip_id": "QR_KOD_02",
+      "title": "Banka Hesabını - Fotoğraflarını Ele Geçirirler! QR Kod Dolandırıcılığı!",
+      "source_url": "https://www.youtube.com/watch?v=eygeo2WOfcI",
+      "start_s": 0,
+      "end_s": 25,
+      "transcript": "Sahte bir karekodu okutup açılan uygulamaya izin verdiğinizde, dolandırıcılar telefonunuzdaki banka uygulamasına ve fotoğraflarınıza erişim sağlayabilir.",
+      "tags": ["qr", "karekod", "banka", "izin"],
+      "timestamp_provisional": true
+    },
+    {
+      "clip_id": "DEEPFAKE_SES_01",
+      "title": "Yapay Zeka Dolandırıcılığı Arttı! CNN TÜRK Spikerini De Yapay Zekayla Taklit Ettiler",
+      "source_url": "https://www.youtube.com/watch?v=cxgyQf9IxnM",
+      "start_s": 0,
+      "end_s": 25,
+      "transcript": "Yapay zeka ile klonlanan bir ses veya görüntü, tanıdığınız birinin sizi arayıp acil para istemesi gibi senaryolarda kullanılabiliyor; telefonda sesi tanımak artık yeterli bir doğrulama değil.",
+      "tags": ["deepfake", "ses-klonlama", "ai", "yapay-zeka"],
+      "timestamp_provisional": true
+    },
+    {
+      "clip_id": "SAHTE_SAVCI_01",
+      "title": "O Sahte Savcı Tutuklandı! \"Savcıyım\" Yalanıyla Metrobüste Yolcuyu Tehdit Etmişti",
+      "source_url": "https://www.youtube.com/watch?v=u-iC91csZhI",
+      "start_s": 0,
+      "end_s": 25,
+      "transcript": "Kendini savcı veya polis olarak tanıtıp telefonda \"soruşturma var, hesabını boşalt\" diyen kişiler dolandırıcıdır; gerçek savcılık telefonla işlem yaptırmaz.",
+      "tags": ["savci", "polis", "tehdit", "sorusturma"],
+      "timestamp_provisional": true
+    },
+    {
+      "clip_id": "BANKA_VISHING_01",
+      "title": "Şeytani Dolandırıcılık Yöntemi! Banka Hesabını Boşaltırlar! Bunu Hemen Yap.",
+      "source_url": "https://www.youtube.com/watch?v=sSeiXhJMUFs",
+      "start_s": 0,
+      "end_s": 25,
+      "transcript": "Kendini banka çalışanı olarak tanıtan arayan, güvenlik gerekçesiyle kart numaranızı, şifrenizi veya SMS doğrulama kodunuzu ister; banka bunları asla telefonda sormaz.",
+      "tags": ["banka", "vishing", "arama", "sifre", "kart"],
+      "timestamp_provisional": true
+    },
+    {
+      "clip_id": "BANKA_444_SPOOF_01",
+      "title": "DİKKAT! Dolandırıcılar Bankaların 444'lü Numaralarını Ele Geçirdi",
+      "source_url": "https://www.youtube.com/watch?v=f-e4kkW0AB4",
+      "start_s": 0,
+      "end_s": 25,
+      "transcript": "Ekranda bankanızın gerçek 444'lü numarası görünse bile arayanın banka olduğu garanti değildir; numara taklit edilebiliyor (caller ID spoofing).",
+      "tags": ["banka", "444", "caller-id", "vishing"],
+      "timestamp_provisional": true
+    },
+    {
+      "clip_id": "KRIPTO_01",
+      "title": "Eskişehir'de kripto para dolandırıcılığı yapan 2 şahıs yakalandı",
+      "source_url": "https://www.youtube.com/watch?v=ypYychJCPhQ",
+      "start_s": 0,
+      "end_s": 25,
+      "transcript": "Sahte yatırım danışmanlığı yaparak kısa sürede yüksek kazanç vaat eden şahıslar, topladıkları parayla kayboldu.",
+      "tags": ["kripto", "yatirim", "vaat", "danismanlik"],
+      "timestamp_provisional": true
+    },
+    {
+      "clip_id": "KRIPTO_03",
+      "title": "Kripto Para Dolandırıcılığı ve Hukuki Sorumluluk",
+      "source_url": "https://www.youtube.com/watch?v=9qlLJ5OpR0w",
+      "start_s": 0,
+      "end_s": 25,
+      "transcript": "Kripto para dolandırıcılığına uğrayan kişinin hangi hukuki yollara başvurabileceği ve savcılığa nasıl başvurulacağı anlatılıyor.",
+      "tags": ["kripto", "hukuk", "sikayet", "savcilik"],
+      "timestamp_provisional": true
+    },
+    {
+      "clip_id": "KRIPTO_04",
+      "title": "Kripto para borsasında dolandırıcılık",
+      "source_url": "https://www.youtube.com/watch?v=Sb8qYVGEz18",
+      "start_s": 0,
+      "end_s": 25,
+      "transcript": "Sahte veya düzenlenmemiş bir kripto borsasına yatırılan paranın çekilemediği, borsanın aniden kapandığı bir vaka anlatılıyor.",
+      "tags": ["kripto", "borsa", "yatirim"],
+      "timestamp_provisional": true
+    },
+    {
+      "clip_id": "IS_ILANI_01",
+      "title": "Kolay Para Vaadiyle \"Görev Yap Kazan\" Dolandırıcılığı!",
+      "source_url": "https://www.youtube.com/watch?v=-HQ6x_n3y0M",
+      "start_s": 0,
+      "end_s": 25,
+      "transcript": "\"Günde X lira kazan\" diyen görev uygulamaları önce küçük ödemeler yapar, sonra sizi daha büyük tutarlar yatırmaya ikna edip parayla kaybolur.",
+      "tags": ["is-ilani", "evden-is", "gorev-yap-kazan"],
+      "timestamp_provisional": true
+    },
+    {
+      "clip_id": "IS_ILANI_02",
+      "title": "Evde Paketleme Tuzağı: 550 TL'den 15 Bin TL'ye!",
+      "source_url": "https://www.youtube.com/shorts/MnDaPdxtpbo",
+      "start_s": 0,
+      "end_s": 60,
+      "transcript": "Evde paketleme işi için küçük bir \"malzeme bedeli\" istenir, sonra bu tutar her seferinde daha büyük bir miktara çıkarılır; iş hiç ödenmez.",
+      "tags": ["is-ilani", "evde-paketleme", "malzeme-bedeli"],
+      "timestamp_provisional": true
+    },
+    {
+      "clip_id": "IS_ILANI_03",
+      "title": "Günlük 2.000-3.500 TL KAZAN! Evden İş Fırsatı (Dijital Dolandırıcılık)",
+      "source_url": "https://www.youtube.com/watch?v=PlSF0ZoaxYI",
+      "start_s": 0,
+      "end_s": 25,
+      "transcript": "Sabit ve abartılı günlük kazanç vaat eden evden iş ilanları, genelde önce sizden üyelik veya kayıt ücreti ister.",
+      "tags": ["is-ilani", "evden-is", "uyelik-ucreti"],
+      "timestamp_provisional": true
+    },
+    {
+      "clip_id": "IS_ILANI_04",
+      "title": "Evde Paketleme İşi Güvenilir mi? Dolandırıcılık Tehlikesi",
+      "source_url": "https://www.youtube.com/watch?v=LbYdJtJd8S8",
+      "start_s": 0,
+      "end_s": 25,
+      "transcript": "Evde paketleme ilanlarının güvenilir olup olmadığı, hangi işaretlerin dolandırıcılığa işaret ettiği değerlendiriliyor.",
+      "tags": ["is-ilani", "evde-paketleme", "guvenilirlik"],
+      "timestamp_provisional": true
+    },
+    {
+      "clip_id": "VERGI_DAIRESI_01",
+      "title": "Vergi Borcunuz Var Diye Aradılarsa Dikkat! \"Vergi Dairesi Arar mı?\"",
+      "source_url": "https://www.youtube.com/watch?v=z5fe4njN_Xs",
+      "start_s": 0,
+      "end_s": 25,
+      "transcript": "Vergi dairesi borç bildirimini telefonla değil resmi yazıyla veya e-Devlet üzerinden yapar; telefonda borç ödemesi isteyen arama dolandırıcılıktır.",
+      "tags": ["vergi-dairesi", "vishing", "arama", "borc"],
+      "timestamp_provisional": true
+    },
+    {
+      "clip_id": "EDEVLET_HILE_01",
+      "title": "Dolandırıcılardan \"E-Devlet\" hilesi... Avukat Gökhan Ahi yanıtladı",
+      "source_url": "https://www.youtube.com/watch?v=NfaQuIFQP_k",
+      "start_s": 0,
+      "end_s": 25,
+      "transcript": "Sahte e-Devlet linkleri üzerinden T.C. kimlik no ve şifre girmeniz istenir; bu bilgiler girildiğinde hesabınız ele geçirilebilir.",
+      "tags": ["e-devlet", "phishing", "sifre", "tc-kimlik"],
+      "timestamp_provisional": true
+    },
+    {
+      "clip_id": "PTT_TEBLIGAT_01",
+      "title": "PTT'den Sahte Tebligat mı Geldi? e-Devlet Şifrenizi Çalıyorlar!",
+      "source_url": "https://www.youtube.com/watch?v=Og2EPeVqQsI",
+      "start_s": 0,
+      "end_s": 25,
+      "transcript": "PTT adına gelen sahte tebligat SMS'indeki linke tıklayıp bilgi girmek, e-Devlet şifrenizin çalınmasına yol açar.",
+      "tags": ["ptt", "e-devlet", "tebligat", "sms"],
+      "timestamp_provisional": true
+    },
+    {
+      "clip_id": "SAHTE_SITE_01",
+      "title": "Sahte sitesi kurup dolandırmışlar",
+      "source_url": "https://www.youtube.com/watch?v=NKya31ZFrOk",
+      "start_s": 0,
+      "end_s": 25,
+      "transcript": "Gerçek bir markanın görünümünü taklit eden sahte bir alışveriş sitesi kurulmuş, ödeme alınmış ama ürün hiç gönderilmemiş.",
+      "tags": ["e-ticaret", "sahte-site", "alisveris", "odeme"],
+      "timestamp_provisional": true
+    },
+    {
+      "clip_id": "FATURA_KAPIDA_01",
+      "title": "Yine fatura dolandırıcılığı!",
+      "source_url": "https://www.youtube.com/watch?v=T5Vyt935D2A",
+      "start_s": 0,
+      "end_s": 25,
+      "transcript": "Doğalgaz veya elektrik kurumu çalışanı kılığında kapıya gelen kişi, sayaç kontrolü bahanesiyle eve girip para veya değerli eşya çalabilir.",
+      "tags": ["fatura", "kapida-dolandiricilik", "sayac", "dogalgaz"],
+      "timestamp_provisional": true
+    },
+    {
+      "clip_id": "BAHIS_SITESI_01",
+      "title": "Yasa Dışı Bahis Siteleri Parayı Sisteme Sokup Aklamak İçin Hesap Kiralamış!",
+      "source_url": "https://www.youtube.com/watch?v=73z37qjSyrE",
+      "start_s": 0,
+      "end_s": 25,
+      "transcript": "Yasa dışı bahis siteleri, kara para aklamak için sıradan vatandaşların banka hesaplarını kiralıyor; hesabını kiraya veren kişi de suça dahil olabiliyor.",
+      "tags": ["bahis", "kara-para", "hesap-kiralama"],
+      "timestamp_provisional": true
+    },
+    {
+      "clip_id": "FALLBACK_GENEL",
+      "title": "Genel uyarı: şüpheli arama/mesaj aldıysanız önce resmi kanaldan doğrulayın",
+      "source_url": "https://www.youtube.com/watch?v=sSeiXhJMUFs",
+      "start_s": 30,
+      "end_s": 50,
+      "transcript": "Hangi dolandırıcılık türü olursa olsun ortak kural aynıdır: telefonda şifre veya doğrulama kodu paylaşmayın, aramayı kapatıp kurumu resmi numarasından kendiniz arayın.",
+      "tags": [],
+      "is_fallback": true,
+      "timestamp_provisional": true
+    }
+  ]
+}
