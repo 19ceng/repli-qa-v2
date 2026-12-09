@@ -1,0 +1,16 @@
+{
+  "name": "var-odasi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VAR Odası: futbol pozisyonunu anlat, kural anlatan videonun tam o 10-60 saniyesi oynasın (decision, not generate).",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "eval": "node tests/run_eval.mjs",
+    "dev": "node src/server.js",
+    "hooks": "node .githooks/install.mjs"
+  }
+}
