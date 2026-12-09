@@ -109,3 +109,10 @@ test('LLM\'e giden liste yalnızca clip_id + title + tags içerir (transkript yo
   for (const item of list) assert.deepEqual(Object.keys(item).sort(), ['clip_id', 'tags', 'title']);
   assert.ok(!JSON.stringify(list).includes('GIZLI_TRANSKRIPT'));
 });
+
+test('Ön katman: iki klibe birer anahtar kelime eşleşmesi (kelime sayısı fark etmez) belirsizdir → LLM\'e gider', async () => {
+  const llm = fakeSelector({ clip_id: 'SOGAN_01', confidence: 0.7, reason: 'soğan ağır basıyor' });
+  const r = await route('kibrit çöpü gibi soğan', { catalog, selector: llm });
+  assert.equal(llm.calls.length, 1, 'beraberlikte LLM çağrılmalı');
+  assert.equal(r.layer, 'llm');
+});
