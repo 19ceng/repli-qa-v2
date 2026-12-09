@@ -1,0 +1,5 @@
+{
+  "functions": {
+    "api/route.js": { "includeFiles": "catalog.json", "maxDuration": 10 }
+  }
+}
