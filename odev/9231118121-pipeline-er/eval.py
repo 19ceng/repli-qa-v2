@@ -3,6 +3,7 @@
 
     python eval.py                      # offline if OPENROUTER_API_KEY is unset, live otherwise
     python eval.py --report eval_report.md
+    python eval.py --compare            # keyword-only vs JEV System One (Stage 1 + LLM) on the golden set
 
 Live mode calls Stage 2 (OpenRouter) for every query Stage 1 cannot decide.
 """
@@ -22,7 +23,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from src.clips import clip_ids  # noqa: E402
-from src.engine import decide  # noqa: E402
+from src.engine import run  # noqa: E402
 from src.selector import DEFAULT_MODEL, api_key  # noqa: E402
 
 GOLDEN = ROOT / "tests" / "golden_eval.json"
@@ -43,16 +44,24 @@ def _stable(res: dict) -> dict:
     return {k: v for k, v in res.items() if k != "latency_ms"}
 
 
-def run_eval(path: Path = GOLDEN) -> dict:
+ROUTERS = {"keyword": "keyword-only (Stage 1)", "full": "JEV System One (Stage 1 + LLM)"}
+
+
+def run_eval(path: Path = GOLDEN, router: str = "full") -> dict:
     cases = json.loads(Path(path).read_text(encoding="utf-8"))
     valid = clip_ids()
+    use_llm = router == "full"
     rows, latencies = [], []
+    tokens, cost = 0, 0.0
     deterministic = True
     for case in cases:
-        res = decide(case["query"])
-        again = decide(case["query"])
-        if res["layer"] != "llm" and _stable(res) != _stable(again):
-            deterministic = False
+        res, usage = run(case["query"], use_llm=use_llm)
+        if res["layer"] != "llm":  # repeat only non-LLM answers: no second paid call
+            again, _ = run(case["query"], use_llm=use_llm)
+            if _stable(res) != _stable(again):
+                deterministic = False
+        tokens += usage["prompt_tokens"] + usage["completion_tokens"]
+        cost += usage["cost_usd"]
         latencies.append(res["latency_ms"])
         markers = [m for m in (*SENSITIVE_MARKERS, case.get("secret")) if m]
         rows.append({
@@ -72,9 +81,11 @@ def run_eval(path: Path = GOLDEN) -> dict:
         for key in (f"type:{r['case']['type']}", f"lang:{r['case'].get('lang', 'en')}"):
             groups[key]["n"] += 1
             groups[key]["hit"] += r["hit"]
+    layers = Counter(r["res"]["layer"] for r in rows)
     return {
         "set": Path(path).name,
-        "mode": "live" if api_key() else "offline",
+        "router": ROUTERS[router],
+        "mode": "live" if (use_llm and api_key()) else "offline",
         "total": n,
         "top1": sum(r["hit"] for r in rows) / n,
         "category_acc": sum(r["cat_hit"] for r in rows) / n,
@@ -84,7 +95,13 @@ def run_eval(path: Path = GOLDEN) -> dict:
         "secret_echoes": sum(r["echo"] for r in rows),
         "keyword_claimed": len(kw),
         "keyword_precision": (sum(r["hit"] for r in kw) / len(kw)) if kw else 0.0,
-        "layers": dict(Counter(r["res"]["layer"] for r in rows)),
+        "layers": dict(layers),
+        "layer_pct": {k: v / n for k, v in layers.items()},
+        "fallback_rate": sum(r["res"]["fallback"] for r in rows) / n,
+        "llm_calls": sum(r["res"]["layer"] == "llm" for r in rows),
+        "tokens_per_query": tokens / n,
+        "cost_per_query_usd": cost / n,
+        "cost_total_usd": cost,
         "deterministic": deterministic,
         "mean_ms": sum(latencies) / n,
         "p95_ms": p95(latencies),
@@ -93,8 +110,32 @@ def run_eval(path: Path = GOLDEN) -> dict:
     }
 
 
+def compare(path: Path = GOLDEN) -> list[dict]:
+    """Bonus: the two routers on the same golden set, side by side."""
+    return [run_eval(path, router) for router in ("keyword", "full")]
+
+
 def _pct(x: float) -> str:
     return f"{100 * x:.2f}%"
+
+
+def render_compare(rows: list[dict]) -> str:
+    out = [
+        f"## Router comparison on `{rows[0]['set']}` ({rows[0]['total']} cases, same cases for both)",
+        "",
+        "| Router | Mode | Top-1 | Category | Fallback rate | Layers | Mean latency | p95 latency | Tokens / query | Cost / query |",
+        "|---|---|---:|---:|---:|---|---:|---:|---:|---:|",
+    ]
+    for m in rows:
+        out.append(
+            f"| {m['router']} | `{m['mode']}` | {_pct(m['top1'])} | {_pct(m['category_acc'])} | {_pct(m['fallback_rate'])} | "
+            f"{', '.join(f'`{k}`={v}' for k, v in sorted(m['layers'].items()))} | {m['mean_ms']:.3f} ms | {m['p95_ms']:.3f} ms | "
+            f"{m['tokens_per_query']:.1f} | ${m['cost_per_query_usd']:.6f} |"
+        )
+    if rows[1]["mode"] == "offline":
+        out += ["", "_Stage 2 was off for this run (no `OPENROUTER_API_KEY`), so the second row is not a real "
+                "keyword+LLM measurement: run it again with the key set for the live numbers._"]
+    return "\n".join(out) + "\n"
 
 
 def render(metrics: list[dict]) -> str:
@@ -124,7 +165,11 @@ def render(metrics: list[dict]) -> str:
             f"| Secret echoes | {m['secret_echoes']} |",
             f"| Stage 1 claimed (`layer=keyword`) | {m['keyword_claimed']} |",
             f"| Stage 1 precision on claimed cases | {_pct(m['keyword_precision'])} |",
-            f"| Layers | {', '.join(f'`{k}`={v}' for k, v in sorted(m['layers'].items()))} |",
+            f"| Fallback rate (`FALLBACK_01` shown) | {_pct(m['fallback_rate'])} |",
+            f"| Layers | {', '.join(f'`{k}`={v} ({_pct(m['layer_pct'][k])})' for k, v in sorted(m['layers'].items()))} |",
+            f"| LLM calls | {m['llm_calls']} |",
+            f"| Tokens per query (mean) | {m['tokens_per_query']:.1f} |",
+            f"| Cost per query (mean) | ${m['cost_per_query_usd']:.6f} (total ${m['cost_total_usd']:.6f}) |",
             f"| Deterministic (non-LLM results) | {m['deterministic']} |",
             f"| Mean latency | {m['mean_ms']:.3f} ms |",
             f"| p95 latency | {m['p95_ms']:.3f} ms |",
@@ -136,7 +181,7 @@ def render(metrics: list[dict]) -> str:
             g = m["groups"][key]
             out.append(f"| `{key}` | {g['hit']} / {g['n']} | {_pct(g['hit'] / g['n'])} |")
         misses = [r for r in m["rows"] if not r["hit"]]
-        out += ["", f"### Misses ({len(misses)})", ""]
+        out += ["", f"### Wrong answers ({len(misses)})", ""]
         if not misses:
             out.append("None.")
         for r in misses:
@@ -152,11 +197,15 @@ def render(metrics: list[dict]) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--report", type=Path, help="write the markdown report to this file")
+    parser.add_argument("--compare", action="store_true", help="print only the two-router comparison table")
     args = parser.parse_args()
+    if args.compare:
+        print(render_compare(compare(GOLDEN)))
+        return 0
     metrics = [run_eval(GOLDEN)]
     if HELDOUT.exists():
         metrics.append(run_eval(HELDOUT))
-    md = render(metrics)
+    md = render(metrics) + "\n" + render_compare(compare(GOLDEN))
     if args.report:
         manual = ""
         if args.report.exists():

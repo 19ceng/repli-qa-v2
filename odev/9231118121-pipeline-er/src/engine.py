@@ -23,10 +23,13 @@ def _fallback(reason: str) -> dict:
     return {"clip_id": FALLBACK_ID, "category": "fallback", "confidence": 0.0, "reason": reason, "layer": "fallback"}
 
 
-def run(query) -> tuple[dict, dict]:
+def run(query, use_llm: bool = True) -> tuple[dict, dict]:
+    """use_llm=False is the keyword-only router used as the baseline in `eval.py --compare`."""
     t0 = time.perf_counter()
     usage = selector.no_usage()
     result = stage1.check(query)
+    if result is None and not use_llm:
+        result = _fallback("Keyword-only router: no Stage 1 match; showing the safe fallback clip.")
     if result is None:
         catalog = list(clips_by_id().values())
         choice, note, usage = selector.select(query, catalog)

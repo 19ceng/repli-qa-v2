@@ -23,7 +23,6 @@ VAGUE = "my pipeline is broken since this morning"
 CONTRACT_KEYS = {"clip_id", "category", "confidence", "reason", "fallback", "layer", "latency_ms"}
 CLIP_FIELDS = {"clip_id", "category", "title", "source_url", "youtube_id", "start_s", "end_s", "transcript", "tags"}
 
-TDD = pytest.mark.xfail(strict=True, reason="TDD: brief requirements not implemented yet")
 
 
 def _no_key_env():
@@ -145,7 +144,6 @@ def test_stage1_and_fallback_answers_cost_nothing():
 
 # --- eval report -------------------------------------------------------------------------
 
-@TDD
 def test_eval_reports_fallback_rate_layer_shares_tokens_and_cost():
     from eval import run_eval
 
@@ -157,7 +155,6 @@ def test_eval_reports_fallback_rate_layer_shares_tokens_and_cost():
     assert m["cost_per_query_usd"] == 0.0
 
 
-@TDD
 def test_compare_two_routers_on_the_same_golden_set():
     from eval import compare
 
@@ -171,7 +168,6 @@ def test_compare_two_routers_on_the_same_golden_set():
 
 # --- UI ----------------------------------------------------------------------------------
 
-@TDD
 def test_ui_has_neden_bu_klip_line():
     assert "Neden bu klip?" in (ROOT / "index.html").read_text(encoding="utf-8")
 
@@ -181,3 +177,13 @@ def test_ui_has_neden_bu_klip_line():
 def test_golden_has_3_plus_spelling_variants():
     cases = json.loads(GOLDEN.read_text(encoding="utf-8"))
     assert sum(c["type"] == "variant" for c in cases) >= 3
+
+
+def test_report_renders_with_all_brief_metrics():
+    from eval import compare, render, render_compare, run_eval
+
+    with patch.dict(os.environ, _no_key_env(), clear=True):
+        md = render([run_eval(GOLDEN)]) + render_compare(compare(GOLDEN))
+    for label in ("Top-1", "Invalid `clip_id` rate", "Fallback rate", "Layers", "p95 latency",
+                  "Tokens per query", "Cost per query", "Wrong answers", "Router comparison"):
+        assert label in md, label

@@ -43,7 +43,7 @@
   #layer.keyword { color: var(--kw); border-color: var(--kw); }
   #layer.llm { color: var(--llm); border-color: var(--llm); }
   #layer.fallback { color: var(--fb); border-color: var(--fb); }
-  #reason { color: var(--muted); font-size: 14px; margin: 0; }
+  .why { color: var(--muted); font-size: 14px; margin: 0; } .why strong { color: inherit; }
   #source-link { color: var(--llm); }
   #error { color: var(--danger); }
   footer { margin-top: 36px; color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--line); padding-top: 12px; }
@@ -89,7 +89,7 @@
         <span class="badge">clip <b id="clip-id"></b></span>
         <span class="badge">segment <b id="segment"></b></span>
       </div>
-      <p id="reason"></p>
+      <p class="why"><strong>Neden bu klip?</strong> <span id="reason"></span></p>
       <p>Source: <a id="source-link" target="_blank" rel="noopener noreferrer"></a> <span id="channel" class="chip"></span></p>
     </div>
   </section>
