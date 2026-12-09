@@ -129,3 +129,18 @@ def test_llm_reason_is_truncated_and_stripped():
         with patch("urllib.request.urlopen", return_value=_fake_urlopen(json.dumps({"clip_id": "AF_02", "reason": long_reason}))):
             res = _decide(VAGUE)
     assert len(res["reason"]) <= 200
+
+
+@pytest.mark.xfail(strict=True, reason="TDD: default model is still a paid one")
+def test_default_model_is_free_and_env_can_override_it():
+    env = {k: v for k, v in os.environ.items() if k != "OPENROUTER_MODEL"}
+    env["OPENROUTER_API_KEY"] = FAKE_KEY
+    with patch.dict(os.environ, env, clear=True):
+        with patch("urllib.request.urlopen", return_value=_fake_urlopen('{"clip_id":"AF_01","reason":"r"}')) as m:
+            _decide(VAGUE)
+    assert json.loads(m.call_args.args[0].data.decode())["model"] == "nvidia/nemotron-3.5-super-vl:free"
+
+    with patch.dict(os.environ, {"OPENROUTER_API_KEY": FAKE_KEY, "OPENROUTER_MODEL": "other/model"}):
+        with patch("urllib.request.urlopen", return_value=_fake_urlopen('{"clip_id":"AF_01","reason":"r"}')) as m:
+            _decide(VAGUE)
+    assert json.loads(m.call_args.args[0].data.decode())["model"] == "other/model"
