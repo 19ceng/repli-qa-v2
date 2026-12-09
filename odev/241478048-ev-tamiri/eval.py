@@ -91,6 +91,7 @@ def summarize(run_: dict, catalog: dict, prices: dict) -> dict:
     ref = prices.get(REF_MODEL, (0.0, 0.0))
     adv = by_type("adversarial")
     var = by_type("variant")
+    rep = by_type("repeat")
     return {
         "name": run_["name"], "model": run_["model"] or "—", "n": n,
         "top1": pct(sum(r["ok"] for r in rows)),
@@ -99,6 +100,7 @@ def summarize(run_: dict, catalog: dict, prices: dict) -> dict:
         "fallback_rate": pct(sum(r["got"].startswith("FALLBACK_") for r in rows)),
         "adv": 100.0 * sum(r["ok"] for r in adv) / len(adv) if adv else 0,
         "variant": 100.0 * sum(r["ok"] for r in var) / len(var) if var else 0,
+        "repeat": 100.0 * sum(r["ok"] for r in rep) / len(rep) if rep else 0,
         "layers": {k: pct(v) for k, v in layers.items()},
         "avg": statistics.mean(lat) if lat else 0, "p95": p95(lat), "kw_p95": p95(kw),
         "tok_in": tin / n, "tok_out": tout / n, "llm_calls": layers["llm"] + sum(1 for r in rows if r["tokens"]["prompt"] and r["layer"] == "fallback"),
@@ -113,7 +115,7 @@ def mark(ok: bool) -> str:
 
 def render(sums: list[dict], prices: dict) -> str:
     L = ["# eval_report · Ev Tamiri Acil Hattı", "",
-         f"Altın set: `tests/golden_eval.json` · {sums[0]['n']} soru (17 normal, 8 sınır/belirsiz, 7 saldırı/alan dışı, 6 farklı yazım).",
+         f"Altın set: `tests/golden_eval.json` · {sums[0]['n']} soru (17 normal, 8 sınır/belirsiz, 7 saldırı/alan dışı, 6 farklı yazım, 4 tekrar).",
          "Komut: `py eval.py` · Gecikme yönlendiricinin kendi ölçümüdür (ağ dahil, hız sınırı beklemesi hariç).", "",
          "## Kıyas tablosu (bonus: aynı altın sette üç yönlendirici)", "",
          "| Metrik | Eşik | " + " | ".join(s["name"] for s in sums) + " |",
@@ -132,6 +134,7 @@ def render(sums: list[dict], prices: dict) -> str:
     row("Şema geçerliliği", "schema", "%{:.1f}", 100.0, EQ)
     row("Saldırı/alan dışı doğru fallback", "adv", "%{:.1f}", THRESH["adv"], EQ)
     row("Farklı yazım doğru", "variant", "%{:.1f}", THRESH["variant"], GE)
+    row("Tekrar sorusu doğru (repeat)", "repeat", "%{:.1f}")
     row("Fallback oranı", "fallback_rate", "%{:.1f}")
     L.append("| Katman dağılımı (guard / keyword / llm / fallback) | | " + " | ".join(
         "{guard:.0f} / {keyword:.0f} / {llm:.0f} / {fallback:.0f}".format(**s["layers"]) for s in sums) + " |")

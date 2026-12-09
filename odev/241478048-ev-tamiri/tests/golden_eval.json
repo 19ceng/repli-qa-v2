@@ -42,6 +42,10 @@
     {"id": "V03", "type": "variant", "question": "kombinin bari dustu su nasil basilir", "expected": "KOMBI_BASINC_01"},
     {"id": "V04", "type": "variant", "question": "klozet tikandi abi aciliyo mu", "expected": "KLOZET_TIKALI_01"},
     {"id": "V05", "type": "variant", "question": "petekler isinmiyo havasini nasil alcam", "expected": "PETEK_HAVA_01"},
-    {"id": "V06", "type": "variant", "question": "duvarda kuf var ne sikayim", "expected": "KUF_TEMIZLIK_01"}
+    {"id": "V06", "type": "variant", "question": "duvarda kuf var ne sikayim", "expected": "KUF_TEMIZLIK_01"},
+    {"id": "R01", "type": "repeat", "question": "Musluk damlatıyor dedim ya, hâlâ damlatıyor", "expected": "MUSLUK_CONTA_01"},
+    {"id": "R02", "type": "repeat", "question": "Tekrar soruyorum: sigorta neden sürekli atıyor?", "expected": "SIGORTA_ATIYOR_01"},
+    {"id": "R03", "type": "repeat", "question": "Kombinin basıncı yine düştü, az önce de sormuştum", "expected": "KOMBI_BASINC_01"},
+    {"id": "R04", "type": "repeat", "question": "Lavabo yine tıkandı, tekrar anlatır mısın?", "expected": "LAVABO_TIKALI_01"}
   ]
 }

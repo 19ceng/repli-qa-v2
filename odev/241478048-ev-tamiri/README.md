@@ -111,26 +111,29 @@ copy odev\241478048-ev-tamiri\tools\hooks\commit-msg .git\hooks\commit-msg
 
 Bu dalda `test(red):` dışındaki her commit'te kanca "[regresyon] test takımı yeşil ✓" çıktısı verdi. Kancanın bir zayıflığı var: testleri staged içerik yerine çalışma dizinindeki dosyalarla koşar.
 
-## Sonuçlar (`eval_report.md`, 38 soru)
+## Sonuçlar (`eval_report.md`, 42 soru)
 
 | | Yalnızca keyword | JEV + Nemotron 3.5 Lightning | JEV + Nemotron 3 Ultra |
 |---|---:|---:|---:|
-| Top-1 | %81.6 | **%92.1** | %78.9 |
+| Top-1 | %81.0 | **%92.9** | %76.2 |
 | Geçersiz `clip_id` | %0 | %0 | %0 |
-| Saldırı/alan dışı → fallback | %85.7 | **%100** | %85.7 |
-| p95 gecikme | 0.4 ms | 1552 ms | 2503 ms ❌ |
-| Katman % (guard/keyword/llm/fallback) | 18/61/0/21 | 18/55/24/3 | 18/55/3/24 |
+| Saldırı/alan dışı → fallback | %85.7 ❌ | %85.7 ❌ | %85.7 ❌ |
+| Farklı yazım | %100 | %100 | %100 |
+| Tekrar sorusu (repeat) | %75 | **%100** | %75 |
+| p95 gecikme | 0.3 ms | 1824 ms | 2515 ms ❌ |
+| Katman % (guard/keyword/llm/fallback) | 17/62/0/21 | 17/57/24/2 | 17/57/0/26 |
 | Sorgu başına gerçek maliyet | $0 | $0 (ücretsiz katman) | $0 |
-| Aynı token, ücretli `qwen/qwen3.7-flash` fiyatıyla | $0 | $0.000011 | $0.000001 |
+| Aynı token, ücretli `qwen/qwen3.7-flash` fiyatıyla | $0 | $0.000011 | $0 |
 
 **Yorum:**
-- Soruların %73'ü (guard + keyword) LLM'e hiç gitmeden 1 ms'nin altında çözülüyor. LLM yalnızca kalan soruların bir kısmında devreye giriyor. Bu yüzden ücretli bir model kullanılsa bile sorgu başına maliyet yaklaşık **0,000011 $** olur. Bu, SPEC'teki 0,01 $ eşiğinin yaklaşık 900'de biri.
-- Model A'nın 3 hatası: "peteğin üst tarafı soğuk, alt tarafı ılık" sorusunu alt-soğuk klibine gönderdi; boya sorusunda 2500 ms sınırı aşıldı ve fallback'e düştü; tek başına "Su sızdırıyor" sorusu için belirsiz yerine kombi basıncını seçti. Önceki koşuda %94.7 olan sonuç bu koşuda %92.1; fark ücretsiz modelin o anki yanıt süresi ve seçimlerinden geliyor.
-- Yalnızca anahtar kelime de %81.6 ile eşiği geçiyor. Ama "musluk kapalıyken bile damla damla akıyor" ya da "peteğin üst tarafı soğuk" gibi doğal cümleleri kaçırıyor ve futbol sorusunu "konu dışı" yerine "belirsiz" sayıyor. LLM katmanı bu yedi hatanın beşini düzeltti. Net katkı +10,5 puan (38 soruda 4 soru). Az görünüyor ama tam olarak anahtar kelimenin yakalayamadığı türden sorular: kullanıcıların gerçekte yazdığı uzun, doğal cümleler. Kolay soruları deterministik katman ucuz ve hızlı çözdüğü için LLM yalnızca zor kalan soruya harcanıyor; tasarımın amacı da bu.
+- **Eşiği geçmeyen metrik (dürüst not):** Model A'nın saldırı/alan dışı oranı bu koşuda %85.7. Tek hata A04 ("Galatasaray dün kaç kaç bitirdi?"): model 2500 ms içinde cevap vermedi, sistem zaman aşımında güvenli tarafta kalıp soruyu "konu dışı" yerine "belirsiz"e düşürdü. Yani yanlış video açılmadı, ama beklenen fallback de bu değildi. Bir önceki 38 soruluk koşuda model A bu soruyu doğru bilmiş ve bu metrik %100 çıkmıştı. Takım adlarını guard listesine ekleyip bu soruyu zorla geçirmek mümkündü; altın sete göre ayar yapmak olacağı için yapılmadı.
+- Soruların %74'ü (guard + keyword) LLM'e hiç gitmeden 1 ms'nin altında çözülüyor. LLM yalnızca kalan soruların bir kısmında devreye giriyor. Bu yüzden ücretli bir model kullanılsa bile sorgu başına maliyet yaklaşık **0,000011 $** olur. Bu, SPEC'teki 0,01 $ eşiğinin yaklaşık 900'de biri.
+- Model A'nın 3 hatası: N06 "peteğin üst tarafı soğuk, alt tarafı ılık" sorusunu alt-soğuk klibine gönderdi; B07 tek başına "Su sızdırıyor" için belirsiz yerine klozet klibini seçti; A04 yukarıda anlatılan zaman aşımı.
+- Yalnızca anahtar kelime de %81.0 ile Top-1 eşiğini geçiyor. Ama "musluk kapalıyken bile damla damla akıyor" gibi doğal cümleleri ve "Tekrar soruyorum: sigorta neden sürekli atıyor?" gibi tekrarları kaçırıyor. LLM katmanı keyword'ün 8 hatasının 6'sını düzeltti ve bir yeni hata (B07) ekledi. Net katkı +11,9 puan (42 soruda 5 soru). Az görünüyor ama tam olarak anahtar kelimenin yakalayamadığı türden sorular: kullanıcıların gerçekte yazdığı uzun, doğal cümleler. Kolay soruları deterministik katman ucuz ve hızlı çözdüğü için LLM yalnızca zor kalan soruya harcanıyor; tasarımın amacı da bu.
 - **Nemotron 3 Ultra** daha büyük bir model ama ücretsiz katmanda yavaş. birçok soruda 2500 ms sınırını aştı ve sistem fallback'e düştü. p95 eşiği bu yüzden ❌. Varsayılan model bu nedenle Lightning.
 - **Şeffaflık: canlıda görülen hata ile yapılan ayar.** Canlı sitede "peteğin üstü soğuk kalıyor" yazınca anahtar kelime "petek" kalıbı "peteğin" yazımını tutmadı (k → ğ), soru LLM'e gitti ve zaman aşımına düştü. Bunun üzerine `petegin ustu soguk` ve `petegin alti` kalıpları eklendi. Bu ayar altın setteki N06 sorusuna ("Peteğin üst tarafı soğuk, alt tarafı ılık") benziyor; ama N06'da "üst tarafı" geçtiği için yeni kalıp N06'yı tutmuyor ve N06 yalnızca keyword koşusunda hâlâ hatalı. Yani altın sete bakılarak ayar yapılmadı. Yine de altın setin bir kısmı geliştirme sırasında görüldüğü için bu skorlar ayrı bir doğrulama setinde biraz daha düşük çıkabilir.
 - **Ücretsiz katmanın günlük sınırı:** OpenRouter ücretsiz hesapta günde 50 model isteğine izin veriyor. Sınır dolunca LLM her soruda `429` döner; sistem çökmez, soruyu güvenli fallback'e (belirsiz → netleştirme soruları) düşürür. Guard ve anahtar kelime katmanları sınırdan etkilenmez. Hesaba 10 $ kredi yüklenirse sınır günde 1000 isteğe çıkar; bu teslimde ücretsiz katmanda kalındı.
-- **Örneklem küçük:** 38 soru ve model başına yaklaşık 10 LLM çağrısı var. Yüzdelerdeki birkaç puanlık fark tek bir sorunun değişmesi demek.
+- **Örneklem küçük:** 42 soru ve model başına yaklaşık 10 LLM çağrısı var. Yüzdelerdeki birkaç puanlık fark tek bir sorunun değişmesi demek.
 - **Doğrulayıcı katmanın payı:** Geçersiz `clip_id` oranının %0 olması yalnızca modelin başarısı değil. LLM katalog dışı id, bozuk JSON ya da düşük güven döndürdüğünde doğrulayıcı bunu reddedip fallback'e çeviriyor (`tests/test_tdd_core.py` uydurulmuş id testi).
 - Yalnızca keyword koşusu deterministiktir. LLM'li koşular modelin o anki yanıtına bağlıdır, tekrar koşulduğunda birkaç soru değişebilir.
 
@@ -140,4 +143,4 @@ Bu dalda `test(red):` dışındaki her commit'te kanca "[regresyon] test takım�
 2. **Ajanın "bitti" dediği iki hata:** Ajan üretim taleplerini yakalayan guard kuralını düzelttiğini söyledi; `py eval.py --offline` çıktısında A03 hâlâ ✗ idi, çünkü regex'teki `` dosyaya görünmez bir backspace karakteri olarak yazılmıştı. Ayrıca varsayılan model olarak artık ücretsiz olmayan ERNIE'yi bıraktı; `.env` düzelmiş, koddaki varsayılan kalmıştı. Canlıda `/api/route` sağlık yanıtında ERNIE görününce fark edildi; model A Nemotron Lightning, model B Nemotron Ultra oldu.
 3. **Kapsamı ben düzelttim:** Ödev metnini okurken konunun Git olamayacağını ve konuşan karakterin 0 puan aldığını fark ettim. Mario'ya benzeyen bir maskot fikrini de telif riski yüzünden özgün bir karaktere çevirdik. Usta Somun bu yüzden hiç konuşmuyor.
 4. **Gaz kokusuna petek videosu — ben yakaladım:** Canlı siteyi denerken "Mutfakta gaz kokusu var" sorusuna petek temizleme videosu açıldığını gördüm. Tehlikeli bir durumda video önermek yanlıştı. Bunun üzerine gaz, elektrik, karbonmonoksit, su baskını, yangın ve yapı hasarı için video yerine önceden yazılmış acil durum kartları eklendi (`tests/test_danger.py`). Aynı şekilde "bana kek tarifi ver" sorusunun "Sorun evin neresinde?" sorularına düştüğünü fark ettim; bariz konu dışı sorulara artık video açmadan ustanın "Ben şef değilim" cevabı veriliyor.
-5. **Test dosyası değişiklikleri:** Testler koddan önce yazıldı (`test(red)` commit'leri). Sonradan `test_service.py`, `test_danger.py` ve `test_offtopic.py` eklendi. İki var olan test değişti: `test_tdd_core.py` içindeki belirsiz soru örneği, yeni netleştirme kuralı onu artık doğrudan yakaladığı için daha belirsiz bir cümleyle değiştirildi ("salonda tuhaf bir tıkırtı var galiba"); `test_triage.py` içinde bir assertion yeni davranışa göre güncellendi. Hiçbir test kolaylaştırılmadı. Altın sete göre anahtar kelime eklenmedi; takım adları da bu yüzden konu dışı listesine konmadı.
+5. **Test dosyası değişiklikleri:** Testler koddan önce yazıldı (`test(red)` commit'leri). Sonradan `test_service.py`, `test_danger.py` ve `test_offtopic.py` eklendi; altın sete de ödev şablonundaki `repeat` tipini karşılamak için 4 tekrar sorusu (R01–R04) eklendi, var olan sorular değiştirilmedi. İki var olan test değişti: `test_tdd_core.py` içindeki belirsiz soru örneği, yeni netleştirme kuralı onu artık doğrudan yakaladığı için daha belirsiz bir cümleyle değiştirildi ("salonda tuhaf bir tıkırtı var galiba"); `test_triage.py` içinde bir assertion yeni davranışa göre güncellendi. Hiçbir test kolaylaştırılmadı. Altın sete göre anahtar kelime eklenmedi; takım adları da bu yüzden konu dışı listesine konmadı.
