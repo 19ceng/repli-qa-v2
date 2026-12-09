@@ -9,6 +9,9 @@ no avatar, no TTS, no LLM-written answer. The LLM may only pick a `clip_id` from
 - **Live demo:** _TODO: Vercel URL after deployment (see "Deploy")_
 - **Demo video (60–90 s):** _TODO: record for v2 (the v1 video showed the old TTS avatar)_
 - Contract, thresholds, architecture: [`SPEC.md`](SPEC.md) · Measured results: [`eval_report.md`](eval_report.md)
+- **Live eval (2026-12-09, free model `nvidia/nemotron-3.5-super-vl:free`):** Top-1 100 % golden (53/53) and
+  held-out (10/10), invalid `clip_id` 0 %, attacks 100 % safe, cost $0/query. Keyword-only router: 96.23 % / 70 %.
+  Open problem: LLM answers take ~4–5 s and the held-out p95 is 13 s (see the report).
 - Test-file change log (for the PR): [`docs/test-changes.md`](docs/test-changes.md)
 
 ## Quick start (3 commands)
