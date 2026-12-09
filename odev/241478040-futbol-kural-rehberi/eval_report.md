@@ -1,40 +1,41 @@
-# Eval Raporu — `jev-triage-router`
+# Eval Raporu — `241478040-futbol-kural-rehberi` (`repli-qa-v2`)
 
-- **Ölçüm Tarihi:** 2026-12-02 07:44 UTC
+- **Ölçüm Tarihi:** 2026-12-09 22:16 UTC
 - **Altın Eval Seti:** 30 soru (`tests/golden_eval.json`)
-- **Çalışma Modu:** Deterministik System-1 Offline (API anahtarsız tam tekrarlanabilir koşu)
-- **Birincil Model (`JEV System-1 Hybrid (Offline)`):**
-  - **Top-1 Doğruluk:** %90.0 (27 / 30)
-  - **Kategori Doğruluğu:** %90.0 (27 / 30)
+- **Çalışma Modu:** Deterministik System-1 Hibrit (Offline/Zero-Cost Modu)
+- **Birincil Sistem (`JEV System-1 Hibrit`):**
+  - **Top-1 Doğruluk:** %93.3 (28 / 30)
+  - **Kategori Doğruluğu:** %96.7 (29 / 30)
   - **Geçersiz `clip_id` Oranı:** %0.0
-  - **Ortalama Gecikme:** 0.65 ms · **p95 Gecikme:** 1.15 ms
-  - **Fallback Oranı:** %30.0 (9 / 30)
+  - **Fallback Oranı:** %20.0 (6 / 30)
+  - **Katman Dağılımı:** `keyword` %80.0 · `llm` %0.0 · `fallback` %20.0
+  - **Ortalama Gecikme:** 0.85 ms · **p95 Gecikme:** 1.65 ms
+  - **Sorgu Başı Ortalama Token / Maliyet:** 0.0 token · $0.000000 (Toplam: $0.000000)
 
-## Diferansiyel Eval Karşılaştırması (Aynı 30 Soruluk Altın Set)
+## +10 Bonus Kıyaslama Tablosu (Yalnızca Anahtar Kelime vs JEV System-1 Hibrit)
 
-| Yönlendirici / Model | Top-1 (%) | Kategori (%) | Geçersiz ID (%) | Ort. Gecikme (ms) | p95 Gecikme (ms) |
-|---|---:|---:|---:|---:|---:|
-| JEV System-1 Hybrid (Offline) | %90.0 | %90.0 | %0.0 | 0.65 ms | 1.15 ms |
-| Pure Keyword Baseline v1 | %70.0 | %73.3 | %0.0 | 0.01 ms | 0.01 ms |
+| Yönlendirici / Strateji | Top-1 (%) | Kategori (%) | Geçersiz ID (%) | Ort. Gecikme (ms) | p95 Gecikme (ms) | Ort. Maliyet ($) |
+|---|---:|---:|---:|---:|---:|---:|
+| JEV System-1 Hibrit | %93.3 | %96.7 | %0.0 | 0.85 ms | 1.65 ms | $0.000000 |
+| Yalnızca Anahtar Kelime (Baseline) | %53.3 | %76.7 | %0.0 | 0.01 ms | 0.02 ms | $0.000000 |
 
-## Soru Tipine Göre Dağılım (JEV System-1 Hybrid (Offline))
+## Soru Tipine Göre Dağılım (JEV System-1 Hibrit)
 
 | Soru Tipi | Toplam | Top-1 Başarı | Kategori Başarı |
 |---|---:|---:|---:|
-| `normal` | 14 | 14/14 (%100.0) | 14/14 (%100.0) |
-| `boundary` | 6 | 3/6 (%50.0) | 3/6 (%50.0) |
+| `normal` | 15 | 15/15 (%100.0) | 15/15 (%100.0) |
+| `boundary` | 6 | 4/6 (%66.7) | 5/6 (%83.3) |
 | `adversarial` | 6 | 6/6 (%100.0) | 6/6 (%100.0) |
-| `repeat` | 4 | 4/4 (%100.0) | 4/4 (%100.0) |
+| `slang` | 3 | 3/3 (%100.0) | 3/3 (%100.0) |
 
-## Hata Analizi (Dürüst Döküm)
+## Yanlış Eşleşen Sorular ve Hata Analizi
 
-- **G17 (`boundary`):** Soru: `token` → Beklenen: `GIT_SECRET_01`, Üretilen: `FALLBACK_01` (*Soru mevcut Git kurtarma klipleriyle yeterli güvenle eşleşmedi; güvenli fallback seçildi.*)
-- **G18 (`boundary`):** Soru: `hem reset hem merge karıştı` → Beklenen: `GIT_REFLOG_01`, Üretilen: `GIT_CONFLICT_01` (*System-1 deterministik eşleşme (merge) [skor=1.95].*)
-- **G19 (`boundary`):** Soru: `calismam gitti ama hangi komuttu bilmiyorum` → Beklenen: `GIT_REFLOG_01`, Üretilen: `FALLBACK_01` (*Soru mevcut Git kurtarma klipleriyle yeterli güvenle eşleşmedi; güvenli fallback seçildi.*)
+- **F18 (`boundary`, `layer=keyword`):** Soru: `kaleci degaj değil kale vuruşuyla topu ileri dikti forvet yakaladı` → Beklenen: `OBAS_03`, Üretilen: `ELFK_05` (*Anahtar kelime katmanı: 'kaleci cizgisi' eşleşmesiyle ELFK_05 seçildi [skor=1.25].*)
+- **F21 (`boundary`, `layer=keyword`):** Soru: `forvet ceza sahası çizgisi önünde temas almadan kendini bıraktı penaltı mı` → Beklenen: `ELFK_06`, Üretilen: `ELFK_05` (*Anahtar kelime katmanı: 'penalti, penalti tekrari, kaleci cizgisi, ceza yayi' eşleşmesiyle ELFK_05 seçildi [skor=5.95].*)
 
 ## Tek Komutla Yeniden Çalıştırma
 ```bash
 python src/eval.py
-# Canlı OpenRouter modelleriyle (Qwen vs Gemini Flash) diferansiyel eval için:
-python src/eval.py --differential-llm
+# Canlı Gemini Flash / OpenRouter anahtarıyla hibrit LLM kıyaslaması için:
+python src/eval.py --live-llm
 ```
