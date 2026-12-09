@@ -168,7 +168,7 @@ def report(gold, hold, sel):
         f"| Ortalama / p95 gecikme (uçtan uca) | p95 < {THRESH['p95_llm']:.0f} ms | {B_g['mean']:.1f} / {B_g['p95']:.1f} ms | {ok(B_g['p95'] < THRESH['p95_llm'])} |",
         f"| LLM'e giden sorgu başına token | — | {per_q_tok:.0f} | bilgi |",
         f"| Sorgu başına maliyet | ≤ {THRESH['cost']} $ | {per_q_cost:.6f} $ (LLM'e giden sorgu) · {B_g['cost'] / B_g['n']:.6f} $ (tüm sorgular) | {ok(per_q_cost <= THRESH['cost'])} |",
-        f"| Ücretli eşdeğer maliyet (aynı modelin ücretli sürümü, 0,15 $/M giriş · 0,47 $/M çıkış) | ≤ {THRESH['cost']} $ | {paid:.6f} $ / LLM sorgusu | {ok(paid <= THRESH['cost'])} |",
+        f"| Ücretli eşdeğer maliyet (aynı modelin ücretli sürümü: girişte 0,15, çıkışta 0,47 USD / milyon token) | ≤ {THRESH['cost']} $ | {paid:.6f} $ / LLM sorgusu | {ok(paid <= THRESH['cost'])} |",
         f"| En yavaş tek LLM çağrısı | — | {slowest} ms | bilgi (p95'e girmeyen uç değer) |",
         "",
         "## Katman Dağılımı (altın set)", "",

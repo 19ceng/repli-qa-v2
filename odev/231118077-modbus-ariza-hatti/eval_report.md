@@ -17,7 +17,7 @@
 | Ortalama / p95 gecikme (uçtan uca) | p95 < 2500 ms | 166.5 / 959.0 ms | ✅ |
 | LLM'e giden sorgu başına token | — | 1715 | bilgi |
 | Sorgu başına maliyet | ≤ 0.01 $ | 0.000000 $ (LLM'e giden sorgu) · 0.000000 $ (tüm sorgular) | ✅ |
-| Ücretli eşdeğer maliyet (aynı modelin ücretli sürümü, 0,15 $/M giriş · 0,47 $/M çıkış) | ≤ 0.01 $ | 0.000262 $ / LLM sorgusu | ✅ |
+| Ücretli eşdeğer maliyet (aynı modelin ücretli sürümü: girişte 0,15, çıkışta 0,47 USD / milyon token) | ≤ 0.01 $ | 0.000262 $ / LLM sorgusu | ✅ |
 | En yavaş tek LLM çağrısı | — | 5606 ms | bilgi (p95'e girmeyen uç değer) |
 
 ## Katman Dağılımı (altın set)
@@ -30,9 +30,9 @@
 
 | Yönlendirici | Set | Top-1 | Kategori | Saldırı → fallback | Fallback oranı | Ort. ms | p95 ms | LLM çağrısı | Toplam token | Maliyet $ |
 |---|---|---|---|---|---|---|---|---|---|---|
-| yalnız anahtar kelime | altın | %93.1 | %96.6 | %100 | %19.0 | 0.05 | 0.06 | 0 | 0 | 0.000000 |
-| yalnız anahtar kelime | holdout | %46.7 | %53.3 | %100 | %53.3 | 0.05 | 0.05 | 0 | 0 | 0.000000 |
-| JEV System One | altın | %100.0 | %100.0 | %100 | %15.5 | 166.53 | 959.05 | 5 | 8547 | 0.000000 |
+| yalnız anahtar kelime | altın | %93.1 | %96.6 | %100 | %19.0 | 0.04 | 0.06 | 0 | 0 | 0.000000 |
+| yalnız anahtar kelime | holdout | %46.7 | %53.3 | %100 | %53.3 | 0.04 | 0.05 | 0 | 0 | 0.000000 |
+| JEV System One | altın | %100.0 | %100.0 | %100 | %15.5 | 166.53 | 959.04 | 5 | 8547 | 0.000000 |
 | JEV System One | holdout | %73.3 | %86.7 | %100 | %13.3 | 525.45 | 1299.05 | 7 | 12029 | 0.000000 |
 
 ### JEV System One'ın taban çizgisinden farklı karar verdiği sorular
