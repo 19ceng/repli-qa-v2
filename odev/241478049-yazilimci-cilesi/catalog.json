@@ -1,0 +1,197 @@
+{
+  "domain": "yazilimci-cilesi",
+  "version": "2.0.0",
+  "fallback_clip_id": "FALLBACK_01",
+  "clips": [
+    {
+      "clip_id": "LINKEDIN_SADECE_CV_DEGIL",
+      "source_url": "https://www.youtube.com/watch?v=FjHZAgOl89c",
+      "start_s": 77,
+      "end_s": 116,
+      "title": "LinkedIn Sadece CV Yükleme Sitesi Değildir",
+      "transcript": "LinkedIn profiline yalnızca CV yükleyip beklemek sonuç vermez; algoritma etkileşimi ve aktifliği izler.",
+      "tags": ["linkedin", "cv", "özgeçmiş", "iş bulma", "algoritma", "pasif profil"]
+    },
+    {
+      "clip_id": "LINKEDIN_AKTIF_GORUNMEK",
+      "source_url": "https://www.youtube.com/watch?v=FjHZAgOl89c",
+      "start_s": 155,
+      "end_s": 203,
+      "title": "Yazılım Öğrencisinin Proje Paylaşması Neden Önemli?",
+      "transcript": "Bir yazılım öğrencisinin yaptığı projeyi veya çıkarımlarını paylaşması vitrine çıkmasını sağlar; iş dünyası diplomadan çok merak arar.",
+      "tags": ["linkedin paylaşım", "proje paylaşma", "aktif olmak", "network", "staj", "görünürlük"]
+    },
+    {
+      "clip_id": "LINKEDIN_ISVEREN_NEYE_BAKAR",
+      "source_url": "https://www.youtube.com/watch?v=FjHZAgOl89c",
+      "start_s": 241,
+      "end_s": 284,
+      "title": "İşverenler 30 Saniyede Profilde Neye Bakar?",
+      "transcript": "İşe alımcılar 30 saniyede diplomadan veya not ortalamasından ziyade fotoğrafa, başlığa ve son paylaşımlara bakar.",
+      "tags": ["işveren", "ik", "recruiter", "not ortalaması", "gano", "diploma", "mülakat"]
+    },
+    {
+      "clip_id": "LINKEDIN_HEADLINE_PROFIL",
+      "source_url": "https://www.youtube.com/watch?v=FjHZAgOl89c",
+      "start_s": 385,
+      "end_s": 430,
+      "title": "Headline ve Hakkımda Kısmı Nasıl Yazılmalı?",
+      "transcript": "Başlık kısmına yalnızca öğrenci yazmak yerine teknolojiyle hangi problemleri çözdüğünü anlatmak ve hakkımda kısmını kendi sesinle doldurmak fark yaratır.",
+      "tags": ["headline", "hakkımda", "about", "profil düzenleme", "unvan", "linkedin profili"]
+    },
+    {
+      "clip_id": "LINKEDIN_EASY_APPLY_TUZAGI",
+      "source_url": "https://www.youtube.com/watch?v=FjHZAgOl89c",
+      "start_s": 637,
+      "end_s": 686,
+      "title": "Easy Apply İlanlarından Neden Dönüş Gelmiyor?",
+      "transcript": "Easy Apply tek tıkla binlerce kişinin başvurduğu bir sayı oyunudur; bu yüzden başvuruların çoğu dönüşsüz kalır.",
+      "tags": ["easy apply", "kolay başvuru", "dönüş alamıyorum", "red", "iş ilanı", "başvuru"]
+    },
+    {
+      "clip_id": "LINKEDIN_PREMIUM_INMAIL",
+      "source_url": "https://www.youtube.com/watch?v=FjHZAgOl89c",
+      "start_s": 810,
+      "end_s": 856,
+      "title": "İşe Alımcıya Direkt Mesaj Atmak Fark Yaratır mı?",
+      "transcript": "İş ararken ilanı açan karar vericiye kısa bir bilgilendirme mesajı atmak yüzlerce CV arasından sıyrılmayı sağlar.",
+      "tags": ["linkedin premium", "inmail", "işe alımcıya mesaj", "hiring manager", "iş teklifi"]
+    },
+    {
+      "clip_id": "HER_SEYI_EZBERLEME_HATASI",
+      "source_url": "https://www.youtube.com/watch?v=Hl6brqRwOf8",
+      "start_s": 73,
+      "end_s": 123,
+      "title": "Kodlamada Her Şeyi Ezberlemek Zorunda Değilsin",
+      "transcript": "Deneyimli geliştiriciler bile temel döngüleri Google'da aratır; iyi yazılımcı olmak ezber değil problemi nasıl çözdüğünle ilgilidir.",
+      "tags": ["ezber", "unutuyorum", "for döngüsü", "google aramak", "yetersizlik", "yeni başlayan"]
+    },
+    {
+      "clip_id": "TUTORIAL_CEHENNEMI",
+      "source_url": "https://www.youtube.com/watch?v=Hl6brqRwOf8",
+      "start_s": 143,
+      "end_s": 193,
+      "title": "Sürekli Eğitim Videosu İzleme (Tutorial Hell) Tuzağı",
+      "transcript": "Aylarca sadece eğitim videosu izlemek yerine tüketim modundan çıkıp hatalı da olsa kendi projelerini inşa etmeye başlamak gerekir.",
+      "tags": ["tutorial hell", "eğitim videosu", "video izleyerek öğrenme", "tek başıma proje", "proje geliştiremiyorum", "kurs"]
+    },
+    {
+      "clip_id": "MUKEMMELLIYETCILIK_TUZAGI",
+      "source_url": "https://www.youtube.com/watch?v=Hl6brqRwOf8",
+      "start_s": 212,
+      "end_s": 261,
+      "title": "Kusursuz Kod Takıntısı Projeyi Bitirmeyi Engeller",
+      "transcript": "Kusursuz kod diye bir şey yoktur; değişken isimlerine takılmak yerine çalışan bir ürünü tamamlamak daha değerlidir.",
+      "tags": ["mükemmeliyetçilik", "temiz kod", "clean code", "değişken ismi", "bitiremiyorum"]
+    },
+    {
+      "clip_id": "ASIL_BECERI_PROBLEM_COZME",
+      "source_url": "https://www.youtube.com/watch?v=Hl6brqRwOf8",
+      "start_s": 280,
+      "end_s": 329,
+      "title": "Söz Dizimi Değil Problem Çözme ve Hata Ayıklama Önemli",
+      "transcript": "Söz dizimi sadece bir not defteridir; asıl beceri dedektif gibi doğru soruları sorarak hataları ayıklayıp bütüne ulaşmaktır.",
+      "tags": ["problem çözme", "algoritma", "syntax", "söz dizimi", "mantık", "dedektif"]
+    },
+    {
+      "clip_id": "KULLANICI_KODU_UMURSAMAZ",
+      "source_url": "https://www.youtube.com/watch?v=Hl6brqRwOf8",
+      "start_s": 489,
+      "end_s": 542,
+      "title": "Müşteri ve Kullanıcı Kodun Güzelliğine Değil Çalışmasına Bakar",
+      "transcript": "Kimse tesisatın borularını açıp incelemez; musluğu açtığında su gelmiyorsa kodun ne kadar zarif yazıldığının önemi yoktur.",
+      "tags": ["müşteri", "ürün", "çalışan kod", "optimizasyon", "sunum", "teslim"]
+    },
+    {
+      "clip_id": "TUKENMISLIK_VE_MOLA",
+      "source_url": "https://www.youtube.com/watch?v=Hl6brqRwOf8",
+      "start_s": 563,
+      "end_s": 620,
+      "title": "Yazılımcı Tükenmişliği (Burnout) ve Mola Vermek",
+      "transcript": "Tek bir hatayı çözmek için saatlerce masa başından kalkmamak zihinsel tükenmişlik yaratır; ara verip dönünce hatalar daha kolay çözülür.",
+      "tags": ["tükenmişlik", "burnout", "yorgunluk", "motivasyon", "mola", "baş ağrısı", "bıktım"]
+    },
+    {
+      "clip_id": "FULLSTACK_VE_AI_DENGESI",
+      "source_url": "https://www.youtube.com/watch?v=muNRBC_otdE",
+      "start_s": 68,
+      "end_s": 125,
+      "title": "2026 Yol Haritası: Full Stack Temelleri ve AI Dengesi",
+      "transcript": "Frontend, backend, veritabanı ve cloud deployment artık resmin yarısını oluşturuyor; diğer yarısını yapay zekâ entegrasyonu dolduruyor.",
+      "tags": ["full stack", "frontend", "backend", "deploy", "yol haritası", "2026", "ne öğrenmeliyim"]
+    },
+    {
+      "clip_id": "AI_VE_ML_TEMELLERI",
+      "source_url": "https://www.youtube.com/watch?v=muNRBC_otdE",
+      "start_s": 176,
+      "end_s": 210,
+      "title": "Sadece Prompt Yazmak Yetmez: ML ve API Entegrasyonu",
+      "transcript": "Hazır sohbet botlarının ötesine geçip Python ve PyTorch ile model eğitimini, hata analizini ve API entegrasyonunu öğrenmek gerekiyor.",
+      "tags": ["yapay zeka", "ai", "ml", "pytorch", "python", "model eğitimi", "prompt"]
+    },
+    {
+      "clip_id": "YAZILIM_BITIYOR_MU",
+      "source_url": "https://www.youtube.com/watch?v=muNRBC_otdE",
+      "start_s": 362,
+      "end_s": 395,
+      "title": "Yazılım Mühendisliği Bitiyor mu, Şekil mi Değiştiriyor?",
+      "transcript": "Yazılım bitmiyor yalnızca şekil değiştiriyor; bilgisayar bilimi temellerini öğrenip yapay zekâ API'larını bağlayabilenler öne çıkıyor.",
+      "tags": ["yazılım bitiyor mu", "işsizlik", "gelecek", "mezuniyet", "cs temelleri", "ai çağında yazılım"]
+    },
+    {
+      "clip_id": "CODE_REVIEW_VE_DOKUMANTASYON",
+      "source_url": "https://www.youtube.com/watch?v=xB05JN7BqS0",
+      "start_s": 69,
+      "end_s": 114,
+      "title": "Yazılımcı Sürekli Kod mu Yazar? Code Review ve Okuma",
+      "transcript": "Bir yazılımcı gününün tamamını kod yazarak değil, takım arkadaşlarının kodunu inceleyerek (code review) ve dokümantasyon okuyarak geçirir.",
+      "tags": ["code review", "kod okuma", "başkasının kodunu", "kod mu okuyoz", "dokümantasyon", "sürekli kod"]
+    },
+    {
+      "clip_id": "DEBUGGING_VE_HATA_AYIKLAMA",
+      "source_url": "https://www.youtube.com/watch?v=xB05JN7BqS0",
+      "start_s": 166,
+      "end_s": 221,
+      "title": "Küçük Bir Noktalama Hatası Yüzünden Saatlerce Debugging",
+      "transcript": "Bilgisayarlar çok kuralcı olduğu için ufacık bir noktalama veya mantık hatası programı adım adım durdurup saatlerce hata ayıklamayı gerektirir.",
+      "tags": ["bug", "debug", "debugging", "hata ayıklama", "kod çalışmıyor", "noktalı virgül", "saç baş yolmak"]
+    },
+    {
+      "clip_id": "TOPLANTILAR_VE_ILETISIM",
+      "source_url": "https://www.youtube.com/watch?v=xB05JN7BqS0",
+      "start_s": 243,
+      "end_s": 289,
+      "title": "Toplantılar Yüzünden Hiç Kod Yazamadım Çilesi",
+      "transcript": "Yazılımcının iş gününde müşteri istekleri, teknik karar toplantıları, süre tahminleme ve durum paylaşımları büyük yer tutar.",
+      "tags": ["toplantı", "meeting", "iletişim", "ekip", "müşteri", "hiç kod yazamadım"]
+    },
+    {
+      "clip_id": "YAPAY_ZEKAYA_HER_SEYI_BIRAKMA",
+      "source_url": "https://www.youtube.com/watch?v=YsoI2W7yusA",
+      "start_s": 216,
+      "end_s": 244,
+      "title": "Tüm Kodu Yapay Zekâya Yazdırmanın Riski",
+      "transcript": "Kod yazarken yapay zekâdan yardım alınabilir ama temel mimariyi sen kurmazsan projeyi büyütürken ciddi sorunlar çıkar.",
+      "tags": ["chatgpt", "yapay zekaya kod yazdırma", "vibe coding", "temel", "proje büyütme"]
+    },
+    {
+      "clip_id": "GOMULU_YAZILIM_ZOR_MU",
+      "source_url": "https://www.youtube.com/watch?v=DnRz247kJWk",
+      "start_s": 100,
+      "end_s": 143,
+      "title": "Gömülü Yazılım Mühendisliği Zor mu, İş Alanı Dar mı?",
+      "transcript": "Gömülü yazılım web geliştirmeye göre donanım ve C gibi düşük seviyeli bilgi gerektirir; yüksek teknoloji üretimine bağlı olduğu için alanı daha niştir.",
+      "tags": ["gömülü yazılım", "embedded", "stm32", "donanım", "c dili", "sektör", "zor mu"]
+    },
+    {
+      "clip_id": "FALLBACK_01",
+      "source_url": "https://www.youtube.com/watch?v=kQAjRtM3uMo",
+      "start_s": 0,
+      "end_s": 23,
+      "title": "Genel Tavsiye: Syntax'i Bırak, Mantık ve Sistem Dizaynı Öğren",
+      "transcript": "Yapay zekâ kod yazabilir ama karmaşık sistemin neden öyle kurulduğunu anlamaz; dil detayları yerine sistem mimarisi öğrenilmelidir.",
+      "tags": ["fallback", "genel", "sistem dizaynı", "mimari", "yol haritası"],
+      "is_fallback": true
+    }
+  ]
+}
