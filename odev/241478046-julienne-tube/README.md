@@ -5,7 +5,7 @@
 
 Kullanıcı bir mutfak tekniği sorar ("havuç julienne nasıl kesilir?", "beşamel topaklanıyor"). Sistem **hiçbir şey üretmez**. 23 kliplik damıtılmış katalogdan soruya uyan **tek bir YouTube aralığını** seçer ve o aralığı `start`/`end` ile oynatır. Kararı hangi katmanın verdiği (anahtar kelime, LLM ya da fallback), gecikme ve maliyet ekranda görünür.
 
-- **Canlı demo:** _(Vercel linki buraya)_
+- **Canlı demo:** https://repli-qa-v2-psi.vercel.app
 - **Demo video (60–90 sn):** _(video linki buraya)_
 - Sözleşme ve eşikler: [`SPEC.md`](SPEC.md) · Ölçümler: [`eval_report.md`](eval_report.md)
 
