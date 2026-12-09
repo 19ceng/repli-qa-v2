@@ -1,0 +1,4 @@
+# Kanca sh ile çalışır; Windows autocrlf CRLF'e çevirirse "exit 0\r" bozulur.
+tools/hooks/* text eol=lf
+*.py text eol=lf
+*.json text eol=lf

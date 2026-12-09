@@ -1,0 +1,14 @@
+# Gizli bilgiler — ASLA commit etme
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Vercel yerel durumu
+.vercel/
+
+# Eval ara çıktıları
+eval/out/
