@@ -1,0 +1,4 @@
+#!/bin/sh
+# Her commit'ten önce regresyon kapısı. Kurulum: npm run hooks
+DIR="$(cd "$(dirname "$0")/.." && pwd)"
+exec node "$DIR/scripts/regression-gate.js" "$1"
