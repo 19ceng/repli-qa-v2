@@ -28,9 +28,25 @@ function fallback(catalog, t0, reason) {
   return respond(catalog, { clipId: catalog.fallback_clip_id, layer: 'fallback', confidence: 1, reason, t0 });
 }
 
-export async function decide(query, { catalog } = {}) {
+// LLM çıktısını doğrular: yalnızca katalogdaki bir clip_id kabul edilir, gerisi null.
+function parseSelection(raw, catalog) {
+  let out = raw;
+  if (typeof out === 'string') {
+    try { out = JSON.parse(out); } catch { return null; }
+  }
+  if (!out || typeof out !== 'object') return null;
+  if (typeof out.clip_id !== 'string' || !getClip(catalog, out.clip_id)) return null;
+  const confidence = Number.isFinite(out.confidence) ? Math.min(1, Math.max(0, out.confidence)) : 0.5;
+  return { clipId: out.clip_id, confidence, reason: String(out.reason ?? 'LLM seçimi') };
+}
+
+export async function decide(query, { catalog, llm } = {}) {
   const t0 = now();
   const text = typeof query === 'string' ? query.trim() : '';
   if (text.length < 2) return fallback(catalog, t0, 'Boş ya da çok kısa girdi: LLM\'e gidilmedi.');
-  throw new Error('Bu davranış henüz uygulanmadı');
+
+  const raw = await llm({ query: text });
+  const pick = parseSelection(raw, catalog);
+  if (!pick) return fallback(catalog, t0, 'LLM katalog dışı ya da geçersiz bir clip_id döndürdü.');
+  return respond(catalog, { ...pick, layer: 'llm', t0 });
 }

@@ -31,7 +31,7 @@ test('B1: boş girdi LLM\'e gitmeden yedek klibe düşer', async () => {
 // Anahtar kelime içermeyen, LLM'e gitmesi gereken belirsiz bir soru.
 const AMBIGUOUS = 'dün akşamki maçta hakemin verdiği kararı hiç anlamadım';
 
-test('B2: LLM katalog dışı clip_id döndürürse yedek klip oynar', { todo: 'RED: LLM çıktısı doğrulanmıyor' }, async () => {
+test('B2: LLM katalog dışı clip_id döndürürse yedek klip oynar', async () => {
   const bad = [
     { clip_id: 'HACK_01', confidence: 0.99, reason: 'uydurma id' },
     { clip_id: 'ofsayt_nedir', confidence: 0.9, reason: 'küçük harf' },
