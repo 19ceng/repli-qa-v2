@@ -1,10 +1,11 @@
 // Gemini Flash seçici — yapılandırılmış çıktı (responseSchema + enum).
 import { SYSTEM_PROMPT, userPrompt, choiceSchema, parseChoice } from './prompt.js';
 
-// USD / 1M token. Ücretli katman liste fiyatı; ücretsiz katmanda gerçek maliyet 0 $'dır (eval raporunda ikisi de yazılır).
-export const GEMINI_PRICE = { input: 0.10, output: 0.40 };
+// USD / 1M token — Gemini 3.1 Flash-Lite ücretli (Standard) katman liste fiyatı (ai.google.dev/gemini-api/docs/pricing, Aralık 2026).
+// Ücretsiz katmanda gerçek fatura 0 $'dır; rapordaki maliyet "ücretli olsaydı" üst sınırıdır.
+export const GEMINI_PRICE = { input: 0.25, output: 1.50 };
 
-export function makeGeminiSelector({ apiKey, model = 'gemini-2.5-flash-lite', fetch: fetchImpl = globalThis.fetch, price = GEMINI_PRICE } = {}) {
+export function makeGeminiSelector({ apiKey, model = 'gemini-3.1-flash-lite', fetch: fetchImpl = globalThis.fetch, price = GEMINI_PRICE } = {}) {
   if (!apiKey) return null;
   return async function geminiSelect(query, list) {
     const { additionalProperties, ...schema } = choiceSchema(list); // Gemini şeması additionalProperties desteklemez
@@ -14,7 +15,7 @@ export function makeGeminiSelector({ apiKey, model = 'gemini-2.5-flash-lite', fe
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
         contents: [{ role: 'user', parts: [{ text: userPrompt(query, list) }] }],
-        generationConfig: { temperature: 0, maxOutputTokens: 120, responseMimeType: 'application/json', responseSchema: schema },
+        generationConfig: { temperature: 0, maxOutputTokens: 512, responseMimeType: 'application/json', responseSchema: schema },
       }),
     });
     if (!res.ok) throw new Error(`Gemini HTTP ${res.status}`);
