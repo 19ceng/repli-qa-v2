@@ -144,3 +144,25 @@ test('B5: LLM hata, zaman aşımı ya da yapılandırma eksikliğinde sistem ç�
   assert.equal(r4.clip_id, FALLBACK);
   assert.equal(r4.layer, 'fallback');
 });
+
+test('B6: LLM istemi yalnızca soruyu ve clip_id + title + tags listesini içerir; çıktı enum şemasıyla kısıtlı', { todo: 'RED: istem ve şema kurulmuyor' }, async () => {
+  const llm = spyLlm({ clip_id: 'TEKMELIK', confidence: 0.7, reason: 'ok' });
+  await decide(AMBIGUOUS, { catalog, llm });
+  assert.equal(llm.calls.length, 1);
+  const req = llm.calls[0];
+  const prompt = `${req.system}\n${req.user}`;
+
+  assert.ok(req.user.includes(AMBIGUOUS), 'soru istemde olmalı');
+  for (const c of catalog.clips) {
+    assert.ok(req.user.includes(`${c.clip_id} | ${c.title} | ${c.tags.join(', ')}`), `${c.clip_id} satırı eksik`);
+    assert.ok(!prompt.includes(c.transcript), `${c.clip_id} transcript istemde olmamalı`);
+    assert.ok(!prompt.includes(c.video_id), `${c.clip_id} video_id istemde olmamalı`);
+  }
+  assert.ok(!/youtube|https?:/i.test(prompt), 'link istemde olmamalı');
+
+  const ids = catalog.clips.map((c) => c.clip_id);
+  assert.deepEqual(req.schema.properties.clip_id.enum, ids, 'enum = katalogdaki id listesi');
+  assert.deepEqual(req.schema.required, ['clip_id', 'confidence', 'reason']);
+  assert.equal(req.schema.additionalProperties, false);
+  assert.ok(req.system.includes(FALLBACK), 'sistem istemi fallback kimliğini bilmeli');
+});
