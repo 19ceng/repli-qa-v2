@@ -1,4 +1,4 @@
-"""Configuration loader for Git Acil Servis (.env + environment variables)."""
+"""Configuration loader for Futbol Kural & Taktik Rehberi (.env + environment variables)."""
 
 from __future__ import annotations
 
@@ -32,6 +32,8 @@ def load_dotenv(env_path: Path | None = None) -> dict[str, str]:
 class Settings:
     """Validated runtime settings."""
 
+    gemini_api_key: str
+    gemini_model: str
     openrouter_api_key: str
     openrouter_model: str
     openrouter_secondary_model: str
@@ -62,6 +64,8 @@ def get_settings() -> Settings:
         db_path = BASE_DIR / db_path
 
     return Settings(
+        gemini_api_key=os.environ.get("GEMINI_API_KEY", "").strip(),
+        gemini_model=os.environ.get("GEMINI_MODEL", "gemini-2.0-flash").strip(),
         openrouter_api_key=os.environ.get("OPENROUTER_API_KEY", "").strip(),
         openrouter_model=os.environ.get("OPENROUTER_MODEL", "qwen/qwen-2.5-7b-instruct").strip(),
         openrouter_secondary_model=os.environ.get(
@@ -72,4 +76,3 @@ def get_settings() -> Settings:
         port=port,
         db_path=db_path,
     )
-

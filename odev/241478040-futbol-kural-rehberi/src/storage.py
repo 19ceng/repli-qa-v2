@@ -1,4 +1,4 @@
-"""SQLite persistence layer for Git Acil Servis query logs, feedback, and eval runs."""
+"""SQLite persistence layer for routing logs, feedback, and eval runs."""
 
 from __future__ import annotations
 
@@ -46,7 +46,9 @@ class Storage:
                     reason TEXT NOT NULL,
                     fallback INTEGER NOT NULL,
                     latency_ms REAL NOT NULL,
-                    route_stage TEXT NOT NULL,
+                    layer TEXT NOT NULL,
+                    tokens_used INTEGER NOT NULL DEFAULT 0,
+                    cost_usd REAL NOT NULL DEFAULT 0.0,
                     model TEXT NOT NULL,
                     helpful INTEGER DEFAULT NULL
                 )
@@ -70,7 +72,7 @@ class Storage:
             conn.commit()
 
     def clear_all(self) -> None:
-        """Delete all rows from query_logs and eval_runs (used for demo reset)."""
+        """Delete all rows from query_logs and eval_runs."""
         with self._connect() as conn:
             conn.execute("DELETE FROM query_logs")
             conn.execute("DELETE FROM eval_runs")
@@ -83,8 +85,8 @@ class Storage:
                 """
                 INSERT INTO query_logs (
                     created_at, query, clip_id, category, confidence,
-                    reason, fallback, latency_ms, route_stage, model
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    reason, fallback, latency_ms, layer, tokens_used, cost_usd, model
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     _utc_now(),
@@ -95,7 +97,9 @@ class Storage:
                     result["reason"],
                     1 if result["fallback"] else 0,
                     float(result["latency_ms"]),
-                    str(result.get("route_stage", "unknown")),
+                    str(result.get("layer", "keyword")),
+                    int(result.get("tokens_used", 0)),
+                    float(result.get("cost_usd", 0.0)),
                     str(result.get("model", "unknown")),
                 ),
             )
@@ -107,20 +111,11 @@ class Storage:
         if helpful not in (-1, 1):
             raise ValueError("helpful değeri yalnızca 1 veya -1 olabilir.")
         with self._connect() as conn:
-            cur = conn.execute(
-                "UPDATE query_logs SET helpful = ? WHERE id = ?",
-                (helpful, log_id),
-            )
+            cur = conn.execute("UPDATE query_logs SET helpful = ? WHERE id = ?", (helpful, log_id))
             conn.commit()
             return cur.rowcount > 0
 
-    def list_history(
-        self,
-        *,
-        limit: int = 25,
-        search: str = "",
-        category: str = "",
-    ) -> list[dict[str, Any]]:
+    def list_history(self, *, limit: int = 20, search: str = "", category: str = "") -> list[dict[str, Any]]:
         """Retrieve recent routed queries with optional search and category filtering."""
         clauses: list[str] = []
         params: list[Any] = []
@@ -135,7 +130,7 @@ class Storage:
         where_sql = f"WHERE {' AND '.join(clauses)}" if clauses else ""
         sql = f"""
             SELECT id, created_at, query, clip_id, category, confidence,
-                   reason, fallback, latency_ms, route_stage, model, helpful
+                   reason, fallback, latency_ms, layer, tokens_used, cost_usd, model, helpful
             FROM query_logs
             {where_sql}
             ORDER BY id DESC
@@ -156,7 +151,9 @@ class Storage:
                 "reason": r["reason"],
                 "fallback": bool(r["fallback"]),
                 "latency_ms": r["latency_ms"],
-                "route_stage": r["route_stage"],
+                "layer": r["layer"],
+                "tokens_used": r["tokens_used"],
+                "cost_usd": r["cost_usd"],
                 "model": r["model"],
                 "helpful": r["helpful"],
             }
@@ -167,7 +164,7 @@ class Storage:
         """Compute live operational statistics from query_logs."""
         with self._connect() as conn:
             rows = conn.execute(
-                "SELECT category, fallback, latency_ms, helpful FROM query_logs"
+                "SELECT category, fallback, latency_ms, layer, tokens_used, cost_usd, helpful FROM query_logs"
             ).fetchall()
 
         total = len(rows)
@@ -178,21 +175,22 @@ class Storage:
                 "fallback_rate_pct": 0.0,
                 "avg_latency_ms": 0.0,
                 "p95_latency_ms": 0.0,
+                "avg_cost_usd": 0.0,
                 "helpful_positive": 0,
                 "helpful_total": 0,
                 "by_category": {},
+                "by_layer": {},
             }
 
         latencies = sorted(float(r["latency_ms"]) for r in rows)
         p95_idx = max(0, min(total - 1, math.ceil(0.95 * total) - 1))
         fallback_count = sum(1 for r in rows if r["fallback"])
         helpful_rows = [r["helpful"] for r in rows if r["helpful"] is not None]
-        helpful_pos = sum(1 for h in helpful_rows if h == 1)
-
         by_cat: dict[str, int] = {}
+        by_layer: dict[str, int] = {}
         for r in rows:
-            cat = r["category"]
-            by_cat[cat] = by_cat.get(cat, 0) + 1
+            by_cat[r["category"]] = by_cat.get(r["category"], 0) + 1
+            by_layer[r["layer"]] = by_layer.get(r["layer"], 0) + 1
 
         return {
             "total_queries": total,
@@ -200,9 +198,11 @@ class Storage:
             "fallback_rate_pct": round((fallback_count / total) * 100, 1),
             "avg_latency_ms": round(sum(latencies) / total, 2),
             "p95_latency_ms": round(latencies[p95_idx], 2),
-            "helpful_positive": helpful_pos,
+            "avg_cost_usd": round(sum(float(r["cost_usd"]) for r in rows) / total, 6),
+            "helpful_positive": sum(1 for h in helpful_rows if h == 1),
             "helpful_total": len(helpful_rows),
             "by_category": by_cat,
+            "by_layer": by_layer,
         }
 
     def record_eval_run(

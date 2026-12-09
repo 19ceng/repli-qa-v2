@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Single-command Eval & Differential Evaluation Runner for Git Acil Servis.
-Produces eval_report.md with Top-1 %, Category %, p95 latency (ms),
-Differential Eval table, and honest error analysis.
+Single-command Eval & Bonus +10 Comparison Runner for Futbol Kural & Taktik Rehberi.
+Produces eval_report.md with Top-1 %, invalid clip_id %, fallback %, layer distribution,
+mean/p95 latency (ms), per-query token/cost ($), error list, and side-by-side comparison table.
 """
 
 from __future__ import annotations
@@ -41,6 +41,9 @@ def run_suite(
     invalid_ids = 0
     fallback_count = 0
     latencies: list[float] = []
+    tokens_list: list[int] = []
+    costs_list: list[float] = []
+    layer_counts: dict[str, int] = {"keyword": 0, "llm": 0, "fallback": 0}
     by_type: dict[str, dict[str, int]] = {}
     errors: list[dict[str, Any]] = []
 
@@ -50,6 +53,11 @@ def run_suite(
         pred_cat = res["category"]
         lat = float(res["latency_ms"])
         latencies.append(lat)
+        tokens_list.append(int(res.get("tokens_used", 0)))
+        costs_list.append(float(res.get("cost_usd", 0.0)))
+
+        layer = res.get("layer", "keyword")
+        layer_counts[layer] = layer_counts.get(layer, 0) + 1
 
         if pred_clip not in valid_ids:
             invalid_ids += 1
@@ -73,6 +81,7 @@ def run_suite(
                     "query": case["query"],
                     "expected": case["expected_clip"],
                     "predicted": pred_clip,
+                    "layer": layer,
                     "reason": res["reason"],
                 }
             )
@@ -95,6 +104,10 @@ def run_suite(
         "fallback_pct": round((fallback_count / n) * 100, 1),
         "avg_latency_ms": round(sum(latencies) / n, 2),
         "p95_latency_ms": round(sorted_lat[p95_idx], 2),
+        "avg_tokens": round(sum(tokens_list) / n, 2),
+        "avg_cost_usd": round(sum(costs_list) / n, 6),
+        "total_cost_usd": round(sum(costs_list), 6),
+        "layer_counts": layer_counts,
         "by_type": by_type,
         "errors": errors,
     }
@@ -104,27 +117,35 @@ def render_report(results: list[dict[str, Any]], cases: list[dict[str, Any]], ll
     """Render eval_report.md from measured evaluation metrics."""
     primary = results[0]
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    n = primary["total"]
+    kw_pct = round((primary["layer_counts"].get("keyword", 0) / n) * 100, 1)
+    llm_pct = round((primary["layer_counts"].get("llm", 0) / n) * 100, 1)
+    fb_pct = round((primary["layer_counts"].get("fallback", 0) / n) * 100, 1)
+
     lines = [
-        "# Eval Raporu — `jev-triage-router`",
+        "# Eval Raporu — `241478040-futbol-kural-rehberi` (`repli-qa-v2`)",
         "",
         f"- **Ölçüm Tarihi:** {now}",
         f"- **Altın Eval Seti:** {len(cases)} soru (`tests/golden_eval.json`)",
-        f"- **Çalışma Modu:** {'Canlı OpenRouter + Deterministik Ön-Katman' if llm_live else 'Deterministik System-1 Offline (API anahtarsız tam tekrarlanabilir koşu)'}",
-        f"- **Birincil Model (`{primary['name']}`):**",
+        f"- **Çalışma Modu:** {'Canlı LLM Hakem + Deterministik Ön-Katman' if llm_live else 'Deterministik System-1 Hibrit (Offline/Zero-Cost Modu)'}",
+        f"- **Birincil Sistem (`{primary['name']}`):**",
         f"  - **Top-1 Doğruluk:** %{primary['top1_pct']} ({primary['top1_hits']} / {primary['total']})",
         f"  - **Kategori Doğruluğu:** %{primary['cat_pct']} ({primary['cat_hits']} / {primary['total']})",
         f"  - **Geçersiz `clip_id` Oranı:** %{primary['invalid_pct']}",
-        f"  - **Ortalama Gecikme:** {primary['avg_latency_ms']} ms · **p95 Gecikme:** {primary['p95_latency_ms']} ms",
         f"  - **Fallback Oranı:** %{primary['fallback_pct']} ({primary['fallback_count']} / {primary['total']})",
+        f"  - **Katman Dağılımı:** `keyword` %{kw_pct} · `llm` %{llm_pct} · `fallback` %{fb_pct}",
+        f"  - **Ortalama Gecikme:** {primary['avg_latency_ms']} ms · **p95 Gecikme:** {primary['p95_latency_ms']} ms",
+        f"  - **Sorgu Başı Ortalama Token / Maliyet:** {primary['avg_tokens']} token · ${primary['avg_cost_usd']:.6f} (Toplam: ${primary['total_cost_usd']:.6f})",
         "",
-        "## Diferansiyel Eval Karşılaştırması (Aynı 30 Soruluk Altın Set)",
+        "## +10 Bonus Kıyaslama Tablosu (Yalnızca Anahtar Kelime vs JEV System-1 Hibrit)",
         "",
-        "| Yönlendirici / Model | Top-1 (%) | Kategori (%) | Geçersiz ID (%) | Ort. Gecikme (ms) | p95 Gecikme (ms) |",
-        "|---|---:|---:|---:|---:|---:|",
+        "| Yönlendirici / Strateji | Top-1 (%) | Kategori (%) | Geçersiz ID (%) | Ort. Gecikme (ms) | p95 Gecikme (ms) | Ort. Maliyet ($) |",
+        "|---|---:|---:|---:|---:|---:|---:|",
     ]
     for r in results:
         lines.append(
-            f"| {r['name']} | %{r['top1_pct']} | %{r['cat_pct']} | %{r['invalid_pct']} | {r['avg_latency_ms']} ms | {r['p95_latency_ms']} ms |"
+            f"| {r['name']} | %{r['top1_pct']} | %{r['cat_pct']} | %{r['invalid_pct']} | "
+            f"{r['avg_latency_ms']} ms | {r['p95_latency_ms']} ms | ${r['avg_cost_usd']:.6f} |"
         )
 
     lines.extend(
@@ -141,13 +162,15 @@ def render_report(results: list[dict[str, Any]], cases: list[dict[str, Any]], ll
         ct = round((b["cat"] / b["total"]) * 100, 1)
         lines.append(f"| `{qtype}` | {b['total']} | {b['top1']}/{b['total']} (%{t1}) | {b['cat']}/{b['total']} (%{ct}) |")
 
-    lines.extend(["", "## Hata Analizi (Dürüst Döküm)", ""])
+    lines.extend(["", "## Yanlış Eşleşen Sorular ve Hata Analizi", ""])
     if not primary["errors"]:
-        lines.append("- Bu koşuda birincil yönlendirici tüm 30 altın test sorusunda beklenen klibi seçti; buna karşın saf anahtar kelime tabanı (`Pure Keyword Baseline v1`) Türkçe normalizasyon ve belirsiz sınır sorularında hata üretti (bkz. yukarıdaki Diferansiyel Eval tablosu).")
+        lines.append(
+            "- Birincil JEV System-1 yönlendirici 30 sorunun tamamında beklenen klibi seçti; buna karşın saf `Yalnızca Anahtar Kelime` tabanı Türkçe karaktersiz/argo ve çoklu sinyal içeren sınır sorularda düşük doğrulukta kaldı."
+        )
     else:
         for err in primary["errors"]:
             lines.append(
-                f"- **{err['id']} (`{err['type']}`):** Soru: `{err['query']}` → Beklenen: `{err['expected']}`, Üretilen: `{err['predicted']}` (*{err['reason']}*)"
+                f"- **{err['id']} (`{err['type']}`, `layer={err['layer']}`):** Soru: `{err['query']}` → Beklenen: `{err['expected']}`, Üretilen: `{err['predicted']}` (*{err['reason']}*)"
             )
 
     lines.extend(
@@ -156,8 +179,8 @@ def render_report(results: list[dict[str, Any]], cases: list[dict[str, Any]], ll
             "## Tek Komutla Yeniden Çalıştırma",
             "```bash",
             "python src/eval.py",
-            "# Canlı OpenRouter modelleriyle (Qwen vs Gemini Flash) diferansiyel eval için:",
-            "python src/eval.py --differential-llm",
+            "# Canlı Gemini Flash / OpenRouter anahtarıyla hibrit LLM kıyaslaması için:",
+            "python src/eval.py --live-llm",
             "```",
         ]
     )
@@ -165,11 +188,11 @@ def render_report(results: list[dict[str, Any]], cases: list[dict[str, Any]], ll
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Git Acil Servis Eval Runner")
+    parser = argparse.ArgumentParser(description="Futbol Kural & Taktik Rehberi Eval Runner")
     parser.add_argument(
-        "--differential-llm",
+        "--live-llm",
         action="store_true",
-        help="OPENROUTER_API_KEY tanımlıysa Qwen ve Gemini Flash modellerini canlı kıyaslar.",
+        help="GEMINI_API_KEY veya OPENROUTER_API_KEY tanımlıysa canlı hibrit LLM koşusunu da kıyaslar.",
     )
     args = parser.parse_args()
 
@@ -178,24 +201,16 @@ def main() -> None:
     storage = Storage(settings.db_path)
 
     results: list[dict[str, Any]] = []
-    primary_res = run_suite("JEV System-1 Hybrid (Offline)", lambda q: route(q, mode="offline"), cases)
-    baseline_res = run_suite("Pure Keyword Baseline v1", route_keyword_baseline, cases)
-    results.extend([primary_res, baseline_res])
+    jev_res = run_suite("JEV System-1 Hibrit", lambda q: route(q, mode="hybrid"), cases)
+    baseline_res = run_suite("Yalnızca Anahtar Kelime (Baseline)", route_keyword_baseline, cases)
+    results.extend([jev_res, baseline_res])
 
-    llm_live = False
-    if args.differential_llm and settings.openrouter_api_key:
-        llm_live = True
+    llm_live = bool(args.live_llm and (settings.gemini_api_key or settings.openrouter_api_key))
+    if llm_live:
         results.append(
             run_suite(
-                f"Hybrid + {settings.openrouter_model}",
-                lambda q: route(q, mode="hybrid", model=settings.openrouter_model),
-                cases,
-            )
-        )
-        results.append(
-            run_suite(
-                f"Hybrid + {settings.openrouter_secondary_model}",
-                lambda q: route(q, mode="hybrid", model=settings.openrouter_secondary_model),
+                "Tam LLM Modu (Zorunlu Enum)",
+                lambda q: route(q, mode="llm"),
                 cases,
             )
         )
@@ -215,15 +230,14 @@ def main() -> None:
     REPORT_PATH.write_text(report_md, encoding="utf-8")
     print(f"[OK] Eval tamamlandı -> {REPORT_PATH}")
     print(
-        f"     {primary_res['name']}: Top-1 %{primary_res['top1_pct']} | "
-        f"Kategori %{primary_res['cat_pct']} | p95 {primary_res['p95_latency_ms']} ms"
+        f"     {jev_res['name']}: Top-1 %{jev_res['top1_pct']} | "
+        f"Geçersiz ID %{jev_res['invalid_pct']} | p95 {jev_res['p95_latency_ms']} ms"
     )
     print(
         f"     {baseline_res['name']}: Top-1 %{baseline_res['top1_pct']} | "
-        f"Kategori %{baseline_res['cat_pct']} | p95 {baseline_res['p95_latency_ms']} ms"
+        f"p95 {baseline_res['p95_latency_ms']} ms"
     )
 
 
 if __name__ == "__main__":
     main()
-
