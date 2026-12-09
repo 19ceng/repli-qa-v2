@@ -15,7 +15,9 @@ import urllib.error
 import urllib.request
 
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
-DEFAULT_MODEL = "openai/gpt-4o-mini"
+# Free on OpenRouter (no credit needed, rate-limited) and lists structured_outputs support,
+# which the strict json_schema below requires. Override with OPENROUTER_MODEL.
+DEFAULT_MODEL = "nvidia/nemotron-3.5-super-vl:free"
 DEFAULT_TIMEOUT_MS = 4000
 MAX_TIMEOUT_MS = 8000
 _PLACEHOLDER_KEYS = {"", "your_openrouter_api_key_here"}
@@ -33,6 +35,10 @@ SYSTEM_PROMPT = (
 def api_key() -> str:
     key = os.getenv("OPENROUTER_API_KEY", "").strip()
     return "" if key in _PLACEHOLDER_KEYS else key
+
+
+def model_name() -> str:
+    return os.getenv("OPENROUTER_MODEL", "").strip() or DEFAULT_MODEL
 
 
 def timeout_seconds() -> float:
@@ -103,7 +109,7 @@ def select(query: str, clips: list[dict]) -> tuple[dict | None, str, dict]:
     key = api_key()
     if not key:
         return None, "Stage 2 off (no server-side OPENROUTER_API_KEY)", no_usage()
-    payload = build_payload(query, clips, os.getenv("OPENROUTER_MODEL", "").strip() or DEFAULT_MODEL)
+    payload = build_payload(query, clips, model_name())
     req = urllib.request.Request(
         OPENROUTER_URL,
         data=json.dumps(payload).encode("utf-8"),

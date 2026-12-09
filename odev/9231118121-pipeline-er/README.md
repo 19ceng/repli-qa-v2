@@ -67,6 +67,10 @@ The key must stay on the server, so the site runs on Vercel (GitHub Pages cannot
 1. Vercel → **Add New Project** → import your fork of the repo.
 2. **Root Directory:** `odev/9231118121-pipeline-er` · Framework preset: **Other** · no build command.
 3. **Environment variables:** `OPENROUTER_API_KEY` (required for Stage 2), optionally `OPENROUTER_MODEL`, `ROUTER_TIMEOUT_MS`.
+   The default model is `nvidia/nemotron-3.5-super-vl:free`: free on OpenRouter (no credit needed) and it
+   supports the strict JSON schema. Free models are rate-limited (about 50 requests/day without credit),
+   can be slow, and can be withdrawn; if it stops working set `OPENROUTER_MODEL=meta/muse-ember-1.1:free`.
+   If OpenRouter answers with a data-policy error, allow free model endpoints in its Settings → Privacy.
 4. Deploy, open the URL, try the "Paraphrase → LLM" chip: the badge should say `layer: llm`.
 
 Without the key the site still works; Stage 2 answers become `layer: fallback`.

@@ -131,7 +131,6 @@ def test_llm_reason_is_truncated_and_stripped():
     assert len(res["reason"]) <= 200
 
 
-@pytest.mark.xfail(strict=True, reason="TDD: default model is still a paid one")
 def test_default_model_is_free_and_env_can_override_it():
     env = {k: v for k, v in os.environ.items() if k != "OPENROUTER_MODEL"}
     env["OPENROUTER_API_KEY"] = FAKE_KEY
