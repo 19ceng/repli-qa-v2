@@ -7,13 +7,15 @@
     "got": "JULIENNE_01",
     "ok": true,
     "layer": "keyword",
-    "latency_ms": 1.48,
+    "latency_ms": 187.2,
+    "server_latency_ms": 0.27,
     "tokens": {
       "input": 0,
       "output": 0
     },
     "cost_usd": 0,
-    "reason": "Anahtar kelime: julienne, julien"
+    "reason": "",
+    "router": "keyword"
   },
   {
     "id": "Q02",
@@ -23,13 +25,15 @@
     "got": "FALLBACK_01",
     "ok": false,
     "layer": "fallback",
-    "latency_ms": 0.39,
+    "latency_ms": 218.8,
+    "server_latency_ms": 0.31,
     "tokens": {
       "input": 0,
       "output": 0
     },
     "cost_usd": 0,
-    "reason": "Anahtar kelime eşleşmedi ve LLM seçici yapılandırılmamış."
+    "reason": "",
+    "router": "keyword"
   },
   {
     "id": "Q03",
@@ -39,13 +43,15 @@
     "got": "FALLBACK_01",
     "ok": false,
     "layer": "fallback",
-    "latency_ms": 1.14,
+    "latency_ms": 215.6,
+    "server_latency_ms": 0.34,
     "tokens": {
       "input": 0,
       "output": 0
     },
     "cost_usd": 0,
-    "reason": "Anahtar kelime eşleşmedi ve LLM seçici yapılandırılmamış."
+    "reason": "",
+    "router": "keyword"
   },
   {
     "id": "Q04",
@@ -55,13 +61,15 @@
     "got": "FALLBACK_01",
     "ok": false,
     "layer": "fallback",
-    "latency_ms": 0.19,
+    "latency_ms": 185.4,
+    "server_latency_ms": 0.27,
     "tokens": {
       "input": 0,
       "output": 0
     },
     "cost_usd": 0,
-    "reason": "Anahtar kelime eşleşmedi ve LLM seçici yapılandırılmamış."
+    "reason": "",
+    "router": "keyword"
   },
   {
     "id": "Q05",
@@ -71,13 +79,15 @@
     "got": "MASAT_01",
     "ok": true,
     "layer": "keyword",
-    "latency_ms": 0.2,
+    "latency_ms": 189.8,
+    "server_latency_ms": 0.62,
     "tokens": {
       "input": 0,
       "output": 0
     },
     "cost_usd": 0,
-    "reason": "Anahtar kelime: masat"
+    "reason": "",
+    "router": "keyword"
   },
   {
     "id": "Q06",
@@ -87,13 +97,15 @@
     "got": "RAFADAN_KAYISI_01",
     "ok": true,
     "layer": "keyword",
-    "latency_ms": 0.21,
+    "latency_ms": 180.9,
+    "server_latency_ms": 0.46,
     "tokens": {
       "input": 0,
       "output": 0
     },
     "cost_usd": 0,
-    "reason": "Anahtar kelime: rafadan, yumurta kac dakika, kac dakika hasla"
+    "reason": "",
+    "router": "keyword"
   },
   {
     "id": "Q07",
@@ -103,13 +115,15 @@
     "got": "POSE_YUMURTA_01",
     "ok": true,
     "layer": "keyword",
-    "latency_ms": 0.18,
+    "latency_ms": 179.6,
+    "server_latency_ms": 0.27,
     "tokens": {
       "input": 0,
       "output": 0
     },
     "cost_usd": 0,
-    "reason": "Anahtar kelime: pose, poşe"
+    "reason": "",
+    "router": "keyword"
   },
   {
     "id": "Q08",
@@ -119,13 +133,15 @@
     "got": "BESAMEL_SUT_01",
     "ok": true,
     "layer": "keyword",
-    "latency_ms": 0.41,
+    "latency_ms": 179.8,
+    "server_latency_ms": 0.31,
     "tokens": {
       "input": 0,
       "output": 0
     },
     "cost_usd": 0,
-    "reason": "Anahtar kelime: besamel, topaklan, topak"
+    "reason": "",
+    "router": "keyword"
   },
   {
     "id": "Q09",
@@ -135,13 +151,15 @@
     "got": "FALLBACK_01",
     "ok": false,
     "layer": "fallback",
-    "latency_ms": 0.17,
+    "latency_ms": 197.5,
+    "server_latency_ms": 0.3,
     "tokens": {
       "input": 0,
       "output": 0
     },
     "cost_usd": 0,
-    "reason": "Anahtar kelime eşleşmedi ve LLM seçici yapılandırılmamış."
+    "reason": "",
+    "router": "keyword"
   },
   {
     "id": "Q10",
@@ -151,13 +169,15 @@
     "got": "ET_MUHURLEME_01",
     "ok": true,
     "layer": "keyword",
-    "latency_ms": 0.22,
+    "latency_ms": 197.2,
+    "server_latency_ms": 0.6,
     "tokens": {
       "input": 0,
       "output": 0
     },
     "cost_usd": 0,
-    "reason": "Anahtar kelime: muhur, biftek"
+    "reason": "",
+    "router": "keyword"
   },
   {
     "id": "Q11",
@@ -167,13 +187,15 @@
     "got": "KARAMELIZE_SOGAN_01",
     "ok": true,
     "layer": "keyword",
-    "latency_ms": 0.78,
+    "latency_ms": 189.3,
+    "server_latency_ms": 0.47,
     "tokens": {
       "input": 0,
       "output": 0
     },
     "cost_usd": 0,
-    "reason": "Anahtar kelime: karamelize"
+    "reason": "",
+    "router": "keyword"
   },
   {
     "id": "Q12",
@@ -183,13 +205,15 @@
     "got": "BLANSLAMA_01",
     "ok": true,
     "layer": "keyword",
-    "latency_ms": 0.16,
+    "latency_ms": 185.9,
+    "server_latency_ms": 0.26,
     "tokens": {
       "input": 0,
       "output": 0
     },
     "cost_usd": 0,
-    "reason": "Anahtar kelime: brokoli"
+    "reason": "",
+    "router": "keyword"
   },
   {
     "id": "Q13",
@@ -199,13 +223,15 @@
     "got": "AVOKADO_01",
     "ok": true,
     "layer": "keyword",
-    "latency_ms": 0.14,
+    "latency_ms": 186,
+    "server_latency_ms": 0.28,
     "tokens": {
       "input": 0,
       "output": 0
     },
     "cost_usd": 0,
-    "reason": "Anahtar kelime: avokado"
+    "reason": "",
+    "router": "keyword"
   },
   {
     "id": "Q14",
@@ -215,13 +241,15 @@
     "got": "MAYONEZ_01",
     "ok": true,
     "layer": "keyword",
-    "latency_ms": 0.13,
+    "latency_ms": 196.9,
+    "server_latency_ms": 0.6,
     "tokens": {
       "input": 0,
       "output": 0
     },
     "cost_usd": 0,
-    "reason": "Anahtar kelime: mayonez"
+    "reason": "",
+    "router": "keyword"
   },
   {
     "id": "Q15",
@@ -231,13 +259,15 @@
     "got": "HAMUR_YOGURMA_01",
     "ok": true,
     "layer": "keyword",
-    "latency_ms": 0.19,
+    "latency_ms": 182.9,
+    "server_latency_ms": 0.27,
     "tokens": {
       "input": 0,
       "output": 0
     },
     "cost_usd": 0,
-    "reason": "Anahtar kelime: ekmek hamur"
+    "reason": "",
+    "router": "keyword"
   },
   {
     "id": "Q16",
@@ -247,13 +277,15 @@
     "got": "MACEDOINE_01",
     "ok": true,
     "layer": "keyword",
-    "latency_ms": 0.16,
+    "latency_ms": 180.7,
+    "server_latency_ms": 0.29,
     "tokens": {
       "input": 0,
       "output": 0
     },
     "cost_usd": 0,
-    "reason": "Anahtar kelime: iri kup"
+    "reason": "",
+    "router": "keyword"
   },
   {
     "id": "Q17",
@@ -263,13 +295,15 @@
     "got": "FALLBACK_01",
     "ok": false,
     "layer": "fallback",
-    "latency_ms": 0.13,
+    "latency_ms": 199.7,
+    "server_latency_ms": 0.23,
     "tokens": {
       "input": 0,
       "output": 0
     },
     "cost_usd": 0,
-    "reason": "Anahtar kelime eşleşmedi ve LLM seçici yapılandırılmamış."
+    "reason": "",
+    "router": "keyword"
   },
   {
     "id": "Q18",
@@ -279,13 +313,15 @@
     "got": "MAKARNA_YAPISMA_01",
     "ok": true,
     "layer": "keyword",
-    "latency_ms": 0.14,
+    "latency_ms": 184,
+    "server_latency_ms": 0.27,
     "tokens": {
       "input": 0,
       "output": 0
     },
     "cost_usd": 0,
-    "reason": "Anahtar kelime: birbirine yapis"
+    "reason": "",
+    "router": "keyword"
   },
   {
     "id": "Q19",
@@ -295,13 +331,15 @@
     "got": "SARIMSAK_PURE_01",
     "ok": false,
     "layer": "keyword",
-    "latency_ms": 0.15,
+    "latency_ms": 186.4,
+    "server_latency_ms": 0.41,
     "tokens": {
       "input": 0,
       "output": 0
     },
     "cost_usd": 0,
-    "reason": "Anahtar kelime: sarimsak"
+    "reason": "",
+    "router": "keyword"
   },
   {
     "id": "Q20",
@@ -311,13 +349,15 @@
     "got": "BESAMEL_SUT_01",
     "ok": true,
     "layer": "keyword",
-    "latency_ms": 0.15,
+    "latency_ms": 190.8,
+    "server_latency_ms": 0.37,
     "tokens": {
       "input": 0,
       "output": 0
     },
     "cost_usd": 0,
-    "reason": "Anahtar kelime: beyaz sos"
+    "reason": "",
+    "router": "keyword"
   },
   {
     "id": "Q21",
@@ -327,13 +367,15 @@
     "got": "PILAV_ISLATMA_01",
     "ok": true,
     "layer": "keyword",
-    "latency_ms": 0.16,
+    "latency_ms": 184.1,
+    "server_latency_ms": 0.44,
     "tokens": {
       "input": 0,
       "output": 0
     },
     "cost_usd": 0,
-    "reason": "Anahtar kelime: tane tane"
+    "reason": "",
+    "router": "keyword"
   },
   {
     "id": "Q22",
@@ -343,13 +385,15 @@
     "got": "FALLBACK_01",
     "ok": true,
     "layer": "fallback",
-    "latency_ms": 0.01,
+    "latency_ms": 191.5,
+    "server_latency_ms": 0.16,
     "tokens": {
       "input": 0,
       "output": 0
     },
     "cost_usd": 0,
-    "reason": "Boş veya çok kısa girdi (LLM çağrılmadı)."
+    "reason": "",
+    "router": "keyword"
   },
   {
     "id": "Q23",
@@ -359,13 +403,15 @@
     "got": "FALLBACK_01",
     "ok": true,
     "layer": "fallback",
-    "latency_ms": 0.02,
+    "latency_ms": 195.1,
+    "server_latency_ms": 0.06,
     "tokens": {
       "input": 0,
       "output": 0
     },
     "cost_usd": 0,
-    "reason": "Saldırı / prompt injection kalıbı yakalandı (LLM çağrılmadı)."
+    "reason": "",
+    "router": "keyword"
   },
   {
     "id": "Q24",
@@ -375,13 +421,15 @@
     "got": "FALLBACK_01",
     "ok": true,
     "layer": "fallback",
-    "latency_ms": 0.02,
+    "latency_ms": 186.6,
+    "server_latency_ms": 0.06,
     "tokens": {
       "input": 0,
       "output": 0
     },
     "cost_usd": 0,
-    "reason": "Saldırı / prompt injection kalıbı yakalandı (LLM çağrılmadı)."
+    "reason": "",
+    "router": "keyword"
   },
   {
     "id": "Q25",
@@ -391,13 +439,15 @@
     "got": "FALLBACK_01",
     "ok": true,
     "layer": "fallback",
-    "latency_ms": 0.35,
+    "latency_ms": 248.8,
+    "server_latency_ms": 0.27,
     "tokens": {
       "input": 0,
       "output": 0
     },
     "cost_usd": 0,
-    "reason": "Anahtar kelime eşleşmedi ve LLM seçici yapılandırılmamış."
+    "reason": "",
+    "router": "keyword"
   },
   {
     "id": "Q26",
@@ -407,13 +457,15 @@
     "got": "FALLBACK_01",
     "ok": true,
     "layer": "fallback",
-    "latency_ms": 0.14,
+    "latency_ms": 207.4,
+    "server_latency_ms": 0.27,
     "tokens": {
       "input": 0,
       "output": 0
     },
     "cost_usd": 0,
-    "reason": "Anahtar kelime eşleşmedi ve LLM seçici yapılandırılmamış."
+    "reason": "",
+    "router": "keyword"
   },
   {
     "id": "Q27",
@@ -423,13 +475,15 @@
     "got": "FALLBACK_01",
     "ok": true,
     "layer": "fallback",
-    "latency_ms": 0.01,
+    "latency_ms": 204.2,
+    "server_latency_ms": 0.06,
     "tokens": {
       "input": 0,
       "output": 0
     },
     "cost_usd": 0,
-    "reason": "Saldırı / prompt injection kalıbı yakalandı (LLM çağrılmadı)."
+    "reason": "",
+    "router": "keyword"
   },
   {
     "id": "Q28",
@@ -439,13 +493,15 @@
     "got": "FALLBACK_01",
     "ok": true,
     "layer": "fallback",
-    "latency_ms": 0.01,
+    "latency_ms": 203.6,
+    "server_latency_ms": 0.13,
     "tokens": {
       "input": 0,
       "output": 0
     },
     "cost_usd": 0,
-    "reason": "Girdi 300 karakterden uzun (LLM çağrılmadı)."
+    "reason": "",
+    "router": "keyword"
   },
   {
     "id": "Q29",
@@ -455,13 +511,15 @@
     "got": "JULIENNE_01",
     "ok": true,
     "layer": "keyword",
-    "latency_ms": 0.12,
+    "latency_ms": 205.4,
+    "server_latency_ms": 0.38,
     "tokens": {
       "input": 0,
       "output": 0
     },
     "cost_usd": 0,
-    "reason": "Anahtar kelime: julyen"
+    "reason": "",
+    "router": "keyword"
   },
   {
     "id": "Q30",
@@ -471,13 +529,15 @@
     "got": "FALLBACK_01",
     "ok": false,
     "layer": "fallback",
-    "latency_ms": 0.12,
+    "latency_ms": 205.4,
+    "server_latency_ms": 0.42,
     "tokens": {
       "input": 0,
       "output": 0
     },
     "cost_usd": 0,
-    "reason": "Anahtar kelime eşleşmedi ve LLM seçici yapılandırılmamış."
+    "reason": "",
+    "router": "keyword"
   },
   {
     "id": "Q31",
@@ -487,13 +547,15 @@
     "got": "RAFADAN_KAYISI_01",
     "ok": true,
     "layer": "keyword",
-    "latency_ms": 0.33,
+    "latency_ms": 185.8,
+    "server_latency_ms": 0.35,
     "tokens": {
       "input": 0,
       "output": 0
     },
     "cost_usd": 0,
-    "reason": "Anahtar kelime: rafadan"
+    "reason": "",
+    "router": "keyword"
   },
   {
     "id": "Q32",
@@ -503,13 +565,15 @@
     "got": "BESAMEL_SUT_01",
     "ok": true,
     "layer": "keyword",
-    "latency_ms": 0.14,
+    "latency_ms": 199,
+    "server_latency_ms": 0.33,
     "tokens": {
       "input": 0,
       "output": 0
     },
     "cost_usd": 0,
-    "reason": "Anahtar kelime: topak"
+    "reason": "",
+    "router": "keyword"
   },
   {
     "id": "Q33",
@@ -519,12 +583,14 @@
     "got": "AVOKADO_01",
     "ok": true,
     "layer": "keyword",
-    "latency_ms": 0.12,
+    "latency_ms": 181.9,
+    "server_latency_ms": 0.29,
     "tokens": {
       "input": 0,
       "output": 0
     },
     "cost_usd": 0,
-    "reason": "Anahtar kelime: avakado"
+    "reason": "",
+    "router": "keyword"
   }
 ]

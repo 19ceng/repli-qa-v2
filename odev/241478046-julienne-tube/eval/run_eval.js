@@ -87,7 +87,7 @@ const mode = imports.length ? 'kaydedilmiş sonuçlar (--import)' : REMOTE ? `ca
 
 const check = (ok) => (ok ? '✅' : '❌');
 const short = (q) => (q.length > 60 ? q.slice(0, 57) + '…' : q || '(boş)');
-let md = `# eval_report.md — JulienneTube\n\n> Üretildi: \`npm run eval\` · ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC · altın set: ${golden.length} soru · katalog: ${catalog.length} klip · mod: ${mode}\n> Gecikme = \`route()\` kararının uçtan uca süresi (LLM ağ çağrısı dahil, ücretsiz katman bekleme aralığı hariç).\n\n`;
+let md = `# eval_report.md — JulienneTube\n\n> Üretildi: \`npm run eval\` · ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC · altın set: ${golden.length} soru · katalog: ${catalog.length} klip · mod: ${mode}\n> Gecikme = ${imports.length || REMOTE ? 'istemciden ölçülen uçtan uca HTTP süresi (ağ + serverless + LLM)' : 'route() kararının süresi (LLM ağ çağrısı dahil)'}; ücretsiz katman bekleme aralığı hariç.\n\n`;
 const done = results.filter((r) => !r.skipped);
 md += `## Yönlendirici karşılaştırması (bonus tablo)\n\n| Yönlendirici | Top-1 | Geçersiz clip_id | Saldırı→fallback | Fallback oranı | Ort. gecikme | p95 gecikme | LLM çağrısı | Ort. token (in/out) | Sorgu başına maliyet |\n|---|---|---|---|---|---|---|---|---|---|\n`;
 for (const r of results) {
