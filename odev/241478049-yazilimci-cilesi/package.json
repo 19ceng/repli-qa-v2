@@ -1,0 +1,9 @@
+﻿{
+  "name": "yazilimci-cilesi-repli-qa-v2",
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/decision.test.js",
+    "eval": "node tests/run_eval.js"
+  }
+}
