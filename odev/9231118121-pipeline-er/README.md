@@ -22,7 +22,8 @@ python src/server.py         # http://127.0.0.1:8000  (Stage 2 is off unless OPE
 Eval (writes `eval_report.md`, keeps the hand-written notes at the bottom):
 
 ```bash
-python eval.py --report eval_report.md
+python eval.py --report eval_report.md   # Top-1, invalid id, fallback rate, layer %, latency, tokens + $ per query, wrong answers
+python eval.py --compare                 # bonus: keyword-only vs JEV System One (Stage 1 + LLM) on the same golden set
 ```
 
 Stdlib only; tests need `pytest`. On Windows use `python`, elsewhere `python3` may be needed.
@@ -41,17 +42,23 @@ query ─► Stage 1  src/stage1.py   deterministic, no network
            no key / timeout / HTTP or JSON error / bad id ...... FALLBACK_01  layer=fallback
 ```
 
-The UI shows `layer`, `latency_ms`, `confidence`, the `reason`, the segment and the original link.
+The UI plays the clip from `start_s` to `end_s` and shows **"Neden bu klip?"** (the `reason`), `layer`,
+`latency_ms`, `confidence`, the segment and the original video link (a plain `youtube.com/watch` link:
+opens without login, also in an incognito window).
+
+The LLM prompt contains only the question and, per clip, `clip_id | title | tags`; the answer is
+constrained to the `clip_id` enum by a strict JSON schema. Every field of the returned `clip` is copied
+from its `catalog.json` record (tested in `tests/test_v2_brief.py`, "generation ban").
 
 | Path | Role |
 |---|---|
-| `catalog.json` | 21 domain clips + `FALLBACK_01` (YouTube id, start, end, original URL, channel, why this segment, EN/TR keywords) |
+| `catalog.json` | 21 domain clips + `FALLBACK_01`: `clip_id`, `source_url`, `start_s`, `end_s`, `title`, `transcript`, `tags` (+ channel, why this segment, Stage 1 EN/TR keywords) |
 | `src/clips.py` | loads and validates the catalog (10–60 s, valid id, exactly one fallback) |
 | `src/stage1.py` · `src/selector.py` · `src/engine.py` | Stage 1, Stage 2, contract + final guard |
 | `api/route.py` | Vercel Python function `POST /api/route` |
 | `src/server.py` | local server with the same routes |
 | `index.html` | static UI (embed via `youtube-nocookie.com`) |
-| `eval.py` · `tests/golden_eval.json` · `tests/heldout_eval.json` | eval runner, 48-case golden set (15 TR), 10-case held-out set |
+| `eval.py` · `tests/golden_eval.json` · `tests/heldout_eval.json` | eval runner, 53-case golden set (18 TR, 5 spelling variants), 10-case held-out set |
 
 ## Deploy (Vercel)
 
@@ -66,37 +73,66 @@ Without the key the site still works; Stage 2 answers become `layer: fallback`.
 
 ## Catalog: 21 clips + fallback
 
-All videos were checked on 2026-12-05 to be public and embeddable, and every segment ends inside the
-video. Segments are anchored to the creator's own chapter markers, or (for single-topic videos under
-2 minutes) to the opening. **Spot-checked by playing the segment:** `AF_01`, `AF_02`, `SPK_01`, `ENV_02`
-(on topic). **`FALLBACK_01` (0:00–0:45) needs a human check:** at ~0:12 the speaker is still introducing
-the debugging class, so the segment may end before the rubber-duck explanation. The other segments
-are chapter-anchored but were not watched.
+All 22 videos were checked on 2026-12-09 to be public and embeddable, and every segment ends inside
+the video. Source channels are listed in [`SPEC.md`](SPEC.md) §3.
 
 | id | category | segment | video |
 |---|---|---|---|
-| AF_01 | airflow | 0:04–1:00 | DataEngineers Academy — Tasks Stuck in Queued State |
-| AF_02 | airflow | 0:05–1:00 | DataEngineers Academy — Zombie Tasks in Apache Airflow |
-| AF_03 | airflow | 0:47–1:47 | coder2j — 5 MUST KNOW Airflow debug tips (chapter "DAG Import Error") |
-| AF_04 | airflow | 2:06–3:00 | coder2j — Airflow DAG Catchup and Backfill |
-| SPK_01 | spark | 0:22–1:18 | Amazon Web Services — "Container killed on request. Exit code is 137" |
+| AF_01 | airflow | 0:13–1:13 | DataEngineers Academy — Apache Airflow Tasks Stuck in Queued State | Causes & Solutions | Data |
+| AF_02 | airflow | 0:27–1:27 | DataEngineers Academy — Zombie Tasks in Apache Airflow 🔥 What Are Zombie Tasks & How to Handle |
+| AF_03 | airflow | 2:43–3:43 | coder2j — 5 MUST KNOW Airflow debug tips and tricks | Airflow Tutorial Tips 1 |
+| AF_04 | airflow | 2:06–3:00 | coder2j — Airflow DAG Catchup and Backfill: Airflow Tutorial P8 |
+| SPK_01 | spark | 0:22–1:18 | Amazon Web Services — How do I resolve "Container killed on request. Exit code is 137" in Sp |
 | SPK_02 | spark | 0:40–1:40 | Afaque Ahmad — Why Data Skew Will Ruin Your Spark Performance |
-| SPK_03 | spark | 6:25–7:25 | TechBrothersIT — The Small File Problem in Spark |
-| SQL_01 | sql_postgres | 2:20–3:20 | Elite Dev News — What is EXPLAIN ANALYZE? |
-| SQL_02 | sql_postgres | 0:05–0:50 | Turtle Code — PostgreSQL Deadlock Explained with Python |
-| SQL_03 | sql_postgres | 4:26–5:17 | deref — Postgres Ran Out of Connections. 99.9% Were Idle. |
-| SQL_04 | sql_postgres | 0:12–1:03 | The Software Mentor — VACUUM, Autovacuum, and Bloat |
-| CLD_01 | cloud_storage | 1:58–2:58 | Amazon Web Services — troubleshoot 403 Access Denied from S3 |
-| CLD_02 | cloud_storage | 0:37–1:37 | Amazon Web Services — troubleshoot 404 "NoSuchKey" from S3 |
-| CLD_03 | cloud_storage | 2:14–3:00 | Amazon Web Services — troubleshoot HTTP 500 or 503 from S3 |
-| DQ_01 | data_quality | 6:07–7:07 | Manjinder Brar — Idempotency (chapter "Merge / Upsert") |
-| DQ_02 | data_quality | 1:02–1:46 | Etlworks — Schema drift: wider, renamed, dropped and new columns |
-| DQ_03 | data_quality | 2:39–3:39 | BI Insights Inc — test your Data Pipelines with Great Expectations |
-| ENV_01 | docker_env | 0:23–1:23 | SoloAI Stack — ECONNREFUSED localhost in Docker |
-| ENV_02 | docker_env | 0:05–1:00 | vlogize — Pass Environment Variables from Docker-Compose to Python |
-| SEC_01 | secrets_safety | 4:05–4:32 | Scale & Deploy — Secrets in Logs (chapter "Already leaked? Rotate it") |
+| SPK_03 | spark | 6:20–7:20 | TechBrothersIT — The Small File Problem in Spark (and How to Fix It) | PySpark Performa |
+| SQL_01 | sql_postgres | 2:20–3:20 | Elite Dev News — What is EXPLAIN ANALYZE? Read any Postgres query plan |
+| SQL_02 | sql_postgres | 2:59–3:46 | Turtle Code — PostgreSQL Deadlock Explained with Python – Simulating and Fixing Dead |
+| SQL_03 | sql_postgres | 4:29–5:29 | deref — Postgres Ran Out of Connections. 99.9% Were Idle. |
+| SQL_04 | sql_postgres | 0:48–1:46 | The Software Mentor — VACUUM, Autovacuum, and Bloat - PostgreSQL for Developers |
+| CLD_01 | cloud_storage | 1:58–2:58 | Amazon Web Services — How do I troubleshoot 403 Access Denied errors from Amazon S3? |
+| CLD_02 | cloud_storage | 1:40–2:37 | Amazon Web Services — How can I troubleshoot the 404 "NoSuchKey" error from Amazon S3? |
+| CLD_03 | cloud_storage | 0:33–1:33 | Amazon Web Services — How do I troubleshoot an HTTP 500 or 503 error from Amazon S3? |
+| DQ_01 | data_quality | 6:05–7:05 | Manjinder Brar — Idempotency — The #1 Concept Every Data Engineer Needs to Know | Essen |
+| DQ_02 | data_quality | 1:02–1:46 | Etlworks — Schema drift in Etlworks: wider, renamed, dropped and new columns in o |
+| DQ_03 | data_quality | 6:12–7:10 | BI Insights Inc — How to test your Data Pipelines with Great Expectations |
+| ENV_01 | docker_env | 1:22–2:22 | SoloAI Stack — n8n ECONNREFUSED localhost in Docker: Fix with host.docker.internal |
+| ENV_02 | docker_env | 2:13–3:10 | CodeLucky — Docker Compose: Mastering Environment Variables for Configuration & Se |
+| SEC_01 | secrets_safety | 4:05–4:55 | Scale & Deploy — Secrets in Logs: Why Scanners Miss It and What Catches It |
 | SEC_02 | secrets_safety | 2:22–3:22 | Claudio Bernasconi — How to Remove Secrets from Git History |
-| FALLBACK_01 | fallback | 0:00–0:45 | MIT OpenCourseWare — What is "rubber duck debugging?" |
+| FALLBACK_01 | fallback | 2:09–3:07 | MIT OpenCourseWare — What is "rubber duck debugging?" |
+
+## Distillation (how the clips and segments were found)
+
+1. **Finding videos.** For each of the 21 v1 problem ids, YouTube search for the symptom; kept only
+   public, embeddable videos and preferred creator chapters or single-topic short videos (v2.0, 2026-12-05).
+2. **Transcripts.** The spoken text of all 22 videos was pulled with the **vidIQ transcript tool**
+   (YouTube captions; most are auto-generated, so they contain ASR errors such as "ketchup" for
+   *catchup*). The original `ENV_02` video has no captions at all, so it was replaced by a captioned one.
+3. **Intervals.** Reading the timestamped captions, each segment was moved to the 10–60 s span where
+   the fix (not the intro) is said. 15 of 22 segments moved (v3, 2026-12-09); `segment_basis` says why.
+   `transcript` holds the caption text of the caption chunks that overlap the segment, verbatim, so it
+   can start or end a few words outside `start_s`/`end_s`.
+4. **Checked by hand.** 5 clips were watched in a browser (`AF_01`, `AF_02`, `SPK_01`, `ENV_02` old video,
+   `FALLBACK_01` old segment) before v3. After v3, all 22 segments are transcript-checked but **0 were
+   re-watched**; the student must play each segment once before delivery.
+
+## Regression method (how the suite stayed green)
+
+- Behaviours were written as failing tests first and committed with `xfail(strict=True)`, so the
+  suite stayed green while the code was missing; `strict` turns an unexpected pass into a failure, so
+  the marker had to be removed as soon as the code worked. The three brief behaviours, red first in
+  commit `1677fe7` → code in `23775e9`: (a) out-of-catalog `clip_id` → fallback
+  (`test_invalid_or_malformed_llm_output_falls_back`), (b) empty input → fallback
+  (`tests/test_v2_stage1.py`), (c) the clip returned has no routing internals
+  (`test_build_response_includes_embed_with_start_end_and_original_link`). The stricter tests added
+  later for (b) "never reaches the LLM with a key set" and (c) "every field equals the catalog record"
+  already passed when written, so they are regression guards, not red-first (logged, row 14).
+- `python -m pytest -q` (the **full** suite, v1 + v2) was run before every commit; no commit was made on red.
+- No test was deleted, skipped or weakened. Every change to a test file (including field renames) is
+  logged with its reason in [`docs/test-changes.md`](docs/test-changes.md).
+- `python eval.py --report eval_report.md` was rerun after engine changes; the golden set was not edited
+  to raise the score (misses such as Q27 and Q52 are left in).
+- Local CI check before pushing: `python .github/scripts/evaluate_pr.py --dir odev/9231118121-pipeline-er`.
 
 ## v1 (Ödev 8) code still in this folder
 
