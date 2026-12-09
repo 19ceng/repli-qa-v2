@@ -54,3 +54,42 @@ test('B2: LLM katalog dışı clip_id döndürürse yedek klip oynar', async () 
   assert.equal(ok.layer, 'llm');
   assert.equal(ok.fallback, false);
 });
+
+// SPEC.md §5: cevap nesnesinde bulunabilecek alanların tamamı.
+const ALLOWED_KEYS = ['clip', 'clip_id', 'confidence', 'fallback', 'latency_ms', 'layer', 'reason', 'usage'];
+const golden = JSON.parse(readFileSync(new URL('./golden_eval.json', import.meta.url), 'utf8'));
+
+function assertOnlyCatalogContent(r, label) {
+  assert.deepEqual(Object.keys(r).sort(), ALLOWED_KEYS, `${label}: izinsiz alan`);
+  const record = catalog.clips.find((c) => c.clip_id === r.clip_id);
+  assert.ok(record, `${label}: clip_id katalogda yok`);
+  assert.deepEqual(r.clip, record, `${label}: oynatılan klip katalog kaydıyla birebir aynı olmalı`);
+  assert.equal(typeof r.reason, 'string');
+  assert.ok(r.reason.length <= 160, `${label}: reason 160 karakteri aşıyor`);
+}
+
+test('B3: üretim yasağı: cevapta katalog dışı içerik alanı yok, oynatılan her şey catalog.json kaydı', { todo: 'RED: LLM ek alanları ve uzun metin süzülmüyor' }, async () => {
+  // LLM seçim dışında "cevap" üretmeye kalkışırsa bile bunlar kullanıcıya ulaşmamalı.
+  const generated = 'VAR şöyle çalışır: önce hakem sahada karar verir, sonra... '.repeat(10);
+  const llm = spyLlm({
+    clip_id: 'VAR_ACIK_NET_HATA',
+    confidence: 0.8,
+    reason: generated,
+    answer: generated,
+    generated_text: generated,
+    video_url: 'https://example.com/uretilmis.mp4',
+    clip: { title: 'uydurma başlık', start_s: 0, end_s: 999 },
+  });
+  const r = await decide(AMBIGUOUS, { catalog, llm });
+  assertOnlyCatalogContent(r, 'LLM ek alanlar');
+  assert.ok(!('answer' in r) && !('generated_text' in r) && !('video_url' in r));
+  assert.notEqual(r.clip.title, 'uydurma başlık');
+
+  // Altın setteki her soru için de aynı garanti (LLM rastgele katalog id'leri seçse bile).
+  const ids = catalog.clips.map((c) => c.clip_id);
+  let i = 0;
+  for (const c of golden.cases) {
+    const pickAny = spyLlm(() => ({ clip_id: ids[i++ % ids.length], confidence: 0.5, reason: 'test', extra: 'x' }));
+    assertOnlyCatalogContent(await decide(c.query, { catalog, llm: pickAny }), c.id);
+  }
+});
