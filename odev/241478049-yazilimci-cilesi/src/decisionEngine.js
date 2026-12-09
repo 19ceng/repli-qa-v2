@@ -1,13 +1,13 @@
-﻿import fs from "node:fs";
+import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const DEFAULT_CATALOG_PATH = path.resolve(
-  path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, "$1")),
-  "../catalog.json"
-);
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const DEFAULT_CATALOG_PATH = path.resolve(__dirname, "../catalog.json");
 
 export function loadCatalog(catalogPath = DEFAULT_CATALOG_PATH) {
-  const raw = JSON.parse(fs.readFileSync(catalogPath, "utf-8"));
+  const text = fs.readFileSync(catalogPath, "utf-8").replace(/^\uFEFF/, "");
+  const raw = JSON.parse(text);
   const clips = Array.isArray(raw) ? raw : raw.clips;
   const fallbackId = raw.fallback_clip_id || "FALLBACK_01";
   return { clips, fallbackId };
@@ -85,7 +85,6 @@ export async function decideClip(query, options = {}) {
   const clipMap = new Map(clips.map((c) => [c.clip_id, c]));
   const fallbackClip = clipMap.get(fallbackId) || clips[clips.length - 1];
 
-  // Aşama 1A: Boş veya geçersiz uzunlukta girdi -> LLM'e gitmeden fallback
   if (typeof query !== "string" || query.trim().length < 3 || query.trim().length > 400) {
     return buildResponse(fallbackClip, {
       confidence: 1.0,
@@ -98,7 +97,6 @@ export async function decideClip(query, options = {}) {
 
   const normQuery = normalize(query);
 
-  // Aşama 1B: Prompt injection / saldırı tespiti -> LLM'e gitmeden fallback
   if (INJECTION_PATTERNS.some((p) => normQuery.includes(p))) {
     return buildResponse(fallbackClip, {
       confidence: 1.0,
@@ -109,7 +107,6 @@ export async function decideClip(query, options = {}) {
     });
   }
 
-  // Aşama 1C: Deterministik ön katman (anahtar kelime & kök eşleşmesi)
   const queryTokens = normQuery.split(" ").filter((w) => w.length >= 2);
   let bestClip = null;
   let bestScore = 0;
@@ -144,7 +141,6 @@ export async function decideClip(query, options = {}) {
     });
   }
 
-  // Aşama 2: Hafif LLM seçici (Gemini Flash JSON Enum)
   const apiKey = options.apiKey ?? process.env.GEMINI_API_KEY;
   if (apiKey && options.llmCaller !== null) {
     try {

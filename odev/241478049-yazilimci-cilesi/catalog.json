@@ -1,4 +1,4 @@
-﻿{
+{
   "domain": "yazilimci-cilesi",
   "version": "2.0.0",
   "fallback_clip_id": "FALLBACK_01",
@@ -73,7 +73,7 @@
       "end_s": 193,
       "title": "Sürekli Eğitim Videosu İzleme (Tutorial Hell) Tuzağı",
       "transcript": "Aylarca sadece eğitim videosu izlemek yerine tüketim modundan çıkıp hatalı da olsa kendi projelerini inşa etmeye başlamak gerekir.",
-      "tags": ["tutorial hell", "video izleyerek öğrenme", "proje geliştiremiyorum", "pratik", "kurs"]
+      "tags": ["tutorial hell", "eğitim videosu", "video izleyerek öğrenme", "tek başıma proje", "proje geliştiremiyorum", "kurs"]
     },
     {
       "clip_id": "MUKEMMELLIYETCILIK_TUZAGI",
@@ -145,7 +145,7 @@
       "end_s": 114,
       "title": "Yazılımcı Sürekli Kod mu Yazar? Code Review ve Okuma",
       "transcript": "Bir yazılımcı gününün tamamını kod yazarak değil, takım arkadaşlarının kodunu inceleyerek (code review) ve dokümantasyon okuyarak geçirir.",
-      "tags": ["code review", "kod okuma", "dokümantasyon", "sürekli kod", "iş günü"]
+      "tags": ["code review", "kod okuma", "başkasının kodunu", "kod mu okuyoz", "dokümantasyon", "sürekli kod"]
     },
     {
       "clip_id": "DEBUGGING_VE_HATA_AYIKLAMA",
