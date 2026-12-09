@@ -49,10 +49,12 @@ Kaynak havuzu `SPEC.md` §2'de. Aday videolar YouTube aramasıyla bulundu (`modb
 transkripti `youtube-transcript-api` ile zaman damgalı olarak çekildi (video **indirilmedi**). Transkriptler
 12 saniyelik bloklar hâlinde okunup her arıza belirtisine karşılık gelen aralık **elle** seçildi
 (`data/distill_spec.json`: 33 aralık, Türkçe başlık, özet, etiket ve anahtar kelimeler). `tools/distill.py`
-başlangıcı en yakın transkript satırına hizalar (cümle ortasından başlamasın), 10–60 sn kuralını doğrular,
+aralığı cümle sınırına hizalar (`snap()`: başlangıç bir cümlenin başı, bitiş sonraki cümlenin başı), 10–60 sn kuralını doğrular,
 aralıkta söylenen metni `transcript` alanına yazar ve kanal/başlığı YouTube oEmbed'den alır (oEmbed 200 =
-gömme izni var; 33/33). 33 aralığın tamamı transkript okunarak seçildi; tarayıcıda oynatılarak başlangıcı
-kontrol edilenler demo videosunda görülen kliplerdir. Ham transkriptler commit'lenmez (`.cache/`), yalnızca
+gömme izni var; 33/33). 33 aralığın tamamı transkript okunarak seçildi, ardından **33'ünün de ilk ve son
+cümlesi tek tek kontrol edildi**: 18'i cümle ortasında başlıyor/bitiyordu ve Curious Ramble videosundaki 5
+aralık ~9 sn kaymıştı (ör. "Exception 02" klibi önceki konunun son cümlesiyle başlıyordu); hepsi düzeltildi.
+Tarayıcıda oynatılarak kontrol edilenler demo videosundaki 5 kliptir. Ham transkriptler commit'lenmez (`.cache/`), yalnızca
 klip aralığındaki metin katalogdadır.
 
 **Dürüst not:** Bazı kaynak videolar (ör. *Curious Ramble*, *Lonely Binary*) YouTube'da "yapay zekâ ile
@@ -114,9 +116,10 @@ seçmesi. Holdout'a göre ayar yapılmadı. En yavaş tek LLM çağrısı 5,6 sn
 2. **"Bitti" dediği ama bitmemiş durum:** ajan pre-commit kancasına `node --test tests/` yazıp JS testlerinin
    kancaya eklendiğini söyledi. Elle çalıştırınca Node 22'nin klasör argümanını kabul etmediği
    (`Cannot find module …/tests`), yani testlerin hiç koşmadığı görüldü → `node --test tests/web.test.mjs`.
-3. Ajan `/api/select` cevabına "kolaylık olsun" diye `model` alanı ekledi; bu, SPEC'teki sözleşmeyi
-   (yalnız 8 alan) bozuyordu. `tests/web.test.mjs`'deki sözleşme testi ve gözden geçirme ile model adı
-   `X-Selector-Model` başlığına taşındı.
+3. Ajan aralıkların "transkriptle doğrulandığını" söylemişti; canlı sitede "Exception 02" klibini izlerken
+   ekranda hâlâ Exception 01 slaydının olduğunu gördüm. Transkripti saniye saniye yazdırınca
+   (`.cache/transcripts/5juGJC_IQxo.json`, 202→211 sn) 5 klibin kaydığı ortaya çıktı; ayrıca 18 klip cümle
+   ortasındaydı. `distill.py`'ye cümle sınırına hizalama eklendi, 33 klibin ilk/son cümlesi tek tek kontrol edildi.
 4. İlk sürümde ajan bekleme döngüsü ve fallback için Pillow + `say` ile kendi "maskot" videomuzu üretmişti.
    Ödevin "üretme, seç" kuralına aykırı olduğunu fark edip kaldırttım; ikisi de artık kaynak videonun
    YouTube kesiti ve bunu `test_every_clip_is_a_short_range_with_source` / `test_wait_loop_is_a_source_video_range` zorluyor.

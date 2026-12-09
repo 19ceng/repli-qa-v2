@@ -3,7 +3,7 @@
 
 Adımlar (her klip için):
   1. Videonun İngilizce transkriptini al (youtube-transcript-api; .cache/transcripts/ altında önbellek).
-  2. Başlangıcı, istenen saniyeye en yakın transkript satırının başına hizala (cümle ortasından başlamasın).
+  2. Aralığı cümle sınırına hizala: başlangıç bir cümlenin başı, bitiş sonraki cümlenin başı (snap()).
   3. Aralıkta söylenen metni `transcript` alanına yaz; süre 10–60 sn dışındaysa dur.
   4. Kanal ve video başlığını YouTube oEmbed'den al (oEmbed 200 = gömme izni var).
 
@@ -59,13 +59,37 @@ def oembed(video_id: str) -> dict:
         return json.loads(r.read())
 
 
+END_PUNCT = (".", "?", "!", ":", "…")
+
+
+def _ends_sentence(text: str) -> bool:
+    return text.replace("[music]", "").strip().endswith(END_PUNCT)
+
+
+def snap(rows: list[dict], start: float, end: float) -> tuple[int, int]:
+    """Aralığı cümle sınırlarına hizala: başlangıç bir cümlenin ilk satırı, bitiş bir sonraki cümlenin başı.
+
+    Başlangıç en fazla 12 sn geriye, bitiş en fazla 10 sn ileriye kayar; 10–60 sn kuralı korunur.
+    Uygun sınır yoksa elle verilen değer kalır.
+    """
+    begins = [r["s"] for i, r in enumerate(rows) if i == 0 or _ends_sentence(rows[i - 1]["t"])]
+    s_cands = sorted((b for b in begins if start - 12 <= b <= start + 1), reverse=True)
+    for s in s_cands:  # en yakın cümle başından başlayarak, 10–60 sn'ye sığan ilk hizalama
+        e_fwd = [b for b in begins if end - 1 <= b <= end + 10 and MIN_S <= b - s <= MAX_S]
+        e_back = [b for b in begins if end - 10 <= b < end - 1 and MIN_S <= b - s <= MAX_S]
+        if e_fwd or e_back:
+            e = min(e_fwd) if e_fwd else max(e_back)
+            return int(s), int(e)
+    return int(start), int(end)  # noktalamasız transkript: elle seçilen (cümle ortası olmayan) saniyeler
+
+
 def distill(spec: dict) -> dict:
     rows = transcript(spec["video_id"])
-    start = max([r["s"] for r in rows if r["s"] <= spec["start"] + 1] or [0])
-    start_s, end_s = int(start), int(spec["end"])
+    start_s, end_s = snap(rows, spec["start"], spec["end"])
     if not MIN_S <= end_s - start_s <= MAX_S:
         sys.exit(f"{spec['clip_id']}: süre {end_s - start_s} sn, 10–60 dışında")
-    text = " ".join(r["t"].replace("\n", " ") for r in rows if start_s <= r["s"] < end_s)
+    # aralıkla çakışan her satır (ortasından başlanan satır dahil)
+    text = " ".join(r["t"].replace("\n", " ") for r in rows if r["s"] + r.get("d", 0) > start_s + 0.5 and r["s"] < end_s - 0.3)
     meta = oembed(spec["video_id"])
     clip = {k: spec[k] for k in ("clip_id", "category", "title", "summary_tr", "tags", "keywords")}
     clip.update({

@@ -41,7 +41,7 @@
    "video_title": "Modbus explained: reply, exception or timeout",
    "start_s": 47,
    "end_s": 93,
-   "transcript": "The trouble is in the request or the station. The third outcome is not a message at all. A timeout is the absence of a valid reply and the client's response timeout turns it into an error. Many things look like a timeout. A wrong address, a wrong speed or parity, a frame damaged on the wire which fails its CRC and is dropped. Swapped wires give nothing too because every bit is inverted. It does no harm, so swapping back is the first thing to try. A driver that turns on late or off early cuts the frame short. A long fast run with no termination can fill the line with echoes."
+   "transcript": "are fine. The trouble is in the request or the station. The third outcome is not a message at all. A timeout is the absence of a valid reply and the client's response timeout turns it into an error. Many things look like a timeout. A wrong address, a wrong speed or parity, a frame damaged on the wire which fails its CRC and is dropped. Swapped wires give nothing too because every bit is inverted. It does no harm, so swapping back is the first thing to try. A driver that turns on late or off early cuts the frame short. A long fast run with no termination can fill the line with echoes."
   },
   {
    "clip_id": "TRIAGE_01",
@@ -70,12 +70,12 @@
    },
    "kind": "youtube",
    "video_id": "9GQtqdugvRM",
-   "source_url": "https://www.youtube.com/watch?v=9GQtqdugvRM&t=470s",
+   "source_url": "https://www.youtube.com/watch?v=9GQtqdugvRM&t=473s",
    "channel": "ControlPath Lab",
    "video_title": "Fix RS485 Modbus Timeouts in 5 Wiring Checks (60-Ohm Test)",
-   "start_s": 470,
-   "end_s": 520,
-   "transcript": "linked in the description below. Every failed poll drops into one of three distinct buckets, and each bucket points to a different fix. Bucket one: Timeout. The master asked and heard total silence. Check slave power, cable continuity, reversed A and B polarity, the slave ID, and the baud rate. Bucket two: CRC Error. Electrical bits arrived, but the 16-bit checksum failed. Hunt for missing 120-ohm termination, star reflections, drive noise, or mismatched parity and stop bits. Bucket three: a Modbus Exception Code, , like 01 illegal function, 02 illegal data address, or 03 illegal data value. And here is the twist that saves hours of"
+   "start_s": 473,
+   "end_s": 517,
+   "transcript": "Every failed poll drops into one of three distinct buckets, and each bucket points to a different fix. Bucket one: Timeout. The master asked and heard total silence. Check slave power, cable continuity, reversed A and B polarity, the slave ID, and the baud rate. Bucket two: CRC Error. Electrical bits arrived, but the 16-bit checksum failed. Hunt for missing 120-ohm termination, star reflections, drive noise, or mismatched parity and stop bits. Bucket three: a Modbus Exception Code, , like 01 illegal function, 02 illegal data address, or 03 illegal data value."
   },
   {
    "clip_id": "EXC_GOOD_NEWS_01",
@@ -99,12 +99,12 @@
    },
    "kind": "youtube",
    "video_id": "9GQtqdugvRM",
-   "source_url": "https://www.youtube.com/watch?v=9GQtqdugvRM&t=520s",
+   "source_url": "https://www.youtube.com/watch?v=9GQtqdugvRM&t=517s",
    "channel": "ControlPath Lab",
    "video_title": "Fix RS485 Modbus Timeouts in 5 Wiring Checks (60-Ohm Test)",
-   "start_s": 520,
+   "start_s": 517,
    "end_s": 569,
-   "transcript": "cabinet teardown: an exception code is actually good news. Think about what had to work flawlessly for that single error packet to land on your screen. Your master sent a clean differential frame, the slave decoded every bit, validated the 16-bit CRC, recognized its own slave ID, and sent a valid CRC-checked reply straight back up the cable. That proves your RS485 wiring, polarity, termination, baud rate, and parity all work. Put the screwdriver down. The problem lives strictly in software — usually a 0-based versus 1-based register offset, or an unsupported function code. One shop-floor habit turns painful multi-drop startups into ten-minute jobs:"
+   "transcript": "And here is the twist that saves hours of cabinet teardown: an exception code is actually good news. Think about what had to work flawlessly for that single error packet to land on your screen. Your master sent a clean differential frame, the slave decoded every bit, validated the 16-bit CRC, recognized its own slave ID, and sent a valid CRC-checked reply straight back up the cable. That proves your RS485 wiring, polarity, termination, baud rate, and parity all work. Put the screwdriver down. The problem lives strictly in software — usually a 0-based versus 1-based register offset, or an unsupported function code. One shop-floor habit turns painful multi-drop startups into ten-minute jobs:"
   },
   {
    "clip_id": "EXC_FORMAT_01",
@@ -137,7 +137,7 @@
    "video_title": "Modbus Exception Codes Explained: 01 to 0B, Timeouts vs Exceptions and FC 08 Diagnostics",
    "start_s": 78,
    "end_s": 110,
-   "transcript": "Both answers prove the wiring, baud rate, and address are all working. An exception response is tiny. On RTU, it starts with the device address, so you know who answered. Then the function code with the top bit set, which adds 80 hex. So three becomes 83 and 16, which is 10 hex, becomes 90. Then one byte of exception code, and finally the CRC."
+   "transcript": "code 02. Both answers prove the wiring, baud rate, and address are all working. An exception response is tiny. On RTU, it starts with the device address, so you know who answered. Then the function code with the top bit set, which adds 80 hex. So three becomes 83 and 16, which is 10 hex, becomes 90. Then one byte of exception code, and finally the CRC."
   },
   {
    "clip_id": "EXC_ILLEGAL_FUNC_01",
@@ -162,12 +162,12 @@
    },
    "kind": "youtube",
    "video_id": "5juGJC_IQxo",
-   "source_url": "https://www.youtube.com/watch?v=5juGJC_IQxo&t=173s",
+   "source_url": "https://www.youtube.com/watch?v=5juGJC_IQxo&t=183s",
    "channel": "Curious Ramble",
    "video_title": "Modbus Exception Codes Explained: 01 to 0B, Timeouts vs Exceptions and FC 08 Diagnostics",
-   "start_s": 173,
-   "end_s": 202,
-   "transcript": "gateways. No path for that unit or no answer from the target device. Code seven and nine aren't defined in the current specification. Exception one usually means the device doesn't support the function code you used. Many small devices only support function codes three, six, and 16. You might be asking for input registers with function code four on a device that only has holding registers."
+   "start_s": 183,
+   "end_s": 211,
+   "transcript": "Code seven and nine aren't defined in the current specification. Exception one usually means the device doesn't support the function code you used. Many small devices only support function codes three, six, and 16. You might be asking for input registers with function code four on a device that only has holding registers. Or a meter might reject every right. The fix is in the manual, which lists the function codes the device supports."
   },
   {
    "clip_id": "EXC_ILLEGAL_ADDR_01",
@@ -192,12 +192,12 @@
    },
    "kind": "youtube",
    "video_id": "5juGJC_IQxo",
-   "source_url": "https://www.youtube.com/watch?v=5juGJC_IQxo&t=202s",
+   "source_url": "https://www.youtube.com/watch?v=5juGJC_IQxo&t=211s",
    "channel": "Curious Ramble",
    "video_title": "Modbus Exception Codes Explained: 01 to 0B, Timeouts vs Exceptions and FC 08 Diagnostics",
-   "start_s": 202,
-   "end_s": 235,
-   "transcript": "Or a meter might reject every right. The fix is in the manual, which lists the function codes the device supports. Exception two is the most common of all. Here, we read 10 registers starting at address 95. That's 95 to 104. But this device is map stops at 99, so the whole read fails with exception two, not just the missing part. Gaps in the middle of a map do the same."
+   "start_s": 211,
+   "end_s": 241,
+   "transcript": "The fix is in the manual, which lists the function codes the device supports. Exception two is the most common of all. Here, we read 10 registers starting at address 95. That's 95 to 104. But this device is map stops at 99, so the whole read fails with exception two, not just the missing part. Gaps in the middle of a map do the same. And so does off-by-one addressing using register 40,001 as address one."
   },
   {
    "clip_id": "EXC_ILLEGAL_VALUE_01",
@@ -224,12 +224,12 @@
    },
    "kind": "youtube",
    "video_id": "5juGJC_IQxo",
-   "source_url": "https://www.youtube.com/watch?v=5juGJC_IQxo&t=235s",
+   "source_url": "https://www.youtube.com/watch?v=5juGJC_IQxo&t=241s",
    "channel": "Curious Ramble",
    "video_title": "Modbus Exception Codes Explained: 01 to 0B, Timeouts vs Exceptions and FC 08 Diagnostics",
-   "start_s": 235,
-   "end_s": 266,
-   "transcript": "And so does off-by-one addressing using register 40,001 as address one. Exception three, illegal data usually means the quantity is wrong, like zero or more than 125 registers in one read. It also comes back when you write a coil with a value other than FF00 or 0000. Some devices also use it for a value outside the allowed range. Exception four means the device tried,"
+   "start_s": 241,
+   "end_s": 264,
+   "transcript": "register 40,001 as address one. Exception three, illegal data usually means the quantity is wrong, like zero or more than 125 registers in one read. It also comes back when you write a coil with a value other than FF00 or 0000. Some devices also use it for a value outside the allowed range."
   },
   {
    "clip_id": "EXC_SLAVE_FAIL_01",
@@ -258,12 +258,12 @@
    },
    "kind": "youtube",
    "video_id": "5juGJC_IQxo",
-   "source_url": "https://www.youtube.com/watch?v=5juGJC_IQxo&t=266s",
+   "source_url": "https://www.youtube.com/watch?v=5juGJC_IQxo&t=264s",
    "channel": "Curious Ramble",
    "video_title": "Modbus Exception Codes Explained: 01 to 0B, Timeouts vs Exceptions and FC 08 Diagnostics",
-   "start_s": 266,
-   "end_s": 312,
-   "transcript": "but an internal error stopped it. Check the device's own alarms and status first. Codes five and six are about slow jobs. If the master starts something long, like a program download, the device may answer with exception five, acknowledge. That means the job was accepted, but isn't finished. While it's still working, other requests may get exception six, server device busy. The right response is to wait and then send the request again, not to hammer the device with retries. An exception and no reply are very different problems. An exception means the device heard you and understood the frame, so the wiring,"
+   "start_s": 264,
+   "end_s": 303,
+   "transcript": "outside the allowed range. Exception four means the device tried, but an internal error stopped it. Check the device's own alarms and status first. Codes five and six are about slow jobs. If the master starts something long, like a program download, the device may answer with exception five, acknowledge. That means the job was accepted, but isn't finished. While it's still working, other requests may get exception six, server device busy. The right response is to wait and then send the request again, not to hammer the device with retries."
   },
   {
    "clip_id": "CRC_ERROR_01",
@@ -293,8 +293,8 @@
    "channel": "SCADA & Beyond with Alana",
    "video_title": "Modbus RTU Fundamentals: Field-Tested Troubleshooting That Works",
    "start_s": 467,
-   "end_s": 512,
-   "transcript": "Modbus includes an error check in every single message. It's called a CRC, Cyclic Redundancy Check. Here's how it works: The transmitter does math on the data and appends a special code. The receiver does the same math and checks if the result matches. They match? Data is clean. They don't match? Something got corrupted. Discard it and ask for it again. Now, if you're getting CRC errors in your system, listen to me, that's usually a sign of physical layer problems. Bad cabling. Improper termination. Inadequate shielding. Not a protocol problem. Fix the wires first. Don't waste time chasing protocol issues"
+   "end_s": 514,
+   "transcript": "A byte might get changed. Modbus includes an error check in every single message. It's called a CRC, Cyclic Redundancy Check. Here's how it works: The transmitter does math on the data and appends a special code. The receiver does the same math and checks if the result matches. They match? Data is clean. They don't match? Something got corrupted. Discard it and ask for it again. Now, if you're getting CRC errors in your system, listen to me, that's usually a sign of physical layer problems. Bad cabling. Improper termination. Inadequate shielding. Not a protocol problem. Fix the wires first. Don't waste time chasing protocol issues until you've verified the electrical layer is solid."
   },
   {
    "clip_id": "TERMINATION_01",
@@ -357,12 +357,12 @@
    },
    "kind": "youtube",
    "video_id": "9GQtqdugvRM",
-   "source_url": "https://www.youtube.com/watch?v=9GQtqdugvRM&t=81s",
+   "source_url": "https://www.youtube.com/watch?v=9GQtqdugvRM&t=76s",
    "channel": "ControlPath Lab",
    "video_title": "Fix RS485 Modbus Timeouts in 5 Wiring Checks (60-Ohm Test)",
-   "start_s": 81,
-   "end_s": 114,
-   "transcript": "120-ohm RC networks with a 1 nF capacitor on biased lines, or 150-ohm resistors. Here is the ten-second check. Lock out every supply on the bus first under Lockout/Tagout, prove 0V, then measure ohms across D+ and D-. Two 120-ohm ends in parallel read roughly 60 Ω — allowing slight variance from cable resistance or built-in failsafe biasing. To understand fault two,"
+   "start_s": 76,
+   "end_s": 116,
+   "transcript": "Note that Modbus Serial Line V1.02 also permits 120-ohm RC networks with a 1 nF capacitor on biased lines, or 150-ohm resistors. Here is the ten-second check. Lock out every supply on the bus first under Lockout/Tagout, prove 0V, then measure ohms across D+ and D-. Two 120-ohm ends in parallel read roughly 60 Ω — allowing slight variance from cable resistance or built-in failsafe biasing. To understand fault two, lock in one physical rule."
   },
   {
    "clip_id": "AB_POLARITY_01",
@@ -424,12 +424,12 @@
    },
    "kind": "youtube",
    "video_id": "0wgNFtyfdew",
-   "source_url": "https://www.youtube.com/watch?v=0wgNFtyfdew&t=63s",
+   "source_url": "https://www.youtube.com/watch?v=0wgNFtyfdew&t=61s",
    "channel": "ICP DAS USA, Inc.",
    "video_title": "RS-485 Explained in 2 Minutes (Differential Signaling + Wiring Tips)",
-   "start_s": 63,
-   "end_s": 109,
-   "transcript": "sensors, remote IO, and controllers. Protocols like Modbus RTU are often carried over RS-485 for exactly this reason. But, reliability depends on the cable layout, so you want to avoid star wiring. Star wiring means every device has its own cable that runs back to one central connection point. Think like spokes on a wheel. Star wiring creates multiple branches, and those branches can cause signal interference that shows up as common timeouts or unreliable communication. For RS-485, the safer option is a single line wiring layout. A single line wiring layout is just one continuous cable path that runs past devices with devices connected along that same path. So, if your system needs longer distance, better noise"
+   "start_s": 61,
+   "end_s": 116,
+   "transcript": "and place devices on that same line. This is commonly used for meters, sensors, remote IO, and controllers. Protocols like Modbus RTU are often carried over RS-485 for exactly this reason. But, reliability depends on the cable layout, so you want to avoid star wiring. Star wiring means every device has its own cable that runs back to one central connection point. Think like spokes on a wheel. Star wiring creates multiple branches, and those branches can cause signal interference that shows up as common timeouts or unreliable communication. For RS-485, the safer option is a single line wiring layout. A single line wiring layout is just one continuous cable path that runs past devices with devices connected along that same path. So, if your system needs longer distance, better noise resistance, and multiple devices on one serial network, RS-485 is often the right foundation. In our next couple"
   },
   {
    "clip_id": "BIAS_01",
@@ -459,12 +459,12 @@
    },
    "kind": "youtube",
    "video_id": "me_CXrSl5kU",
-   "source_url": "https://www.youtube.com/watch?v=me_CXrSl5kU&t=44s",
+   "source_url": "https://www.youtube.com/watch?v=me_CXrSl5kU&t=48s",
    "channel": "Embedded QA Architect",
    "video_title": "RS-485 Wireshark Bias & Termination: Spot the Silent Drop in 60s",
-   "start_s": 44,
-   "end_s": 75,
-   "transcript": "into the Modbus inter-character timeout if you ignore it. When no node is transmitting, the bus must rest at a defined logic level. A pull-up to 5 volts through a 390 ohm resistor and a pull-down to ground through a 680 ohm resistor create a bias current of about 10 milliamps, forcing the idle differential voltage to roughly plus 3 volts. Without that bias, the line floats, and every receiver interprets random noise as a start bit, corrupting CRC checks. In Wireshark, you can verify bias by adding the column"
+   "start_s": 48,
+   "end_s": 81,
+   "transcript": "into the Modbus inter-character timeout if you ignore it. When no node is transmitting, the bus must rest at a defined logic level. A pull-up to 5 volts through a 390 ohm resistor and a pull-down to ground through a 680 ohm resistor create a bias current of about 10 milliamps, forcing the idle differential voltage to roughly plus 3 volts. Without that bias, the line floats, and every receiver interprets random noise as a start bit, corrupting CRC checks. In Wireshark, you can verify bias by adding the column serial.line_state and looking for a steady plus 3 volts when the frame list is empty."
   },
   {
    "clip_id": "GROUND_01",
@@ -495,12 +495,12 @@
    },
    "kind": "youtube",
    "video_id": "9GQtqdugvRM",
-   "source_url": "https://www.youtube.com/watch?v=9GQtqdugvRM&t=326s",
+   "source_url": "https://www.youtube.com/watch?v=9GQtqdugvRM&t=324s",
    "channel": "ControlPath Lab",
    "video_title": "Fix RS485 Modbus Timeouts in 5 Wiring Checks (60-Ohm Test)",
-   "start_s": 326,
+   "start_s": 324,
    "end_s": 373,
-   "transcript": "floor — the one your ohmmeter will never catch. People call RS485 2-wire, yet every transceiver still measures D+ and D- against its own local circuit ground. Under TIA-485-A, receivers only tolerate a common-mode voltage window from -7V to +12V. Two cabinets grounded 50 m apart can easily drift outside that window, blinding the receivers or stressing the port while your 60-ohm check still looks textbook. That is why Modbus V1.02 calls for a third conductor Signal Common linking every device and tied to protective earth at one point only, usually at the master."
+   "transcript": "Now the sneakiest fault on the factory floor — the one your ohmmeter will never catch. People call RS485 2-wire, yet every transceiver still measures D+ and D- against its own local circuit ground. Under TIA-485-A, receivers only tolerate a common-mode voltage window from -7V to +12V. Two cabinets grounded 50 m apart can easily drift outside that window, blinding the receivers or stressing the port while your 60-ohm check still looks textbook. That is why Modbus V1.02 calls for a third conductor Signal Common linking every device and tied to protective earth at one point only, usually at the master."
   },
   {
    "clip_id": "IDLE_VOLTAGE_01",
@@ -569,8 +569,8 @@
    "channel": "ControlPath Lab",
    "video_title": "Fix RS485 Modbus Timeouts in 5 Wiring Checks (60-Ohm Test)",
    "start_s": 280,
-   "end_s": 310,
-   "transcript": "Under Modbus over Serial Line V1.02, every RTU byte uses an 11-bit frame. The required default is eight data bits, even parity, and one stop bit. When parity is turned off, the spec requires eight data bits and two stop bits to keep eleven bits intact. Some field devices also offer 10-bit 8-N-1 mode. The iron rule never bends: your master and every single slave must match identically on baud rate,"
+   "end_s": 313,
+   "transcript": "Under Modbus over Serial Line V1.02, every RTU byte uses an 11-bit frame. The required default is eight data bits, even parity, and one stop bit. When parity is turned off, the spec requires eight data bits and two stop bits to keep eleven bits intact. Some field devices also offer 10-bit 8-N-1 mode. The iron rule never bends: your master and every single slave must match identically on baud rate, data bits, parity, and stop bits."
   },
   {
    "clip_id": "ID_CONFLICT_01",
@@ -597,12 +597,12 @@
    },
    "kind": "youtube",
    "video_id": "9GQtqdugvRM",
-   "source_url": "https://www.youtube.com/watch?v=9GQtqdugvRM&t=294s",
+   "source_url": "https://www.youtube.com/watch?v=9GQtqdugvRM&t=292s",
    "channel": "ControlPath Lab",
    "video_title": "Fix RS485 Modbus Timeouts in 5 Wiring Checks (60-Ohm Test)",
-   "start_s": 294,
-   "end_s": 326,
-   "transcript": "the spec requires eight data bits and two stop bits to keep eleven bits intact. Some field devices also offer 10-bit 8-N-1 mode. The iron rule never bends: your master and every single slave must match identically on baud rate, data bits, parity, and stop bits. And every slave needs its own unique address from one to two hundred forty-seven — two drives sharing ID one will talk over each other and corrupt every poll. Now the sneakiest fault on the factory"
+   "start_s": 292,
+   "end_s": 329,
+   "transcript": "even parity, and one stop bit. When parity is turned off, the spec requires eight data bits and two stop bits to keep eleven bits intact. Some field devices also offer 10-bit 8-N-1 mode. The iron rule never bends: your master and every single slave must match identically on baud rate, data bits, parity, and stop bits. And every slave needs its own unique address from one to two hundred forty-seven — two drives sharing ID one will talk over each other and corrupt every poll. Now the sneakiest fault on the factory floor — the one your ohmmeter will never catch."
   },
   {
    "clip_id": "FRAME_GAP_01",
@@ -636,7 +636,7 @@
    "video_title": "Modbus RTU explained: silence closes the frame",
    "start_s": 17,
    "end_s": 65,
-   "transcript": "There is no end byte to look for. The answer is silence. After a frame, the line stays quiet for at least three and a half character times. The character here is 11 bits counting start, data, parity, and stop. At 9,600 baud, that is just over a millisecond. Three and a half of those is about 4 milliseconds. That is the quiet a receiver waits for. Inside a frame, the rule is the opposite. A gap longer than 1 and a half characters, and the receiver discards the frame as incomplete. Above 19,200 baud, the specification fixes the quiet at 1.75 milliseconds."
+   "transcript": "and the next begins. There is no end byte to look for. The answer is silence. After a frame, the line stays quiet for at least three and a half character times. The character here is 11 bits counting start, data, parity, and stop. At 9,600 baud, that is just over a millisecond. Three and a half of those is about 4 milliseconds. That is the quiet a receiver waits for. Inside a frame, the rule is the opposite. A gap longer than 1 and a half characters, and the receiver discards the frame as incomplete. Above 19,200 baud, the specification fixes the quiet at 1.75 milliseconds."
   },
   {
    "clip_id": "INTRA_GAP_01",
@@ -669,8 +669,8 @@
    "channel": "Roach Modbus Tool",
    "video_title": "Modbus 101 | EP10 RTU Timing: The 3.5-Character Gap and Timeouts",
    "start_s": 151,
-   "end_s": 184,
-   "transcript": "The bytes of one frame must be sent back to back, with no gap longer than 1.5 character times, about 1.7 milliseconds at 9600 baud. If the sender pauses for 2 milliseconds halfway through, the receiver decides something went wrong and drops it as an incomplete frame. That's the reason for the strange case from the start: every byte arrived and the content was perfectly correct, but there was too long a pause in the middle. In practice, the most common cause is a USB-to-serial adapter or software on the computer side splitting one frame into several chunks with a few"
+   "end_s": 186,
+   "transcript": "The second rule covers the inside of a frame. The bytes of one frame must be sent back to back, with no gap longer than 1.5 character times, about 1.7 milliseconds at 9600 baud. If the sender pauses for 2 milliseconds halfway through, the receiver decides something went wrong and drops it as an incomplete frame. That's the reason for the strange case from the start: every byte arrived and the content was perfectly correct, but there was too long a pause in the middle. In practice, the most common cause is a USB-to-serial adapter or software on the computer side splitting one frame into several chunks with a few milliseconds between them."
   },
   {
    "clip_id": "DE_RE_TIMING_01",
@@ -703,12 +703,12 @@
    },
    "kind": "youtube",
    "video_id": "EvJQBRxIFMg",
-   "source_url": "https://www.youtube.com/watch?v=EvJQBRxIFMg&t=184s",
+   "source_url": "https://www.youtube.com/watch?v=EvJQBRxIFMg&t=176s",
    "channel": "Roach Modbus Tool",
    "video_title": "Modbus 101 | EP10 RTU Timing: The 3.5-Character Gap and Timeouts",
-   "start_s": 184,
+   "start_s": 176,
    "end_s": 232,
-   "transcript": "milliseconds between them. So the master must send the whole frame in one go, with no pauses inside it. There's one more practical timing issue: RS-485 is usually half-duplex, meaning only one side can talk on the pair of wires at a time. After the master sends a request, it must release the line right away and switch to receiving so the device can answer; after the device replies, it releases the line too. Switching from sending to receiving is called turnaround. If the master's adapter turns around too slowly, the first few bytes of the device's reply get lost, the CRC doesn't match, and it looks like no response. On the other side, some devices need a moment to switch from receiving to sending, so their manual says something like a minimum number of milliseconds between requests."
+   "transcript": "In practice, the most common cause is a USB-to-serial adapter or software on the computer side splitting one frame into several chunks with a few milliseconds between them. So the master must send the whole frame in one go, with no pauses inside it. There's one more practical timing issue: RS-485 is usually half-duplex, meaning only one side can talk on the pair of wires at a time. After the master sends a request, it must release the line right away and switch to receiving so the device can answer; after the device replies, it releases the line too. Switching from sending to receiving is called turnaround. If the master's adapter turns around too slowly, the first few bytes of the device's reply get lost, the CRC doesn't match, and it looks like no response. On the other side, some devices need a moment to switch from receiving to sending, so their manual says something like a minimum number of milliseconds between requests."
   },
   {
    "clip_id": "TIMEOUT_SETTING_01",
@@ -806,8 +806,8 @@
    "channel": "Rung & Loop",
    "video_title": "Modbus 40001 is address 0: the off-by-one that breaks integrations",
    "start_s": 171,
-   "end_s": 221,
-   "transcript": "Its setup asks for a start address. Someone saw 40001, dropped the 4, and typed 1. This master sends exactly what you type. So the request says address 1, which is element 2: register 40002, the alarm code. The reply is 0. Nothing flags it. The reply carries no address, just the function code, a byte count, and the values. So the wrong register looks like a right answer. If the shifted address didn't exist, you'd get an error: exception code 2, illegal data address. The fix is one number. This tool wants the address as it goes on the wire, so 40001 goes in as 0. Now the request says address 0,"
+   "end_s": 226,
+   "transcript": "Its setup asks for a start address. Someone saw 40001, dropped the 4, and typed 1. This master sends exactly what you type. So the request says address 1, which is element 2: register 40002, the alarm code. The reply is 0. Nothing flags it. The reply carries no address, just the function code, a byte count, and the values. So the wrong register looks like a right answer. If the shifted address didn't exist, you'd get an error: exception code 2, illegal data address. The fix is one number. This tool wants the address as it goes on the wire, so 40001 goes in as 0. Now the request says address 0, and the PLC reads 520: the display's 52.0."
   },
   {
    "clip_id": "BYTE_ORDER_01",
@@ -843,8 +843,8 @@
    "channel": "ByteDistrict",
    "video_title": "Parsing Modbus Floating Point Values (Endianness Guide)",
    "start_s": 0,
-   "end_s": 47,
-   "transcript": "Modbus inherently handles 16-bit unsigned integers specifically holding registers. Representing a 32bit ILE E754 floatingoint value requires two consecutive registers. The critical hurdle is not the register read itself but the subsequent interpretation of those four bytes. A single 32-bit float consists of four bytes S, E, M1, M2. Modbus specification does not mandate the order of these two 16-bit words nor the bite order within those words. This ambiguity leads to four common incompatible data formats deployed across industrial devices. Failing to correctly identify the devices specific Indianness configuration results in wildly inaccurate readings often"
+   "end_s": 51,
+   "transcript": "Modbus inherently handles 16-bit unsigned integers specifically holding registers. Representing a 32bit ILE E754 floatingoint value requires two consecutive registers. The critical hurdle is not the register read itself but the subsequent interpretation of those four bytes. A single 32-bit float consists of four bytes S, E, M1, M2. Modbus specification does not mandate the order of these two 16-bit words nor the bite order within those words. This ambiguity leads to four common incompatible data formats deployed across industrial devices. Failing to correctly identify the devices specific Indianness configuration results in wildly inaccurate readings often manifesting as extremely large or small denormalized numbers. We must"
   },
   {
    "clip_id": "FLOAT_TEST_01",
@@ -873,12 +873,12 @@
    },
    "kind": "youtube",
    "video_id": "-vorfsbCLAs",
-   "source_url": "https://www.youtube.com/watch?v=-vorfsbCLAs&t=424s",
+   "source_url": "https://www.youtube.com/watch?v=-vorfsbCLAs&t=430s",
    "channel": "ByteDistrict",
    "video_title": "Parsing Modbus Floating Point Values (Endianness Guide)",
-   "start_s": 424,
-   "end_s": 476,
-   "transcript": "little Indian sequence B3 B2 B1 B 0 then using less than F When connecting to an unknown device, use a known test value such as 123.45 written to the Modbus register pair. Read the resulting four raw bytes BA, BB, BC, BD. Convert these four bytes into their hexadeimal representation. Compare this sequence against the four standard permutations of the ILE E 754 representation of 123.45. For example, if 123.45 45 is represented as 42 F6E666 in standard big Indian. Check if the received sequence matches 42 F6E666 which is standard big Indian or E6642 F6 which is swapped word big Indian or F64266E6"
+   "start_s": 430,
+   "end_s": 483,
+   "transcript": "little Indian sequence B3 B2 B1 B 0 then using less than F When connecting to an unknown device, use a known test value such as 123.45 written to the Modbus register pair. Read the resulting four raw bytes BA, BB, BC, BD. Convert these four bytes into their hexadeimal representation. Compare this sequence against the four standard permutations of the ILE E 754 representation of 123.45. For example, if 123.45 45 is represented as 42 F6E666 in standard big Indian. Check if the received sequence matches 42 F6E666 which is standard big Indian or E6642 F6 which is swapped word big Indian or F64266E6 which is big Indian word little Indian bite or 66E6 F642 which is swapped word"
   },
   {
    "clip_id": "MAX485_PINS_01",
@@ -910,7 +910,7 @@
    "video_title": "MAX485 RS-485 Transceiver Guide: Pinout, Features & Applications",
    "start_s": 121,
    "end_s": 175,
-   "transcript": "Now let's look at the pinout of the MAX485 IC. It has eight pins in total. RO, receiver output, outputs the received data. RE, receiver enable, active low, enables or disables the receiver. DE, driver enable, active high, enables or disables the driver. DI, driver input, takes data from the microcontroller. GND, ground connection. A, non-inverting receiver input or driver output. B, inverting receiver input or driver output. VCC, +5-V power supply. This simple configuration makes it easy to interface MAX485 with any UART-based microcontroller for RS485 communication."
+   "transcript": "bus. Compact, reliable, and cost-effective. Now let's look at the pinout of the MAX485 IC. It has eight pins in total. RO, receiver output, outputs the received data. RE, receiver enable, active low, enables or disables the receiver. DE, driver enable, active high, enables or disables the driver. DI, driver input, takes data from the microcontroller. GND, ground connection. A, non-inverting receiver input or driver output. B, inverting receiver input or driver output. VCC, +5-V power supply. This simple configuration makes it easy to interface MAX485 with any UART-based microcontroller for RS485 communication."
   },
   {
    "clip_id": "MAX485_3V3_01",
@@ -938,12 +938,12 @@
    },
    "kind": "youtube",
    "video_id": "H5BWbOTcVE4",
-   "source_url": "https://www.youtube.com/watch?v=H5BWbOTcVE4&t=225s",
+   "source_url": "https://www.youtube.com/watch?v=H5BWbOTcVE4&t=223s",
    "channel": "Polonium Technologies",
    "video_title": "MAX485 RS-485 Transceiver Guide: Pinout, Features & Applications",
-   "start_s": 225,
-   "end_s": 256,
-   "transcript": "keep in mind. It operates only at 5 V, so 3.3-V controllers need level shifting. Works in half-duplex mode, meaning it can transmit or receive, but not both at once. Requires termination resistors for stable performance. And proper wiring and grounding are essential for reliable communication. So, that's the MAX485 RS485 transceiver IC, a compact, efficient, and dependable solution for long-distance serial"
+   "start_s": 223,
+   "end_s": 257,
+   "transcript": "network. Is inexpensive and easy to use. However, there are a few limitations to keep in mind. It operates only at 5 V, so 3.3-V controllers need level shifting. Works in half-duplex mode, meaning it can transmit or receive, but not both at once. Requires termination resistors for stable performance. And proper wiring and grounding are essential for reliable communication. So, that's the MAX485 RS485 transceiver IC, a compact, efficient, and dependable solution for long-distance serial communication."
   },
   {
    "clip_id": "UART_RX_STUCK_01",
@@ -1007,12 +1007,12 @@
    },
    "kind": "youtube",
    "video_id": "gOCWHkG1kvo",
-   "source_url": "https://www.youtube.com/watch?v=gOCWHkG1kvo&t=47s",
+   "source_url": "https://www.youtube.com/watch?v=gOCWHkG1kvo&t=53s",
    "channel": "EEE – Embedded Easy Explained",
    "video_title": "STM32 HardFault Debugging: Find the EXACT Line That Crashed",
-   "start_s": 47,
-   "end_s": 106,
-   "transcript": "M0+ are more limited. They have a hard fault, but not these detailed status registers. Here's the key, the instant a fault fires, before jumping to the handler, the processor automatically pushes eight registers onto the stack. R0 through R3, R12, the link register, the program counter, and the status register. That stack program counter is the return address. It points at, or right next to, the instruction that faulted. Find it and you've found your line. One catch, which stack? Cortex-M has two, the main stack and the process stack. The exception return value in the link register tells you which one. Grab the right stack pointer and the program counter is the seventh word up. The stack program counter tells you where. The fault status registers tell you why. Inside the system control block, there are four that matter. First, the hard fault status register. If it's forced bit is set, a configurable fault escalated into this hard fault, so the"
+   "start_s": 53,
+   "end_s": 96,
+   "transcript": "fault, but not these detailed status registers. Here's the key, the instant a fault fires, before jumping to the handler, the processor automatically pushes eight registers onto the stack. R0 through R3, R12, the link register, the program counter, and the status register. That stack program counter is the return address. It points at, or right next to, the instruction that faulted. Find it and you've found your line. One catch, which stack? Cortex-M has two, the main stack and the process stack. The exception return value in the link register tells you which one. Grab the right stack pointer and the program counter is the seventh word up. The stack program counter tells you where. The fault status registers tell you why."
   },
   {
    "clip_id": "SNIFFER_01",
@@ -1041,12 +1041,12 @@
    },
    "kind": "youtube",
    "video_id": "5juGJC_IQxo",
-   "source_url": "https://www.youtube.com/watch?v=5juGJC_IQxo&t=343s",
+   "source_url": "https://www.youtube.com/watch?v=5juGJC_IQxo&t=337s",
    "channel": "Curious Ramble",
    "video_title": "Modbus Exception Codes Explained: 01 to 0B, Timeouts vs Exceptions and FC 08 Diagnostics",
-   "start_s": 343,
+   "start_s": 337,
    "end_s": 389,
-   "transcript": "analyzer, and the drive in turn. A laptop with a USB to RS485 adapter is connected in listen-only mode, so it never transmits. Now you can see every request, every reply, every exception, and every request that got no answer at all. Here's a decoded capture. The meter at address one answers its read normally. The analyzer at address two answers function code four with exception one, illegal function, so it wants function code three instead. And the drive at address three doesn't answer at all, so the master times out. One capture tells three different stories."
+   "transcript": "a reply by design. To see what's really happening, listen to the line. Here, the PLC polls the meter, the analyzer, and the drive in turn. A laptop with a USB to RS485 adapter is connected in listen-only mode, so it never transmits. Now you can see every request, every reply, every exception, and every request that got no answer at all. Here's a decoded capture. The meter at address one answers its read normally. The analyzer at address two answers function code four with exception one, illegal function, so it wants function code three instead. And the drive at address three doesn't answer at all, so the master times out. One capture tells three different stories."
   },
   {
    "clip_id": "DIAG_COUNTERS_01",
@@ -1079,7 +1079,7 @@
    "video_title": "Modbus Exception Codes Explained: 01 to 0B, Timeouts vs Exceptions and FC 08 Diagnostics",
    "start_s": 403,
    "end_s": 451,
-   "transcript": "Subfunction 0C returns the count of frames with CRC errors. Here it's 31, which points at noise or wiring. Subfunction 0D counts the exceptions the device has sent. Not every device supports function code eight, and it isn't used on Modbus TCP. Read the counters together. Subfunction 0B counts every message the device has seen on the bus. 0E counts the messages addressed to this device. 0C counts frames with bad CRCs, and 0D counts the exceptions it has sent. Here, 31 bad frames out of 5,000 is a small but real wiring or noise problem."
+   "transcript": "simply echoes your data back, which proves the link. Subfunction 0C returns the count of frames with CRC errors. Here it's 31, which points at noise or wiring. Subfunction 0D counts the exceptions the device has sent. Not every device supports function code eight, and it isn't used on Modbus TCP. Read the counters together. Subfunction 0B counts every message the device has seen on the bus. 0E counts the messages addressed to this device. 0C counts frames with bad CRCs, and 0D counts the exceptions it has sent. Here, 31 bad frames out of 5,000 is a small but real wiring or noise problem."
   },
   {
    "clip_id": "ONE_BY_ONE_01",
@@ -1111,7 +1111,7 @@
    "video_title": "Fix RS485 Modbus Timeouts in 5 Wiring Checks (60-Ohm Test)",
    "start_s": 569,
    "end_s": 601,
-   "transcript": "bring slaves online one node at a time. Connect only your PLC master and slave one first. Verify clean polling and zero CRC errors. Then connect slave two and check again. If the whole bus drops the instant you land slave three, you know immediately that slave three has reversed polarity, a wrong baud rate, a duplicate slave ID, or an internal termination DIP switch left turned on — instead of hunting blind across ten cabinets."
+   "transcript": "startups into ten-minute jobs: bring slaves online one node at a time. Connect only your PLC master and slave one first. Verify clean polling and zero CRC errors. Then connect slave two and check again. If the whole bus drops the instant you land slave three, you know immediately that slave three has reversed polarity, a wrong baud rate, a duplicate slave ID, or an internal termination DIP switch left turned on — instead of hunting blind across ten cabinets."
   },
   {
    "clip_id": "FALLBACK_01",
