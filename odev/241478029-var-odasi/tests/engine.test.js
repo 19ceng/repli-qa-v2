@@ -167,7 +167,7 @@ test('B6: LLM istemi yalnızca soruyu ve clip_id + title + tags listesini içeri
   assert.ok(req.system.includes(FALLBACK), 'sistem istemi fallback kimliğini bilmeli');
 });
 
-test('B7: açık anahtar kelime eşleşmesi LLM\'e gitmeden keyword katmanında çözülür (< 50 ms)', { todo: 'RED: keyword katmanı yok' }, async () => {
+test('B7: açık anahtar kelime eşleşmesi LLM\'e gitmeden keyword katmanında çözülür (< 50 ms)', async () => {
   // Altın sette OLMAYAN sorular: keyword listesi altın seti ezberlemesin diye ayrı tutuldu.
   const cases = [
     ['8 saniye kuralı hangi sezon başladı', 'KALECI_8_SANIYE'],
@@ -197,7 +197,7 @@ test('B7: açık anahtar kelime eşleşmesi LLM\'e gitmeden keyword katmanında 
   assert.equal(amb.layer, 'llm');
 });
 
-test('B7b: yalnızca-keyword modunda LLM hiç çağrılmaz; eşleşme yoksa fallback', { todo: 'RED: mode=keyword yok' }, async () => {
+test('B7b: yalnızca-keyword modunda LLM hiç çağrılmaz; eşleşme yoksa fallback', async () => {
   const llm = spyLlm({ clip_id: 'OFSAYT_NEDIR', confidence: 1, reason: 'x' });
   const hit = await decide('tekmelik takmak zorunlu mu', { catalog, llm, mode: 'keyword' });
   assert.equal(hit.clip_id, 'TEKMELIK');

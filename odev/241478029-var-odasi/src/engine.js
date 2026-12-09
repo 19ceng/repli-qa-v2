@@ -2,6 +2,7 @@
 // Motor hiçbir zaman içerik üretmez; yalnızca catalog.json içinden bir clip_id seçer.
 import { prefilter } from './prefilter.js';
 import { buildLlmRequest } from './prompt.js';
+import { KEYWORD_MIN_SCORE, isClearWinner, scoreKeywords } from './keywords.js';
 
 const ZERO_USAGE = Object.freeze({ provider: null, model: null, input_tokens: 0, output_tokens: 0, cost_usd: 0 });
 
@@ -71,12 +72,28 @@ async function callWithTimeout(llm, request, timeoutMs) {
   }
 }
 
-export async function decide(query, { catalog, llm = null, timeoutMs = DEFAULT_TIMEOUT_MS } = {}) {
+function keywordAnswer(catalog, best, t0, confidence) {
+  const shown = best.matched.slice(0, 3).map((k) => `"${k}"`).join(', ');
+  return respond(catalog, { clipId: best.clipId, layer: 'keyword', confidence, reason: `Anahtar kelime eşleşti: ${shown}`, t0 });
+}
+
+// mode: 'jev' (ön katman + LLM, varsayılan) | 'keyword' (yalnızca ön katman; bonus kıyas için)
+export async function decide(query, { catalog, llm = null, timeoutMs = DEFAULT_TIMEOUT_MS, mode = 'jev' } = {}) {
   const t0 = now();
 
   // Aşama 1: deterministik ön katman
   const pre = prefilter(query);
   if (pre.action === 'fallback') return fallback(catalog, t0, pre.reason);
+
+  const ranked = scoreKeywords(pre.norm, catalog);
+  if (isClearWinner(ranked)) {
+    return keywordAnswer(catalog, ranked[0], t0, Math.min(0.95, 0.6 + 0.08 * ranked[0].score));
+  }
+  if (mode === 'keyword') {
+    // LLM yok: belirsiz durumda en yüksek puanlı aday (yeterli puanı varsa), yoksa yedek klip.
+    if (ranked[0]?.score >= KEYWORD_MIN_SCORE) return keywordAnswer(catalog, ranked[0], t0, 0.5);
+    return fallback(catalog, t0, 'Anahtar kelime eşleşmesi yok: güvenli yedek klip.');
+  }
 
   // Aşama 2: hafif LLM seçici
   if (typeof llm !== 'function') return fallback(catalog, t0, 'LLM yapılandırılmamış: güvenli yedek klip.');
