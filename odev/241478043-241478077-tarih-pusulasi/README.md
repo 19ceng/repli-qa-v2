@@ -42,7 +42,7 @@ pytest -p no:cacheprovider -v odev/241478043-241478077-tarih-pusulasi/tests/test
 
 ## Demo Video & Canlı Yayın
 
-- **Canlı Uygulama (Vercel):** *(Vercel deploy sonrası canlı URL buraya eklenecek)*
+- **Canlı Uygulama (Vercel):** https://tarih-pusulasi-eight.vercel.app *(giriş gerektirmeden gizli pencerede çalışır, `GEMINI_API_KEY` sunucu tarafında korunur)*
 - **60–90 sn Demo Video:** *(Yeni demo video bağlantısı buraya eklenecek)*
 
 ---
