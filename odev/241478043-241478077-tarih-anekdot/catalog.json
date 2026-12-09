@@ -1,0 +1,213 @@
+{
+  "domain": "Tarih Anekdotları (İlber Ortaylı & Türk/Dünya Tarihi)",
+  "fallback_clip_id": "FALLBACK_TARIH_01",
+  "clips": [
+    {
+      "clip_id": "CUMHURIYET_GECIS_01",
+      "source_url": "https://www.youtube.com/watch?v=0tdaT7-uBAk",
+      "start_s": 1093,
+      "end_s": 1143,
+      "title": "İmparatorluktan Türkiye Cumhuriyeti'ne Geçiş Nasıl Oldu?",
+      "transcript": "Prof. Dr. İlber Ortaylı, Osmanlı İmparatorluğu'ndan Türkiye Cumhuriyeti'ne geçişin bir anda değil uzun bir kurumsal birikimle gerçekleştiğini anlatıyor.",
+      "tags": ["imparatorluk", "cumhuriyet", "gecis", "turkiye cumhuriyeti", "ilber ortayli"]
+    },
+    {
+      "clip_id": "ITTIHAT_CUMHURIYET_01",
+      "source_url": "https://www.youtube.com/watch?v=0tdaT7-uBAk",
+      "start_s": 2417,
+      "end_s": 2467,
+      "title": "İttihat ve Terakki'de Cumhuriyet Fikri Var mıydı?",
+      "transcript": "İttihat ve Terakki kadrolarının meşrutiyet ve cumhuriyet fikirlerine yaklaşımı ile dönem içi tartışmalar değerlendiriliyor.",
+      "tags": ["ittihat ve terakki", "mesrutiyet", "cumhuriyet fikri", "osmanli son donem"]
+    },
+    {
+      "clip_id": "ATATURK_YAKIN_CEVRE_01",
+      "source_url": "https://www.youtube.com/watch?v=0tdaT7-uBAk",
+      "start_s": 2798,
+      "end_s": 2848,
+      "title": "Atatürk Cumhuriyet Fikrini Neden Kimseyle Paylaşamıyor?",
+      "transcript": "Atatürk'ün Cumhuriyet fikrini ilan öncesi neden gizli tutmak zorunda kaldığı ve yakın çevresiyle dengeleri nasıl yönettiği açıklanıyor.",
+      "tags": ["ataturk", "cumhuriyet ilani", "yakin cevre", "gizli", "sirlari"]
+    },
+    {
+      "clip_id": "ATATURK_SELANIK_01",
+      "source_url": "https://www.youtube.com/watch?v=0tdaT7-uBAk",
+      "start_s": 3222,
+      "end_s": 3272,
+      "title": "Atatürk'ün Milliyetçiliği ve Selanik Yılları",
+      "transcript": "Mustafa Kemal Atatürk'ün çocukluk ve okul yıllarının geçtiği Selanik ortamının düşünce dünyasına ve milliyetçilik anlayışına etkisi anlatılıyor.",
+      "tags": ["ataturk", "selanik", "okul hayati", "cocuklugu", "milliyetcilik"]
+    },
+    {
+      "clip_id": "IZMIR_ISGALI_01",
+      "source_url": "https://www.youtube.com/watch?v=0tdaT7-uBAk",
+      "start_s": 3744,
+      "end_s": 3794,
+      "title": "İzmir'in İşgali ve Milli Mücadele'ye Etkisi",
+      "transcript": "15 Mayıs 1919'da İzmir'in işgalinin Anadolu'daki direnişi ve kamuoyunu nasıl harekete geçirdiği ele alınıyor.",
+      "tags": ["izmir", "isgal", "1919", "yunan", "milli mucadele"]
+    },
+    {
+      "clip_id": "ONDOKUZ_MAYIS_01",
+      "source_url": "https://www.youtube.com/watch?v=0tdaT7-uBAk",
+      "start_s": 4198,
+      "end_s": 4248,
+      "title": "19 Mayıs Bir Devlet Projesi midir?",
+      "transcript": "Mustafa Kemal Paşa'nın 19 Mayıs 1919'da Samsun'a çıkışının görevlendirme boyutu ve devlet aklı tartışılıyor.",
+      "tags": ["19 mayis", "samsun", "bandirma", "devlet projesi", "kurtulus"]
+    },
+    {
+      "clip_id": "KAZIM_KARABEKIR_01",
+      "source_url": "https://www.youtube.com/watch?v=0tdaT7-uBAk",
+      "start_s": 4793,
+      "end_s": 4843,
+      "title": "Kazım Karabekir Paşa ve Doğu Cephesi",
+      "transcript": "Kazım Karabekir Paşa'nın Erzurum'daki kritik rolü, ordusunu dağıtmaması ve Atatürk ile ilişkisi aktarılıyor.",
+      "tags": ["kazim karabekir", "erzurum", "dogu cephesi", "kolordu", "kurtulus savasi"]
+    },
+    {
+      "clip_id": "EN_UZUN_YUZYIL_01",
+      "source_url": "https://www.youtube.com/watch?v=_upGtIcOMdA",
+      "start_s": 174,
+      "end_s": 224,
+      "title": "İmparatorluğun En Uzun 100 Yılı Neden Önemli?",
+      "transcript": "İlber Ortaylı, 19. yüzyılın Osmanlı tarihi açısından neden 'en uzun yüzyıl' olarak adlandırıldığını açıklıyor.",
+      "tags": ["en uzun yuzyil", "19. yuzyil", "osmanli", "modernlesme"]
+    },
+    {
+      "clip_id": "OSMANLI_LIYAKAT_01",
+      "source_url": "https://www.youtube.com/watch?v=_upGtIcOMdA",
+      "start_s": 2087,
+      "end_s": 2137,
+      "title": "Osmanlı Döneminde Liyakat ve Reform",
+      "transcript": "Osmanlı bürokrasisinde liyakat ilkesinin devletin değişim kapasitesini nasıl belirlediği anlatılıyor.",
+      "tags": ["liyakat", "burokrasi", "burokrat", "osmanli degisim"]
+    },
+    {
+      "clip_id": "JAPONYA_MODERNLESME_01",
+      "source_url": "https://www.youtube.com/watch?v=_upGtIcOMdA",
+      "start_s": 2756,
+      "end_s": 2806,
+      "title": "Japonya'nın Modernleşme Sistemi ve Osmanlı Farkı",
+      "transcript": "Meiji Restorasyonu ile Japonya'nın Batı teknolojisini nasıl aldığı ve Osmanlı modernleşmesiyle farkları karşılaştırılıyor.",
+      "tags": ["japonya", "meiji", "modernlesme", "karsilastirma", "bati"]
+    },
+    {
+      "clip_id": "TANZIMAT_FERMANI_01",
+      "source_url": "https://www.youtube.com/watch?v=_upGtIcOMdA",
+      "start_s": 3062,
+      "end_s": 3112,
+      "title": "Tanzimat Olmasaydı Ne Olurdu?",
+      "transcript": "1839 Tanzimat Fermanı'nın hukuk, eğitim ve devlet yapısında açtığı geri dönülmez modernleşme yolu yorumlanıyor.",
+      "tags": ["tanzimat", "ferman", "1839", "gülhane", "islahat", "hukuk"]
+    },
+    {
+      "clip_id": "ABDULHAMID_01",
+      "source_url": "https://www.youtube.com/watch?v=_upGtIcOMdA",
+      "start_s": 3773,
+      "end_s": 3823,
+      "title": "II. Abdülhamid Neden Bu Kadar Önemseniyor?",
+      "transcript": "II. Abdülhamid döneminin eğitim yatırımları, dış politika dengeleri ve tarihçilikteki yeri değerlendiriliyor.",
+      "tags": ["abdulhamid", "2. abdulhamid", "yildiz", "istibdat", "egitim"]
+    },
+    {
+      "clip_id": "ADALAR_MESELESI_01",
+      "source_url": "https://www.youtube.com/watch?v=_upGtIcOMdA",
+      "start_s": 3973,
+      "end_s": 4023,
+      "title": "Ege Adaları Elden Nasıl ve Ne Zaman Çıktı?",
+      "transcript": "Ege adalarının kayıp süreci, Trablusgarp ve Balkan Savaşları dönemindeki diplomatik gerçekler tarihsel belgelerle özetleniyor.",
+      "tags": ["adalar", "ege adalari", "oniki ada", "trablusgarp", "balkan savasi"]
+    },
+    {
+      "clip_id": "FATIH_ENTELLEKTUEL_01",
+      "source_url": "https://www.youtube.com/watch?v=vddrU1yRl5Q",
+      "start_s": 710,
+      "end_s": 760,
+      "title": "Fatih Sultan Mehmet'ten Başka Entelektüel Padişah Var mıydı?",
+      "transcript": "Fatih Sultan Mehmet'in bildiği diller, kütüphanesi ve Osmanlı'daki diğer entelektüel padişahlarla karşılaştırması yapılıyor.",
+      "tags": ["fatih", "fatih sultan mehmet", "padisah", "entelektuel", "istanbul fethi"]
+    },
+    {
+      "clip_id": "ORHUN_YAZITLARI_01",
+      "source_url": "https://www.youtube.com/watch?v=vddrU1yRl5Q",
+      "start_s": 5036,
+      "end_s": 5086,
+      "title": "Orhun Yazıtları ve Eski Türk Tarihi",
+      "transcript": "Göktürk dönemine ait Orhun Abideleri'nin Türk dili ve devlet geleneği açısından taşıdığı eşsiz belge değeri anlatılıyor.",
+      "tags": ["orhun", "orhun yazitlari", "gokturk", "abideler", "eski turk"]
+    },
+    {
+      "clip_id": "TURK_ISLAMIYET_01",
+      "source_url": "https://www.youtube.com/watch?v=vddrU1yRl5Q",
+      "start_s": 3704,
+      "end_s": 3754,
+      "title": "Türklüğün İslamiyet'e Dönüşü Nasıl Oldu?",
+      "transcript": "Türklerin Orta Asya'dan itibaren İslamiyet'i kabul süreci, Talas ve Karahanlı/Selçuklu dönemi dinamikleri anlatılıyor.",
+      "tags": ["islamiyet", "musluman", "turklerin islamiyeti kabulu", "orta asya", "karahanli"]
+    },
+    {
+      "clip_id": "DEVLET_KURMA_01",
+      "source_url": "https://www.youtube.com/watch?v=vddrU1yRl5Q",
+      "start_s": 7147,
+      "end_s": 7197,
+      "title": "Türklerin Devlet Kurma Yeteneği Nereden Geliyor?",
+      "transcript": "Tarih boyunca Türklerin bozkır teşkilatlanması ve hukuk geleneği sayesinde neden çok sayıda devlet kurabildiği açıklanıyor.",
+      "tags": ["devlet kurma", "teskilat", "bozkir", "turk tarihi"]
+    },
+    {
+      "clip_id": "FRANSIZ_IHTILALI_01",
+      "source_url": "https://www.youtube.com/watch?v=QhOMUBrD8Zo",
+      "start_s": 1436,
+      "end_s": 1486,
+      "title": "Fransız İhtilali ve Napolyon'un Yükselişi",
+      "transcript": "1789 Fransız İhtilali sonrası Avrupa'daki sarsıntı ve Napolyon Bonapart'ın siyasal sahneye çıkışı anlatılıyor.",
+      "tags": ["fransiz ihtilali", "napolyon", "1789", "devrim", "avrupa"]
+    },
+    {
+      "clip_id": "NAPOLYON_MISIR_01",
+      "source_url": "https://www.youtube.com/watch?v=QhOMUBrD8Zo",
+      "start_s": 2847,
+      "end_s": 2897,
+      "title": "1798 Mısır Seferi ve Napolyon",
+      "transcript": "Napolyon'un 1798'de Mısır'a çıkışı, Osmanlı-Fransa dengesi ve seferin bilim/arkeoloji sonuçları ele alınıyor.",
+      "tags": ["misir seferi", "1798", "napolyon", "cezzar", "akka", "nil"]
+    },
+    {
+      "clip_id": "VIYANA_KONGRESI_01",
+      "source_url": "https://www.youtube.com/watch?v=QhOMUBrD8Zo",
+      "start_s": 4614,
+      "end_s": 4664,
+      "title": "Viyana Kongresi ve Elba Adası Sürgünü",
+      "transcript": "Napolyon savaşları sonrası 1815 Viyana Kongresi'nde Avrupa haritasının yeniden çizilişi ve Elba sürgünü anlatılıyor.",
+      "tags": ["viyana kongresi", "elba", "surgun", "1815", "metternich"]
+    },
+    {
+      "clip_id": "AYASOFYA_TARIH_01",
+      "source_url": "https://www.youtube.com/watch?v=Y_Unh_N1tvw",
+      "start_s": 9282,
+      "end_s": 9332,
+      "title": "Ayasofya'nın Tarihi ve Mimari Önemi",
+      "transcript": "İlber Ortaylı ve Celal Şengör, Ayasofya'nın Bizans ve Osmanlı dönemlerindeki mimari ve kültürel yerini değerlendiriyor.",
+      "tags": ["ayasofya", "bizans", "mimari", "istanbul", "jüstinyen"]
+    },
+    {
+      "clip_id": "ATATURK_DIN_01",
+      "source_url": "https://www.youtube.com/watch?v=ViTio3w-xpk",
+      "start_s": 5,
+      "end_s": 55,
+      "title": "Atatürk'ün Din ve Laiklik Anlayışı",
+      "transcript": "İlber Ortaylı, Mustafa Kemal Atatürk'ün din kurumuna bakışını ve laiklik ilkesinin tarihsel bağlamını özetliyor.",
+      "tags": ["laiklik", "din", "ataturk", "diyanet", "inkilap"]
+    },
+    {
+      "clip_id": "FALLBACK_TARIH_01",
+      "source_url": "https://www.youtube.com/watch?v=2j_xsAeN-yc",
+      "start_s": 0,
+      "end_s": 45,
+      "title": "İlber Ortaylı ile Genel Tarih Sohbeti (Yedek Klip)",
+      "transcript": "Katalogda doğrudan eşleşme bulunamadığında veya güvenlik filtresi tetiklendiğinde oynatılan güvenli yedek tarih sohbeti kesiti.",
+      "tags": ["fallback", "genel tarih", "yedek"]
+    }
+  ]
+}
