@@ -186,3 +186,35 @@ def test_default_timeout_is_8_seconds():
     env = {k: v for k, v in os.environ.items() if k != "ROUTER_TIMEOUT_MS"}
     with patch.dict(os.environ, env, clear=True):
         assert timeout_seconds() == pytest.approx(8.0)
+
+
+# --- total deadline (live run 2026-12-09: held-out p95 13 s with an 8 s timeout) --------------
+
+def _slow_reply(seconds: float):
+    """A reply that keeps the connection busy: every network read succeeds, the whole call is slow."""
+    import time as _time
+
+    def read():
+        _time.sleep(seconds)
+        return json.dumps({"choices": [{"message": {"content": '{"clip_id":"AF_02","reason":"r"}'}}]}).encode()
+
+    resp = MagicMock()
+    resp.read.side_effect = read
+    ctx = MagicMock()
+    ctx.__enter__.return_value = resp
+    ctx.__exit__.return_value = False
+    return ctx
+
+
+@pytest.mark.xfail(strict=True, reason="TDD: urllib's timeout limits each read, not the whole Stage 2 call")
+def test_slow_llm_reply_falls_back_by_the_total_deadline():
+    import time as _time
+
+    with patch.dict(os.environ, {"OPENROUTER_API_KEY": FAKE_KEY, "ROUTER_TIMEOUT_MS": "500"}):
+        with patch("urllib.request.urlopen", return_value=_slow_reply(2.0)):
+            t0 = _time.perf_counter()
+            res = _decide(VAGUE)
+            elapsed = _time.perf_counter() - t0
+    assert res["clip_id"] == "FALLBACK_01" and res["layer"] == "fallback"
+    assert "TimeoutError" in res["reason"]
+    assert elapsed < 1.5
