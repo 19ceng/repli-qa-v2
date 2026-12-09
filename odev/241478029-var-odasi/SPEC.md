@@ -23,7 +23,7 @@ Bu dosya **kod yazılmadan önce** yazıldı. Eşikler değişirse değişiklik 
 | E | [Futbolun Değişimi · Bölüm 1: Kurallar](https://www.youtube.com/watch?v=xOM-h15czJk) | Hastalık Bu Futbol | 11:58 | ~190 bin izlenme; kuralların tarihçesi (kart, ofsayt, geri pas) |
 | F | [Futbolda Taç · Ofsayt · Serbest Vuruş · Korner · Faul · Penaltı](https://www.youtube.com/watch?v=cjFweZORIOQ) | Özel İbrahim Yücel Okulları | 7:11 | ~30 bin izlenme; temel kuralların sahada uygulamalı anlatımı |
 
-Toplam ham kaynak: **~2 saat 21 dakika**. Kataloğa giren damıtılmış süre: **~22 dakika** (%16).
+Toplam ham kaynak: **~2 saat 21 dakika**. Kataloğa giren damıtılmış süre: **~24 dakika** (31 klip + 1 yedek; ham kaynağın %17'si).
 
 **Telif:** Hiçbir video indirilmez ve yeniden yüklenmez. Oynatma yalnızca YouTube gömülü oynatıcısıyla (`start` ve `end` parametreleriyle) yapılır. Her klibin `source_url` alanında orijinal link bulunur.
 

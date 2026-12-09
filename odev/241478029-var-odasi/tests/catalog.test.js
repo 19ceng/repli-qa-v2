@@ -3,17 +3,16 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-const RED = 'RED: catalog.json henüz yok';
 const load = () => JSON.parse(readFileSync(new URL('../catalog.json', import.meta.url), 'utf8'));
 
-test('katalogda en az 20 klip ve tanımlı bir fallback klibi var', { todo: RED }, () => {
+test('katalogda en az 20 klip ve tanımlı bir fallback klibi var', () => {
   const cat = load();
   const ids = cat.clips.map((c) => c.clip_id);
   assert.ok(ids.includes(cat.fallback_clip_id), 'fallback_clip_id katalogda olmalı');
   assert.ok(ids.filter((id) => id !== cat.fallback_clip_id).length >= 20, 'en az 20 normal klip');
 });
 
-test('her klip zorunlu alanlara sahip ve clip_id benzersiz', { todo: RED }, () => {
+test('her klip zorunlu alanlara sahip ve clip_id benzersiz', () => {
   const cat = load();
   const seen = new Set();
   for (const c of cat.clips) {
@@ -29,7 +28,7 @@ test('her klip zorunlu alanlara sahip ve clip_id benzersiz', { todo: RED }, () =
   }
 });
 
-test('her klip 10-60 saniye arasında (start_s-end_s aralığı)', { todo: RED }, () => {
+test('her klip 10-60 saniye arasında (start_s-end_s aralığı)', () => {
   for (const c of load().clips) {
     assert.ok(Number.isInteger(c.start_s) && c.start_s >= 0, `${c.clip_id}.start_s`);
     assert.ok(Number.isInteger(c.end_s), `${c.clip_id}.end_s`);
@@ -38,7 +37,7 @@ test('her klip 10-60 saniye arasında (start_s-end_s aralığı)', { todo: RED }
   }
 });
 
-test('her klibin orijinal YouTube linki video_id ile tutarlı', { todo: RED }, () => {
+test('her klibin orijinal YouTube linki video_id ile tutarlı', () => {
   for (const c of load().clips) {
     assert.match(c.video_id, /^[A-Za-z0-9_-]{11}$/, `${c.clip_id}.video_id`);
     assert.equal(c.source_url, `https://www.youtube.com/watch?v=${c.video_id}`, `${c.clip_id}.source_url`);
