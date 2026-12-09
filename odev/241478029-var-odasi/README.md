@@ -5,7 +5,7 @@
 Futbol kuralıyla ilgili bir soru yazıyorsun: *"Kaleci topu 8 saniyeden fazla tutarsa ne olur?"*, *"Penaltıda kaleci çizgiden önce çıkabilir mi?"*, *"VAR neden çağırmadı?"*. Sistem tek bir cümle bile **üretmez**. TFF'nin resmî hakem seminerlerinden, MHK eğitim toplantısından ve kural tarihçesi videolarından önceden damıtılmış **31 kliplik** arşivden en uygun klibi **seçer** ve videoyu tam o aralıkta (`start_s` → `end_s`) oynatır. Soru kapsam dışıysa ya da saldırı içeriyorsa güvenli yedek klip oynar: *"Dur! Hakeme yalnızca kaptan yaklaşabilir."*
 
 - **Canlı demo:** https://repli-qa-v2-beta.vercel.app/
-- **Demo videosu (60–90 sn):** _(link eklenecek)_
+- **Demo videosu (60–90 sn):** https://youtu.be/JPT23Ku-4dY
 - **Sözleşme ve eşikler:** [SPEC.md](SPEC.md) · **Eval raporu:** [eval_report.md](eval_report.md)
 
 ## Kurulum (3 komut)
