@@ -166,3 +166,43 @@ test('B6: LLM istemi yalnızca soruyu ve clip_id + title + tags listesini içeri
   assert.equal(req.schema.additionalProperties, false);
   assert.ok(req.system.includes(FALLBACK), 'sistem istemi fallback kimliğini bilmeli');
 });
+
+test('B7: açık anahtar kelime eşleşmesi LLM\'e gitmeden keyword katmanında çözülür (< 50 ms)', { todo: 'RED: keyword katmanı yok' }, async () => {
+  // Altın sette OLMAYAN sorular: keyword listesi altın seti ezberlemesin diye ayrı tutuldu.
+  const cases = [
+    ['8 saniye kuralı hangi sezon başladı', 'KALECI_8_SANIYE'],
+    ['geri pas kuralı neden getirildi', 'GERI_PAS_KURALI'],
+    ['tekmelik takmak zorunlu mu', 'TEKMELIK'],
+    ['beyin sarsıntısı geçiren oyuncu için değişiklik hakkı', 'BEYIN_SARSINTISI'],
+    ['hakem atışı hangi takıma yapılır', 'HAKEM_ATISI'],
+    ['penaltıda çift vuruş olursa ne olur', 'PENALTI_CIFT_VURUS'],
+    ['frikikte baraj kaç metre uzakta durur', 'SERBEST_VURUS_BARAJ'],
+  ];
+  for (const [q, expected] of cases) {
+    const llm = spyLlm({ clip_id: FALLBACK, confidence: 1, reason: 'LLM' });
+    const r = await decide(q, { catalog, llm });
+    assert.equal(r.clip_id, expected, q);
+    assert.equal(r.layer, 'keyword', q);
+    assert.equal(llm.calls.length, 0, `LLM çağrılmamalı: ${q}`);
+    assert.ok(r.latency_ms < 50, `${q}: ${r.latency_ms} ms`);
+  }
+  // Yazım hatası ve Türkçe karaktersiz yazım da yakalanır.
+  const typo = await decide('ofsyat ne demek', { catalog, llm: spyLlm({ clip_id: FALLBACK }) });
+  assert.equal(typo.clip_id, 'OFSAYT_NEDIR');
+  assert.equal(typo.layer, 'keyword');
+  // Zayıf ya da çelişkili sinyal LLM'e gider.
+  const llm = spyLlm({ clip_id: 'OFSAYT_TARIHI', confidence: 0.6, reason: 'tarih' });
+  const amb = await decide('ofsayt eskiden de böyle miydi', { catalog, llm });
+  assert.equal(llm.calls.length, 1);
+  assert.equal(amb.layer, 'llm');
+});
+
+test('B7b: yalnızca-keyword modunda LLM hiç çağrılmaz; eşleşme yoksa fallback', { todo: 'RED: mode=keyword yok' }, async () => {
+  const llm = spyLlm({ clip_id: 'OFSAYT_NEDIR', confidence: 1, reason: 'x' });
+  const hit = await decide('tekmelik takmak zorunlu mu', { catalog, llm, mode: 'keyword' });
+  assert.equal(hit.clip_id, 'TEKMELIK');
+  const miss = await decide(AMBIGUOUS, { catalog, llm, mode: 'keyword' });
+  assert.equal(miss.clip_id, FALLBACK);
+  assert.equal(miss.layer, 'fallback');
+  assert.equal(llm.calls.length, 0);
+});
