@@ -104,6 +104,8 @@ API anahtarı hiçbir zaman istemciye ya da repoya girmez. Vercel'de **Environme
 npx vercel --prod   # bu klasörden; kök dizin = odev/241478029-var-odasi
 ```
 
+CLI kurmadan site üzerinden: Vercel'de fork'u **Import** et, `GEMINI_API_KEY` ortam değişkenini ekle. Sonra **Settings → Build and Deployment → Root Directory** = `odev/241478029-var-odasi` ve **Settings → Environments → Production → Branch Tracking** = `odev9/241478029-var-odasi` ayarlarını yap. Bu dala gelen her push yeni bir yayın tetikler.
+
 ## AI Ajan Beyanı
 
 Bu ödevde **Claude Code** (Claude Opus 5.5, Claude masaüstü uygulaması) kullanıldı: kaynak videoların bulunması ve altyazılarının çıkarılması, katalog aralıklarının seçilmesi, testlerin ve kodun yazılması, arayüzün tarayıcıda denenmesi. Ajanın yaptığı ve geliştirme sırasında yakalanıp düzeltilen hatalar:
