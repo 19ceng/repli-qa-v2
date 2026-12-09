@@ -1,8 +1,8 @@
 # ⚽ Futbol Kuralları Klip Seçicisi — `repli-qa v2` (`241478017-futbol-kurallari`)
 
 > **Ders:** YZM301 — Yazılım Mühendisliği Gerçekleme ve Test · **Ödev 9:** *"Üretme, Seç! (Decision, not Generate)"*  
-> **Canlı Uygulama (Vercel):** `<CANLI_UYGULAMA_LINKI>`  
-> **Demo Video (60–90 sn):** `<DEMO_VIDEO_LINKI>`  
+> **Canlı Uygulama (Vercel):** https://repli-qa-v2.vercel.app/  
+> **Demo Video (60–90 sn):** https://youtu.be/tXG4dTtTLfw  
 > **Sözleşme & Eşikler:** [SPEC.md](SPEC.md) · **Katalog (31 klip):** [catalog.json](catalog.json) · **Ölçüm & Maliyet Raporu:** [eval_report.md](eval_report.md)
 
 Soru sorulduğu anda **hiçbir metin, ses, video veya avatar üretmeyen**; YouTube üzerindeki gerçek futbol kuralı anlatımlarından önceden damıtılmış **30 kural aralığı + 1 genel yedek klip** (`14–58 sn`) içinden soruya tam karşılık gelen parçayı **JEV System One** mimarisiyle seçip resmi YouTube gömme oynatıcısında (`start`–`end`) tam saniyesinde oynatan karar sistemi.
