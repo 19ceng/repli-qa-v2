@@ -11,6 +11,9 @@ npm run eval            # golden_eval.json uzerinde 5 kosu, eval_report.md ureti
 
 Arayuzu denemek icin `index.html`'i `vercel dev` ile (api/route.js serverless fonksiyonunu calistirmak icin) acin.
 
+## Canlı Yayın
+**https://repli-qa-two.vercel.app** (Vercel, serverless `api/route.js`; API anahtarları yalnızca sunucu tarafında)
+
 ## Demo Video
 - Demo video linki: *(60–90 sn video linki teslimde buraya eklenecek)*
 
