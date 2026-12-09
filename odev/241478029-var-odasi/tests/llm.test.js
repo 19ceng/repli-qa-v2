@@ -6,7 +6,6 @@ import { createGemini, createOpenRouter, createLlmFromEnv } from '../src/llm.js'
 import { buildLlmRequest } from '../src/prompt.js';
 import { decide } from '../src/engine.js';
 
-const RED = 'RED: llm.js henüz yok';
 const catalog = JSON.parse(readFileSync(new URL('../catalog.json', import.meta.url), 'utf8'));
 const ids = catalog.clips.map((c) => c.clip_id);
 const request = buildLlmRequest('dün akşamki maçta hakemin verdiği kararı hiç anlamadım', catalog);
@@ -25,7 +24,7 @@ const geminiOk = {
   usageMetadata: { promptTokenCount: 1000, candidatesTokenCount: 20, thoughtsTokenCount: 0, totalTokenCount: 1020 },
 };
 
-test('B8: Gemini isteği responseSchema enum + JSON çıktı ister ve seçimi + maliyeti döndürür', { todo: RED }, async () => {
+test('B8: Gemini isteği responseSchema enum + JSON çıktı ister ve seçimi + maliyeti döndürür', async () => {
   const fetchImpl = fakeFetch(200, geminiOk);
   const llm = createGemini({ apiKey: 'test-key', model: 'gemini-3.5-flash-lite', thinking: 'minimal', fetchImpl });
   const out = await llm(request);
@@ -47,7 +46,7 @@ test('B8: Gemini isteği responseSchema enum + JSON çıktı ister ve seçimi + 
   assert.ok(Math.abs(out.usage.cost_usd - (1000 * 0.15 + 20 * 1.25) / 1e6) < 1e-12);
 });
 
-test('B8: Gemini HTTP hatası exception fırlatır (motor bunu fallback\'e çevirir)', { todo: RED }, async () => {
+test('B8: Gemini HTTP hatası exception fırlatır (motor bunu fallback\'e çevirir)', async () => {
   const llm = createGemini({ apiKey: 'k', fetchImpl: fakeFetch(429, { error: { message: 'quota' } }) });
   await assert.rejects(() => llm(request), /429/);
   const r = await decide('dün akşamki maçta hakemin verdiği kararı hiç anlamadım', { catalog, llm });
@@ -55,7 +54,7 @@ test('B8: Gemini HTTP hatası exception fırlatır (motor bunu fallback\'e çevi
   assert.equal(r.layer, 'fallback');
 });
 
-test('B8: OpenRouter isteği json_schema strict + require_parameters kullanır, maliyeti usage.cost\'tan okur', { todo: RED }, async () => {
+test('B8: OpenRouter isteği json_schema strict + require_parameters kullanır, maliyeti usage.cost\'tan okur', async () => {
   const fetchImpl = fakeFetch(200, {
     choices: [{ message: { content: '{"clip_id":"GERI_PAS_KURALI","confidence":0.7,"reason":"geri pas"}' } }],
     usage: { prompt_tokens: 1100, completion_tokens: 25, cost: 0.000052 },
@@ -74,7 +73,7 @@ test('B8: OpenRouter isteği json_schema strict + require_parameters kullanır, 
   assert.equal(out.usage.input_tokens, 1100);
 });
 
-test('B8: token ve maliyet bilgisi motor cevabının usage alanına taşınır', { todo: RED }, async () => {
+test('B8: token ve maliyet bilgisi motor cevabının usage alanına taşınır', async () => {
   const llm = createGemini({ apiKey: 'k', fetchImpl: fakeFetch(200, geminiOk) });
   const r = await decide('dün akşamki maçta hakemin verdiği kararı hiç anlamadım', { catalog, llm });
   assert.equal(r.layer, 'llm');
@@ -82,7 +81,7 @@ test('B8: token ve maliyet bilgisi motor cevabının usage alanına taşınır',
   assert.ok(r.usage.cost_usd > 0);
 });
 
-test('B8: createLlmFromEnv anahtar yoksa null döner (motor güvenli fallback\'e düşer)', { todo: RED }, () => {
+test('B8: createLlmFromEnv anahtar yoksa null döner (motor güvenli fallback\'e düşer)', () => {
   assert.equal(createLlmFromEnv({}), null);
   assert.equal(createLlmFromEnv({ LLM_PROVIDER: 'gemini', GEMINI_API_KEY: 'your_gemini_api_key_here' }), null);
   assert.equal(typeof createLlmFromEnv({ LLM_PROVIDER: 'gemini', GEMINI_API_KEY: 'real' }), 'function');

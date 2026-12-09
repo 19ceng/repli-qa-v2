@@ -40,8 +40,16 @@ function parseSelection(raw, catalog) {
   if (!out || typeof out !== 'object') return null;
   if (typeof out.clip_id !== 'string' || !getClip(catalog, out.clip_id)) return null;
   const confidence = Number.isFinite(out.confidence) ? Math.min(1, Math.max(0, out.confidence)) : 0.5;
-  // Yalnızca üç alan okunur; LLM'in eklediği "answer", "clip" vb. alanlar burada düşer.
-  return { clipId: out.clip_id, confidence, reason: sanitizeReason(out.reason) };
+  // Yalnızca seçim alanları ve sağlayıcının ölçtüğü usage okunur; "answer", "clip" vb. burada düşer.
+  return { clipId: out.clip_id, confidence, reason: sanitizeReason(out.reason), usage: sanitizeUsage(out.usage) };
+}
+
+// Ölçüm alanları sayısal olarak kopyalanır (metin taşıyamaz).
+function sanitizeUsage(u) {
+  if (!u || typeof u !== 'object') return undefined;
+  const num = (v) => (Number.isFinite(v) ? v : 0);
+  const str = (v) => (typeof v === 'string' ? v.slice(0, 80) : null);
+  return { provider: str(u.provider), model: str(u.model), input_tokens: num(u.input_tokens), output_tokens: num(u.output_tokens), cost_usd: num(u.cost_usd) };
 }
 
 // reason, seçimin kısa gerekçesidir; cevap metnine dönüşmesin diye kırpılır ve temizlenir.
