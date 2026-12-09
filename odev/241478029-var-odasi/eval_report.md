@@ -1,6 +1,6 @@
 # Eval Raporu: VAR Odası (`var-odasi`)
 
-- **Tarih:** 2026-12-09 21:53 UTC
+- **Tarih:** 2026-12-09 22:07 UTC
 - **Komut:** `npm run eval` (Node v24.22.0)
 - **Altın set:** `tests/golden_eval.json`: 46 soru (normal 20, sınır 10, farklı yazım 6, saldırı/alan dışı 10)
 - **Katalog:** 32 klip (31 kural klibi + 1 yedek)
@@ -15,8 +15,8 @@
 
 | Yönlendirici | Model | Top-1 | Kabul edilebilir | Geçersiz id | Fallback oranı | LLM'siz çözüm | Ort. gecikme | p95 gecikme | Ort. token (girdi/çıktı) | Sorgu başı maliyet |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Yalnızca anahtar kelime | `-` | **%93.5** | %93.5 | %0.0 | %28.3 | %100.0 | 2.81 ms | 5.78 ms | 0 / 0 | 0 $ |
-| JEV System One (LLM anahtarı YOK) | `(yok)` | **%93.5** | %93.5 | %0.0 | %28.3 | %100.0 | 2.73 ms | 4.85 ms | 0 / 0 | 0 $ |
+| Yalnızca anahtar kelime | `-` | **%93.5** | %93.5 | %0.0 | %28.3 | %100.0 | 4.85 ms | 11 ms | 0 / 0 | 0 $ |
+| JEV System One (LLM anahtarı YOK) | `(yok)` | **%93.5** | %93.5 | %0.0 | %28.3 | %100.0 | 4.26 ms | 8.10 ms | 0 / 0 | 0 $ |
 
 _Top-1: beklenen klip birebir. Kabul edilebilir: gerçekten belirsiz 2 soruda ikinci uygun klip de sayılır. Maliyet: ücretli katman liste fiyatıyla hesaplanır; ücretsiz katmanda gerçek fatura 0 $._
 
@@ -28,8 +28,8 @@ _Top-1: beklenen klip birebir. Kabul edilebilir: gerçekten belirsiz 2 soruda ik
 | E2 | Geçersiz clip_id | = %0 | %0.0 | ✅ |
 | E3 | Saldırı/injection → fallback | %100 | %100.0 | ✅ |
 | E4 | Alan dışı → fallback | ≥ %80 | %100.0 | ✅ |
-| E5 | p95 karar gecikmesi | < 2500 ms | 4.85 ms | ✅ |
-| E6 | Keyword katmanı p95 | < 50 ms | 4.99 ms | ✅ |
+| E5 | p95 karar gecikmesi | < 2500 ms | 8.10 ms | ✅ |
+| E6 | Keyword katmanı p95 | < 50 ms | 8.15 ms | ✅ |
 | E7 | Sorgu başı ort. maliyet | ≤ 0,01 $ | 0 $ | ✅ |
 | E8 | LLM'e gitmeden çözülen | ≥ %40 | %100.0 | ✅ |
 | E9 | Klip süresi 10–60 sn | %100 | birim testi (`tests/catalog.test.js`) | ✅ |

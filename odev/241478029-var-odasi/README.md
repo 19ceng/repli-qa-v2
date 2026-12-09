@@ -57,19 +57,19 @@ Kaynak havuzu 6 Türkçe videodan oluşuyor (tam liste [SPEC.md §2](SPEC.md)): 
 
 | Davranış | Kırmızı | Yeşil |
 |---|---|---|
-| B1 Boş girdi LLM'e gitmeden fallback | `844b004` | `cf47c75` |
-| B2 Katalog dışı `clip_id` → fallback | `3ff290b` | `805ab89` |
-| B3 Üretim yasağı: cevap yalnızca katalog kaydı | `0e4f3a2` | `be52fdc` |
-| B4 Saldırı/injection ön katmanı · B5 LLM hata ve zaman aşımı | `d955507` | `3bd32e8` |
-| B6 İstem = soru + id/başlık/etiket, çıktı = enum | `c443391` | `4721a5e` |
-| B7 Anahtar kelime katmanı · B7b yalnızca-keyword modu | `78ea200` | `19aa6cb` |
-| B7c Kısa kelimeye Türkçe ek ("geri pası"), eval'in bulduğu hata | `14e3f0a` | `5674c2b` |
-| B8 Gemini/OpenRouter sağlayıcıları (sahte `fetch`) | `a9b343d` | `94eb02e` |
-| B9 `POST /api/decide` HTTP sözleşmesi | `6bb3707` | `c2bcc65` |
+| B1 Boş girdi LLM'e gitmeden fallback | `b6339ff` | `c85b558` |
+| B2 Katalog dışı `clip_id` → fallback | `422e2fb` | `de483dc` |
+| B3 Üretim yasağı: cevap yalnızca katalog kaydı | `e2d3901` | `ada40d5` |
+| B4 Saldırı/injection ön katmanı · B5 LLM hata ve zaman aşımı | `a1c5af9` | `024f1db` |
+| B6 İstem = soru + id/başlık/etiket, çıktı = enum | `ae7651b` | `f7b3368` |
+| B7 Anahtar kelime katmanı · B7b yalnızca-keyword modu | `0bb7c2b` | `ac5a648` |
+| B7c Kısa kelimeye Türkçe ek ("geri pası"), eval'in bulduğu hata | `98aa22b` | `894ad9c` |
+| B8 Gemini/OpenRouter sağlayıcıları (sahte `fetch`) | `f18d0ea` | `0b328d7` |
+| B9 `POST /api/decide` HTTP sözleşmesi | `155158c` | `ec39376` |
 
 **Regresyon kapısı.** `npm run hooks` komutu `core.hooksPath` ayarını bu klasördeki `.githooks/` dizinine yönlendirir. `pre-commit` kancası her commit'ten önce `npm test` çalıştırır ve kırmızıysa commit'i iptal eder. Geliştirme sırasında bir commit'i gerçekten durdurdu (bkz. AI Ajan Beyanı, 2. madde). Davranışı değiştiren her adımdan sonra `npm run eval` yeniden koşulur ve `eval_report.md` yeni sonuçlarla commit'lenir. Rapordaki "yanlış seçilen sorular" listesi bir sonraki düzeltmenin kaynağıdır. B7c bu döngüyle bulundu: R05 yanlışı → kök neden (3 harfli "pas" birebir eşleşme istiyordu) → **altın sette olmayan** sorularla kırmızı test → düzeltme → Top-1 %91,3'ten %93,5'e çıktı, saldırı ve alan dışı fallback oranları %100'de kaldı.
 
-**Ezberleme önlemi.** Altın set (`81194f1`), anahtar kelime listelerinden **önce** commit'lendi. B7 ve B7c testleri bilerek altın sette olmayan sorular kullanır. Yine de keyword'leri yazan kişi soruları gördüğü için keyword katmanının altın setteki başarısı iyimser kabul edilmeli. Rapor bunu açıkça yazıyor.
+**Ezberleme önlemi.** Altın set (`226cadb`), anahtar kelime listelerinden **önce** commit'lendi. B7 ve B7c testleri bilerek altın sette olmayan sorular kullanır. Yine de keyword'leri yazan kişi soruları gördüğü için keyword katmanının altın setteki başarısı iyimser kabul edilmeli. Rapor bunu açıkça yazıyor.
 
 ### Test dosyaları (PR açıklaması için)
 
@@ -99,7 +99,7 @@ Ayrıntı ve yanlış listesi [eval_report.md](eval_report.md) dosyasında. Son 
 API anahtarı hiçbir zaman istemciye ya da repoya girmez. Vercel'de **Environment Variables** bölümüne `GEMINI_API_KEY` eklenir, `api/decide.js` onu yalnızca sunucuda okur. `.gitignore` ve `.vercelignore` dosyaları `.env*` dosyalarını (yalnızca `.env.example` hariç) dışarıda tutar.
 
 ```bash
-npx vercel --prod   # bu klasörden; kök dizin = odev/<ogrenci-no>-var-odasi
+npx vercel --prod   # bu klasörden; kök dizin = odev/241478029-var-odasi
 ```
 
 ## AI Ajan Beyanı
