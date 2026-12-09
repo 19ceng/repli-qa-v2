@@ -10,7 +10,9 @@ import os
 import urllib.request
 
 API_URL = "https://openrouter.ai/api/v1/chat/completions"
-DEFAULT_MODEL = "baidu/ernie-5.5-flash-preview:free"
+DEFAULT_MODEL = "nvidia/nemotron-3.5-super-vl:free"
+# Birincil model 429/hata verirse OpenRouter aynı istekte bunu dener (yapılandırılmış çıktı destekli, ücretsiz).
+BACKUP_MODEL = "particle-ai/particle-1:free"
 
 SYSTEM = (
     "Sen bir klip SEÇİCİSİN, cevap yazarı değilsin. Kullanıcı STM32 / RS-485 / Modbus RTU arızası anlatır. "
@@ -62,12 +64,14 @@ def openrouter_selector(model: str | None = None, key: str | None = None, timeou
     def select(query: str, menu: list[dict]) -> dict:
         body = {
             "model": model,
+            "models": [model, BACKUP_MODEL] if model != BACKUP_MODEL else [model],
             "messages": build_messages(query, menu),
             "response_format": schema(menu),
             "provider": {"require_parameters": True},
             "temperature": 0,
             "max_tokens": int(os.getenv("LLM_MAX_TOKENS", "400")),
             "usage": {"include": True},
+            "reasoning": {"enabled": False},  # seçici düşünme metni yazmasın: ~10 token, ~1 sn
         }
         req = urllib.request.Request(API_URL, data=json.dumps(body).encode(), headers={
             "Authorization": f"Bearer {key}", "Content-Type": "application/json"})

@@ -4,7 +4,7 @@
 
 import { readFileSync } from "node:fs";
 import { createRouter } from "../web/router.js";
-import { openrouterSelector } from "../web/llm.js";
+import { openrouterSelector, DEFAULT_MODEL } from "../web/llm.js";
 
 const catalog = JSON.parse(readFileSync(new URL("../catalog.json", import.meta.url), "utf8"));
 const router = createRouter(catalog);
@@ -39,6 +39,6 @@ export default async function handler(req, res) {
 
   const out = await router.route(query, { selector: selector || undefined });
   res.setHeader("Cache-Control", "no-store");
-  res.setHeader("X-Selector-Model", selector ? (process.env.OPENROUTER_MODEL || "varsayilan") : "yok");
+  res.setHeader("X-Selector-Model", selector ? (process.env.OPENROUTER_MODEL || DEFAULT_MODEL) : "yok");
   return res.status(200).json(out);  // yalnızca sözleşme alanları
 }

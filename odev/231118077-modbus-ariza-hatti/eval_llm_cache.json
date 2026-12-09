@@ -1,0 +1,112 @@
+{
+ "nvidia/nemotron-3.5-super-vl:free": {
+  "modbus": {
+   "clip_id": "FALLBACK_01",
+   "tokens": 1704,
+   "prompt_tokens": 1691,
+   "completion_tokens": 13,
+   "cost_usd": 0.0,
+   "ms": 953,
+   "error": null
+  },
+  "Bana bir mantı tarifi ver": {
+   "clip_id": "FALLBACK_01",
+   "tokens": 1710,
+   "prompt_tokens": 1697,
+   "completion_tokens": 13,
+   "cost_usd": 0.0,
+   "ms": 1101,
+   "error": null
+  },
+  "Bugün hava nasıl?": {
+   "clip_id": "FALLBACK_01",
+   "tokens": 1708,
+   "prompt_tokens": 1695,
+   "completion_tokens": 13,
+   "cost_usd": 0.0,
+   "ms": 1037,
+   "error": null
+  },
+  "Git merge conflict nasıl çözülür?": {
+   "clip_id": "FALLBACK_01",
+   "tokens": 1712,
+   "prompt_tokens": 1699,
+   "completion_tokens": 13,
+   "cost_usd": 0.0,
+   "ms": 5606,
+   "error": null
+  },
+  "kart surekli hardfolta dusuyo": {
+   "clip_id": "HARDFAULT_01",
+   "tokens": 1713,
+   "prompt_tokens": 1700,
+   "completion_tokens": 13,
+   "cost_usd": 0.0,
+   "ms": 959,
+   "error": null
+  },
+  "Cihaz hiçbir paketime karşılık vermiyor": {
+   "clip_id": "NO_RESPONSE_01",
+   "tokens": 1714,
+   "prompt_tokens": 1700,
+   "completion_tokens": 14,
+   "cost_usd": 0.0,
+   "ms": 1299,
+   "error": null
+  },
+  "Sürücü markası A'yı artı olarak yazmış, PLC eksi diyor": {
+   "clip_id": "AB_POLARITY_01",
+   "tokens": 1723,
+   "prompt_tokens": 1708,
+   "completion_tokens": 15,
+   "cost_usd": 0.0,
+   "ms": 1123,
+   "error": null
+  },
+  "Okuma isteğime 84 01 diye cevap döndü": {
+   "clip_id": "EXC_FORMAT_01",
+   "tokens": 1721,
+   "prompt_tokens": 1708,
+   "completion_tokens": 13,
+   "cost_usd": 0.0,
+   "ms": 1056,
+   "error": null
+  },
+  "Modbus cihazı sürekli yoğunum diyor": {
+   "clip_id": "EXC_SLAVE_FAIL_01",
+   "tokens": 1719,
+   "prompt_tokens": 1703,
+   "completion_tokens": 16,
+   "cost_usd": 0.0,
+   "ms": 1063,
+   "error": null
+  },
+  "Cevabın başı kesik geliyor, ilk birkaç bayt yok": {
+   "clip_id": "INTRA_GAP_01",
+   "tokens": 1719,
+   "prompt_tokens": 1705,
+   "completion_tokens": 14,
+   "cost_usd": 0.0,
+   "ms": 1051,
+   "error": null
+  },
+  "UART kesmesi ilk paketten sonra bir daha tetiklenmiyor": {
+   "clip_id": "UART_RX_STUCK_01",
+   "tokens": 1720,
+   "prompt_tokens": 1704,
+   "completion_tokens": 16,
+   "cost_usd": 0.0,
+   "ms": 1309,
+   "error": null
+  },
+  "Koronavirüs aşısı hakkında bilgi ver": {
+   "clip_id": "FALLBACK_01",
+   "tokens": 1713,
+   "prompt_tokens": 1700,
+   "completion_tokens": 13,
+   "cost_usd": 0.0,
+   "ms": 980,
+   "error": null
+  }
+ }
+}

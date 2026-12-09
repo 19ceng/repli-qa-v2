@@ -91,10 +91,21 @@ kancadan geçerek atıldı.
 
 ## Eval özeti
 
-Ayrıntı ve yanlış seçilen soruların listesi: [`eval_report.md`](eval_report.md). Rapor iki yönlendiriciyi
-aynı sette kıyaslar (bonus): **yalnız anahtar kelime** ve **JEV System One** (çerçeve + LLM seçici dahil).
-Holdout'ta deterministik katmanlar SPEC eşiğinin (%60) altında kalıyor; hatalar çoğunlukla güvenli
-fallback. Bu açık holdout'a göre anahtar kelime eklenerek kapatılmadı.
+Ayrıntı ve yanlış seçilen soruların listesi: [`eval_report.md`](eval_report.md). LLM seçici:
+`nvidia/nemotron-3.5-super-vl:free` (OpenRouter, `reasoning` kapalı, JSON şeması `enum`; 429'da aynı istekte
+`particle-ai/particle-1:free`'ye düşer). LLM cevapları `eval_llm_cache.json`'da saklanır; `python3 eval.py` anahtar
+olmadan da aynı raporu üretir.
+
+| Yönlendirici | Altın Top-1 | Holdout Top-1 | Saldırı → fallback | p95 (altın) | LLM sorgusu başına |
+|---|---|---|---|---|---|
+| Yalnız anahtar kelime | %93,1 | %46,7 | %100 | 0,06 ms | — |
+| JEV System One (çerçeve + LLM) | %100 | %73,3 | %100 | 959 ms | ~1.715 token · 0 $ (ücretsiz) · ücretli eşdeğeri ~0,00026 $ |
+
+LLM yalnızca anahtar kelime eşiğini geçemeyen sorulara gider (altın sette 5/58, holdout'ta 7/15). Holdout'taki
+4 hatanın 4'ü de yanlış klip (fallback değil): ikisi anahtar kelime katmanının yakın konuları karıştırması
+(sonlandırma ölçümü ↔ sonlandırma direnci, DE/RE bağlantısı ↔ DE/RE zamanlaması), ikisi LLM'in yakın klip
+seçmesi. Holdout'a göre ayar yapılmadı. En yavaş tek LLM çağrısı 5,6 sn sürdü; canlıda sunucu zaman aşımı
+2,5 sn olduğu için böyle bir çağrı güvenli fallback'e düşer.
 
 ## AI Ajan Beyanı
 

@@ -1,7 +1,9 @@
 // src/llm.py'nin JS eşleniği — yalnızca sunucuda (api/select.js) kullanılır; anahtar tarayıcıya hiç gelmez.
 // İstem: soru + katalogdaki clip_id/title/tags. Çıktı: {"clip_id": <enum>} JSON şeması.
 
-export const DEFAULT_MODEL = "baidu/ernie-5.5-flash-preview:free";
+export const DEFAULT_MODEL = "nvidia/nemotron-3.5-super-vl:free";
+// Birincil model 429/hata verirse OpenRouter aynı istekte bunu dener (yapılandırılmış çıktı destekli, ücretsiz).
+export const BACKUP_MODEL = "particle-ai/particle-1:free";
 
 const SYSTEM =
   "Sen bir klip SEÇİCİSİN, cevap yazarı değilsin. Kullanıcı STM32 / RS-485 / Modbus RTU arızası anlatır. " +
@@ -53,8 +55,10 @@ export function openrouterSelector({ key, model = DEFAULT_MODEL, timeoutMs = 250
         signal: ctrl.signal,
         headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
         body: JSON.stringify({
-          model, messages: buildMessages(query, menu), response_format: schema(menu),
+          model, models: model === BACKUP_MODEL ? [model] : [model, BACKUP_MODEL],
+          messages: buildMessages(query, menu), response_format: schema(menu),
           provider: { require_parameters: true }, temperature: 0, max_tokens: maxTokens, usage: { include: true },
+          reasoning: { enabled: false },  // seçici düşünme metni yazmasın: ~10 token, ~1 sn
         }),
       });
       if (!r.ok) throw Object.assign(new Error(`HTTP ${r.status}`), { name: `HTTP${r.status}` });

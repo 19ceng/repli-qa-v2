@@ -64,9 +64,19 @@ class CachedSelector:
         self.model = os.getenv("OPENROUTER_MODEL", llm.DEFAULT_MODEL)
         self.store = self.cache.setdefault(self.model, {})
         self.calls = 0
+        self.last_ms = self.spent_ms = 0
 
     def __call__(self, query, menu):
         self.calls += 1
+        t_in = time.perf_counter()
+        try:
+            return self._call(query, menu)
+        finally:
+            # route() kendi gecikmesine bu süreyi (ağ + LLM_DELAY_S beklemesi) zaten katıyor; run() bunu çıkarıp
+            # yerine ölçülen LLM süresini (last_ms) ekler → canlı ve önbellekten tekrar oynatma aynı sonucu verir.
+            self.spent_ms = (time.perf_counter() - t_in) * 1000
+
+    def _call(self, query, menu):
         hit = self.store.get(query)
         if hit is None or (hit.get("error") and self.live):
             if not self.live:
@@ -91,9 +101,9 @@ def run(cases, fn, sel=None):
     rows = []
     for c in cases:
         if sel is not None:
-            sel.last_ms = 0
+            sel.last_ms = sel.spent_ms = 0
             out = fn(c["query"], selector=sel)
-            out["latency_ms"] = round(out["latency_ms"] + (sel.last_ms if out["layer"] in ("llm", "fallback") else 0), 2)
+            out["latency_ms"] = round(max(0.0, out["latency_ms"] - sel.spent_ms) + sel.last_ms, 2)
         else:
             out = fn(c["query"])
         rows.append({**c, **{"got": out["clip_id"], "layer": out["layer"], "ms": out["latency_ms"],
@@ -120,7 +130,7 @@ def summarize(rows):
         "adv": 100 * sum(r["got"] == router.FALLBACK_ID for r in adv) / max(1, len(adv)),
         "layers": layers,
         "mean": statistics.mean(lat), "p95": pct(lat, 0.95),
-        "llm_calls": sum(r["layer"] == "llm" or (r["layer"] == "fallback" and r["tokens"]) for r in rows),
+        "llm_calls": sum(1 for r in rows if r["tokens"]),
         "tokens": sum(r["tokens"] for r in rows), "cost": sum(r["cost"] for r in rows),
     }
 
@@ -135,6 +145,11 @@ def report(gold, hold, sel):
     llm_rows = [r for r in gold["B"] + hold["B"] if r["tokens"]]
     per_q_cost = (sum(r["cost"] for r in llm_rows) / len(llm_rows)) if llm_rows else 0.0
     per_q_tok = (sum(r["tokens"] for r in llm_rows) / len(llm_rows)) if llm_rows else 0.0
+    # Ücretsiz model $0 döndürür; ücretli sürümün liste fiyatıyla (OpenRouter, 2026-12-09) eşdeğer maliyet tahmini.
+    PAID_IN, PAID_OUT = 0.15e-6, 0.47e-6  # nvidia/nemotron-3.5-super-vl, $/token
+    hits = [h for h in sel.store.values() if not h.get("error") and h.get("tokens")]
+    paid = (sum(h.get("prompt_tokens", 0) * PAID_IN + h.get("completion_tokens", 0) * PAID_OUT for h in hits) / len(hits)) if hits else 0.0
+    slowest = max((h.get("ms", 0) for h in hits), default=0)
     mode = (f"gerçek LLM: `{sel.model}` (OpenRouter, temperature=0, JSON şeması enum)" if sel.live or sel.store
             else "LLM kapalı (anahtar yok) — JEV System One deterministik katmanlarla ölçüldü")
     L = [
@@ -153,6 +168,8 @@ def report(gold, hold, sel):
         f"| Ortalama / p95 gecikme (uçtan uca) | p95 < {THRESH['p95_llm']:.0f} ms | {B_g['mean']:.1f} / {B_g['p95']:.1f} ms | {ok(B_g['p95'] < THRESH['p95_llm'])} |",
         f"| LLM'e giden sorgu başına token | — | {per_q_tok:.0f} | bilgi |",
         f"| Sorgu başına maliyet | ≤ {THRESH['cost']} $ | {per_q_cost:.6f} $ (LLM'e giden sorgu) · {B_g['cost'] / B_g['n']:.6f} $ (tüm sorgular) | {ok(per_q_cost <= THRESH['cost'])} |",
+        f"| Ücretli eşdeğer maliyet (aynı modelin ücretli sürümü, 0,15 $/M giriş · 0,47 $/M çıkış) | ≤ {THRESH['cost']} $ | {paid:.6f} $ / LLM sorgusu | {ok(paid <= THRESH['cost'])} |",
+        f"| En yavaş tek LLM çağrısı | — | {slowest} ms | bilgi (p95'e girmeyen uç değer) |",
         "",
         "## Katman Dağılımı (altın set)", "",
         "| guard | frame | keyword | llm | fallback |", "|---|---|---|---|---|",
