@@ -171,8 +171,8 @@ function report(results) {
     L.push(`| ${router.label} | ${fmtPct(x.byType.normal.top1)} | ${fmtPct(x.byType.boundary.top1)} | ${fmtPct(x.byType.repeat.top1)} | ${fmtPct(x.byType.adversarial.top1)} |`);
   }
 
-  for (const { router, m: x } of results) {
-    L.push('', `## 5. Yanlış seçilen sorular: ${router.label} (${x.wrong.length})`, '');
+  for (const [i, { router, m: x }] of results.entries()) {
+    L.push('', `## 5.${i + 1} Yanlış seçilen sorular: ${router.label} (${x.wrong.length})`, '');
     if (!x.wrong.length) {
       L.push('Yanlış yok.');
       continue;

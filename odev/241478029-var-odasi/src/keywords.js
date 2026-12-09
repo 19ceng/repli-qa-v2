@@ -3,7 +3,8 @@
 // Puan: eşleşen her ifade için kelime sayısı kadar puan. Tek kelimelik ifade yalnızca tek bir klibe
 // aitse (ör. "tekmelik", "baraj") güçlü sinyal sayılır ve +1 alır.
 // Eşleşme: kelime başından (Türkçe ekler serbest: "penaltı" ~ "penaltıda"), 5+ harfli kelimelerde
-// tek harflik yazım hatasına izin verilir ("ofsyat" ~ "ofsayt"). Rakamlar ve 3 harfe kadar kelimeler birebir.
+// tek harflik yazım hatasına izin verilir ("ofsyat" ~ "ofsayt"). Rakamlar birebir; 3 harfe kadar kelimeler
+// tek başınayken birebir, çok kelimeli ifadenin içindeyken ek alabilir ("geri pas" ~ "geri pası").
 import { normalize } from './normalize.js';
 
 export const KEYWORD_MIN_SCORE = 2;
@@ -23,16 +24,20 @@ function osa(a, b) {
   return d[a.length][b.length];
 }
 
-function tokenMatches(q, k) {
+// inPhrase: kelime çok kelimeli bir ifadenin parçası mı? O zaman komşu kelimeler bağlam sağlar ve
+// kısa kelime de ek alabilir ("geri pas" ~ "geri pası"). Tek başına kısa kelime birebir kalır.
+function tokenMatches(q, k, inPhrase) {
   if (q === k) return true;
-  if (k.length <= 3 || /\d/.test(k)) return false;
+  if (/\d/.test(k)) return false;
+  if (k.length <= 3) return inPhrase && q.startsWith(k);
   if (q.startsWith(k)) return true;
   return k.length >= 5 && (osa(q.slice(0, k.length), k) <= 1 || osa(q, k) <= 1);
 }
 
 function phraseIn(qTokens, kTokens) {
+  const inPhrase = kTokens.length > 1;
   for (let i = 0; i + kTokens.length <= qTokens.length; i++) {
-    if (kTokens.every((k, j) => tokenMatches(qTokens[i + j], k))) return true;
+    if (kTokens.every((k, j) => tokenMatches(qTokens[i + j], k, inPhrase))) return true;
   }
   return false;
 }

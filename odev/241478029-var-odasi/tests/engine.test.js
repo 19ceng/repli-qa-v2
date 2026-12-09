@@ -197,7 +197,7 @@ test('B7: açık anahtar kelime eşleşmesi LLM\'e gitmeden keyword katmanında 
   assert.equal(amb.layer, 'llm');
 });
 
-test('B7c: çok kelimeli ifadede kısa kelime Türkçe ek alabilir ("geri pası"), rakamlar birebir kalır', { todo: 'RED: eval R05 yanlışından bulundu; kısa kelime eki henüz desteklenmiyor' }, async () => {
+test('B7c: çok kelimeli ifadede kısa kelime Türkçe ek alabilir ("geri pası"), rakamlar birebir kalır', async () => {
   // Altın sette OLMAYAN sorular.
   for (const q of ['kaleci geri pasını eliyle tutabilir mi', 'geri pasta kaleci topu ele alırsa ne olur']) {
     const llm = spyLlm({ clip_id: FALLBACK, confidence: 1, reason: 'LLM' });
