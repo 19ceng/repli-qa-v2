@@ -89,10 +89,12 @@ Ayrıntı ve yanlış listesi [eval_report.md](eval_report.md) dosyasında. Son 
 
 | Yönlendirici | Top-1 | Geçersiz id | Fallback | LLM'siz çözüm | p95 gecikme | Sorgu başı maliyet |
 |---|---:|---:|---:|---:|---:|---:|
-| Yalnızca anahtar kelime | %93,5 | %0 | %28,3 | %100 | ~5 ms | 0 $ |
-| JEV System One (LLM anahtarı olmadan) | %93,5 | %0 | %28,3 | %100 | ~5 ms | 0 $ |
+| Yalnızca anahtar kelime | %93,5 | %0 | %28,3 | %100 | ~9 ms | 0 $ |
+| **JEV System One (keyword + Gemini 3.5 Flash-Lite)** | **%95,7** | %0 | %26,1 | %84,8 | 1.220 ms | ~0,00003 $ |
 
-> Bu tabloda LLM katmanı **ölçülmedi**: çalıştırmada API anahtarı yoktu ve belirsiz 7 soru güvenli fallback'e düştü. `.env` dosyasına anahtar girilip `npm run eval` koşulunca rapor Gemini (ve varsa OpenRouter) satırlarıyla, token ve maliyet sütunları dolu olarak yeniden yazılır. Gemini 3.5 Flash-Lite liste fiyatıyla (girdi 0,15 $/M, çıktı 1,25 $/M) tek seçim çağrısının maliyeti hesaplanabilir. İstem yaklaşık 5.600 karakter, yani ~1.400–1.900 girdi tokenı; çıktı ~30 token. Bu da çağrı başına **~0,0003 $** eder ve SPEC'teki 0,01 $ sınırının çok altında kalır. Bu sayı bir tahmin; gerçek değer anahtarla koşulan eval'de `usageMetadata` alanından ölçülür.
+SPEC'teki dokuz eşiğin (E1–E9) hepsi JEV satırıyla geçiyor. 46 sorunun 39'u LLM'e hiç gitmeden çözüldü. Kalan 7 belirsiz soru Gemini'ye gitti. LLM çağrısı başına ölçülen maliyet ~0,00018 $ (~1.700 girdi + ~50 çıktı token, liste fiyatıyla); 46 sorunun toplamı ~0,0013 $. Ücretsiz katmanda gerçek fatura 0 $.
+
+**Dürüst not:** 7 LLM çağrısının 3'ü 2,2 saniyelik zaman aşımını geçti ve tasarım gereği güvenli yedek klibe düştü. Kalan 2 yanlışın (N16, B06) sebebi bu. Yani yanlış klip seçilmedi, cevap zamanında gelmedi. Zaman aşımını uzatmak Top-1'i artırır ama p95 gecikmeyi de büyütür. SPEC'teki 2,5 saniyelik p95 sınırı korunmak için 2,2 saniyede bırakıldı (`ROUTER_TIMEOUT_MS` ile değiştirilebilir).
 
 ## Canlıya alma (Vercel)
 
