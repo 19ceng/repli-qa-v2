@@ -1,5 +1,6 @@
 // JEV System One karar motoru: deterministik ön katman + hafif LLM seçici + güvenli fallback.
 // Motor hiçbir zaman içerik üretmez; yalnızca catalog.json içinden bir clip_id seçer.
+import { prefilter } from './prefilter.js';
 
 const ZERO_USAGE = Object.freeze({ provider: null, model: null, input_tokens: 0, output_tokens: 0, cost_usd: 0 });
 
@@ -48,12 +49,43 @@ function sanitizeReason(value) {
   return text.length <= REASON_MAX ? text : `${text.slice(0, REASON_MAX - 1).trimEnd()}…`;
 }
 
-export async function decide(query, { catalog, llm } = {}) {
-  const t0 = now();
-  const text = typeof query === 'string' ? query.trim() : '';
-  if (text.length < 2) return fallback(catalog, t0, 'Boş ya da çok kısa girdi: LLM\'e gidilmedi.');
+export const DEFAULT_TIMEOUT_MS = 2200;
 
-  const raw = await llm({ query: text });
+class LlmTimeout extends Error {}
+
+// LLM çağrısını süre sınırıyla yapar; süre dolunca isteği iptal eder (AbortSignal).
+async function callWithTimeout(llm, request, timeoutMs) {
+  const controller = new AbortController();
+  let timer;
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => {
+      reject(new LlmTimeout()); // önce zaman aşımı yarışı kazanmalı,
+      controller.abort(); //       sonra asılı kalan istek iptal edilir.
+    }, timeoutMs);
+  });
+  try {
+    return await Promise.race([llm(request, { signal: controller.signal }), timeout]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export async function decide(query, { catalog, llm = null, timeoutMs = DEFAULT_TIMEOUT_MS } = {}) {
+  const t0 = now();
+
+  // Aşama 1: deterministik ön katman
+  const pre = prefilter(query);
+  if (pre.action === 'fallback') return fallback(catalog, t0, pre.reason);
+
+  // Aşama 2: hafif LLM seçici
+  if (typeof llm !== 'function') return fallback(catalog, t0, 'LLM yapılandırılmamış: güvenli yedek klip.');
+  let raw;
+  try {
+    raw = await callWithTimeout(llm, { query: query.trim() }, timeoutMs);
+  } catch (err) {
+    const why = err instanceof LlmTimeout ? `LLM zaman aşımı (${timeoutMs} ms)` : 'LLM hatası';
+    return fallback(catalog, t0, `${why}: güvenli yedek klip.`);
+  }
   const pick = parseSelection(raw, catalog);
   if (!pick) return fallback(catalog, t0, 'LLM katalog dışı ya da geçersiz bir clip_id döndürdü.');
   return respond(catalog, { ...pick, layer: 'llm', t0 });
