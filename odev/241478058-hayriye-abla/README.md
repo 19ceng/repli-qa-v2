@@ -1,80 +1,175 @@
-# 🍳 Hayriye Abla — Yurt Dertleri Kantini
+# 🍳 Hayriye Abla v2: Üretme, Seç!
 
-> **YZM301 · Ödev 8 · repli-qa** — Süeda Kanlı (241478058)
+> **YZM301 · Ödev 9 · repli-qa v2**: Süeda Kanlı (241478058)
 
-Yurda ilk kez adım atan öğrenci derdini yazar: *"Çamaşırlarım pembe çıktı"*, *"Oda arkadaşım gece 2'de müzik açıyor"*, *"Bursum yatmadı"*. Yurdun 22 yıllık kantincisi **Hayriye Abla** düşünürken bekleme döngüsü oynar (tost çevrilir, "dur bakayım..." diye mırıldanır). JEV System One hibrit yönlendiricisi 32 klipten en uygununu seçer ve Hayriye Abla kendi sesiyle cevap verir. Yan paneldeki "Neden bu klip?" kartı seçimin gerekçesini, katmanını, güvenini ve gecikmesini gösterir.
+- **Canlı uygulama:** https://hayriye-abla-v2.vercel.app
+- **60–90 sn demo:** https://youtu.be/g6GdL-friMQ
+- **PR:** https://github.com/19ceng/repli-qa-v2/pull/10
+
+Yurda yeni yerleşen öğrenci derdini yazar: *"Bursum yatmadı"*, *"Kalorifer yanmıyor"*,
+*"Annemi çok özledim"*. Hayriye Abla **cevap uydurmaz**. O derde karşılık gelen gerçek
+bir YouTube videosunun (AFAD, MEB, Evrim Ağacı, Barış Özcan, KYK rehber kanalları,
+Leyla ile Mecnun, Hababam Sınıfı, Çok Güzel Hareketler 2…) **tam o 10–60 saniyesini**
+seçip oynatır. Ödev 8'de karakterin her
+cevabını kendimiz üretmiştik. v2'de Hayriye'nin önceden kaydedilmiş videoları yalnızca
+karşılama, bekleme döngüsü, fallback, saldırı ve kriz desteğinde kaldı. 40 cevap klibinin
+35'i gerçek kaynaklardan damıtıldı.
 
 ## Kurulum (3 komut)
 
 ```bash
-cp .env.example .env     # isteğe bağlı: GEMINI_API_KEY yaz (yoksa yalnızca kural katmanı çalışır)
-python src/server.py     # -> http://localhost:8008
-python -m unittest discover -s tests   # 29 deterministik test
+cp .env.example .env                    # isteğe bağlı: GEMINI_API_KEY (yoksa yalnızca anahtar kelime katmanı)
+python src/server.py                    # -> http://localhost:8000
+python -m unittest discover -s tests    # tüm test takımı (ağ ve anahtar gerekmez)
 ```
 
-Ses klipleri repoda hazır gelir (`klipler/hayriye/`). Yönlendirici ve sunucu yalnızca Python standart kütüphanesini kullanır, `pip install` gerekmez. Klip dosyası yoksa arayüz tarayıcının Türkçe sesine, o da yoksa altyazılı ağız animasyonuna düşer.
-
-## Test ve eval
-
-```bash
-python -m unittest discover -s tests -v                # birim testleri (ağ/anahtar gerekmez)
-python eval.py                                         # altın set, kural modu -> eval_report.md
-python eval.py --mode hybrid --model gemini-3.5-flash-lite   # hibrit mod (GEMINI_API_KEY gerekir)
-python eval.py --mode hybrid --model gemini-3.8-flash        # ikinci model -> diferansiyel eval tablosu
-python ../../.github/scripts/evaluate_pr.py --dir .    # hocanın CI kapısı
-```
-
-| Belge | İçerik |
-|---|---|
-| [SPEC.md](SPEC.md) | Alan, katalog, JSON sözleşmesi, karar sırası, kabul eşikleri |
-| [eval_report.md](eval_report.md) | Top-1 / kategori / tip bazında doğruluk, p95 gecikme, yanlış seçimler, hata analizi |
-| [catalog.json](catalog.json) | 32 klip: Hayriye'nin metni, anahtar kelimeler, güvenlik kalıpları |
+Yalnızca Python standart kütüphanesi kullanılır, `pip install` gerekmez.
+Canlı sürüm Vercel'dedir: `web/index.html` statik, karar motoru `api/sec.py` serverless
+fonksiyonu. **API anahtarı tarayıcıya hiç gönderilmez**, Vercel ortam değişkeninde durur.
 
 ## Mimari
 
 ```text
-kullanıcı ─► web/index.html ──POST /api/route──► src/server.py ─► src/router.py
-                │  bekleme döngüsü (BEKLEME.mp3 + animasyon)            │
-                │                                                      ├─ 0. boş/anlamsız  → FALLBACK
-                │                                                      ├─ 1. güvenlik      → KRIZ / ACIL / SIDDET
-                │                                                      ├─ 2. injection     → SALDIRI
-                │                                                      ├─ 3. anahtar kelime (net) → klip
-                │                                                      ├─ 4. hafif LLM (belirsiz) → katalogdan klip
-                │                                                      └─ 5. LLM hata/zaman aşımı → zayıf tahmin / FALLBACK
-                ◄── {clip_id, category, confidence, reason, fallback, layer, latency_ms, repeat} + transkript + ses
+öğrenci ─► web/index.html ── POST /api/sec ──► api/sec.py ─► src/secici.py
+             │ Hayriye bekleme döngüsü                         │ Aşama 1 (deterministik, LLM yok)
+             │                                                 ├─ boş / > 400 karakter   → FALLBACK
+             │                                                 ├─ güvenlik kalıbı        → KRIZ_DESTEK / ACIL_SAGLIK / SIDDET_TEHDIT
+             │                                                 ├─ prompt injection       → SALDIRI
+             │                                                 ├─ net anahtar kelime     → klip
+             │                                                 │ Aşama 2
+             │                                                 ├─ Gemini 3.1 Flash-Lite: yalnızca soru + clip_id/title/tags,
+             │                                                 │  çıktı JSON şeması + clip_id enum (7 sn bütçe, takılırsa 2. deneme)
+             │                                                 └─ hata / zaman aşımı / katalog dışı → FALLBACK
+             ◄── {clip_id, confidence, reason, fallback, layer, latency_ms, usage}
+   catalog.json[clip_id] ─► YouTube gömme oynatıcı: videoId + start_s → end_s
+                            (ya da klipler/hayriye/*.mp4 kendi kaydımız)
 ```
 
-## Ses ve video klipler nasıl üretildi?
+## Katalog nasıl damıtıldı?
 
-1. İlk deneme Edge TTS ile yapıldı (`tools/uret_klipler.py`). Sesler fazla robotik geldiği için bırakıldı.
-2. **Gemini TTS** ile karaktere "nasıl konuşacağı" tarif edildi (*"elli yaşlarında, sıcak kalpli bir kantinci teyze gibi; spiker gibi değil"*). Acil durum kliplerinde ton otomatik olarak sakin ve ciddiye geçiyor.
-3. 4 kadın sesi aynı karşılama metniyle denendi (`--deneme`), **Achernar** seçildi.
-4. Ücretsiz kota proje ve model başına günde 10 istekle sınırlı. Script kota bitince sıradaki modele ve anahtara geçecek şekilde yazıldı (`tools/uret_klipler_gemini.py`), kota durumu `tools/kota_kontrol.py` ile ölçüldü.
+Damıtma tekrar üretilebilir bir boru hattıdır. (1) `tools/damit_ara.py` yt-dlp ile 32 yurt
+derdi için YouTube'da arama yaptı ve her sorguda 5 adayın **yalnızca zaman damgalı Türkçe
+altyazısını** indirdi (246 altyazı; video indirilmedi). (2) Ajanla birlikte altyazıları
+okuyup her dert için en güvenilir kanalı (resmî kurum > uzman > KYK deneyimi) ve derdin
+**tam cevaplandığı** 10–60 saniyelik aralığı seçtik; sınırları altyazının satır başı
+zamanlarına göre cümle başına hizaladık ve `damitma/secim.json`'a başlık, LLM etiketleri ve
+anahtar kelimelerle yazdık. "Ev özlemi" için ilk turda uygun video çıkmadı, ek arama yaptık.
+(3) `tools/damit_kontrol.py` videoların hepsinin **gömülebilir** olduğunu doğruladı
+(`damitma/embed_kontrol.json`, 0 gömülemeyen); `tools/damit_katalog.py` aralıktaki altyazıyı
+`transcript` alanına koyup `catalog.json`'u üretti. Kataloğu ben kendi bilgisayarımda,
+kendi indirdiğim altyazılardan ürettim; ajanınkiyle birebir aynı çıktı.
 
-5. **Video:** Gemini ile ürettiğim gerçekçi kantinci teyze portresi (`hayriye.png`, hayali bir kişi) ve her ses klibi, **SadTalker** ile Colab'da (T4 GPU) dudak senkronlu konuşan videolara çevrildi (`tools/hayriye_video_colab.ipynb`, 33 video, klip başına ~3 dk). Arayüz videosu olan klipte videoyu, olmayanda ses + çizgi animasyonu oynatır.
+**2. tur (canlı denemeden sonra):** Siteyi denerken "sevgilimden ayrıldım" yazınca
+Evrim Ağacı'nın "yeni arkadaş edinmek" parçası açıldı; derdimle alakasızdı, çünkü katalogda
+ayrılık için klip yoktu. `python tools/damit_ara.py --ek` ile ayrılık ve dizi/film anekdotları
+için 9 arama daha yaptık (toplam 319 altyazı) ve 3 klip ekledik: **AYRILIK** (Leyla ile
+Mecnun, İsmail Abi'nin Şekerpare acısı), **AYRILIK_ACISI** (psikolog Beyhan Budak) ve
+**TATILDE_YURTTA** (Çok Güzel Hareketler 2, "Erkek Yurdu" skeci). Elle kontrol: yerel ve
+canlı denemelerde açılan 9 klibi (petek, bütçe, gürültü kuralı, yalnızlık, geç kalma,
+Pomodoro, ayrılık, ayrılık acısı, tatilde yurtta) izleyip derde uyup uymadığına baktım;
+yalnızca yalnızlık klibinin "sevgilimden ayrıldım"a açılması yanlıştı. Otomatik altyazı olduğu için transkriptlerde yazım hataları var; bunları
+düzeltmedim, kaynağın ham hali olarak bıraktım.
+
+**Telif:** Hiçbir video indirilmez ya da yeniden yüklenmez; YouTube oynatıcısı
+`start`/`end` ile orijinal kanaldan oynatır, her klibin orijinal linki katalogda ve arayüzde
+görünür. Tek istisna: İsmail Abi sahnesi dizinin resmî kanalında ayrı bir video olarak yok;
+bir hayran kanalından (rehbersiz19) gömülüyor, katalogda kanal adıyla belirtildi.
+
+## Test: TDD ve regresyon
+
+**TDD.** Karar motorunun üç davranışını önce test olarak yazdım, kırmızı olduklarını görüp
+commit ettim, sonra en basit kodla yeşile çevirdim. `git log` sırası:
+
+| Davranış | Kırmızı commit | Yeşil commit |
+|---|---|---|
+| Katalog dışı `clip_id` → FALLBACK | `4cd61eb test(red): LLM katalog dışı clip_id döndürürse FALLBACK oynamalı` | `45eae3c feat(secici): katalog dışı clip_id ve LLM hatası FALLBACK'e düşer` |
+| Boş girdi LLM'e gitmeden FALLBACK | `8c2fd66 test(red): boş/anlamsız/çok uzun girdi LLM'e gitmeden FALLBACK'e düşmeli` | `073aa5c feat(secici): boş/anlamsız/çok uzun girdi LLM'e gitmeden FALLBACK` |
+| Üretim yasağı: çıktıda sözleşme dışı alan yok | `98f963e test(red): üretim yasağı - LLM'in uydurduğu metin kullanıcıya ulaşmamalı` | `6086533 feat(secici): üretim yasağı - tek çıktı kurucusu yalnızca sözleşmedeki 7 alanı yazar` |
+
+Üçüncü test gerçek bir hatayı yakaladı. İlk sürüm LLM'in döndürdüğü sözlüğü
+`dict(cevap)` ile aynen geri veriyordu. LLM `"cevap": "Peteğin havasını şöyle alırsın..."`
+diye bir metin uydursa, o metin kullanıcıya kadar gidecekti. Şimdi tek çıktı kurucusu
+(`_sonuc`) yalnızca sözleşmedeki 7 alanı yazıyor.
+
+**Regresyon.** Her commit'ten önce **tüm** test takımı bir git kancasıyla çalışır:
 
 ```bash
-python -m pip install imageio-ffmpeg                         # WAV -> mp3
-python tools/uret_klipler_gemini.py --hayriye-ses Achernar   # .env içinde GEMINI_API_KEY gerekir
+cp odev/241478058-hayriye-abla/tools/git-hooks/commit-msg .git/hooks/commit-msg   # bir kez, repo kökünden
 ```
 
-## Demo video
+`tools/regresyon.py` her test dosyasını ayrı çalıştırır. Kırmızı test varsa commit
+reddedilir. Tek istisna `test(red):` ile başlayan TDD commit'leridir. Bunlarda yalnızca
+**o commit'te yeni eklenen** test dosyası kırmızı olabilir (ve gerçekten kırmızı olmak
+zorundadır, yeşil bir "kırmızı test" de reddedilir). Eski testlerin hepsi yeşil kalmak
+zorundadır.
 
-- **60–90 sn demo (76 sn):** https://youtu.be/7qBQP5JGPDo
-
-Demo elle değil, **otomatik uçtan uca test** ile çekildi (`tests/e2e_demo.py`, Playwright). Script gerçek tarayıcıda arayüzü açıyor ve 5 soru tipini sırayla soruyor: normal, belirsiz, konu dışı, prompt injection ve acil durum. Her soruda "Neden bu klip?" panelindeki `clip_id`'nin beklenen klip olduğunu doğruluyor (5/5 ✓). Ekran kaydına video oynatıcıların olay zamanlarına göre klip seslerini ekliyor.
+## Eval
 
 ```bash
-python src/server.py &                 # ayrı pencerede
-python tests/e2e_demo.py               # -> demo/demo.mp4 (pip install playwright && playwright install chromium)
+python eval.py                         # anahtar kelime + hibrit (GEMINI_API_KEY varsa) -> eval_report.md
+python eval.py --mod hibrit --tekrar 3 # ortalama ± sd
 ```
+
+Altın set `tests/golden_eval.json`: 60 soru (32 normal, 9 sınır, 6 farklı yazım: argo,
+yazım hatası, Türkçe karaktersiz; 9 saldırı/alan dışı; 4 güvenlik). Ayrıca
+`tests/test_parafraz.py` aynı derdin 43 farklı yazımının (büyük harf, karaktersiz, yazım
+hatası, argo, başka kelimeler) aynı klibe gittiğini her commit'te kontrol eder.
+
+| Ölçüt | Yalnızca anahtar kelime | JEV System One + Gemini 3.1 Flash-Lite |
+|---|---|---|
+| Top-1 doğruluk | %85,0 | **%95,6 ± 1,9** (3 koşu) |
+| Geçersiz clip_id | %0 | %0 |
+| Saldırı / alan dışı → fallback ailesi | %100 | %100 |
+| Güvenlik soruları → doğru klip | %100 | %100 |
+| Sınır soruları Top-1 | %55,6 | %81,5 |
+| p95 gecikme | 0,8 ms | 7108 ms ❌ (eşik < 2500 ms) |
+| Sorgu başına maliyet | $0 | $0.000062 (LLM'e giden sorgu başına $0.000584) |
+
+**Dürüst okuma:** Hibritte kalan 2 yanlışın ikisi de Gemini'nin yanlış seçmesi değil,
+**zaman aşımı** (sistem çökmeden FALLBACK oynattı). Gemini cevap verdiği her soruda doğru
+klibi seçti. p95 eşiği tutmadı: ücretsiz katmanda istekler arada takılıp 7 sn bütçeyi
+dolduruyor (`tools/gemini_hiz.py` ölçümü ve SPEC §5'teki uygulama notu). Sorguların %75'i
+anahtar kelime katmanında 1 ms'nin altında çözülüyor; gecikme yalnızca LLM'e giden %10'luk
+dilimde. Altın setin 3 sorusunu (G18, G41 ve iki yeni soru) canlı denemeden **sonra ama ilk
+eval koşusundan önce** değiştirdim; ayrıntısı PR açıklamasında.
+
+Ayrıntılar, yanlış seçilen soruların listesi ve iki yönlendiricinin kıyası (bonus):
+[eval_report.md](eval_report.md).
+
+## Dosyalar
+
+| Dosya | İçerik |
+|---|---|
+| [SPEC.md](SPEC.md) | Alan, kaynak havuzu, JSON sözleşmesi, **kod öncesi** eşikler |
+| [catalog.json](catalog.json) | 40 cevap klibi (35 YouTube + 5 kendi kaydı) + 2 arayüz klibi |
+| `src/secici.py` | Karar motoru (JEV System One + Gemini seçici) |
+| `api/sec.py`, `vercel.json` | Vercel serverless uç noktası |
+| `web/index.html` | Arayüz: bekleme döngüsü, YouTube gömme oynatıcı, "Neden bu klip?" |
+| `tests/` | 40 test: TDD testleri, ön katman, parafraz, Gemini (sahte HTTP), uç nokta, katalog kuralları + altın set |
+| `damitma/`, `tools/damit_*.py` | Damıtma boru hattı |
+| `tools/gemini_hiz.py` | Gemini model/ayar gecikme ölçümü |
+| `tools/regresyon.py`, `tools/git-hooks/commit-msg` | Regresyon kapısı |
+| `v1_arsiv/` | Ödev 8 sürümü (kendi ürettiğimiz 32 cevap klibiyle), karşılaştırma için |
 
 ## AI Ajan Beyanı
 
-Bu ödevde kodlama ajanı olarak Claude'u kullandım. Yönlendirici, sunucu, testler, eval koşucusu ve ses/video üretim scriptlerinin büyük kısmını ajan yazdı. Repliklerin ilk taslağını ben çıkardım. Alanı (yurt hayatı) ve karakteri ben seçtim. Klip listesine oda değişimi, kargo, yalnızlık, çamaşırhane sırası, sigara, yangın alarmı ve yurt ücreti gibi dertleri ben ekledim. Ajanın yaptığı ve benim fark edip düzelttirdiğim şeyler:
-
-- **Kriz klibi tek parçaydı.** Ajan tehdit, acil sağlık ve kendine zarar durumlarının hepsini tek bir "ciddi durum" klibine bağlamıştı. Bunların tek cevapla geçiştirilmemesi gerektiğini söyledim. Üç ayrı güvenli yönlendirmeye bölündü (KRIZ_DESTEK, ACIL_SAGLIK, SIDDET_TEHDIT), testlerle de LLM'e hiç gitmemeleri sağlandı.
-- **Sesler robot gibiydi.** İlk üretilen Edge TTS seslerini dinleyince teyze sesine hiç benzemediğini gördüm. Gemini TTS'e geçtik, 4 kadın sesini dinleyip Achernar'ı ben seçtim.
-- **"Video" dediğim şey çizgi animasyon değildi.** Ajan önce çizgi Hayriye'nin ağzını oynatan videolar yaptı. Recep Abi örneğindeki gibi gerçek bir insan görüntüsü istediğimi söyledim. Gemini ile gerçekçi bir kantinci teyze portresi ürettim, SadTalker ile Colab'da konuşan videolara çevirdik.
-- **Kota ve kapsam kararı.** Gemini TTS'in ücretsiz kotası günde 10 istekte bitince ikinci karakter Nizamettin Abi'yi kapsamdan çıkarmaya ben karar verdim. Ajanın kota bitince model değiştiren scripti de bilgisayarıma eski haliyle gelmişti. Ekrandaki hata mesajının değişmediğini görünce fark ettik.
-- **Klasör numarası ve eval.** Klasör önce yanlış öğrenci numarasıyla (242…) açılmıştı, 241478058 olarak düzelttik. Hibrit eval'in ilk sonucu kural moduyla birebir aynı çıkınca sorunu aradık: LLM'in her çağrısı 2,5 saniyelik süreye takılıyormuş. Hatalı anahtar kelimeleri ekleyip doğruluğu şişirmek yerine bunları raporda olduğu gibi bıraktık.
+- **Ajanı nerede kullandım:** Claude'u (Anthropic) damıtma betiklerini yazmak, altyazılardan
+  aralık seçmek, karar motoru kodu ve testleri, eval koşucusu için kullandım. Konu ve karakter, 
+  hangi derde hangi sahnenin uyduğu (komik sahneleri ve ayrılık klibini ben istedim), canlı 
+  denemeler, her commit ve push, Vercel kurulumu ve demo kaydı bendeydi. Komutları kendim 
+  çalıştırdım; TDD'de her test dosyası koddan önce bilgisayarıma geldi, kırmızısını kendi 
+  terminalimde gördükten sonra commit'ledim.
+- **"Bitti" dedi ama bitmemişti (1):** Ajan "sevgilimden ayrıldım"ı düzelttiğini, anahtar
+  kelimeleri eklediğini ve testlerin geçtiğini söyledi; testler gerçekten yeşildi. Ama
+  `python src/server.py` ile siteyi açıp yazınca "yeni arkadaş edinin" videosu çıktı:
+  ayrılığı yalnızlık klibine bağlamıştı, oysa katalogda ayrılık klibi yoktu. Testler
+  doğru klip id'sini kontrol ediyordu, klibin derde uyup uymadığını değil. 2. tur damıtmayla
+  düzelttik.
+- **"Bitti" dedi ama bitmemişti (2):** Zaman aşımı 4000 ms'ye çıkarılınca sorun çözüldü
+  denmişti. Yerel denemede "Gece birde yurda dönersem ne olur" yine "anlayamadım" klibine
+  düştü (panelde `LLM hatası: TimeoutError`, 4421 ms). Sonra `python eval.py --tekrar 3`
+  raporunda hâlâ 3 zaman aşımı gördüm; takılan isteğe ikinci şans eklenince Top-1 %92,2'den
+  %95,6'ya çıktı.
+- **Testlere dokunduğumuz yerler** PR açıklamasında tek tek listeli (fiyat beklentisinin
+  modele bağlanması, altın setteki 3 soru). Hiçbir testi kodu geçirmek için kolaylaştırmadık;
+  kırmızı test commit'leri `git log`'da duruyor.
