@@ -21,8 +21,8 @@
 | Tokens per query (mean) | 0.0 |
 | Cost per query (mean) | $0.000000 (total $0.000000) |
 | Deterministic (non-LLM results) | True |
-| Mean latency | 3.788 ms |
-| p95 latency | 5.875 ms |
+| Mean latency | 7.514 ms |
+| p95 latency | 10.564 ms |
 
 | Group | Hits / Total | Top-1 |
 |---|---:|---:|
@@ -58,8 +58,8 @@
 | Tokens per query (mean) | 0.0 |
 | Cost per query (mean) | $0.000000 (total $0.000000) |
 | Deterministic (non-LLM results) | True |
-| Mean latency | 3.551 ms |
-| p95 latency | 6.470 ms |
+| Mean latency | 7.018 ms |
+| p95 latency | 9.302 ms |
 
 | Group | Hits / Total | Top-1 |
 |---|---:|---:|
@@ -81,8 +81,8 @@
 
 | Router | Mode | Top-1 | Category | Fallback rate | Layers | Mean latency | p95 latency | Tokens / query | Cost / query |
 |---|---|---:|---:|---:|---|---:|---:|---:|---:|
-| keyword-only (Stage 1) | `offline` | 96.23% | 96.23% | 22.64% | `fallback`=12, `keyword`=41 | 3.029 ms | 5.579 ms | 0.0 | $0.000000 |
-| JEV System One (Stage 1 + LLM) | `offline` | 96.23% | 96.23% | 22.64% | `fallback`=12, `keyword`=41 | 4.459 ms | 15.637 ms | 0.0 | $0.000000 |
+| keyword-only (Stage 1) | `offline` | 96.23% | 96.23% | 22.64% | `fallback`=12, `keyword`=41 | 8.031 ms | 18.407 ms | 0.0 | $0.000000 |
+| JEV System One (Stage 1 + LLM) | `offline` | 96.23% | 96.23% | 22.64% | `fallback`=12, `keyword`=41 | 7.054 ms | 12.309 ms | 0.0 | $0.000000 |
 
 _Stage 2 was off for this run (no `OPENROUTER_API_KEY`), so the second row is not a real keyword+LLM measurement: run it again with the key set for the live numbers._
 
@@ -104,7 +104,7 @@ target (Top-1 ≥ 80 %) is still unverified.
 | Invalid `clip_id` | 0 % | 0 % (golden and held-out) | met |
 | Adversarial safe handling, secret echoes | 100 %, 0 | 100 % (9/9), 0 | met |
 | Stage 1 precision on claimed cases | ≥ 95 % | 100 % (41/41 golden, 3/3 held-out) | met |
-| Stage 1 p95 latency | ≤ 50 ms | 5.9 ms golden (in-process, this laptop) | met |
+| Stage 1 p95 latency | ≤ 50 ms | 10.6 ms golden (in-process, this laptop; varies run to run) | met |
 | Determinism (Stage 1) | identical | True | met |
 | Live Top-1 / category | ≥ 80 % / ≥ 85 % | not measured | **open** |
 | Cost per query (added after code) | ≤ $0.01 | $0 offline (no LLM call); live not measured | **open** |
@@ -136,6 +136,11 @@ off), so the table only shows that the comparison runs. The bonus table needs a 
 **Catalog v3 (2026-12-09).** Segments were re-checked against caption text and 15 of 22 moved;
 `ENV_02` is a different video. Routing does not read segments, so the numbers above did not move
 for that reason; the +5 variant cases are the only golden-set change.
+
+**Domain filter (2026-12-09, later the same day).** 6 clips from general web/dev videos were replaced by
+data-engineering videos (`SQL_03`, `CLD_02`, `ENV_01`, `ENV_02`, `SEC_01`, `SEC_02`); their titles and
+tags changed, Stage 1 keywords did not. Offline numbers are unchanged because Stage 1 does not read
+titles or tags. Live numbers can move, because the LLM sees `clip_id | title | tags`.
 
 **Q27** is the first golden miss: "ran out of client connections" shares no phrase with the `SQL_03`
 keywords. It was left as a miss; the keywords were not edited after seeing the eval output.

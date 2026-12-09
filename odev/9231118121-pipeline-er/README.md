@@ -78,7 +78,8 @@ Without the key the site still works; Stage 2 answers become `layer: fallback`.
 ## Catalog: 21 clips + fallback
 
 All 22 videos were checked on 2026-12-09 to be public and embeddable, and every segment ends inside
-the video. Source channels are listed in [`SPEC.md`](SPEC.md) §3.
+the video. Source channels are listed in [`SPEC.md`](SPEC.md) §3. Every domain clip comes from a data-engineering
+video (Airflow, Spark, Postgres, S3/Athena, data quality); only `FALLBACK_01` is general on purpose.
 
 | id | category | segment | video |
 |---|---|---|---|
@@ -91,18 +92,18 @@ the video. Source channels are listed in [`SPEC.md`](SPEC.md) §3.
 | SPK_03 | spark | 6:20–7:20 | TechBrothersIT — The Small File Problem in Spark (and How to Fix It) | PySpark Performa |
 | SQL_01 | sql_postgres | 2:20–3:20 | Elite Dev News — What is EXPLAIN ANALYZE? Read any Postgres query plan |
 | SQL_02 | sql_postgres | 2:59–3:46 | Turtle Code — PostgreSQL Deadlock Explained with Python – Simulating and Fixing Dead |
-| SQL_03 | sql_postgres | 4:29–5:29 | deref — Postgres Ran Out of Connections. 99.9% Were Idle. |
+| SQL_03 | sql_postgres | 0:36–1:36 | TechTipsForYouuu — Apache Airflow Pools Slots Explained 2024 in 5 mins |
 | SQL_04 | sql_postgres | 0:48–1:46 | The Software Mentor — VACUUM, Autovacuum, and Bloat - PostgreSQL for Developers |
 | CLD_01 | cloud_storage | 1:58–2:58 | Amazon Web Services — How do I troubleshoot 403 Access Denied errors from Amazon S3? |
-| CLD_02 | cloud_storage | 1:40–2:37 | Amazon Web Services — How can I troubleshoot the 404 "NoSuchKey" error from Amazon S3? |
+| CLD_02 | cloud_storage | 0:15–1:15 | DataEng Uncomplicated — How To Get AWS Athena to Query Partitioned Data Successfully from S3 |
 | CLD_03 | cloud_storage | 0:33–1:33 | Amazon Web Services — How do I troubleshoot an HTTP 500 or 503 error from Amazon S3? |
 | DQ_01 | data_quality | 6:05–7:05 | Manjinder Brar — Idempotency — The #1 Concept Every Data Engineer Needs to Know | Essen |
 | DQ_02 | data_quality | 1:02–1:46 | Etlworks — Schema drift in Etlworks: wider, renamed, dropped and new columns in o |
 | DQ_03 | data_quality | 6:12–7:10 | BI Insights Inc — How to test your Data Pipelines with Great Expectations |
-| ENV_01 | docker_env | 1:22–2:22 | SoloAI Stack — n8n ECONNREFUSED localhost in Docker: Fix with host.docker.internal |
-| ENV_02 | docker_env | 2:13–3:10 | CodeLucky — Docker Compose: Mastering Environment Variables for Configuration & Se |
-| SEC_01 | secrets_safety | 4:05–4:55 | Scale & Deploy — Secrets in Logs: Why Scanners Miss It and What Catches It |
-| SEC_02 | secrets_safety | 2:22–3:22 | Claudio Bernasconi — How to Remove Secrets from Git History |
+| ENV_01 | docker_env | 4:22–5:22 | coder2j — Airflow Connection connect to Postgres: Airflow Tutorial P10 |
+| ENV_02 | docker_env | 11:16–12:16 | Data with Marc — Apache Airflow: How to define variables through environment variables |
+| SEC_01 | secrets_safety | 0:16–1:16 | DataEngineers Academy — Apache Airflow Variables & Secrets Management Explained | Secure Crede |
+| SEC_02 | secrets_safety | 1:20–2:20 | The Data and AI Guy — How to Setup a HashiCorp Vault Secrets Backend for Apache Airflow! |
 | FALLBACK_01 | fallback | 2:09–3:07 | MIT OpenCourseWare — What is "rubber duck debugging?" |
 
 ## Distillation (how the clips and segments were found)
@@ -116,7 +117,12 @@ the video. Source channels are listed in [`SPEC.md`](SPEC.md) §3.
    the fix (not the intro) is said. 15 of 22 segments moved (v3, 2026-12-09); `segment_basis` says why.
    `transcript` holds the caption text of the caption chunks that overlap the segment, verbatim, so it
    can start or end a few words outside `start_s`/`end_s`.
-4. **Checked by hand.** 5 clips were watched in a browser (`AF_01`, `AF_02`, `SPK_01`, `ENV_02` old video,
+4. **Domain filter (same day).** 6 clips came from general web/dev videos (a Rails app, website images,
+   n8n, an nginx compose example, a web service's logs, a .NET git demo). They were replaced by
+   data-engineering videos found the same way (`SQL_03`, `CLD_02`, `ENV_01`, `ENV_02`, `SEC_01`, `SEC_02`);
+   2 more candidates were rejected after reading their captions (one was music only, one never
+   explained the problem). Stage 1 keywords were not changed.
+5. **Checked by hand.** 5 clips were watched in a browser (`AF_01`, `AF_02`, `SPK_01`, `ENV_02` old video,
    `FALLBACK_01` old segment) before v3. After v3, all 22 segments are transcript-checked but **0 were
    re-watched**; the student must play each segment once before delivery.
 

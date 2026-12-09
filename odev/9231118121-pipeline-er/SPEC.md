@@ -60,26 +60,26 @@ and the UI embeds exactly that segment with a link to the original video.
 
 ### Source pool (added after code, 2026-12-09)
 
-Clips come only from public, embeddable YouTube videos of these channels (22 clips, 17 channels):
+Clips come only from public, embeddable YouTube videos of these channels (22 clips, 16 channels); every
+domain clip is from a data-engineering video, only `FALLBACK_01` is general on purpose:
 
 | Channel | Clips |
 |---|---|
-| DataEngineers Academy | AF_01, AF_02 |
-| coder2j | AF_03, AF_04 |
-| Amazon Web Services | SPK_01, CLD_01, CLD_02, CLD_03 |
+| DataEngineers Academy | AF_01, AF_02, SEC_01 |
+| coder2j | AF_03, AF_04, ENV_01 |
+| Amazon Web Services | SPK_01, CLD_01, CLD_03 |
 | Afaque Ahmad | SPK_02 |
 | TechBrothersIT | SPK_03 |
 | Elite Dev News | SQL_01 |
 | Turtle Code | SQL_02 |
-| deref | SQL_03 |
+| TechTipsForYouuu | SQL_03 |
 | The Software Mentor | SQL_04 |
+| DataEng Uncomplicated | CLD_02 |
 | Manjinder Brar | DQ_01 |
 | Etlworks | DQ_02 |
 | BI Insights Inc | DQ_03 |
-| SoloAI Stack | ENV_01 |
-| CodeLucky | ENV_02 |
-| Scale & Deploy | SEC_01 |
-| Claudio Bernasconi | SEC_02 |
+| Data with Marc | ENV_02 |
+| The Data and AI Guy | SEC_02 |
 | MIT OpenCourseWare | FALLBACK_01 |
 
 ## 4. Engine (two stages + safe fallback)
