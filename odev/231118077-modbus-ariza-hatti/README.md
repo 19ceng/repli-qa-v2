@@ -1,6 +1,7 @@
 # Modbus Arıza Hattı v2 — seçer, üretmez (Ödev 9)
 
 **Canlı:** https://modbus-ariza-hatti.vercel.app · **PR:** https://github.com/19ceng/repli-qa-v2/pull/8 ·
+**Demo (73 sn):** https://modbus-ariza-hatti.vercel.app/demo/demo.mp4 ·
 **Eval:** [`eval_report.md`](eval_report.md) · **Sözleşme ve eşikler:** [`SPEC.md`](SPEC.md)
 
 STM32 + RS-485 üzerinde Modbus RTU arızası yaşayan biri belirtisini yazar ya da hattan yakaladığı
