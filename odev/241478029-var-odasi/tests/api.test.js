@@ -4,12 +4,11 @@ import assert from 'node:assert/strict';
 import { handleDecide } from '../src/handler.js';
 import { loadCatalog } from '../src/catalog.js';
 
-const RED = 'RED: handler henüz yok';
 const URL_ = 'http://localhost/api/decide';
 const post = (body, raw = false) =>
   new Request(URL_, { method: 'POST', headers: { 'content-type': 'application/json' }, body: raw ? body : JSON.stringify(body) });
 
-test('B9: POST /api/decide sözleşmeye uygun JSON döner (anahtar istemciye gitmez)', { todo: RED }, async () => {
+test('B9: POST /api/decide sözleşmeye uygun JSON döner (anahtar istemciye gitmez)', async () => {
   const catalog = loadCatalog();
   const res = await handleDecide(post({ query: 'tekmelik takmak zorunlu mu' }), { catalog, llm: null });
   assert.equal(res.status, 200);
@@ -22,7 +21,7 @@ test('B9: POST /api/decide sözleşmeye uygun JSON döner (anahtar istemciye git
   assert.ok(!JSON.stringify(body).toLowerCase().includes('api_key'));
 });
 
-test('B9: bozuk JSON, boş gövde ya da yanlış tip çökertmez: yedek klip döner', { todo: RED }, async () => {
+test('B9: bozuk JSON, boş gövde ya da yanlış tip çökertmez: yedek klip döner', async () => {
   const catalog = loadCatalog();
   for (const req of [post('{bozuk', true), post('', true), post({ query: 42 }), post({ soru: 'yanlış alan' })]) {
     const res = await handleDecide(req, { catalog, llm: null });
@@ -32,7 +31,7 @@ test('B9: bozuk JSON, boş gövde ya da yanlış tip çökertmez: yedek klip dö
   }
 });
 
-test('B9: GET sağlık bilgisi verir, diğer metotlar 405 döner', { todo: RED }, async () => {
+test('B9: GET sağlık bilgisi verir, diğer metotlar 405 döner', async () => {
   const catalog = loadCatalog();
   const health = await handleDecide(new Request(URL_), { catalog, llm: null });
   assert.equal(health.status, 200);
@@ -44,7 +43,7 @@ test('B9: GET sağlık bilgisi verir, diğer metotlar 405 döner', { todo: RED }
   assert.equal(put.status, 405);
 });
 
-test('B9: mode=keyword isteği LLM\'i atlar (arayüzdeki yönlendirici seçimi)', { todo: RED }, async () => {
+test('B9: mode=keyword isteği LLM\'i atlar (arayüzdeki yönlendirici seçimi)', async () => {
   const catalog = loadCatalog();
   let called = 0;
   const llm = async () => { called++; return { clip_id: 'TEKMELIK', confidence: 1, reason: 'x' }; };
