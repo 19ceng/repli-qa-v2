@@ -355,5 +355,45 @@
     "query": "kaynak sistem kolon tipini int'ten string'e çevirmiş, yükleme cast hatası veriyor",
     "expected_clip": "DQ_02",
     "expected_category": "data_quality"
+  },
+  {
+    "id": "Q49",
+    "type": "variant",
+    "lang": "tr",
+    "query": "airflow dagim kuyrukta bekliyo hic bir task baslamiyo",
+    "expected_clip": "AF_01",
+    "expected_category": "airflow"
+  },
+  {
+    "id": "Q50",
+    "type": "variant",
+    "lang": "en",
+    "query": "sparks executr got OOM killed exit code 137 agian",
+    "expected_clip": "SPK_01",
+    "expected_category": "spark"
+  },
+  {
+    "id": "Q51",
+    "type": "variant",
+    "lang": "tr",
+    "query": "s3 ten okurken erisim reddedildi diyo",
+    "expected_clip": "CLD_01",
+    "expected_category": "cloud_storage"
+  },
+  {
+    "id": "Q52",
+    "type": "variant",
+    "lang": "en",
+    "query": "bruh my pipeline reran and now every row is there twice lol",
+    "expected_clip": "DQ_01",
+    "expected_category": "data_quality"
+  },
+  {
+    "id": "Q53",
+    "type": "variant",
+    "lang": "tr",
+    "query": "postgresde deadlock yedik iki job birbirini kilitliyo",
+    "expected_clip": "SQL_02",
+    "expected_category": "sql_postgres"
   }
 ]
