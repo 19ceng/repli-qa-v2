@@ -1,0 +1,12 @@
+#!/bin/sh
+# Regresyon kapısı: tüm test takımı yeşil değilse commit atılamaz.
+# Etkinleştirmek için (bir kez): npm run hooks
+cd "$(dirname "$0")/.." || exit 1
+echo "[pre-commit] npm test çalışıyor ($(pwd))"
+npm test --silent
+status=$?
+if [ $status -ne 0 ]; then
+  echo "[pre-commit] TEST TAKIMI KIRMIZI: commit iptal edildi." >&2
+  exit $status
+fi
+echo "[pre-commit] Test takımı yeşil."

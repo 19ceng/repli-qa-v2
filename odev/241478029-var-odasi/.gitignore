@@ -1,0 +1,6 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.vercel/
+tests/eval_results*.json

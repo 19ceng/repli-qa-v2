@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/decide.js": { "includeFiles": "{catalog.json,src/**}", "maxDuration": 10 }
+  }
+}

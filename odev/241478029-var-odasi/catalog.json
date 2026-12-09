@@ -1,0 +1,815 @@
+{
+  "name": "VAR Odası damıtılmış kural kataloğu",
+  "version": 1,
+  "distilled_at": "2026-12-10",
+  "fallback_clip_id": "FALLBACK_DUR",
+  "clips": [
+    {
+      "clip_id": "FALLBACK_DUR",
+      "category": "fallback",
+      "title": "Dur! Hakeme yalnızca kaptan yaklaşabilir (yedek klip)",
+      "source_url": "https://www.youtube.com/watch?v=yynsNcv_Gec",
+      "video_id": "yynsNcv_Gec",
+      "source_title": "2025-2026 Sezonu Merkez Hakem Kurulu Yaz Semineri Oyun Kuralları Değişiklikleri",
+      "channel": "Türkiye Futbol Federasyonu",
+      "start_s": 18,
+      "end_s": 62,
+      "transcript": "Kaleci kaptansa hakemle iletişim kuracak oyuncu maç öncesi belirlenir ve yalnızca o oyuncu hakeme yaklaşabilir. Hakem, itiraz için gelen oyuncuya önce eli ve koluyla dur işareti yapar; kaptanlar takım arkadaşlarının saygılı kalmasını ve hakemin etrafını sarmamasını sağlar.",
+      "tags": [
+        "yedek klip",
+        "dur işareti",
+        "konu dışı"
+      ],
+      "keywords": []
+    },
+    {
+      "clip_id": "IFAB_KURAL_DEGISIMI",
+      "category": "genel",
+      "title": "Futbol kurallarını kim, nasıl değiştirir? (IFAB)",
+      "source_url": "https://www.youtube.com/watch?v=HcdGO-_8yrA",
+      "video_id": "HcdGO-_8yrA",
+      "source_title": "IFAB Oyun Kuralları Röportajı I Sebahattin Şahin",
+      "channel": "Türkiye Futbol Federasyonu",
+      "start_s": 15,
+      "end_s": 60,
+      "transcript": "Oyuncular, izleyenler ve yöneticilerin önerileri bir masada tartışılır; IFAB uygun gördüklerini alt turnuvalarda dener. Faydalı bulunan değişiklikler 1 Temmuz'dan geçerli olmak üzere kurallara girer ve tüm federasyonlardan uygulanması istenir. Amaç oyunu daha akıcı, güvenli, adil ve izlenebilir yapmaktır.",
+      "tags": [
+        "IFAB",
+        "kural değişikliği",
+        "oyun kuralları kitabı",
+        "1 Temmuz"
+      ],
+      "keywords": [
+        "ifab",
+        "kuralları kim",
+        "kural değişikliği",
+        "kuralları kim belirliyor",
+        "kurallar nasıl değişiyor"
+      ]
+    },
+    {
+      "clip_id": "SADECE_KAPTAN",
+      "category": "davranis",
+      "title": "Sadece kaptan uygulaması: hakemle kim konuşabilir?",
+      "source_url": "https://www.youtube.com/watch?v=HcdGO-_8yrA",
+      "video_id": "HcdGO-_8yrA",
+      "source_title": "IFAB Oyun Kuralları Röportajı I Sebahattin Şahin",
+      "channel": "Türkiye Futbol Federasyonu",
+      "start_s": 98,
+      "end_s": 150,
+      "transcript": "Saha içindeki mobbing ve itirazlar hem zaman kaybettiriyor hem de seyirciyi futboldan uzaklaştırıyor. Hakem bir kararını açıklaması gerekirse takım kaptanını çağırıp ona anlatır ve kaptandan takım arkadaşlarının etrafını sarmamasını, mesafe korumasını istemesini bekler. Amaç hakemin otoritesini korumak ve topu daha uzun süre oyunda tutmaktır.",
+      "tags": [
+        "kaptan",
+        "itiraz",
+        "hakemin etrafını sarma",
+        "mobbing",
+        "only captain"
+      ],
+      "keywords": [
+        "sadece kaptan",
+        "yalnızca kaptan",
+        "only captain",
+        "kaptan konuşabilir",
+        "hakemin etrafını",
+        "mobbing"
+      ]
+    },
+    {
+      "clip_id": "ITIRAZ_SARI_KART",
+      "category": "disiplin",
+      "title": "Hakeme itiraz edene kart: oyuncu, kaptan ve teknik ekip",
+      "source_url": "https://www.youtube.com/watch?v=yynsNcv_Gec",
+      "video_id": "yynsNcv_Gec",
+      "source_title": "2025-2026 Sezonu Merkez Hakem Kurulu Yaz Semineri Oyun Kuralları Değişiklikleri",
+      "channel": "Türkiye Futbol Federasyonu",
+      "start_s": 62,
+      "end_s": 121,
+      "transcript": "Önemli kararları ve VAR'dan gelen bilgiyi hakem kaptana, dördüncü hakem teknik direktöre açıklar. Kaptanı yok sayan ya da hakeme itiraz eden oyuncuya, sportmenlik dışı davranan kaptana ve dördüncü hakeme itiraz eden takım görevlisine sarı kart gösterilir. Saldırgan veya hakaret içeren davranış ihraç sebebidir.",
+      "tags": [
+        "itiraz",
+        "sarı kart",
+        "kaptan",
+        "teknik direktör",
+        "hakaret",
+        "ihraç"
+      ],
+      "keywords": [
+        "itiraz eden",
+        "itiraz ederse",
+        "hakeme itiraz",
+        "itiraza kart",
+        "hakaret"
+      ]
+    },
+    {
+      "clip_id": "HAKEM_ATISI",
+      "category": "oyun_baslatma",
+      "title": "Hakem atışı (top bırakma): oyun durunca top kime verilir?",
+      "source_url": "https://www.youtube.com/watch?v=HcdGO-_8yrA",
+      "video_id": "HcdGO-_8yrA",
+      "source_title": "IFAB Oyun Kuralları Röportajı I Sebahattin Şahin",
+      "channel": "Türkiye Futbol Federasyonu",
+      "start_s": 266,
+      "end_s": 316,
+      "transcript": "Oyun durdurulduğunda top ceza alanının içindeyse savunan takımın kalecisi için hakem atışı yapılır. Top açıkça bir takıma gidiyorsa, o takımın oyuncusu için topun bulunduğu yerden hakem atışı yapılır. Topun kime gideceği belli değilse son oynayan takımın bir oyuncusu için yapılır.",
+      "tags": [
+        "hakem atışı",
+        "top bırakma",
+        "sakatlık",
+        "oyunu yeniden başlatma",
+        "kural 8"
+      ],
+      "keywords": [
+        "hakem atışı",
+        "top bırakma",
+        "drop ball",
+        "hakem topu yere"
+      ]
+    },
+    {
+      "clip_id": "YEDEK_OYUNCU_MUDAHALE",
+      "category": "disiplin",
+      "title": "Yedek oyuncu veya teknik görevli auta giden topa dokunursa",
+      "source_url": "https://www.youtube.com/watch?v=HcdGO-_8yrA",
+      "video_id": "HcdGO-_8yrA",
+      "source_title": "IFAB Oyun Kuralları Röportajı I Sebahattin Şahin",
+      "channel": "Türkiye Futbol Federasyonu",
+      "start_s": 325,
+      "end_s": 376,
+      "transcript": "Teknik görevli, yedek ya da değiştirilmiş oyuncu haksız bir niyetle oyuna müdahale ederse eskisi gibi direkt serbest vuruş ve disiplin cezası uygulanır. Ancak top açıkça oyun alanını terk etmek üzereyken, kötü niyet olmadan, sadece oyun çabuk başlasın diye yapılan dokunuşta disiplin cezası verilmez; oyun endirekt serbest vuruşla başlar.",
+      "tags": [
+        "yedek oyuncu",
+        "teknik görevli",
+        "kenar",
+        "oyuna müdahale",
+        "endirekt serbest vuruş"
+      ],
+      "keywords": [
+        "yedek oyuncu",
+        "teknik görevli",
+        "kenardaki",
+        "yedek kulübesi"
+      ]
+    },
+    {
+      "clip_id": "OFSAYT_KALECI_ELLE_ATIS",
+      "category": "ofsayt",
+      "title": "Kaleci topu elle attığında ofsayt hangi anda değerlendirilir?",
+      "source_url": "https://www.youtube.com/watch?v=HcdGO-_8yrA",
+      "video_id": "HcdGO-_8yrA",
+      "source_title": "IFAB Oyun Kuralları Röportajı I Sebahattin Şahin",
+      "channel": "Türkiye Futbol Federasyonu",
+      "start_s": 376,
+      "end_s": 406,
+      "transcript": "Ofsaytta normalde topun ayaktan çıktığı ilk temas anı esas alınır. Kaleci topu eliyle oyuna sokuyorsa top elde bir süre taşındığı için, topun kalecinin elinden (parmaklarından) ayrıldığı son temas anı esas alınır.",
+      "tags": [
+        "ofsayt",
+        "kaleci",
+        "elle atış",
+        "son temas noktası"
+      ],
+      "keywords": [
+        "elle attı",
+        "eliyle attı",
+        "elle atış",
+        "elinden çıktığı",
+        "son temas noktası"
+      ]
+    },
+    {
+      "clip_id": "KALECI_8_SANIYE",
+      "category": "kaleci",
+      "title": "Kaleci 8 saniye kuralı: sayım ne zaman başlar?",
+      "source_url": "https://www.youtube.com/watch?v=HcdGO-_8yrA",
+      "video_id": "HcdGO-_8yrA",
+      "source_title": "IFAB Oyun Kuralları Röportajı I Sebahattin Şahin",
+      "channel": "Türkiye Futbol Federasyonu",
+      "start_s": 465,
+      "end_s": 520,
+      "transcript": "Süre, kaleci topu kontrol ettiği anda başlar: iki elle tutmak, yerde tek elle blok etmek, topu sektirmek ya da havaya atmak kontrol sayılır. Etrafında baskı yapan rakip yoksa hakem 8 saniye sayar; son 5 saniyeyi kalecinin göreceği şekilde elini kaldırarak sayar. Kaleci son salisede topu bıraksa bile ihlal yoktur.",
+      "tags": [
+        "kaleci",
+        "8 saniye",
+        "zaman geçirme",
+        "topu tutma",
+        "kural 12"
+      ],
+      "keywords": [
+        "8 saniye",
+        "sekiz saniye",
+        "8 sn",
+        "topu bırakmıyor",
+        "zaman geçiriyor",
+        "kaleci zaman"
+      ]
+    },
+    {
+      "clip_id": "KALECI_8_SANIYE_CEZA",
+      "category": "kaleci",
+      "title": "8 saniye ihlalinin cezası: korner ve kart merdiveni",
+      "source_url": "https://www.youtube.com/watch?v=HcdGO-_8yrA",
+      "video_id": "HcdGO-_8yrA",
+      "source_title": "IFAB Oyun Kuralları Röportajı I Sebahattin Şahin",
+      "channel": "Türkiye Futbol Federasyonu",
+      "start_s": 571,
+      "end_s": 616,
+      "transcript": "Eskiden zaman geçiren kaleci önce uyarılır, sonra ihtar alırdı. Yeni uygulamada ilk ihlalde köşe vuruşu, ikincide köşe vuruşu ve uyarı, üçüncüde köşe vuruşu ve sarı kart verilir; ısrar ederse ihraç gündeme gelir. Köşe vuruşu, kalecinin ihlal anındaki konumuna en yakın köşeden kullanılır.",
+      "tags": [
+        "kaleci",
+        "8 saniye ihlali",
+        "köşe vuruşu",
+        "korner",
+        "sarı kart",
+        "tekrarlanan ihlal"
+      ],
+      "keywords": [
+        "8 saniye ihlali",
+        "8 saniye cezası",
+        "üçüncü kez",
+        "ikinci kez",
+        "tekrarlarsa",
+        "korner verilir"
+      ]
+    },
+    {
+      "clip_id": "PENALTI_CIFT_VURUS",
+      "category": "penalti",
+      "title": "Penaltıda top kazara iki ayağa değerse (çift vuruş)",
+      "source_url": "https://www.youtube.com/watch?v=HcdGO-_8yrA",
+      "video_id": "HcdGO-_8yrA",
+      "source_title": "IFAB Oyun Kuralları Röportajı I Sebahattin Şahin",
+      "channel": "Türkiye Futbol Federasyonu",
+      "start_s": 647,
+      "end_s": 700,
+      "transcript": "Penaltıyı kullanan oyuncunun ayağı kayıp top kazara diğer ayağına da değerse bu bir çift vuruştur. Gol olursa kaleci yanılmış olabileceği için vuruş tekrarlanır; gol olmazsa endirekt serbest vuruş verilir, ancak hakem uygunsa avantaj uygulayabilir. Böylece hem kaleci hem atıcı korunur.",
+      "tags": [
+        "penaltı",
+        "çift vuruş",
+        "double kick",
+        "ayak kayması",
+        "tekrar"
+      ],
+      "keywords": [
+        "çift vuruş",
+        "iki ayağına",
+        "iki ayağı",
+        "double kick",
+        "ayağı kaydı",
+        "iki kez dokundu"
+      ]
+    },
+    {
+      "clip_id": "BEYIN_SARSINTISI",
+      "category": "oyuncu_saglik",
+      "title": "Beyin sarsıntısı değişikliği: kararı kim verir?",
+      "source_url": "https://www.youtube.com/watch?v=sw-rYD_mpGk",
+      "video_id": "sw-rYD_mpGk",
+      "source_title": "2024-2025 Sezonu Merkez Hakem Kurulu Yaz Semineri | Oyun Kuralları Değişiklikleri",
+      "channel": "Türkiye Futbol Federasyonu",
+      "start_s": 225,
+      "end_s": 276,
+      "transcript": "Oyuncu sağlığını korumak için ek kalıcı beyin sarsıntısı değişikliği kurallara eklendi. Oyuncunun sarsıntı geçirip geçirmediğine, hatta sarsıntı şüphesine hakem değil kulübün sağlık ekibi karar verir. Protokolün ayrıntıları kural kitabının notlar ve düzenlemeler bölümündedir.",
+      "tags": [
+        "beyin sarsıntısı",
+        "kafa çarpışması",
+        "sağlık ekibi",
+        "ek oyuncu değişikliği"
+      ],
+      "keywords": [
+        "beyin sarsıntısı",
+        "sarsıntı",
+        "kafa çarpışması",
+        "kafası çarpıştı",
+        "kafa travması"
+      ]
+    },
+    {
+      "clip_id": "TEKMELIK",
+      "category": "ekipman",
+      "title": "Tekmelik kuralı: boyut ve uygunluk kimin sorumluluğu?",
+      "source_url": "https://www.youtube.com/watch?v=sw-rYD_mpGk",
+      "video_id": "sw-rYD_mpGk",
+      "source_title": "2024-2025 Sezonu Merkez Hakem Kurulu Yaz Semineri | Oyun Kuralları Değişiklikleri",
+      "channel": "Türkiye Futbol Federasyonu",
+      "start_s": 351,
+      "end_s": 392,
+      "transcript": "Tekmeliğin boyutu ve uygunluğu hakemin değil oyuncunun sorumluluğundadır. Tekmelik uygun bir malzemeden yapılmalı, yeterli koruma sağlayacak boyutta olmalı ve çoraplarla tamamen örtülmelidir.",
+      "tags": [
+        "tekmelik",
+        "ekipman",
+        "çorap",
+        "kural 4"
+      ],
+      "keywords": [
+        "tekmelik"
+      ]
+    },
+    {
+      "clip_id": "PENALTI_TOP_YERI",
+      "category": "penalti",
+      "title": "Penaltıda top noktaya nasıl konmalı?",
+      "source_url": "https://www.youtube.com/watch?v=sw-rYD_mpGk",
+      "video_id": "sw-rYD_mpGk",
+      "source_title": "2024-2025 Sezonu Merkez Hakem Kurulu Yaz Semineri | Oyun Kuralları Değişiklikleri",
+      "channel": "Türkiye Futbol Federasyonu",
+      "start_s": 675,
+      "end_s": 727,
+      "transcript": "Bozuk zeminlerde topun noktaya konması tartışma yaratabildiği için kurala açıklama eklendi: topun bir kısmı penaltı noktasının merkezine temas etmeli ya da noktanın üzerinden taşmalıdır. Bu, köşe vuruşunda topun köşe alanında olması kuralıyla aynı mantıktadır.",
+      "tags": [
+        "penaltı noktası",
+        "topun yeri",
+        "bozuk zemin",
+        "kural 14"
+      ],
+      "keywords": [
+        "penaltı noktası",
+        "top noktaya",
+        "topun yeri",
+        "noktanın üstünde",
+        "noktaya konması"
+      ]
+    },
+    {
+      "clip_id": "PENALTI_ERKEN_GIRME",
+      "category": "penalti",
+      "title": "Penaltıda ceza sahasına erken girme: etkiye bakılır",
+      "source_url": "https://www.youtube.com/watch?v=sw-rYD_mpGk",
+      "video_id": "sw-rYD_mpGk",
+      "source_title": "2024-2025 Sezonu Merkez Hakem Kurulu Yaz Semineri | Oyun Kuralları Değişiklikleri",
+      "channel": "Türkiye Futbol Federasyonu",
+      "start_s": 1290,
+      "end_s": 1345,
+      "transcript": "Örnek pozisyonda kaleci doğru yerde, atıcı vuruşu doğru kullanıyor ve gol oluyor; ceza sahasına erken giren altı oyuncunun bu sonuca hiçbir etkisi yok. Hakem artık ihlalin vuruşa etkisine bakar: etki varsa cezalandırır, yoksa vuruş geçerlidir.",
+      "tags": [
+        "penaltı",
+        "ceza sahası ihlali",
+        "erken girme",
+        "etki",
+        "tekrar"
+      ],
+      "keywords": [
+        "erken girdi",
+        "erken giren",
+        "erken girme",
+        "ceza sahası ihlali"
+      ]
+    },
+    {
+      "clip_id": "VAR_ACIK_NET_HATA",
+      "category": "var",
+      "title": "VAR ne zaman müdahale eder? Açık ve net hata kriteri",
+      "source_url": "https://www.youtube.com/watch?v=G7hD3hkcEG4",
+      "video_id": "G7hD3hkcEG4",
+      "source_title": "1 Mart 2024 Tarihli MHK Eğitim Toplantısı",
+      "channel": "Türkiye Futbol Federasyonu",
+      "start_s": 1338,
+      "end_s": 1380,
+      "transcript": "VAR, hakemi yalnızca açık ve net bir hata gördüğü pozisyon için monitöre çağırır. Hakem monitörde pozisyonun açık ve net olmadığını görürse kendi kararını korur. Önemli olan, açık ve net tanımının hem VAR hem saha hakemi için belirgin olmasıdır.",
+      "tags": [
+        "VAR",
+        "monitör",
+        "açık ve net hata",
+        "pozisyon inceleme"
+      ],
+      "keywords": [
+        "açık ve net",
+        "net hata",
+        "monitöre",
+        "var çağırdı",
+        "var odası",
+        "ekrana çağır"
+      ]
+    },
+    {
+      "clip_id": "TEMAS_FAUL_DEGIL",
+      "category": "faul",
+      "title": "Her temas faul müdür? Temasa ve sonucuna bakılır",
+      "source_url": "https://www.youtube.com/watch?v=G7hD3hkcEG4",
+      "video_id": "G7hD3hkcEG4",
+      "source_title": "1 Mart 2024 Tarihli MHK Eğitim Toplantısı",
+      "channel": "Türkiye Futbol Federasyonu",
+      "start_s": 1560,
+      "end_s": 1601,
+      "transcript": "MHK toplantısında bir penaltı pozisyonu üzerinden anlatılıyor: sadece temas başlı başına faul değildir; temasa ve sonucuna bakılır. Çok hafif bir temastan sonra oyuncunun bu kadar yoğun biçimde yere düşmesi olağan akışla uyumlu değildir; bu pozisyonda VAR'ın hakemi çağırması yanlıştı.",
+      "tags": [
+        "temas",
+        "faul",
+        "hafif temas",
+        "penaltı",
+        "VAR müdahalesi"
+      ],
+      "keywords": [
+        "her temas",
+        "basit temas",
+        "hafif temas",
+        "omuz omuza",
+        "temas oldu diye",
+        "sadece temas"
+      ]
+    },
+    {
+      "clip_id": "SIMULASYON_ABARTMA",
+      "category": "faul",
+      "title": "Penaltı kararında hücumcunun tepkisine değil savunmacının eylemine bak",
+      "source_url": "https://www.youtube.com/watch?v=G7hD3hkcEG4",
+      "video_id": "G7hD3hkcEG4",
+      "source_title": "1 Mart 2024 Tarihli MHK Eğitim Toplantısı",
+      "channel": "Türkiye Futbol Federasyonu",
+      "start_s": 2040,
+      "end_s": 2080,
+      "transcript": "Hücum oyuncusunun işi zaten teması abartıp penaltı kazanmaktır. Hakemler oyuncunun tepkisine değil savunma oyuncusunun ne yaptığına odaklanmalıdır; burada hafif bir temas büyütülerek penaltı beklentisi yaratılıyor.",
+      "tags": [
+        "simülasyon",
+        "kendini atma",
+        "abartma",
+        "penaltı beklentisi",
+        "savunma oyuncusu"
+      ],
+      "keywords": [
+        "kendini attı",
+        "kendini yere attı",
+        "simülasyon",
+        "abarttı",
+        "yere yığıldı",
+        "rol yaptı",
+        "tiyatro"
+      ]
+    },
+    {
+      "clip_id": "VAR_ELLE_OYNAMA_KANIT",
+      "category": "elle_oynama",
+      "title": "Topun ele değdiği görüntüyle kanıtlanamıyorsa VAR ne yapar?",
+      "source_url": "https://www.youtube.com/watch?v=G7hD3hkcEG4",
+      "video_id": "G7hD3hkcEG4",
+      "source_title": "1 Mart 2024 Tarihli MHK Eğitim Toplantısı",
+      "channel": "Türkiye Futbol Federasyonu",
+      "start_s": 2701,
+      "end_s": 2750,
+      "transcript": "Pozisyonda top kolun yanından geçiyor ve kol arkaya doğru gidiyor; topun kola değip değmediğini gösteren net bir görüntü yok. Topun ele değdiğini kanıtlayan bir görüntü yoksa VAR hakemin sahadaki kararını değiştirmeye çalışmaz; çünkü elde kanıt yoktur.",
+      "tags": [
+        "elle oynama",
+        "hand",
+        "VAR",
+        "kanıt",
+        "görüntü",
+        "penaltı"
+      ],
+      "keywords": [
+        "elle oynama",
+        "eline çarptı",
+        "koluna çarptı",
+        "koluna değdi",
+        "eline değdi"
+      ]
+    },
+    {
+      "clip_id": "KART_TARIHI",
+      "category": "tarih",
+      "title": "Sarı ve kırmızı kart futbola ne zaman girdi?",
+      "source_url": "https://www.youtube.com/watch?v=xOM-h15czJk",
+      "video_id": "xOM-h15czJk",
+      "source_title": "Futbolun Değişimi | Bölüm 1: Kurallar - Oyun Gole Muhtaç",
+      "channel": "Hastalık Bu Futbol",
+      "start_s": 346,
+      "end_s": 391,
+      "transcript": "1970'e kadar hakemler oyuncuları sözlü olarak uyarıp ihraç ediyordu. Uluslararası maçlar artınca dil engeli ortaya çıktı ve sarı-kırmızı kartlar ilk kez 1970 Dünya Kupası'nda kullanıldı. O turnuvada 45 sarı kart çıktı, kimse kırmızı görmedi; sonraki kupalarda kart sayısı hızla arttı.",
+      "tags": [
+        "sarı kart",
+        "kırmızı kart",
+        "tarih",
+        "1970 Dünya Kupası"
+      ],
+      "keywords": [
+        "kart ne zaman",
+        "kartlar ne zaman",
+        "kart icat",
+        "kart tarihi",
+        "kartlar ilk",
+        "sözlü uyarı"
+      ]
+    },
+    {
+      "clip_id": "OFSAYT_TARIHI",
+      "category": "tarih",
+      "title": "Ofsayt kuralı tarihte nasıl değişti? (1866'dan 1990'a)",
+      "source_url": "https://www.youtube.com/watch?v=xOM-h15czJk",
+      "video_id": "xOM-h15czJk",
+      "source_title": "Futbolun Değişimi | Bölüm 1: Kurallar - Oyun Gole Muhtaç",
+      "channel": "Hastalık Bu Futbol",
+      "start_s": 406,
+      "end_s": 450,
+      "transcript": "160 yılda en çok değişen kural ofsayttır. İlk kurallarda topun önündeki herkes ofsayttı; 1866'da kaleci dahil üç savunmacı şartı geldi, 1925'te bu sayı ikiye indi. 1990'da hücumcunun sondan ikinci rakiple aynı hizada olmasına izin verildi ve bu değişiklik takımların yerleşimini kökten etkiledi.",
+      "tags": [
+        "ofsayt",
+        "tarih",
+        "aynı hiza",
+        "kural değişikliği"
+      ],
+      "keywords": [
+        "ofsayt tarihi",
+        "ofsayt kuralı nasıl değişti",
+        "üç savunmacı",
+        "iki savunmacı"
+      ]
+    },
+    {
+      "clip_id": "BARIZ_GOL_SANSI_KIRMIZI",
+      "category": "disiplin",
+      "title": "Bariz gol şansını faulle engelleyen oyuncu neden ihraç edilir?",
+      "source_url": "https://www.youtube.com/watch?v=xOM-h15czJk",
+      "video_id": "xOM-h15czJk",
+      "source_title": "Futbolun Değişimi | Bölüm 1: Kurallar - Oyun Gole Muhtaç",
+      "channel": "Hastalık Bu Futbol",
+      "start_s": 446,
+      "end_s": 466,
+      "transcript": "1990'larda bariz gol şansı ve ciddi faullü oyun kavramları kurallara girdi. Kasten sert faul yapan ya da bariz gol şansına sahip rakibini faulle durduran oyuncunun oyundan ihraç edilmesine karar verildi.",
+      "tags": [
+        "bariz gol şansı",
+        "kırmızı kart",
+        "son adam",
+        "ciddi faullü oyun",
+        "ihraç"
+      ],
+      "keywords": [
+        "bariz gol",
+        "gol şansı",
+        "son adam",
+        "tek başına giderken",
+        "net gol fırsatı"
+      ]
+    },
+    {
+      "clip_id": "GERI_PAS_KURALI",
+      "category": "kaleci",
+      "title": "Geri pas kuralı: kaleci takım arkadaşının pasını elle alabilir mi?",
+      "source_url": "https://www.youtube.com/watch?v=xOM-h15czJk",
+      "video_id": "xOM-h15czJk",
+      "source_title": "Futbolun Değişimi | Bölüm 1: Kurallar - Oyun Gole Muhtaç",
+      "channel": "Hastalık Bu Futbol",
+      "start_s": 499,
+      "end_s": 551,
+      "transcript": "1992'ye kadar kaleciler takım arkadaşlarından gelen pasları elle tutabiliyordu ve bu zaman geçirmenin en kolay yoluydu. 1992'de gelen kuralla kaleci, takım arkadaşının bilinçli olarak ayakla verdiği geri pası elle kontrol ederse rakibe endirekt serbest vuruş verilir. Bu değişiklikten sonra kalecilerden ayakla oynama becerisi de beklenmeye başlandı.",
+      "tags": [
+        "geri pas",
+        "kaleci",
+        "endirekt serbest vuruş",
+        "1992"
+      ],
+      "keywords": [
+        "geri pas",
+        "takım arkadaşının pası"
+      ]
+    },
+    {
+      "clip_id": "PENALTI_KALECI_CIZGI",
+      "category": "penalti",
+      "title": "Penaltıda kaleci çizgiden erken çıkarsa ne olur?",
+      "source_url": "https://www.youtube.com/watch?v=xOM-h15czJk",
+      "video_id": "xOM-h15czJk",
+      "source_title": "Futbolun Değişimi | Bölüm 1: Kurallar - Oyun Gole Muhtaç",
+      "channel": "Hastalık Bu Futbol",
+      "start_s": 563,
+      "end_s": 591,
+      "transcript": "Kalecinin penaltı sırasında gol çizgisi üzerinde durma zorunluluğu uzun yıllar pratikte uygulanmadı. VAR bu ihlalleri görmeyi kolaylaştırınca 2020'den itibaren çizgiyi terk eden kalecilere sarı kart gösterilmeye ve bu yüzden kaçan penaltıların tekrar ettirilmesine başlandı.",
+      "tags": [
+        "penaltı",
+        "kaleci",
+        "gol çizgisi",
+        "erken çıkma",
+        "tekrar"
+      ],
+      "keywords": [
+        "kaleci çizgiden",
+        "çizgiden çıktı",
+        "çizgiden önce",
+        "çizgiyi terk",
+        "kaleci öne çıktı",
+        "çizgi ihlali"
+      ]
+    },
+    {
+      "clip_id": "ARKADAN_MUDAHALE",
+      "category": "disiplin",
+      "title": "Arkadan sert müdahale neden ihraç sebebi oldu?",
+      "source_url": "https://www.youtube.com/watch?v=xOM-h15czJk",
+      "video_id": "xOM-h15czJk",
+      "source_title": "Futbolun Değişimi | Bölüm 1: Kurallar - Oyun Gole Muhtaç",
+      "channel": "Hastalık Bu Futbol",
+      "start_s": 591,
+      "end_s": 611,
+      "transcript": "1998'de oyunun çirkinleşmesini önlemek için arkadan yapılan şiddetli müdahaleler ihraç sebebi olarak tanımlandı. Bu kararda, arkadan yapılan bir müdahale sonrası kariyeri 28 yaşında biten Marco van Basten örneğinin etkili olduğu düşünülüyor.",
+      "tags": [
+        "arkadan müdahale",
+        "kayarak müdahale",
+        "kırmızı kart",
+        "sert faul"
+      ],
+      "keywords": [
+        "arkadan kayarak",
+        "arkadan müdahale",
+        "arkadan sert",
+        "arkadan yapılan",
+        "van basten"
+      ]
+    },
+    {
+      "clip_id": "TEKNOLOJI_VAR_TARIHI",
+      "category": "var",
+      "title": "Gol çizgisi teknolojisi, VAR ve yarı otomatik ofsayt ne zaman geldi?",
+      "source_url": "https://www.youtube.com/watch?v=xOM-h15czJk",
+      "video_id": "xOM-h15czJk",
+      "source_title": "Futbolun Değişimi | Bölüm 1: Kurallar - Oyun Gole Muhtaç",
+      "channel": "Hastalık Bu Futbol",
+      "start_s": 609,
+      "end_s": 633,
+      "transcript": "Son dönem değişiklikleri teknolojiyle daha adil hakem kararlarını hedefliyor: 2013'te gol çizgisi teknolojisi, 2017'de video yardımcı hakem (VAR), 2023'te yarı otomatik ofsayt sistemi devreye girdi. Hepsinin amacı insan kaynaklı hata payını azaltmak.",
+      "tags": [
+        "VAR",
+        "gol çizgisi teknolojisi",
+        "yarı otomatik ofsayt",
+        "teknoloji",
+        "tarih"
+      ],
+      "keywords": [
+        "gol çizgisi teknolojisi",
+        "var ne zaman",
+        "yarı otomatik ofsayt",
+        "var futbola",
+        "var teknolojisi"
+      ]
+    },
+    {
+      "clip_id": "KALE_VURUSU_KURALI",
+      "category": "oyun_baslatma",
+      "title": "Kale vuruşu kuralı: top ceza sahasında takım arkadaşına verilebilir mi?",
+      "source_url": "https://www.youtube.com/watch?v=xOM-h15czJk",
+      "video_id": "xOM-h15czJk",
+      "source_title": "Futbolun Değişimi | Bölüm 1: Kurallar - Oyun Gole Muhtaç",
+      "channel": "Hastalık Bu Futbol",
+      "start_s": 634,
+      "end_s": 666,
+      "transcript": "2019'a kadar kale vuruşunda hiçbir oyuncu ceza sahasına giremiyor, top ceza sahasını terk etmeden kimse oynayamıyordu. Yeni yorumla atışı kullanan takımın oyuncuları ceza sahasında topu alabiliyor; rakip hücumcular da topa ikinci dokunuştan itibaren ceza sahasına girip pres yapabiliyor.",
+      "tags": [
+        "kale vuruşu",
+        "ceza sahası",
+        "geriden oyun kurma",
+        "2019"
+      ],
+      "keywords": [
+        "kale vuruşu",
+        "aut atışı",
+        "degaj"
+      ]
+    },
+    {
+      "clip_id": "FAUL_NEDIR",
+      "category": "faul",
+      "title": "Faul nedir? Serbest vuruş mu, penaltı mı?",
+      "source_url": "https://www.youtube.com/watch?v=cjFweZORIOQ",
+      "video_id": "cjFweZORIOQ",
+      "source_title": "Futbolda Taç - Ofsayt - Serbest Vuruş - Korner - Faul - Penaltı",
+      "channel": "Özel İbrahim Yücel Okulları",
+      "start_s": 4,
+      "end_s": 52,
+      "transcript": "Rakip topu sürerken onun dengesini bozan ya da gidişini fiziksel olarak engelleyen temaslar hakem tarafından faul olarak değerlendirilir. Faul ceza sahası dışında yapılırsa serbest vuruş, ceza sahası içinde yapılırsa penaltı verilir.",
+      "tags": [
+        "faul",
+        "temas",
+        "serbest vuruş",
+        "penaltı",
+        "temel kural"
+      ],
+      "keywords": [
+        "faul nedir",
+        "faul ne demek",
+        "faul sayılır",
+        "ne zaman faul"
+      ]
+    },
+    {
+      "clip_id": "SERBEST_VURUS_BARAJ",
+      "category": "serbest_vurus",
+      "title": "Serbest vuruş ve baraj: baraja kaç oyuncu girebilir?",
+      "source_url": "https://www.youtube.com/watch?v=cjFweZORIOQ",
+      "video_id": "cjFweZORIOQ",
+      "source_title": "Futbolda Taç - Ofsayt - Serbest Vuruş - Korner - Faul - Penaltı",
+      "channel": "Özel İbrahim Yücel Okulları",
+      "start_s": 52,
+      "end_s": 110,
+      "transcript": "Faul sonucunda top rakip takıma geçer ve serbest vuruş (frikik) kullanılır. Vuruş kaleye yakınsa savunan takım istediği kadar oyuncuyu baraja dizebilir; sahada öğrenciler iki ve beş kişilik barajla bunu gösteriyor, vuruş hakemin düdüğüyle kullanılır.",
+      "tags": [
+        "serbest vuruş",
+        "frikik",
+        "baraj",
+        "duvar"
+      ],
+      "keywords": [
+        "baraj",
+        "frikik",
+        "serbest vuruş",
+        "duvar"
+      ]
+    },
+    {
+      "clip_id": "PENALTI_NASIL",
+      "category": "penalti",
+      "title": "Penaltı nasıl kullanılır? Oyuncular ve kaleci nerede durur?",
+      "source_url": "https://www.youtube.com/watch?v=cjFweZORIOQ",
+      "video_id": "cjFweZORIOQ",
+      "source_title": "Futbolda Taç - Ofsayt - Serbest Vuruş - Korner - Faul - Penaltı",
+      "channel": "Özel İbrahim Yücel Okulları",
+      "start_s": 135,
+      "end_s": 193,
+      "transcript": "Ceza sahası içindeki fauller penaltıyla cezalandırılır. Top penaltı noktasına konur; atıcı dışındaki tüm oyuncular penaltı noktasının gerisinde bekler, kaleci yalnızca çizgi üzerinde hareket edebilir. Aksi bir durumda penaltı tekrarlanabilir; vuruş için hakemin düdüğü beklenir.",
+      "tags": [
+        "penaltı",
+        "ceza sahası",
+        "penaltı noktası",
+        "kaleci çizgide",
+        "temel kural"
+      ],
+      "keywords": [
+        "penaltı nasıl",
+        "penaltı kuralları",
+        "penaltı nedir",
+        "penaltıda oyuncular nerede"
+      ]
+    },
+    {
+      "clip_id": "OFSAYT_NEDIR",
+      "category": "ofsayt",
+      "title": "Ofsayt nedir? Sahada uygulamalı anlatım",
+      "source_url": "https://www.youtube.com/watch?v=cjFweZORIOQ",
+      "video_id": "cjFweZORIOQ",
+      "source_title": "Futbolda Taç - Ofsayt - Serbest Vuruş - Korner - Faul - Penaltı",
+      "channel": "Özel İbrahim Yücel Okulları",
+      "start_s": 231,
+      "end_s": 290,
+      "transcript": "Pas atıldığı anda, yani topun ayaktan çıktığı anda hücum oyuncusu son savunmacıyla aynı hizada ya da onun gerisinde olmalıdır. Pas anında son savunmacının önüne sarkmışsa ve arkasında kaleci dışında kimse yoksa ofsayttır. Öğrenciler pozisyonu sahada canlandırarak gösteriyor.",
+      "tags": [
+        "ofsayt",
+        "aynı hiza",
+        "son savunmacı",
+        "pas anı",
+        "temel kural"
+      ],
+      "keywords": [
+        "ofsayt nedir",
+        "ofsayt ne demek",
+        "ofsayt ne zaman olur",
+        "ofsayt nasıl olur",
+        "ofsayt kuralı nedir"
+      ]
+    },
+    {
+      "clip_id": "TAC_VE_KORNER",
+      "category": "oyun_baslatma",
+      "title": "Taç atışı ve korner: top dışarı çıkınca ne olur?",
+      "source_url": "https://www.youtube.com/watch?v=cjFweZORIOQ",
+      "video_id": "cjFweZORIOQ",
+      "source_title": "Futbolda Taç - Ofsayt - Serbest Vuruş - Korner - Faul - Penaltı",
+      "channel": "Özel İbrahim Yücel Okulları",
+      "start_s": 300,
+      "end_s": 358,
+      "transcript": "Top yan çizgiden çıkarsa son dokunan takımın rakibi topu çizgiden elle atarak (taç) oyuna sokar. Hücum eden takımın şutu kaleci dahil bir savunma oyuncusuna çarpıp kale çizgisinden çıkarsa köşe vuruşu (korner) verilir; top köşeye konur ve ceza sahasına orta açılır.",
+      "tags": [
+        "taç",
+        "korner",
+        "köşe vuruşu",
+        "auta çıkma",
+        "temel kural"
+      ],
+      "keywords": [
+        "taç",
+        "taç atışı",
+        "korner",
+        "köşe vuruşu ne zaman"
+      ]
+    },
+    {
+      "clip_id": "KALECI_ELLE_ALAN",
+      "category": "kaleci",
+      "title": "Kaleci topu nerede elle tutabilir? Ceza sahası sınırı",
+      "source_url": "https://www.youtube.com/watch?v=cjFweZORIOQ",
+      "video_id": "cjFweZORIOQ",
+      "source_title": "Futbolda Taç - Ofsayt - Serbest Vuruş - Korner - Faul - Penaltı",
+      "channel": "Özel İbrahim Yücel Okulları",
+      "start_s": 400,
+      "end_s": 428,
+      "transcript": "Futbol ayakla oynanan bir oyundur. Kaleci yalnızca kendi ceza sahası içinde topa elle müdahale edebilir; ceza sahası dışında elle oynayamaz. Diğer oyuncuların topa elle ya da kolla dokunmaması gerekir.",
+      "tags": [
+        "kaleci",
+        "elle oynama",
+        "ceza sahası dışı",
+        "temel kural"
+      ],
+      "keywords": [
+        "ceza sahası dışında",
+        "ceza sahası dışına",
+        "kaleci eliyle tutabilir",
+        "kaleci elle tutabilir",
+        "kaleci nerede elle"
+      ]
+    }
+  ]
+}
