@@ -71,6 +71,9 @@ The key must stay on the server, so the site runs on Vercel (GitHub Pages cannot
    supports the strict JSON schema. Free models are rate-limited (about 50 requests/day without credit),
    can be slow, and can be withdrawn; if it stops working set `OPENROUTER_MODEL=meta/muse-ember-1.1:free`.
    If OpenRouter answers with a data-policy error, allow free model endpoints in its Settings → Privacy.
+   The free models are reasoning models: the request asks for low reasoning effort, allows 1024 output
+   tokens and waits up to 8 s (`ROUTER_TIMEOUT_MS`). With the first setting (120 tokens) the model spent
+   every token thinking and returned no answer, so every Stage 2 query fell back.
 4. Deploy, open the URL, try the "Paraphrase → LLM" chip: the badge should say `layer: llm`.
 
 Without the key the site still works; Stage 2 answers become `layer: fallback`.

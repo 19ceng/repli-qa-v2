@@ -18,7 +18,7 @@ OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 # Free on OpenRouter (no credit needed, rate-limited) and lists structured_outputs support,
 # which the strict json_schema below requires. Override with OPENROUTER_MODEL.
 DEFAULT_MODEL = "nvidia/nemotron-3.5-super-vl:free"
-DEFAULT_TIMEOUT_MS = 4000
+DEFAULT_TIMEOUT_MS = 8000  # free models reason before answering; 120 thinking tokens took ~3 s live
 MAX_TIMEOUT_MS = 8000
 _PLACEHOLDER_KEYS = {"", "your_openrouter_api_key_here"}
 
@@ -73,7 +73,10 @@ def build_payload(query: str, clips: list[dict], model: str) -> dict:
     return {
         "model": model,
         "temperature": 0,
-        "max_tokens": 120,
+        # room for the model's (hidden) reasoning plus the short JSON answer; with 120 the free
+        # reasoning model used every token thinking and returned content=null
+        "max_tokens": 1024,
+        "reasoning": {"effort": "low", "exclude": True},
         "messages": [
             {"role": "system", "content": SYSTEM_PROMPT + "\nCatalog:\n" + "\n".join(lines)},
             {"role": "user", "content": f"<query>{query}</query>"},

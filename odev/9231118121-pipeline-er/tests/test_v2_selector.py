@@ -171,7 +171,6 @@ def test_reasoning_cut_off_reply_falls_back_and_keeps_usage():
     assert used["prompt_tokens"] == 971 and used["completion_tokens"] == 120
 
 
-@pytest.mark.xfail(strict=True, reason="TDD: payload still lets a reasoning model use up the token limit")
 def test_payload_asks_for_low_reasoning_and_leaves_room_for_the_answer():
     from src.clips import load_catalog
     from src.selector import build_payload
@@ -181,7 +180,6 @@ def test_payload_asks_for_low_reasoning_and_leaves_room_for_the_answer():
     assert payload["max_tokens"] >= 1024
 
 
-@pytest.mark.xfail(strict=True, reason="TDD: default timeout still 4 s, too short for a reasoning model")
 def test_default_timeout_is_8_seconds():
     from src.selector import timeout_seconds
 
