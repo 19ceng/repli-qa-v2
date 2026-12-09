@@ -145,7 +145,7 @@ test('B5: LLM hata, zaman aşımı ya da yapılandırma eksikliğinde sistem ç�
   assert.equal(r4.layer, 'fallback');
 });
 
-test('B6: LLM istemi yalnızca soruyu ve clip_id + title + tags listesini içerir; çıktı enum şemasıyla kısıtlı', { todo: 'RED: istem ve şema kurulmuyor' }, async () => {
+test('B6: LLM istemi yalnızca soruyu ve clip_id + title + tags listesini içerir; çıktı enum şemasıyla kısıtlı', async () => {
   const llm = spyLlm({ clip_id: 'TEKMELIK', confidence: 0.7, reason: 'ok' });
   await decide(AMBIGUOUS, { catalog, llm });
   assert.equal(llm.calls.length, 1);

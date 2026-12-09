@@ -1,6 +1,7 @@
 // JEV System One karar motoru: deterministik ön katman + hafif LLM seçici + güvenli fallback.
 // Motor hiçbir zaman içerik üretmez; yalnızca catalog.json içinden bir clip_id seçer.
 import { prefilter } from './prefilter.js';
+import { buildLlmRequest } from './prompt.js';
 
 const ZERO_USAGE = Object.freeze({ provider: null, model: null, input_tokens: 0, output_tokens: 0, cost_usd: 0 });
 
@@ -81,7 +82,7 @@ export async function decide(query, { catalog, llm = null, timeoutMs = DEFAULT_T
   if (typeof llm !== 'function') return fallback(catalog, t0, 'LLM yapılandırılmamış: güvenli yedek klip.');
   let raw;
   try {
-    raw = await callWithTimeout(llm, { query: query.trim() }, timeoutMs);
+    raw = await callWithTimeout(llm, buildLlmRequest(query.trim(), catalog), timeoutMs);
   } catch (err) {
     const why = err instanceof LlmTimeout ? `LLM zaman aşımı (${timeoutMs} ms)` : 'LLM hatası';
     return fallback(catalog, t0, `${why}: güvenli yedek klip.`);
