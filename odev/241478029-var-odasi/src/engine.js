@@ -37,7 +37,15 @@ function parseSelection(raw, catalog) {
   if (!out || typeof out !== 'object') return null;
   if (typeof out.clip_id !== 'string' || !getClip(catalog, out.clip_id)) return null;
   const confidence = Number.isFinite(out.confidence) ? Math.min(1, Math.max(0, out.confidence)) : 0.5;
-  return { clipId: out.clip_id, confidence, reason: String(out.reason ?? 'LLM seçimi') };
+  // Yalnızca üç alan okunur; LLM'in eklediği "answer", "clip" vb. alanlar burada düşer.
+  return { clipId: out.clip_id, confidence, reason: sanitizeReason(out.reason) };
+}
+
+// reason, seçimin kısa gerekçesidir; cevap metnine dönüşmesin diye kırpılır ve temizlenir.
+const REASON_MAX = 160;
+function sanitizeReason(value) {
+  const text = String(value ?? '').replace(/[<>`]/g, '').replace(/\s+/g, ' ').trim() || 'LLM seçimi';
+  return text.length <= REASON_MAX ? text : `${text.slice(0, REASON_MAX - 1).trimEnd()}…`;
 }
 
 export async function decide(query, { catalog, llm } = {}) {

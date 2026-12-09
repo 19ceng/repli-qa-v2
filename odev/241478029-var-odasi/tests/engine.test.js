@@ -68,7 +68,7 @@ function assertOnlyCatalogContent(r, label) {
   assert.ok(r.reason.length <= 160, `${label}: reason 160 karakteri aşıyor`);
 }
 
-test('B3: üretim yasağı: cevapta katalog dışı içerik alanı yok, oynatılan her şey catalog.json kaydı', { todo: 'RED: LLM ek alanları ve uzun metin süzülmüyor' }, async () => {
+test('B3: üretim yasağı: cevapta katalog dışı içerik alanı yok, oynatılan her şey catalog.json kaydı', async () => {
   // LLM seçim dışında "cevap" üretmeye kalkışırsa bile bunlar kullanıcıya ulaşmamalı.
   const generated = 'VAR şöyle çalışır: önce hakem sahada karar verir, sonra... '.repeat(10);
   const llm = spyLlm({
