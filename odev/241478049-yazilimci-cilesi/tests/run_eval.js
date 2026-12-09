@@ -1,11 +1,13 @@
-﻿import fs from "node:fs";
+import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { decideClip, loadCatalog } from "../src/decisionEngine.js";
 
-const baseDir = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, "$1")), "..");
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const baseDir = path.resolve(__dirname, "..");
 const catalog = loadCatalog(path.join(baseDir, "catalog.json"));
 const validIds = new Set(catalog.clips.map((c) => c.clip_id));
-const golden = JSON.parse(fs.readFileSync(path.join(baseDir, "tests/golden_eval.json"), "utf-8"));
+const golden = JSON.parse(fs.readFileSync(path.join(baseDir, "tests/golden_eval.json"), "utf-8").replace(/^\uFEFF/, ""));
 
 async function evaluateMode(modeOptions) {
   let correct = 0;

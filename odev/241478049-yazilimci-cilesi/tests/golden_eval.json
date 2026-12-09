@@ -1,4 +1,4 @@
-﻿[
+[
   { "id": 1, "category": "normal", "query": "LinkedIn'e sadece CV yükledim ama kimse dönmüyor, neden?", "expected_clip_id": "LINKEDIN_SADECE_CV_DEGIL" },
   { "id": 2, "category": "normal", "query": "Yazılım öğrencisiyim, LinkedIn'de projelerimi paylaşmalı mıyım?", "expected_clip_id": "LINKEDIN_AKTIF_GORUNMEK" },
   { "id": 3, "category": "normal", "query": "İşe alımcılar LinkedIn profilinde not ortalamasına mı bakıyor?", "expected_clip_id": "LINKEDIN_ISVEREN_NEYE_BAKAR" },
