@@ -1,6 +1,7 @@
 """v2 decision engine: Stage 1 (deterministic) -> Stage 2 (LLM clip_id enum) -> safe fallback.
 
-decide(query) returns the SPEC section 5 contract; build_response(query) adds the clip to embed.
+run(query) returns (contract, usage); decide(query) returns only the SPEC section 5 contract;
+build_response(query) adds the catalog clip to embed. usage (tokens, $) is for the eval, not the API.
 """
 
 from __future__ import annotations
@@ -22,12 +23,13 @@ def _fallback(reason: str) -> dict:
     return {"clip_id": FALLBACK_ID, "category": "fallback", "confidence": 0.0, "reason": reason, "layer": "fallback"}
 
 
-def decide(query) -> dict:
+def run(query) -> tuple[dict, dict]:
     t0 = time.perf_counter()
+    usage = selector.no_usage()
     result = stage1.check(query)
     if result is None:
         catalog = list(clips_by_id().values())
-        choice, note = selector.select(query, catalog)
+        choice, note, usage = selector.select(query, catalog)
         if choice is None:
             result = _fallback(f"{note}; showing the safe fallback clip.")
         else:
@@ -45,7 +47,11 @@ def decide(query) -> dict:
     result["confidence"] = float(result["confidence"])
     result["fallback"] = result["clip_id"] == FALLBACK_ID
     result["latency_ms"] = round((time.perf_counter() - t0) * 1000.0, 3)
-    return result
+    return result, usage
+
+
+def decide(query) -> dict:
+    return run(query)[0]
 
 
 def build_response(query) -> dict:

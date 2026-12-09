@@ -103,7 +103,6 @@ def test_empty_input_never_reaches_the_llm_even_with_a_key(query):
 
 # --- LLM prompt contents -----------------------------------------------------------------
 
-@TDD
 def test_llm_prompt_contains_only_question_and_id_title_tags():
     from src.clips import load_catalog
     from src.selector import build_payload
@@ -122,7 +121,6 @@ def test_llm_prompt_contains_only_question_and_id_title_tags():
 
 # --- tokens and cost ---------------------------------------------------------------------
 
-@TDD
 def test_llm_usage_tokens_and_cost_are_captured():
     from src.engine import run
 
@@ -136,7 +134,6 @@ def test_llm_usage_tokens_and_cost_are_captured():
     assert used == {"prompt_tokens": 900, "completion_tokens": 20, "cost_usd": 0.00015}
 
 
-@TDD
 def test_stage1_and_fallback_answers_cost_nothing():
     from src.engine import run
 

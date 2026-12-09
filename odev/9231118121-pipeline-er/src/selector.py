@@ -1,8 +1,9 @@
 """Stage 2: LLM selector (OpenRouter), constrained to the catalog clip_id enum.
 
 The model only chooses an existing clip_id and gives a short reason; it never writes the answer.
-select() returns (choice, note): choice is {"clip_id", "reason"} or None on any failure,
-note says why (for the fallback reason shown in the UI).
+The prompt holds only the question and, per clip, clip_id | title | tags (no transcript, no video ids).
+select() returns (choice, note, usage): choice is {"clip_id", "reason"} or None on any failure,
+note says why (for the fallback reason shown in the UI), usage is tokens + $ cost as reported by OpenRouter.
 """
 
 from __future__ import annotations
@@ -42,12 +43,27 @@ def timeout_seconds() -> float:
     return min(MAX_TIMEOUT_MS, max(500.0, ms)) / 1000.0
 
 
+def no_usage() -> dict:
+    return {"prompt_tokens": 0, "completion_tokens": 0, "cost_usd": 0.0}
+
+
+def _usage(body: dict) -> dict:
+    u = body.get("usage") if isinstance(body, dict) else None
+    if not isinstance(u, dict):
+        return no_usage()
+    try:
+        return {
+            "prompt_tokens": int(u.get("prompt_tokens") or 0),
+            "completion_tokens": int(u.get("completion_tokens") or 0),
+            "cost_usd": float(u.get("cost") or 0.0),
+        }
+    except (TypeError, ValueError):
+        return no_usage()
+
+
 def build_payload(query: str, clips: list[dict], model: str) -> dict:
     ids = [c["clip_id"] for c in clips]
-    lines = []
-    for c in clips:
-        hints = ", ".join((c.get("keywords", {}).get("en") or [])[:6])
-        lines.append(f"- {c['clip_id']} [{c['category']}] {c['title']}" + (f" (e.g. {hints})" if hints else ""))
+    lines = [f"- {c['clip_id']} | {c['title']} | {', '.join(c['tags'])}" for c in clips]
     return {
         "model": model,
         "temperature": 0,
@@ -74,6 +90,8 @@ def build_payload(query: str, clips: list[dict], model: str) -> dict:
         },
         # only route to providers that honour response_format
         "provider": {"require_parameters": True},
+        # OpenRouter adds token counts and the $ cost of this call to the response
+        "usage": {"include": True},
     }
 
 
@@ -81,10 +99,10 @@ def _clean_reason(raw) -> str:
     return re.sub(r"\s+", " ", str(raw)).strip()[:160]
 
 
-def select(query: str, clips: list[dict]) -> tuple[dict | None, str]:
+def select(query: str, clips: list[dict]) -> tuple[dict | None, str, dict]:
     key = api_key()
     if not key:
-        return None, "Stage 2 off (no server-side OPENROUTER_API_KEY)"
+        return None, "Stage 2 off (no server-side OPENROUTER_API_KEY)", no_usage()
     payload = build_payload(query, clips, os.getenv("OPENROUTER_MODEL", "").strip() or DEFAULT_MODEL)
     req = urllib.request.Request(
         OPENROUTER_URL,
@@ -92,15 +110,17 @@ def select(query: str, clips: list[dict]) -> tuple[dict | None, str]:
         headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
         method="POST",
     )
+    usage = no_usage()
     try:
         with urllib.request.urlopen(req, timeout=timeout_seconds()) as resp:
             body = json.loads(resp.read().decode("utf-8"))
+        usage = _usage(body)
         content = body["choices"][0]["message"]["content"]
         parsed = json.loads(content)
     except (TimeoutError, urllib.error.URLError, OSError) as exc:
-        return None, f"Stage 2 error ({type(exc).__name__})"
+        return None, f"Stage 2 error ({type(exc).__name__})", usage
     except (KeyError, IndexError, TypeError, ValueError):
-        return None, "Stage 2 returned malformed output"
+        return None, "Stage 2 returned malformed output", usage
     if not isinstance(parsed, dict) or parsed.get("clip_id") not in {c["clip_id"] for c in clips}:
-        return None, "Stage 2 returned an invalid clip_id"
-    return {"clip_id": parsed["clip_id"], "reason": _clean_reason(parsed.get("reason", ""))}, "ok"
+        return None, "Stage 2 returned an invalid clip_id", usage
+    return {"clip_id": parsed["clip_id"], "reason": _clean_reason(parsed.get("reason", ""))}, "ok", usage
