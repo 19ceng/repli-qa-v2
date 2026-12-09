@@ -143,3 +143,48 @@ def test_default_model_is_free_and_env_can_override_it():
         with patch("urllib.request.urlopen", return_value=_fake_urlopen('{"clip_id":"AF_01","reason":"r"}')) as m:
             _decide(VAGUE)
     assert json.loads(m.call_args.args[0].data.decode())["model"] == "other/model"
+
+
+# --- free reasoning models (live run 2026-12-09: content null, finish_reason "length") ---------
+
+def _reasoning_cut_off_reply():
+    body = {
+        "choices": [{"finish_reason": "length", "message": {"role": "assistant", "content": None,
+                                                            "reasoning": "The query is too vague. So choose"}}],
+        "usage": {"prompt_tokens": 971, "completion_tokens": 120, "cost": 0},
+    }
+    resp = MagicMock()
+    resp.read.return_value = json.dumps(body).encode()
+    ctx = MagicMock()
+    ctx.__enter__.return_value = resp
+    ctx.__exit__.return_value = False
+    return ctx
+
+
+def test_reasoning_cut_off_reply_falls_back_and_keeps_usage():
+    from src.engine import run
+
+    with patch.dict(os.environ, {"OPENROUTER_API_KEY": FAKE_KEY}):
+        with patch("urllib.request.urlopen", return_value=_reasoning_cut_off_reply()):
+            routing, used = run(VAGUE)
+    assert routing["clip_id"] == "FALLBACK_01" and routing["layer"] == "fallback"
+    assert used["prompt_tokens"] == 971 and used["completion_tokens"] == 120
+
+
+@pytest.mark.xfail(strict=True, reason="TDD: payload still lets a reasoning model use up the token limit")
+def test_payload_asks_for_low_reasoning_and_leaves_room_for_the_answer():
+    from src.clips import load_catalog
+    from src.selector import build_payload
+
+    payload = build_payload(VAGUE, load_catalog(), "some/model")
+    assert payload["reasoning"] == {"effort": "low", "exclude": True}
+    assert payload["max_tokens"] >= 1024
+
+
+@pytest.mark.xfail(strict=True, reason="TDD: default timeout still 4 s, too short for a reasoning model")
+def test_default_timeout_is_8_seconds():
+    from src.selector import timeout_seconds
+
+    env = {k: v for k, v in os.environ.items() if k != "ROUTER_TIMEOUT_MS"}
+    with patch.dict(os.environ, env, clear=True):
+        assert timeout_seconds() == pytest.approx(8.0)
