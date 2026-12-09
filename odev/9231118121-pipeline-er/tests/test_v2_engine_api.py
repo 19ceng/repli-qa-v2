@@ -62,9 +62,9 @@ def test_build_response_includes_embed_with_start_end_and_original_link():
     clip = out["clip"]
     assert out["routing"]["clip_id"] == clip["clip_id"] == "SPK_01"
     assert clip["embed_url"].startswith(f"https://www.youtube-nocookie.com/embed/{clip['youtube_id']}?")
-    assert f"start={clip['start']}" in clip["embed_url"]
-    assert f"end={clip['end']}" in clip["embed_url"]
-    assert clip["url"].startswith("https://www.youtube.com/watch?v=")
+    assert f"start={clip['start_s']}" in clip["embed_url"]
+    assert f"end={clip['end_s']}" in clip["embed_url"]
+    assert clip["source_url"].startswith("https://www.youtube.com/watch?v=")
     assert "keywords" not in clip and "patterns" not in clip
 
 

@@ -14,7 +14,10 @@ CATEGORIES = frozenset(
     {"airflow", "spark", "sql_postgres", "cloud_storage", "data_quality", "docker_env", "secrets_safety", "fallback"}
 )
 _YT_ID = re.compile(r"^[A-Za-z0-9_-]{11}$")
-_REQUIRED = ("clip_id", "category", "title", "youtube_id", "start", "end", "url", "channel", "video_title", "segment_basis")
+_REQUIRED = (
+    "clip_id", "category", "title", "youtube_id", "start_s", "end_s", "source_url",
+    "channel", "video_title", "segment_basis", "transcript", "tags",
+)
 
 
 class CatalogError(ValueError):
@@ -30,13 +33,15 @@ def _validate(clip: dict) -> None:
         raise CatalogError(f"{cid}: unknown category {clip['category']!r}")
     if not _YT_ID.match(clip["youtube_id"]):
         raise CatalogError(f"{cid}: bad youtube_id")
-    start, end = clip["start"], clip["end"]
+    start, end = clip["start_s"], clip["end_s"]
     if not (isinstance(start, int) and isinstance(end, int) and start >= 0):
-        raise CatalogError(f"{cid}: start/end must be non-negative integers")
+        raise CatalogError(f"{cid}: start_s/end_s must be non-negative integers")
     if not MIN_SECONDS <= end - start <= MAX_SECONDS:
         raise CatalogError(f"{cid}: segment is {end - start}s, must be {MIN_SECONDS}-{MAX_SECONDS}s")
-    if not clip["url"].startswith(f"https://www.youtube.com/watch?v={clip['youtube_id']}"):
-        raise CatalogError(f"{cid}: url must link to the original YouTube video")
+    if not clip["source_url"].startswith(f"https://www.youtube.com/watch?v={clip['youtube_id']}"):
+        raise CatalogError(f"{cid}: source_url must link to the original YouTube video")
+    if not str(clip["transcript"]).strip() or not isinstance(clip["tags"], list) or not clip["tags"]:
+        raise CatalogError(f"{cid}: transcript and tags are required")
 
 
 def load_catalog(path: Path | None = None) -> list[dict]:
@@ -73,12 +78,13 @@ def clip_ids() -> frozenset[str]:
 def embed_url(clip: dict) -> str:
     return (
         f"https://www.youtube-nocookie.com/embed/{clip['youtube_id']}"
-        f"?start={clip['start']}&end={clip['end']}&autoplay=1&rel=0&playsinline=1"
+        f"?start={clip['start_s']}&end={clip['end_s']}&autoplay=1&rel=0&playsinline=1"
     )
 
 
 def public_view(clip: dict) -> dict:
     """The fields the browser needs to embed a clip (no routing internals)."""
-    view = {k: clip[k] for k in ("clip_id", "category", "title", "youtube_id", "start", "end", "url", "channel", "video_title")}
+    keys = ("clip_id", "category", "title", "youtube_id", "start_s", "end_s", "source_url", "channel", "video_title", "transcript")
+    view = {k: clip[k] for k in keys}
     view["embed_url"] = embed_url(clip)
     return view

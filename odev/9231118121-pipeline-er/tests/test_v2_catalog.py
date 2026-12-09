@@ -52,11 +52,11 @@ def test_clip_ids_unique_and_categories_known():
 def test_every_clip_is_a_10_to_60_second_youtube_segment_with_original_link():
     for c in _clips():
         assert YT_ID.match(c["youtube_id"]), c["clip_id"]
-        assert isinstance(c["start"], int) and isinstance(c["end"], int), c["clip_id"]
-        assert c["start"] >= 0, c["clip_id"]
-        assert 10 <= c["end"] - c["start"] <= 60, c["clip_id"]
-        assert c["url"].startswith("https://www.youtube.com/watch?v=" + c["youtube_id"]), c["clip_id"]
-        assert f"t={c['start']}s" in c["url"], c["clip_id"]
+        assert isinstance(c["start_s"], int) and isinstance(c["end_s"], int), c["clip_id"]
+        assert c["start_s"] >= 0, c["clip_id"]
+        assert 10 <= c["end_s"] - c["start_s"] <= 60, c["clip_id"]
+        assert c["source_url"].startswith("https://www.youtube.com/watch?v=" + c["youtube_id"]), c["clip_id"]
+        assert f"t={c['start_s']}s" in c["source_url"], c["clip_id"]
         assert c["channel"] and c["video_title"] and c["title"], c["clip_id"]
         assert c["segment_basis"], c["clip_id"]
 
@@ -82,7 +82,7 @@ def test_loader_rejects_out_of_range_segment(tmp_path):
 
     good = json.loads(CATALOG_FILE.read_text(encoding="utf-8"))
     bad = json.loads(json.dumps(good))
-    bad["clips"][0]["end"] = bad["clips"][0]["start"] + 61
+    bad["clips"][0]["end_s"] = bad["clips"][0]["start_s"] + 61
     path = tmp_path / "bad.json"
     path.write_text(json.dumps(bad), encoding="utf-8")
     with pytest.raises(CatalogError):

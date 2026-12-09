@@ -42,7 +42,6 @@ def _fake_urlopen(content: str, usage: dict | None = None):
     return ctx
 
 
-@TDD
 def test_catalog_uses_brief_field_names_with_transcript_and_tags():
     from src.clips import load_catalog
 

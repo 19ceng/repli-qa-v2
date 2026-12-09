@@ -140,9 +140,9 @@
     $("latency").textContent = r.latency_ms.toFixed(1) + " ms";
     $("confidence").textContent = r.confidence.toFixed(2);
     $("clip-id").textContent = r.clip_id;
-    $("segment").textContent = fmt(c.start) + "–" + fmt(c.end);
+    $("segment").textContent = fmt(c.start_s) + "–" + fmt(c.end_s);
     $("reason").textContent = r.reason;
-    $("source-link").href = c.url;
+    $("source-link").href = c.source_url;
     $("source-link").textContent = c.video_title;
     $("channel").textContent = "· " + c.channel;
     $("result").hidden = false;

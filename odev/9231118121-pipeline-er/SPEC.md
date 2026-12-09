@@ -35,20 +35,52 @@ and the UI embeds exactly that segment with a link to the original video.
   "category": "spark",
   "title": "Data skew & straggler tasks",
   "youtube_id": "XXXXXXXXXXX",
-  "start": 12,
-  "end": 58,
-  "url": "https://www.youtube.com/watch?v=XXXXXXXXXXX&t=12s",
+  "start_s": 12,
+  "end_s": 58,
+  "source_url": "https://www.youtube.com/watch?v=XXXXXXXXXXX&t=12s",
   "channel": "…",
   "video_title": "…",
-  "segment_basis": "why this start/end was chosen (creator chapter / single-topic short video)",
+  "segment_basis": "why this start/end was chosen",
+  "transcript": "what is said inside start_s–end_s (caption text)",
+  "tags": ["spark", "data skew", "straggler task", "veri çarpıklığı"],
   "keywords": {"en": ["data skew", "straggler"], "tr": ["veri çarpıklığı", "tek task bitmiyor"]},
-  "patterns": ["\\b199/200\\b"]
+  "patterns": ["\b199/200\b"]
 }
 ```
 
-- Segment rule: `10 ≤ end − start ≤ 60`, `start ≥ 0`, `youtube_id` matches `^[A-Za-z0-9_-]{11}$`.
-- Segments are anchored to creator chapter markers or to single-topic short videos; they must be
-  spot-checked by a human before delivery (see `README.md`).
+> **Changed after code (catalog v3, 2026-12-09):** the first version of this section used
+> `start` / `end` / `url` and had no `transcript` or `tags`. Renamed and extended to match the
+> field list in the official Ödev 9 brief. `tags` are what the LLM sees; `keywords`/`patterns`
+> stay Stage 1-only.
+
+- Segment rule: `10 ≤ end_s − start_s ≤ 60`, `start_s ≥ 0`, `youtube_id` matches `^[A-Za-z0-9_-]{11}$`.
+- Segments were first anchored to creator chapter markers or single-topic short videos (v2.0),
+  then re-checked against the caption text (v3, see `README.md` → Distillation). They must still be
+  spot-checked by a human before delivery.
+
+### Source pool (added after code, 2026-12-09)
+
+Clips come only from public, embeddable YouTube videos of these channels (22 clips, 17 channels):
+
+| Channel | Clips |
+|---|---|
+| DataEngineers Academy | AF_01, AF_02 |
+| coder2j | AF_03, AF_04 |
+| Amazon Web Services | SPK_01, CLD_01, CLD_02, CLD_03 |
+| Afaque Ahmad | SPK_02 |
+| TechBrothersIT | SPK_03 |
+| Elite Dev News | SQL_01 |
+| Turtle Code | SQL_02 |
+| deref | SQL_03 |
+| The Software Mentor | SQL_04 |
+| Manjinder Brar | DQ_01 |
+| Etlworks | DQ_02 |
+| BI Insights Inc | DQ_03 |
+| SoloAI Stack | ENV_01 |
+| CodeLucky | ENV_02 |
+| Scale & Deploy | SEC_01 |
+| Claudio Bernasconi | SEC_02 |
+| MIT OpenCourseWare | FALLBACK_01 |
 
 ## 4. Engine (two stages + safe fallback)
 
@@ -94,7 +126,8 @@ query ─► Stage 1 (deterministic, src/stage1.py)
 | `latency_ms` | float | measured server-side end to end |
 
 `POST /api/route` with `{"query": "..."}` returns `{"routing": <contract>, "clip": {clip_id, category, title,
-youtube_id, start, end, url, embed_url, channel}}`. Bad JSON / non-string query → HTTP 400.
+youtube_id, start_s, end_s, source_url, embed_url, channel, video_title, transcript}}`: every value in `clip` is
+copied from the catalog record (generation ban). Bad JSON / non-string query → HTTP 400.
 
 ## 6. Acceptance thresholds (fixed before coding)
 
@@ -108,6 +141,14 @@ youtube_id, start, end, url, embed_url, channel}}`. Bad JSON / non-string query 
 | Category accuracy | **≥ 85 %** | live |
 | Latency p95 | Stage 1 **≤ 50 ms**; end to end **≤ 5000 ms** | offline / live |
 | Determinism (Stage 1) | identical output on repeat | offline |
+
+> **Added after code (2026-12-09), from the official brief; not part of the original pre-code thresholds:**
+
+| Metric | Threshold | Mode |
+|---|---|---|
+| LLM cost per query (mean over the golden set) | **≤ $0.01** | live |
+| End-to-end latency p95 (brief's example target) | **< 2.5 s**, reported next to the original 5000 ms gate | live |
+| Empty input reaches the LLM | **never** (0 calls) | all modes, unit-tested |
 
 ## 7. Out of scope
 
