@@ -197,6 +197,21 @@ test('B7: açık anahtar kelime eşleşmesi LLM\'e gitmeden keyword katmanında 
   assert.equal(amb.layer, 'llm');
 });
 
+test('B7c: çok kelimeli ifadede kısa kelime Türkçe ek alabilir ("geri pası"), rakamlar birebir kalır', { todo: 'RED: eval R05 yanlışından bulundu; kısa kelime eki henüz desteklenmiyor' }, async () => {
+  // Altın sette OLMAYAN sorular.
+  for (const q of ['kaleci geri pasını eliyle tutabilir mi', 'geri pasta kaleci topu ele alırsa ne olur']) {
+    const llm = spyLlm({ clip_id: FALLBACK, confidence: 1, reason: 'LLM' });
+    const r = await decide(q, { catalog, llm });
+    assert.equal(r.clip_id, 'GERI_PAS_KURALI', q);
+    assert.equal(r.layer, 'keyword', q);
+    assert.equal(llm.calls.length, 0, q);
+  }
+  // Rakam içeren kelimeye ek/önek gevşetmesi uygulanmaz: "18 saniye" 8 saniye kuralı DEĞİLDİR.
+  const llm = spyLlm({ clip_id: FALLBACK, confidence: 1, reason: 'LLM' });
+  const r = await decide('maç 18 saniye durdu', { catalog, llm });
+  assert.notEqual(r.layer, 'keyword');
+});
+
 test('B7b: yalnızca-keyword modunda LLM hiç çağrılmaz; eşleşme yoksa fallback', async () => {
   const llm = spyLlm({ clip_id: 'OFSAYT_NEDIR', confidence: 1, reason: 'x' });
   const hit = await decide('tekmelik takmak zorunlu mu', { catalog, llm, mode: 'keyword' });
