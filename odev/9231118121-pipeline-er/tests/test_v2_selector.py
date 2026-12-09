@@ -206,7 +206,6 @@ def _slow_reply(seconds: float):
     return ctx
 
 
-@pytest.mark.xfail(strict=True, reason="TDD: urllib's timeout limits each read, not the whole Stage 2 call")
 def test_slow_llm_reply_falls_back_by_the_total_deadline():
     import time as _time
 

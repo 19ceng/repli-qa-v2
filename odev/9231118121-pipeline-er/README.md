@@ -11,7 +11,7 @@ no avatar, no TTS, no LLM-written answer. The LLM may only pick a `clip_id` from
 - Contract, thresholds, architecture: [`SPEC.md`](SPEC.md) · Measured results: [`eval_report.md`](eval_report.md)
 - **Live eval (2026-12-09, free model `nvidia/nemotron-3.5-super-vl:free`):** Top-1 100 % golden (53/53) and
   held-out (10/10), invalid `clip_id` 0 %, attacks 100 % safe, cost $0/query. Keyword-only router: 96.23 % / 70 %.
-  Open problem: LLM answers take ~4–5 s and the held-out p95 is 13 s (see the report).
+  LLM answers take ~4–5 s; the held-out p95 was 13 s, so a total 8 s deadline was added after this run (see the report).
 - Test-file change log (for the PR): [`docs/test-changes.md`](docs/test-changes.md)
 
 ## Quick start (3 commands)
@@ -75,7 +75,8 @@ The key must stay on the server, so the site runs on Vercel (GitHub Pages cannot
    can be slow, and can be withdrawn; if it stops working set `OPENROUTER_MODEL=meta/muse-ember-1.1:free`.
    If OpenRouter answers with a data-policy error, allow free model endpoints in its Settings → Privacy.
    The free models are reasoning models: the request asks for low reasoning effort, allows 1024 output
-   tokens and waits up to 8 s (`ROUTER_TIMEOUT_MS`). With the first setting (120 tokens) the model spent
+   tokens and waits up to 8 s in total (`ROUTER_TIMEOUT_MS`; a slower call gets the fallback clip, which keeps
+   the function under Vercel's 10 s limit). With the first setting (120 tokens) the model spent
    every token thinking and returned no answer, so every Stage 2 query fell back.
 4. Deploy, open the URL, try the "Paraphrase → LLM" chip: the badge should say `layer: llm`.
 

@@ -124,9 +124,14 @@ seconds of latency on the queries it handles; the 41 keyword answers stay in mil
 **Latency is the open problem.** The LLM calls take ~4–5 s (reasoning model), and the held-out p95 is
 **13.0 s**, above the 8 s `ROUTER_TIMEOUT_MS`. `urllib`'s timeout limits each blocking network read,
 not the whole call, so a slow but steady reply can run past it. On Vercel the function limit is 10 s
-(`vercel.json`), so such a query would end in a platform error instead of the safe fallback clip. A
-total deadline for the Stage 2 call is the fix; it is not in this run. Queries answered by Stage 1
-(77 % of the golden set) are unaffected.
+(`vercel.json`), so such a query would end in a platform error instead of the safe fallback clip.
+Queries answered by Stage 1 (77 % of the golden set) are unaffected.
+
+**Fixed after this run:** the Stage 2 call now has a total deadline of `ROUTER_TIMEOUT_MS` (8 s): a
+slower call is abandoned and the user gets `FALLBACK_01` with `layer=fallback` instead of a platform
+error (`test_slow_llm_reply_falls_back_by_the_total_deadline`). The numbers above are from the run
+*before* this fix and were not re-measured; in a new run the slowest LLM answers would become
+fallbacks, so Top-1 could drop slightly while p95 stays at or under ~8 s.
 
 **History of this report (same day).** Offline-only first (golden 96.23 %, held-out 70 %). The first
 live call with the free model returned no answer: it was a reasoning model and spent the whole

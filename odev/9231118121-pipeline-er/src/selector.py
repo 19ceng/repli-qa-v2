@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import threading
 import urllib.error
 import urllib.request
 
@@ -108,6 +109,32 @@ def _clean_reason(raw) -> str:
     return re.sub(r"\s+", " ", str(raw)).strip()[:160]
 
 
+def _post_json(req: urllib.request.Request, seconds: float) -> dict:
+    """POST and parse the reply, giving up after `seconds` in total.
+
+    urlopen's timeout only bounds each network read; a reply that keeps trickling bytes can run far
+    past it (live: 13 s with an 8 s timeout). The call runs in a daemon thread and is abandoned at the
+    deadline, so Stage 2 always answers (with the fallback) inside ROUTER_TIMEOUT_MS.
+    """
+    box: dict = {}
+
+    def work() -> None:
+        try:
+            with urllib.request.urlopen(req, timeout=seconds) as resp:
+                box["body"] = json.loads(resp.read().decode("utf-8"))
+        except BaseException as exc:  # handed to the caller below
+            box["error"] = exc
+
+    worker = threading.Thread(target=work, daemon=True)
+    worker.start()
+    worker.join(seconds)
+    if worker.is_alive():
+        raise TimeoutError(f"Stage 2 took longer than {seconds:.1f} s")
+    if "error" in box:
+        raise box["error"]
+    return box["body"]
+
+
 def select(query: str, clips: list[dict]) -> tuple[dict | None, str, dict]:
     key = api_key()
     if not key:
@@ -121,8 +148,7 @@ def select(query: str, clips: list[dict]) -> tuple[dict | None, str, dict]:
     )
     usage = no_usage()
     try:
-        with urllib.request.urlopen(req, timeout=timeout_seconds()) as resp:
-            body = json.loads(resp.read().decode("utf-8"))
+        body = _post_json(req, timeout_seconds())
         usage = _usage(body)
         content = body["choices"][0]["message"]["content"]
         parsed = json.loads(content)

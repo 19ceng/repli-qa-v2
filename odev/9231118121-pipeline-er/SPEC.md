@@ -96,7 +96,8 @@ query ─► Stage 1 (deterministic, src/stage1.py)
           otherwise ▼
         Stage 2 (src/selector.py) — OpenRouter, server-side only
           response_format = JSON schema, clip_id ∈ enum(all catalog ids), strict
-          temperature 0, hard timeout ROUTER_TIMEOUT_MS (default 8000, max 8000; was 4000 until the first live run showed the free reasoning model needs more)
+          temperature 0, hard timeout ROUTER_TIMEOUT_MS (default 8000, max 8000; was 4000 until the first live run showed the free reasoning model needs more);
+          since 2026-12-09 a total deadline for the whole call, not only per network read
           valid id                                      → that clip   layer=llm
           no key / timeout / HTTP / JSON / invalid id   → FALLBACK_01 layer=fallback
 ```
