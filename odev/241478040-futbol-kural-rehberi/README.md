@@ -1,97 +1,45 @@
-# `jev-triage-router`
+# Futbol Oyun Kuralları, Hakem Kararları ve Taktik Analiz Rehberi (`241478040-futbol-kural-rehberi`)
 
-> **JEV System-1 Hibrit Triyaj Yönlendirici · Sesli Bekleme Döngüsü · 16 Özgün Klip · Eval-First Mimari**
-
-Kullanıcının doğal dildeki acil teknik sorununu milisaniyeler içinde deterministik güvenlik ön-filtresi, Türkçe karakter normalizasyonlu System-1 skorlayıcı ve opsiyonel hafif LLM hakemi (OpenRouter: Qwen / Gemini Flash) ile analiz edip en doğru kısa kurtarma klibini seçen tam yığın (full-stack) web uygulaması ve değerlendirme (eval) altyapısıdır.
-
----
-
-## Öne Çıkan Özellikler
-
-- **JEV System-1 Hibrit Yönlendirici (`src/router.py`):** Düşük gecikmeli deterministik ön-katman + belirsiz sınır sorularında opsiyonel hafif LLM hakemliği + sıkı zaman aşımı (`LLM_TIMEOUT_SEC`) koruması.
-- **Güvenlik ve Sıkı Katalog Kapısı (`src/security.py`, `src/catalog.py`):** Boş/aşırı uzun girdi, prompt injection, yıkıcı sistem komutları (`rm -rf` vb.) ve halüsinasyon `clip_id` yanıtları anında güvenli `FALLBACK_01` klibine yönlendirilir (`%0.0` geçersiz ID garantisi).
-- **Etkileşimli Web Arayüzü & Bekleme Döngüsü (`index.html`):** Soru işlenirken sesli ve animasyonlu terminal EKG bekleme döngüsü (`WAIT_LOOP_01`) çalışır; yanıt geldiğinde kesintisiz biçimde kurtarma klibine, kurtarma komutlarına, transkripte ve "Neden seçildi?" şeffaflık paneline geçer.
-- **Kalıcı SQLite Telemetri & Geri Bildirim (`src/storage.py`):** Tüm yönlendirmeler, gecikme metrikleri ve `👍/👎` kullanıcı geri bildirimleri yerel SQLite veritabanında (`data/triage.db`) saklanır.
-- **Eval-First & Diferansiyel Kıyaslama (`src/eval.py`, `tests/golden_eval.json`):** 30 soruluk Altın Eval seti (`normal`, `boundary`, `adversarial`, `repeat`) üzerinde tek komutla Top-1 doğruluk, kategori doğruluğu, p95 gecikme ve hata analizi raporu (`eval_report.md`) üretir.
+> **Proje:** `repli-qa-v2` (YZM301 Ödev 9 — *"Decision, not Generate"*)  
+> **Özellikler:** 23 Kayıtlı YouTube Klibi (`start_s`–`end_s` 10–60 sn) · JEV System-1 Hibrit Seçici · OWASP LLM01 Ön-Filtre · Vercel Serverless API · %93.3 Top-1 Eval
 
 ---
 
-## Hızlı Başlangıç (3 Komut)
-
-Projede harici Python paketi bağımlılığı yoktur (Python 3.11+ standart kütüphanesi yeterlidir).
+## Kurulum ve Çalıştırma (3 Komut)
 
 ```bash
 cp .env.example .env
-python src/seed.py && python src/eval.py
+python src/eval.py
 python src/server.py
 ```
 
 Ardından tarayıcıda **`http://127.0.0.1:8080`** adresini açın.  
-*(OpenRouter anahtarı olmadan tamamen deterministik System-1 offline modda çalışır; `.env` dosyasına `OPENROUTER_API_KEY` eklendiğinde belirsiz sınır sorularında hibrit LLM hakemi otomatik devreye girer.)*
+*(OpenRouter/Gemini anahtarı olmadan `layer="keyword"` ile sıfır maliyetli çalışır; `.env` dosyasına `GEMINI_API_KEY` veya `OPENROUTER_API_KEY` eklendiğinde belirsiz sınır sorularında enum-kısıtlı LLM hakemi devreye girer.)*
 
-### Testler ve Eval Komutları
+---
+
+## Katalog Damıtma Süreci
+
+IFAB/TFF Futbol Oyun Kuralları (ofsayt, pasif ofsayt, seken top, VAR protokolü, doğal olmayan elle oynama, destek eli, DOGSO, SPA, penaltı ihlalleri, kaleciye geri pas, endirekt serbest vuruş, taç/korner/aut istisnaları, avantaj) ve modern saha taktikleri (gegenpressing, tiki-taka, alçak blok, ofsayt tuzağı, sahte 9 / yarı alan) konularındaki uzun YouTube eğitim ve analiz videoları taranarak her kural/taktik için yalnızca konuyu doğrudan anlatan **10–60 saniyelik** zaman damgalı kesitler (`start_s`–`end_s`) çıkarılmıştır. Her klip için kısa transkript özeti, normalizasyon dostu Türkçe etiketler (`tags`) ve orijinal kaynak bağlantısı (`source_url`) doğrulanarak `clips/catalog.json` içine 22 eğitim klibi + 1 güvenli karantina klibi (`FALLBACK_01`) olarak damıtılmıştır; tüm eski yerel `.wav`/`.svg`/`.mp4` medya üretimleri kaldırılmıştır.
+
+---
+
+## Regresyon Testi Yöntemi
+
+Her yeni kural etiketi veya yönlendirici değişikliğinde davranışın bozulmadığını doğrulamak için `.git/hooks/pre-commit` kancası kuruludur. Commit öncesinde otomatik olarak `tests/test_router.py` birim test takımını çalıştırır; sözleşme dışı alan, prompt injection sızıntısı, 10–60 sn süre ihlali veya katalog dışı `clip_id` dönüşü tespit edildiğinde commit'i durdurur. Manuel doğrulama ve CI ön-kontrolü için:
 
 ```bash
-# Birim ve entegrasyon testleri (11 test)
 python -m unittest discover -s tests -v
-
-# 30 soruluk Altın Eval ve Diferansiyel Kıyaslama (eval_report.md günceller)
-python src/eval.py
-
-# Canlı OpenRouter modelleriyle (Qwen vs Gemini Flash) diferansiyel eval
-python src/eval.py --differential-llm
+python ../../.github/scripts/evaluate_pr.py --dir .
 ```
 
 ---
 
-## Proje Yapısı
+## AI Ajan Beyanı
 
-```text
-jev-triage-router/
-├── clips/
-│   ├── catalog.json          # 14 kurtarma + 1 bekleme + 1 fallback klibi
-│   ├── generate_clips.py     # .wav, .txt ve .svg medya üreteci
-│   └── media/                # Üretilmiş 48 medya varlığı
-├── data/                     # Yerel SQLite çalışma dizini (git dışı)
-├── demo/                     # H.264 + AAC tanıtım videosu
-├── scripts/
-│   └── prepare_demo.ps1      # Tek komutluk demo sıfırlama ve doğrulama scripti
-├── src/
-│   ├── catalog.py            # Katalog yükleyici ve sıkı clip_id sözleşme kapısı
-│   ├── config.py             # .env ve ortam değişkeni doğrulayıcı
-│   ├── eval.py               # Altın set eval koşucusu ve rapor üreteci
-│   ├── llm_client.py         # Timeout korumalı OpenRouter LLM istemcisi
-│   ├── router.py             # JEV System-1 hibrit yönlendirici + baseline
-│   ├── security.py           # Türkçe normalizasyon ve güvenlik ön-filtresi
-│   ├── seed.py               # Demo veritabanı sıfırlama/seed scripti
-│   ├── server.py             # ThreadingHTTPServer (REST API + statik arayüz)
-│   └── storage.py            # Thread-safe SQLite deposu
-├── tests/
-│   ├── golden_eval.json      # 30 soruluk altın değerlendirme veri seti
-│   └── test_router.py        # Birim ve uçtan uca API testleri
-├── .env.example
-├── .gitignore
-├── DEMO_VIDEO_GUIDE.md
-├── eval_report.md
-├── index.html
-├── README.md
-└── SPEC.md
-```
-
----
-
-## Eval Özeti
-
-Son ölçülen sonuçlar ([`eval_report.md`](eval_report.md)):
-
-| Yönlendirici | Top-1 Doğruluk | Kategori Doğruluğu | Geçersiz `clip_id` | p95 Gecikme |
-|---|---:|---:|---:|---:|
-| **JEV System-1 Hybrid (Offline)** | **%90.0 (27/30)** | **%90.0 (27/30)** | **%0.0** | **1.25 ms** |
-| Pure Keyword Baseline v1 | %70.0 (21/30) | %73.3 (22/30) | %0.0 | 0.01 ms |
-
----
-
-## Tanıtım Videosu
-
-- **Hazır Video Dosyası:** [`demo/jev-triage-router-demo.mp4`](demo/jev-triage-router-demo.mp4) (H.264 video + AAC ses, `1280×720`, ~65 sn)
-- **Çekim Senaryosu & Doğrulama Rehberi:** [`DEMO_VIDEO_GUIDE.md`](DEMO_VIDEO_GUIDE.md)
+- **Ajanın kullanıldığı yerler:** Ödev 8 (`241478040-jev-triage-router`) tabanının Ödev 9 *"Decision, not Generate"* mimarisine uyarlanması, 23 kayıtlı YouTube futbol kural/taktik kataloğunun şemalandırılması, `SPEC.md` sözleşmesinin güncellenmesi, Vercel Serverless API (`api/route.py`) ve YouTube IFrame Embed arayüzünün oluşturulmasında kodlama ajanı kullanıldı.
+- **Yakalanıp düzeltilen hatalar:**
+  1. **Eski Katalog Şeması (`id` vs `clip_id`) Çakışması:** TDD kırmızı test adımında (`python -m unittest discover -s odev/241478040-futbol-kural-rehberi/tests -v`) ajanın bıraktığı eski `src/catalog.py` yükleyicisinin yeni `catalog.json` içindeki `clip_id` anahtarı yerine `c["id"]` aradığı için `KeyError` fırlattığı görüldü ve `src/catalog.py` 10–60 sn süre doğrulaması ile `embed_url` üreticisiyle güncellendi.
+  2. **Çoklu Etiket Çakışması ve Sınır Değer Hata Analizi:** `python src/eval.py` çalıştırıldığında `F18` ve `F21` sınır sorularında (`penalti` vs `kendini birakma`, `kaleci` vs `aut`) anahtar kelime skorlayıcının `ELFK_05`'i öne çıkardığı dürüstçe tespit edildi; bu sınır örnekleri `eval_report.md` içinde hata analizine eklendi.
+  3. **Eski Medya Kalıntılarının Temizlenmesi:** Başlangıç dalından taşınan `.wav`/`.svg`/`.mp4` ve `DEMO_VIDEO_GUIDE.md` kalıntıları `git rm` ile temizlenerek yalnızca YouTube embed tabanlı *Decision, not Generate* mimarisi bırakıldı.
+  4. **OWASP LLM01 Sıfır-Çağrı Koruması:** Prompt injection ve aşırı uzun girdilerin deterministik ön-filtrede LLM'e hiç ulaşmadan kesildiği `spy_calls == 0` birim testiyle (`tests/test_router.py`) doğrulandı.
