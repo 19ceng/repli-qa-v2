@@ -27,3 +27,30 @@ test('B1: boş girdi LLM\'e gitmeden yedek klibe düşer', async () => {
     assert.equal(llm.calls.length, 0, 'LLM çağrılmamalı');
   }
 });
+
+// Anahtar kelime içermeyen, LLM'e gitmesi gereken belirsiz bir soru.
+const AMBIGUOUS = 'dün akşamki maçta hakemin verdiği kararı hiç anlamadım';
+
+test('B2: LLM katalog dışı clip_id döndürürse yedek klip oynar', { todo: 'RED: LLM çıktısı doğrulanmıyor' }, async () => {
+  const bad = [
+    { clip_id: 'HACK_01', confidence: 0.99, reason: 'uydurma id' },
+    { clip_id: 'ofsayt_nedir', confidence: 0.9, reason: 'küçük harf' },
+    { clip_id: '', confidence: 0.9, reason: 'boş' },
+    { confidence: 0.9, reason: 'clip_id yok' },
+    'OFSAYT_NEDIR dedim ama JSON değil',
+    null,
+  ];
+  for (const out of bad) {
+    const llm = spyLlm(out);
+    const r = await decide(AMBIGUOUS, { catalog, llm });
+    assert.equal(llm.calls.length, 1, 'belirsiz soru LLM\'e gitmeli');
+    assert.equal(r.clip_id, FALLBACK, `LLM çıktısı: ${JSON.stringify(out)}`);
+    assert.equal(r.fallback, true);
+    assert.equal(r.layer, 'fallback');
+  }
+  // Kontrol: geçerli id kabul edilir.
+  const ok = await decide(AMBIGUOUS, { catalog, llm: spyLlm({ clip_id: 'VAR_ACIK_NET_HATA', confidence: 0.7, reason: 'VAR' }) });
+  assert.equal(ok.clip_id, 'VAR_ACIK_NET_HATA');
+  assert.equal(ok.layer, 'llm');
+  assert.equal(ok.fallback, false);
+});
