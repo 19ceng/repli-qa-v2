@@ -1,0 +1,9 @@
+#!/bin/sh
+# Regresyon kancası: her commit'ten önce tüm test takımını çalıştırır.
+# Kurulum (repo kökünden, bir kez):
+#   cp odev/241478058-hayriye-abla/tools/git-hooks/commit-msg .git/hooks/commit-msg
+MSG="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
+cd "$(git rev-parse --show-toplevel)/odev/241478058-hayriye-abla" || exit 1
+PY=python
+command -v python >/dev/null 2>&1 || PY=python3
+exec "$PY" tools/regresyon.py "$MSG"

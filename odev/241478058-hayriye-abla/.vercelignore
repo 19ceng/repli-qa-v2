@@ -1,0 +1,10 @@
+.env
+.git
+damitma/ham
+eval_results
+v1_arsiv
+tests
+tools
+klipler/**/*.mp3
+klipler/**/*.txt
+__pycache__
