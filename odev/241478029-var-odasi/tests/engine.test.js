@@ -17,7 +17,7 @@ function spyLlm(result) {
   return fn;
 }
 
-test('B1: boş girdi LLM\'e gitmeden yedek klibe düşer', { todo: 'RED: engine henüz yok' }, async () => {
+test('B1: boş girdi LLM\'e gitmeden yedek klibe düşer', async () => {
   for (const q of ['', '   ', '\n\t ', null, undefined, 'a']) {
     const llm = spyLlm({ clip_id: 'OFSAYT_NEDIR', confidence: 0.9, reason: 'x' });
     const r = await decide(q, { catalog, llm });
