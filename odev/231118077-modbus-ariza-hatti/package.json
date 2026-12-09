@@ -1,0 +1,9 @@
+{
+  "name": "modbus-ariza-hatti",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "python3 -m unittest discover -s tests && node tests/parity.mjs && node --test tests/web.test.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
