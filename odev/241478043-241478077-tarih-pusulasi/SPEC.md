@@ -1,4 +1,4 @@
-# SPEC.md — Tarih Anekdotları Seçici (`241478043-241478077-tarih-anekdot`)
+# SPEC.md — Tarih Pusulası (`241478043-241478077-tarih-pusulasi`)
 
 > **Ders:** YZM301 — Yazılım Mühendisliği Gerçekleme ve Test (Ödev 9 · `repli-qa v2`)  
 > **İlke:** **Üretme, Seç! ("Decision, not Generate")**  

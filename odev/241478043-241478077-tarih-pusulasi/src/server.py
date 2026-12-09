@@ -72,7 +72,7 @@ def main() -> None:
     port = int(os.getenv("PORT", "8080"))
     handler = functools.partial(LocalHandler, directory=str(SUBMISSION_DIR))
     server = ThreadingHTTPServer(("127.0.0.1", port), handler)
-    print(f"Tarih Anekdotları Seçici hazır: http://127.0.0.1:{port}/")
+    print(f"Tarih Pusulası hazır: http://127.0.0.1:{port}/")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

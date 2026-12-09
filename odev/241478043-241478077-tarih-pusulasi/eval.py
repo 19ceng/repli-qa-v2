@@ -113,7 +113,7 @@ def render_report(kw_res: dict, hyb_res: dict, llm_active: bool) -> str:
     )
 
     lines = [
-        "# Eval Raporu — `241478043-241478077-tarih-anekdot`",
+        "# Eval Raporu — `241478043-241478077-tarih-pusulasi`",
         "",
         f"- **Tarih:** {date.today().isoformat()}",
         "- **Ekip:** Yasemin Artun (`241478043`) · Melike Aydemir (`241478077`)",

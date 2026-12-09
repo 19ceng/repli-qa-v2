@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Tarih Anekdotları Seçici — JEV System-1 Karar Motoru ("Üretme, Seç!").
+Tarih Pusulası — JEV System-1 Karar Motoru ("Üretme, Seç!").
 
 Aşama 1 (Deterministik): Boş/uzun girdi, prompt injection, alan dışı ve anahtar kelime eşleşmesi.
 Aşama 2 (Hafif LLM Seçici): Gemini Flash veya OpenRouter üzerinden yalnızca `clip_id` enum/şema seçimi.
@@ -263,7 +263,7 @@ def call_openrouter(query: str, model: str, timeout_sec: float = 4.0) -> dict[st
             "Authorization": f"Bearer {api_key}",
             "Content-Type": "application/json",
             "HTTP-Referer": "https://github.com/19ceng/repli-qa-v2",
-            "X-Title": "repli-qa-v2-tarih-anekdot",
+            "X-Title": "repli-qa-v2-tarih-pusulasi",
         },
         method="POST",
     )

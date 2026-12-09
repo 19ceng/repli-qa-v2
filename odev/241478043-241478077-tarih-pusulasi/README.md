@@ -1,4 +1,4 @@
-# Tarih Anekdotları Seçici · `repli-qa v2` (`241478043-241478077-tarih-anekdot`)
+# Tarih Pusulası · `repli-qa v2` (`241478043-241478077-tarih-pusulasi`)
 
 > **Ders:** YZM301 — Yazılım Mühendisliği Gerçekleme ve Test (Ödev 9 · **Üretme, Seç!**)  
 > **Ekip:** Yasemin Artun (`241478043`) · Melike Aydemir (`241478077`)
@@ -10,13 +10,13 @@ Bu proje, soru geldiğinde sıfırdan metin/ses/video **üretmeyen**, yalnızca 
 ## Kurulum ve Çalıştırma (3 Komut)
 
 ```bash
-cp odev/241478043-241478077-tarih-anekdot/.env.example odev/241478043-241478077-tarih-anekdot/.env
-python odev/241478043-241478077-tarih-anekdot/eval.py
-python odev/241478043-241478077-tarih-anekdot/src/server.py
+cp odev/241478043-241478077-tarih-pusulasi/.env.example odev/241478043-241478077-tarih-pusulasi/.env
+python odev/241478043-241478077-tarih-pusulasi/eval.py
+python odev/241478043-241478077-tarih-pusulasi/src/server.py
 ```
 
 Yerel tarayıcı adresi: `http://127.0.0.1:8080/`  
-Canlı Vercel dağıtımı için Vercel'de **Root Directory** olarak `odev/241478043-241478077-tarih-anekdot` seçilir ve `GEMINI_API_KEY` (opsiyonel olarak `GEMINI_MODEL=gemini-3.5-flash-lite`) Vercel *Environment Variables* alanına eklenir. İstemciye hiçbir API anahtarı gömülmez; tüm çağrılar `api/route.py` serverless fonksiyonundan geçer.
+Canlı Vercel dağıtımı için Vercel'de **Root Directory** olarak `odev/241478043-241478077-tarih-pusulasi` seçilir ve `GEMINI_API_KEY` (opsiyonel olarak `GEMINI_MODEL=gemini-3.5-flash-lite`) Vercel *Environment Variables* alanına eklenir. İstemciye hiçbir API anahtarı gömülmez; tüm çağrılar `api/route.py` serverless fonksiyonundan geçer.
 
 ---
 
@@ -35,7 +35,7 @@ Geliştirme **Sommerville 8.2 TDD** sırasıyla yürütüldü (`git log` geçmi�
 
 Her yeni özellik veya refactoring commit'inden önce tam test takımı yerel regresyon kontrolü olarak çalıştırılmıştır:
 ```bash
-pytest -p no:cacheprovider -v odev/241478043-241478077-tarih-anekdot/tests/test_router.py
+pytest -p no:cacheprovider -v odev/241478043-241478077-tarih-pusulasi/tests/test_router.py
 ```
 
 ---
@@ -54,4 +54,4 @@ pytest -p no:cacheprovider -v odev/241478043-241478077-tarih-anekdot/tests/test_
    - **Otomatik transkript varsayımı:** Başlangıçta `youtube-transcript-api` ile tüm altyazıların otomatik çekileceği varsayıldı; ancak çalıştırıldığında `ParseError` ve `HTTP 429` hatası alındığı görülünce `ytInitialPlayerResponse` bölüm zaman damgalarına ve elle etiket/özet doğrulamasına geçildi.
    - **Gemini model adı güncellemesi:** Önceki aşamada varsayılan yazılan `gemini-2.5-flash` modelinin yeni anahtarlarda `404` verdiği gerçek API isteği çalıştırıldığında tespit edildi ve güncel `gemini-3.5-flash-lite` modeline geçildi.
    - **Testlerin kolaylaştırılmaması:** TDD kırmızı testler gerçekten `ModuleNotFoundError` / `AssertionError` / `ImportError` üretirken commit'lendi; ardından gerçekleme yapılarak tüm testlerin yeşil geçtiği doğrulandı.
-3. **Doğrulamada kullanılan komutlar:** `pytest -p no:cacheprovider -v odev/241478043-241478077-tarih-anekdot/tests/test_router.py`, `python odev/241478043-241478077-tarih-anekdot/eval.py` ve `python .github/scripts/evaluate_pr.py --base v2/main --head HEAD`.
+3. **Doğrulamada kullanılan komutlar:** `pytest -p no:cacheprovider -v odev/241478043-241478077-tarih-pusulasi/tests/test_router.py`, `python odev/241478043-241478077-tarih-pusulasi/eval.py` ve `python .github/scripts/evaluate_pr.py --base v2/main --head HEAD`.
