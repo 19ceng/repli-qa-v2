@@ -1,0 +1,6 @@
+{
+  "version": 2,
+  "functions": {
+    "api/recommend.js": { "maxDuration": 10 }
+  }
+}
