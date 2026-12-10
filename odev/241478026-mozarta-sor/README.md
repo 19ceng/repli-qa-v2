@@ -28,7 +28,7 @@ Boş, aşırı uzun, prompt-injection/saldırı ve açıkça kapsam dışı soru
 
 ## Canlı demo
 
-- Canlı uygulama: **Henüz yayımlanmadı.** Vercel'de bu klasörü proje kökü (`odev/241478026-mozarta-sor`) seçerek yayımla; `OPENROUTER_API_KEY` isteğe bağlıdır.
+- Canlı uygulama: [Mozart'a Sor](https://mozarta-sor-241478026.vercel.app). OpenRouter ile belirsiz soruların ek yönlendirmesi için `OPENROUTER_API_KEY` isteğe bağlıdır; anahtar yoksa güvenli deterministik fallback çalışır.
 - 60–90 saniyelik v2 demo videosu: **Kaydedilecek.** Videoda canlı URL, bekleme döngüsü, normal soru, belirsiz soru, saldırı sorusunda fallback ve eval raporu gösterilmelidir.
 
 ## AI Ajan Beyanı
