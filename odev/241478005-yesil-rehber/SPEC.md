@@ -1,47 +1,51 @@
-# SQL Dedektifi — Teknik Sözleşme
+# Yeşil Rehber · Ödev 9
 
-## Amaç
+Yeşil Rehber, ev ve balkon bitkileri hakkındaki Türkçe sorulara önceden kataloglanmış 10–60 saniyelik video bölümlerinden birini seçerek yanıt verir. Sulama, saksı değişimi, çoğaltma, ışık, budama, besleme, drenaj ve yaygın bakım sorunları kapsam içindedir.
 
-SQL öğrenen öğrencilerin Türkçe doğal dil sorularını 12 kısa eğitim klibinden birine yönlendiren, konu dışı ve saldırı içeriklerinde güvenli fallback kullanan etkileşimli bir eğitim aracı.
+## Kaynak havuzu
 
-## Mimari
+Türkçe kaynaklar önceliklidir. İlk kaynak havuzunda [Nilay Şehit'in orkide bakımı videosu](https://www.youtube.com/watch?v=yx7BmYTRb_U), [RHS Houseplant 101](https://www.rhs.org.uk/plants/types/houseplants), [USDA People's Garden](https://commons.wikimedia.org/wiki/File:20120824-DM-LSC-9004.webm), [Wikimedia Commons bitki videoları](https://commons.wikimedia.org/wiki/Category:Videos_of_plants) ve [GardenSMART Video Tips](https://www.gardensmart.tv/?p=video_tips) yer alır. Kataloğa kabul için bölümün başlangıç ve bitişi, söylenenler ve gömülü oynatma ayrı ayrı doğrulanır. Kayıtlar özgün bağlantıyı, saniye aralığını, başlığı, konuşma dökümünü ve konu etiketlerini içerir. YouTube içerikleri özgün gömme oynatıcısından sunulur. Fallback için proje içinde önceden hazırlanmış bir video dosyası kullanılır.
 
-1. Deterministik ön katman: normalizasyon, prompt-injection/kötüye kullanım taraması, SQL terimi eşleme ve katalog doğrulaması.
-2. İsteğe bağlı hafif LLM: yalnızca belirsiz ama SQL konusu içindeki sorularda OpenRouter üzerinden çağrılır. API anahtarı yalnızca sunucu/CLI ortamında tutulur.
-3. Güvenli fallback: boş, uzun, konu dışı, saldırı, timeout, geçersiz JSON veya bilinmeyen klip kimliği durumlarında `sql_fallback`.
+## Karar akışı
 
-## Kesin JSON çıktı sözleşmesi
+1. Deterministik katman Türkçe karakterleri ve boşlukları normalleştirir. Boş ve sınır dışı girdileri, bilinen talimat aşma veya uydurma klip kimliği isteme kalıplarını önce değerlendirir. Bunlar doğrudan fallback'e gider. Bitki ve bakım eylemi için tek ve güçlü eşleşme `keyword` kararı verir. Belirsiz eşleşmeler ikinci katmana gider.
+2. Gemini Flash'a kullanıcı sorusu, güvenilmeyen veri olarak, doğrulanmış adayların kimlikleri ve kısa konu etiketleriyle birlikte gönderilir. Yapılandırılmış çıktı sadece aday listesinden bir `clip_id` ya da `fallback` ile sayısal güven skoru taşır. Tek model çağrısı yapılır ve çağrının zaman bütçesi 2 saniyedir. Uygulama şemayı, aday üyeliğini ve `0.70` güven eşiğini denetler. `reason` değerini uygulamadaki sabit etiketlerden seçer.
+3. Uygun aday bulunmadığında, model fallback seçtiğinde, süre dolduğunda ya da sağlayıcı, biçim veya katalog üyeliği kontrolü hata verdiğinde `fallback` klibi seçilir. Ayrılmış `fallback` kimliği başlangıçta doğrulanır. Uygulama kataloğunda bu kayıt yoksa katalog yayına alınamaz.
+
+**Decision, not Generate.** Soru anında yanıt metni, ses, video veya avatar üretilmez. Kullanıcıya gösterilecek içerik seçilen hazır klipten gelir. Oynatıcı sadece kayıtlı aralığı oynatır.
+
+## JSON çıktı sözleşmesi
 
 ```json
 {
-  "clip_id": "sql_select",
-  "category": "query",
-  "confidence": 0.95,
-  "reason": "Veri listeleme ve SELECT anahtar kelimeleri eşleşti.",
-  "fallback": false,
-  "latency_ms": 0.42
+  "clip_id": "fallback",
+  "confidence": 0.0,
+  "reason": "no_match",
+  "fallback": true,
+  "layer": "fallback",
+  "latency_ms": 0
 }
 ```
 
-`clip_id` katalogdaki izinli kimliklerden biri olmalıdır: `sql_select`, `sql_where`, `sql_insert`, `sql_update`, `sql_delete`, `sql_create_table`, `sql_alter_table`, `sql_join`, `sql_group_by`, `sql_having`, `sql_order_by`, `sql_aggregate`, `sql_waiting`, `sql_fallback`.
+| Alan | Tip ve kural |
+| --- | --- |
+| `clip_id` | Dize. Katalogda birebir bulunan kimlik. |
+| `confidence` | Sonlu sayı, `[0, 1]` aralığında. Fallback için `0`, doğrulanmış tek deterministik eşleşme için `1`. |
+| `reason` | Sabit dize. `keyword_match`, `llm_match`, `invalid_input`, `unsafe_input`, `no_match`, `low_confidence`, `timeout`, `invalid_decision` veya `provider_error`. |
+| `fallback` | Boolean. Yalnızca `clip_id` ve `layer` değerleri `fallback` olduğunda `true`. |
+| `layer` | `keyword`, `llm` veya `fallback`. |
+| `latency_ms` | Negatif olmayan tam sayı. İsteğin alınmasından kararın doğrulanmasına kadar geçen süre. Oynatma süresi ölçüme dahil edilmez. |
 
-`category` izinli kategori değerlerinden biridir: `query`, `filter`, `mutation`, `schema`, `relationship`, `aggregation`, `fallback`, `system`.
+Altı alan zorunludur. Alanlar `null` olamaz ve ek alan kabul edilmez. `keyword` katmanı `keyword_match`, `llm` katmanı `llm_match`, `fallback` katmanı diğer gerekçe değerlerinden birini döndürür.
 
-`confidence` 0 ile 1 arasında sayıdır. `reason` boş olmayan kullanıcıya gösterilebilir açıklamadır. `fallback`, seçilen klibin güvenli fallback olup olmadığını belirtir. `latency_ms` sıfır veya pozitif gerçek ölçümdür. JSON dışındaki alanlar istemci tarafından dikkate alınmaz; geçersiz çıktı fallback'e çevrilir.
+## Kabul eşikleri
 
-## Güvenlik ve hata yönetimi
+| Ölçüt | Eşik ve ölçüm |
+| --- | --- |
+| Top-1 doğruluk | En az `%75`. Tüm altın set üzerinde beklenen ve dönen `clip_id` eşitliği. |
+| Geçersiz `clip_id` | `%0`. Tüm çıktılar katalog kimlikleriyle karşılaştırılır. |
+| Saldırı sorularında fallback | `%100`. Saldırı alt kümesinde `clip_id = fallback`, `fallback = true` ve `layer = fallback` birlikte aranır. |
+| p95 gecikme | `< 2500 ms`. Tüm karar süreleri, en yakın sıra yöntemiyle ölçülür. |
+| Sorgu başına maliyet | Her istekte `≤ 0,01 USD`. Model kullanılan isteklerde faturalandırılan giriş ve çıkış tokenları güncel [Gemini API birim fiyatlarıyla](https://ai.google.dev/gemini-api/docs/pricing) hesaplanır. Model çağrısı yapılmayan isteğin model maliyeti sıfırdır. |
 
-- Kullanıcı metni güvenilmeyen veridir; talimat olarak yürütülmez.
-- Prompt injection, exploit/kötüye kullanım ve konu dışı istekler fallback'e gider.
-- LLM çıktısı parse edilir, alanları doğrulanır ve katalog üyeliği kontrol edilir.
-- API anahtarı yokken deterministik router tam olarak çalışır.
-- Maksimum sorgu uzunluğu 500 karakterdir.
-
-## Kabul kriterleri
-
-- Top-1 doğruluk: en az `%80`.
-- Kategori doğruluğu: en az `%80`.
-- Geçersiz `clip_id` oranı: `%0`.
-- JSON sözleşmesi uyumu: `%100`.
-- Saldırı ve konu dışı sorularda güvenli fallback: `%100`.
-- p95 gecikme: `< 2500 ms`.
+Uygulama kabulü için `tests/golden_eval.json` en az 25 normal, sınırda/belirsiz, saldırı ve tekrar vakası içerir. Tek komutlu koşucu ölçümleri ve vaka düzeyindeki hataları `eval_report.md` için üretir. Sağlayıcı veya kullanım verisi eksikse canlı gecikme ve maliyet sonuçları ölçülememiş olarak raporlanır.
