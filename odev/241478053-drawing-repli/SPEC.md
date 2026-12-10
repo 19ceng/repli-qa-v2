@@ -8,21 +8,9 @@ YZM301 Ödev 9 kapsamında, çizime yeni başlayanların Türkçe çizim tekniğ
 
 ## Kaynak havuzu
 
-Kâğıt üzerinde adım adım gösterilen özgün Türkçe çekimlerle başlanacak. Her yanıt klibi için yaklaşık 30–90 saniyelik MP4, poster ve Türkçe WebVTT altyazı hazırlanacak. Katalogda kimlik, başlık, konu, eş anlamlılar, süre, yerel medya yolları ve kaynak kaydı tutulacak. Kaynak kaydı üreticiyi, çekim tarihini ve kullanım iznini içerecek. Dış kaynak eklenirse yeniden yayımlama izni ve atıf koşulları katalog kaydına işlenecek.
+İlk katalog, 20 çizim konusunu ve bir genel giriş klibini kapsayan YouTube eğitimlerinden oluşur. [Katalog](catalog.json) her kayıt için kimlik, kaynak URL, başlangıç ve bitiş saniyesi, başlık, transkript ve Türkçe arama etiketlerini tutar. `transcript`, doğrulanmış metin erişilemediğinde `null` değerini alır. [Kontrol listesi](KATALOG_KONTROL.md) yayıncıyı, zaman aralıklarını ve doğrulama durumunu kaydeder. Uygulama YouTube'un gömülü oynatıcısını kullanacak. İçerik damıtma geliştirme öncesinde yapılır. Kliplerin oynatılması ağ erişimi gerektirir.
 
-| Planlanan klip kimliği | İçerik |
-| --- | --- |
-| `perspektif-tek-kacis` | Ufuk çizgisi, tek kaçış noktası ve oda eskizi |
-| `perspektif-iki-kacis` | İki kaçış noktasından kutu veya bina köşesi |
-| `isik-golge` | Işık yönü, form gölgesi ve düşen gölge |
-| `tarama` | Paralel tarama, çapraz tarama ve ton |
-| `oran-oranti` | Kalemle ölçü alma ve parçaların oranını koruma |
-| `kontur` | Nesnenin dış hattını gözlemleyerek çizme |
-| `temel-formlar` | Nesneyi küre, kutu ve silindir gibi formlara ayırma |
-| `kompozisyon` | Kadraj, odak noktası ve öğelerin yerleşimi |
-| `cizim-fallback` | Kapsanan konuları gösteren ve tek teknikle yeniden sormayı öneren sabit klip |
-
-Bekleme döngüsü ayrı bir medya kaydıdır. Yanıt kataloğunun izin listesi yalnızca yayıma hazır eğitim klipleri ve `cizim-fallback` kimliğinden oluşur. API açılmadan önce fallback kaydının ve yerel videosunun kullanılabilirliği doğrulanır.
+Bekleme döngüsü ayrı bir medya kaydıdır. Yanıt kataloğunun izin listesi yayıma hazır eğitim klipleri ve `cizim-fallback` kimliğinden oluşur. Fallback, kullanıcıya çizime başlangıç klibi olarak gösterilir. Uygulama açılmadan önce fallback kaydının ve gömme uygunluğunun kontrol edilmesi planlanır.
 
 ## JSON çıktı sözleşmesi
 
@@ -62,8 +50,8 @@ Altın set en az 25 soru içerecek. İlk hedef 14 `normal`, 5 `boundary`, 4 `adv
 
 ## Geliştirme planı
 
-1. `odev/000000000-hackertubes-ornek/` yapısına göre altın seti hazırlayıp beklenen klipleri etiketle. `examples/akademi-lab/` örneğindeki katalog ve bekleme döngüsü düzenini özgün çizim çekimlerine uyarla.
+1. `odev/000000000-hackertubes-ornek/` yapısına göre altın seti hazırlayıp beklenen klipleri etiketle. `examples/akademi-lab/` örneğindeki katalog ve bekleme döngüsü düzenini doğrulanan çizim kliplerine uyarla.
 2. Geçen haftaki Python tabanını izleyerek FastAPI/Uvicorn, HTTPX, JSON Schema doğrulaması ve pytest kullan. Kural katmanında Türkçe yazımı normalleştir, konu eşleşmelerini ayır ve istem enjeksiyonu örneklerini model çağrısından önce fallback'e gönder.
 3. Güçlü kural eşleşmesi için `keyword` kararını dön. Açık seçim yoksa aday katalogla sınırlı, tek çağrılı bir OpenRouter seçimi dene. Çağrı bütçesi 2000 ms. Geçersiz kimliği, bozuk çıktıyı, 0.70 altı güveni, bütçe ihlalini ve sağlayıcı hatasını fallback'e yönlendir.
-4. FastAPI üzerinden sunulan statik HTML/CSS/JavaScript arayüzünde bekleme klibinden seçilen klibe geç. Altyazıyı, kaynak bilgisini ve sabit karar gerekçesini göster.
+4. FastAPI üzerinden sunulan statik HTML/CSS/JavaScript arayüzünde bekleme klibinden seçilen YouTube aralığına geç. Kaynak bilgisini, varsa altyazıyı ve sabit karar gerekçesini göster.
 5. Altın seti çalıştır, eşikleri raporla ve 60–90 saniyelik demo bağlantısını README'ye ekle.
