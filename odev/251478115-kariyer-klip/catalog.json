@@ -1,0 +1,442 @@
+{
+ "version": 1,
+ "note": "Aralıklar ve transkript özetleri zaman damgalı video notlarından çıkarıldı; 'verified': true olanlar elle izlenip kontrol edildi.",
+ "clips": [
+  {
+   "clip_id": "MLK_KENDINI_TANIT_01",
+   "source_url": "https://www.youtube.com/watch?v=za4fu5uvl1Y&t=12s",
+   "video_id": "za4fu5uvl1Y",
+   "channel": "Assessment Systems",
+   "start_s": 12,
+   "end_s": 62,
+   "title": "Kendinden bahset: profesyonel kal, hayat hikâyesi anlatma",
+   "transcript": "Kendinden bahset sorusunda tüm hayat hikâyesini anlatma; işe alımcı profesyonel olarak ne yaptığını duymak ister. Üniversiteden bugüne kronolojik gidebilir ya da şu anki işinden geriye doğru anlatabilirsin.",
+   "transcript_kind": "ozet",
+   "verified": false,
+   "tags": [
+    "kendini tanit",
+    "kendinden bahset",
+    "kendinizden bahseder",
+    "kendimi tanitayim",
+    "tanitim",
+    "ilk soru",
+    "mulakat"
+   ]
+  },
+  {
+   "clip_id": "MLK_HIKAYE_02",
+   "source_url": "https://www.youtube.com/watch?v=za4fu5uvl1Y&t=79s",
+   "video_id": "za4fu5uvl1Y",
+   "channel": "Assessment Systems",
+   "start_s": 79,
+   "end_s": 117,
+   "title": "Kendini tanıtırken başı sonu belli bir hikâye kur",
+   "transcript": "Bu soruya hazırlıklı git. Cevabın başı ve sonu belli bir hikâye olsun: eğitim, iş geçmişi ve öne çıkan projeler sırayla; tarihlere dikkat et, büyük boşlukları atlama.",
+   "transcript_kind": "ozet",
+   "verified": false,
+   "tags": [
+    "hikaye",
+    "kronolojik",
+    "tarih",
+    "bosluk",
+    "ara verdim",
+    "gap",
+    "nasil anlatayim",
+    "sirali"
+   ]
+  },
+  {
+   "clip_id": "MLK_FARK_ILAN_03",
+   "source_url": "https://www.youtube.com/watch?v=za4fu5uvl1Y&t=117s",
+   "video_id": "za4fu5uvl1Y",
+   "channel": "Assessment Systems",
+   "start_s": 117,
+   "end_s": 153,
+   "title": "Seni diğer adaylardan ayıran ne? İlanı oku",
+   "transcript": "İşe alımcı diğer adaylardan farkını bilmek ister. İş ilanındaki detaylara bak ve deneyimini o detaylarla eşleştirerek role uygun olduğunu göster.",
+   "transcript_kind": "ozet",
+   "verified": false,
+   "tags": [
+    "fark",
+    "digerlerinden",
+    "neden sen",
+    "neden seni",
+    "seni neden",
+    "ilan",
+    "ayiran",
+    "one cikmak"
+   ]
+  },
+  {
+   "clip_id": "MLK_PRATIK_04",
+   "source_url": "https://www.youtube.com/watch?v=za4fu5uvl1Y&t=153s",
+   "video_id": "za4fu5uvl1Y",
+   "channel": "Assessment Systems",
+   "start_s": 153,
+   "end_s": 174,
+   "title": "Pratik yap ama ezberleme",
+   "transcript": "Yazarak ya da kendini kaydederek pratik yap. Kelimesi kelimesine ezberleme; yapısı belli bir hikâyeyi birkaç kez prova et.",
+   "transcript_kind": "ozet",
+   "verified": false,
+   "tags": [
+    "pratik",
+    "prova",
+    "ezber",
+    "ezberlemeli",
+    "calismali",
+    "hazirlik",
+    "heyecan",
+    "kayit al"
+   ]
+  },
+  {
+   "clip_id": "MLK_ORNEK_CEVAP_05",
+   "source_url": "https://www.youtube.com/watch?v=5TgSuRT-KLw&t=45s",
+   "video_id": "5TgSuRT-KLw",
+   "channel": "Deniz Akademi (DenizBank) — Henza Yetiş",
+   "start_s": 45,
+   "end_s": 90,
+   "title": "Kendini tanıtma: örnek bir cevap",
+   "transcript": "Kendinizden bahseder misiniz sorusu çok açık uçludur; görüşmeci eğitimini, deneyimini ve işe uygunluğunu duymak ister. Doğrudan cevap ver, çelişkiye düşme. Ardından doğum yeri, mezuniyet ve kısa bir deneyimle başlayan örnek cevap gelir.",
+   "transcript_kind": "ozet",
+   "verified": false,
+   "tags": [
+    "ornek cevap",
+    "ornek",
+    "nasil cevap",
+    "kendinizden bahseder misiniz",
+    "acik uclu",
+    "cevap ornegi"
+   ]
+  },
+  {
+   "clip_id": "MLK_KARIYER_HEDEF_06",
+   "source_url": "https://www.youtube.com/watch?v=5TgSuRT-KLw&t=114s",
+   "video_id": "5TgSuRT-KLw",
+   "channel": "Deniz Akademi (DenizBank) — Henza Yetiş",
+   "start_s": 114,
+   "end_s": 164,
+   "title": "Kariyer beklentin nedir? 5 yıl sonra?",
+   "transcript": "Kariyer beklentisi sorusu hedef odaklı olup olmadığını anlamak için sorulur. Hedefini tutarlı ve samimi anlat; '5 yıl sonra sizin yerinizde olacağım' gibi yapay cevaplardan kaçın.",
+   "transcript_kind": "ozet",
+   "verified": false,
+   "tags": [
+    "kariyer hedef",
+    "kariyer beklenti",
+    "5 yil",
+    "bes yil",
+    "kendini nerede goruyorsun",
+    "hedefin",
+    "gelecek"
+   ]
+  },
+  {
+   "clip_id": "MLK_POZISYON_BECERI_07",
+   "source_url": "https://www.youtube.com/watch?v=5TgSuRT-KLw&t=170s",
+   "video_id": "5TgSuRT-KLw",
+   "channel": "Deniz Akademi (DenizBank) — Henza Yetiş",
+   "start_s": 170,
+   "end_s": 219,
+   "title": "Bu pozisyon hangi becerileri gerektirir?",
+   "transcript": "Pozisyonun gerektirdiği becerileri sormak, işi gerçekten isteyip istemediğini ölçer. Genel cevaplar verme; pozisyona özgü becerileri say. Örneğin satış için güçlü iletişim ve güler yüz.",
+   "transcript_kind": "ozet",
+   "verified": false,
+   "tags": [
+    "beceri",
+    "yetkinlik",
+    "pozisyon",
+    "gerektir",
+    "nitelik",
+    "hangi ozellik",
+    "is icin"
+   ]
+  },
+  {
+   "clip_id": "MLK_GUCLU_ZAYIF_08",
+   "source_url": "https://www.youtube.com/watch?v=5TgSuRT-KLw&t=219s",
+   "video_id": "5TgSuRT-KLw",
+   "channel": "Deniz Akademi (DenizBank) — Henza Yetiş",
+   "start_s": 219,
+   "end_s": 277,
+   "title": "Güçlü ve zayıf yönlerin neler?",
+   "transcript": "Güçlü yönlerine örnek ver, gelişime açık yönlerini yapıcı anlat. Zayıflığı fırsat olarak çerçevele, 'yapamıyorum' gibi olumsuz ifadelerden kaçın. Ardından iletişim ve İngilizce çalışma üzerine örnek cevap.",
+   "transcript_kind": "ozet",
+   "verified": false,
+   "tags": [
+    "zayif yon",
+    "guclu yon",
+    "zayifligin",
+    "eksik",
+    "gelisime acik",
+    "kusur",
+    "zayif"
+   ]
+  },
+  {
+   "clip_id": "MLK_SIRKET_ARASTIRMA_09",
+   "source_url": "https://www.youtube.com/watch?v=5TgSuRT-KLw&t=291s",
+   "video_id": "5TgSuRT-KLw",
+   "channel": "Deniz Akademi (DenizBank) — Henza Yetiş",
+   "start_s": 291,
+   "end_s": 350,
+   "title": "Şirketimizi araştırdın mı?",
+   "transcript": "Görüşmeci gerçek ilgini ölçer. Şirketi önceden araştır; tahmin yürütme, emin olmadığın rakam ve operasyon detayı verme. Örnek: web sitesini inceledim, sosyal medyadan takip ediyorum.",
+   "transcript_kind": "ozet",
+   "verified": false,
+   "tags": [
+    "sirket",
+    "arastir",
+    "neden biz",
+    "bizi neden",
+    "firmayi",
+    "sirketimiz hakkinda",
+    "ne biliyorsun"
+   ]
+  },
+  {
+   "clip_id": "MLK_MOTIVASYON_10",
+   "source_url": "https://www.youtube.com/watch?v=5TgSuRT-KLw&t=360s",
+   "video_id": "5TgSuRT-KLw",
+   "channel": "Deniz Akademi (DenizBank) — Henza Yetiş",
+   "start_s": 360,
+   "end_s": 403,
+   "title": "Seni ne motive eder?",
+   "transcript": "Bu soru işverenden beklentini ve seni neyin motive ettiğini öğrenmek içindir. Samimi ve uygun etkenleri söyle, para konusuna girme: gelişim fırsatları, ekip çalışması.",
+   "transcript_kind": "ozet",
+   "verified": false,
+   "tags": [
+    "motivasyon",
+    "motive",
+    "seni ne",
+    "calisma ortami",
+    "ekip",
+    "takim",
+    "maas disinda"
+   ]
+  },
+  {
+   "clip_id": "CV_ATS_11",
+   "source_url": "https://www.youtube.com/watch?v=9Uc2sZ2TmvU&t=20s",
+   "video_id": "9Uc2sZ2TmvU",
+   "channel": "De Kimmiş ?",
+   "start_s": 20,
+   "end_s": 55,
+   "title": "ATS: CV'n neden ilk elemede düşer?",
+   "transcript": "CV iş, burs ve akademik başvurularda kullanılır. Şirketler her CV'yi okumak yerine aday takip sistemi (ATS) kullanır; CV başvurduğun işe uymalı ve ilgili anahtar kelimeleri içermeli. Güzel tasarım tek başına yetmez.",
+   "transcript_kind": "ozet",
+   "verified": false,
+   "tags": [
+    "ats",
+    "aday takip",
+    "eleme",
+    "elendim",
+    "anahtar kelime",
+    "donus yok",
+    "cevap gelmiyor",
+    "otomatik"
+   ]
+  },
+  {
+   "clip_id": "CV_ILANA_GORE_12",
+   "source_url": "https://www.youtube.com/watch?v=9Uc2sZ2TmvU&t=55s",
+   "video_id": "9Uc2sZ2TmvU",
+   "channel": "De Kimmiş ?",
+   "start_s": 55,
+   "end_s": 85,
+   "title": "CV'yi ilana göre uyarla (yapay zekâ ile)",
+   "transcript": "İlan metnini yapay zekâya verip ilana uygun başvuru ve CV içeriği iste. Ardından tasarımı Canva ile yap; örnek olarak Kariyer.net'teki bir ilana bakılır.",
+   "transcript_kind": "ozet",
+   "verified": false,
+   "tags": [
+    "ilana gore",
+    "uyarla",
+    "chatgpt",
+    "yapay zeka",
+    "on yazi",
+    "niyet mektubu",
+    "basvuru mektubu"
+   ]
+  },
+  {
+   "clip_id": "CV_LINKEDIN_13",
+   "source_url": "https://www.youtube.com/watch?v=9Uc2sZ2TmvU&t=312s",
+   "video_id": "9Uc2sZ2TmvU",
+   "channel": "De Kimmiş ?",
+   "start_s": 312,
+   "end_s": 348,
+   "title": "LinkedIn linkini ekle, LinkedIn'den de başvur",
+   "transcript": "CV'ye LinkedIn linkini eklemeyi unutma. İş ararken LinkedIn hesabı aç; işverenlere dünya çapında ulaşan bir başvuru kanalıdır, oradan da başvur.",
+   "transcript_kind": "ozet",
+   "verified": false,
+   "tags": [
+    "linkedin",
+    "profil",
+    "baglanti",
+    "network",
+    "ag",
+    "sosyal medya"
+   ]
+  },
+  {
+   "clip_id": "CV_KISISEL_EGITIM_14",
+   "source_url": "https://www.youtube.com/watch?v=9Uc2sZ2TmvU&t=356s",
+   "video_id": "9Uc2sZ2TmvU",
+   "channel": "De Kimmiş ?",
+   "start_s": 356,
+   "end_s": 396,
+   "title": "CV'de kişisel bilgiler ve eğitim bölümü",
+   "transcript": "Kişisel bilgiler: ad, adres, telefon, e-posta, LinkedIn. Eğitim: lise, lisans, yüksek lisans; okul, bölüm, mezuniyet tarihi ve not ortalaması. Ek kursları da yaz.",
+   "transcript_kind": "ozet",
+   "verified": false,
+   "tags": [
+    "kisisel bilgi",
+    "egitim",
+    "not ortalamasi",
+    "gano",
+    "kurs",
+    "sertifika",
+    "iletisim bilgisi",
+    "ne yazmali"
+   ]
+  },
+  {
+   "clip_id": "CV_DENEYIM_BECERI_15",
+   "source_url": "https://www.youtube.com/watch?v=9Uc2sZ2TmvU&t=396s",
+   "video_id": "9Uc2sZ2TmvU",
+   "channel": "De Kimmiş ?",
+   "start_s": 396,
+   "end_s": 424,
+   "title": "İş deneyimi ve beceriler nasıl yazılır?",
+   "transcript": "İş deneyimi en önemli bölümlerden biri: en yeniden eskiye doğru şirket, pozisyon, tarihler ve ana sorumluluklar. Ardından teknik beceriler, dil becerileri ve diğer etkinlikler.",
+   "transcript_kind": "ozet",
+   "verified": false,
+   "tags": [
+    "is deneyimi",
+    "deneyim",
+    "sorumluluk",
+    "tersten",
+    "kronolojik",
+    "beceriler",
+    "dil",
+    "teknik beceri"
+   ]
+  },
+  {
+   "clip_id": "CV_REFERANS_16",
+   "source_url": "https://www.youtube.com/watch?v=9Uc2sZ2TmvU&t=424s",
+   "video_id": "9Uc2sZ2TmvU",
+   "channel": "De Kimmiş ?",
+   "start_s": 424,
+   "end_s": 444,
+   "title": "Başarılar, ödüller ve referanslar",
+   "transcript": "Ödül, burs ve başarıları ekle. Referans bölümü önemlidir: 'referanslar talep üzerine verilir' yazabilir, son işinden referans alabilirsin.",
+   "transcript_kind": "ozet",
+   "verified": false,
+   "tags": [
+    "referans",
+    "odul",
+    "burs",
+    "basari",
+    "tavsiye"
+   ]
+  },
+  {
+   "clip_id": "CV_SABLON_CANVA_17",
+   "source_url": "https://www.youtube.com/watch?v=9Uc2sZ2TmvU&t=284s",
+   "video_id": "9Uc2sZ2TmvU",
+   "channel": "De Kimmiş ?",
+   "start_s": 284,
+   "end_s": 312,
+   "title": "Canva'da CV şablonu seç ve doldur",
+   "transcript": "Canva'da 'CV şablonu' aratınca yüzlerce şablon çıkar. İşverenin dikkatini çekecek birini seç; iş geçmişi, eğitim ve sertifikaları gir. İçerik Türkçe ya da İngilizce olabilir.",
+   "transcript_kind": "ozet",
+   "verified": false,
+   "tags": [
+    "canva",
+    "sablon",
+    "tasarim",
+    "gorsel",
+    "ingilizce cv",
+    "format"
+   ]
+  },
+  {
+   "clip_id": "CV_DENEYIMSIZ_18",
+   "source_url": "https://www.youtube.com/watch?v=eXgHqbPD9ug&t=44s",
+   "video_id": "eXgHqbPD9ug",
+   "channel": "Tunahan T Kösekahya",
+   "start_s": 44,
+   "end_s": 72,
+   "title": "Deneyimin azken CV'yi doldurmak",
+   "transcript": "Temel bilgiler: ad, adres, telefon, e-posta, profil, bölüm ve önceki işler. İkinci sınıf öğrencisinin iş deneyimi azdır; CV'yi olabildiğince doldur ama abartma ve yalan yazma.",
+   "transcript_kind": "ozet",
+   "verified": false,
+   "tags": [
+    "deneyimsiz",
+    "deneyimim yok",
+    "tecrube yok",
+    "ogrenci",
+    "ilk cv",
+    "bos",
+    "staj icin cv",
+    "yeni mezun"
+   ]
+  },
+  {
+   "clip_id": "CV_FOTOGRAF_19",
+   "source_url": "https://www.youtube.com/watch?v=eXgHqbPD9ug&t=85s",
+   "video_id": "eXgHqbPD9ug",
+   "channel": "Tunahan T Kösekahya",
+   "start_s": 85,
+   "end_s": 103,
+   "title": "CV'ye fotoğraf koymalı mıyım?",
+   "transcript": "Bazı İK çalışanları fotoğrafı gereksiz bulur; konuşmacı ise fotoğrafın önemli olduğunu düşünür. Ardından projeler ve sertifikaların listelendiği bir CV örneği gösterilir.",
+   "transcript_kind": "ozet",
+   "verified": false,
+   "tags": [
+    "fotograf",
+    "foto",
+    "resim",
+    "vesikalik",
+    "resimli"
+   ]
+  },
+  {
+   "clip_id": "CV_WORD_PDF_20",
+   "source_url": "https://www.youtube.com/watch?v=eXgHqbPD9ug&t=128s",
+   "video_id": "eXgHqbPD9ug",
+   "channel": "Tunahan T Kösekahya",
+   "start_s": 128,
+   "end_s": 169,
+   "title": "Word şablonuyla CV hazırla, PDF olarak kaydet",
+   "transcript": "Word'de şablonlar bölümünden 'diğer şablonlar'a gir, 'özgeçmiş' arat. Şablonu aç, fotoğrafını ve adını gir, Dosya > Dışa Aktar ile PDF olarak kaydet.",
+   "transcript_kind": "ozet",
+   "verified": false,
+   "tags": [
+    "word",
+    "pdf",
+    "kaydet",
+    "sablon",
+    "dosya",
+    "indir"
+   ]
+  },
+  {
+   "clip_id": "FALLBACK",
+   "source_url": "https://www.youtube.com/watch?v=5TgSuRT-KLw&t=7s",
+   "video_id": "5TgSuRT-KLw",
+   "channel": "Deniz Akademi (DenizBank) — Henza Yetiş",
+   "start_s": 7,
+   "end_s": 38,
+   "title": "Bunu bilemem; ama en sık sorulan mülakat sorularına bakalım",
+   "transcript": "En sık sorulan altı mülakat sorusuna giriş: konuşmacı 1000'den fazla adayla görüşmüş bir işe alım uzmanı olarak bu soruları ve neden sorulduklarını anlatacağını söyler.",
+   "transcript_kind": "ozet",
+   "verified": false,
+   "tags": [
+    "fallback",
+    "yedek"
+   ],
+   "role": "fallback"
+  }
+ ]
+}
