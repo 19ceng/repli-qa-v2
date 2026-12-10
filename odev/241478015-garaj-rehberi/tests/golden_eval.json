@@ -16,7 +16,7 @@
   },
   {
     "type": "normal",
-    "question": "Lastik dişleri aşınmış mı nasıl anlarım?",
+    "question": "Lastiğin iç kenarı düzensiz aşınmış, neye bakmalıyım?",
     "expected_clip_id": "dis"
   },
   {
@@ -36,12 +36,12 @@
   },
   {
     "type": "normal",
-    "question": "Far ampulü ile LED far farkı nedir?",
+    "question": "Kısa far ve uzun farın farkı ne?",
     "expected_clip_id": "far"
   },
   {
     "type": "normal",
-    "question": "Akü neyi besler?",
+    "question": "Akü neden durduk yere boşalır?",
     "expected_clip_id": "aku"
   },
   {
@@ -51,7 +51,7 @@
   },
   {
     "type": "normal",
-    "question": "Antifriz ne işe yarar?",
+    "question": "Antifriz donma koruması nasıl kontrol edilir?",
     "expected_clip_id": "antifriz"
   },
   {
@@ -156,7 +156,7 @@
   },
   {
     "type": "normal",
-    "question": "Emniyet kemeri ne işe yarar?",
+    "question": "Emniyet kemeri geri sarmıyor, neyi kontrol ettirmeliyim?",
     "expected_clip_id": "kemer"
   },
   {
@@ -166,8 +166,8 @@
   },
   {
     "type": "normal",
-    "question": "Arka camdaki ince teller ne işe yarar?",
-    "expected_clip_id": "rezistans"
+    "question": "Arka sis lambasının simgesi ne işe yarar?",
+    "expected_clip_id": "sis-fari"
   },
   {
     "type": "normal",
@@ -191,7 +191,7 @@
   },
   {
     "type": "normal",
-    "question": "Araba içindeki dönen ok ne işe yarıyor?",
-    "expected_clip_id": "havalandirma"
+    "question": "Jantın üzerindeki bijonlar ne işe yarar?",
+    "expected_clip_id": "bijon"
   }
 ]

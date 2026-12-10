@@ -30,7 +30,8 @@ class CatalogTests(unittest.TestCase):
 
     def test_companion_videos_reference_known_topics_and_bounded_originals(self):
         videos = json.loads((Path(__file__).resolve().parents[1] / "public/videos.json").read_text(encoding="utf8"))
-        self.assertGreaterEqual(len(videos), 2)
+        self.assertEqual(set(videos), set(CATALOG) - {FALLBACK})
+        self.assertGreaterEqual(len(videos), 20)
         for clip_id, video in videos.items():
             with self.subTest(clip_id=clip_id):
                 self.assertIn(clip_id, CATALOG)

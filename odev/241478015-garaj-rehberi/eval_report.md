@@ -4,8 +4,8 @@ Aynı 39 soru. Gecikme yönlendiriciyi ölçer. Token ve maliyet, sağlayıcı k
 
 | Mod | Top-1 | Geçersiz ID | Fallback | Ortalama ms | p95 ms | Token/soru | USD/soru |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Yalnızca anahtar kelime | 37/39 (94.9%) | 0.0% | 28.2% | 0.065 | 0.129 | 0.00 | 0.00000000 |
-| qwen/qwen3.6-flash | 39/39 (100.0%) | 0.0% | 23.1% | 74.248 | 947.648 | 61.85 | 0.00001225 |
+| Yalnızca anahtar kelime | 37/39 (94.9%) | 0.0% | 28.2% | 0.078 | 0.144 | 0.00 | 0.00000000 |
+| qwen/qwen3.6-flash | 39/39 (100.0%) | 0.0% | 23.1% | 99.459 | 1322.283 | 66.31 | 0.00001301 |
 
 ## Yalnızca anahtar kelime
 

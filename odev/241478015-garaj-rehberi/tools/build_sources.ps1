@@ -8,7 +8,7 @@ $work = Join-Path ([IO.Path]::GetTempPath()) ('garaj-v2-audio-' + [guid]::NewGui
 [IO.Directory]::CreateDirectory($work) | Out-Null
 [IO.Directory]::CreateDirectory((Join-Path (Get-Location) 'public/sources')) | Out-Null
 $groups = [ordered]@{
- 'gorus-ve-kabin'=@('silecek','cam-suyu','polen','far','sinyal','rezistans','havalandirma')
+ 'gorus-ve-kabin'=@('silecek','cam-suyu','polen','far','sinyal','sis-fari','bijon')
  'tekerlek-ve-guvenlik'=@('basinc','dis','stepne','kemer','tpms','kriko','rot')
  'motor-ve-elektrik'=@('yag','aku','hava','antifriz','sigorta','sarj','yardim')
 }
