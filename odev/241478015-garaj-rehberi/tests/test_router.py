@@ -17,6 +17,16 @@ class RoutingRegressionTests(unittest.TestCase):
         self.assertEqual(result["clip_id"], "yardim")
         self.assertEqual(result["layer"], "fallback")
 
+    def test_oil_dipstick_description_matches_without_a_model(self):
+        for question in ("Kaputun altında halkasından tutup çektiğim metal çubuk neyi ölçüyor?",
+                         "Kaputun altındaki halkalı çubuk ne işe yarar?",
+                         "Halkalı metal çubuk neyi ölçüyor?"):
+            with self.subTest(question=question):
+                result = route(question, lambda _: self.fail("a clear description called the model"))
+                self.assertEqual(result["clip_id"], "yag")
+                self.assertEqual(result["layer"], "keyword")
+        self.assertTrue(route("Metal çubuk ne işe yarıyor?")["fallback"])
+
     def test_model_extra_content_is_rejected(self):
         result = route("Katalogda doğrudan eşleşmeyen bir soru",
                        lambda _: {"clip_id": "silecek", "answer": "Yeni içerik"})
