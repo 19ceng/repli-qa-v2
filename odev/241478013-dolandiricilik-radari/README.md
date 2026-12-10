@@ -94,20 +94,18 @@ düşüyor, hiçbir koşuda geçersiz `clip_id` çıkmadı. Ayrıntı: `eval_rep
 
 ## AI ajan beyanı
 
-Bu ödevde Claude Code ajanını **katalog damıtma betikleri, karar motoru, testler, arayüz, eval koşucusu ve bu README**
-için kullandım. Konuyu ve yayın yöntemini ben seçtim. Gemini anahtarını ve Vercel girişini kendim ayarladım.
-Ajanın çıktısını testler, `commit-msg` kancası ve eval raporu üzerinden kontrol ettim. Hatalı çıkan yerleri
-düzelttirdim.
-
-**Ajan "bitti / testler geçiyor" dedi ama öyle değildi mi? Evet, birkaç kez:**
-
-- Kesim betiği tüm parçaları ürettiğinde iki klip 60 sn'yi aşıyordu (polis/savcı ve ATM). Bunu `python tools/distill/cut.py`
-  içindeki 10–60 sn kontrolü ve `python -X utf8 -m unittest discover -s tests` içindeki süre testi gösterdi.
-  Bitiş cümleleri öne çekilerek düzeltildi.
-- `commit-msg` kancası kurulduğunda, henüz `tests/` klasörü olmayan ilk commit'lerde
-  "Start directory is not importable" hatasıyla commit'i reddetti. Bunu `git commit` çıktısı gösterdi.
-- Bir anahtar kelimede Latin "e" yerine Kiril "е" vardı, eşleşme hiç tetiklenmiyordu. Bunu birim testi yakaladı.
-- Windows konsolunda (cp1254) Türkçe ve emoji çıktısı programı çökertiyordu. Bunu `python eval.py` gösterdi.
-  `-X utf8` ve stream yeniden yapılandırmasıyla düzeltildi.
-
-Her düzeltmeden sonra aynı komutu tekrar çalıştırıp yeşil olduğunu gördükten sonra commit attım.
+- **Ajanı hangi adımda kullandım?** Claude Code ajanını katalog damıtma betikleri (`tools/distill/`), karar motoru
+  (`src/`), testler, arayüz, eval koşucusu ve bu README için kullandım. Konuyu ve yayın yöntemini ben seçtim, Gemini
+  anahtarını ve Vercel hesabını kendim ayarladım. Ajanın çıktısını testler, `commit-msg` kancası ve eval raporu
+  üzerinden kontrol ettim.
+- **"Bitti" denip bitmeyen durum 1 — LLM katmanı hiç çalışmıyordu:** Hibrit mod hazır görünüyordu ve birim testleri
+  yeşildi (LLM sahte fonksiyonla test ediliyor). Ama `python -X utf8 eval.py` ilk gerçek koşuda katman dağılımını
+  **llm %0, token 0** gösterdi. Nedeni, `gemini-2.5-flash-lite` modelinin yeni hesaplara 404 dönmesi ve her çağrının
+  sessizce fallback'e düşmesiydi. Önce kırmızı test (`98400fa`), sonra düzeltme (`bf39c7a`) ile 3.5 Flash-Lite'a geçildi.
+- **Durum 2 — süre sınırı:** Kesim betiği bütün parçaları üretti, ama iki klip 60 sn'yi aşıyordu.
+  `python -X utf8 -m unittest discover -s tests` içindeki süre testi bunu yakaladı.
+- **Durum 3 — kanca ve karakter hataları:** `commit-msg` kancası, `tests/` klasörünün henüz olmadığı ilk commit'lerde
+  "Start directory is not importable" hatasıyla commit'i reddetti (`git commit` çıktısında görüldü). Ayrıca bir anahtar
+  kelimede Latin "e" yerine Kiril "е" vardı; birim testi yakaladı.
+- **Test dosyalarına dokunuldu mu?** Testler kodu kolaylaştırmak için gevşetilmedi. Test dosyalarındaki bütün
+  değişiklikler PR açıklamasında commit commit listelendi.
