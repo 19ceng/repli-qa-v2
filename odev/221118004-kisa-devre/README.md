@@ -28,9 +28,24 @@ Takım kırmızıysa commit reddedilir. Tek istisna TDD'nin kırmızı adımıd�
 kabul edilir. Böylece geçmişte her davranış için önce kırmızı test, hemen ardından onu
 yeşile çeviren kod commit'i görünür. Kod değiştiren hiçbir commit kırmızı takımla atılamaz.
 
+## Katalog nasıl damıtıldı
+
+Kaynak havuzundaki 32 videonun bilgileri ve altyazıları yt-dlp ile çevrimdışı indirildi
+(`tools/videolar.tsv`). Her soru için bir Python betiği, altyazıda anahtar terimlerin geçtiği
+45 saniyelik pencereleri ve YouTube'un "en çok tekrar izlenen" zirvelerini aday olarak listeledi.
+Aralıklar bu adaylardan elle seçilip `tools/kaynaklar.tsv`'ye yazıldı. 33 klip var, bir video iki
+farklı soruda kullanılıyor. `node tools/build_catalog.mjs <altyazı-klasörü>` bu iki tablodan
+`catalog.json`'ı üretiyor. Her klibin `transcript` alanı, altyazının o aralığa düşen kısmı.
+Altyazı dosyaları repoya eklenmedi.
+
+Her klibin nasıl doğrulandığı `verified_by` alanında yazıyor. 8 klipte sonucun gerçekten
+göründüğü, videonun önizleme (storyboard) kareleri birleştirilerek gözle kontrol edildi. 24 klip
+altyazı metniyle doğrulandı. 1 klip (E25) yalnızca kısmen doğrulanabildi.
+
 ## Demo video
 
 Canlı site: https://watthappens.vercel.app/
+YouTube: https://youtu.be/hwcdyWT1hZI
 
 [demo.mp4](demo.mp4) (81 sn). Kayıt yerel sunucuda (`node src/main.mjs`), model katmanı
 Gemini 3.5 Flash Lite ile alındı. Videonun üstüne sonradan yazı eklenmedi. Sırası:
@@ -47,27 +62,19 @@ birkaç saniye siyah kare görünüyor. Normal tarayıcıda klip oynuyor.
 
 ## AI Ajan Beyanı
 
-**Kullanılan araç:** Claude Code (Claude Opus 5.5), tek ajan oturumunda. Kodu, testleri,
-katalog taslağını, eval raporunu ve demo kaydını ajan yazdı ya da üretti. Her davranışta önce
-kırmızı testi, ardından onu geçiren kodu ayrı commit olarak attı. Alan seçimi, model seçimi
-(yerel qwen2.5:3b, Ollama Cloud, en sonda Gemini) ve uygulamanın adı benim kararımdı.
-
-**Ajanın hatası ya da eksiği olarak yakalanan ve düzeltilen noktalar:**
-
-1. Model katalogda olmayan bir `clip_id` döndürebiliyordu. `clip_id` enum şemasıyla
-   sınırlandı. Liste dışı cevap gelince yedek klip oynuyor.
-2. E11 klibinin katalog sorusu videoda görünenle uyuşmuyordu. Soru düzeltildi. Her klibin aralığı
-   doğrulandı ve yöntemi `verified_by` alanında yazıyor: 24'ü altyazıyla, 8'i görüntüye
-   bakılarak, 1'i kısmen.
-3. Tehlike kuralları "şalter", yumuşatılmış "kalp" ifadelerini ve "kapıl-" kökünü kaçırıyordu.
-   Bu, eval hata analizinde çıktı. Kurallar test-önce eklendi.
-4. Uzak bir model adresi gerçek anahtar olmadan tanımlanınca model açık kalıyor ve her istek
-   hataya düşüyordu. Bu durumda model artık kapalı kalıyor, kural katmanı ve yedek klip cevap veriyor.
-5. Model hata mesajları API anahtarını sızdırabilirdi. Anahtar hata metinlerinde maskeleniyor,
-   geçersiz karakterli anahtar baştan reddediliyor.
-6. Gemini ile p95 gecikme 4008 ms çıktı ve SPEC'teki 2500 ms eşiğini tutmadı. Eşik
-   gevşetilmedi. Raporda "tutmadı" olarak duruyor.
-
-**Doğrulama:** Her davranış için geçmişte önce `Add failing test` commit'i, hemen ardından onu
-yeşile çeviren commit var. `hooks/commit-msg` takım kırmızıyken kod commit'ini reddediyor.
-Teslim anında `npm test`: 166 test, 166 geçti.
+- **Ajanı hangi adımda kullandım:** Claude Code (Claude Opus 5.5) ile katalog taslağını, SPEC'i,
+  testleri, kodu, eval raporunu ve demo kaydını hazırladım. Ajan her davranışta önce kırmızı testi,
+  ardından onu geçiren kodu ayrı commit olarak attı. Alan, model seçimi (yerel qwen2.5:3b,
+  Ollama Cloud, en sonda Gemini) ve uygulamanın adı benim kararımdı. Son arayüz değişikliğinde
+  (katman ve gecikmenin klibin altında görünmesi) testi `test-writer`, kodu `implementer` alt
+  ajanı yazdı, `ui-reviewer` inceledi.
+- **"Teslim edildi" dedi, edilmemişti:** Ajan PR'ı açıp ödevin teslim edildiğini söyledi. PR ise
+  arşiv reposu `seyyah/repli-qa`'ya açılmıştı. Ödev metnini okuyunca fark ettim.
+  `gh pr list --repo 19ceng/repli-qa-v2 --author karafft` doğru PR'ın hâlâ taslakta beklediğini
+  gösterdi. Yanlış PR kapatıldı.
+- **"Top-1 42/45 oldu" dedi, ölçülmemişti:** Kural düzeltmelerinden sonra ajanın bildirdiği
+  39/45 → 42/45 artışı, kayıtlı model yanıtlarıyla yapılmış bir simülasyondu. Laptopta
+  `npm run eval` ile gerçek koşu yapılınca sonuç doğrulandı (`eval_report.md`, "Gerçek koşu").
+- **Testi kolaylaştırarak yeşile çekmesin diye:** `hooks/commit-msg` takım kırmızıyken kod
+  commit'ini reddediyor. Kırmızı adım yalnızca `tests/` dosyalarını değiştirebiliyor. Mevcut
+  testleri değiştiren her commit PR açıklamasında listelendi.
