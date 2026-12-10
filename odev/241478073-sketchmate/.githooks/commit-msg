@@ -1,0 +1,11 @@
+#!/bin/sh
+# Regresyon kapısı: her commit'ten önce tüm test takımı çalışır; kırmızıysa commit reddedilir.
+# Tek istisna TDD'nin bilinçli kırmızı adımıdır: mesajı "test(red):" ile başlayan, yalnızca test ekleyen commit.
+# Kurulum (repo kökünde, bir kez): git config core.hooksPath odev/241478073-sketchmate/.githooks
+DIR="odev/241478073-sketchmate"
+git diff --cached --name-only | grep -q "^$DIR/" || exit 0
+if head -1 "$1" | grep -q '^test(red):'; then
+  echo "[regresyon] TDD kırmızı adımı: testlerin başarısız olması beklenir, kapı atlandı."; exit 0
+fi
+( cd "$DIR" && npm test --silent >/dev/null 2>&1 ) || { echo "[regresyon] npm test kırmızı — commit reddedildi."; exit 1; }
+echo "[regresyon] npm test yeşil."
