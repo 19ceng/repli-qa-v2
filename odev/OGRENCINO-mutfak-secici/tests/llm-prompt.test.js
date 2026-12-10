@@ -7,7 +7,7 @@ import catalog from '../catalog.json' with { type: 'json' };
 const IDS = catalog.clips.map((c) => c.clip_id);
 
 describe('LLM istemi ve şeması', () => {
-  it.fails('istem soruyu ve her klibin yalnızca clip_id, title, tags alanlarını içerir', () => {
+  it('istem soruyu ve her klibin yalnızca clip_id, title, tags alanlarını içerir', () => {
     const p = buildPrompt('soğan nasıl doğranır', catalog);
     expect(p).toContain('soğan nasıl doğranır');
     for (const c of catalog.clips) {
@@ -21,7 +21,7 @@ describe('LLM istemi ve şeması', () => {
     }
   });
 
-  it.fails('şemadaki clip_id enum\'u katalogdaki ID\'lerle (fallback dahil) birebir aynı', () => {
+  it('şemadaki clip_id enum\'u katalogdaki ID\'lerle (fallback dahil) birebir aynı', () => {
     const s = buildSchema(catalog);
     expect(s.type).toBe('object');
     expect(s.properties.clip_id.type).toBe('string');
