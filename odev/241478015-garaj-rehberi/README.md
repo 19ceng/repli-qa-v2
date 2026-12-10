@@ -32,7 +32,7 @@ TDD commit’inde v2 karar sözleşmesi testleri önce kırmızı olarak kaydedi
 
 ## Sınıfta göster
 
-Uygulamada **Sınıfta dene** kartları soruyu tek tıklamayla gönderir. Camda çizgi örneğiyle normal seçimi, akü/sigorta örneğiyle belirsizliği ve seçim değiştirme isteğiyle güvenli fallback'i göster. Yeşil aralık, oynatılan kısmın uzun kayıttaki yerini gösterir. **Video bölümleri** kartları sayfa açılır açılmaz kısa aralıkları site içinde veya YouTube’da açmaya izin verir. **Kayıt kataloğunu keşfet** bölümünde arama yapabilir, bir aralığı doğrudan önizleyebilirsin. [84 saniyelik demo](demo.mp4).
+Uygulamada **Sınıfta dene** kartları soruyu tek tıklamayla gönderir. Camda çizgi örneğiyle normal seçimi, akü/sigorta örneğiyle belirsizliği ve seçim değiştirme isteğiyle güvenli fallback'i göster. Yeşil aralık, oynatılan kısmın uzun kayıttaki yerini gösterir. Üstteki **Konu ara** alanı alttaki **Konular** listesini filtreler. Her konunun ses, site içi video ve YouTube seçenekleri aynı karttadır. [84 saniyelik demo](demo.mp4).
 
 ## Yayın
 
