@@ -15,11 +15,14 @@ export type Pre =
   | { kind: "keyword"; clip_id: string; confidence: number; reason: string }
   | { kind: "pass"; best?: { clip_id: string; score: number } };
 
+/** Etiket kelime başından eşleşir (Türkçe ekler: "mülakat" ↔ "mülakatta", "deneyim" ↔ "deneyimlerimi"). */
+export const tagHit = (f: string, tag: string) => f.includes(" " + fold(tag).trim());
+
 /** Etiket eşleşme skoru: çok kelimeli etiket daha özgüldür (kelime sayısı kadar puan). */
 export function keywordScores(text: string): { clip_id: string; score: number; hits: string[] }[] {
   const f = fold(text);
   return SELECTABLE.map((c) => {
-    const hits = c.tags.filter((t) => f.includes(fold(t)));
+    const hits = c.tags.filter((t) => tagHit(f, t));
     return { clip_id: c.clip_id, score: hits.reduce((a, t) => a + t.trim().split(/\s+/).length, 0), hits };
   }).sort((a, b) => b.score - a.score);
 }
@@ -36,7 +39,7 @@ export function prefilter(question: string): Pre {
   if (OFFTOPIC.some((w) => f.includes(` ${w}`)) && best.score === 0) return { kind: "fallback", reason: "alan dışı kelime" };
   if (best.score >= 2 && best.score >= (second?.score ?? 0) + 1) {
     const c = SELECTABLE.find((x) => x.clip_id === best.clip_id)!;
-    const hits = c.tags.filter((t) => f.includes(fold(t)));
+    const hits = c.tags.filter((t) => tagHit(f, t));
     return { kind: "keyword", clip_id: best.clip_id, confidence: Math.min(0.95, 0.55 + 0.1 * best.score), reason: `anahtar kelime: ${hits.slice(0, 3).join(", ")}` };
   }
   return { kind: "pass", best: best.score > 0 ? { clip_id: best.clip_id, score: best.score } : undefined };
