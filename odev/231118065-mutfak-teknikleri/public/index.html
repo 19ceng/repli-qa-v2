@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#f4efe5">
+  <title>Mutfak Teknikleri</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Mutfak Teknikleri ana sayfa">Mutfak<span>Teknikleri</span></a>
+    <a class="source-nav" href="#ornekler">Örnek sorular</a>
+  </header>
+  <main class="desk">
+    <section class="query-pane" aria-labelledby="main-heading">
+      <h1 id="main-heading">Hangi tekniği izlemek istersin?</h1>
+      <p class="intro">Malzemeyi veya kesim şeklini yaz. Soruna karşılık gelen kısa video bölümünü izle.</p>
+      <form id="question-form">
+        <label for="question">Mutfak sorun</label>
+        <input id="question" name="query" type="text" autocomplete="off" maxlength="500" placeholder="Havuç jülyen nasıl kesilir?">
+        <button class="primary" id="choose-button" type="submit">Klibi bul <span aria-hidden="true">→</span></button>
+      </form>
+      <section class="examples" id="ornekler" aria-labelledby="examples-heading">
+        <h2 id="examples-heading">Örnek sorular</h2>
+        <button type="button" class="example">Havuç jülyen nasıl kesilir?</button>
+        <button type="button" class="example">Soğanı piyazlık nasıl doğrarım?</button>
+        <button type="button" class="example">Yaprakları rulo yapıp nasıl ince şerit keserim?</button>
+      </section>
+    </section>
+    <section class="video-pane" aria-label="Klip ve karar bilgileri">
+      <div class="screen" id="screen">
+        <div id="placeholder" class="placeholder">
+          <img src="https://i.ytimg.com/vi/FTZ5fbo78Eo/hqdefault.jpg" alt="" width="480" height="360">
+          <button type="button" id="try-clip" class="preview-button">Jülyen örneğini izle <span aria-hidden="true">↗</span></button>
+        </div>
+        <div id="waiting" class="waiting" hidden>
+          <span class="wait-loop" aria-hidden="true"></span>
+          <span>Klip seçiliyor…</span>
+        </div>
+        <div id="media"></div>
+      </div>
+      <p id="status" class="sr-only" role="status"></p>
+      <div id="result" class="result" hidden>
+        <div class="clip-header">
+          <div>
+            <h2 id="clip-title"></h2>
+            <p id="clip-credit"></p>
+          </div>
+          <a id="source-link" class="source-link" href="/" target="_blank" rel="noopener noreferrer">Kaynağı aç ↗</a>
+        </div>
+        <button type="button" class="example" id="play-clip" hidden>Klibi oynat</button>
+        <dl class="decision">
+          <div><dt>Neden bu klip?</dt><dd id="reason"></dd></div>
+          <div><dt>Katman</dt><dd id="layer"></dd></div>
+          <div><dt>Gecikme</dt><dd id="latency"></dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
