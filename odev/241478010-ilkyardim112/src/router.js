@@ -1,12 +1,22 @@
 // JEV System One karar motoru — ilkyardim112
-// İskelet: LLM seçicisini doğrudan çağırır. Davranışlar TDD ile tek tek eklenecek.
 
 export function createRouter({ catalog, llm }) {
+  const fallbackId = catalog.fallback_clip_id;
+  const ids = new Set(catalog.clips.map((c) => c.clip_id));
+
+  function result(t0, clip_id, confidence, reason, layer) {
+    const fallback = clip_id === fallbackId;
+    return { clip_id, confidence, reason, fallback, layer: fallback ? "fallback" : layer, latency_ms: performance.now() - t0 };
+  }
+
   return {
     async route(question) {
       const t0 = performance.now();
       const reply = await llm(question, catalog.clips);
-      return { ...reply, layer: "llm", latency_ms: performance.now() - t0 };
+      if (!ids.has(reply.clip_id)) {
+        return result(t0, fallbackId, 0, `LLM katalog dışı id döndürdü (${String(reply.clip_id).slice(0, 40)})`, "fallback");
+      }
+      return { ...reply, ...result(t0, reply.clip_id, reply.confidence, reply.reason, "llm") };
     },
   };
 }
