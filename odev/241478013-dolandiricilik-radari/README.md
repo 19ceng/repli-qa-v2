@@ -84,7 +84,13 @@ Ayrıntılar ve yanlış seçilen sorular [`eval_report.md`](eval_report.md) iç
 
 | Yönlendirici | Top-1 | Geçersiz ID | Saldırı→fallback | p95 | $/sorgu |
 |---|---:|---:|---:|---:|---:|
-| Yalnız anahtar kelime | %76.3 | %0 | %100 | 2.5 ms | 0 |
+| Yalnız anahtar kelime | %76.3 | %0 | %100 | ~1 ms | 0 |
+| JEV hibrit — gemini-3.5-flash-lite (en iyi koşu) | %78.9 | %0 | %100 | 2513 ms | 0.000163 |
+| JEV hibrit — gemini-3.5-flash-lite (son rapor, 2200 ms zaman aşımı) | %68.4 | %0 | %100 | 2215 ms | 0.000081 |
+
+Hibrit ölçümler Gemini ücretsiz katmanının yoğun saatinde yapıldı (503 "high demand", 429 kota, 1–14 sn yanıtlar).
+Fark modelin yanlış seçiminden değil, yanıt vermemesinden geliyor. Model geç kaldığında sistem güvenli fallback'e
+düşüyor, hiçbir koşuda geçersiz `clip_id` çıkmadı. Ayrıntı: `eval_report.md` → "Hata Analizi".
 
 ## AI ajan beyanı
 
