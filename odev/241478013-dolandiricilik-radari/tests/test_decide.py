@@ -191,5 +191,38 @@ class LLMBoundaryTests(unittest.TestCase):
         self.assertEqual(set(schema["properties"]["clip_id"]["enum"]), CATALOG_IDS)
 
 
+class GeminiModelConfigTests(unittest.TestCase):
+    """gemini-2.5-flash-lite yeni hesaplara kapatıldı (404); varsayılan 3.5 Flash-Lite ve ona uygun ayarlar."""
+
+    def _env(self, **extra):
+        from unittest import mock
+        return mock.patch.dict("os.environ", {"GEMINI_API_KEY": "test-anahtar", **extra}, clear=True)
+
+    def test_default_gemini_model_is_available_to_new_accounts(self):
+        from llm import llm_from_env
+        with self._env():
+            fn, provider, model, _ = llm_from_env("gemini")
+        self.assertIsNotNone(fn)
+        self.assertEqual((provider, model), ("gemini", "gemini-3.5-flash-lite"))
+
+    def test_gemini3_payload_uses_minimal_thinking_level(self):
+        from llm import gemini_payload
+        options = [{"clip_id": "A", "title": "a", "tags": ["x"]}]
+        cfg = gemini_payload(VAGUE, options, model="gemini-3.5-flash-lite")["generationConfig"]
+        # Gemini 3 thinkingBudget kabul etmiyor (400 INVALID_ARGUMENT); düşünme seviyesi 'minimal' olmalı.
+        self.assertEqual(cfg.get("thinkingConfig"), {"thinkingLevel": "minimal"})
+
+    def test_cost_uses_gemini_35_flash_lite_list_price(self):
+        from llm import llm_from_env
+        with self._env():
+            _, _, _, prices = llm_from_env("gemini")
+        self.assertEqual(prices, (0.30, 2.50))
+
+    def test_load_env_accepts_string_path(self):
+        from llm import load_env
+        with self._env():
+            load_env(str(ROOT / "yok.env"))  # dosya yok → sessizce dönmeli, çökmemeli
+
+
 if __name__ == "__main__":
     unittest.main()
