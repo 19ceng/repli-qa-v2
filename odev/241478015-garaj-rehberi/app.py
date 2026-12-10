@@ -1,4 +1,5 @@
 import os
+import re
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -25,6 +26,44 @@ class LocalHandler(SimpleHTTPRequestHandler):
         if urlsplit(path).path == "/catalog.json":
             return str(ROOT / "catalog.json")
         return super().translate_path(path)
+
+    def send_head(self):
+        self.audio_bytes = None
+        path = Path(self.translate_path(self.path))
+        if path.suffix.lower() != ".mp3" or not path.is_file() or not self.headers.get("Range"):
+            return super().send_head()
+        size = path.stat().st_size
+        requested = re.fullmatch(r"bytes=(\d+)-(\d*)", self.headers["Range"])
+        if requested:
+            start = int(requested[1])
+            end = min(int(requested[2]), size - 1) if requested[2] else size - 1
+            if start <= end:
+                file = path.open("rb")
+                file.seek(start)
+                self.audio_bytes = end - start + 1
+                self.send_response(206)
+                self.send_header("Content-Type", "audio/mpeg")
+                self.send_header("Content-Length", str(self.audio_bytes))
+                self.send_header("Accept-Ranges", "bytes")
+                self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+                self.end_headers()
+                return file
+        self.send_response(416)
+        self.send_header("Content-Range", f"bytes */{size}")
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+        return None
+
+    def copyfile(self, source, outputfile):
+        if self.audio_bytes is None:
+            return super().copyfile(source, outputfile)
+        remaining = self.audio_bytes
+        while remaining:
+            data = source.read(min(remaining, 64 * 1024))
+            if not data:
+                break
+            outputfile.write(data)
+            remaining -= len(data)
 
     def do_POST(self):
         if self.path == "/api/route":
