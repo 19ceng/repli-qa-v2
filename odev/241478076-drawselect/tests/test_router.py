@@ -32,6 +32,31 @@ class TestDrawSelectRouter(unittest.TestCase):
         self.assertTrue(result["fallback"])
         self.assertEqual(result["layer"], "fallback")
 
+    def test_empty_input_falls_back_without_calling_llm(self) -> None:
+        """TEST 2: Boş girdi LLM çağrısı yapılmadan FALLBACK'e düşmeli."""
+        from src.router import route
+
+        calls = 0
+
+        def spy_llm(_query: str, _catalog: dict) -> dict:
+            nonlocal calls
+            calls += 1
+            return {
+                "clip_id": "SPHERE_SHADING_01",
+                "confidence": 0.9,
+                "reason": "Yanlışlıkla LLM çağrıldı.",
+                "fallback": False,
+                "layer": "llm",
+            }
+
+        for empty_query in ("", "   ", "\n\t"):
+            result = route(empty_query, llm_client=spy_llm)
+            self.assertEqual(result["clip_id"], "FALLBACK_01")
+            self.assertTrue(result["fallback"])
+            self.assertEqual(result["layer"], "fallback")
+
+        self.assertEqual(calls, 0, "Boş girdide LLM çağrılmamalıydı.")
+
 
 if __name__ == "__main__":
     unittest.main()
