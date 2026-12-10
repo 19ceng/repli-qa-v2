@@ -4,7 +4,7 @@ Kullanıcı acil durumu kendi cümlesiyle yazar ("arkadaşımın boğazına lokm
 Türk Kızılay ağırlıklı resmi eğitim videolarından önceden damıtılmış **28 klip + 1 fallback** içeren kataloğun içinden tam o anı
 gösteren **10–60 saniyelik** parçayı **seçer**. Seçilen parça YouTube gömülü oynatıcıda `start`/`end` ile oynatılır.
 
-- **Canlı uygulama:** _VERCEL_URL_
+- **Canlı uygulama:** https://ilkyardim112.vercel.app
 - **Sözleşme ve eşikler:** [SPEC.md](SPEC.md) (koddan önce commit edildi)
 - **Katalog:** [catalog.json](catalog.json) · **Değerlendirme:** [eval_report.md](eval_report.md)
 
