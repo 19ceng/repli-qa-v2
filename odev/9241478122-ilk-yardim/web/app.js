@@ -30,7 +30,10 @@ function play(clip, decision) {
   $("result").hidden = false;
   $("player").src = embedUrl(clip);
   $("r-title").textContent = clip.title;
-  $("band112").hidden = !clip.emergency_112;
+  // 112 bandı: karar varsa kararın bayrağı (klip bayrağı VEYA soruda kırmızı bayrak, SPEC §3.1), yoksa klibin bayrağı
+  $("band112").hidden = !(decision ? decision.emergency_112 : clip.emergency_112);
+  $("band-flag").textContent = decision && decision.red_flag ? ` (soruda kırmızı bayrak: “${decision.red_flag}”)` : "";
+  renderTrace(decision);
   const src = $("r-source");
   src.href = `${clip.source_url}&t=${clip.start_s}s`;
   src.textContent = clip.video_title;
@@ -59,6 +62,21 @@ function play(clip, decision) {
     add(`clip_id ${clip.clip_id}`, "mono");
   }
   $("result").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function renderTrace(decision) {
+  const ol = $("r-trace");
+  ol.replaceChildren();
+  $("trace-box").hidden = !(decision && decision.trace);
+  if (!decision || !decision.trace) return;
+  for (const s of decision.trace) {
+    const li = document.createElement("li");
+    li.className = s.hit ? "hit" : "pass";
+    const name = document.createElement("strong");
+    name.textContent = s.step;
+    li.append(name, ` — ${s.detail}`);
+    ol.append(li);
+  }
 }
 
 async function ask(query) {

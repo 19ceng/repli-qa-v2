@@ -53,3 +53,11 @@ details summary { cursor: pointer; color: var(--muted); font-size: .9rem; }
 .catalog li { margin: 3px 0; }
 footer { padding: 16px; font-size: .8rem; }
 @media (max-width: 560px) { form { flex-direction: column; } form button { padding: 10px; } }
+
+.trace-box { margin: .6rem 0; }
+.trace-box summary { cursor: pointer; font-weight: 600; }
+.trace { margin: .4rem 0 0; padding-left: 1.4rem; font-size: .88rem; display: flex; flex-wrap: wrap; gap: .25rem .4rem; list-style: none; padding-left: 0; }
+.trace li { padding: .15rem .55rem; border-radius: 999px; border: 1px solid #d8d8dc; color: #666; }
+.trace li.hit { border-color: #1a7f37; background: #e9f7ee; color: #12351f; }
+.trace li:last-child.hit { background: #1a7f37; color: #fff; }
+.trace li:last-child.hit strong { color: #fff; }
