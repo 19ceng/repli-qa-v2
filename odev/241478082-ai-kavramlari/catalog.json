@@ -116,7 +116,7 @@
     "start_s": 104,
     "end_s": 159,
     "title": "LoRA (Low-Rank Adaptation) ile Verimli İnce Ayar",
-    "transcript": "LoRA freezes the pretrained model weights and injects small trainable low-rank decomposition matrices into transformer layers, drastically lowering GPU memory requirements.",
+    "transcript": "[ajan özeti, birebir altyazı değil] LoRA freezes the pretrained model weights and injects small trainable low-rank decomposition matrices into transformer layers, drastically lowering GPU memory requirements.",
     "summary_tr": "Dev modelin tamamını eğitmek yerine yanına küçük ek matrisler takıp yalnızca onları eğitirsin. Ucuz ve hızlı ince ayar.",
     "needs_review": false,
     "tags": [
@@ -142,7 +142,7 @@
     "start_s": 133,
     "end_s": 185,
     "title": "Quantization (Kuantizasyon) Nedir?",
-    "transcript": "Quantization reduces the numerical precision of neural network weights from 16-bit or 32-bit floats down to 8-bit or 4-bit integers so large models fit on smaller hardware.",
+    "transcript": "[ajan özeti, birebir altyazı değil] Quantization reduces the numerical precision of neural network weights from 16-bit or 32-bit floats down to 8-bit or 4-bit integers so large models fit on smaller hardware.",
     "summary_tr": "Ağırlıkları 32 bit yerine 8 ya da 4 bit sayılarla saklarsın. Model küçülür, hızlanır, biraz da doğruluk kaybeder.",
     "needs_review": false,
     "tags": [
@@ -275,7 +275,7 @@
     "start_s": 20,
     "end_s": 74,
     "title": "RLHF (İnsan Geri Bildiriminden Pekiştirmeli Öğrenme)",
-    "transcript": "Reinforcement Learning from Human Feedback trains a reward model from human preference rankings and optimizes the LLM policy to align outputs with helpful, safe human expectations.",
+    "transcript": "[ajan özeti, birebir altyazı değil] Reinforcement Learning from Human Feedback trains a reward model from human preference rankings and optimizes the LLM policy to align outputs with helpful, safe human expectations.",
     "summary_tr": "İnsanlar model cevaplarını sıralar, bu tercihlerden bir ödül modeli öğrenilir ve model buna göre pekiştirilir.",
     "needs_review": false,
     "tags": [
@@ -327,7 +327,7 @@
     "start_s": 20,
     "end_s": 72,
     "title": "Multimodal LLM (Çok Kipli Yapay Zeka) Nedir?",
-    "transcript": "Multimodal models process and align multiple data modalities—such as text, images, audio, and video—within a unified representation space rather than handling text alone.",
+    "transcript": "[ajan özeti, birebir altyazı değil] Multimodal models process and align multiple data modalities—such as text, images, audio, and video—within a unified representation space rather than handling text alone.",
     "summary_tr": "Metnin yanında görsel, ses ve videoyu da aynı modelde anlayabilen yapay zekâ.",
     "needs_review": false,
     "tags": [
@@ -429,7 +429,7 @@
     "start_s": 90,
     "end_s": 145,
     "title": "Zero-Shot ve Few-Shot Öğrenme Nedir?",
-    "transcript": "Zero-shot prompting asks a model to perform a task with no prior examples, while few-shot prompting supplies a handful of input-output demonstrations right inside the prompt.",
+    "transcript": "[ajan özeti, birebir altyazı değil] Zero-shot prompting asks a model to perform a task with no prior examples, while few-shot prompting supplies a handful of input-output demonstrations right inside the prompt.",
     "summary_tr": "Zero-shot: hiç örnek vermeden görev istemek. Few-shot: istemin içine birkaç örnek koyup kalıbı göstermek.",
     "needs_review": false,
     "tags": [
@@ -507,7 +507,7 @@
     "start_s": 130,
     "end_s": 185,
     "title": "Overfitting ve Underfitting (Sıfırdan Yapay Zeka Dersleri 44)",
-    "transcript": "[DOĞRULANACAK] Bu aralıkta söylenen cümle, videonun YouTube transkriptinden birebir girilecek. Konu: Model eğitim verisini ezberler ve yeni veride çuvallar. Soruları ezberleyip konuyu anlamamak gibi.",
+    "transcript": "[ajan özeti, birebir altyazı değil] Model eğitim verisini ezberler ve yeni veride çuvallar. Soruları ezberleyip konuyu anlamamak gibi.",
     "summary_tr": "Model eğitim verisini ezberler ve yeni veride çuvallar. Soruları ezberleyip konuyu anlamamak gibi.",
     "needs_review": false,
     "tags": [
@@ -559,7 +559,7 @@
     "start_s": 30,
     "end_s": 85,
     "title": "Synthetic Data (Sentetik Veri) Nedir?",
-    "transcript": "Synthetic data is artificially generated training or evaluation data that preserves the statistical properties of real-world datasets while avoiding sensitive personal privacy exposure.",
+    "transcript": "[ajan özeti, birebir altyazı değil] Synthetic data is artificially generated training or evaluation data that preserves the statistical properties of real-world datasets while avoiding sensitive personal privacy exposure.",
     "summary_tr": "Gerçek veriye benzeyecek şekilde yapay olarak oluşturulmuş eğitim verisi. Gizlilik ve veri kıtlığı için kullanılır.",
     "needs_review": false,
     "tags": [
