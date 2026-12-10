@@ -10,7 +10,7 @@ const okResponse = {
   usage: { total_input_tokens: 503, total_output_tokens: 66, total_thought_tokens: 0, total_tokens: 569 },
   steps: [
     { type: 'thought', signature: 'x' },
-    { type: 'model_output', content: [{ type: 'text', text: '{"clip_id":"SOGAN_PIYAZLIK_01","confidence":0.98,"reason":"piyazlık"}' }] },
+    { type: 'model_output', content: [{ type: 'text', text: '{"clip_id":"AKOR_AM_01","confidence":0.98,"reason":"la minör"}' }] },
   ],
   model: 'gemini-3.6-flash',
 };
@@ -21,9 +21,9 @@ describe('Gemini seçici adaptörü', () => {
     const fetchImpl = fakeFetch(200, okResponse);
     const onUsage = vi.fn();
     const llm = createGeminiSelector({ apiKey: 'TEST', model: 'gemini-3.6-flash', fetchImpl, onUsage });
-    const out = await llm('soğan yarım ay', catalog);
+    const out = await llm('la minör nasıl basılır', catalog);
 
-    expect(out).toEqual({ clip_id: 'SOGAN_PIYAZLIK_01', confidence: 0.98, reason: 'piyazlık' });
+    expect(out).toEqual({ clip_id: 'AKOR_AM_01', confidence: 0.98, reason: 'la minör' });
     expect(onUsage).toHaveBeenCalledWith({ input: 503, output: 66, thought: 0, model: 'gemini-3.6-flash' });
 
     const [url, init] = fetchImpl.mock.calls[0];
@@ -50,7 +50,7 @@ describe('Gemini seçici adaptörü', () => {
 
   // Regresyon koruması (bugün de geçer): model içerik üretirse seçim sayılmaz.
   it('model_output JSON değilse hata fırlatır', async () => {
-    const bad = { ...okResponse, steps: [{ type: 'model_output', content: [{ type: 'text', text: 'İşte tarif: ...' }] }] };
+    const bad = { ...okResponse, steps: [{ type: 'model_output', content: [{ type: 'text', text: 'İşte akor tablosu: ...' }] }] };
     const llm = createGeminiSelector({ apiKey: 'TEST', model: 'm', fetchImpl: fakeFetch(200, bad) });
     await expect(llm('soru', catalog)).rejects.toThrow();
   });

@@ -8,8 +8,8 @@ const IDS = catalog.clips.map((c) => c.clip_id);
 
 describe('LLM istemi ve şeması', () => {
   it('istem soruyu ve her klibin yalnızca clip_id, title, tags alanlarını içerir', () => {
-    const p = buildPrompt('soğan nasıl doğranır', catalog);
-    expect(p).toContain('soğan nasıl doğranır');
+    const p = buildPrompt('la minör nasıl basılır', catalog);
+    expect(p).toContain('la minör nasıl basılır');
     for (const c of catalog.clips) {
       expect(p).toContain(c.clip_id);
       expect(p).toContain(c.title);

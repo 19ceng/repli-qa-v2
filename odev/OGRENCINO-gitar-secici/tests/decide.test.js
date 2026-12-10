@@ -6,7 +6,7 @@ import catalog from '../catalog.json' with { type: 'json' };
 
 const FALLBACK = catalog.fallback_clip_id;
 // Hiçbir etikete denk gelmeyen soru: karar LLM katmanına düşer.
-const LLM_SORUSU = 'mutfakta en çok neye dikkat etmeliyim';
+const LLM_SORUSU = 'gitara başlarken en çok neye dikkat etmeliyim';
 
 describe('decide(): TDD davranışları', () => {
   it('1) LLM katalog dışı clip_id döndürürse fallback klibi seçilir', async () => {
@@ -19,7 +19,7 @@ describe('decide(): TDD davranışları', () => {
   });
 
   it.each([[''], ['   '], ['\n\t ']])('2) boş girdi (%j) LLM çağrılmadan fallback\'e düşer', async (q) => {
-    const llm = vi.fn(async () => ({ clip_id: 'PILAV_01', confidence: 0.9, reason: 'x' }));
+    const llm = vi.fn(async () => ({ clip_id: 'PENA_TUTUS_01', confidence: 0.9, reason: 'x' }));
     const r = await decide(q, { catalog, llm });
     expect(llm).not.toHaveBeenCalled();
     expect(r.clip_id).toBe(FALLBACK);
@@ -31,8 +31,8 @@ describe('decide(): TDD davranışları', () => {
   const SOZLESME = ['clip_id', 'confidence', 'fallback', 'latency_ms', 'layer', 'reason'];
   const IDS = catalog.clips.map((c) => c.clip_id);
   const kotuLLM = async () => ({
-    clip_id: 'PILAV_01', confidence: 0.8, reason: 'pilav',
-    tarif: 'Pirinci yıka, 1:1,5 su koy...', video_url: 'https://ornek.invalid/uretilmis.mp4',
+    clip_id: 'PENA_TUTUS_01', confidence: 0.8, reason: 'pena',
+    ders: 'Önce işaret parmağını 1. perdeye koy...', video_url: 'https://ornek.invalid/uretilmis.mp4',
   });
   const senaryolar = [
     ['llm (fazladan alan uyduran model)', LLM_SORUSU, kotuLLM],
