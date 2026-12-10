@@ -30,6 +30,10 @@ python app.py
 
 TDD commit’inde v2 karar sözleşmesi testleri önce kırmızı olarak kaydedildi. Hemen sonraki uygulamada yeni v2 testleri ve mevcut regresyonların v2 karşılıkları birlikte yeşile döndü. Uygulama commit’lerinden önce tüm birim testleri çalıştırılır. Güvenli aralık ölçümleri ilk kaynağa bağlıdır. Gerçek sağlayıcı maliyetini ölçmek için OpenRouter’ın döndürdüğü kullanım kaydı kullanıldı.
 
+## Sınıfta göster
+
+Uygulamada **Sınıfta dene** kartları soruyu tek tıklamayla gönderir. Camda çizgi örneğiyle normal seçimi, akü/sigorta örneğiyle belirsizliği ve seçim değiştirme isteğiyle güvenli fallback'i göster. Yeşil aralık, oynatılan kısmın uzun kayıttaki yerini gösterir. **Kayıt kataloğunu keşfet** bölümünde arama yapabilir, bir aralığı doğrudan önizleyebilirsin. [84 saniyelik demo](demo.mp4).
+
 ## Yayın
 
 [GitHub Pages](https://kurtulusyuksel.github.io/repli-qa/) statik sürümü anahtar kelime katmanını ve katalog fallback’ini içerir. Sunucu üzerinde OpenRouter çalıştırmak için proje kökü bu klasör olan bir Vercel projesi oluşturulur ve `OPENROUTER_API_KEY`, `OPENROUTER_MODEL` sunucu ortamına eklenir. Anahtar HTML, JavaScript ve katalogda bulunmaz.
