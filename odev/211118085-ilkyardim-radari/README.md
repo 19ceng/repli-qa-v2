@@ -2,8 +2,8 @@
 
 > **Üretme, seç.** "Burnum durmadan kanıyor" yazan kullanıcıya yeni bir metin yazılmaz. Damıtılmış katalogdaki resmî kaynaklı ilk yardım videosunun **tam ilgili 10–60 saniyesi** oynatılır.
 
-- **Canlı:** `https://<proje>.vercel.app` ← *(yayından sonra doldurun)*
-- **Demo video (60–90 sn):** `<link>` ← *(doldurun)*
+- **Canlı:** https://repli-qa-v2-one.vercel.app/
+- **Demo video (60–90 sn):** `https://youtu.be/j0HIuk0NiI8
 - **Sözleşme ve eşikler:** [`SPEC.md`](SPEC.md) · **Ölçüm:** [`eval_report.md`](eval_report.md)
 
 ## Kurulum (3 komut)
