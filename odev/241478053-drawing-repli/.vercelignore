@@ -1,0 +1,11 @@
+.env
+.env.*
+.git
+.vercel
+.venv
+**/__pycache__
+.pytest_cache
+tests
+requirements-dev.txt
+DEMO.md
+TESLIM_DENETIMI.md

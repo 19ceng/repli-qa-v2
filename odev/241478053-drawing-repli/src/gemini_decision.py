@@ -10,13 +10,13 @@ from google import genai
 from google.genai import types
 from google.genai.errors import APIError
 
-from router import (
+from src.router import (
     FALLBACK_ID, TIMEOUT_SECONDS, ModelReply, ProviderFailure,
     RequestBudgetExceeded, TokenUsage, normalize,
 )
 
 DEFAULT_MODEL = "gemini-3.8-flash"
-ENV_FILE = Path(__file__).with_name(".env")
+ENV_FILE = Path(__file__).resolve().parents[1] / ".env"
 MAX_OUTPUT_TOKENS = 256
 MAX_COST_USD = 0.01
 PRICE_VERIFIED_ON = date(2026, 12, 10)

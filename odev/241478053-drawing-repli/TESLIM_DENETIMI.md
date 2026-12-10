@@ -1,0 +1,20 @@
+# Drawing Repli · Teslim denetimi
+
+Aşağıdaki puanlar kriterlerin üst sınırıdır. Durumlar, proje dosyaları ve çalıştırılan kontroller üzerinden belirlenmiştir.
+
+| Kriter | Üst sınır | Durum | Kanıt |
+| --- | ---: | --- | --- |
+| Decision, not Generate | 15 | Doğrulandı | API altı karar alanı döndürüyor. İstemci oynatma kaynağını katalogdan alıyor ve sabit fallback açıklamasını gösteriyor. |
+| SPEC.md | 10 | Doğrulandı | Altı alanlı sözleşme, ölçüm yöntemi, güven eşiği, 2.000 ms model sınırı ve kabul ölçütleri belgeli. |
+| Katalog | 15 | Kısmi | 20 teknik klip ve 1 genel giriş klibi var. 21 transkript alanı `null`; kaynak ve manuel kontroller [katalog kontrol listesinde](KATALOG_KONTROL.md). |
+| Karar motoru | 20 | Kısmi | Anahtar kelime, güvenlik ön filtresi, fallback ve seçim doğrulaması çalışıyor. Mock Gemini SDK istekleri test edildi. Gerçek Gemini isteği HTTP 403 nedeniyle sonuç üretmedi. |
+| Canlı yayın | 15 | Bekliyor | Vercel geçici yayını reddetti ve CLI oturumu doğrulama bekliyor. Yalıtılmış yerel yayın paketi, girişsiz HTTP ve tarayıcı kontrollerini geçti. |
+| TDD, regresyon ve değerlendirme | 20 | Çevrimdışı doğrulandı | Üç RED/GREEN çifti doğrudan ebeveyn ilişkisine sahip ve ilgili test metni GREEN'de aynı. 36 sabit vakada 30 doğru, geçersiz kimlik %0 ve saldırılarda fallback %100. |
+| Demo ve README | 5 | Kısmi | Kurulum, mimari, damıtma ve test komutları README'de. [80 saniyelik çekim senaryosu](DEMO.md) hazır. Demo kaydı ve öğrencinin kişisel doğrulaması bekliyor. |
+| Bonus karşılaştırma | 10 | Kısmi | Aynı golden set ve karşılaştırma betiği hazır. Gerçek Gemini sonucu yok. OpenRouter/Qwen için anahtar eksik. |
+
+## Teslim dosyaları ve kapsam
+
+`SPEC.md`, `catalog.json`, `src/`, `tests/`, `tests/golden_eval.json`, `eval_report.md`, `README.md` ve `.env.example` incelendi. Git kapsamı öğrenci klasörüyle sınırlı. Hocanın `--dir` kontrolü çalışan çalışma ağacında Git tarafından yok sayılan yerel `.env` dosyasını da taradı. Aynı komut temiz teslim kopyasının kökünde 100/100 verdi. `.env` Git geçmişinde ve Vercel paketinde bulunmuyor.
+
+TDD zinciri `0d3fcf5 → 8609c89`, `8ca6a56 → a4a8548`, `74eb4d7 → 5ed2076`. Güncel sayısal sonuçlar [eval_report.md](eval_report.md) içinde. Taslak PR, kişisel kontroller ve demo tamamlanıncaya kadar açık kalır.

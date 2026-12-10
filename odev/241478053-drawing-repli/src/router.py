@@ -16,7 +16,7 @@ FALLBACK_ID = "cizim-fallback"
 MAX_QUERY_CHARS = 500
 TIMEOUT_SECONDS = 2.0
 MIN_CONFIDENCE = 0.70
-CATALOG_PATH = Path(__file__).with_name("catalog.json")
+CATALOG_PATH = Path(__file__).resolve().parents[1] / "catalog.json"
 LOGGER = logging.getLogger(__name__)
 
 TOPIC_TERMS = {

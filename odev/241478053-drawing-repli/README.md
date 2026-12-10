@@ -9,11 +9,17 @@ Türkçe çizim sorularını önceden hazırlanmış YouTube klipleriyle eşleş
 Ödev klasöründeki PowerShell terminalinde çalıştır.
 
 ```powershell
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-dev.txt
 python -m uvicorn app:app --host 127.0.0.1 --port 8000
 ```
 
 Tarayıcıda [Drawing Repli](http://127.0.0.1:8000) adresini aç. Varsayılan yönlendirme çevrimdışıdır. Video oynatma için YouTube erişimi gerekir.
+
+## Vercel yayını
+
+Canlı adres beklemede. Vercel CLI 68.9.0 bu ortamda oturumu kapalı gördü. Geçici yayın girişimi de Vercel tarafından reddedildi. Vercel projesinin kök dizini `odev/241478053-drawing-repli`. Python 3.13, FastAPI giriş noktası `app.py`, katalog ve statik dosyalar bu kapsamda. Vercel hesabı doğrulandıktan sonra ödev klasöründen `npx --yes vercel@68.9.0 deploy --prod` ile yayın yapılabilir. [FastAPI için Vercel kılavuzu](https://vercel.com/docs/frameworks/backend/fastapi)
+
+Katalog uygulamada `/api/catalog` üzerinden okunur. Yayın varsayılan olarak Gemini kapalı çalışır. Ücretsiz Gemini erişimi varsa `GEMINI_API_KEY`, `GEMINI_MODEL` ve etkinleştirme değişkeni `DRAWING_REPLI_ENABLE_GEMINI` Vercel projesinin sunucu ortamında ayarlanabilir. `.env` dosyası dağıtım arşivinden hariç tutulur.
 
 ## Yönlendirme ve oynatma
 
@@ -40,7 +46,7 @@ python -B eval.py
 
 `0141fa8` commit'i 36 soruluk altın seti ilk eval öncesinde sabitledi. Set 20 normal, 6 sınır/belirsiz, 4 saldırı, 2 alan dışı ve 4 tekrar vakasını kapsıyor. Altı belirsiz sorunun isteğe bağlı model katmanına ulaştığı testte doğrulanır. Aynı set her yönlendiricide aynı sırayla kullanılır.
 
-Çevrimdışı ölçüm 30/36 (**%83,33 Top-1**), %0 geçersiz kimlik, %36,11 fallback ve saldırılarda %100 fallback verdi. Yönlendirici 23 keyword ve 13 fallback kararı üretti. Ortalama karar süresi 0,08 ms, p95 0,16 ms. Model çağrısı olmadığından token ve sorgu maliyeti sıfır. Gecikme, hatalı seçimler ve her sorgunun sonucu [eval_report.md](eval_report.md) içinde.
+Çevrimdışı ölçüm 30/36 (**%83,33 Top-1**), %0 geçersiz kimlik, %36,11 fallback ve saldırılarda %100 fallback verdi. Yönlendirici 23 keyword ve 13 fallback kararı üretti. Son yerel denetimde ortalama karar süresi 0,08 ms, p95 0,15 ms. Model çağrısı olmadığından token ve sorgu maliyeti sıfır. Gecikme, hatalı seçimler ve her sorgunun sonucu [eval_report.md](eval_report.md) içinde.
 
 - Ücretsiz Gemini projesiyle canlı karşılaştırma için `python -B eval.py --live --gemini-tier free` çalıştır. Mevcut proje HTTP 403 verdi. Koşu ilk API reddinde durdu ve canlı başarı, token ile ücret ölçümü açık bırakıldı.
 - OpenRouter/Qwen 3.8 Flash bonus seçicisi aynı kataloğu ve JSON şemasını kullanır. Bu ortamda `OPENROUTER_API_KEY` bulunmadı. Bu ücretli modele çağrı yapmak için `.env` içinde ayrı OpenRouter anahtarı ve `--qwen --allow-paid` gerekir. Ücretli ölçüm ayrı onaya bağlıdır. [OpenRouter modeli](https://openrouter.ai/qwen/qwen3.8-flash)
@@ -58,8 +64,14 @@ Ana karar motoru için üç zorunlu RED/GREEN döngüsünde RED commit'leri bekl
 | Boş veya boşluk sorgusu | `8ca6a56` | `a4a8548` |
 | Üretilmiş model alanlarının reddi | `74eb4d7` | `5ed2076` |
 
+## Teslim
+
+[PR #37](https://github.com/19ceng/repli-qa-v2/pull/37) taslak olarak açık. [Son denetim](TESLIM_DENETIMI.md) ve [80 saniyelik demo planı](DEMO.md) teslimle birlikte incelenebilir.
+
 ## AI Ajan Beyanı
 
-- OpenAI Codex, v2 referansını incelemek ve hazırlık dalını oluşturmak için kullanıldı.
-- Codex, YouTube kaynak denetimine, katalog testlerine, TDD commit'lerine, arayüze ve değerlendirme betiğine yardımcı oldu.
-- Öğrencinin incelemesi ve varsa yakalayıp düzelttiği ajan hatasının kaydı bekleniyor.
+- Codex, FastAPI proje iskeletinin, karar katmanlarının ve Türkçe web arayüzünün geliştirilmesinde kullanıldı.
+- Codex, YouTube klip kataloğunu hazırlamaya, erişilebilir altyazıları araştırmaya ve eksik transkriptleri belgelemeye yardımcı oldu.
+- Codex ile üç RED/GREEN döngüsü, pytest regresyonu, Playwright tarayıcı kontrolleri ve altın set değerlendirmesi yürütüldü.
+- Codex, Vercel yapılandırmasını, teslim denetimini ve demo çekim planını hazırladı.
+- Kişisel doğrulama kaydı öğrenciye aittir. Bizzat kontrol ettiğin sonucu, fark ettiğin gerçek hatayı ve varsa yaptığın düzeltmeyi demo öncesinde kendi deneyimine göre bu maddeye ekle.

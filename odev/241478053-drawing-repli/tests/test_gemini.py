@@ -8,8 +8,8 @@ from unittest.mock import AsyncMock
 import pytest
 from google.genai import types
 
-from gemini_decision import DEFAULT_MODEL, MAX_COST_USD, GeminiDecision, estimate_usage_cost
-from router import FALLBACK_ID, Router, TokenUsage
+from src.gemini_decision import DEFAULT_MODEL, MAX_COST_USD, GeminiDecision, estimate_usage_cost
+from src.router import FALLBACK_ID, Router, TokenUsage
 
 
 def test_sdk_adapter_sends_selection_only_and_records_usage(monkeypatch):
@@ -32,7 +32,7 @@ def test_sdk_adapter_sends_selection_only_and_records_usage(monkeypatch):
         assert http_options.retry_options.attempts == 1
         return SimpleNamespace(aio=aio())
 
-    monkeypatch.setattr("gemini_decision.genai.Client", client)
+    monkeypatch.setattr("src.gemini_decision.genai.Client", client)
     router = Router(GeminiDecision("unit-test-placeholder", DEFAULT_MODEL))
     run = asyncio.run(router.resolve("Hangisi daha uygun?"))
 
@@ -58,7 +58,7 @@ def test_unpriced_model_is_never_dispatched(monkeypatch):
     def no_client(**kwargs):
         pytest.fail("Budget-rejected model must not create a client")
 
-    monkeypatch.setattr("gemini_decision.genai.Client", no_client)
+    monkeypatch.setattr("src.gemini_decision.genai.Client", no_client)
     router = Router(GeminiDecision("unit-test-placeholder", "unpriced-model"))
     run = asyncio.run(router.resolve("Hangisi daha uygun?"))
 
@@ -108,7 +108,7 @@ def test_real_sdk_uses_mock_transport_without_retries(monkeypatch, status):
         kwargs["http_options"].async_client_args = {"transport": httpx.MockTransport(transport)}
         return original_client(**kwargs)
 
-    monkeypatch.setattr("gemini_decision.genai.Client", mock_client)
+    monkeypatch.setattr("src.gemini_decision.genai.Client", mock_client)
     run = asyncio.run(
         Router(GeminiDecision("unit-test-placeholder", DEFAULT_MODEL)).resolve("Hangisi daha uygun?")
     )

@@ -6,8 +6,8 @@ import os
 import httpx
 from dotenv import load_dotenv
 
-from gemini_decision import ENV_FILE, INSTRUCTIONS, MAX_COST_USD, MAX_OUTPUT_TOKENS, compact_json, decision_request
-from router import TIMEOUT_SECONDS, ModelReply, ProviderFailure, RequestBudgetExceeded, TokenUsage
+from src.gemini_decision import ENV_FILE, INSTRUCTIONS, MAX_COST_USD, MAX_OUTPUT_TOKENS, compact_json, decision_request
+from src.router import TIMEOUT_SECONDS, ModelReply, ProviderFailure, RequestBudgetExceeded, TokenUsage
 
 QWEN_MODEL = "qwen/qwen3.8-flash"
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"

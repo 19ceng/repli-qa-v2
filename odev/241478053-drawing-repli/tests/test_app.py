@@ -5,7 +5,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app import create_app
-from router import FALLBACK_ID, ModelReply, Router
+from src.router import FALLBACK_ID, ModelReply, Router
 
 
 @pytest.mark.parametrize(("payload", "selected"), [

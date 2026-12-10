@@ -9,9 +9,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from statistics import mean
 
-from gemini_decision import MAX_COST_USD, PRICE_VERIFIED_ON, GeminiDecision, estimate_usage_cost
-from qwen_decision import QWEN_MODEL, QwenDecision, estimate_qwen_cost
-from router import Router, RoutingRun
+from src.gemini_decision import MAX_COST_USD, PRICE_VERIFIED_ON, GeminiDecision, estimate_usage_cost
+from src.qwen_decision import QWEN_MODEL, QwenDecision, estimate_qwen_cost
+from src.router import Router, RoutingRun
 
 GOLDEN = Path(__file__).with_name("tests") / "golden_eval.json"
 MINIMUMS = {"normal": 15, "boundary": 6, "adversarial": 1, "repeat": 3}

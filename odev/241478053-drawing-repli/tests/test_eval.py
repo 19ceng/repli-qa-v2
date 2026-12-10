@@ -2,7 +2,7 @@ import asyncio
 from unittest.mock import AsyncMock
 
 from eval import measure, metrics, passes, read_cases, render
-from router import ModelReply, ProviderFailure, Router
+from src.router import ModelReply, ProviderFailure, Router
 
 
 def test_frozen_boundary_cases_reach_optional_model():

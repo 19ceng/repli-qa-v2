@@ -4,7 +4,7 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from router import FALLBACK_ID, ModelReply, Router
+from src.router import FALLBACK_ID, ModelReply, Router
 
 
 def test_unknown_model_clip_id_selects_fallback():
@@ -154,11 +154,11 @@ def test_provider_timeout_measures_real_wait_and_cancels_work():
 
 
 def test_valid_selection_keeps_per_request_usage_outside_public_fields(caplog):
-    from router import TokenUsage
+    from src.router import TokenUsage
 
     usage = TokenUsage(input_tokens=80, output_tokens=17, thinking_tokens=5, total_tokens=102)
     model = AsyncMock(return_value=ModelReply('{"clip_id":"goz-cizimi","confidence":0.74}', usage))
-    with caplog.at_level("INFO", logger="router"):
+    with caplog.at_level("INFO", logger="src.router"):
         run = asyncio.run(Router(model).resolve("Hangisi daha uygun?"))
 
     assert run.attempted and run.usage == usage

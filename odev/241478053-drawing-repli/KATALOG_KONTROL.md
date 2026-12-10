@@ -32,6 +32,8 @@ Yüz oranları için başlangıç işareti [YaÖzet zaman notundan](https://yand
 
 ## Transkript takibi
 
+Son teslim kontrolünde 21 kaynağın herkese açık YouTube altyazı bilgisi yeniden sorgulandı. 17 videoda bildirilen izlerin zamanlı metin yanıtı boş döndü. Dört videoda iz listelenmedi. Bu yüzden katalogdaki 21 transkript alanı `null` kaldı.
+
 Katalogda 17 klipte altyazı izi listelenmişti. Bu kliplerde zamanlı metin isteği boş döndü. Dört klipte altyazı izi listelenmedi. Yeniden yapılan YouTube istekleri HTTP 429 döndürdü. Giriş anahtarı veya düzenleme izni gerektiren yollara geçilmedi. YouTube Data API altyazı indirme işlemi için ilgili altyazıyı düzenleme izni ister. [YouTube Data API izinleri](https://developers.google.com/youtube/data/reference/rest/v3/captions/download)
 
 - Çizgi kontrolü için aynı dersin açık Fikriyat sayfasında altyazı izi, SRT/VTT bağlantısı veya transkript bulunamadı. [Yayıncı sayfası](https://www.fikriyat.com/webtv/fikriyat-akademi/karakalem-dersleri-i-1-bolum-cizgi-alistirmalari)

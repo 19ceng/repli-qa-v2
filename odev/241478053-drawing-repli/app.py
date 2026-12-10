@@ -8,8 +8,8 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict
 
-from gemini_decision import GeminiDecision
-from router import Decision, Router
+from src.gemini_decision import GeminiDecision
+from src.router import Decision, Router
 
 WEB_ROOT = Path(__file__).with_name("web")
 PAGE_HEADERS = {

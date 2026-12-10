@@ -4,8 +4,8 @@ import json
 import httpx
 import pytest
 
-from qwen_decision import QWEN_MODEL, QwenDecision
-from router import FALLBACK_ID, Router, TokenUsage
+from src.qwen_decision import QWEN_MODEL, QwenDecision
+from src.router import FALLBACK_ID, Router, TokenUsage
 
 
 @pytest.mark.parametrize("code", [200, 429])
@@ -26,7 +26,7 @@ def test_qwen_structured_selection_and_billing_metadata(monkeypatch, code):
     def mock_client(**kwargs):
         return real_client(transport=httpx.MockTransport(endpoint), **kwargs)
 
-    monkeypatch.setattr("qwen_decision.httpx.AsyncClient", mock_client)
+    monkeypatch.setattr("src.qwen_decision.httpx.AsyncClient", mock_client)
     run = asyncio.run(router.resolve("Hangisi daha uygun?"))
     assert len(requests) == 1
     sent = json.loads(requests[0].content)
