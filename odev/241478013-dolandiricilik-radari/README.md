@@ -7,7 +7,7 @@ YZM301 · Ödev 9 · **repli-qa v2: Üretme, Seç!** Soru anında hiçbir metin,
 Sistem 33 klipten oluşan sabit bir katalogdan yalnızca bir `clip_id` seçer.
 
 - **Canlı:** https://241478013-dolandiricilik-radari.vercel.app
-- **Demo videosu:** _(yüklenince eklenecek)_
+- **Demo videosu (80 sn):** https://youtu.be/4mw_9uTu5ho
 - **Sözleşme ve eşikler:** [`SPEC.md`](SPEC.md) · **Ölçülen sonuçlar:** [`eval_report.md`](eval_report.md)
 
 ## Kurulum (3 komut)
