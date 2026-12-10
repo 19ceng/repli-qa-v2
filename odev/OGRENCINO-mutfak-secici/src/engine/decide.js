@@ -7,6 +7,7 @@ function fallbackOf(catalog, reason) {
 
 export async function decide(query, { catalog, llm } = {}) {
   const ids = new Set(catalog.clips.map((c) => c.clip_id));
+  if (typeof query !== 'string' || query.trim() === '') return fallbackOf(catalog, 'Boş soru');
   let out;
   try {
     out = await llm(query, catalog);
