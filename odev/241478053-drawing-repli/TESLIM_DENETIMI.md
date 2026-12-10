@@ -8,7 +8,7 @@ Aşağıdaki puanlar kriterlerin üst sınırıdır. Durumlar, proje dosyaları 
 | SPEC.md | 10 | Doğrulandı | Altı alanlı sözleşme, ölçüm yöntemi, güven eşiği, 2.000 ms model sınırı ve kabul ölçütleri belgeli. |
 | Katalog | 15 | Kısmi | 20 teknik klip ve 1 genel giriş klibi var. 21 transkript alanı `null`; kaynak ve manuel kontroller [katalog kontrol listesinde](KATALOG_KONTROL.md). |
 | Karar motoru | 20 | Kısmi | Anahtar kelime, güvenlik ön filtresi, fallback ve seçim doğrulaması çalışıyor. Mock Gemini SDK istekleri test edildi. Gerçek Gemini isteği HTTP 403 nedeniyle sonuç üretmedi. |
-| Canlı yayın | 15 | Bekliyor | Vercel geçici yayını reddetti ve CLI oturumu doğrulama bekliyor. Yalıtılmış yerel yayın paketi, girişsiz HTTP ve tarayıcı kontrollerini geçti. |
+| Canlı yayın | 15 | Doğrulandı | [Vercel üretim adresi](https://241478053-drawing-repli.vercel.app) girişsiz açıldı. Statik dosyalar, 21 katalog kaydı, normal/belirsiz/saldırı API sorguları ve Chromium smoke testleri geçti. Gerçek YouTube denemesinde 0–15 sn aralığı yaklaşık 15,007 sn'de sona erdi. |
 | TDD, regresyon ve değerlendirme | 20 | Çevrimdışı doğrulandı | Üç RED/GREEN çifti doğrudan ebeveyn ilişkisine sahip ve ilgili test metni GREEN'de aynı. 36 sabit vakada 30 doğru, geçersiz kimlik %0 ve saldırılarda fallback %100. |
 | Demo ve README | 5 | Kısmi | Kurulum, mimari, damıtma ve test komutları README'de. [80 saniyelik çekim senaryosu](DEMO.md) hazır. Demo kaydı ve öğrencinin kişisel doğrulaması bekliyor. |
 | Bonus karşılaştırma | 10 | Kısmi | Aynı golden set ve karşılaştırma betiği hazır. Gerçek Gemini sonucu yok. OpenRouter/Qwen için anahtar eksik. |

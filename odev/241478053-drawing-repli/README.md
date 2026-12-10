@@ -17,7 +17,7 @@ Tarayıcıda [Drawing Repli](http://127.0.0.1:8000) adresini aç. Varsayılan y�
 
 ## Vercel yayını
 
-Canlı adres beklemede. Vercel CLI 68.9.0 bu ortamda oturumu kapalı gördü. Geçici yayın girişimi de Vercel tarafından reddedildi. Vercel projesinin kök dizini `odev/241478053-drawing-repli`. Python 3.13, FastAPI giriş noktası `app.py`, katalog ve statik dosyalar bu kapsamda. Vercel hesabı doğrulandıktan sonra ödev klasöründen `npx --yes vercel@68.9.0 deploy --prod` ile yayın yapılabilir. [FastAPI için Vercel kılavuzu](https://vercel.com/docs/frameworks/backend/fastapi)
+[Canlı Drawing Repli](https://241478053-drawing-repli.vercel.app) Vercel üretim adresidir. Girişsiz bir tarayıcı oturumunda sayfa, JavaScript, CSS, görsel ve katalog uç noktaları doğrulandı. Vercel projesinin kök dizini `odev/241478053-drawing-repli`. Dağıtım Python 3.13 ve FastAPI giriş noktası `app.py` ile hazırlandı. [FastAPI için Vercel kılavuzu](https://vercel.com/docs/frameworks/backend/fastapi)
 
 Katalog uygulamada `/api/catalog` üzerinden okunur. Yayın varsayılan olarak Gemini kapalı çalışır. Ücretsiz Gemini erişimi varsa `GEMINI_API_KEY`, `GEMINI_MODEL` ve etkinleştirme değişkeni `DRAWING_REPLI_ENABLE_GEMINI` Vercel projesinin sunucu ortamında ayarlanabilir. `.env` dosyası dağıtım arşivinden hariç tutulur.
 
@@ -54,7 +54,7 @@ python -B eval.py
 
 ## Regresyon yöntemi
 
-Katalog, yönlendirici, HTTP yanıtları, sağlayıcı şemaları ve eval hata durumları pytest ile doğrulanır. Playwright ile isteğe bağlı tarayıcı testi için `playwright` kurulu bir Python ortamında, sunucu çalışırken `python -B tests/browser_smoke.py --chrome "<Chromium yolu>"` komutunu kullan. Test, masaüstü ve mobil görünümü, klip sınırlarını, yeniden oynatmayı, otomatik oynatma engelini, fallback'i ve anahtarın tarayıcıya gönderilmediğini denetler. Oynatıcı bu regresyon testinde taklit edilir. Gerçek YouTube denemesinde 0–15 sn dudak klibi yaklaşık 0,027 sn’de başladı ve 15,001 sn’de durdu. İki kaçış noktası klibinin 2 sn başlangıcı yaklaşık 2,02 sn’de gözlendi.
+Katalog, yönlendirici, HTTP yanıtları, sağlayıcı şemaları ve eval hata durumları pytest ile doğrulanır. Playwright ile isteğe bağlı tarayıcı testi için `playwright` kurulu bir Python ortamında, sunucu çalışırken `python -B tests/browser_smoke.py --chrome "<Chromium yolu>"` komutunu kullan. Test, masaüstü ve mobil görünümü, klip sınırlarını, yeniden oynatmayı, otomatik oynatma engelini, fallback'i ve anahtarın tarayıcıya gönderilmediğini denetler. Oynatıcı bu regresyon testinde taklit edilir. Canlı Vercel adresindeki gerçek YouTube denemesinde 0–15 saniyelik dudak klibi yaklaşık 0,015 saniyede başladı ve 15,007 saniyede sona erdi. İki kaçış noktası klibinin 2 sn başlangıcı yaklaşık 2,02 sn’de gözlendi.
 
 Ana karar motoru için üç zorunlu RED/GREEN döngüsünde RED commit'leri beklenen başarısızlığı, GREEN commit'leri aynı testin geçtiğini kaydeder. Her commit'in yeşil olması kuralı ile RED commit zorunluluğu aynı anda uygulanamadığı için yalnızca bu üç RED commit'i istisnaydı.
 
@@ -73,5 +73,5 @@ Ana karar motoru için üç zorunlu RED/GREEN döngüsünde RED commit'leri bekl
 - Codex, FastAPI proje iskeletinin, karar katmanlarının ve Türkçe web arayüzünün geliştirilmesinde kullanıldı.
 - Codex, YouTube klip kataloğunu hazırlamaya, erişilebilir altyazıları araştırmaya ve eksik transkriptleri belgelemeye yardımcı oldu.
 - Codex ile üç RED/GREEN döngüsü, pytest regresyonu, Playwright tarayıcı kontrolleri ve altın set değerlendirmesi yürütüldü.
-- Codex, Vercel yapılandırmasını, teslim denetimini ve demo çekim planını hazırladı.
+- Codex, Vercel yapılandırmasını hazırladı, üretim yayını ve girişsiz erişimi doğruladı, teslim denetimini ve çekim planını yazdı.
 - Kişisel doğrulama kaydı öğrenciye aittir. Bizzat kontrol ettiğin sonucu, fark ettiğin gerçek hatayı ve varsa yaptığın düzeltmeyi demo öncesinde kendi deneyimine göre bu maddeye ekle.

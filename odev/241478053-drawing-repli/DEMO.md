@@ -1,6 +1,6 @@
 # Drawing Repli · 80 saniyelik demo planı
 
-Çekimden önce README'deki canlı uygulama adresini gizli pencerede aç. Tarayıcıda sesi aç ve bir YouTube klibinin oynadığını kontrol et. Bu plan, golden setteki soruları ve kayıtlı değerlendirme sonuçlarını kullanır.
+Çekimden önce [canlı Drawing Repli adresini](https://241478053-drawing-repli.vercel.app) gizli pencerede aç. Tarayıcıda sesi aç ve bir YouTube klibinin oynadığını kontrol et. Bu plan, golden setteki soruları ve kayıtlı değerlendirme sonuçlarını kullanır.
 
 | Süre | Ekranda | Söyle |
 | --- | --- | --- |
