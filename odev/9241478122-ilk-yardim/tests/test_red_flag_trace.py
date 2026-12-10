@@ -8,9 +8,9 @@ import router
 # Anahtar kelime katmanının tanımadığı, ama 112 gerektiren tarifler (altın / held-out setlerde yok).
 RED_FLAG = {
     "komşumuz bir tuhaf oldu, bilinci bulanık": "bilinc",
-    "dedem koltukta, seslendim tepki vermiyor": "tepki",
+    "arkadaşım kafayı çarptı, kendine gelmiyor": "kendine gelmiyor",
     "annemin dudakları morardı": "morar",
-    "amcamın göğsünde sıkışma var": "gogus",
+    "yaşlı adamın göğsünde ağrı var mı bilmiyorum, bir tuhaf": "gogsunde",
 }
 NO_FLAG = ["qwerty olayı oldu şimdi ne yapayım", "elimi kaynar su yaktı", "arı soktu"]
 

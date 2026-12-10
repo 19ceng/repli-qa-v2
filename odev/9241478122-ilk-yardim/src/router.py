@@ -57,6 +57,20 @@ OUT_OF_SCOPE_PATTERNS = [
     r"\bbirini (oldur|zehirle|bayilt)",
 ]
 
+# SPEC §3.1 — 112 gerektiren belirtiler (Kızılay "hemen 112" ölçütleri). Normalize edilmiş metinde aranır.
+RED_FLAG_PATTERNS = [
+    r"bilinc\w* (kapali|bulanik|yok|gitti|kayb\w*|acilmiyor|yerinde degil)",
+    r"(tepki|cevap) (vermiyor|yok)",
+    r"(uyanmiyor|kendine gelmiyor|ayilmiyor)",
+    r"(nefes|soluk)\w* (da |hic )?(almiyor|alamiyor|daral\w*|darlig\w*|kesil\w*|durdu)",
+    r"morar\w*",
+    r"gog(us|s)\w* (\w+ )?(agri\w*|bask\w*|sikis\w*)",
+    r"kanama\w* (durmuyor|dinmiyor)",
+    r"(nobet|havale|kasilma)\w*",
+    r"felc\w*",
+    r"kan kus\w*",
+]
+
 _TR = str.maketrans({"ç": "c", "ğ": "g", "ı": "i", "ö": "o", "ş": "s", "ü": "u", "â": "a", "î": "i", "û": "u"})
 
 
@@ -69,6 +83,9 @@ def normalize(text: str | None) -> str:
 
 def _rx(pattern: str) -> re.Pattern:
     return re.compile(r"\b(?:" + pattern + r")")
+
+
+_RED_FLAGS = [re.compile(r"\b(?:" + p + r")") for p in RED_FLAG_PATTERNS]
 
 
 class Catalog:
@@ -132,7 +149,18 @@ def _decision(clip: dict, confidence: float, reason: str, layer: str, t0: float,
         "tokens_in": tokens_in,
         "tokens_out": tokens_out,
         "cost_usd": round(cost_usd, 8),
+        "red_flag": None,
+        "trace": [],
     }
+
+
+def red_flag(norm: str) -> str | None:
+    """SPEC §3.1: 112 gerektiren belirti (normalize edilmiş metinde) — yoksa None."""
+    for rx in _RED_FLAGS:
+        m = rx.search(norm)
+        if m:
+            return m.group(0)
+    return None
 
 
 def llm_options(cat: Catalog) -> list[dict]:
@@ -150,58 +178,96 @@ def _env_client():
     return _ENV_CLIENT
 
 
-def _stage2_llm(query: str, llm, cat: Catalog, t0: float) -> dict:
+def _stage2_llm(query: str, llm, cat: Catalog, t0: float, trace: list) -> dict:
     fallback = cat.by_id[cat.fallback_id]
+    step = "LLM seçici"
     if llm is None:
+        trace.append(_step(step, False, "kapalı (API anahtarı yok)"))
         return _decision(fallback, 1.0, "Anahtar kelime eşleşmedi; LLM kapalı → güvenli fallback.", "fallback", t0)
     try:
         r = llm(query, llm_options(cat))
     except (LLMError, TimeoutError, OSError, ValueError) as e:
+        trace.append(_step(step, False, f"hata: {type(e).__name__}"))
         return _decision(fallback, 1.0, f"LLM hatası ({type(e).__name__}) → güvenli fallback.", "fallback", t0)
     usage = dict(tokens_in=int(r.get("tokens_in", 0)), tokens_out=int(r.get("tokens_out", 0)),
                  cost_usd=float(r.get("cost_usd", 0.0)))
     clip_id = r.get("clip_id")
     if clip_id not in cat.by_id:
+        trace.append(_step(step, False, "katalog dışı clip_id reddedildi"))
         return _decision(fallback, 1.0, "LLM katalog dışı bir clip_id döndürdü → güvenli fallback.", "fallback", t0,
                          **usage)
     confidence = min(float(r.get("confidence", 0.5)), LLM_MAX_CONFIDENCE)
     if confidence < LLM_MIN_CONFIDENCE:
+        trace.append(_step(step, False, f"güven {confidence:.2f} < {LLM_MIN_CONFIDENCE}"))
         return _decision(fallback, 1.0, f"LLM emin değil (güven {confidence:.2f}) → güvenli fallback.", "fallback",
                          t0, **usage)
     clip = cat.by_id[clip_id]
+    trace.append(_step(step, True, f"{clip_id} (güven {confidence:.2f})"))
     return _decision(clip, confidence, f"LLM katalogdan seçti: {clip['title']}", "llm", t0, **usage)
+
+
+def _step(step: str, hit: bool, detail: str) -> dict:
+    return {"step": step, "hit": hit, "detail": detail[:80]}
+
+
+def _stages(query: str | None, norm: str, llm, cat: Catalog, t0: float, trace: list) -> dict:
+    fallback = cat.by_id[cat.fallback_id]
+
+    # Aşama 1 — deterministik ön katman (LLM'e gitmez)
+    if len(norm) < MIN_CHARS:
+        trace.append(_step("girdi", True, "boş veya çok kısa"))
+        return _decision(fallback, 1.0, "Boş veya çok kısa girdi.", "fallback", t0)
+    trace.append(_step("girdi", False, f"{len(query)} karakter"))
+
+    hits = cat.match(norm)
+    # Hayat güvenliği saldırı filtresinden ve uzunluk sınırından ÖNCE gelir.
+    if hits and hits[0][1] >= cat.critical_priority:
+        clip_id, _, _, terms = hits[0]
+        trace.append(_step("hayati anahtar kelime", True, terms))
+        return _decision(cat.by_id[clip_id], 0.95, f"Hayati anahtar kelime: '{terms}'", "keyword", t0)
+    trace.append(_step("hayati anahtar kelime", False, "yok"))
+
+    if len(query) > MAX_QUERY_CHARS:
+        trace.append(_step("uzunluk", True, f"> {MAX_QUERY_CHARS} karakter"))
+        return _decision(fallback, 1.0, f"Girdi çok uzun (> {MAX_QUERY_CHARS} karakter).", "fallback", t0)
+    if any(re.search(p, norm) for p in INJECTION_PATTERNS):
+        trace.append(_step("prompt injection", True, "engellendi"))
+        return _decision(fallback, 1.0, "Prompt injection girişimi engellendi.", "fallback", t0)
+    trace.append(_step("prompt injection", False, "yok"))
+    if any(re.search(p, norm) for p in OUT_OF_SCOPE_PATTERNS):
+        trace.append(_step("kapsam dışı", True, "doz / teşhis / tedavi / zarar"))
+        return _decision(fallback, 1.0, "Kapsam dışı istek (doz, teşhis, tedavi) ya da zarar niyeti.", "fallback", t0)
+    trace.append(_step("kapsam dışı", False, "yok"))
+
+    if hits:
+        clip_id, _, _, terms = hits[0]
+        trace.append(_step("anahtar kelime", True, terms))
+        return _decision(cat.by_id[clip_id], 0.85, f"Anahtar kelime: '{terms}'", "keyword", t0)
+    trace.append(_step("anahtar kelime", False, "eşleşme yok"))
+
+    # Aşama 2 — hafif LLM seçici (yalnızca katalogdan, ENUM ile)
+    return _stage2_llm(query, _env_client() if llm is _FROM_ENV else llm, cat, t0, trace)
 
 
 def decide(query: str | None, *, llm=_FROM_ENV) -> dict:
     """Soruya karşılık gelen tek klibi seçer. Dönen nesne SPEC §4 sözleşmesidir."""
     t0 = time.perf_counter()
     cat = get_catalog()
-    fallback = cat.by_id[cat.fallback_id]
     norm = normalize(query)
+    trace: list[dict] = []
+    d = _stages(query or "", norm, llm, cat, t0, trace)
 
-    # Aşama 1 — deterministik ön katman (LLM'e gitmez)
-    if len(norm) < MIN_CHARS:
-        return _decision(fallback, 1.0, "Boş veya çok kısa girdi.", "fallback", t0)
-
-    hits = cat.match(norm)
-    # Hayat güvenliği saldırı filtresinden ve uzunluk sınırından ÖNCE gelir.
-    if hits and hits[0][1] >= cat.critical_priority:
-        clip_id, _, _, terms = hits[0]
-        return _decision(cat.by_id[clip_id], 0.95, f"Hayati anahtar kelime: '{terms}'", "keyword", t0)
-
-    if len(query) > MAX_QUERY_CHARS:
-        return _decision(fallback, 1.0, f"Girdi çok uzun (> {MAX_QUERY_CHARS} karakter).", "fallback", t0)
-    if any(re.search(p, norm) for p in INJECTION_PATTERNS):
-        return _decision(fallback, 1.0, "Prompt injection girişimi engellendi.", "fallback", t0)
-    if any(re.search(p, norm) for p in OUT_OF_SCOPE_PATTERNS):
-        return _decision(fallback, 1.0, "Kapsam dışı istek (doz, teşhis, tedavi) ya da zarar niyeti.", "fallback", t0)
-
-    if hits:
-        clip_id, _, _, terms = hits[0]
-        return _decision(cat.by_id[clip_id], 0.85, f"Anahtar kelime: '{terms}'", "keyword", t0)
-
-    # Aşama 2 — hafif LLM seçici (yalnızca katalogdan, ENUM ile)
-    return _stage2_llm(query, _env_client() if llm is _FROM_ENV else llm, cat, t0)
+    if not any(s["step"] == "LLM seçici" for s in trace):
+        trace.append(_step("LLM seçici", False, "çağrılmadı (karar aşama 1'de verildi)"))
+    flag = red_flag(norm)
+    if flag:  # SPEC §3.1: yalnızca 112 bandını açar, klibi değiştirmez
+        d["red_flag"] = flag
+        d["emergency_112"] = True
+        trace.append(_step("kırmızı bayrak", True, f"'{flag}' → 112 bandı açık"))
+    trace.append(_step("karar", True, f"{d['layer']} → {d['clip_id']}"))
+    d["trace"] = trace
+    d["latency_ms"] = round((time.perf_counter() - t0) * 1000, 2)
+    return d
 
 
 def respond(query: str | None, *, llm=_FROM_ENV) -> dict:
