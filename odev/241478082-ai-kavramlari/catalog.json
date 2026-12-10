@@ -23,7 +23,10 @@
       "rag nedr",
       "rag nedir"
     ],
-    "anchor": "bölüm 3:07 'rag nedir? nelere çözüm olur?' + altyazı"
+    "anchor": "bölüm 3:07 'rag nedir? nelere çözüm olur?' + altyazı",
+    "language": "tr",
+    "video_summary_tr": "Videoda RAG (Retrieval-Augmented Generation) ve onunla ilişkili yaklaşımlar sade bir dille anlatılıyor. Modelin tek başına neden her şeyi bilemediği, bunun için dışarıdaki belgelerden ilgili parçaların bulunup modele verilmesinin nasıl çalıştığı gösteriliyor. Fine-tuning ile RAG arasındaki fark da ele alınıyor.",
+    "segments": []
   },
   {
     "clip_id": "HALLUCINATION_01",
@@ -47,7 +50,10 @@
       "halisunasyon",
       "hallucinations"
     ],
-    "anchor": "altyazı 0:50-1:45"
+    "anchor": "altyazı 0:50-1:45",
+    "language": "tr",
+    "video_summary_tr": "Video, büyük dil modellerinin neden emin bir tonla yanlış ya da uydurma bilgi verdiğini anlatıyor. Modelin doğruyu bilmek yerine en olası kelimeyi seçtiği vurgulanıyor. Bu sorunun kullanıcı açısından sonuçları ve olası önlemler tartışılıyor.",
+    "segments": []
   },
   {
     "clip_id": "TRANSFORMER_01",
@@ -70,7 +76,10 @@
       "transformatör",
       "transformator"
     ],
-    "anchor": "altyazı 0:00-0:55"
+    "anchor": "altyazı 0:00-0:55",
+    "language": "en",
+    "video_summary_tr": "Video, GPT'nin açılımı olan Generative Pre-trained Transformer'ı ve bu mimarinin arkasındaki fikri tanıtıyor. Metnin token'lara bölünüp vektörlere çevrilmesi ve ardından dikkat mekanizmasından geçmesi görsel olarak anlatılıyor. Amaç, modelin bir sonraki kelimeyi nasıl tahmin ettiğine dair genel bir resim vermek.",
+    "segments": []
   },
   {
     "clip_id": "ATTENTION_01",
@@ -94,7 +103,10 @@
       "query key value",
       "multi-head attention"
     ],
-    "anchor": "bölüm 1:39 'Motivating examples' + altyazı"
+    "anchor": "bölüm 1:39 'Motivating examples' + altyazı",
+    "language": "en",
+    "video_summary_tr": "Video, transformer içindeki dikkat (attention) mekanizmasını adım adım görselleştiriyor. Her kelimenin query, key ve value vektörleriyle diğer kelimelere nasıl bakıp anlamını nasıl güncellediği gösteriliyor. Çok başlı dikkat ve bunun ölçeklenmesi de anlatılıyor.",
+    "segments": []
   },
   {
     "clip_id": "LORA_01",
@@ -117,7 +129,10 @@
       "peft",
       "parameter efficient fine tuning"
     ],
-    "anchor": "bölüm başlığı (önceden doğrulandı)"
+    "anchor": "bölüm başlığı (önceden doğrulandı)",
+    "language": "en",
+    "video_summary_tr": "Video, büyük modellerin tamamını yeniden eğitmeden verimli ince ayar yapmanın yolunu açıklıyor. LoRA'da ana ağırlıklar dondurulur ve yanlarına küçük düşük ranklı matrisler eklenip yalnızca onlar eğitilir. Böylece bellek ve hesaplama maliyeti ciddi biçimde düşer.",
+    "segments": []
   },
   {
     "clip_id": "QUANTIZATION_01",
@@ -143,7 +158,10 @@
       "fp16",
       "kuantizasyon nedir"
     ],
-    "anchor": "bölüm başlığı (önceden doğrulandı)"
+    "anchor": "bölüm başlığı (önceden doğrulandı)",
+    "language": "en",
+    "video_summary_tr": "Video, model ağırlıklarının daha az bitle saklanmasını anlatıyor. 32 bit yerine 8 ya da 4 bit kullanmanın modeli küçülttüğü ve hızlandırdığı, buna karşılık biraz doğruluk kaybı getirebildiği açıklanıyor. Pratikte hangi durumlarda tercih edildiği örneklerle gösteriliyor.",
+    "segments": []
   },
   {
     "clip_id": "AGENTS_01",
@@ -167,7 +185,10 @@
       "tool calling",
       "ajantik yapay zeka"
     ],
-    "anchor": "bölüm 5:26 'Level 3: AI Agents'"
+    "anchor": "bölüm 5:26 'Level 3: AI Agents'",
+    "language": "en",
+    "video_summary_tr": "Video, yapay zekâ kullanımını üç seviyede ele alıyor: sade LLM sohbeti, iş akışları ve yapay zekâ ajanları. Ajan seviyesinde modelin kendi başına plan yapıp araç çağırdığı ve sonuca göre adımları yeniden düzenlediği anlatılıyor. Günlük işlerde bu seviyelerin nasıl ayırt edileceği gösteriliyor.",
+    "segments": []
   },
   {
     "clip_id": "MCP_01",
@@ -189,7 +210,10 @@
       "mcp nedir",
       "usb-c for ai"
     ],
-    "anchor": "bölüm 0:18 'nedir bu model context protocol (mcp)?' + altyazı"
+    "anchor": "bölüm 0:18 'nedir bu model context protocol (mcp)?' + altyazı",
+    "language": "tr",
+    "video_summary_tr": "Video, Model Context Protocol'ün (MCP) ne olduğunu sade bir dille anlatıyor. Yapay zekâ uygulamalarının araçlara ve veri kaynaklarına her seferinde özel entegrasyon yazmadan ortak bir standartla bağlanabildiği açıklanıyor. Bu yaklaşımın neden yaygınlaştığı ele alınıyor.",
+    "segments": []
   },
   {
     "clip_id": "EMBEDDINGS_01",
@@ -212,7 +236,10 @@
       "vektor temsili",
       "anlamsal vektör"
     ],
-    "anchor": "bölüm 12:27 'Word embeddings' + altyazı"
+    "anchor": "bölüm 12:27 'Word embeddings' + altyazı",
+    "language": "en",
+    "video_summary_tr": "Video, transformer'ın içinde kelimelerin ve metinlerin sayı vektörlerine nasıl çevrildiğini anlatıyor. Anlamca yakın kelimelerin vektör uzayında da birbirine yakın durduğu örneklerle gösteriliyor. Bu temsilin modelin sonraki katmanlarında nasıl kullanıldığına değiniliyor.",
+    "segments": []
   },
   {
     "clip_id": "VECTOR_DB_01",
@@ -235,7 +262,10 @@
       "hnsw",
       "ann search"
     ],
-    "anchor": "altyazı 2:05-3:00"
+    "anchor": "altyazı 2:05-3:00",
+    "language": "en",
+    "video_summary_tr": "Video, embedding vektörlerini saklamak ve aralarında benzerlik araması yapmak için kullanılan vektör veritabanlarını tanıtıyor. Klasik veritabanından farkı ve 'buna en çok benzeyenler hangileri?' sorusunun hızlı yanıtlanması anlatılıyor. RAG gibi uygulamalardaki rolü açıklanıyor.",
+    "segments": []
   },
   {
     "clip_id": "RLHF_01",
@@ -258,7 +288,10 @@
       "pekiştirmeli öğrenme",
       "pekistirmeli ogrenme"
     ],
-    "anchor": "bölüm 0:00-1:20 'Intro' (RLHF tanımı)"
+    "anchor": "bölüm 0:00-1:20 'Intro' (RLHF tanımı)",
+    "language": "en",
+    "video_summary_tr": "Video, insan geri bildiriminden pekiştirmeli öğrenmeyi (RLHF) anlatıyor. İnsanların model cevaplarını sıralamasıyla bir ödül modeli eğitildiği ve dil modelinin bu ödülü artıracak şekilde ayarlandığı açıklanıyor. Yöntemin modelleri daha yararlı ve güvenli hale getirmedeki rolü ele alınıyor.",
+    "segments": []
   },
   {
     "clip_id": "DIFFUSION_01",
@@ -281,7 +314,10 @@
       "görüntü üretimi",
       "goruntu uretimi"
     ],
-    "anchor": "açılış altyazısı 'generating images using diffusion'"
+    "anchor": "açılış altyazısı 'generating images using diffusion'",
+    "language": "en",
+    "video_summary_tr": "Video, metinden görüntü üreten difüzyon modellerinin nasıl çalıştığını anlatıyor. Sürecin saf gürültüyle başlayıp adım adım gürültünün temizlenmesiyle bir görüntüye ulaştığı gösteriliyor. Modelin metin tarifini bu süreçte nasıl yönlendirici olarak kullandığı da açıklanıyor.",
+    "segments": []
   },
   {
     "clip_id": "MULTIMODAL_01",
@@ -304,7 +340,10 @@
       "vision language model",
       "vlm"
     ],
-    "anchor": "bölüm 0:00-1:34 'Understanding modality'"
+    "anchor": "bölüm 0:00-1:34 'Understanding modality'",
+    "language": "en",
+    "video_summary_tr": "Video, metnin yanında görsel, ses ve videoyu da anlayabilen çok kipli modelleri tanıtıyor. Farklı veri türlerinin ortak bir temsil uzayında nasıl hizalandığı anlatılıyor. Bu modellerin kullanım alanlarına örnekler veriliyor.",
+    "segments": []
   },
   {
     "clip_id": "CONTEXT_WINDOW_01",
@@ -326,7 +365,10 @@
       "uzun baglam",
       "working memory"
     ],
-    "anchor": "bölüm 12:42 'Context size' + altyazı"
+    "anchor": "bölüm 12:42 'Context size' + altyazı",
+    "language": "en",
+    "video_summary_tr": "Video, dikkat mekanizmasını anlatırken modelin bir seferde işleyebildiği metin miktarının, yani bağlam penceresinin neden sınırlı olduğuna değiniyor. Dikkat örüntüsünün boyutunun bağlam uzunluğunun karesiyle büyüdüğü ve bunun hesaplamayı zorlaştırdığı açıklanıyor.",
+    "segments": []
   },
   {
     "clip_id": "FINE_TUNING_01",
@@ -348,7 +390,10 @@
       "domain adaptation",
       "sft"
     ],
-    "anchor": "bölüm 1:56 'neden fine-tune etmiyoruz?' + altyazı"
+    "anchor": "bölüm 1:56 'neden fine-tune etmiyoruz?' + altyazı",
+    "language": "tr",
+    "video_summary_tr": "Video, RAG'i ve onunla birlikte anılan fine-tuning kavramını sade bir dille anlatıyor. Hazır bir modeli kendi verinle yeniden eğitmenin neden her zaman en iyi yol olmadığı tartışılıyor. Bilgi eklemek için RAG'in çoğu durumda daha pratik olduğu vurgulanıyor.",
+    "segments": []
   },
   {
     "clip_id": "DISTILLATION_01",
@@ -371,7 +416,10 @@
       "öğretmen öğrenci",
       "ogretmen ogrenci"
     ],
-    "anchor": "bölüm 0:00 'Understand What Model Distillation Does'"
+    "anchor": "bölüm 0:00 'Understand What Model Distillation Does'",
+    "language": "en",
+    "video_summary_tr": "Video, model distillation yöntemini anlatıyor. Büyük bir öğretmen modelin çıktılarıyla daha küçük bir öğrenci modelin eğitildiği ve böylece daha hafif ama yetenekli bir model elde edildiği açıklanıyor. Yöntemin maliyet ve hız avantajları ele alınıyor.",
+    "segments": []
   },
   {
     "clip_id": "FEW_SHOT_01",
@@ -395,7 +443,10 @@
       "sıfır örnekli",
       "sifir ornekli"
     ],
-    "anchor": "bölüm 1:30 'From few-shot to zero-shot'"
+    "anchor": "bölüm 1:30 'From few-shot to zero-shot'",
+    "language": "en",
+    "video_summary_tr": "Video, zero-shot ve few-shot istem yöntemlerini karşılaştırıyor. Zero-shot'ta modelden örnek vermeden görev istendiği, few-shot'ta ise istemin içine birkaç örnek konarak davranışın yönlendirildiği anlatılıyor. Hangi durumda hangisinin işe yaradığı örneklerle gösteriliyor.",
+    "segments": []
   },
   {
     "clip_id": "PROMPT_INJECTION_01",
@@ -417,7 +468,10 @@
       "llm guvenligi",
       "prompt attack"
     ],
-    "anchor": "bölüm 0:15 'What is prompt injection'"
+    "anchor": "bölüm 0:15 'What is prompt injection'",
+    "language": "en",
+    "video_summary_tr": "Video, prompt injection saldırısını ve yapay zekâ uygulamaları için oluşturduğu riski anlatıyor. Girdinin içine gizlenen komutların modeli asıl talimatlarından saptırabildiği örneklerle gösteriliyor. Savunma yaklaşımlarına da değiniliyor.",
+    "segments": []
   },
   {
     "clip_id": "TOKENIZATION_01",
@@ -440,7 +494,10 @@
       "kelime parçalama",
       "token nedir"
     ],
-    "anchor": "bölüm 0:00 'intro: Tokenization'"
+    "anchor": "bölüm 0:00 'intro: Tokenization'",
+    "language": "en",
+    "video_summary_tr": "Video, GPT gibi modellerin metni nasıl token'lara böldüğünü adım adım anlatıyor. Byte-pair encoding ile sık geçen harf çiftlerinin birleştirilerek bir sözlük oluşturulduğu gösteriliyor. Tokenizer'ın tuhaf davranışlarının birçoğunun buradan kaynaklandığı açıklanıyor.",
+    "segments": []
   },
   {
     "clip_id": "OVERFITTING_01",
@@ -463,7 +520,10 @@
       "regularization",
       "bias variance"
     ],
-    "anchor": "bölüm 2:10 'Overfitting'"
+    "anchor": "bölüm 2:10 'Overfitting'",
+    "language": "tr",
+    "video_summary_tr": "Video, makine öğrenmesinde overfitting ve underfitting kavramlarını anlatıyor. Modelin eğitim verisini ezberleyip yeni veride başarısız olması ile konuyu yeterince öğrenememesi karşılaştırılıyor. Bu durumları fark etmenin ve azaltmanın yolları ele alınıyor.",
+    "segments": []
   },
   {
     "clip_id": "TEMPERATURE_01",
@@ -486,7 +546,10 @@
       "sampling temperature",
       "softmax temperature"
     ],
-    "anchor": "bölüm 22:22 'Softmax with temperature' + 3blue1brown.com ders metni"
+    "anchor": "bölüm 22:22 'Softmax with temperature' + 3blue1brown.com ders metni",
+    "language": "en",
+    "video_summary_tr": "Video, GPT gibi modellerin bir sonraki kelimeyi nasıl tahmin ettiğini transformer'ın içinden adım adım anlatıyor. Son bölümde modelin ürettiği sayıların softmax ile bir olasılık dağılımına çevrildiği gösteriliyor. Temperature sabitinin bu dağılımı nasıl düzleştirip keskinleştirdiği, yani seçimi ne kadar rastgele yaptığı açıklanıyor.",
+    "segments": []
   },
   {
     "clip_id": "SYNTHETIC_DATA_01",
@@ -507,7 +570,10 @@
       "veri uretimi",
       "data augmentation"
     ],
-    "anchor": "bölüm 0:30 'What is Synthetic Data'"
+    "anchor": "bölüm 0:30 'What is Synthetic Data'",
+    "language": "en",
+    "video_summary_tr": "Video, yapay olarak üretilmiş eğitim verisi olan sentetik veriyi tanıtıyor. Gerçek veri az, pahalı ya da gizlilik açısından hassas olduğunda neden tercih edildiği anlatılıyor. Kalite ve doğruluk açısından dikkat edilecek noktalara değiniliyor.",
+    "segments": []
   },
   {
     "clip_id": "FALLBACK_01",
@@ -527,6 +593,9 @@
       "genel llm",
       "güvenli yönlendirme"
     ],
-    "anchor": "altyazı 0:00-0:55"
+    "anchor": "altyazı 0:00-0:55",
+    "language": "en",
+    "video_summary_tr": "Video, büyük dil modellerinin kısaca nasıl çalıştığını anlatıyor. Bir sohbet asistanının metni kelime kelime, bir sonraki en olası parçayı tahmin ederek ürettiği açıklanıyor. Modelin büyük miktarda metinden eğitilerek bu tahmini nasıl öğrendiği özetleniyor.",
+    "segments": []
   }
 ]

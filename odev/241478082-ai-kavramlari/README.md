@@ -45,6 +45,12 @@ Test takımı ayrıca şunları kilitler: kullanıcıya giden `reason` her zaman
 
 ---
 
+## Transkript ve çeviri kaynakları
+
+Kartın altındaki transkript paneli `catalog.json` içindeki `segments` alanından beslenir; satırlar videonun kendi YouTube altyazısından, ilgili saniyede okunarak girilir (İngilizce videolarda `text` özgün altyazı, `text_tr` Türkçe karşılığıdır). Altyazısı okunmamış kayıtlarda `segments` boştur ve panel hiç gösterilmez; kartta yine videonun Türkçe özeti ve "Videonun tamamını YouTube'da izle" bağlantısı bulunur. `video_summary_tr` alanı, videonun tamamı için çevrimdışı yazılmış 2–4 cümlelik Türkçe özettir; soru anında üretilmez.
+
+---
+
 ## AI Ajan Beyanı
 
 - **Kullanım:** Ajan; `SPEC.md` iskeleti, Zod şemaları, karar motoru (`src/engine/*`, `api/decide.ts`), React arayüzü, test dosyası ve eval koşucusunun yazımında, sonra da Türkçe video aramasında kullanıldı.

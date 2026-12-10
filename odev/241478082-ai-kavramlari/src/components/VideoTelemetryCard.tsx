@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { ExternalLink } from "lucide-react";
+import { TranscriptPanel } from "./TranscriptPanel";
 import type { CatalogEntry, DecisionLayer, DecisionResult } from "../types";
 
 interface VideoTelemetryCardProps {
@@ -41,7 +42,7 @@ function Chip({ label, value }: { label: string; value: string }) {
 }
 
 export function VideoTelemetryCard({ decision, clip }: VideoTelemetryCardProps) {
-  const embedUrl = `https://www.youtube.com/embed/${clip.video_id}?start=${clip.start_s}&end=${clip.end_s}&autoplay=1&rel=0`;
+  const embedUrl = `https://www.youtube.com/embed/${clip.video_id}?start=${clip.start_s}&end=${clip.end_s}&autoplay=1&rel=0&enablejsapi=1`;
   const layer = LAYER_STYLES[decision.layer];
   const cardRef = useRef<HTMLElement>(null);
 
@@ -78,6 +79,12 @@ export function VideoTelemetryCard({ decision, clip }: VideoTelemetryCardProps) 
             className="h-full w-full"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
+            onLoad={(e) =>
+              e.currentTarget.contentWindow?.postMessage(
+                JSON.stringify({ event: "listening" }),
+                "https://www.youtube.com"
+              )
+            }
           />
         </div>
       </div>
@@ -103,8 +110,25 @@ export function VideoTelemetryCard({ decision, clip }: VideoTelemetryCardProps) 
             kısaca
           </p>
           <p className="text-[15px] leading-relaxed text-ink-100">{clip.summary_tr}</p>
-          <p className="mt-1.5 font-mono text-[11px] text-ink-400">katalogdaki hazır özet, anlık üretilmedi</p>
         </div>
+
+        <div className="rounded-xl border border-ink-800 bg-ink-900/60 px-4 py-3">
+          <p className="mb-1 font-mono text-[11px] uppercase tracking-widest text-ink-400">
+            Bu video ne anlatıyor?
+          </p>
+          <p className="text-sm leading-relaxed text-ink-300">{clip.video_summary_tr}</p>
+        </div>
+
+        <TranscriptPanel clip={clip} />
+
+        <a
+          href={`https://www.youtube.com/watch?v=${clip.video_id}&t=${clip.end_s}s`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-ink-700 px-3 py-1.5 font-mono text-xs text-ink-300 transition-colors hover:border-lime-400 hover:text-lime-400"
+        >
+          Videonun tamamını YouTube'da izle ▶
+        </a>
 
         <p className="font-mono text-xs text-ink-300">
           <span className="text-ink-400">neden bu klip? </span>

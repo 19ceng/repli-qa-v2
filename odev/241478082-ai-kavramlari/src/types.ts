@@ -3,6 +3,13 @@ import { z } from "zod";
 export const DecisionLayerSchema = z.enum(["keyword", "llm", "fallback"]);
 export type DecisionLayer = z.infer<typeof DecisionLayerSchema>;
 
+export const TranscriptSegmentSchema = z.object({
+  t: z.number().nonnegative(),
+  text: z.string().min(1),
+  text_tr: z.string().min(1).optional(),
+});
+export type TranscriptSegment = z.infer<typeof TranscriptSegmentSchema>;
+
 export const CatalogEntrySchema = z
   .object({
     clip_id: z.string().min(1),
@@ -18,6 +25,12 @@ export const CatalogEntrySchema = z
     /** true: aralık/transkript henüz elle doğrulanmadı. */
     needs_review: z.boolean(),
     tags: z.array(z.string().min(1)).min(1),
+    /** Videonun konuşma/altyazı dili. */
+    language: z.enum(["tr", "en"]),
+    /** Videonun tamamının 2–4 cümlelik Türkçe özeti (çevrimdışı yazılmış). */
+    video_summary_tr: z.string().min(1),
+    /** YouTube altyazısından okunmuş zaman damgalı satırlar; altyazı yoksa boş. */
+    segments: z.array(TranscriptSegmentSchema),
   })
   .refine(
     (entry) => {
