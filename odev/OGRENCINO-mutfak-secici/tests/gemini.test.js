@@ -17,7 +17,7 @@ const okResponse = {
 const fakeFetch = (status, json) => vi.fn(async () => ({ ok: status === 200, status, json: async () => json, text: async () => JSON.stringify(json) }));
 
 describe('Gemini seçici adaptörü', () => {
-  it.fails('isteği enum şeması ve minimal düşünme ile gönderir, seçimi ve kullanımı ayrıştırır', async () => {
+  it('isteği enum şeması ve minimal düşünme ile gönderir, seçimi ve kullanımı ayrıştırır', async () => {
     const fetchImpl = fakeFetch(200, okResponse);
     const onUsage = vi.fn();
     const llm = createGeminiSelector({ apiKey: 'TEST', model: 'gemini-3.6-flash', fetchImpl, onUsage });
@@ -35,7 +35,7 @@ describe('Gemini seçici adaptörü', () => {
     expect(body.response_format.schema.properties.clip_id.enum).toContain('FALLBACK_01');
   });
 
-  it.fails.each([[503], [429], [400]])('HTTP %i -> hata fırlatır (decide bunu fallback\'e çevirir)', async (status) => {
+  it.each([[503], [429], [400]])('HTTP %i -> hata fırlatır (decide bunu fallback\'e çevirir)', async (status) => {
     const llm = createGeminiSelector({ apiKey: 'TEST', model: 'm', fetchImpl: fakeFetch(status, { error: { message: 'x' } }) });
     await expect(llm('soru', catalog)).rejects.toThrow(String(status));
   });
