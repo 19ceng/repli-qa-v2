@@ -40,7 +40,7 @@ describe('decide(): TDD davranışları', () => {
     ['fallback (LLM hatası)', LLM_SORUSU, async () => { throw new Error('503'); }],
   ];
 
-  it.fails.each(senaryolar)('3) %s: cevapta katalog dışı içerik alanı yok', async (_ad, q, llm) => {
+  it.each(senaryolar)('3) %s: cevapta katalog dışı içerik alanı yok', async (_ad, q, llm) => {
     const r = await decide(q, { catalog, llm });
     expect(Object.keys(r).sort()).toEqual(SOZLESME);
     expect(IDS).toContain(r.clip_id);
