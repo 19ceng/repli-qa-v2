@@ -1,5 +1,5 @@
 import { performance } from "node:perf_hooks";
-import { getFallbackId, isValidClipId, loadCatalog } from "./catalog.js";
+import { getClipMap, getFallbackId, isValidClipId, loadCatalog } from "./catalog.js";
 import { callLlmSelector } from "./llm.js";
 
 const TR_MAP = {
@@ -302,4 +302,25 @@ export async function baselineKeywordRoute(query) {
     }
   }
   return makeDecision(fallbackId, 0.3, "baseline: eşleşme yok", "fallback", t0);
+}
+
+/**
+ * Uretim yasagi garantisi: oynatilacak her alan (embed_url, source_url, start_s, end_s, transcript)
+ * YALNIZCA catalog.json icindeki kayittan okunur.
+ */
+export function resolvePlayback(decision) {
+  const map = getClipMap();
+  const clip = map.get(decision?.clip_id) || map.get(getFallbackId());
+  return {
+    clip_id: clip.clip_id,
+    title: clip.title,
+    channel: clip.channel,
+    category: clip.category,
+    source_url: clip.source_url,
+    video_id: clip.video_id,
+    start_s: clip.start_s,
+    end_s: clip.end_s,
+    transcript: clip.transcript,
+    embed_url: `https://www.youtube.com/embed/${clip.video_id}?start=${clip.start_s}&end=${clip.end_s}&autoplay=1&rel=0`,
+  };
 }
