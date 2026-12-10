@@ -29,7 +29,7 @@ tarayıcı (index.html)                       sunucu (api/decide.py → src/serv
  ├─ LOOP_RADAR döngüsü (yerel mp4)    POST    1. ön katman  : boş/kısa → FALLBACK_GENEL
  ├─ soru ───────────────────────────────▶       >400 karakter / saldırı kalıbı → FALLBACK_KAPSAM_DISI
  │                                            2. anahtar kelime: güçlü=3, zayıf=1; skor≥3 ve fark≥2 → BİTTİ (LLM'e gitmez)
- │                                            3. LLM seçici : Gemini 2.5 Flash-Lite, JSON şeması + clip_id enum,
+ │                                            3. LLM seçici : Gemini 3.5 Flash-Lite, JSON şeması + clip_id enum,
  │                                                            2,5 sn zaman aşımı; LLM yalnız id/başlık/etiket görür
  │◀──── yalnız 8 alanlı karar ──────────      4. doğrulama  : katalogda olmayan / bozuk / zaman aşımı → FALLBACK_GENEL
  ├─ clip_id ile catalog.json'dan başlık, kaynak, aralık, transkript okunur

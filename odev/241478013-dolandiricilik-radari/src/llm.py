@@ -23,7 +23,8 @@ SYSTEM_PROMPT = (
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 # 1M token başına USD liste fiyatı (ücretsiz katmanda gerçek fatura 0'dır; rapor liste fiyatıyla hesaplar).
-DEFAULT_PRICES = {"gemini": (0.10, 0.40), "openrouter": (0.04, 0.10)}
+DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"  # 2.5 Flash-Lite yeni hesaplara kapatıldı (404)
+DEFAULT_PRICES = {"gemini": (0.30, 2.50), "openrouter": (0.04, 0.10)}  # ai.google.dev/gemini-api/docs/pricing
 
 
 def _user_message(query: str, options: list[dict]) -> str:
@@ -44,11 +45,13 @@ def _schema(options: list[dict], upper: bool) -> dict:
     }
 
 
-def gemini_payload(query: str, options: list[dict], model: str = "gemini-2.5-flash-lite") -> dict:
+def gemini_payload(query: str, options: list[dict], model: str = DEFAULT_GEMINI_MODEL) -> dict:
     config = {"temperature": 0, "maxOutputTokens": 120, "responseMimeType": "application/json",
               "responseSchema": _schema(options, upper=True)}
     if "2.5" in model:
         config["thinkingConfig"] = {"thinkingBudget": 0}  # seçim için "düşünme" token'ı harcama
+    elif "gemini-3" in model:
+        config["thinkingConfig"] = {"thinkingLevel": "minimal"}  # Gemini 3 thinkingBudget kabul etmiyor
     return {"systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
             "contents": [{"role": "user", "parts": [{"text": _user_message(query, options)}]}],
             "generationConfig": config}
@@ -88,8 +91,9 @@ def make_openrouter(api_key: str, model: str, timeout_s: float):
     return call
 
 
-def load_env(path: Path) -> None:
+def load_env(path: Path | str) -> None:
     """Minimal .env okuyucu; var olan ortam değişkenlerini ezmez."""
+    path = Path(path)
     if not path.exists():
         return
     for line in path.read_text(encoding="utf-8").splitlines():
@@ -109,6 +113,6 @@ def llm_from_env(provider: str | None = None, model: str | None = None):
         key, model = os.environ.get("OPENROUTER_API_KEY", ""), model or os.environ.get("OPENROUTER_MODEL", "qwen/qwen-2.5-7b-instruct")
         fn = make_openrouter(key, model, timeout_s) if key and not key.startswith("your_") else None
     else:
-        key, model = os.environ.get("GEMINI_API_KEY", ""), model or os.environ.get("GEMINI_MODEL", "gemini-2.5-flash-lite")
+        key, model = os.environ.get("GEMINI_API_KEY", ""), model or os.environ.get("GEMINI_MODEL", DEFAULT_GEMINI_MODEL)
         fn = make_gemini(key, model, timeout_s) if key and not key.startswith("your_") else None
     return fn, provider, model, prices
