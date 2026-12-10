@@ -216,7 +216,7 @@ export function App() {
       <footer className="border-t border-ink-800">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-10 font-mono text-xs text-ink-400 sm:px-8">
           <span>
-            <span className="text-lime-400">repli-qa.</span> YZM301 · Ödev 9 · decision, not generate
+            <span className="text-lime-400">repli-qa.</span> yapay zekâ kavramları için video indeksi
           </span>
           <span>Videolar YouTube gömme oynatıcısıyla, orijinal kanallarından oynatılır.</span>
         </div>

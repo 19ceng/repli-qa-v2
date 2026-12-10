@@ -1,7 +1,7 @@
 const LINKS = [
   { href: "#nasil", label: "Nasıl çalışır" },
   { href: "#katalog", label: "Katalog" },
-  { href: "#kural", label: "Kural" },
+  { href: "#neden", label: "Neden?" },
 ];
 
 export function NavBar() {
