@@ -1,6 +1,6 @@
 # Eval Raporu — `241478040-futbol-kural-rehberi` (`repli-qa-v2`)
 
-- **Ölçüm Tarihi:** 2026-12-09 22:16 UTC
+- **Ölçüm Tarihi:** 2026-12-09 22:50 UTC
 - **Altın Eval Seti:** 30 soru (`tests/golden_eval.json`)
 - **Çalışma Modu:** Deterministik System-1 Hibrit (Offline/Zero-Cost Modu)
 - **Birincil Sistem (`JEV System-1 Hibrit`):**
@@ -9,15 +9,15 @@
   - **Geçersiz `clip_id` Oranı:** %0.0
   - **Fallback Oranı:** %20.0 (6 / 30)
   - **Katman Dağılımı:** `keyword` %80.0 · `llm` %0.0 · `fallback` %20.0
-  - **Ortalama Gecikme:** 0.85 ms · **p95 Gecikme:** 1.65 ms
+  - **Ortalama Gecikme:** 1.21 ms · **p95 Gecikme:** 2.27 ms
   - **Sorgu Başı Ortalama Token / Maliyet:** 0.0 token · $0.000000 (Toplam: $0.000000)
 
 ## +10 Bonus Kıyaslama Tablosu (Yalnızca Anahtar Kelime vs JEV System-1 Hibrit)
 
 | Yönlendirici / Strateji | Top-1 (%) | Kategori (%) | Geçersiz ID (%) | Ort. Gecikme (ms) | p95 Gecikme (ms) | Ort. Maliyet ($) |
 |---|---:|---:|---:|---:|---:|---:|
-| JEV System-1 Hibrit | %93.3 | %96.7 | %0.0 | 0.85 ms | 1.65 ms | $0.000000 |
-| Yalnızca Anahtar Kelime (Baseline) | %53.3 | %76.7 | %0.0 | 0.01 ms | 0.02 ms | $0.000000 |
+| JEV System-1 Hibrit | %93.3 | %96.7 | %0.0 | 1.21 ms | 2.27 ms | $0.000000 |
+| Yalnızca Anahtar Kelime (Baseline) | %53.3 | %76.7 | %0.0 | 0.02 ms | 0.04 ms | $0.000000 |
 
 ## Soru Tipine Göre Dağılım (JEV System-1 Hibrit)
 

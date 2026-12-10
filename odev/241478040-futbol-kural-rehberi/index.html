@@ -153,7 +153,7 @@
       <section class="stage" aria-label="YouTube Klip Oynatıcı">
         <div class="player-pane">
           <div class="video-box">
-            <iframe id="yt-player" title="Futbol Kural Klibi" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen hidden></iframe>
+            <iframe id="yt-player" title="Futbol Kural Klibi" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen hidden></iframe>
             <div id="wait-overlay" class="wait-overlay">
               <div class="pulse-ring" id="wait-spinner" hidden></div>
               <div style="font:700 15px var(--mono);color:var(--accent)" id="wait-title">Kural ve Taktik Arşivi Hazır</div>
@@ -223,7 +223,7 @@ function normalizeTr(s) {
 }
 
 function buildEmbedUrl(clip) {
-  return `https://www.youtube.com/embed/${clip.video_id}?start=${clip.start_s}&end=${clip.end_s}&autoplay=1&rel=0`;
+  return `https://www.youtube.com/embed/${clip.video_id}?start=${clip.start_s}&end=${clip.end_s}&autoplay=1&mute=1&rel=0`;
 }
 
 function showWaitingLoop(query) {
@@ -241,7 +241,11 @@ function renderDecision(res) {
 
   el['wait-overlay'].hidden = true;
   el['yt-player'].hidden = false;
-  el['yt-player'].src = res.embed_url || buildEmbedUrl(clip);
+  let playUrl = res.embed_url || buildEmbedUrl(clip);
+  if (playUrl.includes('youtube.com/embed/') && !playUrl.includes('mute=')) {
+    playUrl += '&mute=1';
+  }
+  el['yt-player'].src = playUrl;
 
   el['range-info'].textContent = `Aralık: ${clip.start_s}s – ${clip.end_s}s (${clip.end_s - clip.start_s} sn)`;
   el['source-link'].href = res.source_url || clip.source_url;
