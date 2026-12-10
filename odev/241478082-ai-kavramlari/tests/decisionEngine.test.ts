@@ -36,6 +36,14 @@ describe("catalog.json sözleşme doğrulaması", () => {
     }
   });
 
+  // TDD kırmızı: veri henüz düzeltilmedi, bu yüzden test "beklenen hata" olarak işaretli.
+  it.fails("her kaydın transcript alanı kaynağını köşeli parantezle belirtir ve yer tutucu içermez", () => {
+    for (const entry of catalogData) {
+      expect(entry.transcript, entry.clip_id).toMatch(/^\[[^\]]+\] \S/);
+      expect(entry.transcript, entry.clip_id).not.toMatch(/DOĞRULANACAK/);
+    }
+  });
+
   it("her kaydın source_url'i kendi video_id'sini içerir ve çevrimdışı yazılmış kısa bir Türkçe özeti (summary_tr) vardır", () => {
     for (const entry of catalogData as Array<Record<string, unknown>>) {
       const id = String(entry.clip_id);
