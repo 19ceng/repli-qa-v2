@@ -4,7 +4,7 @@ export const MAX_QUERY_CHARS = 300;
 
 const FOLD = { ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', â: 'a', î: 'i', û: 'u' };
 
-/** Küçük harf + Türkçe karakter katlama: "Soğan" -> "sogan", "BIÇAK" -> "bicak". */
+/** Küçük harf + Türkçe karakter katlama: "La Minör" -> "la minor", "AKORT" -> "akort". */
 export function fold(s) {
   return s.toLocaleLowerCase('tr').replace(/[çğıöşüâîû]/g, (ch) => FOLD[ch]);
 }
@@ -29,7 +29,7 @@ export function isInjection(query) {
 
 /**
  * Açık anahtar kelime eşleşmesi. Her klip için eşleşen etiket sayısı = puan.
- * Etiket, sorudaki bir kelimenin BAŞINDA geçmeli ("pilavı" -> "pilav" eşleşir).
+ * Etiket, sorudaki bir kelimenin BAŞINDA geçmeli ("penayı" -> "pena" eşleşir).
  * Tek bir klip en yüksek puanı alırsa döner; eşitlik veya hiç eşleşme yoksa null.
  */
 export function keywordMatch(query, catalog) {

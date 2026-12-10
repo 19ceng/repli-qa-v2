@@ -3,29 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mutfak Seçici · soruna uygun klibi seçer</title>
+  <title>Gitar Seçici · soruna uygun klibi seçer</title>
   <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body>
   <main class="wrap">
     <header>
-      <h1>Mutfak Seçici</h1>
-      <p class="sub">Bir mutfak tekniği sor; sistem cevap <strong>üretmez</strong>, hazır kataloğundan tek bir video aralığı <strong>seçip</strong> oynatır.</p>
+      <h1>Gitar Seçici</h1>
+      <p class="sub">Bir gitar akoru ya da tekniği sor; sistem cevap <strong>üretmez</strong>, hazır kataloğundan tek bir video aralığı <strong>seçip</strong> oynatır.</p>
     </header>
 
     <form id="ask" autocomplete="off">
       <label for="q" class="sr-only">Sorun</label>
-      <input id="q" name="q" type="text" maxlength="1000" placeholder="Örn. Soğan nasıl küp küp doğranır?" />
+      <input id="q" name="q" type="text" maxlength="1000" placeholder="Örn. La minör (Am) nasıl basılır?" />
       <button type="submit" id="go">Sor</button>
     </form>
     <div class="chips" id="chips" aria-label="Örnek sorular"></div>
 
     <section id="wait" class="wait" hidden aria-live="polite">
-      <div class="pot" aria-hidden="true">
-        <span class="steam s1"></span><span class="steam s2"></span><span class="steam s3"></span>
-        <div class="lid"></div><div class="body"></div>
+      <div class="strings" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
       </div>
-      <p id="waitMsg">Tencere ısınıyor…</p>
+      <p id="waitMsg">Teller akort ediliyor…</p>
     </section>
 
     <section id="result" class="result" hidden>

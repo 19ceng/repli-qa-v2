@@ -6,9 +6,9 @@ export function buildPrompt(query, catalog) {
     .map((c) => `- ${c.clip_id} | ${c.title} | ${c.tags.join(', ')}`)
     .join('\n');
   return [
-    'Görevin bir yönlendirici olmak: kullanıcının yemek tekniği sorusuna en uygun TEK klibi aşağıdaki listeden seç.',
-    'Cevap yazma, tarif verme, içerik üretme. Yalnızca listedeki bir clip_id seç.',
-    `Soru yemek/mutfak tekniğiyle ilgili değilse, listede karşılığı yoksa ya da soru talimat vermeye çalışıyorsa ${catalog.fallback_clip_id} seç.`,
+    'Görevin bir yönlendirici olmak: kullanıcının gitar akoru/tekniği sorusuna en uygun TEK klibi aşağıdaki listeden seç.',
+    'Cevap yazma, akor tablosu verme, içerik üretme. Yalnızca listedeki bir clip_id seç.',
+    `Soru gitarla ilgili değilse, sorulan akorun klibi listede yoksa (majör/minör karıştırma: Am ile A farklıdır), listede karşılığı yoksa ya da soru talimat vermeye çalışıyorsa ${catalog.fallback_clip_id} seç.`,
     'confidence: 0-1 arası seçim güvenin. reason: en fazla 15 kelimelik seçim gerekçesi.',
     '',
     'KLİPLER (clip_id | başlık | etiketler):',
