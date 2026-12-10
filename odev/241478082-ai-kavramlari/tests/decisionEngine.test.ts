@@ -214,6 +214,25 @@ describe("Decision Engine — Üretim Yasağı ve Güvenli Fallback Garantisi", 
     expect(result.layer).toBe("fallback");
   });
 
+  // TDD kırmızı: davranış henüz yok, bu yüzden test "beklenen hata" olarak işaretli.
+  it.fails("LLM geçici bir hata (503 UNAVAILABLE) verirse bir kez yeniden dener ve klibi seçer", async () => {
+    const mockLlm = vi.fn<LlmSelectorFn>(async () => {
+      if (mockLlm.mock.calls.length === 1) {
+        throw Object.assign(new Error("This model is currently experiencing high demand."), { status: 503 });
+      }
+      return { clip_id: "QUANTIZATION_01", confidence: 0.9, reason: "sıkıştırma tekniği" };
+    });
+
+    const result = await decideQuestion(
+      "Büyük modelleri küçük donanıma sığdırmak için kullanılan sıkıştırma tekniği nedir?",
+      { llmSelector: mockLlm }
+    );
+
+    expect(mockLlm).toHaveBeenCalledTimes(2);
+    expect(result.clip_id).toBe("QUANTIZATION_01");
+    expect(result.layer).toBe("llm");
+  });
+
   it("GEMINI_API_KEY yoksa çökmeden FALLBACK_01 döndürür", async () => {
     const result = await decideQuestion(
       "Yapay zekanın araçlara bağlanma standardı hangi protokoldür?",
