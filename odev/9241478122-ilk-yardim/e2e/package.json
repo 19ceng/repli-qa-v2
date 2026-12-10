@@ -1,0 +1,10 @@
+{
+  "name": "ilk-yardim-demo",
+  "private": true,
+  "scripts": {
+    "demo": "cypress run --spec cypress/e2e/demo.cy.js --browser chrome"
+  },
+  "devDependencies": {
+    "cypress": "16.2.1"
+  }
+}

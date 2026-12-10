@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>İlk Yardım Klip Rehberi · üretmez, seçer</title>
+  <link rel="stylesheet" href="web/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>İlk Yardım Klip Rehberi</h1>
+      <p class="lede">Ne olduğunu yaz. Sistem cevap <strong>yazmaz</strong>: kurumsal ilk yardım videolarından önceden
+        damıtılmış <span id="clip-count">42</span> klipten birini <strong>seçer</strong> ve tam o aralığı oynatır.</p>
+      <p class="warn">Bu araç 112'nin yerine geçmez. Hayati tehlike varsa önce <a href="tel:112">112</a>'yi ara · Zehirlenmede <a href="tel:114">114</a></p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <form id="ask" autocomplete="off">
+      <label for="q" class="sr-only">Durumu yaz</label>
+      <input id="q" name="q" maxlength="600" placeholder="ör. bebeğim boğuluyor · elimi kaynar su yaktı · yanığa diş macunu sürsem olur mu?">
+      <button type="submit">Klibi bul</button>
+    </form>
+    <div class="chips" id="chips" aria-label="Örnek sorular"></div>
+
+    <section id="wait" class="wait" hidden aria-live="polite">
+      <svg viewBox="0 0 300 60" class="ecg" aria-hidden="true">
+        <polyline points="0,30 60,30 75,30 85,8 95,52 105,30 120,30 140,30 150,22 160,30 300,30" />
+      </svg>
+      <p>Katalogda doğru klibi arıyorum… <span class="muted">(yeni bir şey üretilmiyor)</span></p>
+    </section>
+
+    <section id="result" hidden>
+      <div id="band112" class="band112" hidden>
+        <strong>112'Yİ ARA</strong> — telefonu hoparlöre al, klibi izlerken uygula.<span id="band-flag"></span> <a href="tel:112">Ara</a>
+      </div>
+      <div class="player"><iframe id="player" title="Seçilen ilk yardım klibi" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
+      <div class="meta">
+        <h2 id="r-title"></h2>
+        <p class="why"><strong>Neden bu klip?</strong> <span id="r-reason"></span></p>
+        <ul class="badges" id="r-badges"></ul>
+        <details id="trace-box" class="trace-box" open hidden><summary>Karar izi — soru hangi adımlardan geçti?</summary>
+          <ol id="r-trace" class="trace"></ol></details>
+        <p class="src">Kaynak: <a id="r-source" target="_blank" rel="noopener"></a> · <span id="r-channel"></span>
+          · aralık <span id="r-range"></span> <button type="button" id="replay" class="link">↻ tekrar oynat</button></p>
+        <details><summary>Klipte söylenen (transkript)</summary><p id="r-transcript"></p></details>
+      </div>
+    </section>
+
+    <section class="catalog">
+      <h2>Katalog <span class="muted" id="cat-meta"></span></h2>
+      <p class="muted">Sistemin seçebileceği her şey bu listedir; katalog dışına çıkamaz. Bir klibe tıklayıp doğrudan da oynatabilirsin.</p>
+      <ol id="cat-list"></ol>
+    </section>
+  </main>
+
+  <footer class="wrap muted">
+    YZM301 · Ödev 9 · <code>9241478122-ilk-yardim</code> · Videolar indirilmedi; sahiplerinin YouTube oynatıcısıyla gömülür.
+  </footer>
+  <script src="web/app.js"></script>
+</body>
+</html>

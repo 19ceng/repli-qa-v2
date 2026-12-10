@@ -1,0 +1,160 @@
+{
+  "_comment": "Aşama 1 anahtar kelime kuralları. Desenler normalize edilmiş metinde (küçük harf, Türkçe karaktersiz) kelime başından aranır. Bir kural: 'all' içindeki HER grup için en az bir desen eşleşmeli, 'none' içindekilerin hiçbiri eşleşmemeli. Öncelik >= 80 olanlar hayatidir: saldırı filtresinden ÖNCE değerlendirilir. Birden çok eşleşmede önce öncelik, sonra özgüllük (grup sayısı) kazanır.",
+  "critical_priority": 80,
+  "rules": {
+    "CPR_INFANT": {"priority": 100, "rules": [
+      {"all": [["bebe(k|g)"], ["nefes\\w* (almiyor?|yok)", "solumuyor", "kalbi? durdu", "nabz?i?\\w* yok", "kalp masaj", "cpr", "hareket etmiyor"]]}
+    ]},
+    "CPR_CHILD": {"priority": 100, "rules": [
+      {"all": [["cocu(k|g)", "oglum", "kizim", "[1-8] yas"], ["nefes\\w* (almiyor?|yok)", "solumuyor", "kalbi? durdu", "nabz?i?\\w* yok", "kalp masaj", "cpr"]],
+       "none": ["bebe(k|g)"]}
+    ]},
+    "CPR_ADULT": {"priority": 100, "rules": [
+      {"all": [["nefes\\w* (almiyor?|yok)", "solumuyor", "solunum\\w* yok", "nefes almayi birakti", "nefesi durdu"]]},
+      {"all": [["kalbi? durdu", "kalp durmasi", "nabz?i?\\w* yok", "kalp masaj", "cpr", "temel yasam destegi", "suni teneffus"]]},
+      {"all": [["bilinci kapali", "bilincsiz", "tepki vermiyor", "yanit vermiyor", "cevap vermiyor", "uyanmiyor", "kendinde degil", "kipirdamiyor", "yere yigildi"]],
+       "none": ["nefes al(iyor?|abiliyor)", "nefesi var", "soluyor", "nefes alip veriyor"]},
+      {"all": [["suda", "denizde", "havuzda", "golde", "suya", "sudan"], ["bogul", "batti", "cikardi", "cikardik", "cikardim"]],
+       "none": ["nefes aliyor", "nefesi var", "oksur"]}
+    ]},
+    "RECOVERY_POSITION": {"priority": 95, "rules": [
+      {"all": [["bilinci kapali", "bilincsiz", "baygin", "tepki vermiyor", "uyanmiyor", "kendinde degil", "bayildi", "kendine gelmiyor"], ["nefes al(iyor?|abiliyor)", "nefesi var", "soluyor", "nefes alip veriyor"]]},
+      {"all": [["koma pozisyon", "derlenme pozisyon", "kurtarma pozisyon", "yan yatir"]]}
+    ]},
+    "CHOKING_INFANT": {"priority": 99, "rules": [
+      {"all": [["bebe(k|g)"], ["bogul", "tikan", "bogaz", "nefes alam", "mama kacti", "kacti", "agla(yam|mi)"]],
+       "none": ["suda", "havuz", "deniz", "oksuruyor"]}
+    ]},
+    "CHOKING_SELF": {"priority": 98, "rules": [
+      {"all": [["bogul", "tikan", "bogazim", "bogazima", "nefes alamiyorum"], ["yalniz", "tek basima", "kendi kendime", "kimse yok", "evde tek"]]}
+    ]},
+    "CHOKING_ADULT": {"priority": 97, "rules": [
+      {"all": [["bogul", "tikan", "heimlich", "lokma", "bogaz\\w* (bir sey |\\w+ )?(kacti|takildi|tikandi|kaldi)", "kilcik takildi"]],
+       "none": ["oksur(uyor|ebiliyor|meye)", "konusabiliyor", "suda", "denizde", "havuzda", "golde", "bebe(k|g)"]}
+    ]},
+    "CHOKING_PARTIAL": {"priority": 70, "rules": [
+      {"all": [["oksur"], ["bogaz", "kacti", "tikan", "bogul", "lokma", "yemek", "takildi"]], "none": ["oksuremiyor", "oksuremez"]},
+      {"all": [["kismi tikan"]]}
+    ]},
+    "TOURNIQUET": {"priority": 96, "rules": [
+      {"all": [["turnike"]]},
+      {"all": [["(kol|bacak|parmak|el|ayak)\\w* kop", "uzuv kop"]]},
+      {"all": [["fiskir"]]}
+    ]},
+    "IMPALED_OBJECT": {"priority": 90, "rules": [
+      {"all": [["sapland", "saplanmis", "batti", "batmis", "girdi", "sokulu"], ["bicak", "civi", "cam", "demir", "sis", "kalem", "tel", "cubuk", "makas", "tornavida", "kazik"]],
+       "none": ["goz", "ari", "kene", "diken", "kirpik"]},
+      {"all": [["batan cisim", "saplanan cisim"]]}
+    ]},
+    "BLEEDING_SOAKED": {"priority": 65, "rules": [
+      {"all": [["bez", "sargi", "havlu", "gazli bez"], ["kan"], ["doldu", "islandi", "kanla", "sirilsiklam"]]},
+      {"all": [["kanama", "kan"], ["durmuyor", "dinmiyor", "durduramiyorum", "kesilmiyor", "durmadi"]], "none": ["burn"]},
+      {"all": [["yarayi (yika|bagla)"]]}
+    ]},
+    "BLEEDING_PRESSURE": {"priority": 60, "rules": [
+      {"all": [["kanama", "kaniyor", "kan akiyor", "kan geliyor", "kesik", "kestim", "kesti", "kesildi", "yarildi", "kanadi"]], "none": ["burn"]}
+    ]},
+    "NOSEBLEED": {"priority": 70, "rules": [
+      {"all": [["burn\\w* (\\w+ )?kan", "burun kanamasi", "burnu kaniyor", "burnundan kan", "burnumdan kan"]]}
+    ]},
+    "BURN_SEVERE": {"priority": 88, "rules": [
+      {"all": [["yan(ik|ig|di|mis)", "yakti", "yaktim"], ["3 derece", "ucuncu derece", "derin", "komur", "elektrik", "kizarmadi beyazladi", "deri soyuldu"]]},
+      {"all": [["elektrik yanig", "elektrik yanik"]]}
+    ]},
+    "BURN_NO_OINTMENT": {"priority": 75, "rules": [
+      {"all": [["yan(ik|ig|di|dim|mis)", "yakti", "yaktim"], ["merhem", "dis macun", "yogurt", "salca", "krem", "tereyag", "sur(ul|s|e)", "patates", "domates"]]},
+      {"all": [["yuz\\w*", "boyn\\w*", "boyun"], ["yanik", "yanig", "yandi"]]}
+    ]},
+    "BURN": {"priority": 62, "rules": [
+      {"all": [["yan(ik|ig|di|dim|mis)", "yakti", "yaktim", "haslandi", "haslanmis", "kaynar", "yag sicra", "utu", "sicak su dok", "sicak cay dok"]],
+       "none": ["gunes", "sicak carp", "midem yan", "gozum yan"]}
+    ]},
+    "FROSTBITE": {"priority": 60, "rules": [
+      {"all": [["donma", "donmus", "soguk isir", "soguktan (morardi|uyustu|hissetmiyor)", "parmaklari dondu", "ayaklari dondu", "elleri dondu"]]}
+    ]},
+    "FRACTURE": {"priority": 60, "rules": [
+      {"all": [["kirik", "kirildi", "kirdi", "kirilmis", "kirilmis olabilir", "cikik", "omzu cikti", "burkul", "burktu", "incin", "kemik"]]}
+    ]},
+    "EYE_IMPALED": {"priority": 88, "rules": [
+      {"all": [["goz\\w*"], ["batti", "saplandi", "metal", "capak", "demir", "cam parcasi", "talas"]]}
+    ]},
+    "EYE_FOREIGN": {"priority": 60, "rules": [
+      {"all": [["goz\\w*"], ["kacti", "toz", "kirpik", "kum", "cop", "bir sey var"]]}
+    ]},
+    "SCENE_SAFETY": {"priority": 55, "rules": [
+      {"all": [["trafik kaza", "kaza yeri", "araba carpti", "araba kazasi", "motor kaza", "kaza oldu", "kaza yaptik", "zincirleme"]]}
+    ]},
+    "CALL_112": {"priority": 55, "rules": [
+      {"all": [["112", "ambulans"], ["ne (soyle|diyecegim|diyeyim|demeli|anlatmali)", "ararken", "aradigimda", "telefonda", "nasil aranir"]]}
+    ]},
+    "FAINTING": {"priority": 62, "rules": [
+      {"all": [["bayildi", "bayilma", "bayiliyor", "bayilacak", "fenalasti", "basi donuyor", "bas donmesi", "gozleri karardi"]],
+       "none": ["sara", "nobet", "kasil"]}
+    ]},
+    "SEIZURE": {"priority": 90, "rules": [
+      {"all": [["sara", "epilepsi", "nobet", "kasiliyor", "kasilma", "titreyerek", "agzindan kopuk", "kopuk geliyor", "gozleri kaydi"]],
+       "none": ["panik", "kasik", "sogan", "dilini yut", "(disini|cenesini|agzini) ac", "parmak"]}
+    ]},
+    "SEIZURE_MYTHS": {"priority": 72, "rules": [
+      {"all": [["kasik", "parmak", "mendil", "cubuk"], ["agz", "dis", "cene"]]},
+      {"all": [["dilini yut", "sogan kokla", "kolonya kokla", "(disini|cenesini|agzini) ac"]]}
+    ]},
+    "HEART_ATTACK": {"priority": 94, "rules": [
+      {"all": [["gogus\\w* agri", "gogsu agri", "gogs\\w* sikis", "gogsum (agriyor|sikisiyor|yaniyor|sikisti)", "kalp kriz", "kalbini tut", "kalbi sikis", "enfarktus", "sol kol\\w* (agri|uyus)"]]}
+    ]},
+    "STROKE_ACT": {"priority": 93, "rules": [
+      {"all": [["inme", "felc"], ["bekle", "ilac", "agri kesici", "gecer mi", "yatsin", "uyusun", "dinlensin"]]}
+    ]},
+    "STROKE_SIGNS": {"priority": 92, "rules": [
+      {"all": [["inme", "felc", "agzi kay", "yuzu kay", "yuzunun bir tarafi", "konusmasi bozul", "konusamiyor", "bir tarafi tutmuyor", "kolunu kaldiramiyor", "dili dolas", "dudagi kay"]]}
+    ]},
+    "HYPOGLYCEMIA": {"priority": 65, "rules": [
+      {"all": [["seker\\w* (dustu|dusuk|dusmus|dusuyor)", "hipoglisemi", "sekeri dus"]]},
+      {"all": [["diyabet", "seker hasta", "insulin"], ["titri", "terli", "fenalas", "bayil", "halsiz", "elleri titr"]]}
+    ]},
+    "FEVER": {"priority": 60, "rules": [
+      {"all": [["ates\\w*", "3[89] derece", "40 derece", "yuksek ates"]], "none": ["gunes", "sicak carp", "atese dokun", "ates yakt"]}
+    ]},
+    "HEAT_STROKE": {"priority": 88, "rules": [
+      {"all": [["sicak carp", "gunes carp", "guneste (kaldi|bayildi|fenalasti|uzun)", "sicaktan (bayildi|fenalasti|bitkin)"]]}
+    ]},
+    "ELECTRIC_SHOCK": {"priority": 95, "rules": [
+      {"all": [["elektrik carp", "carpildi", "akim carp", "akima kapil", "cereyan carp", "elektrige (kapil|carp)", "priz\\w* carp", "kablo\\w* carp"]]},
+      {"all": [["elektrik", "priz", "kablo", "akim"], ["yapisti", "birakamiyor", "titriyor", "dustu"]]}
+    ]},
+    "ANAPHYLAXIS": {"priority": 96, "rules": [
+      {"all": [["alerjik sok", "anafilaksi", "anafilaktik", "adrenalin kalem", "epipen", "adrenalin igne"]]}
+    ]},
+    "ANAPHYLAXIS_SIGNS": {"priority": 95, "rules": [
+      {"all": [["(yuzu|dudak\\w*|dili|gozleri|bogazi|boynu) sis"]]},
+      {"all": [["alerji"], ["nefes", "sis", "kasin", "kizar", "dokuntu"]]}
+    ]},
+    "POISON_GAS": {"priority": 93, "rules": [
+      {"all": [["karbonmonoksit", "karbon monoksit", "soba zehir", "gaz zehir", "dogalgaz", "gaz kokusu", "sobadan", "sofben", "gaz kacti"]]}
+    ]},
+    "POISON_INGESTED": {"priority": 92, "rules": [
+      {"all": [["camasir suyu", "deterjan", "kezzap", "tuz ruhu", "fare zehir", "bocek ilaci", "ilac\\w* (icti|yuttu|icmis|yutmus)", "zehir icti", "zehirlendi", "zehirlenme", "kusturay", "kustur"]],
+       "none": ["gaz", "soba", "dogalgaz", "ne (yuttugunu|ictigini) bilmiyor"]}
+    ]},
+    "POISON_114": {"priority": 85, "rules": [
+      {"all": [["114", "zehir danisma"]]},
+      {"all": [["ne (yuttugunu|ictigini|yedigini) bilmiyor"]]}
+    ]},
+    "SNAKE_SCORPION": {"priority": 90, "rules": [
+      {"all": [["yilan", "akrep"], ["sok", "isir"]]}
+    ]},
+    "ANIMAL_BITE": {"priority": 60, "rules": [
+      {"all": [["kopek", "kedi", "hayvan", "fare", "maymun"], ["isir", "tirmal"]]}
+    ]},
+    "BEE_STING": {"priority": 62, "rules": [
+      {"all": [["ari\\b", "arilar", "esek arisi", "esekarisi"], ["sok", "isir", "igne"]]}
+    ]},
+    "TICK": {"priority": 62, "rules": [
+      {"all": [["kene"]]}
+    ]},
+    "JELLYFISH": {"priority": 62, "rules": [
+      {"all": [["denizanasi", "deniz anasi", "deniz kestanesi", "deniz kirpisi"]]},
+      {"all": [["denizde", "plajda"], ["soktu", "batti", "yakti", "diken"]]}
+    ]}
+  }
+}
