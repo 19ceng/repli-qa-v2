@@ -33,3 +33,23 @@ def test_http_playback_metadata_comes_from_catalog(payload, selected):
 def test_http_rejects_invalid_request_schema(body):
     client = TestClient(create_app(Router()))
     assert client.post("/api/route", json=body).status_code == 422
+
+
+
+def test_drawing_desk_defaults_to_no_provider_and_keeps_keys_server_side(monkeypatch):
+    marker = "not-a-real-key-test-sentinel"
+    monkeypatch.setenv("GEMINI_API_KEY", marker)
+    monkeypatch.delenv("DRAWING_REPLI_ENABLE_GEMINI", raising=False)
+    client = TestClient(create_app())
+
+    assert client.get("/").status_code == 200
+    assert "frame-src https://www.youtube.com" in client.get("/").headers["Content-Security-Policy"]
+    assert client.get("/assets/graphite-study.webp").headers["content-type"] == "image/webp"
+    urls = ("/", "/assets/app.js", "/assets/styles.css", "/api/catalog", "/openapi.json")
+    for path in urls:
+        assert marker not in client.get(path).text
+    assert client.get("/.env").status_code == client.get("/assets/.env").status_code == 404
+    result = client.post("/api/route", json={"query": "Hangisi daha uygun?"}).json()
+    assert marker not in json.dumps(result)
+    assert result["layer"] == "fallback"
+    assert result["reason"] == "Katalogda kesin bir eşleşme bulunamadı."

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f2e9">
+  <meta name="description" content="Çizim tekniği sorunu hazır eğitim klipleriyle eşleştir.">
+  <title>Drawing Repli · Çizim Masası</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Drawing Repli ana sayfa"><span aria-hidden="true">✎</span> Drawing Repli</a>
+      <a class="header-link" href="#masam">Çizim masası <span aria-hidden="true">↘</span></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Karakalem video kataloğu</p>
+        <h1 id="hero-title">Çizim sorunu sor.<br><em>Klibini bul.</em></h1>
+        <p class="intro">Göz çiziminden perspektife, merak ettiğin tekniği hazır eğitim kliplerinde keşfet.</p>
+      </div>
+      <figure class="hero-art"><img src="/assets/graphite-study.webp" alt="" width="900" height="600" fetchpriority="high"></figure>
+    </section>
+    <section class="desk" id="masam" aria-label="Çizim masası">
+      <div class="question-panel">
+        <h2>Bugün ne çiziyoruz?</h2>
+        <form id="question-form">
+          <label for="question">Çizim sorun</label>
+          <textarea id="question" name="query" rows="3" maxlength="500" required aria-describedby="counter"
+            placeholder="Örn. Küre tonlama nasıl yapılır?"></textarea>
+          <div class="form-actions">
+            <span id="counter" class="counter">0 / 500</span>
+            <button class="primary" type="submit">Klibi bul <span aria-hidden="true">↗</span></button>
+          </div>
+        </form>
+        <div class="examples" aria-label="Örnek sorular">
+          <p>Bir örnek seç</p>
+          <div class="chips">
+            <button type="button">Göz kapağını nasıl çizerim?</button>
+            <button type="button">Tek kaçış noktalı perspektif</button>
+            <button type="button">Çapraz tarama nasıl yapılır?</button>
+          </div>
+        </div>
+      </div>
+      <section id="result-panel" class="result-panel" aria-labelledby="result-title">
+        <div class="result-heading"><h2 id="result-title">Seçilen klip</h2><span>YouTube</span></div>
+        <div id="stage" class="stage" aria-busy="false">
+          <div id="player-slot"></div>
+          <div id="stage-content" class="stage-content">
+            <span class="stage-icon" aria-hidden="true">▷</span><p>Bir soru sor, klibin burada açılsın.</p>
+          </div>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <div id="result-details" hidden>
+          <div class="clip-header">
+            <div>
+              <span id="fallback-badge" class="fallback-badge" hidden>Genel giriş</span>
+              <h3 id="clip-title"></h3><p id="clip-range" class="clip-range"></p>
+            </div>
+            <a id="source-link" class="source-link" target="_blank" rel="noopener noreferrer">Kaynağı aç ↗</a>
+          </div>
+          <div class="playback-actions">
+            <button type="button" id="play-toggle" disabled>Oynat</button>
+            <button type="button" id="replay" disabled>Baştan oynat</button>
+          </div>
+          <p id="fallback-note" class="fallback-note" hidden>Bu soru için uygun klip bulunamadı. Bu klip çizime genel bir giriş. Tek bir çizim tekniğiyle yeniden sorabilirsin.</p>
+          <div class="reason-box"><strong>Neden bu klip?</strong><p id="clip-reason"></p></div>
+          <dl class="metrics">
+            <div><dt>Karar katmanı</dt><dd id="layer"></dd></div>
+            <div><dt>Karar gecikmesi</dt><dd id="latency"></dd></div>
+            <div><dt>Güven skoru</dt><dd id="confidence"></dd></div>
+          </dl>
+        </div>
+      </section>
+    </section>
+    <footer><strong>Drawing Repli</strong><span>YZM301 · Yazılım Mühendisliği</span></footer>
+  </main>
+</body>
+</html>

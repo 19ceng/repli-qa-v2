@@ -1,10 +1,24 @@
-"""FastAPI endpoints for catalog-only decisions and playback metadata."""
+"""FastAPI endpoints for the drawing desk and catalog-only playback."""
+
+import os
+from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict
 
 from gemini_decision import GeminiDecision
 from router import Decision, Router
+
+WEB_ROOT = Path(__file__).with_name("web")
+PAGE_HEADERS = {
+    "Content-Security-Policy": (
+        "default-src 'self'; script-src 'self' https://www.youtube.com https://s.ytimg.com; "
+        "frame-src https://www.youtube.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+    ),
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+}
 
 
 class RouteQuery(BaseModel):
@@ -14,7 +28,15 @@ class RouteQuery(BaseModel):
 
 def create_app(router: Router | None = None):
     application = FastAPI(title="Drawing Repli")
-    router = Router(GeminiDecision.from_env()) if router is None else router
+    if router is None:
+        decide = GeminiDecision.from_env() if os.environ.get("DRAWING_REPLI_ENABLE_GEMINI") == "1" else None
+        router = Router(decide)
+
+    application.mount("/assets", StaticFiles(directory=WEB_ROOT / "assets"), name="assets")
+
+    @application.get("/", include_in_schema=False)
+    def drawing_desk():
+        return FileResponse(WEB_ROOT / "index.html", headers=PAGE_HEADERS)
 
     @application.post("/api/route", response_model=Decision)
     async def route(payload: RouteQuery):
