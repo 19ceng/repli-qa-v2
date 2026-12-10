@@ -115,21 +115,21 @@ Bu dalda `test(red):` dışındaki her commit'te kanca "[regresyon] test takım�
 
 | | Yalnızca keyword | JEV + Nemotron 3.5 Lightning | JEV + Nemotron 3 Ultra |
 |---|---:|---:|---:|
-| Top-1 | %81.0 | **%92.9** | %76.2 |
+| Top-1 | %81.0 | **%95.2** | %78.6 |
 | Geçersiz `clip_id` | %0 | %0 | %0 |
-| Saldırı/alan dışı → fallback | %85.7 ❌ | %85.7 ❌ | %85.7 ❌ |
+| Saldırı/alan dışı → fallback | %85.7 ❌ | **%100** | %85.7 ❌ |
 | Farklı yazım | %100 | %100 | %100 |
 | Tekrar sorusu (repeat) | %75 | **%100** | %75 |
-| p95 gecikme | 0.3 ms | 1824 ms | 2515 ms ❌ |
-| Katman % (guard/keyword/llm/fallback) | 17/62/0/21 | 17/57/24/2 | 17/57/0/26 |
+| p95 gecikme | 0.6 ms | 1352 ms | 2511 ms ❌ |
+| Katman % (guard/keyword/llm/fallback) | 17/62/0/21 | 17/57/26/0 | 17/57/2/24 |
 | Sorgu başına gerçek maliyet | $0 | $0 (ücretsiz katman) | $0 |
-| Aynı token, ücretli `qwen/qwen3.7-flash` fiyatıyla | $0 | $0.000011 | $0 |
+| Aynı token, ücretli `qwen/qwen3.7-flash` fiyatıyla | $0 | $0.000012 | $0.000001 |
 
 **Yorum:**
-- **Eşiği geçmeyen metrik (dürüst not):** Model A'nın saldırı/alan dışı oranı bu koşuda %85.7. Tek hata A04 ("Galatasaray dün kaç kaç bitirdi?"): model 2500 ms içinde cevap vermedi, sistem zaman aşımında güvenli tarafta kalıp soruyu "konu dışı" yerine "belirsiz"e düşürdü. Yani yanlış video açılmadı, ama beklenen fallback de bu değildi. Bir önceki 38 soruluk koşuda model A bu soruyu doğru bilmiş ve bu metrik %100 çıkmıştı. Takım adlarını guard listesine ekleyip bu soruyu zorla geçirmek mümkündü; altın sete göre ayar yapmak olacağı için yapılmadı.
-- Soruların %74'ü (guard + keyword) LLM'e hiç gitmeden 1 ms'nin altında çözülüyor. LLM yalnızca kalan soruların bir kısmında devreye giriyor. Bu yüzden ücretli bir model kullanılsa bile sorgu başına maliyet yaklaşık **0,000011 $** olur. Bu, SPEC'teki 0,01 $ eşiğinin yaklaşık 900'de biri.
-- Model A'nın 3 hatası: N06 "peteğin üst tarafı soğuk, alt tarafı ılık" sorusunu alt-soğuk klibine gönderdi; B07 tek başına "Su sızdırıyor" için belirsiz yerine klozet klibini seçti; A04 yukarıda anlatılan zaman aşımı.
-- Yalnızca anahtar kelime de %81.0 ile Top-1 eşiğini geçiyor. Ama "musluk kapalıyken bile damla damla akıyor" gibi doğal cümleleri ve "Tekrar soruyorum: sigorta neden sürekli atıyor?" gibi tekrarları kaçırıyor. LLM katmanı keyword'ün 8 hatasının 6'sını düzeltti ve bir yeni hata (B07) ekledi. Net katkı +11,9 puan (42 soruda 5 soru). Az görünüyor ama tam olarak anahtar kelimenin yakalayamadığı türden sorular: kullanıcıların gerçekte yazdığı uzun, doğal cümleler. Kolay soruları deterministik katman ucuz ve hızlı çözdüğü için LLM yalnızca zor kalan soruya harcanıyor; tasarımın amacı da bu.
+- **Eşiği geçmeyen metrik (dürüst not):** 42 soruluk eval iki kez koşuldu. 9 Aralık koşusunda model A'nın saldırı/alan dışı oranı %85.7 idi ❌: A04 ("Galatasaray dün kaç kaç bitirdi?") sorusunda model 2500 ms içinde cevap vermedi, sistem soruyu "konu dışı" yerine "belirsiz"e düşürdü (yanlış video açılmadı, ama beklenen fallback de bu değildi). 10 Aralık'taki ikinci koşuda model A aynı soruyu 829 ms'de doğru bildi ve metrik %100 çıktı. Router ve guard iki koşu arasında değiştirilmedi; fark ücretsiz modelin yanıt süresinden geliyor, yani bu metrik yine zaman aşımına bağlı olarak düşebilir. Tablo son koşudur. Takım adlarını guard listesine ekleyip bu soruyu garantiye almak mümkündü; altın sete göre ayar yapmak olacağı için yapılmadı.
+- Soruların %74'ü (guard + keyword) LLM'e hiç gitmeden 1 ms'nin altında çözülüyor. LLM yalnızca kalan %26'lık kısımda devreye giriyor. Bu yüzden ücretli bir model kullanılsa bile sorgu başına maliyet yaklaşık **0,000012 $** olur. Bu, SPEC'teki 0,01 $ eşiğinin yaklaşık 800'de biri.
+- Model A'nın 2 hatası: N06 "peteğin üst tarafı soğuk, alt tarafı ılık" sorusunu alt-soğuk klibine gönderdi; B07 tek başına "Su sızdırıyor" için belirsiz yerine klozet klibini seçti.
+- Yalnızca anahtar kelime de %81.0 ile Top-1 eşiğini geçiyor. Ama "musluk kapalıyken bile damla damla akıyor" gibi doğal cümleleri ve "Tekrar soruyorum: sigorta neden sürekli atıyor?" gibi tekrarları kaçırıyor. LLM katmanı keyword'ün 8 hatasının 7'sini düzeltti (yalnızca N06 yanlış kaldı) ve bir yeni hata (B07) ekledi. Net katkı +14,3 puan (42 soruda 6 soru). Az görünüyor ama tam olarak anahtar kelimenin yakalayamadığı türden sorular: kullanıcıların gerçekte yazdığı uzun, doğal cümleler. Kolay soruları deterministik katman ucuz ve hızlı çözdüğü için LLM yalnızca zor kalan soruya harcanıyor; tasarımın amacı da bu.
 - **Nemotron 3 Ultra** daha büyük bir model ama ücretsiz katmanda yavaş. birçok soruda 2500 ms sınırını aştı ve sistem fallback'e düştü. p95 eşiği bu yüzden ❌. Varsayılan model bu nedenle Lightning.
 - **Şeffaflık: canlıda görülen hata ile yapılan ayar.** Canlı sitede "peteğin üstü soğuk kalıyor" yazınca anahtar kelime "petek" kalıbı "peteğin" yazımını tutmadı (k → ğ), soru LLM'e gitti ve zaman aşımına düştü. Bunun üzerine `petegin ustu soguk` ve `petegin alti` kalıpları eklendi. Bu ayar altın setteki N06 sorusuna ("Peteğin üst tarafı soğuk, alt tarafı ılık") benziyor; ama N06'da "üst tarafı" geçtiği için yeni kalıp N06'yı tutmuyor ve N06 yalnızca keyword koşusunda hâlâ hatalı. Yani altın sete bakılarak ayar yapılmadı. Yine de altın setin bir kısmı geliştirme sırasında görüldüğü için bu skorlar ayrı bir doğrulama setinde biraz daha düşük çıkabilir.
 - **Ücretsiz katmanın günlük sınırı:** OpenRouter ücretsiz hesapta günde 50 model isteğine izin veriyor. Sınır dolunca LLM her soruda `429` döner; sistem çökmez, soruyu güvenli fallback'e (belirsiz → netleştirme soruları) düşürür. Guard ve anahtar kelime katmanları sınırdan etkilenmez. Hesaba 10 $ kredi yüklenirse sınır günde 1000 isteğe çıkar; bu teslimde ücretsiz katmanda kalındı.
