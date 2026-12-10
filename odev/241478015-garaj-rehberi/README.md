@@ -15,7 +15,7 @@ python app.py
 
 ## Kaynak havuzu ve damıtma
 
-`public/sources/` üç özgün Türkçe kaydı içerir: **Görüş ve kabin**, **Tekerlek ve güvenlik**, **Motor ve elektrik**. Kodlama sırasında kaynak metinleri düzenlendi ve Microsoft Tolga ile çevrimdışı okundu. Her kayıt bir giriş ve art arda konu bölümlerinden oluşuyor. FFprobe ile her bölümün süresi ölçüldü. Sürelerin toplamı FFmpeg ile oluşturulan uzun kayıttaki başlangıç ve bitişi verir. 20 konu ve bir yardım bölümünün metni, süre sınırı ve kaynak dosyası otomatik olarak doğrulandı. Transkript, kaydı oluşturmak için kullanılan yazılı metindir, ASR kullanılmadı. Sonuç arayüzündeki kaynak bağlantısı orijinal uzun kayda gider. Üçüncü taraf video yeniden yüklenmedi.
+`public/sources/` üç özgün Türkçe kaydı içerir: **Görüş ve kabin**, **Tekerlek ve güvenlik**, **Motor ve elektrik**. Kodlama sırasında kaynak metinleri düzenlendi ve Microsoft Tolga ile çevrimdışı okundu. Her kayıt bir giriş ve art arda konu bölümlerinden oluşuyor. FFprobe ile her bölümün süresi ölçüldü. Sürelerin toplamı FFmpeg ile oluşturulan uzun kayıttaki başlangıç ve bitişi verir. 20 konu ve bir yardım bölümünün metni, süre sınırı ve kaynak dosyası otomatik olarak doğrulandı. Transkript, kaydı oluşturmak için kullanılan yazılı metindir, ASR kullanılmadı. Sonuç arayüzündeki kaynak bağlantısı orijinal uzun kayda gider. Üçüncü taraf video yeniden yüklenmedi. İki ek görsel bölüm `public/videos.json` içinde ilgili konuya bağlanır. Kaynak kanalların yayımladığı bölüm sınırları gömülü oynatıcıya verilir. Ses bölümü ve onun transkripti ayrı olarak erişilebilir.
 
 ## JEV System One
 
