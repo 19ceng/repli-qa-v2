@@ -69,15 +69,16 @@ CLIP_SYNONYMS: dict[str, list[tuple[str, float]]] = {
     "CAST_SHADOW_01": [
         ("dusen golge", 2.4),
         ("cast shadow", 2.4),
+        ("form golge", 2.0),
+        ("form shadow", 2.0),
         ("zemin golge", 2.2),
         ("temas golge", 2.2),
         ("occlusion", 2.0),
         ("golge kenar", 2.0),
-        ("yumusak golge", 1.8),
-        ("keskin golge", 1.8),
         ("yere dusen", 1.8),
     ],
     "VALUE_SCALE_01": [
+        ("ton skalasi", 2.5),
         ("deger skalasi", 2.5),
         ("value scale", 2.5),
         ("value grouping", 2.4),
@@ -85,33 +86,43 @@ CLIP_SYNONYMS: dict[str, list[tuple[str, float]]] = {
         ("kontrast", 1.8),
         ("contrast", 1.8),
         ("acik koyu", 1.8),
-        ("tonlama skalasi", 2.2),
-        ("camurlasiyor", 2.0),
         ("soluk duruyor", 1.8),
+    ],
+    "LIGHT_SOURCE_01": [
+        ("isik kaynagi", 2.6),
+        ("light source", 2.6),
+        ("aydinlik golge ailesi", 2.4),
+        ("light family", 2.2),
+        ("shadow family", 2.2),
+        ("isik yonu", 2.2),
+        ("isik nereden", 2.0),
     ],
     "ONE_POINT_PERSP_01": [
         ("tek kacis", 2.5),
         ("1 kacis", 2.5),
         ("one point", 2.5),
         ("1 point", 2.5),
-        ("ufuk cizgisi", 2.0),
-        ("horizon line", 2.0),
         ("koridor", 1.8),
         ("sokak derinlik", 1.8),
         ("tek nokta perspektif", 2.5),
     ],
     "TWO_POINT_PERSP_01": [
+        ("cift kacis", 2.5),
         ("iki kacis", 2.5),
-        ("2 kacis", 2.5),
         ("two point", 2.5),
         ("2 point", 2.5),
         ("iki nokta perspektif", 2.5),
         ("bina kosesi", 2.0),
-        ("kup dondur", 2.2),
-        ("kutu dondur", 2.2),
-        ("kutu ciz", 1.6),
-        ("kup ciz", 1.6),
-        ("perspektif", 1.0),
+        ("yakinsama", 1.6),
+    ],
+    "HORIZON_VANISHING_01": [
+        ("ufuk cizgisi", 2.5),
+        ("horizon line", 2.5),
+        ("goz hizasi", 2.5),
+        ("eye level", 2.5),
+        ("kacis noktasi", 2.2),
+        ("vanishing point", 2.2),
+        ("ufuk", 1.8),
     ],
     "ELLIPSE_CYLINDER_01": [
         ("elips", 2.2),
@@ -123,7 +134,16 @@ CLIP_SYNONYMS: dict[str, list[tuple[str, float]]] = {
         ("bardak", 1.8),
         ("tekerlek", 1.8),
         ("daire perspektif", 2.2),
-        ("yamuk cikiyor", 1.5),
+    ],
+    "CUBE_FORM_01": [
+        ("kup", 2.2),
+        ("cube", 2.2),
+        ("kutu", 2.0),
+        ("box", 2.0),
+        ("geometrik form", 2.2),
+        ("dik aci", 1.8),
+        ("kup dondur", 2.2),
+        ("kutu ciz", 2.0),
     ],
     "GESTURE_FLOW_01": [
         ("jest", 2.2),
@@ -138,6 +158,23 @@ CLIP_SYNONYMS: dict[str, list[tuple[str, float]]] = {
         ("figur eskiz", 2.0),
         ("poz", 1.0),
     ],
+    "CONTOUR_DRAWING_01": [
+        ("kor kontur", 2.6),
+        ("blind contour", 2.6),
+        ("kontur cizim", 2.5),
+        ("contour drawing", 2.5),
+        ("kontur", 2.0),
+        ("contour", 2.0),
+        ("bakmadan ciz", 2.2),
+        ("dis hat", 1.8),
+    ],
+    "NEGATIVE_SPACE_01": [
+        ("negatif alan", 2.6),
+        ("negative space", 2.6),
+        ("bosluk sekli", 2.2),
+        ("nesne cevresi", 2.0),
+        ("dis bosluk", 2.0),
+    ],
     "FORESHORTENING_01": [
         ("kisalma", 2.4),
         ("foreshortening", 2.4),
@@ -147,7 +184,6 @@ CLIP_SYNONYMS: dict[str, list[tuple[str, float]]] = {
         ("uzanan kol", 2.2),
         ("uzanan el", 2.0),
         ("kameraya dogru", 2.0),
-        ("eklem kisal", 2.0),
     ],
     "PROPORTION_HEAD_01": [
         ("loomis", 2.5),
@@ -155,7 +191,7 @@ CLIP_SYNONYMS: dict[str, list[tuple[str, float]]] = {
         ("kafa orani", 2.4),
         ("kafa cizim", 2.0),
         ("portre oran", 2.2),
-        ("goz hizasi", 2.0),
+        ("goz hizasi", 1.6),
         ("kas cizgisi", 2.0),
         ("yan kesim", 2.0),
         ("portre", 1.2),
@@ -181,6 +217,7 @@ CLIP_SYNONYMS: dict[str, list[tuple[str, float]]] = {
         ("kalem tarama", 2.0),
     ],
     "LINE_WEIGHT_01": [
+        ("cizgi agirligi", 2.5),
         ("cizgi kalinligi", 2.5),
         ("line weight", 2.5),
         ("lineart", 2.0),
@@ -200,6 +237,30 @@ CLIP_SYNONYMS: dict[str, list[tuple[str, float]]] = {
         ("thumbnail", 2.2),
         ("kadraj", 2.0),
         ("denge", 1.2),
+    ],
+    "COLOR_WHEEL_01": [
+        ("renk cemberi", 2.6),
+        ("color wheel", 2.6),
+        ("hue", 2.2),
+        ("ana renk", 2.0),
+        ("renk teorisi", 2.0),
+        ("renk secici", 2.0),
+    ],
+    "COMPLEMENTARY_COLOR_01": [
+        ("tamamlayici renk", 2.6),
+        ("complementary", 2.6),
+        ("zit renk", 2.4),
+        ("ikincil renk", 2.0),
+        ("analog renk", 2.0),
+        ("renk kontrasti", 2.2),
+    ],
+    "WARM_COOL_COLOR_01": [
+        ("sicak soguk", 2.5),
+        ("warm cool", 2.5),
+        ("renk sicakligi", 2.6),
+        ("color temperature", 2.6),
+        ("soguk isik", 2.2),
+        ("sicak golge", 2.2),
     ],
 }
 
@@ -248,7 +309,7 @@ def _score_catalog(norm_query: str, catalog: dict[str, dict[str, Any]]) -> list[
                 matched.append(phrase)
                 seen_terms.add(phrase)
 
-        for raw_kw in clip.get("keywords", []):
+        for raw_kw in clip.get("tags", clip.get("keywords", [])):
             kw = normalize_text(str(raw_kw))
             if not kw or kw in seen_terms:
                 continue

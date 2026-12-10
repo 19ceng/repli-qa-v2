@@ -15,12 +15,54 @@ DrawSelect'in temel ilkesi **"Decision, not Generate"** yaklaşımıdır:
 - Boş girdiler ve prompt-injection girişimleri LLM çağrısı yapılmadan doğrudan `FALLBACK_01` kararına yönlendirilir.
 - Katalog dışı bir `clip_id` veya serbest eğitim metni üretilmeye çalışıldığında doğrulama katmanı bunu reddeder ve yalnızca güvenli `FALLBACK_01` döndürür.
 
-## 3. Damıtma Yöntemi (Distillation)
-*(Bu bölüm ileride canlı LLM logları ve belirsiz sorgu verileri toplandıktan sonra doldurulacaktır.)*
-- **Amaç (Planlanan):** Belirsiz sorgularda büyük/orta ölçekli öğretmen LLM'den (`layer: "llm"`) alınan doğru `clip_id` kararlarını ve eş anlamlı kalıplarını deterministik ön-filtre kurallarına / daha küçük hızlı öğrenci modele (`layer: "keyword"`) damıtarak gecikmeyi ve sorgu başı maliyeti düşürmek.
-- **Toplanacak Veriler (Planlanan):** *(İleride doldurulacak)*
-- **Damıtma Akışı (Planlanan):** *(İleride doldurulacak)*
-- **Öncesi / Sonrası Karşılaştırma (Planlanan):** *(İleride doldurulacak)*
+## 3. Damıtma ve Kaynak Havuzu Kaydı
+### Kaynak Havuzu (Doğrulanmış YouTube Klipleri)
+`catalog.json` içinde toplam **22 kayıt** (**21 normal eğitim klibi + 1 `FALLBACK_01` klibi**) yer almaktadır. Hiçbir video indirilmemiş, yeniden yüklenmemiş veya MP4 üretilmemiştir; yalnızca orijinal YouTube URL'leri ve **10–60 saniyelik** zaman aralıkları indekslenmiştir.
+
+- **Kullanılan YouTube Kanalları (11 kanal):**
+  1. `Proko` (8 normal klip + 1 `FALLBACK_01`)
+  2. `Marco Bucci` (3 normal klip)
+  3. `Circle Line Art School` (2 normal klip)
+  4. `Love Life Drawing` (1 normal klip)
+  5. `Sketching Scottie` (1 normal klip)
+  6. `Koosje Koene | Draw Tip Tuesday` (1 normal klip)
+  7. `Alphonso Dunn` (1 normal klip)
+  8. `Marc Brunet` (1 normal klip)
+  9. `BüskenArt` (1 normal klip)
+  10. `Artwod` (1 normal klip)
+  11. `Piper Creates Chaos` (1 normal klip)
+- **Kataloglanan Videolar (20 benzersiz YouTube videosu):**
+  - `V3WmrWUEIJo` (*Shading Light and Form - Basics* — `SPHERE_SHADING_01`, `CAST_SHADOW_01`, `FALLBACK_01`)
+  - `xcCJ2CU-bFw` (*Light and Shadow - 10 Minutes To Better Painting - Episode 6* — `VALUE_SCALE_01`)
+  - `DQ5QF0q4QqQ` (*The Shading Lesson That Made My Art Career Possible* — `LIGHT_SOURCE_01`)
+  - `IEcCAQrTiwE` (*One-Point Perspective Street Drawing Narrated for Beginners* — `ONE_POINT_PERSP_01`)
+  - `ixE0y1kUNzA` (*How to Draw Two-Point Perspective Buildings: Step-by-Step* — `TWO_POINT_PERSP_01`)
+  - `01Tktv3sJMM` (*How to Draw Above and Below Eye Level* — `HORIZON_VANISHING_01`)
+  - `PdtDtGBu-Dc` (*How to Draw Cylinders and Ellipses* — `ELLIPSE_CYLINDER_01`)
+  - `B9ECTlgMKFY` (*Complex Perspective Starts by Drawing a Cube* — `CUBE_FORM_01`)
+  - `-TqKd2XB844` (*The basic skill that fixes 90% of gesture problems* — `GESTURE_FLOW_01`)
+  - `aAmB06cjOYk` (*HOW TO ACTUALLY DRAW FORESHORTENING* — `FORESHORTENING_01`)
+  - `wAOldLWIDSM` (*Quickly Draw Heads with the Loomis Method - Part 1* — `PROPORTION_HEAD_01`)
+  - `Zs6qlFoPUJs` (*LOOMIS vs REILLY vs ASARO: The Best Head Drawing Method* — `FACIAL_PLANES_01`)
+  - `WxXBHG90CRE` (*Improve your sketching with BLIND CONTOUR DRAWING!* — `CONTOUR_DRAWING_01`)
+  - `ZJJOBWbvHRs` (*Draw Tip Tuesday - How To: Negative Spaces* — `NEGATIVE_SPACE_01`)
+  - `kn_4I6x0Y3I` (*How do you choose the right direction? | Shading with crosshatching Pt 1* — `CROSS_HATCHING_01`)
+  - `7m3wGbPMSUY` (*How to Draw with Line Weight* — `LINE_WEIGHT_01`)
+  - `te9Efr1VT9U` (*3 Rules for Better Composition in Your Art* — `COMPOSITION_THIRDS_01`)
+  - `P0P8iGs2jWI` (*Color Theory Basics for Digital Painters* — `COLOR_WHEEL_01`)
+  - `VlVmlshIud0` (*How Color Theory Transforms Your Art* — `COMPLEMENTARY_COLOR_01`)
+  - `VoUA8U0xxSY` (*The Simple Color Lesson I Use In All My Paintings* — `WARM_COOL_COLOR_01`)
+- **Transkript Çıkarma ve Zaman Aralığı Yöntemi:**
+  - `yt-dlp` ile video indirilmeden (`--skip-download`) `.info.json` meta verisi ve `.en.json3` YouTube altyazı/otomatik altyazı zaman damgaları çekildi.
+  - Video bölümleri (`chapters`) ve konu anahtar kelimeleri üzerinden **30–55 saniyelik** pencereler (`start_s`, `end_s`) seçildi ve yalnızca bu aralıktaki gerçek konuşma metni `transcript` alanına alındı.
+- **Doğrulama Durumu:**
+  - **22 / 22 kayıt** URL erişimi, video süresi, YouTube bölüm başlıkları ve `[start_s, end_s]` konuşma metni açısından `yt-dlp` meta/altyazı çıktısı üzerinden okunarak kontrol edildi.
+  - Videolar tarayıcıda kare-kare sesli olarak henüz izlenmemiştir (yalnızca YouTube meta verisi, bölüm sınırları ve transkript metni doğrulandı).
+
+### Damıtma Yöntemi (Planlanan)
+*(Canlı LLM çağrıları ve kullanıcı sorgu logları toplandıktan sonra doldurulacaktır.)*
+- **Amaç:** Belirsiz sorgularda LLM katmanından (`layer: "llm"`) gelen doğru `clip_id` kararlarını deterministik ön-filtre eş anlamlılarına (`layer: "keyword"`) damıtarak gecikme ve maliyeti azaltmak.
+- **Öncesi / Sonrası Karşılaştırma:** *(İleride canlı LLM logları ile doldurulacak)*
 
 ## 4. Kurulum ve Çalıştırma (3 Komut)
 ```bash
@@ -38,12 +80,12 @@ python .github/scripts/evaluate_pr.py --base v2/main --head HEAD
 
 ## 5. Dosya Yapısı
 - [SPEC.md](SPEC.md) — Kesin JSON çıktı sözleşmesi ve geliştirme öncesi kabul eşikleri
-- [catalog.json](catalog.json) — 10–60 sn YouTube çizim eğitimi klip kataloğu (`FALLBACK_01` dahil 14 kayıt)
-- [src/catalog.py](src/catalog.py) — Katalog yükleyici ve `clip_id` doğrulayıcı
+- [catalog.json](catalog.json) — 10–60 sn YouTube çizim eğitimi klip kataloğu (`21` normal + `1` fallback = `22` doğrulanmış kayıt)
+- [src/catalog.py](src/catalog.py) — Katalog yükleyici, `clip_id` doğrulayıcı ve `build_embed_url` üreticisi
 - [src/router.py](src/router.py) — Boş girdi/güvenlik ön-filtresi, anahtar kelime katmanı, opsiyonel LLM ve güvenli fallback
 - [src/server.py](src/server.py) — `/api/health`, `/api/catalog`, `/api/route` uç noktaları ve web arayüzü sunucusu
 - [web/](web/index.html) — YouTube zaman damgalı segment oynatıcı ve karar JSON paneli
-- [tests/golden_eval.json](tests/golden_eval.json) — 28 soruluk (`normal`, `boundary`, `adversarial`, `repeat`) altın eval seti
+- [tests/golden_eval.json](tests/golden_eval.json) — 36 soruluk (`normal`, `boundary`, `adversarial`, `repeat`) altın eval seti
 - [tests/run_eval.py](tests/run_eval.py) ve [eval_report.md](eval_report.md) — Eval koşucusu ve ölçülen deterministik metrik raporu
 
 ## 6. AI Ajan Beyanı

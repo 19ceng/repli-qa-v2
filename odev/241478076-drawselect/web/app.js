@@ -29,13 +29,13 @@ async function askDrawSelect(query) {
 
     if (clip) {
       document.getElementById("clipCategory").textContent = clip.category;
-      document.getElementById("clipWindow").textContent = `${clip.start_sec}s – ${clip.end_sec}s (${clip.duration_sec} sn)`;
+      document.getElementById("clipWindow").textContent = `${clip.start_s}s – ${clip.end_s}s (${clip.duration_s} sn)`;
       document.getElementById("clipTitle").textContent = clip.title;
-      document.getElementById("clipSummary").textContent = clip.summary;
-      document.getElementById("clipInstructor").textContent = `Eğitmen: ${clip.instructor}`;
-      document.getElementById("ytLink").href = clip.youtube_url;
+      document.getElementById("clipSummary").textContent = clip.transcript;
+      document.getElementById("clipInstructor").textContent = `Kanal: ${clip.channel} · ${clip.video_title}`;
+      document.getElementById("ytLink").href = `${clip.source_url}&t=${clip.start_s}s`;
       document.getElementById("ytFrame").src =
-        `https://www.youtube-nocookie.com/embed/${clip.youtube_id}?start=${clip.start_sec}&end=${clip.end_sec}`;
+        clip.embed_url || `https://www.youtube-nocookie.com/embed/${clip.youtube_id}?start=${clip.start_s}&end=${clip.end_s}`;
     }
 
     waitingState.classList.add("hidden");

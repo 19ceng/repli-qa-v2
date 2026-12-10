@@ -116,7 +116,10 @@ class DrawSelectHandler(BaseHTTPRequestHandler):
         cat = catalog.load_catalog()
         decision = router.route(query, catalog=cat)
         clip = catalog.get_clip(decision["clip_id"], cat) or catalog.get_clip(router.FALLBACK_CLIP_ID, cat)
-        self._send_json(HTTPStatus.OK, {"decision": decision, "clip": clip})
+        clip_payload = dict(clip) if clip else None
+        if clip_payload:
+            clip_payload["embed_url"] = catalog.build_embed_url(clip_payload)
+        self._send_json(HTTPStatus.OK, {"decision": decision, "clip": clip_payload})
 
 
 def create_server(host: str = "127.0.0.1", port: int = 8000) -> ThreadingHTTPServer:

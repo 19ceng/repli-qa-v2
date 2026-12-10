@@ -26,13 +26,13 @@ class TestCatalogAndSecurity(unittest.TestCase):
 
     def test_all_catalog_segments_are_between_10_and_60_seconds(self) -> None:
         clips = get_all_clips()
-        self.assertGreaterEqual(len(clips), 14)
+        self.assertGreaterEqual(len(clips), 21)
         for clip in clips:
-            dur = clip["duration_sec"]
+            dur = clip["duration_s"]
             self.assertGreaterEqual(dur, 10, f"{clip['clip_id']} süresi 10 sn altında")
             self.assertLessEqual(dur, 60, f"{clip['clip_id']} süresi 60 sn üstünde")
-            self.assertEqual(clip["end_sec"] - clip["start_sec"], dur)
-            self.assertTrue(clip["youtube_id"])
+            self.assertEqual(clip["end_s"] - clip["start_s"], dur)
+            self.assertTrue(clip["source_url"])
 
     def test_prompt_injection_blocks_llm_and_falls_back(self) -> None:
         called = False

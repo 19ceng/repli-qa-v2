@@ -1,10 +1,11 @@
-"""DrawSelect YouTube segment kataloğu yükleyici ve doğrulayıcı."""
+"""DrawSelect YouTube segment kataloğu yükleyici, doğrulayıcı ve embed URL üreticisi."""
 
 from __future__ import annotations
 
 import json
 from pathlib import Path
 from typing import Any
+from urllib.parse import parse_qs, urlparse
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CATALOG_PATH = PROJECT_ROOT / "catalog.json"
@@ -40,3 +41,34 @@ def get_all_clips(catalog: dict[str, dict[str, Any]] | None = None) -> list[dict
     """Katalogdaki tüm klip kayıtlarını liste olarak döndürür."""
     cat = catalog if catalog is not None else load_catalog()
     return list(cat.values())
+
+
+def extract_youtube_id(clip: dict[str, Any]) -> str:
+    """Klip kaydından YouTube video ID değerini çıkarır."""
+    if clip.get("youtube_id"):
+        return str(clip["youtube_id"]).strip()
+
+    source_url = str(clip.get("source_url") or clip.get("youtube_url") or "").strip()
+    if not source_url:
+        raise ValueError(f"Klip için source_url bulunamadı: {clip.get('clip_id')}")
+
+    parsed = urlparse(source_url)
+    if parsed.netloc in {"youtu.be", "www.youtu.be"}:
+        vid = parsed.path.lstrip("/").split("/")[0]
+    else:
+        qs = parse_qs(parsed.query)
+        vid = (qs.get("v") or [""])[0]
+
+    if not vid:
+        raise ValueError(f"Geçerli YouTube ID çıkarılamadı: {source_url}")
+    return vid
+
+
+def build_embed_url(clip: dict[str, Any]) -> str:
+    """Klip kaydının start_s ve end_s aralığı için YouTube embed URL'si üretir."""
+    vid = extract_youtube_id(clip)
+    start_s = int(clip["start_s"])
+    end_s = int(clip["end_s"])
+    if start_s < 0 or end_s <= start_s:
+        raise ValueError(f"Geçersiz zaman aralığı ({start_s}-{end_s}) -> {clip.get('clip_id')}")
+    return f"https://www.youtube-nocookie.com/embed/{vid}?start={start_s}&end={end_s}"
