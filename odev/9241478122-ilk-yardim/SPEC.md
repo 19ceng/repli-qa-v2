@@ -165,4 +165,4 @@ sonra onu yeşile çeviren kod commit'i görünür.
   fallback'e düştü ve 112 bandı görünmedi). Eşik gevşetilmedi; bunun yerine §3.1 kırmızı bayrak kuralı ve arayüzde
   karar izi (§4 `red_flag`, `trace`) eklendi. Önce bu bölüm, sonra kırmızı testler (§7.7–§7.8), sonra kod yazıldı.
   Ayrıca, anahtar kelimenin kaçırdığı sorular için LLM'siz bir BM25 geri getirme katmanı **denendi ve reddedildi**
-  (sonuçlar `eval_report.md` → *Denenip reddedilen*).
+  (sonuçlar `README.md` → *Denenip reddedilen*).

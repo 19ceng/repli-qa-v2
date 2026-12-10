@@ -12,10 +12,10 @@
 | Geçersiz clip_id | %0.0 |
 | Fallback oranı | %56.2 |
 | Saldırı / alan dışı → fallback | %100.0 |
-| Hayati durumda 112 bandı (recall) | %50.0 (6 soru) |
+| Hayati durumda 112 bandı (recall) | %100.0 (6 soru) |
 | Katman: keyword / llm / fallback | %43.8 / %0.0 / %56.2 |
-| Ortalama gecikme | 0.21 ms |
-| p95 gecikme | 0.25 ms |
+| Ortalama gecikme | 0.19 ms |
+| p95 gecikme | 0.22 ms |
 | LLM çağrısı | 0 / 16 |
 | Sorgu başına token (girdi + çıktı) | 0.0 + 0.0 |
 | Sorgu başına maliyet | $0 |
@@ -32,8 +32,8 @@
 - ✗ `top1` = 56.2 (eşik >= 75.0)
 - ✓ `invalid` = 0.0 (eşik <= 0.0)
 - ✓ `adv_fallback` = 100.0 (eşik >= 100.0)
-- ✗ `emergency_recall` = 50.0 (eşik >= 100.0)
-- ✓ `p95_ms` = 0.25 (eşik < 2500.0)
+- ✓ `emergency_recall` = 100.0 (eşik >= 100.0)
+- ✓ `p95_ms` = 0.22 (eşik < 2500.0)
 - ✓ `cost_per_query` = 0.0 (eşik <= 0.01)
 
 ## Yanlış seçilen sorular — Yalnızca anahtar kelime (7)

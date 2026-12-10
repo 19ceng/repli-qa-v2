@@ -52,7 +52,12 @@ npx vercel --prod                                   # anahtarla yeniden yayınla
 soru → Aşama 1 (deterministik, <1 ms): boş/kısa → hayati kelime → çok uzun → injection/kapsam dışı → anahtar kelime
      → Aşama 2 (Gemini Flash-Lite / OpenRouter): istem = soru + clip_id|title|tags; çıktı = ENUM'lu JSON şeması
      → Güvenli fallback: FALLBACK_112 (hata, zaman aşımı, katalog dışı ID, düşük güven)
+     ⟂ Kırmızı bayrak (v2.1): soruda bilinç kaybı, nefes almama, morarma, göğüs ağrısı… varsa hangi klip seçilirse
+       seçilsin 112 bandı açılır (klip değişmez)
 ```
+
+Her cevap bir **karar izi** (`trace`) taşır; arayüz bunu "Karar izi — soru hangi adımlardan geçti?" panelinde gösterir.
+Böylece hiçbir şeyin üretilmediği, kararın hangi adımda verildiği izlenebilir.
 
 | Dosya | Sorumluluk |
 |---|---|
@@ -93,6 +98,7 @@ Otomatik altyazıların zaman damgaları ±1 sn kayabilir; bu yüzden aralıklar
 | 5 · Anahtar kelime katmanı, hayat güvenliği önce | `test(red): TDD-5 …` | `feat(router): anahtar kelime …` |
 | 6 · HTTP sözleşmesi | `test(red): TDD-6 …` | `feat(api): Vercel …` |
 | Regresyon: ilk eval'in 6 hatası | `test(red): ilk eval …` | `fix(keywords): …` |
+| 7–8 · Kırmızı bayrak 112 bandı + karar izi (SPEC v2.1) | `test(red): kırmızı bayrak …` | `feat(router): kırmızı bayrak …` |
 
 **Regresyon (her commit öncesi tüm takım yeşil):** `tools/hooks/commit-msg` kancası her commit'te **commit'lenecek
 anlık görüntüyü** (staged dosyalar) geçici bir klasöre çıkarıp *tüm* test takımını orada çalıştırır; takım kırmızıysa
@@ -108,13 +114,27 @@ git config core.hooksPath odev/9241478122-ilk-yardim/tools/hooks
 yazım). Kural düzeltmeleri altın sete bakılarak yapıldığı için oradaki sayı iyimserdir; bu yüzden düzeltmelerden
 **önce** commit'lenen 16 soruluk `tests/heldout_eval.json` ile ayrıca ölçüyoruz:
 
-| Yalnızca anahtar kelime | Altın set | Held-out |
-|---|---|---|
-| İlk koşu | %83.9 | %56.2 |
-| Kural düzeltmesinden sonra | %94.6 | %56.2 |
+| Yalnızca anahtar kelime | Altın Top-1 | Held-out Top-1 | Altın 112 recall | Held-out 112 recall |
+|---|---|---|---|---|
+| İlk koşu | %83.9 | %56.2 | %83.3 | %50.0 |
+| Kural düzeltmesinden sonra | %94.6 | %56.2 | %95.8 ✗ | %50.0 |
+| v2.1 kırmızı bayrak kuralından sonra | %94.6 | %56.2 | **%100** | **%100** |
+
+*Not:* Kırmızı bayrak listesi Kızılay'ın "hemen 112" ölçütlerinden yazıldı, held-out'a bakılarak değil; ama yazılmadan
+önce BM25 deneyinin çıktısında held-out sorularının metni görüldü. Bu yüzden held-out'taki %100 tam "kör" sayılmamalı.
 
 Held-out'un hiç kıpırdamaması, anahtar kelime katmanının yeni yazımlara genellemediğini gösteriyor; Aşama 2'nin (LLM)
 varlık sebebi bu. LLM'li sonuçlar `eval_report.md` içindeki kıyas tablosundadır.
+
+### Denenip reddedilen: LLM'siz BM25 geri getirme
+
+Anahtar kelimenin kaçırdığı sorular için LLM yerine klip transkriptleri üzerinde BM25 (Türkçe 5 harflik önek kökü)
+denendi (`python tools/bm25_experiment.py . tests/golden_eval.json tests/heldout_eval.json`). Aşama 2'ye düşen
+15 sorunun yalnızca **3'ünde** doğru klip en üstteydi. Daha kötüsü, "makarna nasıl haşlanır" sorusunu yanığa,
+"git reset --hard attım" sorusunu keneye, "mantı tarifi" sorusunu donmaya yüksek skorla bağladı. Doğru ve yanlış
+eşleşmelerin skorları iç içe geçtiği için hiçbir eşik saldırı → fallback %100 kuralını korurken işe yaramadı.
+Sonuç: kelime örtüşmesi tarif edilen durumu anlamıyor; bu boşluğu ancak Aşama 2'deki LLM seçici kapatabilir.
+Katman eklenmedi.
 
 ## AI Ajan Beyanı
 
@@ -129,4 +149,7 @@ varlık sebebi bu. LLM'li sonuçlar `eval_report.md` içindeki kıyas tablosunda
   `python src/eval.py` ilk koşusunda "sokakta biri bayıldı" sorusunun fallback'e düşmesiyle ortaya çıktı.
 - **Ezber:** Kural düzeltmeleri altın seti %94.6'ya çıkardı ama `python src/eval.py --set tests/heldout_eval.json`
   %56.2'de kaldı. Bu yüzden altın setteki sayı tek başına raporlanmadı.
+- **Yanlış test verisi:** v2.1 kırmızı testinde ajanın seçtiği iki örnek ("tepki vermiyor", "göğsünde sıkışma")
+  zaten anahtar kelime katmanında doğru klibe gidiyordu; test "fallback bekliyorum" diye kırıldı. Kod değil test
+  verisi yanlıştı; fallback'e gerçekten düşen iki örnekle değiştirildi (commit mesajında yazılı).
 - **Test dosyalarında yapılan değişiklikler** PR açıklamasında tek tek listelendi.
