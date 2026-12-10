@@ -8,13 +8,18 @@ from pathlib import Path
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
+from google.genai.errors import APIError
 
-from router import FALLBACK_ID, TIMEOUT_SECONDS, ModelReply, RequestBudgetExceeded, TokenUsage, normalize
+from router import (
+    FALLBACK_ID, TIMEOUT_SECONDS, ModelReply, ProviderFailure,
+    RequestBudgetExceeded, TokenUsage, normalize,
+)
 
 DEFAULT_MODEL = "gemini-3.8-flash"
 ENV_FILE = Path(__file__).with_name(".env")
 MAX_OUTPUT_TOKENS = 256
 MAX_COST_USD = 0.01
+PRICE_VERIFIED_ON = date(2026, 12, 10)
 # Standard text rates per million tokens. Use the higher published 3.8 rates for admission.
 RATE_LIMITS = {"gemini-3.8-flash": (1.50, 7.50), "gemini-3.5-flash-lite": (0.30, 2.50)}
 INSTRUCTIONS = (
@@ -38,6 +43,24 @@ def unique_tags(tags):
             seen.add(key)
             result.append(tag)
     return result
+
+
+def decision_request(query, candidates):
+    selection_schema = {
+        "type": "object",
+        "properties": {
+            "clip_id": {"type": "string", "enum": [clip["clip_id"] for clip in candidates]},
+            "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        },
+        "required": ["clip_id", "confidence"],
+        "additionalProperties": False,
+    }
+    catalog = [
+        {"clip_id": clip["clip_id"], "title": clip["title"], "tags": unique_tags(clip["tags"])}
+        for clip in candidates
+    ]
+    contents = compact_json({"query": query, "catalog": catalog})
+    return contents, selection_schema
 
 
 def estimate_usage_cost(model, usage, day=None):
@@ -66,20 +89,7 @@ class GeminiDecision:
     async def __call__(self, query, candidates):
         if self.model not in RATE_LIMITS:
             raise RequestBudgetExceeded
-        selection_schema = {
-            "type": "object",
-            "properties": {
-                "clip_id": {"type": "string", "enum": [clip["clip_id"] for clip in candidates]},
-                "confidence": {"type": "number", "minimum": 0, "maximum": 1},
-            },
-            "required": ["clip_id", "confidence"],
-            "additionalProperties": False,
-        }
-        catalog = [
-            {"clip_id": clip["clip_id"], "title": clip["title"], "tags": unique_tags(clip["tags"])}
-            for clip in candidates
-        ]
-        contents = compact_json({"query": query, "catalog": catalog})
+        contents, selection_schema = decision_request(query, candidates)
         input_rate, output_rate = RATE_LIMITS[self.model]
         # One token per UTF-8 byte plus an allowance for SDK framing and model instructions.
         input_limit = len((contents + INSTRUCTIONS + compact_json(selection_schema)).encode("utf-8")) + 512
@@ -97,10 +107,13 @@ class GeminiDecision:
             max_output_tokens=MAX_OUTPUT_TOKENS,
             thinking_config=types.ThinkingConfig(thinking_level=types.ThinkingLevel.LOW),
         )
-        async with genai.Client(api_key=self.api_key, http_options=options).aio as client:
-            response = await client.models.generate_content(
-                model=self.model, contents=contents, config=config
-            )
+        try:
+            async with genai.Client(api_key=self.api_key, http_options=options).aio as client:
+                response = await client.models.generate_content(
+                    model=self.model, contents=contents, config=config
+                )
+        except APIError as error:
+            raise ProviderFailure(error.code) from None
         metadata = response.usage_metadata
         usage = None
         if metadata is not None and metadata.prompt_token_count is not None:

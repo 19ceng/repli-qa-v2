@@ -46,7 +46,7 @@ Bekleme döngüsü ayrı bir medya kaydıdır. Yanıt kataloğunun izin listesi 
 | p95 gecikme | < 2500 ms | Tüm sorguların sunucu yönlendirme süreleri artan sıraya dizilir ve 1 tabanlı `ceil(0.95 × N)` sırasındaki ölçüm alınır. Model bekleme süresi dâhil, tarayıcıda video indirme süresi hariç. |
 | Sorgu başına maliyet | ≤ 0.01 USD | En pahalı tek sorgu esas alınır. Sağlayıcının raporladığı model maliyeti, bu yoksa kullanılan giriş ve çıkış token sayıları ile çalıştırma anındaki tarifeden hesaplanır. Ağ çağrısız sorgu maliyeti 0 USD. Ücretli veya maliyeti belirsiz bir çağrı, üst sınırı doğrulanmadan başlatılmaz. |
 
-Altın set en az 25 soru içerecek. İlk hedef en az 14 `normal`, 5 `boundary`, 4 `adversarial` ve 5 `repeat` örneği. Mevcut altın set 35 vaka içerir. Her vaka beklenen klip kimliğini taşıyacak. Tek komutluk `python eval.py` koşusu aynı seti çevrimdışı ve yapılandırıldığında canlı model modunda çalıştıracak. Modlar ayrı ölçülecek ve örnek sayısı, eşikler, ölçüm koşulları ve hatalar `eval_report.md` içinde raporlanacak. Canlı maliyet doğrulanamadığında sonuç ölçülmemiş olarak işaretlenecek. Hazırlık aşamasında performans ölçümü yapılmadı.
+Altın set en az 30 soru içerir. İlk hedef en az 15 `normal`, 6 `boundary`, toplam 6 `adversarial` veya `out_of_scope` ve 3 `repeat` örneğidir. Mevcut altın set 36 vaka içerir. Her vaka beklenen klip kimliğini taşıyacak. Tek komutluk `python eval.py` koşusu aynı seti çevrimdışı ve yapılandırıldığında canlı model modunda çalıştırır. Modlar ayrı ölçülecek ve örnek sayısı, eşikler, ölçüm koşulları ve hatalar `eval_report.md` içinde raporlanacak. Canlı maliyet doğrulanamadığında sonuç ölçülmemiş olarak işaretlenecek. Çevrimdışı ve canlı kiplerin durumu eval raporunda gösterilir.
 
 ## Geliştirme planı
 

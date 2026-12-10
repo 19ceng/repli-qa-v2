@@ -1,58 +1,65 @@
-# drawing-repli
+# Drawing Repli
 
 YZM301 Ödev 9 · 241478053
 
-Türkçe çizim tekniği sorularını önceden hazırlanmış eğitim videolarına yönlendirir. [SPEC.md](SPEC.md) karar sözleşmesini ve kabul ölçütlerini tanımlar.
+Türkçe çizim sorularını önceden hazırlanmış YouTube klipleriyle eşleştiren çizim masası.
 
 ## Yerel kurulum
 
-Ödev klasöründe PowerShell ile çalıştırın.
+Ödev klasöründeki PowerShell terminalinde çalıştır.
 
 ```powershell
 python -m pip install -r requirements.txt
-Copy-Item .env.example .env
-python -m uvicorn app:app
+python -m uvicorn app:app --host 127.0.0.1 --port 8000
 ```
 
-`POST /api/route` bir `query` metni alır ve altı alanlı karar nesnesini döndürür. `GET /api/catalog/{clip_id}` o kimliğin kaynak URL'sini ve oynatma aralığını katalogdan verir. Çevrimdışı kullanım için anahtar gerekmiyor.
+Tarayıcıda [Drawing Repli](http://127.0.0.1:8000) adresini aç. Varsayılan yönlendirme çevrimdışıdır. Video oynatma için YouTube erişimi gerekir.
 
-Canlı Gemini için `.env` içindeki `GEMINI_API_KEY` alanını doldurun ve uygulamayı yeniden başlatın. Varsayılan model `gemini-3.8-flash`. `GEMINI_MODEL` ile `gemini-3.5-flash-lite` da seçilebilir. Karar isteği, model görünümünde Türkçe etiketlerin aynı anlama gelen karaktersiz kopyalarını birleştirir. Kaynağın URL'si, video, transkript ve karar gerekçesi modele gönderilmez. Tek çağrı ve 2000 ms süre sınırı uygulanır. Çağrıdan önce yayımlanmış standart metin tarifeleriyle konservatif bir maliyet üst sınırı hesaplanır. Sağlayıcı döndürdüğünde giriş, çıkış, düşünme ve toplam token sayıları değerlendirme için tutulur. [Gemini model belgesi](https://aistudio.google.com/docs/models/gemini-3.8-flash) · [Resmi fiyatlandırma](https://aistudio.google.com/docs/pricing#gemini-3.8-flash)
+## Yönlendirme ve oynatma
 
-## Çevrimdışı içerik damıtma
+FastAPI `POST /api/route` girdiyi güvenlik kuralları ve Türkçe anahtar kelimelerle değerlendirir. Açık eşleşmeler `keyword` katmanında çözülür. Belirsiz sorgular, etkinleştirilmişse Gemini Flash'a gönderilir. Modelin adayları yalnızca katalogdaki kimlik, başlık ve etiketlerdir. Sunucu seçimi doğrular ve altı alanlı karar nesnesine sabit gerekçeyi ekler. Geçersiz kararlar ve model hataları fallback klibini seçer.
 
-İstenen 20 konu için önce Türkçe YouTube eğitimleri arandı. Katalogdaki 21 kaynakta YouTube oynatma durumu, gömme izni ve oEmbed yanıtı kontrol edildi. Kısmi klipleri belirlemek için yayıncı zaman damgası, zaman damgalı bölüm notu veya YouTube önizleme kareleri kullanıldı. Medya orijinal YouTube oynatıcısında kalır. Fallback klibi “Genel giriş” olarak sunulacak.
+Arayüz `GET /api/catalog/{clip_id}` ile doğrulanmış YouTube kaydını alır. IFrame API'ye başlangıç ve bitiş saniyelerini birlikte verir. Uygulama ayrıca oynatma süresini izler, bitişte durdurur ve yeniden oynatmada aynı aralığı yükler. YouTube başlangıcı yakındaki anahtar kareye alabilir. Oynatma engellendiğinde manuel Oynat düğmesi ve kaynak bağlantısı kullanılabilir. [YouTube IFrame API](https://developers.google.com/youtube/iframe_api_reference)
 
-Seçili kliplerin 17'sinde altyazı izi belirlendi ve zamanlı metin yanıtı boş döndü. Dördünde iz listelenmedi. İkinci incelemede YouTube erişimi HTTP 429 ile sınırlandı. Fikriyat'ın aynı ders için açık yayıncı sayfasında zamanlı transkript bulunmadı. Proko'nun altyazı listelenen genel giriş dersi incelendi. Yayıncı ve YouTube sürümlerinin süreleri farklı olduğundan klip sınırları eşleştirilemedi. 21 mevcut kayıt korundu ve `transcript` alanları `null` kaldı. Kayıtların hiçbirine konuşmasız etiketi verilmedi. Her klibin altyazı durumu ve açık manuel oynatma kontrolleri [KATALOG_KONTROL.md](KATALOG_KONTROL.md) içinde. [Fikriyat ders sayfası](https://www.fikriyat.com/webtv/fikriyat-akademi/karakalem-dersleri-i-1-bolum-cizgi-alistirmalari) · [Proko yayıncı sayfası](https://www.proko.com/course-lesson/learning-how-to-draw) · [YouTube altyazı izinleri](https://developers.google.com/youtube/data/reference/rest/v3/captions/download)
+Canlı Gemini'yi kullanmak için isteğe bağlı olarak `.env.example` dosyasını `.env` adıyla kopyalayıp `GEMINI_API_KEY` değerini ekle. Sunucuyu başlatmadan önce PowerShell'de `$env:DRAWING_REPLI_ENABLE_GEMINI = '1'` ayarla. Ücretsiz erişimi sınırlı mevcut proje ile varsayılan kipte devam edebilirsin.
 
-## Test ve eval
+## İçerik damıtma
+
+İstenen 20 konu için önce Türkçe eğitimler arandı. 21 kaynaktaki gömme izni, oEmbed yanıtı ve seçilen aralıklardaki önizleme kareleri incelendi. Başlangıç ve bitiş sınırları klip süresine, yayıncının bölüm işaretlerine ve önizleme karelerine göre belirlendi. 21 kayıt korunuyor. Doğrulanmış altyazı metnine ulaşılamayan kayıtların transkript alanı `null`. [Klip ve manuel kontrol listesi](KATALOG_KONTROL.md)
+
+Web başlığındaki [karakalem görseli](web/assets/graphite-study.webp), yerleşik ImageGen aracıyla üretildi ve WebP olarak kaydedildi. Üretim istemi
+
+> Use case: illustration-story. Website hero illustration only, no UI. Wide 3:2 light warm ivory sketchbook page (#f7f2e9). Elegant fine graphite pencil academic still life study: a large shaded sphere and a drawing-pencil cube on a ground plane, a partly sketched classical eye and neat perspective construction lines, an actual dark graphite drawing pencil angled along the lower right. Fine visible hatching, sweeping curved construction strokes, delicate paper grain, restrained warm paper, a few understated terracotta red pencil marks. Strong black graphite accents while remaining airy. Composition fills the page with generous natural margins, subjects gathered toward center and right. Editorial art school notebook, realistic hand drawn texture. No text, no numbers, no typography, no logo, no frame.
+
+## Test ve değerlendirme
 
 ```powershell
 python -B -m pytest -q -rs -p no:cacheprovider
-python -B eval.py --report eval_report.md
+python -B eval.py
 ```
 
-Katalog, yönlendirici, FastAPI ve resmi SDK'nın HTTP istekleri ağsız test edilir. SDK'nın HTTP taşıması testte taklit edilir. 35 soruluk altın setin çevrimdışı sonuçları [eval_report.md](eval_report.md) dosyasında. Canlı denemeyi ayrı çalıştırın.
+`0141fa8` commit'i 36 soruluk altın seti ilk eval öncesinde sabitledi. Set 20 normal, 6 sınır/belirsiz, 4 saldırı, 2 alan dışı ve 4 tekrar vakasını kapsıyor. Altı belirsiz sorunun isteğe bağlı model katmanına ulaştığı testte doğrulanır. Aynı set her yönlendiricide aynı sırayla kullanılır.
 
-```powershell
-$env:DRAWING_REPLI_LIVE_TEST = '1'
-python -B -m pytest -q -rs -k real_gemini_integration
-python -B eval.py --live
-```
+Çevrimdışı ölçüm 30/36 (**%83,33 Top-1**), %0 geçersiz kimlik, %36,11 fallback ve saldırılarda %100 fallback verdi. Yönlendirici 23 keyword ve 13 fallback kararı üretti. Ortalama karar süresi 0,08 ms, p95 0,16 ms. Model çağrısı olmadığından token ve sorgu maliyeti sıfır. Gecikme, hatalı seçimler ve her sorgunun sonucu [eval_report.md](eval_report.md) içinde.
 
-## TDD geçmişi
+- Ücretsiz Gemini projesiyle canlı karşılaştırma için `python -B eval.py --live --gemini-tier free` çalıştır. Mevcut proje HTTP 403 verdi. Koşu ilk API reddinde durdu ve canlı başarı, token ile ücret ölçümü açık bırakıldı.
+- OpenRouter/Qwen 3.8 Flash bonus seçicisi aynı kataloğu ve JSON şemasını kullanır. Bu ortamda `OPENROUTER_API_KEY` bulunmadı. Bu ücretli modele çağrı yapmak için `.env` içinde ayrı OpenRouter anahtarı ve `--qwen --allow-paid` gerekir. Ücretli ölçüm ayrı onaya bağlıdır. [OpenRouter modeli](https://openrouter.ai/qwen/qwen3.8-flash)
+- Bir raporu yeniden dosyaya almak için istediğin eval komutuna `--report <dosya>` ekle. Çevrimdışı çıktı ile canlı ölçüm çıktısını ayrı dosyalarda saklayabilirsin.
 
-RED commit'inde yeni testin beklenen nedenle başarısız olması gerekir. Her commit'in yeşil olması kuralıyla bu şart aynı commit'te karşılanamaz. Bu nedenle yalnızca aşağıdaki üç zorunlu RED commit'inde başarısız test kaydedildi. Her GREEN commit'inden önce tüm testler geçti. İlgili RED testi GREEN commit'inde aynen korundu.
+## Regresyon yöntemi
 
-| Davranış | RED ve gözlenen hata | GREEN |
+Katalog, yönlendirici, HTTP yanıtları, sağlayıcı şemaları ve eval hata durumları pytest ile doğrulanır. Playwright ile isteğe bağlı tarayıcı testi için `playwright` kurulu bir Python ortamında, sunucu çalışırken `python -B tests/browser_smoke.py --chrome "<Chromium yolu>"` komutunu kullan. Test, masaüstü ve mobil görünümü, klip sınırlarını, yeniden oynatmayı, otomatik oynatma engelini, fallback'i ve anahtarın tarayıcıya gönderilmediğini denetler. Oynatıcı bu regresyon testinde taklit edilir. Gerçek YouTube denemesinde 0–15 sn dudak klibi yaklaşık 0,027 sn’de başladı ve 15,001 sn’de durdu. İki kaçış noktası klibinin 2 sn başlangıcı yaklaşık 2,02 sn’de gözlendi.
+
+Ana karar motoru için üç zorunlu RED/GREEN döngüsünde RED commit'leri beklenen başarısızlığı, GREEN commit'leri aynı testin geçtiğini kaydeder. Her commit'in yeşil olması kuralı ile RED commit zorunluluğu aynı anda uygulanamadığı için yalnızca bu üç RED commit'i istisnaydı.
+
+| Davranış | RED | GREEN |
 | --- | --- | --- |
-| Geçersiz klip kimliği | `0d3fcf5` · katalog dışı kimlik döndü | `8609c89` |
-| Boş ve boşluk sorgusu | `8ca6a56` · model her iki vakada çağrıldı | `a4a8548` |
-| Üretim yasağı | `74eb4d7` · ek metin ve URL taşıyan model seçimi kabul edildi | `5ed2076` |
-
-Ardından `tests/test_router.py` kapsamı genişletildi. FastAPI testleri ve gerçek SDK'nın taklit HTTP taşıması için ayrı dosyalar eklendi. Testte, SDK 3.9.0'ın gönderdiği `thinking_level` anahtarı doğrulanır. LOW beklentisi korunur.
+| Geçersiz klip kimliği | `0d3fcf5` | `8609c89` |
+| Boş veya boşluk sorgusu | `8ca6a56` | `a4a8548` |
+| Üretilmiş model alanlarının reddi | `74eb4d7` | `5ed2076` |
 
 ## AI Ajan Beyanı
 
 - OpenAI Codex, v2 referansını incelemek ve hazırlık dalını oluşturmak için kullanıldı.
-- Codex, YouTube kaynak denetimine, katalog testlerine, TDD commit'lerine ve Gemini katmanına yardımcı oldu.
+- Codex, YouTube kaynak denetimine, katalog testlerine, TDD commit'lerine, arayüze ve değerlendirme betiğine yardımcı oldu.
 - Öğrencinin incelemesi ve varsa yakalayıp düzelttiği ajan hatasının kaydı bekleniyor.

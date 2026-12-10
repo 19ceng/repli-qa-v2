@@ -28,6 +28,7 @@ function showStage(message, waiting = false) {
 
 function clearPlayer(session) {
   clearTimeout(session.readyDeadline);
+  clearTimeout(session.playDeadline);
   clearInterval(session.rangeCheck);
   if (session.player) {
     session.player.destroy();
@@ -101,16 +102,28 @@ function playbackError(session) {
   status.textContent = "İzlemek için kaynak bağlantısını kullanabilirsin.";
 }
 
+function watchPlaybackStart(session) {
+  clearTimeout(session.playDeadline);
+  session.playDeadline = setTimeout(() => {
+    if (active !== session || session.failed || session.finished) return;
+    if (session.player.getPlayerState() !== window.YT.PlayerState.PLAYING) {
+      status.textContent = "Oynatma başlamadı. Oynat’a tekrar basabilir veya kaynak bağlantısını açabilirsin.";
+    }
+  }, 10000);
+}
+
 function startSegment(session) {
   session.finished = false;
   session.correctedStart = false;
   status.textContent = "";
+  watchPlaybackStart(session);
   session.player.loadVideoById({ ...session.bounds });
 }
 
 function finishSegment(session) {
   if (session.finished) return;
   session.finished = true;
+  clearTimeout(session.playDeadline);
   playToggle.textContent = "Oynat";
   status.textContent = "Klip aralığı tamamlandı.";
   if (session.player.getPlayerState() === window.YT.PlayerState.PLAYING) {
@@ -161,13 +174,14 @@ async function showPlayer(session) {
           playToggle.disabled = false;
           replay.disabled = false;
           startSegment(session);
-          session.rangeCheck = setInterval(() => enforceRange(session), 80);
+          if (!session.failed) session.rangeCheck = setInterval(() => enforceRange(session), 80);
         },
         onStateChange(event) {
           if (active !== session || session.failed) return;
           if (event.data === api.PlayerState.ENDED) {
             finishSegment(session);
           } else if (event.data === api.PlayerState.PLAYING) {
+            clearTimeout(session.playDeadline);
             status.textContent = "";
             playToggle.textContent = "Duraklat";
             enforceRange(session);
@@ -177,6 +191,7 @@ async function showPlayer(session) {
         },
         onAutoplayBlocked() {
           if (active !== session || session.failed) return;
+          clearTimeout(session.playDeadline);
           status.textContent = "Otomatik oynatma engellendi. Klibi başlatmak için Oynat’a bas.";
           playToggle.textContent = "Oynat";
         },
@@ -256,7 +271,10 @@ playToggle.addEventListener("click", () => {
   if (!active?.player) return;
   if (active.finished) startSegment(active);
   else if (active.player.getPlayerState() === window.YT.PlayerState.PLAYING) active.player.pauseVideo();
-  else active.player.playVideo();
+  else {
+    watchPlaybackStart(active);
+    active.player.playVideo();
+  }
 });
 replay.addEventListener("click", () => {
   if (active?.player) startSegment(active);

@@ -85,6 +85,13 @@ class TokenUsage:
 class ModelReply:
     text: str
     usage: TokenUsage | None = None
+    billed_cost_usd: float | None = None
+
+
+class ProviderFailure(Exception):
+    """HTTP error with no provider body or credential."""
+    def __init__(self, status: int):
+        self.status = status
 
 
 class RequestBudgetExceeded(Exception):
@@ -112,6 +119,9 @@ class RoutingRun:
     decision: Decision
     attempted: bool
     usage: TokenUsage | None
+    provider_error: str | None = None
+    billed_cost_usd: float | None = None
+    elapsed_ms: float = 0.0
 
 
 def normalize(text):
@@ -196,16 +206,18 @@ class Router:
             async with asyncio.timeout(self.timeout):
                 reply = await self.decide(query, self.candidates)
         except RequestBudgetExceeded:
-            return self._result(started, "budget")
+            return self._result(started, "budget", provider_error="budget")
         except TimeoutError:
-            return self._result(started, "timeout", attempted=True)
+            return self._result(started, "timeout", attempted=True, provider_error="timeout")
+        except ProviderFailure as error:
+            return self._result(started, "provider", attempted=True, provider_error=f"HTTP {error.status}")
         except Exception:
             # SDK exception payloads can include upstream request details.
-            return self._result(started, "provider", attempted=True)
+            return self._result(started, "provider", attempted=True, provider_error="request_error")
 
         if reply.usage is not None:
             LOGGER.info(
-                "Gemini token usage input=%d output=%d thinking=%d total=%d",
+                "Decision provider token usage input=%d output=%d thinking=%d total=%d",
                 reply.usage.input_tokens, reply.usage.output_tokens,
                 reply.usage.thinking_tokens, reply.usage.total_tokens,
             )
@@ -213,18 +225,22 @@ class Router:
             raw = json.loads(reply.text, object_pairs_hook=unique_json_object)
             selection = ModelSelection.model_validate(raw)
         except (ValueError, TypeError):
-            return self._result(started, "invalid", attempted=True, usage=reply.usage)
+            return self._result(started, "invalid", attempted=True, reply=reply)
         if selection.clip_id not in self.catalog:
-            return self._result(started, "invalid", attempted=True, usage=reply.usage)
+            return self._result(started, "invalid", attempted=True, reply=reply)
         if selection.clip_id == FALLBACK_ID or selection.confidence < MIN_CONFIDENCE:
-            return self._result(started, "coverage", attempted=True, usage=reply.usage)
+            return self._result(started, "coverage", attempted=True, reply=reply)
         return self._result(
             started, "llm", selection.clip_id, selection.confidence,
-            attempted=True, usage=reply.usage,
+            attempted=True, reply=reply,
         )
 
     @staticmethod
-    def _result(started, reason, clip_id=FALLBACK_ID, confidence=0.0, *, attempted=False, usage=None):
+    def _result(
+        started, reason, clip_id=FALLBACK_ID, confidence=0.0, *,
+        attempted=False, reply=None, provider_error=None,
+    ):
+        elapsed_ms = (perf_counter() - started) * 1000
         fallback = clip_id == FALLBACK_ID
         decision = Decision(
             clip_id=clip_id,
@@ -232,6 +248,9 @@ class Router:
             reason=REASONS[reason],
             fallback=fallback,
             layer="fallback" if fallback else reason,
-            latency_ms=round((perf_counter() - started) * 1000),
+            latency_ms=round(elapsed_ms),
         )
-        return RoutingRun(decision, attempted, usage)
+        return RoutingRun(
+            decision, attempted, reply.usage if reply else None, provider_error,
+            reply.billed_cost_usd if reply else None, elapsed_ms,
+        )

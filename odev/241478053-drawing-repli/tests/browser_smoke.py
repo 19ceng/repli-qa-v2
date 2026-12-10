@@ -103,12 +103,20 @@ def check_browser(browser, base, screenshots):
     assert page.locator("#fallback-badge").is_visible()
 
     mobile = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+    mobile.route(
+        "https://www.youtube.com/iframe_api",
+        lambda route: route.fulfill(content_type="application/javascript", body=PLAYER_STUB),
+    )
     mobile.goto(base)
     mobile.locator(".hero-art img").evaluate("(img) => img.decode()")
     assert mobile.evaluate("document.documentElement.scrollWidth === window.innerWidth")
     assert mobile.get_by_role("button", name="Klibi bul").is_visible()
     if screenshots:
         mobile.screenshot(path=str(screenshots / "drawing-repli-mobile.png"), full_page=True)
+
+    mobile.get_by_role("button", name="Göz kapağını nasıl çizerim?").click()
+    expect_title(mobile, "Göz çizimi")
+    mobile.wait_for_function("() => window.scrollY > 0")
 
     env_path = Path(__file__).resolve().parents[1] / ".env"
     local_env = dotenv_values(env_path) if env_path.exists() else {}
