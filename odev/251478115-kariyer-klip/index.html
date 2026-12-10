@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kariyer Klip Seçici — Üretme, Seç!</title>
+  <meta name="description" content="CV ve mülakat sorunu yaz; hazır YouTube videolarından tam karşılık gelen 10–60 saniyelik parça oynasın." />
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Kariyer Klip Seçici</h1>
+      <p class="sub">CV, staj ya da mülakat sorunu yaz. Cevap <b>yazılmaz</b>: hazır Türkçe kariyer videolarından sorunla eşleşen <b>tek bir parça</b> seçilir ve tam o aralıkta oynar.</p>
+    </header>
+
+    <form id="ask" class="ask" autocomplete="off">
+      <label for="q" class="sr">Sorun</label>
+      <input id="q" maxlength="400" placeholder="Örn. Mülakatta kendimi nasıl tanıtayım?" enterkeyhint="send" />
+      <button type="submit" id="go">Sor</button>
+    </form>
+    <div class="chips" id="chips" aria-label="Örnek sorular"></div>
+
+    <section class="stage" id="stage" aria-live="polite">
+      <div class="wait" id="wait" hidden>
+        <div class="reel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <p>Klip arşivine bakıyorum…</p>
+      </div>
+      <div class="player" id="player" hidden></div>
+      <div class="empty" id="empty">Bir soru sor; seçilen klip burada oynayacak.</div>
+    </section>
+
+    <section class="meta" id="meta" hidden>
+      <h2 id="title"></h2>
+      <p class="why"><b>Neden bu klip?</b> <span id="reason"></span></p>
+      <p class="badges">
+        <span class="badge" id="layer"></span>
+        <span class="badge" id="latency"></span>
+        <span class="badge" id="conf"></span>
+        <span class="badge" id="range"></span>
+      </p>
+      <p class="src">Kaynak: <a id="source" target="_blank" rel="noopener"></a> · <span id="channel"></span></p>
+      <details><summary>Klipte anlatılan (özet)</summary><p id="transcript"></p></details>
+      <details class="dev"><summary>Karar JSON</summary><pre id="json"></pre></details>
+    </section>
+
+    <footer>
+      <label><input type="checkbox" id="sound" /> Beklerken bekleme döngüsünün sesini çal</label>
+      <p>Bu uygulama soru anında hiçbir metin, ses ya da video üretmez. Videolar sahiplerinindir ve YouTube gömme oynatıcısıyla (başlangıç/bitiş saniyesiyle) oynatılır.</p>
+    </footer>
+  </main>
+  <script type="module" src="/src/ui/main.ts"></script>
+</body>
+</html>

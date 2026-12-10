@@ -1,0 +1,4 @@
+#!/bin/sh
+# Kurulum (bir kez): npm run hooks
+MSG="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
+cd "$(dirname "$0")/.." && node scripts/commit-check.mjs "$MSG"
