@@ -59,15 +59,17 @@
     </div>
 
     <section id="sonuc" class="stage" aria-live="polite" aria-busy="false">
+      <div id="bekleme-kare" class="frame wait-frame" hidden>
+        <iframe id="bekleme-oynatici" title="Bekleme klibi: dev Tesla bobini" allow="autoplay; encrypted-media"
+                referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+
       <div id="bos" class="empty">
-        <div class="frame frame-empty" aria-hidden="true">
-          <svg class="i" viewBox="0 0 24 24"><path d="M3 12h5l2-5 4 10 2-5h5"/></svg>
-        </div>
         <p>Bir soru sor ya da katalogdan bir deney seç.</p>
+        <button id="bekleme-durdur" type="button" class="btn btn-line" aria-pressed="false" aria-controls="bekleme-oynatici">Klibi durdur</button>
       </div>
 
       <div id="bekleme" class="waiting" hidden>
-        <div class="frame skeleton" aria-hidden="true"></div>
         <div class="wait-row">
           <div class="wire" aria-hidden="true"><span class="spark"></span></div>
           <p>Klip aranıyor…</p>

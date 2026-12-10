@@ -16,7 +16,29 @@ let lastQuery = '';
 let pendingNext = null;    // safety clip to play after a warning clip ends
 let currentId = null;      // clip on screen, mirrored in the catalog dropdown
 
+// The waiting clip lives in one frame shared by idle and loading, so going idle -> loading never reloads it.
+// The frame shows even before the catalog arrives, so its 16:9 box never pushes the page down later.
+function setWaitClip(active) {
+  const frame = $('bekleme-oynatici');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wanted = active && catalog ? embedUrl(catalog.wait_clip, location.origin, { mute: true, autoplay: !calm }) : 'about:blank';
+  $('bekleme-kare').hidden = !active;
+  if (!active) setWaitPaused(false);
+  if (frame.getAttribute('src') !== wanted) frame.src = wanted;
+}
+
+function waitCommand(func, args = []) {
+  $('bekleme-oynatici').contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args }), '*');
+}
+
+function setWaitPaused(paused) {
+  const btn = $('bekleme-durdur');
+  btn.setAttribute('aria-pressed', String(paused));
+  btn.textContent = paused ? 'Klibi oynat' : 'Klibi durdur';
+}
+
 function show(state) {
+  setWaitClip(state === 'idle' || state === 'loading');
   $('bos').hidden = state !== 'idle';
   $('bekleme').hidden = state !== 'loading';
   $('hata').hidden = state !== 'error';
@@ -78,6 +100,15 @@ function playNext() {
   $('sonraki').hidden = true;
   $('klip-baslik').focus?.();
   announce(`Sıradaki klip: ${next.title}`);
+}
+
+// The waiting clip ended: count the loop and seek back through the player API (no reload, no history entry).
+function loopWaitClip(frame) {
+  if (frame.getAttribute('src') === 'about:blank') return;
+  frame.setAttribute('data-dongu', String(Number(frame.getAttribute('data-dongu') ?? 0) + 1));
+  if ($('bekleme-durdur').getAttribute('aria-pressed') === 'true') return;
+  waitCommand('seekTo', [catalog.wait_clip.start_s, true]);
+  waitCommand('playVideo');
 }
 
 async function ask(query) {
@@ -276,9 +307,22 @@ function bind() {
   $('oynatici').addEventListener('load', () => {
     $('oynatici').contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), '*');
   });
+  $('bekleme-durdur').addEventListener('click', () => {
+    const paused = $('bekleme-durdur').getAttribute('aria-pressed') !== 'true';
+    setWaitPaused(paused);
+    waitCommand(paused ? 'pauseVideo' : 'playVideo');
+  });
+  $('bekleme-oynatici').addEventListener('load', () => {
+    const frame = $('bekleme-oynatici');
+    if (frame.getAttribute('src') === 'about:blank') return;
+    frame.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), '*');
+  });
   window.addEventListener('message', (e) => {
     if (!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)) return;
-    if (isEndedMessage(e.data)) playNext();
+    if (!isEndedMessage(e.data)) return;
+    const waitFrame = $('bekleme-oynatici');
+    if (e.source && e.source === waitFrame.contentWindow) return loopWaitClip(waitFrame);
+    playNext();
   });
   bindPicker();
 }

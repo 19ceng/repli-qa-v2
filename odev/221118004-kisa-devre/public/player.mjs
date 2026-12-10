@@ -7,16 +7,17 @@ export const LAYER_LABEL = {
   fallback: 'yedek klip',
 };
 
-/** Privacy-enhanced embed that plays only the clip window. */
-export function embedUrl(clip, origin) {
+/** Privacy-enhanced embed that plays only the clip window. `mute` adds mute=1; `autoplay:false` leaves a still poster (waiting clip under reduced motion). */
+export function embedUrl(clip, origin, { mute = false, autoplay = true } = {}) {
   const params = new URLSearchParams({
     start: String(clip.start_s),
     end: String(clip.end_s),
-    autoplay: '1',
+    autoplay: autoplay ? '1' : '0',
     rel: '0',
     playsinline: '1',
     enablejsapi: '1',
   });
+  if (mute) params.set('mute', '1');
   if (origin) params.set('origin', origin);
   return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(clip.video_id)}?${params}`;
 }
