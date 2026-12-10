@@ -38,7 +38,12 @@ Repo kökünden `python -X utf8 .github/scripts/evaluate_pr.py --dir odev/241478
 
 ## Yayın ve demo
 
-Vercel proje kökü `odev/241478036-professor-kronos` olmalıdır. Yapılandırma statik dosyaları Vercel’in `public/static` dizinine hazırlar. Vercel hesabı bağlı olmadığı için girişsiz canlı yayın ve üzerinden çekilecek yeni demo bekliyor. İlk ödevin [73 saniyelik demosu](https://drive.google.com/file/d/1I8yS2Y0tS7Fspqz810SMqVjD7Vo9_hpH/view?usp=sharing) önceki sürüme aittir.
+- [Girişsiz canlı laboratuvar](https://professor-kronos-odev9.vercel.app/)
+- [Ödev 9 demosu · 80 saniye](https://professor-kronos-odev9.vercel.app/static/media/odev9-demo.mp4)
+
+Üretim yayını `odev9/241478036-professor-kronos` dalındaki `odev/241478036-professor-kronos` proje kökünden Vercel CLI ile yapıldı. Yapılandırma statik dosyaları Vercel’in `public/static` dizinine hazırlar.
+
+Demo gerçek Vercel oturumunda bekleme döngüsünü, normal soruyu, belirsiz girdide anahtarsız fallback’i, saldırı girdisinde güvenli fallback’i ve eval raporunu gösterir. Oynatılan yerel bekleme ve fallback WAV dosyaları kaydın ses kanalına eklendi.
 
 ## AI Ajan Beyanı
 
