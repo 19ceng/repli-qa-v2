@@ -14,3 +14,15 @@ test("katalog dışı clip_id → FALLBACK_112", async () => {
   assert.equal(out.fallback, true);
   assert.equal(out.layer, "fallback");
 });
+
+// TDD-2 (kırmızı): boş girdi LLM'e gitmeden fallback'e düşer
+test("boş girdi → LLM çağrılmadan FALLBACK_112", { todo: "TDD kırmızı: henüz uygulanmadı" }, async () => {
+  let calls = 0;
+  const router = createRouter({ catalog, llm: async () => { calls += 1; return { clip_id: "YANIK_01", confidence: 0.9, reason: "x" }; } });
+  for (const q of ["", "   ", "\n\t", undefined, null]) {
+    const out = await router.route(q);
+    assert.equal(out.clip_id, "FALLBACK_112");
+    assert.equal(out.layer, "fallback");
+  }
+  assert.equal(calls, 0, "boş girdi LLM'e gitmemeli");
+});
