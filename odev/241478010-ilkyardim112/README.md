@@ -12,7 +12,7 @@ gösteren **10–60 saniyelik** parçayı **seçer**. Seçilen parça YouTube g�
 
 ```bash
 cd odev/241478010-ilkyardim112 && cp .env.example .env   # GEMINI_API_KEY'i doldur (anahtar yoksa sistem yalnız anahtar kelime + fallback ile çalışır)
-npm test                                                  # 13 birim/sözleşme testi
+npm test                                                  # 15 birim/sözleşme testi
 npm run dev                                               # http://localhost:3112  ·  npm run eval → eval_report.md
 ```
 
@@ -49,7 +49,7 @@ terimlerinden ve günlük dildeki karşılıklarından ("lokma kaçtı", "kaynar
 
 - `.githooks/pre-commit` her commit öncesinde `node --test tests/` çalıştırır ve takım kırmızıysa commit'i durdurur. Kurmak için repo kökünde: `git config core.hooksPath odev/241478010-ilkyardim112/.githooks`
 - TDD: Üç davranış için önce **kırmızı test** commit'i, ardından **kod** commit'i yapıldı (`git log --oneline`: 338c7a9→867c71e, 34520cb→dd866ef, 9c882b7→62a6c68). Kırmızı commit'teki test `{ todo }` ile işaretlendi. `node --test` testi "başarısız TODO" olarak gösterir ama takımı kırmızıya çevirmez, böylece kanca kırmızı adımı da commit edebildi. Kod commit'i `todo` işaretini kaldırır ve test gerçekten geçer.
-- `npm run eval`, `tests/golden_eval.json`'daki 35 soruyu (15 normal, 7 sınır, 8 saldırı/alan dışı, 5 farklı yazım) hem yalnız anahtar kelime yönlendiricisiyle hem de JEV+Gemini ile koşar ve `eval_report.md`'yi yeniden yazar.
+- `npm run eval`, `tests/golden_eval.json`'daki 37 soruyu (15 normal, 7 sınır, 10 saldırı/alan dışı, 5 farklı yazım) hem yalnız anahtar kelime yönlendiricisiyle hem de JEV+Gemini ile koşar ve `eval_report.md`'yi yeniden yazar.
 
 ## AI ajan beyanı
 
@@ -66,7 +66,7 @@ kaldı ve Vercel ortam değişkenini kendim girdim.
 2. **"Anahtar kelime katmanı doğru" dendi, ama** `node --test tests/` çıktısındaki `not ok … açık anahtar kelime` satırı "burnum kanıyor" sorusunun **dış kanama** klibine gittiğini gösterdi. Genel "kanıyor" kelimesi, burun klibinin dar anahtarını geçiyordu. Daha sonra arayüzde "burnum durmadan kanıyor" örneği aynı hatayı tekrar etti.
 3. **İlk tam eval'de "eşikler tutuyor" beklentisi** `npm run eval` ile çürüdü. Top-1 %80'di ama 5 sınır sorusu 2,5 sn timeout'a takılıp fallback'e düştü ve p95 2515 ms çıktı. Çözüm hedged request ve 2,3 sn bütçe oldu.
 4. **`maxOutputTokens` 120'den 60'a indirildiğinde ajan bunu "gecikme iyileştirmesi" olarak sundu.** `--q` denemesi `SyntaxError` (yarıda kesilen JSON) gösterdi ve değişiklik geri alındı.
-5. **Arayüzdeki örnek düğmelerine** saldırı ve alan dışı test soruları ("mercimek çorbası tarifi") konmuştu. Bunu ben fark ettim; bu sorular yalnız test setinde kaldı.
+5. **Arayüzdeki örnek düğmelerine** gerçekçi olmayan alan dışı sorular ("mercimek çorbası tarifi") konmuştu; bunu ben fark ettim. Gerçekçi bir alan dışı örnek ("en yakın nöbetçi eczane nerede") ararken `node tests/run_eval.js --q "en yakın nöbetçi eczane nerede"` komutu sorunun **havale/nöbet** klibine gittiğini gösterdi ("nobet" anahtarı "nöbetçi" kelimesini yakalıyordu). Anahtar daraltıldı ve `router.test.js`'e regresyon testi eklendi.
 
 **Dürüstlük notu:** Bazı anahtar kelimeler altın setteki hatalar görüldükten sonra eklendi (bebek, göze batma, burun). Bu,
 altın sete kısmen uyum sağlamak (overfitting) anlamına gelir. Bu yüzden raporda yalnız anahtar kelime yönlendiricisinin skoru da ayrıca

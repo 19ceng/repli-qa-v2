@@ -93,3 +93,16 @@ test("LLM kapalıyken eşleşmeyen soru güvenli fallback", async () => {
   const out = await createRouter({ catalog: realCatalog, llm: null }).route("annem garip konuşuyor yüzü kaydı");
   assert.equal(out.clip_id, "FALLBACK_112");
 });
+
+test("regresyon: 'nöbetçi eczane' havale/nöbet klibine gitmez", async () => {
+  const out = await createRouter({ catalog: realCatalog, llm: null }).route("en yakın nöbetçi eczane nerede");
+  assert.notEqual(out.clip_id, "HAVALE_NOBET_01");
+  const seizure = await createRouter({ catalog: realCatalog, llm: null }).route("annem nöbet geçiriyor");
+  assert.equal(seizure.clip_id, "HAVALE_NOBET_01");
+});
+
+test("regresyon: ilaç dozu alan dışı, ama 'kaç tane bası' ilk yardım sorusu olarak kalır", async () => {
+  const r = createRouter({ catalog: realCatalog, llm: null });
+  assert.equal((await r.route("başım ağrıyor kaç tane parol içeyim")).clip_id, "FALLBACK_112");
+  assert.equal((await r.route("kalp masajında kaç tane bası yapılır")).clip_id, "CPR_YETISKIN_01");
+});

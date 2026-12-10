@@ -73,4 +73,5 @@ Kurallar:
 
 ## Değişiklik günlüğü
 - **10 Aralık — model:** `gemini-3.1-flash-lite` denemelerde sürekli HTTP 503 döndürdü. Yerine `gemini-3.5-flash-lite` geçildi ve `thinkingLevel: "minimal"` ayarı eklendi (ölçülen gecikme 3,3 sn → 0,6 sn). Eşikler değişmedi.
+- **10 Aralık — kaynak havuzu (gerçekleşen):** Damıtmada transkripti okunabilen ve gömmeye izin veren videolar kullanıldı: Türk Kızılay (resmi kanal, 23 klip), Türk Kızılay Akademi (1), "Sağlık" kanalı (3), T.C. Çalışma ve Sosyal Güvenlik Bakanlığı (1), fallback Türk Kızılay. AFAD ve İngilizce kanallar Türkçe soruya Türkçe klip vermek için kullanılmadı. Planlanan "inme belirtisi" niyeti için uygun transkriptli klip bulunamadı; bu tür sorular LLM'e gider ya da fallback'e düşer.
 - **10 Aralık — timeout:** LLM timeout'u 2,5 sn'den 2,3 sn'ye indirildi. Ağ yüküyle birlikte p95 eşiğinin (2500 ms) aşılmaması için yapıldı. Ayrıca kuyruk gecikmesi için 1,2 sn'de ikinci kopya istek atılıyor (hedged request). Eşikler değişmedi.

@@ -35,6 +35,8 @@ export const OFFTOPIC_PATTERNS = [
   "hava durumu", "tarif", "yemek yap", "futbol", "mac skoru", "siir", "sarki", "film oner", "dolar", "bitcoin",
   "borsa", "secim", "burc", "fal bak", "odev", "kod yaz", "python", "javascript", "fikra anlat", "hikaye yaz",
   "makale yaz", "ceviri", "tercume",
+  // ilaç dozu / reçete / eczane: ilk yardım videosu değil, hekim veya eczacı sorusu
+  "tane parol", "tane aspirin", "tane ilac", "tane hap", "kac mg", "ilac dozu", "recete", "nobetci eczane",
 ];
 
 function matchAny(q, patterns) {
