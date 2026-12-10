@@ -65,7 +65,7 @@ def response_schema():
 
 
 def gemini_llm(query, timeout_s):
-    model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash-lite")
+    model = os.environ.get("GEMINI_MODEL", "gemini-3.1-flash-lite")
     body = {"contents": [{"role": "user", "parts": [{"text": build_prompt(query)}]}],
             "generationConfig": {"temperature": 0, "responseMimeType": "application/json",
                                  "responseSchema": response_schema(), "thinkingConfig": {"thinkingBudget": 0}}}

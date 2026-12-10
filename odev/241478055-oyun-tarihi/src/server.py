@@ -42,5 +42,5 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     port = int(os.environ.get("PORT", 8000))
-    print(f"http://localhost:{port}  ·  LLM: {'Gemini ' + os.environ.get('GEMINI_MODEL', 'gemini-2.5-flash-lite') if os.environ.get('GEMINI_API_KEY') else 'kapalı (yalnızca Aşama 1)'}")
+    print(f"http://localhost:{port}  ·  LLM: {'Gemini ' + os.environ.get('GEMINI_MODEL', 'gemini-3.1-flash-lite') if os.environ.get('GEMINI_API_KEY') else 'kapalı (yalnızca Aşama 1)'}")
     ThreadingHTTPServer(("127.0.0.1", port), Handler).serve_forever()
