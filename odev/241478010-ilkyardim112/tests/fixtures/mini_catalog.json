@@ -1,0 +1,8 @@
+{
+  "fallback_clip_id": "FALLBACK_112",
+  "clips": [
+    {"clip_id": "HEIMLICH_YETISKIN_01", "title": "Yetişkinde boğulma: Heimlich", "tags": ["boğulma", "heimlich", "lokma"], "source_url": "https://www.youtube.com/watch?v=aaaaaaaaaaa", "video_id": "aaaaaaaaaaa", "start_s": 10, "end_s": 40, "transcript": "test"},
+    {"clip_id": "YANIK_01", "title": "Yanık: soğuk su", "tags": ["yanık", "haşlanma"], "source_url": "https://www.youtube.com/watch?v=bbbbbbbbbbb", "video_id": "bbbbbbbbbbb", "start_s": 5, "end_s": 30, "transcript": "test"},
+    {"clip_id": "FALLBACK_112", "title": "Emin değilsen 112'yi ara", "tags": ["112"], "source_url": "https://www.youtube.com/watch?v=ccccccccccc", "video_id": "ccccccccccc", "start_s": 0, "end_s": 20, "transcript": "test"}
+  ]
+}

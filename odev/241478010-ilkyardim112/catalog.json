@@ -1,0 +1,780 @@
+{
+  "domain": "ilkyardim112 — İlk Yardım Radarı",
+  "fallback_clip_id": "FALLBACK_112",
+  "wait_loop": {
+    "note": "Bekleme döngüsü hiçbir içerik üretmez; arayüzdeki CSS animasyonu ve bu sabit satırlar döner.",
+    "lines": [
+      "Sakin ol, durumu tarif ettin.",
+      "Katalogda doğru sahneyi arıyorum…",
+      "Tehlike varsa önce kendi güvenliğini sağla.",
+      "Gerekirse 112 hep bir tuş uzağında."
+    ]
+  },
+  "distillation": {
+    "sources": "Türk Kızılay (resmi kanal), Türk Kızılay Akademi, Sağlık (YouTube kanalı), T.C. Çalışma ve Sosyal Güvenlik Bakanlığı",
+    "method": "YouTube 'Transkripti göster' paneli (otomatik Türkçe altyazı) okunup zaman damgalarından 10–60 sn aralık seçildi; ASR hataları elle düzeltildi.",
+    "checked_by_hand": 29
+  },
+  "clips": [
+    {
+      "clip_id": "HEIMLICH_YETISKIN_01",
+      "title": "Yetişkin ve çocukta tam tıkanma: Heimlich manevrası",
+      "tags": [
+        "boğulma",
+        "tıkanma",
+        "heimlich",
+        "lokma kaçtı",
+        "boğazına kaçtı",
+        "nefes alamıyor",
+        "öksüremiyor",
+        "yetişkin"
+      ],
+      "keywords": [
+        "heimlich",
+        "lokma kac",
+        "bogazina kac",
+        "bogazinda kal",
+        "nefes alamiyor",
+        "oksuremiyor",
+        "yemek kacti",
+        "nefes borusu",
+        "solunum yolu tikan"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=Cd5N7umxL7M",
+      "video_id": "Cd5N7umxL7M",
+      "channel": "Türk Kızılay",
+      "start_s": 28,
+      "end_s": 62,
+      "transcript": "Tıkanıklık açılmadıysa Heimlich manevrası yapılır. Hastanın arkasına geçip sarılarak gövdesi kavranır. Bir elin baş parmağı midenin üst kısmına, göğüs kemiği altına gelecek şekilde yumruk yaparak konulur. Diğer el ile yumruk yapılan el kavranır, kuvvetle arkaya ve yukarı doğru bastırılır. Bu hareket beş kez, yabancı cisim çıkıncaya kadar tekrarlanır."
+    },
+    {
+      "clip_id": "BEBEK_TIKANMA_01",
+      "title": "0–1 yaş bebekte tam tıkanma: sırta vuruş ve göğüs baskısı",
+      "tags": [
+        "bebek",
+        "boğulma",
+        "tıkanma",
+        "mama kaçtı",
+        "bebek nefes alamıyor",
+        "yabancı cisim"
+      ],
+      "keywords": [
+        "bebek bogul",
+        "bebegin bogazina",
+        "bebek tikan",
+        "bebegim bogul",
+        "bebek nefes alamiyor",
+        "bebegim nefes alamiyor",
+        "bebegin agzina",
+        "mama kacti",
+        "bebegimin agzina",
+        "bebegimin bogazina",
+        "aylik bebek"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=xg3NfXVpFI4",
+      "video_id": "xg3NfXVpFI4",
+      "channel": "Türk Kızılay",
+      "start_s": 2,
+      "end_s": 58,
+      "transcript": "Bebek ilk yardımcının bir kolu üzerine ters olarak yatırılır. Baş parmak ve diğer parmakların yardımıyla bebeğin çenesi kavranılarak boynundan tutulur ve yüzüstü pozisyonda öne doğru eğilir. Baş, gövdesinden aşağıda tutulur. Beş kez el bileğinin iç kısmı ile bebeğin sırtına, kürek kemiklerinin arasına hafifçe vurulur. Sırt üstü çevrilir, yabancı cismin çıkıp çıkmadığına bakılır. Çıkmadıysa beş kez iki parmakla göğüs kemiğinin alt kısmına baskı uygulanır."
+    },
+    {
+      "clip_id": "BILINC_KONTROL_01",
+      "title": "Yere yığılan kişi: bilinç kontrolü, 112 ve hava yolunu açma",
+      "tags": [
+        "bilinç kontrolü",
+        "yere yığıldı",
+        "tepki vermiyor",
+        "baş geri çene yukarı",
+        "hava yolu",
+        "112"
+      ],
+      "keywords": [
+        "tepki vermiyor",
+        "yere yigildi",
+        "yigildi",
+        "cevap vermiyor",
+        "bilinci yok",
+        "bilinci kapali",
+        "bayildi ve uyanmiyor",
+        "kendine gelmiyor",
+        "uyanmiyor"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=pXt_Rc7HOAg",
+      "video_id": "pXt_Rc7HOAg",
+      "channel": "Türk Kızılay",
+      "start_s": 3,
+      "end_s": 57,
+      "transcript": "İlk yardımcı kendisinin ve hasta/yaralının güvenliğinden emin olur. Hasta/yaralının omzuna dokunup 'İyi misiniz?' diye sorularak bilinci kontrol edilir. Bilinci yoksa çevreden yüksek sesle yardım çağrılır, 112 arattırılır. Sert bir zemine sırt üstü yatırılır, boynu ve göğsünü saran giysiler açılır, ağız içi kontrol edilir. Hava yolunu açmak için baş geri–çene yukarı pozisyonu verilir ve bak-dinle-hisset yöntemiyle 10 saniye solunum kontrol edilir."
+    },
+    {
+      "clip_id": "CPR_YETISKIN_01",
+      "title": "Yetişkinde kalp masajı: 30 göğüs basısı, dakikada 100",
+      "tags": [
+        "kalp masajı",
+        "CPR",
+        "temel yaşam desteği",
+        "göğüs basısı",
+        "kalp durdu",
+        "nefes almıyor",
+        "yetişkin"
+      ],
+      "keywords": [
+        "kalp masaji",
+        "cpr",
+        "temel yasam destegi",
+        "gogus basisi",
+        "kalbi durdu",
+        "kalp durdu",
+        "nefes almiyor",
+        "suni solunum",
+        "kalp durmasi"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=pXt_Rc7HOAg",
+      "video_id": "pXt_Rc7HOAg",
+      "channel": "Türk Kızılay",
+      "start_s": 57,
+      "end_s": 100,
+      "transcript": "Göğüs basısı uygulamak için göğüs kemiğinin alt ve üst ucu tespit edilerek alt yarısına bir elin topuğu yerleştirilir, diğer el bunun üzerine konur ve parmaklar kenetlenir. Dirsekler bükülmeden, vücuda dik olacak şekilde göğüs kemiği 5 cm aşağı inecek şekilde 30 göğüs basısı yapılır. Hız dakikada 100 bası olacak şekilde ayarlanır."
+    },
+    {
+      "clip_id": "CPR_COCUK_01",
+      "title": "1–8 yaş çocukta kalp masajı",
+      "tags": [
+        "çocuk",
+        "kalp masajı",
+        "CPR",
+        "temel yaşam desteği",
+        "çocuk nefes almıyor"
+      ],
+      "keywords": [
+        "cocukta kalp masaji",
+        "cocuga kalp masaji",
+        "cocuk nefes almiyor",
+        "cocugum nefes almiyor",
+        "cocuk cpr",
+        "cocugun kalbi"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=558JOfXFuF4",
+      "video_id": "558JOfXFuF4",
+      "channel": "Türk Kızılay",
+      "start_s": 74,
+      "end_s": 118,
+      "transcript": "Göğüs basısı için göğüs kemiğinin alt yarısına bir elin topuğu yerleştirilir. Parmaklar göğüs kafesine temas ettirilmeden, dirsek bükülmeden vücuda dik tutulur ve göğüs kemiği 5 cm aşağı inecek şekilde 30 göğüs basısı uygulanır; hız dakikada 100. Çocuğa 30 göğüs basısından sonra iki solunum yaptırılır. İlk yardımcı yalnızsa 5 tur tekrarladıktan sonra 112'yi kendisi arar."
+    },
+    {
+      "clip_id": "CPR_BEBEK_01",
+      "title": "0–1 yaş bebekte kalp masajı: iki parmakla bası",
+      "tags": [
+        "bebek",
+        "kalp masajı",
+        "CPR",
+        "bebek nefes almıyor",
+        "temel yaşam desteği"
+      ],
+      "keywords": [
+        "bebek nefes almiyor",
+        "bebegim nefes almiyor",
+        "bebege kalp masaji",
+        "bebekte kalp masaji",
+        "bebek cpr",
+        "bebek morardi",
+        "bebegim morardi"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=MJ1gSTyOwZU",
+      "video_id": "MJ1gSTyOwZU",
+      "channel": "Türk Kızılay",
+      "start_s": 71,
+      "end_s": 115,
+      "transcript": "Göğüs basısı için bebeğin iki meme başının altındaki hattın ortası, göğüs merkezi belirlenir. Bir elin orta ve yüzük parmağı bu noktaya yerleştirilir; göğüs kemiği 4 cm aşağı inecek şekilde 30 göğüs basısı uygulanır, hız dakikada 100. Bebeğe 30 basıdan sonra iki solunum yaptırılır. İlk yardımcı yalnızsa 5 tur sonra 112'yi kendisi arar."
+    },
+    {
+      "clip_id": "BAYILMA_SOK_01",
+      "title": "Bayılma ve şok: sırt üstü yatır, ayakları 30 cm kaldır",
+      "tags": [
+        "bayılma",
+        "şok",
+        "baygınlık",
+        "fenalaştı",
+        "tansiyon düştü",
+        "ayakları kaldır"
+      ],
+      "keywords": [
+        "bayildi",
+        "bayilma",
+        "bayiliyor",
+        "bayginlik",
+        "fenalasti",
+        "tansiyonu dustu",
+        "gozleri karardi",
+        "soka girdi",
+        "sokta"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=n3uM-u5i_U8",
+      "video_id": "n3uM-u5i_U8",
+      "channel": "Türk Kızılay",
+      "start_s": 2,
+      "end_s": 18,
+      "transcript": "Hasta/yaralı sırt üstü yatırılarak ayakları 30 cm kaldırılır. Solunum yolu açıklığı sağlanır, solunumu kontrol edilir. Etraftaki meraklılar uzaklaştırılır."
+    },
+    {
+      "clip_id": "KOMA_POZISYONU_01",
+      "title": "Bilinç kapalı ama nefes alıyor: koma (derlenme) pozisyonu",
+      "tags": [
+        "koma pozisyonu",
+        "derlenme pozisyonu",
+        "yan yatırma",
+        "bilinç kapalı",
+        "nefes alıyor"
+      ],
+      "keywords": [
+        "koma pozisyonu",
+        "derlenme",
+        "yan yatir",
+        "yarı yuzustu",
+        "yari yuzustu",
+        "nefes aliyor ama",
+        "bilinci kapali ama nefes"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=2QPwZb6FMfM",
+      "video_id": "2QPwZb6FMfM",
+      "channel": "Türk Kızılay",
+      "start_s": 2,
+      "end_s": 26,
+      "transcript": "Komaya giren bir yaralı görüldüğünde bilinci kontrol edilir. Sıkan giysiler gevşetilir, ağız içinde yabancı cisim olup olmadığı kontrol edilir; solunum ve nabız kontrol edilir. Kişinin bilinci kapalı, solunumu varsa koma pozisyonu verilir ve 112 aranır."
+    },
+    {
+      "clip_id": "HAVALE_NOBET_01",
+      "title": "Havale / nöbet geçiren kişi: bağlama, ağzına bir şey koyma",
+      "tags": [
+        "havale",
+        "nöbet",
+        "sara",
+        "epilepsi",
+        "kasılma",
+        "titreme",
+        "ateşli havale"
+      ],
+      "keywords": [
+        "havale",
+        "sara",
+        "epilepsi",
+        "kasiliyor",
+        "kasilma",
+        "kopuk",
+        "titriyor ve",
+        "nobet gecir",
+        "nobet geciri",
+        "nobete gir",
+        "nobeti var",
+        "nobeti bas",
+        "nobet basl"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=2QPwZb6FMfM",
+      "video_id": "2QPwZb6FMfM",
+      "channel": "Türk Kızılay",
+      "start_s": 22,
+      "end_s": 45,
+      "transcript": "Ateş nedeniyle oluşan havale durumunda kişinin krizi güvenli şekilde geçirmesi sağlanır. Olay yeri hasta için güvenli hale getirilir, meraklılar uzaklaştırılır. Kişinin kolları, bacakları bağlanmaya çalışılmaz; ağzına herhangi bir yabancı madde konulmaz. 112 aranır."
+    },
+    {
+      "clip_id": "SEKER_DUSMESI_01",
+      "title": "Şekeri düşen kişi: bilinci yerindeyse şekerli içecek",
+      "tags": [
+        "şeker düştü",
+        "hipoglisemi",
+        "diyabet",
+        "şeker hastası",
+        "titreme",
+        "terleme"
+      ],
+      "keywords": [
+        "sekeri dustu",
+        "seker dusmesi",
+        "sekerim dustu",
+        "hipoglisemi",
+        "diyabet",
+        "seker hastasi",
+        "insulin"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=2QPwZb6FMfM",
+      "video_id": "2QPwZb6FMfM",
+      "channel": "Türk Kızılay",
+      "start_s": 43,
+      "end_s": 68,
+      "transcript": "Şekeri düşerse hastanın yaşamsal bulguları değerlendirilir. Kişinin bilinci yerinde ve kusmuyorsa ağızdan şeker veya şekerli içecekler verilir. Belirtiler 15–20 dakika içinde geçmezse sağlık kuruluşuna gitmesi sağlanır. Bilinci kapalı ve solunumu varsa koma pozisyonu verilerek 112 aranır."
+    },
+    {
+      "clip_id": "BURUN_KANAMASI_01",
+      "title": "Burun kanaması: başı öne eğ, burun kanatlarını 5 dk sık",
+      "tags": [
+        "burun kanaması",
+        "burnu kanıyor",
+        "burun"
+      ],
+      "keywords": [
+        "burun kan",
+        "burnu kan",
+        "burnum kan",
+        "burnundan kan",
+        "burnumdan kan",
+        "burnum",
+        "burnu",
+        "burun"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=6MY-SjjnJRc",
+      "video_id": "6MY-SjjnJRc",
+      "channel": "Türk Kızılay",
+      "start_s": 2,
+      "end_s": 19,
+      "transcript": "Hasta/yaralı sakinleştirilir, endişeleri giderilir. Oturtulur, başı hafifçe öne eğilir. Burun kanatları 5 dakika süreyle sıkılır. Uzman bir doktora gitmesi sağlanır."
+    },
+    {
+      "clip_id": "KULAK_KANAMASI_01",
+      "title": "Kulak kanaması: kulağı tıkamadan temiz bezle kapat",
+      "tags": [
+        "kulak kanaması",
+        "kulağından kan geliyor",
+        "kulak"
+      ],
+      "keywords": [
+        "kulak kan",
+        "kulagi kan",
+        "kulagim kan",
+        "kulagindan kan",
+        "kulagimdan kan",
+        "kulagim",
+        "kulagi",
+        "kulak"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=r06vGfLm3cU",
+      "video_id": "r06vGfLm3cU",
+      "channel": "Türk Kızılay",
+      "start_s": 3,
+      "end_s": 29,
+      "transcript": "Hasta/yaralı sakinleştirilir. Kanama hafifse kulak temiz bir bezle temizlenir; kanama ciddiyse kulağı tıkamadan temiz bir bezle kapatılır. Bilinci yerindeyse hareket ettirmeden sırt üstü yatırılır; bilinçsizse kanayan kulak üzerine yan yatırılır."
+    },
+    {
+      "clip_id": "DIS_KANAMA_01",
+      "title": "Dış kanama: temiz bezle doğrudan ve güçlü baskı",
+      "tags": [
+        "kanama",
+        "kesik",
+        "yara",
+        "kan duramıyor",
+        "bıçak kesti",
+        "dış kanama"
+      ],
+      "keywords": [
+        "kaniyor",
+        "kanama",
+        "kan durmuyor",
+        "kesildi",
+        "kestim",
+        "bicak",
+        "derin kesik",
+        "yarasi kaniyor",
+        "kan fiskiriyor"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=gPi5v0BEAF0",
+      "video_id": "gPi5v0BEAF0",
+      "channel": "Türk Kızılay",
+      "start_s": 0,
+      "end_s": 30,
+      "transcript": "Bir dış kanamada ilk adım kanamayı durdurmaktır. Yaraya temiz bir bezle doğrudan ve güçlü baskı uygulanır. Kişi sakin tutulur ve hemen 112 aranır. Dış kanamalarda doğru ilk yardım kan kaybını azaltır, hayati tehlikeyi önler."
+    },
+    {
+      "clip_id": "UZUV_KOPMASI_01",
+      "title": "Uzuv kopması: kopan parçayı torba + buzlu suda taşı",
+      "tags": [
+        "parmak koptu",
+        "uzuv kopması",
+        "kopan parça",
+        "ampütasyon"
+      ],
+      "keywords": [
+        "koptu",
+        "kopan parca",
+        "kopmus",
+        "uzuv",
+        "parmagi koptu",
+        "parmagim koptu"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=yO5atoCYN70",
+      "video_id": "yO5atoCYN70",
+      "channel": "Türk Kızılay",
+      "start_s": 2,
+      "end_s": 40,
+      "transcript": "Kopan parça temiz, su geçirmez, ağzı kapanabilen bir plastik torbaya yerleştirilir. Bu torba, bir ölçek suya iki ölçek buz konulmuş ikinci bir torbaya ya da kovaya konulur. Torba hasta/yaralı ile aynı araca konulur, üzerine adı soyadı yazılır ve en geç 6 saat içinde sağlık kuruluşuna sevk edilir."
+    },
+    {
+      "clip_id": "YANIK_01",
+      "title": "Yanık: 20 dakika soğuk su, diş macunu/yoğurt sürme",
+      "tags": [
+        "yanık",
+        "haşlanma",
+        "kaynar su",
+        "elimi yaktım",
+        "ocak",
+        "su toplaması"
+      ],
+      "keywords": [
+        "yanik",
+        "yandi",
+        "yaktim",
+        "hasland",
+        "kaynar su",
+        "sicak su dok",
+        "ocakta",
+        "kabarcik",
+        "su topladi"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=4XFrthUufb0",
+      "video_id": "4XFrthUufb0",
+      "channel": "Türk Kızılay",
+      "start_s": 0,
+      "end_s": 33,
+      "transcript": "Mutfakta bir anlık dalgınlık ve kaynar suyun teması. Önce yanan bölgedeki tüm takılar çıkarılır. Yanan bölge 20 dakika soğuk suyun altında tutulur. Bölgeye diş macunu ve yoğurt gibi maddeler sürülmez. Oluşan kabarcıklar patlatılmaz."
+    },
+    {
+      "clip_id": "KIRIK_ON_KOL_01",
+      "title": "Ön kol kırığı: atel ve kol askısı",
+      "tags": [
+        "kol kırığı",
+        "ön kol",
+        "bilek kırığı",
+        "kolu kırıldı",
+        "atel",
+        "kol askısı"
+      ],
+      "keywords": [
+        "kolu kiril",
+        "kolum kiril",
+        "kol kirigi",
+        "on kol",
+        "bilegi kiril",
+        "atel"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=gC-eJFrbH_E",
+      "video_id": "gC-eJFrbH_E",
+      "channel": "Türk Kızılay",
+      "start_s": 0,
+      "end_s": 15,
+      "transcript": "Sabitleme malzemeleri yerleştirilir. Ön kolu içine alacak şekilde atel yerleştirilerek kol askıya alınır ve vücuda sabitlenir."
+    },
+    {
+      "clip_id": "KIRIK_UYLUK_01",
+      "title": "Uyluk (bacak) kemiği kırığı: koltuk altından bileğe atel",
+      "tags": [
+        "bacak kırığı",
+        "uyluk",
+        "femur",
+        "bacağı kırıldı",
+        "atel"
+      ],
+      "keywords": [
+        "bacagi kiril",
+        "bacagim kiril",
+        "bacak kirigi",
+        "uyluk",
+        "femur"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=ebenn7Z6nxs",
+      "video_id": "ebenn7Z6nxs",
+      "channel": "Türk Kızılay",
+      "start_s": 0,
+      "end_s": 18,
+      "transcript": "Sabitleme malzemeleri yerleştirilir. Kırık olan tarafa koltuk altından ayak bileğine kadar atel yerleştirilir ve sabitleme malzemeleri ile tespit tamamlanır."
+    },
+    {
+      "clip_id": "KIRIK_AYAK_BILEGI_01",
+      "title": "Ayak bileği kırığı: rulo malzemeyle sabitleme",
+      "tags": [
+        "ayak bileği",
+        "bilek burkuldu",
+        "ayak bileği kırığı",
+        "ayağını incitti"
+      ],
+      "keywords": [
+        "ayak bilegi",
+        "ayagim burkul",
+        "ayagi burkul",
+        "bilegim burkul",
+        "ayagini burktu",
+        "burkuldu",
+        "burkulma"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=GE6TgT14MW0",
+      "video_id": "GE6TgT14MW0",
+      "channel": "Türk Kızılay",
+      "start_s": 0,
+      "end_s": 13,
+      "transcript": "Sabitleme malzemesi rulo yapılarak ayak bileğinin altına yerleştirilir, ayak sabitlenir."
+    },
+    {
+      "clip_id": "YILAN_AKREP_01",
+      "title": "Akrep / yılan sokması: hareket ettirme, soğuk uygula",
+      "tags": [
+        "yılan",
+        "akrep",
+        "sokma",
+        "ısırma",
+        "zehirli hayvan"
+      ],
+      "keywords": [
+        "yilan",
+        "akrep",
+        "engerek"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=qCg8nJUCnUA",
+      "video_id": "qCg8nJUCnUA",
+      "channel": "Türk Kızılay",
+      "start_s": 4,
+      "end_s": 26,
+      "transcript": "Akrep ya da yılan sokmasında kişi sakinleştirilip dinlenmesi sağlanır. Sokmanın olduğu bölge hareket ettirilmez, yara su ile yıkanır ve soğuk uygulama yapılır. Yaraya yakın bölgede baskı yapabilecek yüzük, bilezik gibi eşyalar çıkarılır. Yaraya dokunulmaz."
+    },
+    {
+      "clip_id": "ZEHIRLENME_YUTMA_01",
+      "title": "Sindirim yoluyla zehirlenme: kusturma, 112'yi ara",
+      "tags": [
+        "zehirlenme",
+        "çamaşır suyu içti",
+        "deterjan",
+        "ilaç içti",
+        "kimyasal yuttu"
+      ],
+      "keywords": [
+        "zehirlen",
+        "camasir suyu",
+        "deterjan",
+        "ilac icti",
+        "ilaclari icti",
+        "kimyasal",
+        "yuttu",
+        "kusturmali"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=qCg8nJUCnUA",
+      "video_id": "qCg8nJUCnUA",
+      "channel": "Türk Kızılay",
+      "start_s": 24,
+      "end_s": 52,
+      "transcript": "Sindirim yolu zehirlenmelerinde hastanın bilinç ve yaşam durumu kontrol edilir. Zehirli madde ağızla temas etmişse su ile çalkalanır, ele temas etmişse sabunlu su ile yıkanır. Özellikle yakıcı madde alındığında kişi asla kusturulmaz. Bilinç kaybı varsa koma pozisyonu verilir ve derhal 112 aranır."
+    },
+    {
+      "clip_id": "SUDA_BOGULMA_01",
+      "title": "Suda boğulma: bilinç ve solunuma göre derlenme ya da TYD",
+      "tags": [
+        "suda boğulma",
+        "denizde boğulma",
+        "havuz",
+        "sudan çıkarıldı"
+      ],
+      "keywords": [
+        "suda bogul",
+        "denizde bogul",
+        "havuzda bogul",
+        "sudan cikar",
+        "denize",
+        "havuza dustu",
+        "su yuttu"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=fLv8D6NH1oU",
+      "video_id": "fLv8D6NH1oU",
+      "channel": "Türk Kızılay",
+      "start_s": 4,
+      "end_s": 32,
+      "transcript": "Sudan çıkarılan hareketsiz bir bedende önce bilinç ve solunum değerlendirilir. Bilinç kapalı, solunum varsa kişi derlenme pozisyonuna getirilir, üzeri örtülür ve gözlemlenir. Bilinç kapalı, solunum yoksa sırt üstü yatırılır, 112 aranır ve temel yaşam desteğine başlanır."
+    },
+    {
+      "clip_id": "ARI_SOKMASI_01",
+      "title": "Arı sokması: iğneyi çıkar, soğuk uygula; ağızdan sokmada buz",
+      "tags": [
+        "arı sokması",
+        "arı soktu",
+        "böcek sokması",
+        "alerji",
+        "şişlik"
+      ],
+      "keywords": [
+        "ari sok",
+        "ari soktu",
+        "arı",
+        "bocek sok",
+        "esek arisi",
+        "igne kaldi"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=hbALE9Cx6jc",
+      "video_id": "hbALE9Cx6jc",
+      "channel": "Türk Kızılay",
+      "start_s": 40,
+      "end_s": 64,
+      "transcript": "Arı sokması durumunda yaralı bölge yıkanır. Derinin üzerinden görülüyorsa arının iğnesi çıkarılır, soğuk uygulama yapılır. Ağızdan sokmuşsa ve solunumu zorlaştırıyorsa kişinin buz emmesi sağlanır. Boğaz içi sokmalarında ve alerji durumunda 112 aranır."
+    },
+    {
+      "clip_id": "DONMA_01",
+      "title": "Donma: karla ovma, alkol verme; ılık içecek ve kuru giysi",
+      "tags": [
+        "donma",
+        "soğuk",
+        "hipotermi",
+        "donmuş parmak",
+        "üşüme"
+      ],
+      "keywords": [
+        "donma",
+        "donmus",
+        "hipotermi",
+        "soguktan",
+        "titriyor soguk",
+        "karla ov",
+        "dondurucu"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=B8HzOvlyqDQ",
+      "video_id": "B8HzOvlyqDQ",
+      "channel": "Türk Kızılay Akademi",
+      "start_s": 2,
+      "end_s": 42,
+      "transcript": "Birinci ve ikinci derece donmada en çok yapılan yanlış kişiyi karla ovmak ve alkol içirmektir. Bilinci açıksa ılık-sıcak içecekler (bitki çayı, çorba) içirilir. Islak kıyafetler ılık ortamda kurularıyla değiştirilir; ısınma ateş başında değil bandaj ve üst üste kıyafetlerle sağlanır. Üçüncü derece donmada 112'ye haber verilir."
+    },
+    {
+      "clip_id": "GOGUS_AGRISI_01",
+      "title": "Göğüs ağrısı (kalp krizi şüphesi): dinlendir, oturt, 112",
+      "tags": [
+        "göğüs ağrısı",
+        "kalp krizi",
+        "sol kol ağrısı",
+        "göğsü sıkışıyor"
+      ],
+      "keywords": [
+        "gogus agrisi",
+        "gogsum agri",
+        "gogsu agri",
+        "kalp krizi",
+        "gogsum sikis",
+        "gogsu sikis",
+        "sol kolum"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=UvXhagk0laE",
+      "video_id": "UvXhagk0laE",
+      "channel": "Türk Kızılay",
+      "start_s": 60,
+      "end_s": 93,
+      "transcript": "Göğüs ağrısı yaşayan birinde yaşamsal bulgular kontrol edilir, hemen dinlenmeye alınır ve sakinleştirilir. Bilinci açık ve solunumu varsa ayakları uzatılarak oturtulur. Kullandığı ilaçlar varsa almasına yardım edilir. Yardım istenerek sağlık kuruluşuna gitmesi sağlanır, yol boyunca yaşam bulguları izlenir."
+    },
+    {
+      "clip_id": "ELEKTRIK_CARPMASI_01",
+      "title": "Elektrik çarpması: önce akımı kes, dokunma, 112",
+      "tags": [
+        "elektrik çarpması",
+        "akım",
+        "prize",
+        "elektrik"
+      ],
+      "keywords": [
+        "elektrik",
+        "akim",
+        "priz",
+        "kablo",
+        "cereyan",
+        "carpildi"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=daz8KouSw-s",
+      "video_id": "daz8KouSw-s",
+      "channel": "Sağlık",
+      "start_s": 4,
+      "end_s": 58,
+      "transcript": "Elektrik çarpmasında önce sakin olunur; hemen koşup dokunulmaz, yoksa kendimiz de çarpılabiliriz. Akım kesilir. Elektrik vücuda girdiği ve çıktığı bölgelerde hasar verir ve kalbi etkileyebilir. Kişi elektrikten uzaklaştırıldıktan sonra kımıldatmadan olduğu yerde yatırılır ve 112 aranır."
+    },
+    {
+      "clip_id": "GOZ_YABANCI_CISIM_01",
+      "title": "Göze toz/kirpik kaçması: nemli bezle al, ovma",
+      "tags": [
+        "göze toz kaçtı",
+        "kirpik",
+        "göz",
+        "gözüme bir şey kaçtı"
+      ],
+      "keywords": [
+        "gozume",
+        "gozune",
+        "goze",
+        "kirpik",
+        "toz kacti",
+        "gozum"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=tTvRsDrkgKw",
+      "video_id": "tTvRsDrkgKw",
+      "channel": "Sağlık",
+      "start_s": 4,
+      "end_s": 50,
+      "transcript": "Göze toz, kirpik gibi şeyler kaçarsa temiz, nemli bir bez bulunur. Göz ışığa çevrilir, alt göz kapağı indirilir ve bezle alınmaya çalışılır; olmazsa üst kapak kaldırılır. Yine çıkmazsa kırpıştırarak gözyaşıyla çıkması sağlanır. Gözü ovmasına izin verilmez; çıkmıyorsa iki göz kapatılıp hastaneye gidilir."
+    },
+    {
+      "clip_id": "GOZE_CISIM_BATMASI_01",
+      "title": "Göze metal/cisim batması: çıkarma, iki gözü birden kapat",
+      "tags": [
+        "göze cisim battı",
+        "göze metal kaçtı",
+        "göz yaralanması",
+        "kıymık"
+      ],
+      "keywords": [
+        "gozune batti",
+        "gozume batti",
+        "metal",
+        "kiymik",
+        "gozune saplandi",
+        "gozune cam",
+        "saplandi",
+        "batti"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=tTvRsDrkgKw",
+      "video_id": "tTvRsDrkgKw",
+      "channel": "Sağlık",
+      "start_s": 50,
+      "end_s": 90,
+      "transcript": "Göze metal bir cisim batmışsa cisim asla yerinden çıkarılmaya çalışılmaz. Sağlam göz hareket ettikçe yaralı göz de hareket edeceği için her iki göz birden kapatılır ve göz uzmanı olan bir hastaneye götürülür. İki göz kapandığında cismin hareket ederek zarar vermesi önlenir."
+    },
+    {
+      "clip_id": "SICAK_CARPMASI_01",
+      "title": "Sıcak çarpması: serin ortama al, giysileri çıkar, soğut",
+      "tags": [
+        "sıcak çarpması",
+        "güneş çarpması",
+        "ateş",
+        "sıcaktan bayıldı",
+        "yaz"
+      ],
+      "keywords": [
+        "sicak carp",
+        "gunes carp",
+        "sicaktan",
+        "gunesten",
+        "sicak bitkinligi"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=B-SMUY-gTno",
+      "video_id": "B-SMUY-gTno",
+      "channel": "T.C. Çalışma ve Sosyal Güvenlik Bakanlığı",
+      "start_s": 126,
+      "end_s": 170,
+      "transcript": "Mümkünse çevreden yardım istenir. Kişi sıcak ortamdan uzaklaştırılır; gölgeye, serin ya da klimalı bir ortama alınır ve üzerindeki giysiler mümkün olduğunca çıkarılır. Bilinç kaybı yoksa sürekli soğuk uygulama yapılır, ıslak havlu ya da beze sarılarak vücut soğutulur. Koltuk altı sıcaklığı 37,5 dereceye düşene kadar soğutmaya devam edilir."
+    },
+    {
+      "clip_id": "FALLBACK_112",
+      "title": "Emin değilsen: 112'yi ara, yardım gelene kadar ayrılma",
+      "tags": [
+        "112",
+        "acil",
+        "yardım çağır",
+        "fallback"
+      ],
+      "keywords": [],
+      "source_url": "https://www.youtube.com/watch?v=RyKlYEXgjlI",
+      "video_id": "RyKlYEXgjlI",
+      "channel": "Türk Kızılay",
+      "start_s": 63,
+      "end_s": 78,
+      "transcript": "İlk yardımdan sonra en yakın telefondan 112'yi arayın ve yardım gelene kadar olay yerinden ayrılmayın."
+    }
+  ]
+}
