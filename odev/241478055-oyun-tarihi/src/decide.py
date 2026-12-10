@@ -24,6 +24,8 @@ def _answer(clip_id, confidence, reason, layer, t0, tokens_in=0, tokens_out=0):
 
 def decide(query, llm=None):
     t0 = time.perf_counter()
+    if not (query or "").strip():
+        return _answer(FALLBACK, 1.0, "Aşama 1: boş girdi", "fallback", t0)
     out = llm(query, 2.5) if llm else {}
     clip_id = out.get("clip_id")
     if clip_id not in CLIPS:
