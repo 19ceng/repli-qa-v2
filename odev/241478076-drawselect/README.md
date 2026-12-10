@@ -8,6 +8,10 @@
 ## 1. Proje Tanımı
 **DrawSelect**, karakalem ve dijital çizim teknikleri (ışık-gölge, perspektif, jest ve figür, anatomi/portre, çizgi ağırlığı ve tarama, kompozisyon) hakkında sorulan doğal dil sorularını analiz ederek `catalog.json` içinde yer alan YouTube eğitim videolarının ilgili **10–60 saniyelik** zaman aralığını seçen hafif bir karar yönlendiricisidir.
 
+- **Canlı Uygulama (Vercel):** https://repli-qa-neon.vercel.app/
+- **Demo Videosu (66.9 sn, H.264 MP4):** https://github.com/Zeki-wq/repli-qa/blob/odev9/241478076-drawselect/odev/241478076-drawselect/demo/drawselect-demo.mp4 (yerel: [demo/drawselect-demo.mp4](demo/drawselect-demo.mp4))
+- **Pull Request:** https://github.com/19ceng/repli-qa-v2/pull/28
+
 ## 2. Yaklaşım: Decision, not Generate
 DrawSelect'in temel ilkesi **"Decision, not Generate"** yaklaşımıdır:
 - Kullanıcı soru sorduğunda **yeni video, ses, avatar veya serbest metinli eğitim cevabı üretilmez**.
