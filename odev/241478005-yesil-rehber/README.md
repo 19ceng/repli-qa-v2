@@ -2,6 +2,8 @@
 
 YZM301 Ödev 9 için Türkçe bitki bakımı video rehberi. [Karar sözleşmesi](SPEC.md) ve [video kataloğu](catalog.json) hazır klip seçiminin sınırlarını tanımlar.
 
+**Decision, not Generate.** İstek geldiğinde uygulama izinli katalogdan bir video bölümü seçer. Metin, video, ses veya avatar üretmez. Canlı uygulama [yesil-rehber.vercel.app](https://yesil-rehber.vercel.app/) adresinde, çalışma [Draft PR #39](https://github.com/19ceng/repli-qa-v2/pull/39) üzerinde.
+
 ## Yerelde çalıştır
 
 Node.js 24 ile depo kökünden çalıştır.
@@ -39,20 +41,33 @@ Uygulama [localhost:3000](http://127.0.0.1:3000/) adresinde açılır. Gemini ku
 | Boş girişte Gemini çağrısını atlama | `bf0bb8b` | `0dad325` |
 | Oynatıcıda yalnızca katalog medyası | `776ec2b` | `ed3574d` |
 
-Refactor `5f99416` commit’inde. Kırmızı test commit’i ile her commit öncesinde yeşil regresyon beklentisi birbiriyle çelişiyor. Bu üç committe ilgili yeni test çalıştırılıp başarısızlığı gözlemlendi. Diğer aşama commitlerinden önce regresyon paketi başarılı çalıştırıldı.
+Refactor `5f99416` commit’inde. Kırmızı test commit’i ile her commit öncesinde yeşil regresyon beklentisi birbiriyle çelişiyor. Üç çift izole arşivlerde yeniden çalıştırıldı. Kırmızılar birer beklenen hatayla `1`, yeşiller sırasıyla 1/1, 2/2 ve 3/3 geçerek `0` döndürdü. Diğer aşama commitlerinden önce regresyon paketi başarılı çalıştırıldı.
 
-Gemini Flash çağrısı yalnızca `/api/decision` sunucu fonksiyonunda yapılır. Varsayılan model `gemini-3.6-flash`. Model, `GEMINI_MODEL` ile değiştirilebilir. Seçim katalog kimliği ve güven puanıyla sınırlıdır. Gerekçe sabit sözlükten gelir. Sunucu kullanım logunda yalnızca model ve token sayaçları yer alır.
+Ön katman boş, uzun, saldırı veya belirgin alan dışı girdileri ele alır ve güçlü bir eşleşmede doğrudan seçer. Belirsiz soruda `/api/decision` sunucu fonksiyonu Gemini’ye yalnızca soru ile aday kimliği, başlığı ve etiketlerini gönderir. Varsayılan model `gemini-3.5-flash-lite`. Sunucu kabul edilen kimliği ve güven skorunu denetler. İki saniyelik zaman aşımı, yetersiz güven, sağlayıcı hatası veya geçersiz karar hazır fallback klibini seçtirir. Gerekçe sabit sözlükten gelir. Kullanım logunda model ve token sayaçları yer alır.
+
+## Ölçümler
+
+Proje klasöründe `npm test`, `python validate_catalog.py` ve `npm run build` çevrimdışı regresyon, katalog ve yapı kontrollerini çalıştırır. `npm run eval` kayıtlı Gemini anahtarıyla aynı 25 soruyu A ve B için ölçer ve [eval_report.md](eval_report.md) dosyasını yazar. Altın set `ec6be5a` commit’inde gerçek değerlendirmeden önce sabitlendi. Regresyonda 13/13 test geçti.
+
+Hocanın `--dir` denetimini Git’ten alınan temiz bir kopyada çalıştır. Çalışma dizininde yerel `.env` varsa bu mod, Git tarafından yok sayılan dosyayı da tarar. `--base v2/main --head HEAD` modu PR’ın gönderilen dosyalarını denetler.
+
+İkinci gerçek koşuda A %84 ve 1 ms p95, B %88 ve 2008 ms p95 aldı. B’nin geçersiz kimlik oranı %0, saldırı fallback sonucu 4/4. Model eğrelti klibiyle bir ek doğru seçim yaptı. Altı sağlayıcı çağrısının beşinde sayaç alınamadı. Ortalama standart maliyetin ölçülebilen alt sınırı sorgu başına $0.00001571. Maliyet eşiği tüm çağrılar için doğrulanamadı. İlk koşuda her iki yönlendirici %84 aldı.
 
 ## Vercel
 
-1. Vercel’de GitHub reposunu içe aktar. Root Directory olarak `odev/241478005-yesil-rehber`, yayımlanacak dal olarak `odev9/241478005-yesil-rehber` seç.
-2. Proje ayarlarında sunucu ortam değişkeni `GEMINI_API_KEY` ekle ve deploy et.
-3. Paylaşılacak URL’yi oturum açılmamış bir pencerede aç. Örnek sorularla anahtar kelime yolunu, “Bitkim için hangi klip uygun?” sorusuyla Gemini yolunu, klip aralıklarını ve fonksiyon logundaki `gemini_usage` sayaçlarını kontrol et.
+Vercel proje kökü `odev/241478005-yesil-rehber`, yayın dalı `odev9/241478005-yesil-rehber`. `GEMINI_API_KEY` yalnızca Production ortamında hassas sunucu değişkeni olarak tutulur.
 
-Bu oturumda Vercel CLI oturumu açık değildi ve Gemini anahtarı bulunmadı. Canlı yayın ve gerçek sağlayıcı ölçümü doğrulanmadı.
+Canlı adres oturumsuz Chrome’da 390 ve 1366 px genişliklerde açıldı. Bekleme animasyonu, kaynak bağlantısı, karar katmanı, gecikme, saldırı fallback’i ve Frenk soğanı klibinin 38–71 sn sınırı doğrulandı. Canlı Gemini, eğrelti sorusuna 835 ms’de katalog klibi seçti.
+
+## Demo ve teslim
+
+- [Canlı Vercel uygulaması](https://yesil-rehber.vercel.app/)
+- [GitHub Draft PR #39](https://github.com/19ceng/repli-qa-v2/pull/39)
+- Demo video bağlantısı · Yükleme bekliyor. [78 saniyelik çekim planı, başlık ve açıklama](DEMO.md).
 
 ## AI Ajan Beyanı
 
-- OpenAI Codex, karar sözleşmesi, katalog, Node.js karar motoru, testler ve arayüz için kullanıldı.
-- Kaynak taramasında web araması, dökümlerde Whisper, medya kontrolünde FFmpeg, FFprobe ve başsız Chrome kullanıldı. Yaprak görseli ImageGen ile hazırlandı.
-- Öğrencinin bizzat yakalayıp düzelttiği bir ajan hatası henüz kayda geçmedi.
+- OpenAI Codex üç aşamada SPEC, katalog, Node.js yönlendiricisi, arayüz, regresyon, gerçek eval ve dağıtım için kullanıldı. Görsel ImageGen ile, medya doğrulaması FFmpeg ve Chrome ile yapıldı.
+- İlk `git fetch v2` denemesinde izin sorunu vardı. Öğrenci daha sonra izin verdi ve Codex fetch, dal ve PR işlemlerini tamamladı.
+- Codex’in ilk kataloğundaki GardenSMART bölümleri oynatılabildi ancak gömme izni doğrulanamadı. Öğrenci ikinci aşamada bu sorunun giderilmesini istedi. Codex bu kayıtları aktif katalogdan çıkarıp açık lisanslı Commons bölümleriyle değiştirdi.
+- Öğrenci Gemini anahtarını yerel dosyaya ekledi, Vercel’de oturum açtı ve GitHub deposuna erişim verdi. Test komutlarını, ölçümleri ve dağıtım doğrulamasını Codex yürüttü.
