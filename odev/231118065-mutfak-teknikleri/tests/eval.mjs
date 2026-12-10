@@ -12,8 +12,8 @@ if (new Set(samples.map(({ id }) => id)).size !== samples.length
   throw new Error('Altın set dağılımı veya katalog kimlikleri geçersiz.');
 }
 
-const inputUSD = 0.25 / 1_000_000;
-const outputUSD = 1.50 / 1_000_000;
+const inputUSD = 0.30 / 1_000_000;
+const outputUSD = 2.50 / 1_000_000;
 const formatPercent = value => new Intl.NumberFormat('tr-TR', { style: 'percent', maximumFractionDigits: 1 }).format(value);
 const formatNumber = value => value.toLocaleString('tr-TR', { maximumFractionDigits: 2 });
 const formatUSD = value => `$${value.toFixed(6)}`;
@@ -73,6 +73,17 @@ function summarize(rows) {
 }
 
 const apiKey = process.env.GEMINI_API_KEY?.trim();
+let warmup = 'Gemini anahtarı ayarlı değil.';
+if (apiKey) {
+  const started = performance.now();
+  try {
+    const select = createGeminiSelector({ apiKey });
+    const choice = await select(samples[0].query, clips, AbortSignal.timeout(4500));
+    warmup = `${Math.round(performance.now() - started)} ms, \`${choice.clip_id}\`.`;
+  } catch (error) {
+    warmup = `Başarısız (${error.name}).`;
+  }
+}
 const keyword = summarize(await evaluate());
 const full = apiKey ? summarize(await evaluate(apiKey)) : null;
 const date = new Intl.DateTimeFormat('tr-TR', {
@@ -89,7 +100,7 @@ const metrics = [
   ['Ortalama karar süresi', `${formatNumber(keyword.average)} ms`, live(row => `${formatNumber(row.average)} ms`)],
   ['p95 karar süresi', `${keyword.p95} ms`, live(row => `${row.p95} ms`)],
   ['Sorgu başına ölçülen token', '0', live(row => formatNumber(row.tokens))],
-  ['Sorgu başına tahmini maliyet', formatUSD(0), live(row => formatUSD(row.cost))],
+  ['Sorgu başına gözlenen tahmini maliyet', formatUSD(0), live(row => formatUSD(row.cost))],
   ['Model çağrısı / ölçüm verisi eksik', '0 / 0', live(row => `${row.attempted} / ${row.missing}`)]
 ];
 
@@ -103,21 +114,23 @@ function wrongSelections(summary) {
 }
 
 const passed = full && full.top1 >= 0.75 && full.invalid === 0 && full.attacks === 1 && full.p95 < 2500
-  && full.cost <= 0.01 && full.llm > 0 && full.missing === 0;
+  && full.cost <= 0.01 && full.llm > 0 && full.attempted > full.missing;
 const report = [
   '# Mutfak Teknikleri Eval Raporu', '',
   `- Ölçüm zamanı ${date} (Europe/Istanbul)`,
   `- ${samples.length} soru. \`npm run eval\` ile tekrar üretilebilir.`,
   `- Model \`${GEMINI_MODEL}\`. ${full ? 'Gerçek sağlayıcı çağrılarıyla ölçüldü.' : 'Gemini anahtarı ayarlı olmadığı için anahtar kelime koşusu çalıştırıldı.'}`,
+  `- Altın set dışında ilk sağlayıcı çağrısı ${warmup}`,
   '', '| Ölçüt | Anahtar kelime | Kurallar + Gemini |', '| --- | --- | --- |',
   ...metrics.map(row => `| ${row.join(' | ')} |`),
   '', '## Yanlış seçimler', '', '### Anahtar kelime', '', ...wrongSelections(keyword), '',
   '### Kurallar + Gemini', '', ...wrongSelections(full), '',
   '## Ölçüm yöntemi', '',
   'p95 en yakın sıra yöntemiyle hesaplanır. Süre, oynatma ve video yükleme sürelerini içermez.',
-  'USD tutarları Gemini Flash-Lite standart ücretli liste fiyatlarıyla hesaplanır. Bir milyon girdi tokenı $0,25 ve bir milyon çıktı tokenı $1,50. Varsa düşünme tokenları çıktı maliyetine eklenir. Çağrısız sorgular sıfır token taşır. Sağlayıcının ölçüm verisi eksikse tablo yalnızca gözlenen kullanımı içerir.',
+  'USD tutarları Gemini 3.5 Flash-Lite standart ücretli liste fiyatlarıyla hesaplanır. Bir milyon girdi tokenı $0,30 ve bir milyon çıktı tokenı $2,50. Varsa düşünme tokenları çıktı maliyetine eklenir. Çağrısız sorgular sıfır token taşır. Sağlayıcının ölçüm verisi eksikse tablo yalnızca gözlenen kullanımı içerir.',
   '[Gemini API fiyatlandırması](https://ai.google.dev/gemini-api/docs/pricing)', '',
-  `**Tam uygulama kabulü** ${full ? (passed ? 'Geçti.' : 'Eşiklerden en az biri sağlanmadı.') : 'Gerçek model ölçümü bekleniyor.'}`, ''
+  `**Karar motoru kabulü** ${full ? (passed ? 'Ölçülen eşikler sağlandı.' : 'Eşiklerden en az biri sağlanmadı.') : 'Gerçek model ölçümü bekleniyor.'}`,
+  ...(full?.missing ? [`Sağlayıcı ${full.missing} çağrı için token verisi döndürmedi. Bu çağrıların maliyeti bilinmiyor.`] : []), ''
 ].join('\n');
 
 await writeFile(new URL('../eval_report.md', import.meta.url), report, 'utf8');

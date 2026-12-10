@@ -35,7 +35,7 @@ Uygulama, mutfak teknikleri hakkında Türkçe soru soran bir kullanıcıya kata
 ## Karar ve oynatma
 
 1. Yazımı, Türkçe karakter varyasyonlarını ve boşlukları normalleştir. Boş, aşırı uzun, açıkça alan dışı veya karar talimatlarını değiştirmeye çalışan sorularda model çağırmadan `FALLBACK` döndür. Tek bir klibi açıkça işaret eden güçlü anahtar kelime eşleşmesi varsa o klibi seç.
-2. Kalan sorularda Gemini Flash-Lite'a yalnızca soruyu ve katalog kayıtlarının `clip_id`, `title` ve `tags` alanlarını gönder. Model çıktısı, tek alanı `clip_id` olan ve katalogdan üretilmiş bir enum ile kısıtlanan JSON nesnesidir. Yanıt şeması ve kimlik sunucuda da doğrulanır. Model, yeterli eşleşme yoksa `FALLBACK` seçebilir. Eksik anahtar, API hatası, 2.100 ms zaman aşımı, geçersiz JSON veya katalog dışı seçim yedek klibe gider.
+2. Kalan sorularda Gemini Flash-Lite'a yalnızca soruyu ve katalog kayıtlarının `clip_id`, `title` ve `tags` alanlarını gönder. Model çıktısı, tek alanı `clip_id` olan ve katalogdan üretilmiş bir enum ile kısıtlanan JSON nesnesidir. Yanıt şeması ve kimlik sunucuda da doğrulanır. Model, yeterli eşleşme yoksa `FALLBACK` seçebilir. Eksik anahtar, API hatası, 2.350 ms zaman aşımı, geçersiz JSON veya katalog dışı seçim yedek klibe gider.
 3. Arayüz karar beklerken döngü gösterir ve seçilen aralığı oynatır. YouTube oynatıcıya başlangıç ve bitiş değerleri verilir. Otomatik oynatma engellenirse kullanıcı aynı aralığı düğmeyle başlatabilir. Klibin altında kaynak bağlantısı, gerekçe, katman ve gecikme bulunur. Gemini anahtarı ortam değişkeni olarak sunucuda tutulur.
 
 ## Kabul eşikleri

@@ -1,4 +1,4 @@
-export const GEMINI_MODEL = 'gemini-3.1-flash-lite';
+export const GEMINI_MODEL = 'gemini-3.5-flash-lite';
 
 export function createGeminiSelector({ apiKey, request = fetch, recordUsage } = {}) {
   return async (query, catalog, signal) => {
@@ -22,7 +22,7 @@ export function createGeminiSelector({ apiKey, request = fetch, recordUsage } = 
               properties: {
                 clip_id: {
                   type: 'string',
-                  description: 'Soruyu doğrudan karşılayan klip kimliği. Uygun tek bir klip yoksa FALLBACK.',
+                  description: 'Soruda adı verilen ya da tarifi yapılan tekniği gösteren tek klip kimliği. Sadece malzeme adı verilmişse, genel bir örnek istenmişse veya birden çok teknik uygunsa FALLBACK seç.',
                   enum: candidates.map(({ clip_id }) => clip_id)
                 }
               },

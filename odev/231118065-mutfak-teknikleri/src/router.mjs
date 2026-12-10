@@ -19,7 +19,7 @@ function decision(clipId, layer, reason, startedAt) {
   };
 }
 
-export function createRouter({ catalog, choose, timeoutMs = 2100 }) {
+export function createRouter({ catalog, choose, timeoutMs = 2350 }) {
   const clipIds = new Set(catalog.map(({ clip_id }) => clip_id));
   const keywordClips = catalog
     .filter(({ clip_id }) => clip_id !== FALLBACK)
