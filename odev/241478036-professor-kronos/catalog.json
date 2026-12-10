@@ -1,0 +1,398 @@
+[
+  {
+    "clip_id": "UZ01",
+    "source_url": "https://svs.gsfc.nasa.gov/13834/",
+    "media_url": "https://svs.gsfc.nasa.gov/vis/a010000/a013800/a013834/field_guide_Ep1_HQ.webm",
+    "caption_url": "https://svs.gsfc.nasa.gov/vis/a010000/a013800/a013834/field_guide_Ep1_prores.mov.en_US.vtt",
+    "start_s": 25.583,
+    "end_s": 40.583,
+    "title": "Kara deliğin olay ufku",
+    "transcript": "Tek başına bir kara deliğin büyük kütlesi, bir miktar dönüşü ve ışık dahil her şeyin yalnızca içeri düşebildiği bir sınırı vardır. Sınırın ötesini bilmiyoruz. Tek başlarına kara delikleri tespit etmek zordur.",
+    "tags": [
+      "olay ufku",
+      "kara delikten ışık",
+      "ışık kaçabilir mi",
+      "kara delik",
+      "çekim"
+    ],
+    "media_file": "media/odev9/UZ01.mp4"
+  },
+  {
+    "clip_id": "UZ02",
+    "source_url": "https://svs.gsfc.nasa.gov/13834/",
+    "media_url": "https://svs.gsfc.nasa.gov/vis/a010000/a013800/a013834/field_guide_Ep3_LQ.webm",
+    "caption_url": "https://svs.gsfc.nasa.gov/vis/a010000/a013800/a013834/field_guide_Ep3_prores.mov.en_US.vtt",
+    "start_s": 11.333,
+    "end_s": 22.916,
+    "title": "İkili yıldızdan kara deliğe",
+    "transcript": "Kara deliğin ortaya çıkmasından çok önce iki yıldız birbirinin etrafında dolanıyor olabilir. Yıldızlardan biri süpernova olarak patlar ve dans, kara delik olan yeni eşle sürer.",
+    "tags": [
+      "yıldız çökmesi",
+      "ikili yıldız",
+      "süpernova",
+      "kara delik"
+    ],
+    "media_file": "media/odev9/UZ02.mp4"
+  },
+  {
+    "clip_id": "UZ03",
+    "source_url": "https://svs.gsfc.nasa.gov/13322/",
+    "media_url": "https://svs.gsfc.nasa.gov/vis/a010000/a013300/a013322/black_hole_safety_video_final_LQ.webm",
+    "caption_url": "https://svs.gsfc.nasa.gov/vis/a010000/a013300/a013322/black_hole_safety_video_final_LQ.en_US.vtt",
+    "start_s": 52,
+    "end_s": 68,
+    "title": "Kara delik kozmik süpürge mi?",
+    "transcript": "Kara delik, bir delik ya da kozmik elektrikli süpürge değildir. Tek boynuzlularla ve uzay patatesleriyle dolu bir evrene açılan kapı da değildir. Kesinlikle iyi bir tatil yeri değildir.",
+    "tags": [
+      "kara delik emer mi",
+      "kozmik süpürge",
+      "kara delik",
+      "çekim"
+    ],
+    "media_file": "media/odev9/UZ03.mp4"
+  },
+  {
+    "clip_id": "UZ04",
+    "source_url": "https://svs.gsfc.nasa.gov/13834/",
+    "media_url": "https://svs.gsfc.nasa.gov/vis/a010000/a013800/a013834/field_guide_Ep2_HQ.webm",
+    "caption_url": "https://svs.gsfc.nasa.gov/vis/a010000/a013800/a013834/field_guide_Ep2_prores.mov.en_US.vtt",
+    "start_s": 13,
+    "end_s": 33.583,
+    "title": "Kara deliğin birikim diski",
+    "transcript": "Kara deliğe yaklaşan gaz, toz ve hatta yıldızlar bir birikim diski oluşturabilir. Birikim diski, bu malzemenin kara deliğin çevresinde dönmesidir. Madde içeriye doğru spiral çizdikçe çok ısınır ve parlak bir görüntü oluşur.",
+    "tags": [
+      "birikim diski",
+      "akresyon",
+      "parlak disk",
+      "kara delik"
+    ],
+    "media_file": "media/odev9/UZ04.mp4"
+  },
+  {
+    "clip_id": "UZ05",
+    "source_url": "https://svs.gsfc.nasa.gov/13834/",
+    "media_url": "https://svs.gsfc.nasa.gov/vis/a010000/a013800/a013834/field_guide_Ep1_HQ.webm",
+    "caption_url": "https://svs.gsfc.nasa.gov/vis/a010000/a013800/a013834/field_guide_Ep1_prores.mov.en_US.vtt",
+    "start_s": 40.583,
+    "end_s": 54.166,
+    "title": "Kara delik ışığı nasıl büker?",
+    "transcript": "Dikkatli bakarsan kara deliği çevresine bakarak fark edebilirsin. Kara delik yanından geçen ışığı büker. Kenarında gözlenen bu etkiye kütleçekimsel merceklenme denir.",
+    "tags": [
+      "merceklenme",
+      "ışığı büker",
+      "kara delik"
+    ],
+    "media_file": "media/odev9/UZ05.mp4"
+  },
+  {
+    "clip_id": "UZ06",
+    "source_url": "https://svs.gsfc.nasa.gov/13322/",
+    "media_url": "https://svs.gsfc.nasa.gov/vis/a010000/a013300/a013322/black_hole_safety_video_final_LQ.webm",
+    "caption_url": "https://svs.gsfc.nasa.gov/vis/a010000/a013300/a013322/black_hole_safety_video_final_LQ.en_US.vtt",
+    "start_s": 112,
+    "end_s": 132,
+    "title": "Kara delikte spagettileşme",
+    "transcript": "Yaklaştıkça ölümcül radyasyonla karşılaşabilir ve kaçma şansını azaltabilirsin. Çok yaklaşırsan dev bir erişte gibi uzarsın ve zaman tuhaflaşır. Çok iyi radyasyon kalkanların, ışıktan hızlı gemin veya yok edilemez bir bedenin yoksa uzak durmalısın.",
+    "tags": [
+      "spagettileşme",
+      "kara deliğe düşmek",
+      "kara deliğe düşersem",
+      "kara delik"
+    ],
+    "media_file": "media/odev9/UZ06.mp4"
+  },
+  {
+    "clip_id": "UZ07",
+    "source_url": "https://svs.gsfc.nasa.gov/13834/",
+    "media_url": "https://svs.gsfc.nasa.gov/vis/a010000/a013800/a013834/field_guide_Ep3_LQ.webm",
+    "caption_url": "https://svs.gsfc.nasa.gov/vis/a010000/a013800/a013834/field_guide_Ep3_prores.mov.en_US.vtt",
+    "start_s": 75,
+    "end_s": 89.416,
+    "title": "Kara delik birleşmesinden kütleçekim dalgaları",
+    "transcript": "Birleşme yeni ve daha büyük tek bir kara delik oluşturabilir. İki kara delik çarpıştığında uzayzamanda dalgalanmalar halinde çok enerji açığa çıkar. Uygun araçlarla bu dalgalar algılanabilir.",
+    "tags": [
+      "kütleçekim dalgaları",
+      "kütleçekim dalgası",
+      "kara delik birleşmesi",
+      "kara delik"
+    ],
+    "media_file": "media/odev9/UZ07.mp4"
+  },
+  {
+    "clip_id": "UZ08",
+    "source_url": "https://svs.gsfc.nasa.gov/20220/",
+    "media_url": "https://svs.gsfc.nasa.gov/vis/a020000/a020200/a020220/BennuHalfRes83_h264.webm",
+    "caption_url": "https://svs.gsfc.nasa.gov/vis/a020000/a020200/a020220/BennuHalfRes.en_US.vtt",
+    "start_s": 41.08,
+    "end_s": 68.2,
+    "title": "Bennu neden bir zaman kapsülü?",
+    "transcript": "Bennu, Güneş sisteminin, Dünya’nın ve bizim ilk yapı taşlarımızı barındıran kaya ve organik madde yığınıdır. Bu zaman kapsülünün öyküsü dört buçuk milyar yıl geriye gider. Hammaddesi bir yıldız doğumevinden gelir.",
+    "tags": [
+      "zaman kapsülü",
+      "bennu nedir",
+      "bennu neden önemli",
+      "bennu"
+    ],
+    "media_file": "media/odev9/UZ08.mp4"
+  },
+  {
+    "clip_id": "UZ09",
+    "source_url": "https://svs.gsfc.nasa.gov/20220/",
+    "media_url": "https://svs.gsfc.nasa.gov/vis/a020000/a020200/a020220/BennuHalfRes83_h264.webm",
+    "caption_url": "https://svs.gsfc.nasa.gov/vis/a020000/a020200/a020220/BennuHalfRes.en_US.vtt",
+    "start_s": 68.22,
+    "end_s": 115.6,
+    "title": "Güneş öncesi bulut ve önyıldız",
+    "transcript": "Başlangıçta hidrojen, helyum ve toz bulutu vardı, Güneş henüz yoktu. Filmde, yakındaki bir yıldızın süpernovasının bulutu kararsızlaştırıp çökerttiği anlatılıyor. Kütleçekim ve açısal momentum bulutu dönen bir diske dönüştürür. Merkezde sıcaklık ve basınç artar, önyıldız oluşur.",
+    "tags": [
+      "önyıldız",
+      "güneş öncesi bulut",
+      "dönen disk",
+      "güneş sistemi"
+    ],
+    "media_file": "media/odev9/UZ09.mp4"
+  },
+  {
+    "clip_id": "UZ10",
+    "source_url": "https://svs.gsfc.nasa.gov/20220/",
+    "media_url": "https://svs.gsfc.nasa.gov/vis/a020000/a020200/a020220/BennuHalfRes83_h264.webm",
+    "caption_url": "https://svs.gsfc.nasa.gov/vis/a020000/a020200/a020220/BennuHalfRes.en_US.vtt",
+    "start_s": 115.62,
+    "end_s": 155.8,
+    "title": "Tozdan kondrüle ve asteroide",
+    "transcript": "Diskteki toz kümeleri hızla ısınıp kondrül denen erimiş kaya damlacıklarına dönüşür. Isının kaynağı belirsizdir. Kondrüller kütleçekim ve türbülansla kümelenir, asteroitlerin ve gezegenlerin yapı taşlarını oluşturur. Asteroitler kaya, metal, buz ve organik madde içerebilir.",
+    "tags": [
+      "kondrül",
+      "kondrüller",
+      "asteroitler nasıl oluştu",
+      "güneş sistemi"
+    ],
+    "media_file": "media/odev9/UZ10.mp4"
+  },
+  {
+    "clip_id": "UZ11",
+    "source_url": "https://svs.gsfc.nasa.gov/20220/",
+    "media_url": "https://svs.gsfc.nasa.gov/vis/a020000/a020200/a020220/BennuHalfRes83_h264.webm",
+    "caption_url": "https://svs.gsfc.nasa.gov/vis/a020000/a020200/a020220/BennuHalfRes.en_US.vtt",
+    "start_s": 242.62,
+    "end_s": 260.58,
+    "title": "Bennu’nun ana cisminden kopuşu",
+    "transcript": "Bir kurama göre yaklaşık bir milyar yıl önceki çarpışma Bennu’nun öngezegenini parçaladı. Enkazın bir bölümü gevşekçe birleşerek daha küçük bir cisim, Bennu’yu oluşturdu.",
+    "tags": [
+      "bennu oluşumu",
+      "bennu çarpışması",
+      "bennu enkazı",
+      "bennu"
+    ],
+    "media_file": "media/odev9/UZ11.mp4"
+  },
+  {
+    "clip_id": "UZ12",
+    "source_url": "https://svs.gsfc.nasa.gov/20220/",
+    "media_url": "https://svs.gsfc.nasa.gov/vis/a020000/a020200/a020220/BennuHalfRes83_h264.webm",
+    "caption_url": "https://svs.gsfc.nasa.gov/vis/a020000/a020200/a020220/BennuHalfRes.en_US.vtt",
+    "start_s": 260.6,
+    "end_s": 288.7,
+    "title": "Güneş ısısıyla Bennu’nun yörüngesi",
+    "transcript": "Güneş ışığıyla ısınan Bennu’nun sıcak tarafı çok zayıf bir itici gibi davranır. Yörüngesi milyonlarca yıl boyunca değişir. Satürn’ün kütleçekimi yörüngesini değiştirip onu iç Güneş sistemine yollar.",
+    "tags": [
+      "bennu yörüngesi",
+      "yarkovsky",
+      "güneş ısısı",
+      "bennu"
+    ],
+    "media_file": "media/odev9/UZ12.mp4"
+  },
+  {
+    "clip_id": "UZ13",
+    "source_url": "https://svs.gsfc.nasa.gov/14045/",
+    "media_url": "https://svs.gsfc.nasa.gov/vis/a010000/a014000/a014045/14045_ParkerTouchesSun_H264.webm",
+    "caption_url": "https://svs.gsfc.nasa.gov/vis/a010000/a014000/a014045/14045_ParkerTouchesSun.en_US.vtt",
+    "start_s": 42.77,
+    "end_s": 71.05,
+    "title": "Güneş’in yüzeyi, koronası ve rüzgârı",
+    "transcript": "Güneş’in Dünya gibi katı bir yüzeyi yoktur. Kendi kütleçekiminin bir arada tuttuğu sıcak plazmadır. Dışarı akan maddenin bir kısmını çekim ve manyetik alan tutar. Bu madde koronayı oluşturur. Kaçan sıcak madde uzaya Güneş rüzgârı olarak yayılır.",
+    "tags": [
+      "güneş katı mı",
+      "güneşin katı yüzeyi",
+      "güneş plazması",
+      "korona"
+    ],
+    "media_file": "media/odev9/UZ13.mp4"
+  },
+  {
+    "clip_id": "UZ14",
+    "source_url": "https://svs.gsfc.nasa.gov/14045/",
+    "media_url": "https://svs.gsfc.nasa.gov/vis/a010000/a014000/a014045/14045_ParkerTouchesSun_H264.webm",
+    "caption_url": "https://svs.gsfc.nasa.gov/vis/a010000/a014000/a014045/14045_ParkerTouchesSun.en_US.vtt",
+    "start_s": 71.05,
+    "end_s": 96.83,
+    "title": "Parker Güneş’e nasıl dokundu?",
+    "transcript": "Güneş atmosferinin kenarına Alfvén kritik yüzeyi denir. Yeri tam bilinmeyen bu sınırı Parker Solar Probe ilk kez geçti ve Güneş’e bağlı maddenin bulunduğu koronaya girdi. Bu soluk korona genellikle görülemez ama tam Güneş tutulmalarında ortaya çıkar.",
+    "tags": [
+      "alfven",
+      "alfvén sınırı",
+      "parker güneşe dokundu",
+      "parker",
+      "korona"
+    ],
+    "media_file": "media/odev9/UZ14.mp4"
+  },
+  {
+    "clip_id": "UZ15",
+    "source_url": "https://svs.gsfc.nasa.gov/14045/",
+    "media_url": "https://svs.gsfc.nasa.gov/vis/a010000/a014000/a014045/14045_ParkerTouchesSun_H264.webm",
+    "caption_url": "https://svs.gsfc.nasa.gov/vis/a010000/a014000/a014045/14045_ParkerTouchesSun.en_US.vtt",
+    "start_s": 109.77,
+    "end_s": 125.39,
+    "title": "Korona alttaki yüzeyden daha sıcak",
+    "transcript": "Güneş’in koronasındaki sıcaklık, bu bölgenin büyük bilimsel sorularından biri. Korona, hemen altındaki görünür Güneş yüzeyi olan fotosferden yaklaşık üç yüz kat daha sıcak.",
+    "tags": [
+      "korona neden sıcak",
+      "fotosfer",
+      "korona sıcaklığı",
+      "korona"
+    ],
+    "media_file": "media/odev9/UZ15.mp4"
+  },
+  {
+    "clip_id": "UZ16",
+    "source_url": "https://svs.gsfc.nasa.gov/14045/",
+    "media_url": "https://svs.gsfc.nasa.gov/vis/a010000/a014000/a014045/14045_ParkerTouchesSun_H264.webm",
+    "caption_url": "https://svs.gsfc.nasa.gov/vis/a010000/a014000/a014045/14045_ParkerTouchesSun.en_US.vtt",
+    "start_s": 125.39,
+    "end_s": 144.32,
+    "title": "Güneş rüzgârı ve uydular",
+    "transcript": "Güneş’ten sürekli parçacık akışına Güneş rüzgârı denir. Koronadan çıkarken çok yüksek hızlara ulaşır, bu hızlanmanın mekanizması bilinmiyor. Uyduları ve teknolojiyi etkileyebilir. Korunmak için rüzgârın başladığı koronayı incelemek gerekir.",
+    "tags": [
+      "güneş rüzgârı",
+      "güneş rüzgarı",
+      "uydulara etkisi",
+      "korona"
+    ],
+    "media_file": "media/odev9/UZ16.mp4"
+  },
+  {
+    "clip_id": "UZ22",
+    "source_url": "https://svs.gsfc.nasa.gov/10793/",
+    "media_url": "https://svs.gsfc.nasa.gov/vis/a010000/a010700/a010793/G2013-040_OSIRIS-REx_MASTER_ipod_sm.mp4",
+    "caption_url": "https://svs.gsfc.nasa.gov/vis/a010000/a010700/a010793/G2013-040_OSIRIS-REx_MASTER_youtube_hq.en_US.vtt",
+    "start_s": 72.2,
+    "end_s": 89.63,
+    "title": "OSIRIS-REx’in azotla numune toplaması",
+    "transcript": "Görev planında araç TAGSAM düzeneğini açıp örnek noktasına yavaşça yaklaşır. Düzenek yüzeye değdiğinde azot gazı püskürtür ve gevşek kaya ile toprağı toplayıcıya yönlendirir.",
+    "tags": [
+      "tagsam",
+      "azotla numune",
+      "osiris rex numune",
+      "bennu"
+    ],
+    "media_file": "media/odev9/UZ22.mp4"
+  },
+  {
+    "clip_id": "UZ23",
+    "source_url": "https://svs.gsfc.nasa.gov/13834/",
+    "media_url": "https://svs.gsfc.nasa.gov/vis/a010000/a013800/a013834/field_guide_Ep1_HQ.webm",
+    "caption_url": "https://svs.gsfc.nasa.gov/vis/a010000/a013800/a013834/field_guide_Ep1_prores.mov.en_US.vtt",
+    "start_s": 54.166,
+    "end_s": 68.666,
+    "title": "Kara deliği yıldızların yörüngesinden bulmak",
+    "transcript": "Kara delikler çevrelerini etkiler. Bu yüzden görünürde hiçbir şeyin çevresinde dolanan maddeyi izlemek, bir kara deliğin varlığına işaret edebilir. Anlatıcı teleskopla bu ipuçlarına bakmayı öneriyor.",
+    "tags": [
+      "yörüngedeki yıldızlar",
+      "kara delik nasıl bulunur",
+      "dolanan yıldız"
+    ],
+    "media_file": "media/odev9/UZ23.mp4"
+  },
+  {
+    "clip_id": "UZ24",
+    "source_url": "https://svs.gsfc.nasa.gov/13834/",
+    "media_url": "https://svs.gsfc.nasa.gov/vis/a010000/a013800/a013834/field_guide_Ep2_HQ.webm",
+    "caption_url": "https://svs.gsfc.nasa.gov/vis/a010000/a013800/a013834/field_guide_Ep2_prores.mov.en_US.vtt",
+    "start_s": 33.583,
+    "end_s": 49.583,
+    "title": "Kara delikten fışkıran jetler",
+    "transcript": "Kara delik çevresine düşen maddenin bir bölümü neredeyse ışık hızına ulaşır ve güçlü jetler halinde dışarı fırlatılır. Işık ya da yüklü parçacık biçimindeki bir kısmı Dünya gibi gezegenlere kadar varabilir.",
+    "tags": [
+      "kara delik jetleri",
+      "ışık hızında jet",
+      "yüklü parçacıklar"
+    ],
+    "media_file": "media/odev9/UZ24.mp4"
+  },
+  {
+    "clip_id": "UZ25",
+    "source_url": "https://svs.gsfc.nasa.gov/10793/",
+    "media_url": "https://svs.gsfc.nasa.gov/vis/a010000/a010700/a010793/G2013-040_OSIRIS-REx_MASTER_ipod_sm.mp4",
+    "caption_url": "https://svs.gsfc.nasa.gov/vis/a010000/a010700/a010793/G2013-040_OSIRIS-REx_MASTER_youtube_hq.en_US.vtt",
+    "start_s": 43,
+    "end_s": 64.35,
+    "title": "Bennu’yu inceleyen görev aletleri",
+    "transcript": "OSIRIS-REx, yüksek çözünürlüklü kameralar, LIDAR ve X-ışını, görünür ışık ile kızılötesi spektrometreleriyle gözlem yapar. Bennu’nun özelliklerini öğrenmek, Güneş ısıtması ve soğumasıyla değişen yörüngeyi daha iyi belirlemeye yardım eder.",
+    "tags": [
+      "bennu lidar",
+      "osiris rex aletleri",
+      "spektrometre"
+    ],
+    "media_file": "media/odev9/UZ25.mp4"
+  },
+  {
+    "clip_id": "UZ26",
+    "source_url": "https://svs.gsfc.nasa.gov/10793/",
+    "media_url": "https://svs.gsfc.nasa.gov/vis/a010000/a010700/a010793/G2013-040_OSIRIS-REx_MASTER_ipod_sm.mp4",
+    "caption_url": "https://svs.gsfc.nasa.gov/vis/a010000/a010700/a010793/G2013-040_OSIRIS-REx_MASTER_youtube_hq.en_US.vtt",
+    "start_s": 89.65,
+    "end_s": 104.87,
+    "title": "Bennu örneği ve yaşamın yapı taşları",
+    "transcript": "Bennu, Güneş sistemi oluşurken kalan organik madde ya da su bakımından zengin olabilir. Örnek almak, yaşamın yapı taşlarının o dönemde var olup olmadığına ve kökenlerimize ilişkin ipucu verebilir.",
+    "tags": [
+      "bennu yaşamın yapı taşları",
+      "bennu organik madde",
+      "yaşamın yapı taşları"
+    ],
+    "media_file": "media/odev9/UZ26.mp4"
+  },
+  {
+    "clip_id": "UZ27",
+    "source_url": "https://svs.gsfc.nasa.gov/10793/",
+    "media_url": "https://svs.gsfc.nasa.gov/vis/a010000/a010700/a010793/G2013-040_OSIRIS-REx_MASTER_ipod_sm.mp4",
+    "caption_url": "https://svs.gsfc.nasa.gov/vis/a010000/a010700/a010793/G2013-040_OSIRIS-REx_MASTER_youtube_hq.en_US.vtt",
+    "start_s": 104.89,
+    "end_s": 128.83,
+    "title": "Bennu numunesinin Dünya’ya dönüş planı",
+    "transcript": "Görev planına göre araç yüzeyden uzaklaşınca dönerek örneğin kütlesini ölçer. TAGSAM başlığı dönüş kapsülüne yerleştirilir. 2023’te örneğin Dünya’ya bırakılması, eski Güneş sisteminin laboratuvarlarda incelenmesini sağlayacaktır.",
+    "tags": [
+      "bennu numunesi dünya",
+      "dönüş kapsülü",
+      "osiris rex dönüş"
+    ],
+    "media_file": "media/odev9/UZ27.mp4"
+  },
+  {
+    "clip_id": "UZ28",
+    "source_url": "https://svs.gsfc.nasa.gov/14347/",
+    "media_url": "https://svs.gsfc.nasa.gov/vis/a010000/a014300/a014347/Unfolding_the_Universe_with_Webb_HD.webmhd.webm",
+    "caption_url": "https://svs.gsfc.nasa.gov/vis/a010000/a014300/a014347/Webb_Image_Processing_Video_Master_Output.en_US.vtt",
+    "start_s": 5.205,
+    "end_s": 34.501,
+    "title": "Webb’in ilk görüntüleri neden çekildi?",
+    "transcript": "James Webb Uzay Teleskobu, daha önce görülmemiş manzaralar ortaya çıkardı. İlk görüntüler teleskobun yapabildiklerini halka ve astronomlara göstermek için çekildi. Sonraki görüntüler, astronomi ekiplerinin belirli bilim sorularına göre seçildi.",
+    "tags": [
+      "webb ilk görüntüleri",
+      "james webb ilk fotoğraflar",
+      "webb"
+    ],
+    "media_file": "media/odev9/UZ28.mp4"
+  },
+  {
+    "clip_id": "FALLBACK_01",
+    "source_url": null,
+    "start_s": 0,
+    "end_s": 9.715,
+    "title": "Yanlış yüzyıla bağlandım",
+    "transcript": "Vak vak! Yardımcı pilotum yine yanlış yüzyıla bağlandı. Olay ufkunu, Bennu’nun yörüngesini ya da Webb görüntülerinin rengini sormayı dene.",
+    "tags": [],
+    "audio": "FALLBACK_01.wav"
+  }
+]
