@@ -166,7 +166,7 @@ let compare = costRow('Yalnızca anahtar kelime (kural)', det, detM, zero, null)
 if (llm) {
   resetUsage();
   const live = await runSet(llm);
-  const liveUsage = {...usage};
+  const liveUsage = {...usage, models: {...usage.models}};
   const liveRerun = await runSet(llm);
   const liveM = metrics(live, liveRerun);
   const used = Object.keys(liveUsage.models)[0] ?? models[0];
