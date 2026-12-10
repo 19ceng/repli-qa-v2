@@ -57,7 +57,7 @@ DrawSelect'in temel ilkesi **"Decision, not Generate"** yaklaşımıdır:
   - Video bölümleri (`chapters`) ve konu anahtar kelimeleri üzerinden **30–55 saniyelik** pencereler (`start_s`, `end_s`) seçildi ve yalnızca bu aralıktaki gerçek konuşma metni `transcript` alanına alındı.
 - **Doğrulama Durumu:**
   - **22 / 22 kayıt** URL erişimi, video süresi, YouTube bölüm başlıkları ve `[start_s, end_s]` konuşma metni açısından `yt-dlp` meta/altyazı çıktısı üzerinden doğrulandı.
-  - **Otomatik Tarayıcı (`catalog_audit.md`, Playwright + Chrome):** **22 / 22** klip `onReady` verdi (100/101/150/153 hatası: `0`); **2 / 22** klip başlangıç+bitiş tam oynatma doğrulamasını geçti, **9 / 22** klip yalnızca başlangıç oynatmasını geçti (`seekTo(end_s)` adımında hata/zaman aşımı), **11 / 22** klip otomatik Chrome ortamında `ERROR_5` ile başlatılamadı.
+  - **Otomatik Tarayıcı (`catalog_audit.md`, tek `YT.Player` + `loadVideoById`, `seekTo` yok):** **22 / 22** klip `onReady` verdi; `onError` (`5`/`100`/`101`/`150`/`153`) sayısı **0 / 22**. **2 / 22** klip tam oynatma (başlangıç + `ENDED`), **9 / 22** klip kısmi oynatma (başlangıç `PLAYING`), **11 / 22** klip WebDriver otomatik oynatma sınırı nedeniyle `UNSTARTED` (doğrulanmayı bekleyen) durumunda kaldı.
   - **İnsan Tarafından Manuel Görsel İzleme:** **0 / 22** (otomatik tarayıcı testi manuel görsel izleme olarak sayılmamıştır).
 
 ### Damıtma Yöntemi (Planlanan)

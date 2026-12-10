@@ -28,6 +28,7 @@ const YT_ERROR_MESSAGES = {
 };
 
 let ytPlayer = null;
+let ytPlayerReady = false;
 let ytApiReady = false;
 let pendingClip = null;
 let activeClip = null;
@@ -129,24 +130,27 @@ function loadClipInPlayer(clip) {
   }
 
   if (!ytPlayer) {
+    pendingClip = clip;
     ytPlayer = new window.YT.Player("ytPlayerHost", {
       width: "100%",
       height: "100%",
-      videoId,
       playerVars: {
-        start: clip.start_s,
-        end: clip.end_s,
         rel: 0,
         modestbranding: 1,
         origin: window.location.origin,
       },
       events: {
-        onReady: (event) => {
-          if (activeClip && typeof event.target.loadVideoById === "function") {
-            event.target.loadVideoById({
-              videoId: extractYoutubeId(activeClip.source_url) || activeClip.youtube_id,
-              startSeconds: activeClip.start_s,
-              endSeconds: activeClip.end_s,
+        onReady: () => {
+          ytPlayerReady = true;
+          // onReady yalnızca oynatıcı hazırdır; PLAYING sayılmaz.
+          setPlaybackState("READY");
+          const targetClip = pendingClip || activeClip;
+          pendingClip = null;
+          if (targetClip && typeof ytPlayer.loadVideoById === "function") {
+            ytPlayer.loadVideoById({
+              videoId: extractYoutubeId(targetClip.source_url) || targetClip.youtube_id,
+              startSeconds: targetClip.start_s,
+              endSeconds: targetClip.end_s,
             });
           }
         },
@@ -167,6 +171,11 @@ function loadClipInPlayer(clip) {
         },
       },
     });
+    return;
+  }
+
+  if (!ytPlayerReady) {
+    pendingClip = clip;
     return;
   }
 
