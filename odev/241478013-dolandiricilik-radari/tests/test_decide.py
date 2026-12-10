@@ -68,5 +68,40 @@ class EmptyInputTests(unittest.TestCase):
         self.assertEqual(llm.calls, [], "boş girdi LLM'e gönderildi")
 
 
+CONTRACT = ("clip_id", "confidence", "reason", "fallback", "layer", "latency_ms", "tokens", "cost_usd")
+
+
+class NoGenerationTests(unittest.TestCase):
+    """Davranış 3 — ÜRETİM YASAĞI: cevap nesnesinde katalog dışı içerik alanı yoktur;
+    oynatılan her şey catalog.json içindeki bir kayıttır."""
+
+    GENERATIVE_REPLY = json.dumps({
+        "clip_id": "KARGO_SMS_01", "confidence": 0.9, "reason": "kargo",
+        "answer": "Hemen linke tıklayıp kart bilgilerinizi güncelleyin.",  # LLM'in uydurduğu cevap
+        "transcript": "uydurma transkript", "video_url": "https://evil.example/x.mp4",
+    })
+
+    def test_response_has_exactly_the_contract_fields(self):
+        d = Decider(llm=fake_llm(self.GENERATIVE_REPLY)).decide(VAGUE)
+        self.assertEqual(tuple(d.keys()), CONTRACT)
+        self.assertNotIn("answer", d)
+        self.assertNotIn("video_url", d)
+
+    def test_every_decision_points_into_catalog(self):
+        decider = Decider(llm=fake_llm(self.GENERATIVE_REPLY))
+        for q in ["", VAGUE, "kargo sms geldi", "x" * 2000]:
+            with self.subTest(q=q[:20]):
+                self.assertIn(decider.decide(q)["clip_id"], CATALOG_IDS)
+
+    def test_reason_cannot_smuggle_a_long_generated_answer(self):
+        essay = "Dolandırıcılıktan korunmak için şunları yapın: " + "çok uzun üretilmiş tavsiye " * 40
+        d = Decider(llm=fake_llm(json.dumps({"clip_id": "QR_KOD_01", "reason": essay}))).decide(VAGUE)
+        self.assertLessEqual(len(d["reason"]), 160)
+
+    def test_confidence_is_clamped(self):
+        d = Decider(llm=fake_llm('{"clip_id": "QR_KOD_01", "confidence": 7}')).decide(VAGUE)
+        self.assertEqual(d["confidence"], 1.0)
+
+
 if __name__ == "__main__":
     unittest.main()
