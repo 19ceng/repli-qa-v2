@@ -1,12 +1,9 @@
-import json
 import os
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from time import perf_counter
-from urllib.parse import urlencode, urlsplit
+from urllib.parse import urlsplit
 
-from provider import configured_model
-from router import CATALOG, route, video_search_query
+from src.http_api import route_request
 
 ROOT = Path(__file__).resolve().parent
 
@@ -20,63 +17,24 @@ def load_env():
                 os.environ.setdefault(key.strip(), value.strip())
 
 
-class Handler(SimpleHTTPRequestHandler):
-    def translate_path(self, path):
-        name = urlsplit(path).path
-        allowed = {"/": ROOT / "web/index.html", "/app.js": ROOT / "web/app.js",
-                   "/style.css": ROOT / "web/style.css", "/media/bekleme.mp3": ROOT / "media/bekleme.mp3"}
-        allowed.update({c["media"]: ROOT / c["media"].lstrip("/") for c in CATALOG.values()})
-        return str(allowed.get(name, ROOT / "web/not-found"))
+class LocalHandler(SimpleHTTPRequestHandler):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, directory=str(ROOT / "public"), **kwargs)
 
-    def reply(self, status, body):
-        data = json.dumps(body, ensure_ascii=False).encode()
-        self.send_response(status)
-        self.send_header("Content-Type", "application/json; charset=utf-8")
-        self.send_header("Content-Length", str(len(data)))
-        self.end_headers()
-        self.wfile.write(data)
+    def translate_path(self, path):
+        if urlsplit(path).path == "/catalog.json":
+            return str(ROOT / "catalog.json")
+        return super().translate_path(path)
 
     def do_POST(self):
-        if self.path != "/api/route":
-            return self.reply(404, {"error": "Uç nokta bulunamadı."})
-        try:
-            size = int(self.headers.get("Content-Length", "0"))
-            if not 0 < size <= 4096:
-                raise ValueError
-            body = json.loads(self.rfile.read(size))
-            question = body["question"]
-            vehicle = body.get("vehicle")
-            if not isinstance(question, str):
-                raise ValueError
-            if vehicle is not None and (
-                not isinstance(vehicle, dict)
-                or set(vehicle) != {"brand", "model", "year"}
-                or not all(isinstance(v, str) and 0 < len(v.strip()) <= 60 for v in vehicle.values())
-                or not vehicle["year"].isascii() or not vehicle["year"].isdigit()
-                or not 1886 <= int(vehicle["year"]) <= 2100
-            ):
-                raise ValueError
-        except (ValueError, KeyError, TypeError, AttributeError):
-            return self.reply(400, {"error": "Soruyu ve araç bilgilerini kontrol et."})
-        start = perf_counter()
-        result = route(question, self.server.model, vehicle)
-        elapsed = round((perf_counter() - start) * 1000, 2)
-        clip = CATALOG[result["clip_id"]]
-        video_search_url = None
-        search = video_search_query(question, result, vehicle)
-        if search:
-            params = urlencode({"search_query": search})
-            video_search_url = "https://www.youtube.com/results?" + params
-            result["reason"] = "Bu soruya uygun yerel klip bulunamadı. YouTube'da arayabilirsin."
-        self.reply(200, {"decision": result, "latency_ms": elapsed,
-                         "needs_vehicle": result["reason"].startswith("Araç bilgisi gerekli.") or bool(video_search_url and not vehicle),
-                         "video_search_url": video_search_url,
-                         "clip": {k: clip[k] for k in ("title", "transcript", "media")}})
+        if self.path == "/api/route":
+            route_request(self)
+        else:
+            self.send_error(404)
 
 
 if __name__ == "__main__":
     load_env()
-    with ThreadingHTTPServer(("127.0.0.1", 8765), Handler) as server:
-        server.model = configured_model()
-        print("Garaj Rehberi  http://127.0.0.1:8765", flush=True)
+    with ThreadingHTTPServer(("127.0.0.1", int(os.environ.get("PORT", "8765"))), LocalHandler) as server:
+        print(f"Garaj Rehberi http://127.0.0.1:{server.server_port}", flush=True)
         server.serve_forever()

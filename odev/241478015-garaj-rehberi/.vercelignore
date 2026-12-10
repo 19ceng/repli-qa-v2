@@ -1,0 +1,8 @@
+.env
+.env.local
+.env.*.local
+.git
+.vercel
+__pycache__
+demo.mp4
+media

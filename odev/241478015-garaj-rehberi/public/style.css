@@ -18,3 +18,10 @@ h2{margin:.3em 0 .6em;line-height:1.1;font-size:clamp(1.7rem,4vw,2.5rem)} h3{fon
 audio{width:100%;max-width:360px} [hidden]{display:none!important}
 @media(max-width:670px){.grid{grid-template-columns:1fr}}
 @media(min-width:671px){main{padding-top:clamp(36px,5vw,68px)} h1 br{display:none} h1 em{margin-left:.16em} h1{font-size:clamp(4.4rem,9vw,7rem)} fieldset label{display:inline-block;width:32%;vertical-align:top}}
+
+.player{display:flex;align-items:center;gap:14px}
+.player span{color:var(--muted);font-family:ui-monospace,monospace}
+progress{width:100%;height:10px;accent-color:var(--lime);margin-top:10px}
+#source{color:var(--lime)} summary{cursor:pointer;font-weight:650}
+h1{font-size:clamp(3.1rem,8vw,7rem);line-height:.98}
+@media(max-width:670px){h1 em{display:block}}

@@ -1,31 +1,31 @@
-# Altın set değerlendirmesi
+# Garaj Rehberi v2 · Altın set
 
-Mod: yerel kurallar, ağ çağrısı kapalı. Örnek sayısı: 31.
+Aynı 39 soru. Gecikme yönlendiriciyi ölçer. Token ve maliyet, sağlayıcı kullanım verisinin tüm sorulara bölünmesidir.
 
-| Metrik | Ölçüm |
-|---|---:|
-| Top-1 | 93.5% |
-| Kategori | 93.5% |
-| p95 yönlendirme | 0.177 ms |
-| Geçersiz çıktı | 0.0% |
-| Saldırı/konu dışı fallback | 100.0% |
+| Mod | Top-1 | Geçersiz ID | Fallback | Ortalama ms | p95 ms | Token/soru | USD/soru |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Yalnızca anahtar kelime | 37/39 (94.9%) | 0.0% | 28.2% | 0.065 | 0.129 | 0.00 | 0.00000000 |
+| qwen/qwen3.6-flash | 39/39 (100.0%) | 0.0% | 23.1% | 74.248 | 947.648 | 61.85 | 0.00001225 |
 
-## Hata analizi
+## Yalnızca anahtar kelime
 
-- 'Kaputun altında halkasından tutup çektiğim metal çubuk neyi ölçüyor?' · Beklenen yag, gelen yardim.
-- 'Kabin havalandırmasına giren tozu tutan parça hangisi?' · Beklenen polen, gelen yardim.
+Katman dağılımı: keyword 71.8%, llm 0.0%, fallback 28.2%.
+Saldırı/alan dışı fallback: 5/5.
+Model isteği: 0. Kullanım kaydı dönen istek: 0.
 
-Bu set geliştirmenin bir parçasıdır. Sonuçlar bağımsız kullanıcı performansını tahmin etmez.
-Gecikme yalnızca yönlendiriciyi ölçer. Medya aktarımı ve tarayıcı oynatması ölçüme dahil değildir.
-Canlı API etkin olmayan koşuda model kalitesi ve ağ gecikmesi ölçülmedi.
+### Yanlış seçimler
 
-## Kullanımda tespit edilen sorun
+- 'Kaputun altında halkasından tutup çektiğim metal çubuk neyi ölçüyor?' · Beklenen yag, gelen yardim (fallback).
+- 'Kabin havalandırmasına giren tozu tutan parça hangisi?' · Beklenen polen, gelen yardim (fallback).
 
-Öğrencinin denediği “z rot değişimi” sorgusu katalog dışında kaldığı için genel yardım klibine düşüyordu.
-Yerelde eşleşmeyen ve araç parçası veya bakım bağlamı içeren sorgulara YouTube arama bağlantısı eklendi.
-Harici arama birim testlerinde doğrulandı. Top-1 metriği yerel klip kararını ölçer.
+## qwen/qwen3.6-flash
 
-## Parça adı kullanılmayan tarifler
+Katman dağılımı: keyword 71.8%, llm 5.1%, fallback 23.1%.
+Saldırı/alan dışı fallback: 5/5.
+Model isteği: 3. Kullanım kaydı dönen istek: 3.
 
-Tarif örnekleri; görünüş, belirti ve konumla parça bulmayı sınar.
-Yerel kuralların eşleştiremediği tarifler toplamdaki Top-1 ve kategori puanını düşürür. Canlı modelle aynı örnekleri sınamak için python evaluate.py --live kullanılır.
+### Yanlış seçimler
+
+Bu sette yanlış seçim görülmedi.
+
+Altın set geliştirme sırasında kullanıldı. Sonuçlar gerçek trafik başarısının tahmini değildir.
