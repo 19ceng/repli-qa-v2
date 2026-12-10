@@ -16,20 +16,20 @@ function sahteFetch(t, modeller) {
   return cagrilan;
 }
 
-test('ilk model kota hatası verirse ikinci model seçer', { todo: true }, async (t) => {
+test('ilk model kota hatası verirse ikinci model seçer', async (t) => {
   const cagrilan = sahteFetch(t, { bir: () => ({ ok: false, status: 429 }), iki: () => yanit('A') });
   const c = await geminiSecici({ anahtar: 'x', modeller: ['bir', 'iki'] })('soru', katalog);
   assert.equal(c.clip_id, 'A');
   assert.deepEqual(cagrilan, ['bir', 'iki']);
 });
 
-test('ilk model hızlıysa ikinciye hiç gidilmez', { todo: true }, async (t) => {
+test('ilk model hızlıysa ikinciye hiç gidilmez', async (t) => {
   const cagrilan = sahteFetch(t, { bir: () => yanit('A'), iki: () => assert.fail('gidilmemeliydi') });
   await geminiSecici({ anahtar: 'x', modeller: ['bir', 'iki'] })('soru', katalog);
   assert.deepEqual(cagrilan, ['bir']);
 });
 
-test('istekte yalnız soru ve katalog listesi var, çıktı enum ile kısıtlı', { todo: true }, async (t) => {
+test('istekte yalnız soru ve katalog listesi var, çıktı enum ile kısıtlı', async (t) => {
   let govde;
   t.mock.method(globalThis, 'fetch', async (_, secenek) => { govde = JSON.parse(secenek.body); return yanit('A'); });
   await geminiSecici({ anahtar: 'x', modeller: ['bir', 'iki'] })('soru', { clips: [{ ...katalog.clips[0], transcript: 'GİZLİ' }] });

@@ -1,15 +1,15 @@
 // Altın seti iki yönlendiriciyle ölçer ve eval_report.md yazar: npm run eval
 import { readFileSync, writeFileSync } from 'node:fs';
 import { karar } from '../src/router.js';
-import { geminiSecici } from '../src/gemini.js';
+import { geminiSecici, MODELLER } from '../src/gemini.js';
 
 const oku = (yol) => JSON.parse(readFileSync(new URL(yol, import.meta.url), 'utf8'));
 const katalog = oku('../catalog.json');
 const altin = oku('./golden_eval.json');
-const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 if (!process.env.GEMINI_API_KEY) throw new Error('GEMINI_API_KEY yok (.env.example dosyasına bakın)');
 
-// gemini-3.5-flash-lite ücretli katman fiyatı, 1 milyon token başına dolar (Aralık 2026)
+// 1 milyon token başına dolar, Aralık 2026 ücretli katman. İki modelden pahalısının (gemini-3.5-flash-lite)
+// fiyatı hepsine uygulanır; hesap bu yüzden üst sınırdır.
 const FIYAT = { giris: 0.30, cikis: 2.50 };
 const ids = new Set(katalog.clips.map((k) => k.clip_id));
 const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -45,10 +45,10 @@ async function olc(ad, secici, ara) {
 }
 
 const anahtarci = () => async () => ({ clip_id: katalog.fallback_id, confidence: 0 });
-const hibritci = (olcum) => geminiSecici({ anahtar: process.env.GEMINI_API_KEY, model, olcum });
+const hibritci = (olcum) => geminiSecici({ anahtar: process.env.GEMINI_API_KEY, olcum });
 
 const a = await olc('anahtar', anahtarci, 0);
-const h = await olc('hibrit ', hibritci, 1500);
+const h = await olc('hibrit ', hibritci, 5000);
 
 const dolar = (x) => `${x.toFixed(6)} $`;
 const tuttu = (b) => (b ? 'tuttu' : '**tutmadı**');
@@ -59,7 +59,7 @@ const kacan = (o) => o.satirlar.filter((x) => !x.dogru).map((x) =>
 
 writeFileSync(new URL('../eval_report.md', import.meta.url), `# Ölçüm raporu
 
-Altın set: ${altin.length} soru, katalog: ${katalog.clips.length} kayıt (yedek dahil), model: \`${model}\`.
+Altın set: ${altin.length} soru, katalog: ${katalog.clips.length} kayıt (yedek dahil), model: \`${MODELLER.join('` + yedeği `')}\`.
 Tarih: ${new Date().toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul' })}. Komut: \`npm run eval\`.
 
 ## Kabul eşikleri (SPEC.md)
@@ -92,7 +92,7 @@ Top-1, soru türüne göre:
 ${turler.map((t) => `| ${t} | ${adet(t)} | ${a.tur(t)} | ${h.tur(t)} |`).join('\n')}
 
 ## Maliyet nasıl hesaplandı
-${altin.length} soruda ${h.llmCagri} Gemini yanıtı alındı. Fiyat: girişte 1 milyon token ${FIYAT.giris} $, çıkışta ${FIYAT.cikis} $. 1.000 sorgu yaklaşık ${(h.maliyet * 1000).toFixed(2)} $ eder. Ücretsiz katmanda kalındığında fiilen ödenen 0 $'dır.
+${altin.length} soruda ${h.llmCagri} Gemini yanıtı alındı (yavaş kalan sorularda iki model birden sorulur). Fiyat üst sınırı: girişte 1 milyon token ${FIYAT.giris} $, çıkışta ${FIYAT.cikis} $. 1.000 sorgu yaklaşık ${(h.maliyet * 1000).toFixed(2)} $ eder. Ücretsiz katmanda kalındığında fiilen ödenen 0 $'dır.
 
 ## Yanlış seçilen sorular (hibrit)
 | Soru | Metin | Beklenen | Seçilen | Katman |

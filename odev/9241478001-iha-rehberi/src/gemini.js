@@ -10,19 +10,20 @@ const listele = (katalog) =>
 
 const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// Gemini arada bir saniyelerce takılıyor. İlk istek 1,2 sn içinde dönmezse (ya da hata verirse)
-// ikincisi yollanır ve hangisi önce gelirse o kullanılır.
-const IKINCI_ISTEK_MS = 1200;
+// Ücretsiz katman dakikada 15 istekle sınırlı ve arada bir saniyelerce takılıyor. İlk model 0,8 sn
+// içinde dönmezse ya da hata verirse kotası ayrı olan ikinci model de sorulur; önce gelen kullanılır.
+const IKINCI_ISTEK_MS = 800;
+export const MODELLER = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
 
-export function geminiSecici(ayar) {
+export function geminiSecici({ modeller = MODELLER, ...ayar }) {
   return async (soru, katalog) => {
-    const ilk = sor(soru, katalog, ayar);
+    const ilk = sor(soru, katalog, { ...ayar, model: modeller[0] });
     const erken = await Promise.race([ilk.catch(() => null), bekle(IKINCI_ISTEK_MS)]);
-    return erken ?? Promise.any([ilk, sor(soru, katalog, ayar)]);
+    return erken ?? Promise.any([ilk, sor(soru, katalog, { ...ayar, model: modeller[1] })]);
   };
 }
 
-async function sor(soru, katalog, { anahtar, model = 'gemini-3.5-flash-lite', olcum }) {
+async function sor(soru, katalog, { anahtar, model, olcum }) {
   const yanit = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-goog-api-key': anahtar },
