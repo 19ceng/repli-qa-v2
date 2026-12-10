@@ -1,5 +1,158 @@
 {
+  "wait_loop": {
+    "source_url": "https://www.youtube.com/watch?v=po-0n1BKW2w", "start_s": 0, "end_s": 40,
+    "title": "Bekleme döngüsü: Wii Mii Channel müziği"
+  },
   "clips": [
-    {"clip_id": "FALLBACK_01", "title": "Yedek klip (damıtma sürüyor)", "tags": []}
+    {
+      "clip_id": "NINTENDO_KART_01", "source_url": "https://www.youtube.com/watch?v=v9ERab8P6Io", "start_s": 43, "end_s": 61,
+      "title": "Nintendo 1889'da oyun kartı şirketi olarak kuruldu",
+      "tags": ["nintendo", "kuruluş", "1889", "oyun kartı", "iskambil", "hanafuda", "şirket tarihi", "pirinç", "taksi"],
+      "transcript": "Guess when Nintendo was founded. In the 19th century, 1889 to be exact. They started out as playing cards manufacturer and, as years passed, expanded their lines of products. Going from toys to instant rice and even taxi services."
+    },
+    {
+      "clip_id": "MARIO_GORUNUM_01", "source_url": "https://www.youtube.com/watch?v=v9ERab8P6Io", "start_s": 85, "end_s": 141,
+      "title": "Mario'nun bıyığı, şapkası ve görünüşü nasıl tasarlandı",
+      "tags": ["mario", "bıyık", "şapka", "tulum", "görünüş", "tasarım", "miyamoto", "8-bit", "piksel"],
+      "transcript": "This is Shigeru Miyamoto, the world famous creator of the world famous character - Mario. And this is how Mario got his look. (Miyamoto Japonca anlatır, İngilizce altyazılı) But that was quite a challenge in 8-bit. And one thing led to another."
+    },
+    {
+      "clip_id": "MARIO_ISIM_01", "source_url": "https://www.youtube.com/watch?v=v9ERab8P6Io", "start_s": 171, "end_s": 226,
+      "title": "Mario adını depo ev sahibi Mario Segale'den aldı",
+      "tags": ["mario", "isim", "adı", "jumpman", "segale", "ev sahibi", "kira", "seattle", "depo", "donkey kong"],
+      "transcript": "Mr. Video became Jumpman, a carpenter climbing ladders on a construction site. But, he needed a more relatable name. To a warehouse in Seattle to be precise. And what happened there? That landlord was Mario Segale, and he looked like this, with a mustache. Wait, so that guy inspired Mario's name?"
+    },
+    {
+      "clip_id": "MARIO_TESISATCI_01", "source_url": "https://www.youtube.com/watch?v=v9ERab8P6Io", "start_s": 243, "end_s": 272,
+      "title": "Mario neden tesisatçı oldu",
+      "tags": ["mario", "tesisatçı", "boru", "plumber", "meslek", "marangoz", "işçi"],
+      "transcript": "After Donkey Kong, our hero was ready to be a star on his own, so Miyamoto set out to design him his own world. Mario was jumping over pipes. So naturally, he became a plumber. Instead, Mario was kind of a chubby, blue collar hero."
+    },
+    {
+      "clip_id": "LUIGI_01", "source_url": "https://www.youtube.com/watch?v=v9ERab8P6Io", "start_s": 293, "end_s": 319,
+      "title": "Luigi nasıl doğdu, adı nereden geliyor",
+      "tags": ["luigi", "kardeş", "ikinci oyuncu", "isim", "mario bros", "yeşil"],
+      "transcript": "And players got to enjoy even more of Mario with his doppelgänger. Like Mario, his name has quite a story. And it was meant to be. Although the Mario brothers have a lot in common, Mario, he remained the true star."
+    },
+    {
+      "clip_id": "KONAMI_KOD_01", "source_url": "https://www.youtube.com/watch?v=MkSYX0N07CQ", "start_s": 60, "end_s": 92,
+      "title": "Konami kodu Gradius'u test eden programcı yüzünden doğdu",
+      "tags": ["konami", "konami kodu", "hile", "hile kodu", "cheat", "gradius", "hashimoto", "yukarı yukarı aşağı aşağı"],
+      "transcript": "It's a tough game, and Kazuhisa Hashimoto wasn't great at it, and that presented a big problem. He needed to play through the entire game to check for bugs, but he couldn't beat the game. So, he created a cheat code: Up, Up, Down, Down, Left, Right, Left, Right, B, A. He said he chose the famous combination of button presses because it was easy to remember."
+    },
+    {
+      "clip_id": "KONAMI_CONTRA_01", "source_url": "https://www.youtube.com/watch?v=MkSYX0N07CQ", "start_s": 115, "end_s": 171,
+      "title": "Konami kodu Contra'nın 30 canıyla ünlendi",
+      "tags": ["konami", "contra", "30 can", "nintendo power", "hile", "nes", "1988"],
+      "transcript": "The Konami code didn't really become widespread knowledge until the code appeared in the NES port for Contra, in 1988. By entering the Konami code at the title screen, players could increase their lives from three, to thirty. Nintendo blew the lid off it when they wrote about the Code in the inaugural issue of Nintendo Power."
+    },
+    {
+      "clip_id": "ET_GOMULU_01", "source_url": "https://www.youtube.com/watch?v=t48DB9NRc60", "start_s": 15, "end_s": 66,
+      "title": "Atari E.T. kasetlerini çöle gömdü mü? 2014 kazısı",
+      "tags": ["atari", "e.t.", "et", "çöl", "gömülü", "çöplük", "kazı", "new mexico", "alamogordo", "2014", "efsane"],
+      "transcript": "For years, there's been an urban legend going around the video game world that Atari buried millions of unsold copies of ET for the Atari 2600 in a New Mexico landfill. On April 26th, 2014, excavation crews uncovered the famous Atari landfill in Alamogordo, New Mexico. There they found old Atari hardware, joysticks, parts, and games, including ET."
+    },
+    {
+      "clip_id": "ET_GERCEK_01", "source_url": "https://www.youtube.com/watch?v=t48DB9NRc60", "start_s": 76, "end_s": 129,
+      "title": "1983'te Atari çöplüğünde gerçekte ne oldu",
+      "tags": ["atari", "çöplük", "1983", "el paso", "fabrika", "zarar", "gerçek", "stok", "kriz"],
+      "transcript": "Here's what actually happened back in 1983 with the infamous Atari landfill. Atari had a manufacturing plant in El Paso, Texas. In the second quarter of 1983, they'd lost over $300 million. Atari had a bunch of spare parts and unsold merchandise sitting in the warehouse. So they decided to dump it all."
+    },
+    {
+      "clip_id": "ET_BES_HAFTA_01", "source_url": "https://www.youtube.com/watch?v=GXs_pI4Tcmk", "start_s": 54, "end_s": 97,
+      "title": "E.T. oyunu sadece beş haftada yapıldı",
+      "tags": ["e.t.", "et", "atari", "howard scott warshaw", "beş hafta", "5 hafta", "geliştirme süresi", "film oyunu"],
+      "transcript": "One fateful day, Howard received a call from the CEO of Atari, asking him if he wanted to take on their highest profile game ever, E.T. The Extra-Terrestrial. It had to be something that related to the movie, and it had to be doable in five weeks. I had five weeks to do the game, so I was working all the time."
+    },
+    {
+      "clip_id": "ET_NEDEN_KOTU_01", "source_url": "https://www.youtube.com/watch?v=GXs_pI4Tcmk", "start_s": 97, "end_s": 132,
+      "title": "E.T. neden tarihin en kötü oyunu sayılıyor",
+      "tags": ["e.t.", "et", "en kötü oyun", "kötü", "başarısız", "iade", "tasarım hatası", "warshaw"],
+      "transcript": "When it was released, E.T. was an immediate success, selling over a million copies. But a few months later, retailers are starting to find that the game is not moving, it's coming back. There's too many places in E.T. where the user is disoriented, and that's a sin of which I am guilty."
+    },
+    {
+      "clip_id": "EASTER_EGG_ILK_01", "source_url": "https://www.youtube.com/watch?v=Xk7Mg3aqpzM", "start_s": 32, "end_s": 78,
+      "title": "İlk easter egg: Warren Robinett adını Adventure'a gizledi",
+      "tags": ["easter egg", "gizli oda", "adventure", "warren robinett", "atari", "imza", "telif", "ilk"],
+      "transcript": "My name is Warren Robinett, I'm the creator of Adventure. They treated us badly: no royalties, no name on the box. What I did was I hid my name in the game in a secret room that was really hard to get to. The screen filled up with a flashing movie marquee that said created by Warren Robinett. Atari shipped out 200,000 copies of Adventure before anyone discovered Warren's secret room."
+    },
+    {
+      "clip_id": "EASTER_EGG_ISIM_01", "source_url": "https://www.youtube.com/watch?v=Xk7Mg3aqpzM", "start_s": 78, "end_s": 117,
+      "title": "Gizli sürprizlere neden 'easter egg' deniyor",
+      "tags": ["easter egg", "paskalya yumurtası", "isim", "steve wright", "adventure", "keşif"],
+      "transcript": "A 15-year-old boy in Salt Lake City wrote a letter to Atari and explained how to get into the secret room. Atari's new lead game designer Steve Wright said it was kind of cool to have hidden surprises in video games. It's like waking up on Easter morning and finding colored Easter eggs under the bushes."
+    },
+    {
+      "clip_id": "PACMAN_AILE_01", "source_url": "https://www.youtube.com/watch?v=GTPArxZ-iCg", "start_s": 40, "end_s": 69,
+      "title": "Pac-Man neden herkes için tasarlandı",
+      "tags": ["pac-man", "pacman", "iwatani", "aile", "kadınlar", "uzay oyunları", "silah", "atari salonu"],
+      "transcript": "Arcade games were all the rage, but they all seemed to be far too similar. It seemed like every other cabinet featured some kind of space element, and far too many guns. Wouldn't it be fun to have a game that people of all ages could play and enjoy? Something that families could play together."
+    },
+    {
+      "clip_id": "PACMAN_PIZZA_01", "source_url": "https://www.youtube.com/watch?v=GTPArxZ-iCg", "start_s": 121, "end_s": 163,
+      "title": "Pac-Man'in şekli yarısı yenmiş bir pizzadan geldi",
+      "tags": ["pac-man", "pacman", "pizza", "şekil", "iwatani", "yemek", "ağız", "karakter tasarımı"],
+      "transcript": "He should make a game about eating, where players had to munch as much food as possible! But what should his protagonist look like? Toru looked down. There, in front of him, was a half-eaten pizza. That was it! That was the shape! His half-eaten pizza even looked like the Japanese character for mouth!"
+    },
+    {
+      "clip_id": "PACMAN_SKOR_01", "source_url": "https://www.youtube.com/watch?v=IoVvgSwPDYk", "start_s": 0, "end_s": 57,
+      "title": "Pac-Man'de ilk kusursuz skor: 3.333.360",
+      "tags": ["pac-man", "pacman", "billy mitchell", "rekor", "kusursuz skor", "3333360", "255", "rekabet"],
+      "transcript": "I'm Billy Mitchell, video game player of the century. I did the world's first perfect score on Pac-Man. 3,333,360. On board 21, that's where it reaches maximum difficulty. You have to navigate all the way to board 255. You can't miss a dot, a prize, a blue man. You can't die once."
+    },
+    {
+      "clip_id": "PACMAN_256_01", "source_url": "https://www.youtube.com/watch?v=IoVvgSwPDYk", "start_s": 85, "end_s": 126,
+      "title": "Pac-Man'in 256. seviyesi: kill screen",
+      "tags": ["pac-man", "pacman", "256", "kill screen", "bölünmüş ekran", "bellek", "son seviye", "hata", "bug"],
+      "transcript": "On 256, there's enough memory left in the game for the left half of the board, and not the right half. The right half is filled with computer garble. You get to the end. There's nothing to do but die. The designer of Pac-Man didn't know where the end was."
+    },
+    {
+      "clip_id": "TETRIS_DOGUS_01", "source_url": "https://www.youtube.com/watch?v=3TiB8qSty-Q", "start_s": 12, "end_s": 48,
+      "title": "Tetris'i Sovyetler'de Alexey Pajitnov yarattı",
+      "tags": ["tetris", "pajitnov", "sovyet", "rusya", "moskova", "pentomino", "bulmaca", "yaratıcı"],
+      "transcript": "Tetris is the brainchild of this man, Alexey Pajitnov. Alexey was a computer programmer in Russia. He worked for the Soviet Union, at the Moscow Academy of Sciences. He drew inspiration from a little known game, Pentominoes. Pentominoes was a puzzle board game in which you had to fit geometric shapes together."
+    },
+    {
+      "clip_id": "TETRIS_ISIM_01", "source_url": "https://www.youtube.com/watch?v=3TiB8qSty-Q", "start_s": 48, "end_s": 67,
+      "title": "Tetris'in adı ve Sovyetler Birliği'nin hakları",
+      "tags": ["tetris", "isim", "tetra", "tenis", "sovyetler birliği", "haklar", "telif", "1996"],
+      "transcript": "He named the game Tetris for two reasons. It's a combination of tetra, the Greek word meaning four, and tennis, Pajitnov's favorite sport. Because Tetris was created during work hours, the Soviet Union claimed all rights to both Tetris, and all royalties."
+    },
+    {
+      "clip_id": "SONIC_DOGUS_01", "source_url": "https://www.youtube.com/watch?v=M55Bpm38qqE", "start_s": 190, "end_s": 240,
+      "title": "Sega maskot aradı: Sonic bir peçeteden doğdu",
+      "tags": ["sonic", "sega", "maskot", "kirpi", "nakayama", "ohshima", "mr. needlemouse", "peçete", "mario rakibi"],
+      "transcript": "Company president Hayao Nakayama wanted Sega to have an identity with a mascot. Disney had Mickey Mouse and Nintendo had Mario. Over 200 ideas were submitted including a kangaroo, an armadillo and a bear. Naoto Ohshima submitted this drawing from a napkin named Mr. Needlemouse. He wanted to make a game that was fast and hedgehogs were known to be fast."
+    },
+    {
+      "clip_id": "SONIC_MAVI_01", "source_url": "https://www.youtube.com/watch?v=M55Bpm38qqE", "start_s": 264, "end_s": 315,
+      "title": "Sonic neden mavi, ayakkabıları nereden geliyor",
+      "tags": ["sonic", "mavi", "renk", "sega logosu", "ayakkabı", "michael jackson", "isim", "süpersonik"],
+      "transcript": "Mr. Needlemouse was renamed Sonic after the term supersonic. All he did was change Sonic's color to blue to match the Sega logo. Ohshima loved Michael Jackson's boots with the belts on them, and inspired by Santa Claus changed the colors to red. Sonic's quick attitude is inspired by Bill Clinton's get it done attitude."
+    },
+    {
+      "clip_id": "SONIC_AMERIKA_01", "source_url": "https://www.youtube.com/watch?v=M55Bpm38qqE", "start_s": 363, "end_s": 420,
+      "title": "Sonic'in kız arkadaşı Madonna ve rock grubu Amerika'da silindi",
+      "tags": ["sonic", "madonna", "kız arkadaş", "rock grubu", "dişler", "amerika", "sega of america", "madeline schroeder"],
+      "transcript": "Sega was worried about how Americans would view Sonic. Sonic Team made changes such as putting Sonic in a rock band, giving him fangs and giving him a human girlfriend named Madonna. Madeline Schroeder decided to soften Sonic up by removing his fangs, removing the rock band and removing Madonna."
+    },
+    {
+      "clip_id": "CREEPER_DOMUZ_01", "source_url": "https://www.youtube.com/watch?v=tvrbRd5lNWg", "start_s": 42, "end_s": 93,
+      "title": "Minecraft'ın creeper'ı yanlış kodlanmış bir domuzdu",
+      "tags": ["minecraft", "creeper", "domuz", "hata", "notch", "model", "patlama", "yeşil yaratık"],
+      "transcript": "The intended pig body ended up upright rather than horizontal. A long animal became a tall, strange looking creature with little feet. Instead of simply throwing the model away, Notch kept it as a monster. A failed pig had become a new idea. A friend suggested making it explode."
+    },
+    {
+      "clip_id": "CREEPER_KEDI_01", "source_url": "https://www.youtube.com/watch?v=tvrbRd5lNWg", "start_s": 153, "end_s": 182,
+      "title": "Creeper'lar neden kedilerden kaçar",
+      "tags": ["minecraft", "creeper", "kedi", "ocelot", "kaçmak", "korunma"],
+      "transcript": "But this walking disaster has an unlikely weakness. Not a giant sword, not a massive fortress, an ordinary Minecraft cat. Creepers avoid cats and ocelots. The cat does not have to defeat the monster. Its presence can make a creeper move away. The reliable explanation is a built-in avoidance behavior."
+    },
+    {
+      "clip_id": "FALLBACK_01", "source_url": "https://www.youtube.com/watch?v=MkSYX0N07CQ", "start_s": 196, "end_s": 213,
+      "title": "Yedek klip: \"Too bad, there's nothing here!\"",
+      "tags": ["fallback", "yedek"],
+      "transcript": "Sometimes the developers teased us with the Code. If you enter the code in Kid Dracula, you'll get a message saying, \"Too bad, there's nothing here!\" In Metal Gear Solid 2, entering the code causes Snake to question your decision. What do you think you're doing?"
+    }
   ]
 }
