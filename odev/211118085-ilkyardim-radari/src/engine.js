@@ -2,6 +2,7 @@
 // Çıktı daima catalog.json'daki bir clip_id'dir; içerik üretilmez.
 
 import { guard } from './guard.js';
+import { keywordMatch } from './keyword.js';
 
 export const FALLBACK_ID = 'FALLBACK_112';
 
@@ -10,7 +11,7 @@ export const ALLOWED_KEYS = Object.freeze(new Set([
   'clip_id', 'confidence', 'reason', 'fallback', 'layer', 'latency_ms', 'tokens_in', 'tokens_out', 'cost_usd',
 ]));
 
-export function createEngine({ catalog, llm = null, timeoutMs = 4000, now = () => performance.now() }) {
+export function createEngine({ catalog, llm = null, keywordOnly = false, timeoutMs = 4000, now = () => performance.now() }) {
   const byId = new Map(catalog.map((c) => [c.clip_id, c]));
   if (!byId.has(FALLBACK_ID)) throw new Error(`Katalogda ${FALLBACK_ID} yok`);
 
@@ -38,6 +39,15 @@ export function createEngine({ catalog, llm = null, timeoutMs = 4000, now = () =
     const blocked = guard(query);
     if (blocked) return result(t0, { clip_id: FALLBACK_ID, layer: 'guard', reason: `guard: ${blocked.reason}` });
 
+    // Aşama 1b: keyword (LLM'e gitmez)
+    const kw = keywordMatch(q, catalog);
+    if (kw.decided) {
+      return result(t0, { clip_id: kw.best.clip_id, confidence: kw.confidence, layer: 'keyword',
+        reason: `anahtar kelime: ${kw.best.hits.slice(0, 3).join(', ')}` });
+    }
+
+    // Aşama 2: LLM seçici (yalnızca katalogdan seçer)
+    if (keywordOnly) return result(t0, { clip_id: FALLBACK_ID, layer: 'fallback', reason: 'keyword eşleşmesi yok (yalnız-keyword modu)' });
     if (!llm) return result(t0, { clip_id: FALLBACK_ID, layer: 'fallback', reason: 'LLM yok' });
     try {
       const out = await withTimeout(llm(q, catalog), timeoutMs);
