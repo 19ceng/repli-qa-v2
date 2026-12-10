@@ -42,7 +42,7 @@ Uygulamada **Sınıfta dene** kartları soruyu tek tıklamayla gönderir. Camda 
 
 ## AI Ajan Beyanı
 
-- Codex, Ödev 8’in v2 dalına taşınması, uzun kaynak kayıtlarının çevrimdışı hazırlanması ve sınırların ölçülmesinde kullanıldı.
-- Codex, karar sözleşmesinin testlerini, motoru ve arayüzü hazırladı. Yeni testler önce ayrı commit’te başarısız oldu.
-- İlk canlı denemede önceki Qwen sağlayıcısı katı şema isteğini reddetti. `python -X utf8 -B evaluate.py --live --output eval_report.md` ile çağrı ve maliyet verisinin eksik kaldığı görüldü. Destek veren Qwen3.6 Flash kullanılarak ölçüm tekrarlandı.
-- Öğrencinin kendi komutlarıyla yaptığı son doğrulama ve varsa ayrıca tespit ettiği hata teslimden önce kendi sözleriyle bu bölüme eklenebilir.
+- Codex'i Ödev 8'i v2 dalına taşımak, kaynak aralıklarını kataloglamak, Türkçe ses kayıtlarını hazırlamak ve arayüzü düzenlemek için kullandım.
+- Codex karar motorunu, testleri ve değerlendirme koşucusunu hazırladı. Modele sadece katalogdan bir kimlik seçtiriliyor. Ses, video aralığı ve transkript daha önce hazırlanmış kayıttan geliyor.
+- Testler geçtikten sonra canlı sitede **“Halkalı metal çubuk örneğini dene”** düğmesine kendim bastım. Beklediğim motor yağı seviyesi klibi yerine **“Soruyu netleştirelim”** açıldı. Sorunu terminaldeki bir komutla değil, canlı tarayıcı denemesiyle fark ettim. Qwen yerel testte tarifi tanıyordu, ancak GitHub Pages kuralları bu ifadeyi kapsamıyordu.
+- Bu gözlemden sonra Codex yağ çubuğu tariflerini yerel kataloğa ve regresyon testine ekledi. Düzeltmeyi kontrol etmek için Codex `python -X utf8 -B -m unittest discover -s tests -p test_router.py` komutunu çalıştırdı ve canlı sitede aynı düğmenin motor yağı seviyesi klibini açtığını doğruladı.
