@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import argparse
+import time
 import json
 import math
 import os
@@ -37,9 +38,20 @@ def p95(values):
     return s[max(0, math.ceil(0.95 * len(s)) - 1)] if s else 0.0
 
 
-def run(decider: Decider, cases: list[dict]) -> dict:
+def paced(fn, interval_s: float, state: dict):
+    """LLM çağrısını sarar; son çağrının zamanını kaydeder (ücretsiz katman dakika başı istek sınırı için)."""
+    def call(query, options):
+        state["last"] = time.monotonic()
+        return fn(query, options)
+    return call
+
+
+def run(decider: Decider, cases: list[dict], pace_s: float = 0.0, state: dict | None = None) -> dict:
     rows = []
     for case in cases:
+        if pace_s and state and state.get("last"):
+            # Bekleme ölçülen gecikmeye girmez: decide() çağrılmadan ÖNCE uyunur.
+            time.sleep(max(0.0, pace_s - (time.monotonic() - state["last"])))
         d = decider.decide(case["query"])
         ok_set = {case["expected_clip"], *case.get("also_ok", [])}
         rows.append({"case": case, "out": d, "strict": d["clip_id"] == case["expected_clip"], "lenient": d["clip_id"] in ok_set,
@@ -58,6 +70,8 @@ def run(decider: Decider, cases: list[dict]) -> dict:
         "per_type": {t: (sum(r["strict"] for r in rows if r["case"]["type"] == t), sum(r["case"]["type"] == t for r in rows)) for t in TYPES},
         "layers": {k: pct(v, n) for k, v in layers.items()},
         "avg_ms": sum(lat) / n, "p95_ms": p95(lat),
+        "llm_errors": {k: sum(pfx in r["out"]["reason"] for r in rows) for k, pfx in
+                       (("zaman aşımı", "(zaman aşımı)"), ("HTTP/ağ hatası", "LLM hatası"), ("katalog dışı id", "LLM katalog dışı"))},
         "avg_tokens": sum(r["out"]["tokens"] for r in rows) / n,
         "avg_cost": sum(r["out"]["cost_usd"] for r in rows) / n,
         "total_cost": sum(r["out"]["cost_usd"] for r in rows),
@@ -94,6 +108,7 @@ def render(runs, primary_name):
            f"- **Top-1:** %{m['top1']:.1f} ({m['top1_raw']}/{m['n']}) · kabul edilebilir alternatif klip dahil: %{m['lenient']:.1f}",
            f"- **Geçersiz `clip_id`:** %{m['invalid']:.1f} · **Fallback oranı:** %{m['fallback_rate']:.1f}",
            f"- **Katman dağılımı:** keyword %{m['layers']['keyword']:.0f} · llm %{m['layers']['llm']:.0f} · fallback %{m['layers']['fallback']:.0f}",
+           f"- **LLM'e gidip fallback'e düşen:** " + " · ".join(f"{k}: {v}" for k, v in m['llm_errors'].items()),
            f"- **Gecikme:** ortalama {m['avg_ms']:.1f} ms · p95 {m['p95_ms']:.1f} ms",
            f"- **Maliyet:** sorgu başına ortalama {m['avg_tokens']:.0f} token, {m['avg_cost']:.6f} $ (liste fiyatı) · {m['n']} soruluk set toplamı {m['total_cost']:.5f} $",
            "", "## Kabul Eşikleri (SPEC.md §5)", "", "| Metrik | Eşik | Ölçülen | Durum |", "|---|---|---|---|"]
@@ -129,10 +144,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--providers", help="virgülle: gemini,openrouter (her biri için anahtar gerekir)")
     ap.add_argument("--out", default=str(ROOT / "eval_report.md"))
+    ap.add_argument("--llm-interval-s", type=float, default=13.0,
+                    help="iki LLM çağrısı arası en az süre (Gemini ücretsiz katmanı dakika başı istek sınırı); 0 = beklemesiz")
     args = ap.parse_args()
     load_env(ROOT / ".env")
     cases = json.loads(GOLDEN.read_text(encoding="utf-8"))
-    timeout_ms = int(os.environ.get("ROUTER_TIMEOUT_MS", "2500"))
+    timeout_ms = int(os.environ.get("ROUTER_TIMEOUT_MS", "2200"))
 
     runs = [("Yalnız anahtar kelime", run(Decider(llm=None), cases))]
     providers = [p.strip() for p in (args.providers or os.environ.get("LLM_PROVIDER", "gemini")).split(",") if p.strip()]
@@ -142,7 +159,9 @@ def main():
             print(f"! {p}: API anahtarı yok, hibrit mod atlandı.", file=sys.stderr)
             continue
         print(f"→ JEV hibrit ({prov}: {model}) koşuluyor...", file=sys.stderr)
-        runs.append((f"JEV hibrit — {model}", run(Decider(llm=fn, timeout_ms=timeout_ms, price_in_per_m=pin, price_out_per_m=pout), cases)))
+        state: dict = {}
+        dec = Decider(llm=paced(fn, args.llm_interval_s, state), timeout_ms=timeout_ms, price_in_per_m=pin, price_out_per_m=pout)
+        runs.append((f"JEV hibrit — {model}", run(dec, cases, args.llm_interval_s, state)))
 
     primary = runs[-1][0]
     Path(args.out).write_text(render(runs, primary), encoding="utf-8")

@@ -15,7 +15,7 @@ from llm import llm_from_env, load_env  # noqa: E402
 
 load_env(ROOT / ".env")
 _fn, PROVIDER, MODEL, (_pin, _pout) = llm_from_env()
-DECIDER = Decider(llm=_fn, timeout_ms=int(os.environ.get("ROUTER_TIMEOUT_MS", "2500")), price_in_per_m=_pin, price_out_per_m=_pout)
+DECIDER = Decider(llm=_fn, timeout_ms=int(os.environ.get("ROUTER_TIMEOUT_MS", "2200")), price_in_per_m=_pin, price_out_per_m=_pout)
 RATE_LIMIT = int(os.environ.get("RATE_LIMIT_PER_MIN", "30"))  # herkese açık linkte anahtar kotasını korur
 _hits: dict[str, deque] = defaultdict(deque)
 

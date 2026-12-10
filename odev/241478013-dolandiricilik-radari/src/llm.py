@@ -106,7 +106,7 @@ def load_env(path: Path | str) -> None:
 def llm_from_env(provider: str | None = None, model: str | None = None):
     """(llm_fn, provider, model, (price_in, price_out)) döner; anahtar yoksa llm_fn None'dır."""
     provider = (provider or os.environ.get("LLM_PROVIDER", "gemini")).lower()
-    timeout_s = int(os.environ.get("ROUTER_TIMEOUT_MS", "2500")) / 1000
+    timeout_s = int(os.environ.get("ROUTER_TIMEOUT_MS", "2200")) / 1000
     pin, pout = DEFAULT_PRICES.get(provider, (0.0, 0.0))
     prices = (float(os.environ.get("PRICE_IN_PER_M", pin)), float(os.environ.get("PRICE_OUT_PER_M", pout)))
     if provider == "openrouter":

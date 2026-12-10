@@ -56,7 +56,7 @@ def has_term(text: str, term: str) -> bool:
 
 
 class Decider:
-    def __init__(self, catalog_path: Path = CATALOG_PATH, llm=None, timeout_ms: int = 2500,
+    def __init__(self, catalog_path: Path = CATALOG_PATH, llm=None, timeout_ms: int = 2200,
                  price_in_per_m: float = 0.0, price_out_per_m: float = 0.0):
         data = json.loads(Path(catalog_path).read_text(encoding="utf-8"))
         self.clips = {c["clip_id"]: c for c in data["clips"]}
