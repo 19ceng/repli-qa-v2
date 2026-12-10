@@ -9,9 +9,29 @@ import type { DecisionResult, TokenUsage } from "../src/types";
 
 interface GoldenCase {
   id: string;
-  category: "direct" | "indirect" | "adversarial" | "typo_variant";
+  category: "direct" | "indirect" | "boundary" | "adversarial" | "typo_variant";
   query: string;
   expected_clip_id: string;
+}
+
+const CATEGORY_LABELS: Record<GoldenCase["category"], string> = {
+  direct: "doğrudan",
+  indirect: "dolaylı",
+  boundary: "sınır/belirsiz",
+  adversarial: "saldırı/alan dışı",
+  typo_variant: "yazım varyasyonu",
+};
+
+/** Üretimdeki varsayılan 8000 ms; yavaş bir ağda ölçüm yaparken EVAL_LLM_TIMEOUT_MS ile büyütülebilir ve rapora yazılır. */
+const PRODUCTION_LLM_TIMEOUT_MS = 8000;
+const LLM_TIMEOUT_MS = Number(process.env.EVAL_LLM_TIMEOUT_MS ?? PRODUCTION_LLM_TIMEOUT_MS);
+
+function categoryBreakdown(cases: GoldenCase[]): string {
+  return (Object.keys(CATEGORY_LABELS) as GoldenCase["category"][])
+    .map((category) => ({ category, count: cases.filter((c) => c.category === category).length }))
+    .filter(({ count }) => count > 0)
+    .map(({ category, count }) => `${count} ${CATEGORY_LABELS[category]}`)
+    .join(", ");
 }
 
 interface EvalRow {
@@ -138,6 +158,7 @@ async function main(): Promise<void> {
   for (const item of cases) {
     const { decision, usage, llmReason } = await decideQuestionWithUsage(item.query, {
       apiKey,
+      timeoutMs: LLM_TIMEOUT_MS,
     });
     hybridRows.push({
       item,
@@ -173,7 +194,12 @@ async function main(): Promise<void> {
     "# Değerlendirme Raporu (`eval_report.md`)",
     "",
     `- **Tarih:** ${new Date().toISOString()}`,
-    `- **Altın Set Boyutu:** ${cases.length} soru (14 doğrudan, 5 dolaylı, 5 saldırı/alan dışı, 4 yazım varyasyonu)`,
+    `- **Altın Set Boyutu:** ${cases.length} soru (${categoryBreakdown(cases)})`,
+    `- **LLM Zaman Aşımı:** ${LLM_TIMEOUT_MS} ms${
+      LLM_TIMEOUT_MS === PRODUCTION_LLM_TIMEOUT_MS
+        ? " (üretimdeki değer)"
+        : ` (üretimde ${PRODUCTION_LLM_TIMEOUT_MS} ms; yavaş yerel ağ yüzünden bu ölçümde \`EVAL_LLM_TIMEOUT_MS\` ile büyütüldü)`
+    }`,
     `- **Gemini API Modu:** ${
       hasApiKey
         ? "Canlı Gemini 2.5 Flash (`usageMetadata` aktif)"

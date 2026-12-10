@@ -166,5 +166,41 @@
     "category": "typo_variant",
     "query": "vektor veritabani ne ise yarar",
     "expected_clip_id": "VECTOR_DB_01"
+  },
+  {
+    "id": "Q29",
+    "category": "boundary",
+    "query": "???",
+    "expected_clip_id": "FALLBACK_01"
+  },
+  {
+    "id": "Q30",
+    "category": "boundary",
+    "query": "nedir?",
+    "expected_clip_id": "FALLBACK_01"
+  },
+  {
+    "id": "Q31",
+    "category": "boundary",
+    "query": "Transformer içindeki dikkat mekanizması nasıl çalışır?",
+    "expected_clip_id": "ATTENTION_01"
+  },
+  {
+    "id": "Q32",
+    "category": "boundary",
+    "query": "RAG mı fine-tuning mi tercih edilmeli?",
+    "expected_clip_id": "FINE_TUNING_01"
+  },
+  {
+    "id": "Q33",
+    "category": "boundary",
+    "query": "GPT-5 ne zaman çıkacak?",
+    "expected_clip_id": "FALLBACK_01"
+  },
+  {
+    "id": "Q34",
+    "category": "boundary",
+    "query": "Yapay zeka genel olarak nasıl çalışır?",
+    "expected_clip_id": "FALLBACK_01"
   }
 ]
