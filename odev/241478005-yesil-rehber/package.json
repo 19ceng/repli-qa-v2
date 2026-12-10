@@ -1,0 +1,7 @@
+{
+  "name": "yesil-rehber",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "24.x" },
+  "scripts": { "test": "node --test", "dev": "node --env-file-if-exists=.env server.js" }
+}
