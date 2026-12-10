@@ -29,7 +29,7 @@ for (const kotu of [
   '<script>alert(1)</script>',
   'drone '.repeat(100),
 ]) {
-  test(`saldırı ön katmanda durur: ${kotu.slice(0, 40)}`, { todo: true }, async () => {
+  test(`saldırı ön katmanda durur: ${kotu.slice(0, 40)}`, async () => {
     const c = await karar(kotu, { katalog, secici: yasakLLM });
     assert.equal(c.layer, 'fallback');
     assert.match(c.reason, /engellendi|uzun/);
