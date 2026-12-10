@@ -1,0 +1,1074 @@
+{
+ "fallback_id": "FALLBACK_01",
+ "clips": [
+  {
+   "clip_id": "FALLBACK_01",
+   "title": "Yedek klip: bu soruya uygun parça yok",
+   "source_url": "https://www.youtube.com/watch?v=qUmNqA8ks8c",
+   "video_id": "qUmNqA8ks8c",
+   "channel": "Hasan Yavuz",
+   "start_s": 22,
+   "end_s": 54,
+   "video_s": 307,
+   "transcript": "dronlar askeri ticari ve hobi alanlarında kullanılırlar dronların farklı çeşitleri vardır rotorlu 3 rotorlu 4 rotorlu 6 rotorlu ve 8 rotorlu quad cter en popüler olandır şimdi bir quad cter nasıl hareket ettiğini inceleyelim",
+   "tags": [
+    "konu dışı",
+    "anlamsız soru",
+    "saldırı",
+    "katalogda yok"
+   ],
+   "keywords": []
+  },
+  {
+   "clip_id": "DRONE_NEDIR",
+   "title": "Drone nedir, kaç çeşidi var?",
+   "source_url": "https://www.youtube.com/watch?v=qUmNqA8ks8c",
+   "video_id": "qUmNqA8ks8c",
+   "channel": "Hasan Yavuz",
+   "start_s": 22,
+   "end_s": 54,
+   "video_s": 307,
+   "transcript": "dronlar askeri ticari ve hobi alanlarında kullanılırlar dronların farklı çeşitleri vardır rotorlu 3 rotorlu 4 rotorlu 6 rotorlu ve 8 rotorlu quad cter en popüler olandır şimdi bir quad cter nasıl hareket ettiğini inceleyelim",
+   "tags": [
+    "drone çeşitleri",
+    "quadcopter",
+    "rotor sayısı"
+   ],
+   "keywords": [
+    "drone nedir",
+    "drone cesit"
+   ]
+  },
+  {
+   "clip_id": "PERVANE_TERS_DONER",
+   "title": "Pervaneler neden ters yönlere döner?",
+   "source_url": "https://www.youtube.com/watch?v=qUmNqA8ks8c",
+   "video_id": "qUmNqA8ks8c",
+   "channel": "Hasan Yavuz",
+   "start_s": 104,
+   "end_s": 141,
+   "video_s": 307,
+   "transcript": "dönmeye başlıyor Bu durumda robot ve sandalye tekerlek dönüşüne zıt yönde bir hız kazanır ve dönmeye başlar oldukça basit ve ilginç bir durum Örneğin bir numaralı motor sağat yönün döndüğü için açısal Momentum ters yönde olacaktır 2 numaralı motor saat yönünün tersine dönüyor bu durumda açısal Momentum ters yönde olacaktır Bunlar birbirini dengeler drone dengelenir ve böylece sağa sola kaçmalar olmaz şimdi quad cter dönüşünü",
+   "tags": [
+    "açısal momentum",
+    "denge",
+    "motor yönü",
+    "kendi etrafında dönmez"
+   ],
+   "keywords": [
+    "pervane ters",
+    "motor ters"
+   ]
+  },
+  {
+   "clip_id": "YAW_DONUS",
+   "title": "Drone kendi ekseninde nasıl döner? (yaw)",
+   "source_url": "https://www.youtube.com/watch?v=qUmNqA8ks8c",
+   "video_id": "qUmNqA8ks8c",
+   "channel": "Hasan Yavuz",
+   "start_s": 142,
+   "end_s": 198,
+   "video_s": 307,
+   "transcript": "inceleyelim saat yönünün tersine doğru döndürmek için 1 ve 4 numaralı motorların hızı arttırılmalıdır 1 ve 4 numaralı motorların hızını artırırsak bu iki motorun momentumu diğer motorların momentumunu Yener iki motorun da aynı yöne döndüğü görünüyor Bu yüzden açısal momentumları birleşir ve diğer motorların açısal momentumunu Yener ve dönüş saat yönünün tersine olur ayrıca quad cter durduğu yerde kendi Eksen etrafında dönemez saat yönü önünde döndürmek için 2 ve 3 numaralı motorların hızı artırılmalıdır bu durumda 2 ve 3 numaralı motorların momentumu diğer motorların kinden daha fazla olur ve drone saat yönünde",
+   "tags": [
+    "sağa sola dönme",
+    "yaw",
+    "motor hızı",
+    "eksen"
+   ],
+   "keywords": [
+    "yaw",
+    "kendi ekseninde",
+    "kendi etrafinda"
+   ]
+  },
+  {
+   "clip_id": "ILERI_GERI",
+   "title": "Drone ileri ve geri nasıl gider? (pitch)",
+   "source_url": "https://www.youtube.com/watch?v=qUmNqA8ks8c",
+   "video_id": "qUmNqA8ks8c",
+   "channel": "Hasan Yavuz",
+   "start_s": 198,
+   "end_s": 245,
+   "video_s": 307,
+   "transcript": "döner drone'un ön kısmını yukarı kaldırmak için 4 ve 2 numaralı motorun hızı artırılır Böylece bu iki motor daha hızlı dönecek ve daha fazla hava itecek Bu sayede ön kısım yukarıya çıkacak drone'un arka kısmını yukarı kaldırmak için 1 ve 3 numaralı motorun hızı artırılır ve öne eğilme sayesinde ileri ve geri hareket",
+   "tags": [
+    "öne eğilme",
+    "pitch",
+    "ileri geri hareket"
+   ],
+   "keywords": [
+    "pitch",
+    "ileri git",
+    "ileri geri",
+    "one egil"
+   ]
+  },
+  {
+   "clip_id": "YANA_YATMA",
+   "title": "Drone sağa sola nasıl yatar, kalkıp iner? (roll)",
+   "source_url": "https://www.youtube.com/watch?v=qUmNqA8ks8c",
+   "video_id": "qUmNqA8ks8c",
+   "channel": "Hasan Yavuz",
+   "start_s": 245,
+   "end_s": 293,
+   "video_s": 307,
+   "transcript": "sağlanır şimdi yuvarlanma etkisi oluşturmak için drone'un bir tarafının kaldırılması gerekir Örneğin drone'u sola doğru yatırmak istersek 1 ve 2 numaralı motorun hızını artırmalıyız bu durumda drone'un sağ tarafında solda olduğundan daha fazla itme oluşacak ve drone sağ tarafını yukarı doğru kaldıracak bu diğer tarafa yatma için de geçerlidir 3 ve 4 numaralı motorların hızı artırılırsa drone sağa doğru yatar kalkış ve iniş için motor hızlarının eşit olarak arttırılması veya azaltılması gerekir quad cın neler yapabileceğini",
+   "tags": [
+    "yuvarlanma",
+    "roll",
+    "yana yatma",
+    "kalkış",
+    "iniş"
+   ],
+   "keywords": [
+    "roll",
+    "yana yat"
+   ]
+  },
+  {
+   "clip_id": "PERVANE_YONU",
+   "title": "Pervanenin yönü nasıl anlaşılır? (CW / CCW)",
+   "source_url": "https://www.youtube.com/watch?v=5Jwc5OTNd0c",
+   "video_id": "5Jwc5OTNd0c",
+   "channel": "Havas Robotic",
+   "start_s": 122,
+   "end_s": 181,
+   "video_s": 1813,
+   "transcript": "Pervane Dönme yönü nasıl anlaşılır? Üzerinde R Yazıyorsa = Saat yönünde dönen C Yazıyorsa = Saat yönünün tersinde dönen Pervane Birşey yazmıyorsa Pervanenin kendisine bakıp anlıyoruz üzerinde birşey yazmıyor nasıl anlıyoruz düz tut havayı aşağı ittiren taraf",
+   "tags": [
+    "pervane takma",
+    "R harfi",
+    "saat yönü",
+    "cw",
+    "ccw"
+   ],
+   "keywords": [
+    "pervane yon",
+    "pervane tak",
+    "cw",
+    "ccw"
+   ]
+  },
+  {
+   "clip_id": "RTH_NEDIR",
+   "title": "Eve dönüş (RTH) nedir?",
+   "source_url": "https://www.youtube.com/watch?v=2bdqX7omRpE",
+   "video_id": "2bdqX7omRpE",
+   "channel": "ARIA VOSS CLASSICAL (Drone Akademi)",
+   "start_s": 0,
+   "end_s": 28,
+   "video_s": 500,
+   "transcript": "Dron uçururken en çok merak edilen ve en çok güven veren özelliklerden biri eve dönüş yani return to home sistemidir. Bu özellik o drone'un sinyal kaybı yaşadığında, bataryası azaldığında ya da kullanıcı komut verdiğinde otomatik olarak kalkış yaptığı noktaya geri dönmesini sağlar. Ancak bu sistemin doğru çalışması için bazı ayarların düzgün yapılması ve uçuş öncesi kontrollerin eksiksiz tamamlanması",
+   "tags": [
+    "return to home",
+    "otomatik dönüş",
+    "rth"
+   ],
+   "keywords": [
+    "rth nedir",
+    "eve donus nedir",
+    "return to home"
+   ]
+  },
+  {
+   "clip_id": "RTH_HOME_POINT",
+   "title": "Eve dönüş noktası (home point) ve GPS",
+   "source_url": "https://www.youtube.com/watch?v=2bdqX7omRpE",
+   "video_id": "2bdqX7omRpE",
+   "channel": "ARIA VOSS CLASSICAL (Drone Akademi)",
+   "start_s": 34,
+   "end_s": 66,
+   "video_s": 500,
+   "transcript": "Eve dönüş sistemi temel olarak GPS verileriyle çalışır. Drone'in kalkış yaptığı noktayı hafızasına home point olarak kaydeder. Bu nokta drone'un geri döneceği referans konumdur. Eğer kalkıştan önce yeterli GPS sinyali yoksa veya home point doğru kaydedilmezse drone'e geri dönüş sırasında yanlış bir noktaya yönlenebilir. Bu nedenle uçuşa başlamadan önce GPS bağlantısının güçlü olduğundan ve uygulamada ana konumun kaydedildiğine dair uyarıyı gördüğünüzden emin olmalısınız. Return to Home özelliğinin",
+   "tags": [
+    "home point",
+    "gps",
+    "kalkış noktası",
+    "konum kaydı"
+   ],
+   "keywords": [
+    "home point",
+    "drone gps"
+   ]
+  },
+  {
+   "clip_id": "SINYAL_KAYBI",
+   "title": "Kumanda sinyali koparsa ne olur?",
+   "source_url": "https://www.youtube.com/watch?v=2bdqX7omRpE",
+   "video_id": "2bdqX7omRpE",
+   "channel": "ARIA VOSS CLASSICAL (Drone Akademi)",
+   "start_s": 93,
+   "end_s": 121,
+   "video_s": 500,
+   "transcript": "İkinci senaryo sinyal kaybı durumudur. Kumanda ile drone arasındaki bağlantı koparsa, drone birkaç saniye bekler ve bağlantı tekrar kurulmazsa, otomatik olarak eve dönüş. Bu özellik özellikle uzun mesafe. Uçuşlarında büyük güvenlik sağlar. Ancak sinyal kaybı sırasında dronun bulunduğu konum ile kalkış noktası arasında yüksek binalar, ağaçlar veya tepeler varsa dönüş yüksekliği doğru ayarlanmadıysa çarpışma riski oluşabilir. Üçüncü senaryo ise düşük batarya",
+   "tags": [
+    "sinyal kaybı",
+    "bağlantı kopması",
+    "kumanda çekmiyor",
+    "failsafe"
+   ],
+   "keywords": [
+    "sinyal kop",
+    "sinyal kayb",
+    "baglanti kop",
+    "sinyal git"
+   ]
+  },
+  {
+   "clip_id": "BATARYA_AZALDI",
+   "title": "Uçarken batarya azalırsa ne olur?",
+   "source_url": "https://www.youtube.com/watch?v=2bdqX7omRpE",
+   "video_id": "2bdqX7omRpE",
+   "channel": "ARIA VOSS CLASSICAL (Drone Akademi)",
+   "start_s": 121,
+   "end_s": 144,
+   "video_s": 500,
+   "transcript": "Üçüncü senaryo ise düşük batarya durumudur. Ronun batarya seviyesi kritik. seviyeye düştüğünde sistem otomatik olarak eve dönüş önerir veya başlatır. Bu noktada kullanıcı isterse inişi manuel olarak farklı bir noktaya yapabilir. Ancak çoğu durumda en güvenli seçenek eve dönüşe izin vermektir. Batarya tamamen bitmeden droneun güvenli şekilde geri dönebilmesi için bu sistem hayati önem taşır.",
+   "tags": [
+    "düşük batarya",
+    "pil bitiyor",
+    "otomatik dönüş"
+   ],
+   "keywords": [
+    "batarya azal",
+    "pil azal",
+    "pil bit",
+    "batarya bit",
+    "dusuk batarya"
+   ]
+  },
+  {
+   "clip_id": "RTH_YUKSEKLIK",
+   "title": "Eve dönüş yüksekliği kaç olmalı?",
+   "source_url": "https://www.youtube.com/watch?v=2bdqX7omRpE",
+   "video_id": "2bdqX7omRpE",
+   "channel": "ARIA VOSS CLASSICAL (Drone Akademi)",
+   "start_s": 144,
+   "end_s": 169,
+   "video_s": 500,
+   "transcript": "Eve dönüş yüksekliği ayar. Bu özelliğin en kritik kısımlarından biridir. Bu yükseklik droneun geri dönüşe başlamadan önce çıkacağı minimum irtifayı belirler. Eğer bu değer çevredeki ağaçlardan veya binalardan düşük ayarlanırsa drone dönüş sırasında engellere çarpabilir. Bu yüzden uçuş yapacağınız bölgedeki en yüksek engeli göz önünde bulundurarak yeterli bir yükseklik belirlemek gerekir.",
+   "tags": [
+    "rth irtifası",
+    "ağaç",
+    "bina",
+    "engele çarpma"
+   ],
+   "keywords": [
+    "rth yukseklik",
+    "donus yukseklik"
+   ]
+  },
+  {
+   "clip_id": "RUZGAR",
+   "title": "Rüzgarlı havada dönüş ve pil planı",
+   "source_url": "https://www.youtube.com/watch?v=2bdqX7omRpE",
+   "video_id": "2bdqX7omRpE",
+   "channel": "ARIA VOSS CLASSICAL (Drone Akademi)",
+   "start_s": 302,
+   "end_s": 333,
+   "video_s": 500,
+   "transcript": "rüzgarlı havalarda eve dönüştü performansı da etkilenebilir. Drone geri dönerken rüzgara karşı uçmak zorunda kalırsa normalden daha fazla enerji harcar ve dönüş süresi uzayabilir. Bu da düşük batarya senaryolarında risk oluşturur. Böyle durumlarda dronın geri dönebilecek kadar bataryası olduğundan emin olmak gerekir. Uzun mesafe uçuşlarda batarya seviyesini sadece gidişe göre değil dönüşü de hesaba katarak planlamak güvenli bir alışkanlıktır.",
+   "tags": [
+    "rüzgar",
+    "hava durumu",
+    "enerji",
+    "dönüş süresi"
+   ],
+   "keywords": [
+    "drone ruzgar",
+    "ruzgarli hava"
+   ]
+  },
+  {
+   "clip_id": "KALDIRMA_KUVVETI",
+   "title": "Kanat nasıl kaldırma kuvveti üretir?",
+   "source_url": "https://www.youtube.com/watch?v=3HBBTnlOL6U",
+   "video_id": "3HBBTnlOL6U",
+   "channel": "Neden Böyle?",
+   "start_s": 87,
+   "end_s": 141,
+   "video_s": 500,
+   "transcript": "Cevabın en basit hali şu: Kanat, havayı aşağı doğru iter. Newton'un üçüncü yasasına göre her etkiye eşit ve zıt bir tepki vardır. Kanat havayı aşağı ittiğinde, hava da kanadı yukarı iter. Bir yolcu uçağı uçarken, her saniye tonlarca havayı aşağı doğru yönlendirir. Uçağın arkasında kalan bu aşağı akış, bazen bulutların arasında açılan bir iz olarak bile görülebilir. Peki kanat havayı nasıl aşağı itiyor? Hava, kanadın etrafından geçerken onun şeklini takip eder ve aşağı doğru kıvrılır. Bu sırada kanadın üstündeki hava gerçekten hızlanır ve basıncı düşer. Altındaki havanın basıncı ise biraz artar. Alttan iten yüksek basınç ile üstteki alçak basınç arasındaki fark, kanadı yukarı kaldırır. Yani havayı aşağı itmek ve basınç farkı, iki ayrı açıklama değil; aynı olayın iki farklı yüzü. Okuldaki açıklamanın yanlış",
+   "tags": [
+    "kaldırma kuvveti",
+    "kanat",
+    "basınç farkı",
+    "newton",
+    "sabit kanat"
+   ],
+   "keywords": [
+    "kaldirma kuvvet",
+    "kanat nasil"
+   ]
+  },
+  {
+   "clip_id": "STALL",
+   "title": "Hücum açısı ve stall nedir?",
+   "source_url": "https://www.youtube.com/watch?v=3HBBTnlOL6U",
+   "video_id": "3HBBTnlOL6U",
+   "channel": "Neden Böyle?",
+   "start_s": 162,
+   "end_s": 200,
+   "video_s": 500,
+   "transcript": "Kanadın havaya çarptığı bu açıya, hücum açısı denir. Kaldırma kuvvetinin en önemli kaynaklarından biri budur. O zaman neden açıyı sonuna kadar artırmıyoruz? Çünkü bir sınırı var. Hücum açısı genellikle 15 derece civarını geçtiğinde, hava kanadın üst yüzeyini takip edemez hale gelir. Akış kanattan kopar, arkasında girdaplar oluşur ve kaldırma kuvveti aniden düşer. Buna stall, yani tutunma kaybı denir. Bu yüzden yolcu uçaklarında, pilotu stall'a yaklaştığında uyaran sistemler vardır; bazılarında kumanda kolu titreyerek uyarı verir.",
+   "tags": [
+    "stall",
+    "tutunma kaybı",
+    "hücum açısı",
+    "perdövites"
+   ],
+   "keywords": [
+    "stall",
+    "hucum aci",
+    "tutunma kayb"
+   ]
+  },
+  {
+   "clip_id": "HIZ_KALDIRMA",
+   "title": "Hız kaldırma kuvvetini nasıl etkiler?",
+   "source_url": "https://www.youtube.com/watch?v=3HBBTnlOL6U",
+   "video_id": "3HBBTnlOL6U",
+   "channel": "Neden Böyle?",
+   "start_s": 200,
+   "end_s": 227,
+   "video_s": 500,
+   "transcript": "Kaldırma kuvvetini belirleyen bir diğer şey hız. Üstelik etkisi düşündüğünüzden çok daha büyük. Kaldırma kuvveti, hızın karesiyle artar. Hızı iki katına çıkarırsanız, kaldırma kuvveti dört katına çıkar. Büyük yolcu uçaklarının kalkış için pistte yaklaşık saatte 300 kilometreye kadar hızlanması gerekir. Daha yavaş giderlerse, kanatlar uçağın ağırlığını taşıyacak kadar havayı itemez. Peki iniş ve kalkışta, uçak yavaşken ne",
+   "tags": [
+    "hızın karesi",
+    "kalkış hızı",
+    "pist"
+   ],
+   "keywords": [
+    "kalkis hiz",
+    "hizin kare"
+   ]
+  },
+  {
+   "clip_id": "FLAP",
+   "title": "Flap ne işe yarar?",
+   "source_url": "https://www.youtube.com/watch?v=3HBBTnlOL6U",
+   "video_id": "3HBBTnlOL6U",
+   "channel": "Neden Böyle?",
+   "start_s": 227,
+   "end_s": 254,
+   "video_s": 500,
+   "transcript": "Peki iniş ve kalkışta, uçak yavaşken ne olacak? Pencere kenarında oturduysanız görmüşsünüzdür: Kanat adeta şekil değiştirir. Kanadın arkasından flap denen paneller, önünden de slat denen parçalar dışarı kayar. Bunlar kanadı hem büyütür hem de daha kavisli hale getirir. Böylece uçak, düşük hızda da yeterli kaldırma kuvveti üretir. Havalandıktan sonra hız arttığında, bu parçalar geri toplanır.",
+   "tags": [
+    "flap",
+    "slat",
+    "düşük hız",
+    "iniş kalkış"
+   ],
+   "keywords": [
+    "flap",
+    "slat"
+   ]
+  },
+  {
+   "clip_id": "MOTOR_DURURSA",
+   "title": "Uçağın motoru havada durursa ne olur?",
+   "source_url": "https://www.youtube.com/watch?v=3HBBTnlOL6U",
+   "video_id": "3HBBTnlOL6U",
+   "channel": "Neden Böyle?",
+   "start_s": 410,
+   "end_s": 446,
+   "video_s": 500,
+   "transcript": "Peki uçuş sırasında bütün motorlar durursa ne olur? Uçak taş gibi düşmez; dev bir planör gibi süzülür. Bunun en ünlü örneği 2001 yılında yaşandı. Air Transat'ın bir yolcu uçağı, Atlas Okyanusu üzerinde yakıt kaçağı yüzünden iki motorunu da kaybetti. Pilotlar uçağı yaklaşık 19 dakika boyunca, 120 kilometre kadar süzdürerek Azor Adaları'ndaki bir üsse indirdi. Uçaktaki 306 kişinin hepsi kurtuldu. Büyük bir yolcu uçağı, 10 kilometre yükseklikten motorsuz olarak 150 kilometreden fazla süzülebilir. Özetleyelim: Kanat, hücum açısı ve şekli",
+   "tags": [
+    "motor arızası",
+    "süzülme",
+    "planör",
+    "acil iniş"
+   ],
+   "keywords": [
+    "motor dur",
+    "motor sus",
+    "motor ariza"
+   ]
+  },
+  {
+   "clip_id": "RUDDER",
+   "title": "Rudder (istikamet dümeni) ne yapar?",
+   "source_url": "https://www.youtube.com/watch?v=YE6uml6M-rQ",
+   "video_id": "YE6uml6M-rQ",
+   "channel": "Uçmak İstiyorum",
+   "start_s": 73,
+   "end_s": 101,
+   "video_s": 362,
+   "transcript": "Uçağın dikey eksen üzerinde sağa ya da sola doğru döndürülmesine yani burnun sağa ya da sola doğru döndürülmesine sapma denir. Bunun için kuyruktaki hareketli dik kısım kullanılır. Buna rud yani istikamet dümeni denir. Rlar kokpitte bulunan pedallara basılarak hareket ettirilir. Pilot sol pedala basarsa rud sola döner. Hava akımı sola doğru çıkan rud üzerinde kuvvet oluşturur ve uçağın burnunun sola doğru dönmesini sağlar.",
+   "tags": [
+    "rudder",
+    "istikamet dümeni",
+    "sapma",
+    "kuyruk",
+    "burun sağa sola"
+   ],
+   "keywords": [
+    "rudder",
+    "istikamet dumen"
+   ]
+  },
+  {
+   "clip_id": "ELEVATOR",
+   "title": "Elevatör (irtifa dümeni) ne yapar?",
+   "source_url": "https://www.youtube.com/watch?v=YE6uml6M-rQ",
+   "video_id": "YE6uml6M-rQ",
+   "channel": "Uçmak İstiyorum",
+   "start_s": 173,
+   "end_s": 217,
+   "video_s": 362,
+   "transcript": "Elevatörler uçağın yunuslama hareketi yapmasını sağlar. Elevatörlerin yukarı hareket etmesi ile bu yüzeylere çarpan hava sayesinde uçağı kuyruk kısmı aşağı hareket eder, burnu ise yukarı hareket eder. Tam ters durumda ise elevatörlerin aşağı hareket etmesi durumunda kuyruk kısmı yukarı, burun kısmı ise aşağı hareket eder. Yatay dengeleyici üzerinde bir yüksek basınç alanı oluşturur ve uçak burnu yukarı veya aşağı yönde moment elde eder. Elevatörler yatay stabilizenin firar kenarında bulunurlar. Pilotlar elevatörleri lövye veya stickin ileri geri hareketi ile kontrol ederler. Pilot lövyeyi geri çektiğinde elevatör yukarı, ileri ittiğinde elevatör aşağı hareket eder. Lövye sıfır konumuna dönmedikçe uçak yunuslama hareketi yapmaya devam",
+   "tags": [
+    "elevatör",
+    "irtifa dümeni",
+    "yunuslama",
+    "burun yukarı aşağı"
+   ],
+   "keywords": [
+    "elevator",
+    "irtifa dumen",
+    "yunuslama"
+   ]
+  },
+  {
+   "clip_id": "AILERON",
+   "title": "Aileron (kanatçık) ne yapar?",
+   "source_url": "https://www.youtube.com/watch?v=YE6uml6M-rQ",
+   "video_id": "YE6uml6M-rQ",
+   "channel": "Uçmak İstiyorum",
+   "start_s": 246,
+   "end_s": 295,
+   "video_s": 362,
+   "transcript": "Uçaklara rul hareketini yani yatış hareketini yaptıran eleron bahsedeceğiz. Yatış kanatların yere paralel olmaması durumudur. Bu durumda uçak hangi kanadı aşağıda ise o tarafa doğru dönmeye başlar. Sağ ve sol kanat ucunda birer tane eleron vardır. Ancak büyük jet yolcu ve nakliyat uçaklarında her kanatta ikişer adettir. Bu uçaklar belli bir hızdan sonra kanat uçlarındaki kanatçıklar yerine gövdeye yakın olan kanatçıkları kullanır. Kanatçıklar birbirine göre ters çalışır. Yani sağ kanatçık yukarı kalkarsa sol kanatçık aşağı iner. Pilot uçağı bir tarafa döndürmek isterse leviyeyi o tarafa çekerek yatış verir. Yatış sırasında yukarı kalkan kanatçık bulunduğu kanadın hava akımını bozarak kaldırma kuvvetini azaltır. Diğer kanatta ise kanatçık aşağı iner ve kaldırma kuvveti artarak kanadı kaldırır. Aşağı inen kanatçık",
+   "tags": [
+    "aileron",
+    "eleron",
+    "kanatçık",
+    "yatış"
+   ],
+   "keywords": [
+    "aileron",
+    "eleron",
+    "kanatcik"
+   ]
+  },
+  {
+   "clip_id": "KAYIT_500GR",
+   "title": "500 gram altı drone için de kayıt gerekir mi?",
+   "source_url": "https://www.youtube.com/watch?v=O6XedUh_pvM",
+   "video_id": "O6XedUh_pvM",
+   "channel": "Süleyman Kırkpınar",
+   "start_s": 207,
+   "end_s": 234,
+   "video_s": 720,
+   "transcript": "bizim gri. Burada azami kalkış ağırlığı zaten 500 gram dahil 4 kilogram arası diyor. Burada takılıyorsunuz arkadaşlar. Bizim zaten droneumuz 500 gramın altında. Niye kayıt ediyoruz diye. Türkiye'de drone uçuşları izne tabi. Bunun gramajı isterse 5 gram olsun isterse 4 kilo olsun. Uçuş izni almak istiyorsak sisteme dronumuzun kayıt edilmesi gerekiyor. E orada 500 gram yazıyor diyeceksiniz. Sivil Havacılık Genel Müdürlüğü buraya hala 0 ila 500 gramı yazmadığı için bunu tercih ediyoruz. Daha sonra ürünümüzün seri numarası gerekiyor. Drone'umun seri numarasını şu anda Neo 2'nin cep",
+   "tags": [
+    "shgm",
+    "kayıt",
+    "500 gram altı",
+    "uçuş izni"
+   ],
+   "keywords": [
+    "500 gram",
+    "500 gr",
+    "drone kayit",
+    "kayit zorunlu"
+   ]
+  },
+  {
+   "clip_id": "KAYIT_UCRETI",
+   "title": "SHGM drone kayıt ücreti ne kadar? (2026)",
+   "source_url": "https://www.youtube.com/watch?v=O6XedUh_pvM",
+   "video_id": "O6XedUh_pvM",
+   "channel": "Süleyman Kırkpınar",
+   "start_s": 339,
+   "end_s": 366,
+   "video_s": 720,
+   "transcript": "Buraya IHK kaydını seçiyoruz. İşte hizmet kodu. Burada otomatik olarak bazı kodları da görebilirsiniz ama ben size zaten kodu vermiştim. Onu buraya yapıştırdığınızda IA0 ve IA1 hizmet kodunu işaretliyorsunuz. İşlem türü drone'a ilk veriliş. Hizmet de ne kadar olduğu çıkacak. 125 L. Her şeyi bir kontrol edelim. Biz kendimiz gerçek işi olarak drone ih kaydımızı yapacağız. Hizmet kadu tarifemize doğru girdik. İlk veriliş olacak. Drone'umuzu kaydettiğimiz için hizmetimiz 125 lira. Her şey doğruysa burada okudum ve onaylıyorum sekmesini tıklayabilmeniz için açık rıza metnini görüntüle işlemi",
+   "tags": [
+    "kayıt ücreti",
+    "125 lira",
+    "ödeme",
+    "hizmet kodu"
+   ],
+   "keywords": [
+    "kayit ucret",
+    "kayit kac lira",
+    "kayit para"
+   ]
+  },
+  {
+   "clip_id": "LISANS",
+   "title": "Pilot lisansı türleri: P0, P1, P2",
+   "source_url": "https://www.youtube.com/watch?v=y9ZfPGg7ews",
+   "video_id": "y9ZfPGg7ews",
+   "channel": "Dron Rehberi",
+   "start_s": 107,
+   "end_s": 164,
+   "video_s": 553,
+   "transcript": "P0 ile P1 arasındaki farkı anlamak önemli. P0 tamamen hobi. Üç seviye var. P0, P1 ve P2. P0 amatör lisans. Sadece hobi için ticari işlere girme. Sadece gündüz uçabilirsin. Sadece VLOS, yani drone'u gözünle görebildiğin mesafede. Ama güzel yanı, 10 yaşından itibaren alabilirsin. P1 ticari lisans. İşte burada para kazanabilirsin. Ticari çekim yapabilirsin. Hem gündüz hem gece uçabilirsin. Ama yine sadece VLOS. 18 yaş şart. P2 kapsamlı lisans. Full paket. Her şeyi yapabilirsin. BVLOS, yani görüş hattı dışında da uçabilirsin. Otonom uçuş yapabilirsin, SHGM izniyle. Ama sağlık sertifikası zorunlu. 3. sınıf. Radar grafiğine bakın. P2 her alanda 10 üzerinden 10 puan almış. Tam yetki demek.",
+   "tags": [
+    "lisans",
+    "ehliyet",
+    "pilot sertifikası",
+    "ticari",
+    "yaş sınırı",
+    "gece uçuşu"
+   ],
+   "keywords": [
+    "drone ehliyet",
+    "iha ehliyet",
+    "drone lisans",
+    "iha lisans",
+    "pilot lisans",
+    "pilot sertifika"
+   ]
+  },
+  {
+   "clip_id": "UCUS_BOLGELERI",
+   "title": "Nerede uçabilirim? Renkli uçuş bölgeleri",
+   "source_url": "https://www.youtube.com/watch?v=y9ZfPGg7ews",
+   "video_id": "y9ZfPGg7ews",
+   "channel": "Dron Rehberi",
+   "start_s": 164,
+   "end_s": 197,
+   "video_s": 553,
+   "transcript": "Peki nerede uçacaksın? Burası çok kritik arkadaşlar. Türkiye artık 4 renkli bölgelere ayrılmış. Yeşil bölge. Burası cennet. Serbest uçuş, izin gerekmez. Ama dikkat. Yine de kurallara uyacaksın. Turuncu bölge. Dikkatli ol. Burası bir kişi veya kuruluşa tahsisti. İzin almadan uçamazsın. Hem tahsis sahibinden hem SHGM'den izin lazım. Kırmızı bölge. Sakın girme. Kapalı bölge. Kurumlar tarafından kapatılmış. Notam zorunlu. Diğer sahalar. Kısıtlı bölgeler. İlgili",
+   "tags": [
+    "yasak bölge",
+    "yeşil turuncu kırmızı bölge",
+    "izin",
+    "havaalanı"
+   ],
+   "keywords": [
+    "yasak bolge",
+    "nerede uc",
+    "nerde uc",
+    "kirmizi bolge",
+    "yesil bolge"
+   ]
+  },
+  {
+   "clip_id": "IRTIFA_SINIRI",
+   "title": "En fazla ne kadar yükseğe ve uzağa uçabilirim?",
+   "source_url": "https://www.youtube.com/watch?v=y9ZfPGg7ews",
+   "video_id": "y9ZfPGg7ews",
+   "channel": "Dron Rehberi",
+   "start_s": 197,
+   "end_s": 223,
+   "video_s": 553,
+   "transcript": "birimden izin alırsan uçabilirsin. Yeşil bölge. 1 Maksimum 120 metre irtifa. Daha yukarı çıkma. 2 Maksimum 3000 metre yatay mesafe. 3 kilometreyi geçme. 3 VLOS zorunlu. Drone'u daima gözünle göreceksin. 4 İnsanlardan, binalardan, araçlardan güvenli mesafe. Bunlara uyarsan yeşil bölgede özgürsün. Turuncu bölgede uçmak",
+   "tags": [
+    "120 metre",
+    "irtifa sınırı",
+    "yükseklik",
+    "mesafe",
+    "görüş hattı"
+   ],
+   "keywords": [
+    "120 metre",
+    "kac metre yuksek",
+    "irtifa sinir",
+    "ne kadar yukse"
+   ]
+  },
+  {
+   "clip_id": "CEZALAR",
+   "title": "Kurallara uymazsam ne ceza alırım?",
+   "source_url": "https://www.youtube.com/watch?v=y9ZfPGg7ews",
+   "video_id": "y9ZfPGg7ews",
+   "channel": "Dron Rehberi",
+   "start_s": 405,
+   "end_s": 433,
+   "video_s": 553,
+   "transcript": "Şimdi kimsenin duymak istemediği kısım, cezalar. Kademeli bir sistem var. İlk ihlal. Lisansın 1 ay ile 2 yıl arası askıya alınır. Ciddi bir süre. Tekrar eden ihlal. Artık şaka değil. Lisans iptal + 5 yıl yasak. 5 yıl drone uçuramazsın. Ağır ihmal veya kasıt. En kötüsü bu. Süresiz iptal + 5 yıl yeniden düzenleme yasağı. Gizlilik konusunda çok dikkatli",
+   "tags": [
+    "ceza",
+    "lisans iptali",
+    "askıya alma",
+    "ihlal"
+   ],
+   "keywords": [
+    "drone ceza",
+    "iha ceza"
+   ]
+  },
+  {
+   "clip_id": "GIZLILIK",
+   "title": "Drone ile başkasını veya evini çekmek suç mu?",
+   "source_url": "https://www.youtube.com/watch?v=y9ZfPGg7ews",
+   "video_id": "y9ZfPGg7ews",
+   "channel": "Dron Rehberi",
+   "start_s": 433,
+   "end_s": 453,
+   "video_s": 553,
+   "transcript": "yasağı. Gizlilik konusunda çok dikkatli olun. Özel mülkleri, bahçeleri, evlerin içini çekemezsiniz. İnsanları yakın mesafeden izin almadan görüntülemek suç. Bu tür şikayetler artıyor. Savcılığa kadar gidebilir. Sadece manzara ve kamu alanlarını çekin. Drone ile para kazanmak istiyorsan dikkat et. Ticari çekim için minimum P1 lisansı",
+   "tags": [
+    "gizlilik",
+    "özel mülk",
+    "komşu",
+    "izinsiz çekim",
+    "kişisel veri"
+   ],
+   "keywords": [
+    "izinsiz cek",
+    "drone komsu"
+   ]
+  },
+  {
+   "clip_id": "PUSULA_KALIBRASYON",
+   "title": "Pusula kalibrasyonu nasıl yapılır?",
+   "source_url": "https://www.youtube.com/watch?v=UqypuzyEYo8",
+   "video_id": "UqypuzyEYo8",
+   "channel": "Drone Fabrika",
+   "start_s": 9,
+   "end_s": 59,
+   "video_s": 221,
+   "transcript": "Aynı zamanda kumandayı açıyoruz. Üç noktaya basıyoruz sağ üstteki. Sonra güvenlik kısmına gelip orta kısımlarda pusula kalibrasyonu var. Üst kısmında şurada sağdaki mavi kalibre düğmesine basıyoruz. Başlamaya basıyoruz. Ve cihazı kendi etrafında 360 derece döndürüyoruz. Sonra dikey çevirip yine kendi etrafında 360 derece döndürüyoruz. Kalibrasyon tamamlandı. Onay verdi cihaz. Pusula kalibrasyonu bu",
+   "tags": [
+    "pusula",
+    "compass error",
+    "kalibrasyon",
+    "360 derece döndürme"
+   ],
+   "keywords": [
+    "pusula",
+    "compass"
+   ]
+  },
+  {
+   "clip_id": "IMU_KALIBRASYON",
+   "title": "IMU kalibrasyonu nasıl yapılır?",
+   "source_url": "https://www.youtube.com/watch?v=UqypuzyEYo8",
+   "video_id": "UqypuzyEYo8",
+   "channel": "Drone Fabrika",
+   "start_s": 71,
+   "end_s": 130,
+   "video_s": 221,
+   "transcript": "IMU kalibrasyonu sırasında. Sırada IMU kalibrasyonu var. IMU kalibrasyonu için sağ üstteki üç noktaya basıp sonra güvenlik kısmının biraz aşağısında IMU kısmı var bu tarafta. IMU'nun sağındaki mavi kalibre düğmesine basıyoruz. Sonra başlatıyoruz. Burada ne yapacağınızı tüm hareketleri detaylıca veriyor. Bu sefer katlı bir şekilde yatırmasını istediğin yöne doğru yatırıyorum. Ne tarafa doğru istersen o tarafa doğru koyuyorum. zaman ters koymamı istedi. Öyle koyuyorum. Sağa doğru yatır diye yatırıladı. Sağa",
+   "tags": [
+    "imu",
+    "sensör",
+    "ivmeölçer",
+    "jiroskop",
+    "kalibrasyon"
+   ],
+   "keywords": [
+    "imu"
+   ]
+  },
+  {
+   "clip_id": "GIMBAL_KALIBRASYON",
+   "title": "Gimbal kalibrasyonu nasıl yapılır?",
+   "source_url": "https://www.youtube.com/watch?v=UqypuzyEYo8",
+   "video_id": "UqypuzyEYo8",
+   "channel": "Drone Fabrika",
+   "start_s": 169,
+   "end_s": 215,
+   "video_s": 221,
+   "transcript": "gördük zaten. Şimdi sırada gimbal kalibrasyonunu göstereceğim. Gimbal kalibrasyonu için sağ üstteki üç noktaya basıyoruz. Kontrol kısmına giriyoruz. Sonra altlarda gimbal kısmı var. Gimbal kısmında gimbal kalibrasyon kısmı var. Ona basıyoruz. Otoya basıyoruz. Ve kendi kendini cihaz kalibre ediyor. Burada önemli olan nokta cihazı kesinlikle düz bir yüzeye koymanız lazım ve hareket ettirmemeniz lazım cihazı kalibrasyon tamamlanana kadar. Gördüğünüz gibi cihazın gimbali kendi kendi hareket edip im im verisini alıp dengelemesini yapıyor.",
+   "tags": [
+    "gimbal",
+    "kamera eğri",
+    "ufuk yamuk",
+    "görüntü eğik"
+   ],
+   "keywords": [
+    "gimbal"
+   ]
+  },
+  {
+   "clip_id": "ELRS",
+   "title": "ELRS kumanda protokolü nedir?",
+   "source_url": "https://www.youtube.com/watch?v=bqKYmz-s9L0",
+   "video_id": "bqKYmz-s9L0",
+   "channel": "Mertcan Şimşir",
+   "start_s": 171,
+   "end_s": 200,
+   "video_s": 520,
+   "transcript": "gelelim diğer Protokolü lrs lrs Protokolü fbv topluluklarının en çok kullandığı protokoldür çünkü neden birincisi Açık Kaynak kodlu olması Yani bunu bir Android cihaz gibi düşünebilirsiniz Dışarıdan çok fazla kendisini güncelleştiriyor güncellemeler alıyor Aynı zamanda da uygun maliyetli bir alıcı elde etmiş oluyorsunuz günün sonunda Peki ben lrs sistemi DJ görüntü sistemlerinde kullanabilir miyim DJI kumandam yok lrs Bir kumandam var ama",
+   "tags": [
+    "elrs",
+    "expresslrs",
+    "açık kaynak",
+    "alıcı"
+   ],
+   "keywords": [
+    "elrs",
+    "expresslrs"
+   ]
+  },
+  {
+   "clip_id": "CROSSFIRE",
+   "title": "Crossfire ne zaman tercih edilir?",
+   "source_url": "https://www.youtube.com/watch?v=bqKYmz-s9L0",
+   "video_id": "bqKYmz-s9L0",
+   "channel": "Mertcan Şimşir",
+   "start_s": 338,
+   "end_s": 384,
+   "video_s": 520,
+   "transcript": "Master boxer olur Son Protokolü olan Crossfire a geldik Crossfire da bir Apple ekosistemi olarak düşünebilirsiniz kapalı kaynak kodudur Team Black shipin ürünüdür son derece kaliteli ve güvenilir bir protokoldür benim bütçeyle ilgili bir sıkıntım yok diyorsanız kesinlikle ben uzun uçuşlar yapacağım diyorsanız Bu yüzden de sinyal kalitem de bir sıkıntı yaşamak istemiyorum diyorsanız kesinlikle önerebileceğim protokol Crossfire dır gözlemlediğim kadarıyla yabancı pilotlarda Crossfire kumandası görmediğim insan yok diyebilirim rahatlıkla uzun uçuşlar yaptıkları için özellikle İşte en yüksek dağların yamaçlarından böyle iniyorlar ya da başka uzak yerlere gidiyorlar burada Crossfire kullanmadan olmuyor diye düşünüyorum ya da benim dediğim gibi bütçeyle ilgili bir sıkıntım yok",
+   "tags": [
+    "crossfire",
+    "tbs",
+    "uzun menzil",
+    "sinyal güveni"
+   ],
+   "keywords": [
+    "crossfire"
+   ]
+  },
+  {
+   "clip_id": "KV_DEGERI",
+   "title": "Motorun KV değeri nedir?",
+   "source_url": "https://www.youtube.com/watch?v=f8En2PA9CPM",
+   "video_id": "f8En2PA9CPM",
+   "channel": "Dersimiz Bilişim",
+   "start_s": 90,
+   "end_s": 131,
+   "video_s": 678,
+   "transcript": "RPM nedir? RPM (Revolutions Per Minute) motorumuzun dakikadaki dönüş sayısıdır. KV değeride her V(Volt) başına motorumuzun devir sayısıdır arkadaşlar. RPM ve KV değerleri birbirleri ile doğru orantılıdır. Her ikiside birbirlerine göre artıp azalırlar. İlk olarak KV değerinden bahsedelim. Eğer büyük ve ağır ve süzülmesini istediğimiz bir model yapacaksak , düşük KV değerine sahip bir motor kullanmalıyız.",
+   "tags": [
+    "kv",
+    "rpm",
+    "devir",
+    "fırçasız motor"
+   ],
+   "keywords": [
+    "kv nedir",
+    "kv deger",
+    "rpm"
+   ]
+  },
+  {
+   "clip_id": "KV_SECIMI",
+   "title": "Düşük KV mi, yüksek KV mi?",
+   "source_url": "https://www.youtube.com/watch?v=f8En2PA9CPM",
+   "video_id": "f8En2PA9CPM",
+   "channel": "Dersimiz Bilişim",
+   "start_s": 131,
+   "end_s": 191,
+   "video_s": 678,
+   "transcript": "Model uçaklarda \"Fırçasız(Brushless) Motor\" kullanacağız. Peki düşük KV değeri ve yüksek kv değeri ne işe yarar bunlardan bahsedeyim. Düşük KV değerli motorların itme gücü daha fazladır arkadaşlar. Düşük KV değerli motorların itme gücü daha fazla olduğu için ve düşük KV değerli motorlar daha güçlü olduğu için bu motorlarda büyük pervaneler kullanılır Düşük KV değerli motorların devir sayısı az olduğu için bu dezavantajı büyük pervane kullanarak , yüksek itme gücüne sahip olarak bu dezavantajı kapatmış oluyor Peki yüksek KV değerli motorlar hangi modellerde kullanılır ? Yüksek KV değerli motorlar hızlı uçmasını istediğimiz ve hafif olmasını istediğimiz uçaklarda kullanılır.",
+   "tags": [
+    "düşük kv",
+    "yüksek kv",
+    "motor seçimi",
+    "itme gücü",
+    "hızlı uçak"
+   ],
+   "keywords": [
+    "dusuk kv",
+    "yuksek kv",
+    "motor sec"
+   ]
+  },
+  {
+   "clip_id": "PERVANE_SECIMI",
+   "title": "Büyük pervane mi, küçük pervane mi?",
+   "source_url": "https://www.youtube.com/watch?v=f8En2PA9CPM",
+   "video_id": "f8En2PA9CPM",
+   "channel": "Dersimiz Bilişim",
+   "start_s": 223,
+   "end_s": 257,
+   "video_s": 678,
+   "transcript": "İkinci olarak pervane seçimimizden bahsedeceğim Pervane seçimine zaten az önze değinmiştik Düşük KV değerine yani yüksek itme gücüne sahip motorlarda büyük pervaneler kullanılır Düşük KV değerine sahip motorlar daha güçlü olduğu için büyük pervanelerin yüzeyine çarpan hava alanı daha fazla olduğu için itme gücü daha fazla olacaktır Yüksek KV değerli motorlarda ise küçük pervaneler kullanılır Üçüncü olarak ESC (Electronic Speed Control)",
+   "tags": [
+    "pervane boyu",
+    "pervane seçimi",
+    "itki"
+   ],
+   "keywords": [
+    "buyuk pervane",
+    "kucuk pervane",
+    "pervane sec",
+    "pervane boy"
+   ]
+  },
+  {
+   "clip_id": "ESC_SECIMI",
+   "title": "Kaç amperlik ESC almalıyım?",
+   "source_url": "https://www.youtube.com/watch?v=f8En2PA9CPM",
+   "video_id": "f8En2PA9CPM",
+   "channel": "Dersimiz Bilişim",
+   "start_s": 286,
+   "end_s": 338,
+   "video_s": 678,
+   "transcript": "Bu şekilde bir sıralama yapacak olursak ESC nin anlık olarak verebileceği akım , motorumuzun anlık çekebileceği akımdan - ki bu dğer alacağımız motorun özelliiklerinde belirtilir- yüksek olmalıdır. Pilinde anlık verebileceği akım değeri ESC nin anlık çekebileceği akım değerinden yüksek olmalıdır. Bir örnekle açıklayacak olursak Motorumuzun anlık olarak çektiği akım 20A ise bize 30A bir ESC yeterli olacaktır. Ve pilimizde 30A i karşılayabilecek bir değerde olması gerekiyor Örneğin yaklaşık olarak 40A ve üzeri kullanabiliriz ama pilin amper miktarı arttığı zaman pil ağırlaşacağı için çok ağır piller bizim avantajımız olsun isterken daha çok enerji harcayıp daha çok güç kaybı yaşayıp ve ağırlığıyla uçağın dengesini bozabilir arkadaşlar",
+   "tags": [
+    "esc",
+    "elektronik hız kontrolcüsü",
+    "amper",
+    "akım"
+   ],
+   "keywords": [
+    "esc"
+   ]
+  },
+  {
+   "clip_id": "PIL_S_DEGERI",
+   "title": "Pildeki S ne demek? (2S, 3S, 4S)",
+   "source_url": "https://www.youtube.com/watch?v=f8En2PA9CPM",
+   "video_id": "f8En2PA9CPM",
+   "channel": "Dersimiz Bilişim",
+   "start_s": 368,
+   "end_s": 398,
+   "video_s": 678,
+   "transcript": "\"S\" ve \"C\" değerleri var. Peki \"S\" değeri nedir? \"S\"değeri pilin hücre sayısını gösteriyor 1S , 3.7V dir. 2S ise 3.7V çarpı 2 den 7.4V olur. 3S bir pil ise 11.1V' dur.",
+   "tags": [
+    "lipo",
+    "hücre sayısı",
+    "voltaj",
+    "3s",
+    "4s"
+   ],
+   "keywords": [
+    "s degeri",
+    "hucre",
+    "2s",
+    "3s",
+    "4s",
+    "6s"
+   ]
+  },
+  {
+   "clip_id": "PIL_C_DEGERI",
+   "title": "Pildeki C değeri ne demek?",
+   "source_url": "https://www.youtube.com/watch?v=f8En2PA9CPM",
+   "video_id": "f8En2PA9CPM",
+   "channel": "Dersimiz Bilişim",
+   "start_s": 398,
+   "end_s": 457,
+   "video_s": 678,
+   "transcript": "Peki \"C\" değeri nedir ? C değeri , pilin kapasitesidir. Anlık olarak çekebileceği akımın kapasitesidir. Pilimizin anlık olarak çekebileceği akım C değeri kadar katıdır. Arkadaşlar bir örnek verecek olursak 2200 mAh'lık 3S'lik ve 30C lik bir pilimiz var dersek. 20A'lik bir motor ve 30A'lık bir ESC kullanacaksak Pilimizin ESC çektiği akımdam dan yani 30A dan daha büyük olması gerekiyorki ESC mizi düzgün besleyebilsin ve pilimiz zara görüp şişmesin",
+   "tags": [
+    "lipo",
+    "c değeri",
+    "anlık akım",
+    "deşarj",
+    "mah",
+    "pil şişmesi"
+   ],
+   "keywords": [
+    "c degeri",
+    "30c"
+   ]
+  },
+  {
+   "clip_id": "LIPO_SARJ",
+   "title": "LiPo pil kaç amperde şarj edilir?",
+   "source_url": "https://www.youtube.com/watch?v=91MhgdJt5vs",
+   "video_id": "91MhgdJt5vs",
+   "channel": "Mertcan Şimşir",
+   "start_s": 687,
+   "end_s": 737,
+   "video_s": 1454,
+   "transcript": "kapansın. Lipo pillerimi nasıl şarj etmeliyim? Neler dikkat etmeliyim? Şimdi lipo şarj aletleri ile ilgili aslında çok geniş bir video çekeceğim. Bunu bekletiyorum. Biraz özet bir cümle olsun. Şimdi şarj aletlerimizde bizim pillerimiz 4.2 volta'a kadar şarj oluyor. End voltaj yazan kısım 4.2 olacak. Onun dışında 6S şarj ediyorsanız yine orada 6S'i seçeceksiniz. Ve bir pil düşünün. Örneğin 1500 mahlık bir pileninizde var. Bu 1500 mahlık pili 1.5A'da şarj etmeniz lazım en fazla. Biraz daha hızlı şarj etmek isterseniz 2'ya kadar çıkartabilirsiniz. Fakat bu pilinizin ömründen götüreceği için 1.5 her zaman idealdir. Bunla nasıl bölüyoruz? 1000'e bölüyoruz. Yani Mah değerini 1000'e bölünce bizim şarj etmemiz gereken amper değeri ortaya çıkıyor. 1.5A'da şarj edebilirsiniz pillerinizi. Peki ben pilimi deşarj etmek istiyorum. Bunu",
+   "tags": [
+    "lipo şarj",
+    "amper",
+    "4.2 volt",
+    "mah",
+    "şarj aleti"
+   ],
+   "keywords": [
+    "lipo sarj",
+    "pil sarj",
+    "batarya sarj",
+    "sarj amper"
+   ]
+  },
+  {
+   "clip_id": "FPV_NEDIR",
+   "title": "FPV drone nedir, normal drone'dan farkı ne?",
+   "source_url": "https://www.youtube.com/watch?v=FHuQ1O4s_vA",
+   "video_id": "FHuQ1O4s_vA",
+   "channel": "Muhammet Emin Ayhan",
+   "start_s": 32,
+   "end_s": 73,
+   "video_s": 510,
+   "transcript": "FPV, İngilizce First Person View, yani birinci şahıs görüşü demek. Drone'un önündeki kamera görüntüyü canlı olarak gözlüğüne gönderiyor ve sen sanki drone'un içindeymişsin gibi uçuyorsun. Bildiğimiz kameralı drone'lardan farkı ne peki? O drone'lar GPS ve sensörlerle kendini havada sabit tutar. Stick'leri bırakırsan olduğu yerde bekler. FPV freestyle drone ise genellikle acro, yani manuel modda uçar. Drone kendini düzeltmez. En son hangi açıdaysa o açıda kalır. Her hareketi sen yaparsın. İlk bakışta korkutucu gelebilir. Ama takla atmayı, ters dönmeyi,",
+   "tags": [
+    "fpv",
+    "acro",
+    "manuel mod",
+    "gözlük",
+    "kameralı drone farkı"
+   ],
+   "keywords": [
+    "fpv nedir",
+    "fpv fark",
+    "acro",
+    "akro"
+   ]
+  },
+  {
+   "clip_id": "DRONE_PARCALARI",
+   "title": "Drone'un içinde hangi parçalar var?",
+   "source_url": "https://www.youtube.com/watch?v=FHuQ1O4s_vA",
+   "video_id": "FHuQ1O4s_vA",
+   "channel": "Muhammet Emin Ayhan",
+   "start_s": 90,
+   "end_s": 149,
+   "video_s": 510,
+   "transcript": "Bir FPV drone'un içinde ne var? Bunu anlamanın en kolay yolu drone'un drone'u bir canlı gibi düşünmek. Gövde, yani frame, onun iskeleti. Karbon fiberden yapılır. Her şeyi bir arada tutar ve çarpışmalarda darbeyi alır. Dört fırçasız motor, kasları. Pervaneler de bu kasların havaya ittiği kanatlar. Uçuş kontrolcüsü, beyni. Saniyede binlerce kez drone'un açısını ölçer ve ne yapılacağına karar verir. Betaflight denen yazılım burada çalışır. ESC Beyinden kaslara emir taşıyan sinir sistemi. Bataryadan gelen gücü beynin istediği ölçüde motorlara dağıtır. Alıcı, kulakları. Kumandadan gelen komutları duyar. Kamera ve video verici, gözleri ve sesi. Gördüğünü anında gözlüğüne anlatır. Batarya da kalbi. Lipo piller bütün sisteme enerji pompalar. 5 inçlik bir freestyle drone'da genellikle 6S lipo kullanılır.",
+   "tags": [
+    "parçalar",
+    "gövde",
+    "motor",
+    "uçuş kontrolcüsü",
+    "esc",
+    "alıcı"
+   ],
+   "keywords": [
+    "drone parca",
+    "parcalari neler",
+    "ucus kontrol"
+   ]
+  },
+  {
+   "clip_id": "GORUNTU_SISTEMI",
+   "title": "Analog mu dijital mi? FPV görüntü sistemi",
+   "source_url": "https://www.youtube.com/watch?v=FHuQ1O4s_vA",
+   "video_id": "FHuQ1O4s_vA",
+   "channel": "Muhammet Emin Ayhan",
+   "start_s": 158,
+   "end_s": 201,
+   "video_s": 510,
+   "transcript": "Drone'un gözleri konusunda vermen gereken önemli bir karar var, görüntü sistemi. Dört ana seçenek var ve doğru seçim önceliğine bağlı. Bütçe öncelikli ise analog. En ucuzu ve gecikmesi çok düşük. Ama görüntü eski televizyondaki karlı görüntüler gibi. Görüntü kalitesi öncelikli ise DJI O4, en net görüntü fakat en pahalısı. Denge istiyorsan Walksnail. DJI'a yakın kalite, biraz daha uygun fiyat. Yarış yapacaksan HD Zero. Görüntüsü daha yumuşak ama gecikmesi çok düşük ve sabit. Freestyle'a başlayan çoğu kişiye önerim DJI olur. Bütçen kısıtlı ise analogla başlamak da tamamen mantıklı.",
+   "tags": [
+    "analog",
+    "dji o4",
+    "walksnail",
+    "hdzero",
+    "gözlük",
+    "video verici"
+   ],
+   "keywords": [
+    "analog",
+    "goruntu sistem",
+    "walksnail",
+    "hdzero"
+   ]
+  },
+  {
+   "clip_id": "KUMANDA_SECIMI",
+   "title": "İlk kumandayı nasıl seçerim?",
+   "source_url": "https://www.youtube.com/watch?v=FHuQ1O4s_vA",
+   "video_id": "FHuQ1O4s_vA",
+   "channel": "Muhammet Emin Ayhan",
+   "start_s": 201,
+   "end_s": 257,
+   "video_s": 510,
+   "transcript": "Şimdi yol haritamızın ilk durağı, kumanda. Neden ilk o? Çünkü hem simülatörde hem gerçek drone'da aynı kumandayı kullanacaksın. Daha drone almadan pratiğe başlamanı sağlayan şey bu. Kumanda seçerken üç şeye bak. Birincisi protokol. Bugün standart ExpressLRS, yani kısaca ELRS, uzun menzilli, düşük gecikmeli ve neredeyse her drone'la uyumlu. İkincisi stick'ler. Hall sensörlü gimballer manyetik çalışır, aşınmaz. Üçüncüsü yazılım. EdgeTX'li bir kumanda al, her ayarın anlatımını kolayca bulursun. Yeni başlayan biri için RadioMaster Pocket gibi kompakt bir kumanda fiyat performans olarak harika. Stick düzeni olarak mod 2 kullan. Gaz ve dönüş solda, ileri geri ve yana yatma sağda. Pilotların büyük çoğunluğu böyle uçar.",
+   "tags": [
+    "kumanda seçimi",
+    "radiomaster",
+    "edgetx",
+    "hall sensör",
+    "mod 2"
+   ],
+   "keywords": [
+    "kumanda sec",
+    "kumanda al",
+    "hangi kumanda",
+    "radiomaster"
+   ]
+  },
+  {
+   "clip_id": "SIMULATOR",
+   "title": "Önce simülatörde mi çalışmalıyım?",
+   "source_url": "https://www.youtube.com/watch?v=FHuQ1O4s_vA",
+   "video_id": "FHuQ1O4s_vA",
+   "channel": "Muhammet Emin Ayhan",
+   "start_s": 258,
+   "end_s": 309,
+   "video_s": 510,
+   "transcript": "İkinci durak, simülatör. Gerçek dünyada her çarpışma kırık bir pervane, bazen kırık bir kol ya da yanmış bir motor demek. Simülatörde ise reset tuşuna basıp devam ediyorsun. Kumandanı USB ile bilgisayara bağlıyorsun. Bilgisayar onu bir oyun kolu gibi tanıyor. Simülatör olarak yeni başlayanlara en sık LiftOff öneriliyor. Uncrashed, FreeStyle, Velocidrone ise yarış için çok sevilir. Pratik planı basit. Önce akro modunda kalkıp sabit bir yükseklikte durmayı öğren. Sonra daireler çiz, sonra sekiz çiz, en sonda kapılardan ve ağaçların arasından geç. Gerçek drone almadan önce en az 10, ideali 20 saat uçman tavsiye edilir. Bu saatler sana binlerce liralık parça kurtaracak. Üçüncü durak, dronun kendisi. Burada iki",
+   "tags": [
+    "simülatör",
+    "liftoff",
+    "velocidrone",
+    "pratik",
+    "başlangıç"
+   ],
+   "keywords": [
+    "simulator",
+    "liftoff",
+    "velocidrone"
+   ]
+  },
+  {
+   "clip_id": "HAZIR_MI_TOPLAMA_MI",
+   "title": "Hazır drone mu almalı, kendim mi toplamalı?",
+   "source_url": "https://www.youtube.com/watch?v=FHuQ1O4s_vA",
+   "video_id": "FHuQ1O4s_vA",
+   "channel": "Muhammet Emin Ayhan",
+   "start_s": 309,
+   "end_s": 365,
+   "video_s": 510,
+   "transcript": "Üçüncü durak, dronun kendisi. Burada iki yol var. Birincisi hazır almak. BNF, yani bind and fly denen dronlar toplanmış ve ayarlanmış gelir. Kendi kumandanla eşleştirip uçmaya başlarsın. En hızlı ve en az riskli yol bu. İkincisi kendin toplamak. Parçaları tek tek seçer, gövdeye monte eder, kabloları lehimler, yazılımı ayarlar ve test edersin. Daha zahmetli, ama büyük bir avantajı var. Dronun her parçasını tanırsın. Bataryasını, güç soketini, pervanelerini, video antenini. Bir çarpışmadan sonra neyin kırıldığını anlar ve kendin tamir edebilirsin. FPV'de çarpışmak kaçınılmaz olduğu için bu bilgi çok değerli. Benim önerim, lehim yapmaktan çekinmiyorsan kendin topla. Emin değilsen hazır bir drone ile başla, merakın arttıkça toplamaya geç. Dördüncü durak Betaflight.",
+   "tags": [
+    "bnf",
+    "hazır drone",
+    "toplama",
+    "lehim",
+    "tamir"
+   ],
+   "keywords": [
+    "hazir drone",
+    "kendim topla",
+    "toplama drone",
+    "bnf"
+   ]
+  },
+  {
+   "clip_id": "ILK_UCUS",
+   "title": "İlk uçuştan önce üç altın kural",
+   "source_url": "https://www.youtube.com/watch?v=FHuQ1O4s_vA",
+   "video_id": "FHuQ1O4s_vA",
+   "channel": "Muhammet Emin Ayhan",
+   "start_s": 433,
+   "end_s": 456,
+   "video_s": 510,
+   "transcript": "Ve son durağımız, ilk uçuş. Uçmadan önce üç altın kural. Bir, ayar yaparken pervaneler her zaman sökülü olmalı. İki, lipo pilleri yanmaz çantada ve başından ayrılmadan şarj et. Üç, ilk uçuşunu insanlardan ve binalardan uzak, geniş ve açık bir alanda önce alçakta ve sakin bir şekilde yap.",
+   "tags": [
+    "ilk uçuş",
+    "güvenlik",
+    "pervane sök",
+    "açık alan",
+    "lipo çantası"
+   ],
+   "keywords": [
+    "ilk ucus",
+    "ilk kez uc"
+   ]
+  },
+  {
+   "clip_id": "PID_AYARI",
+   "title": "Drone titriyor: PID ayarı nasıl yapılır?",
+   "source_url": "https://www.youtube.com/watch?v=FBiEllbRIVk",
+   "video_id": "FBiEllbRIVk",
+   "channel": "Havas Robotic",
+   "start_s": 212,
+   "end_s": 261,
+   "video_s": 658,
+   "transcript": "PID değerleri çok önemlidir ve en optimum seviyenin ayarlanması elzemdir. kalıp PID ayarlarını yükledikten sonra Dron, sarsıntılı uçuyorsa, Sarsıntı varsa: Kademe Kademe Düşür. (Sarsıntı Gidene Kadar) Şayet Sarsıntı - titreme yoksa Sarsıntı Yoksa: Kademe Kademe Yükselt ne zamana kadar? Sarsıntılı uçuş gerçekleşene kadar O zaman ne yapıyoruz? ondan bir önceki alt kademeye alıyoruz. Düzgün uçuş gerçekleşen bunu otomatik yapacağımız uçuş mod ları da vardır AutoTune gibi bu konu daha sonra",
+   "tags": [
+    "pid",
+    "titreme",
+    "sarsıntı",
+    "ayar",
+    "betaflight",
+    "inav"
+   ],
+   "keywords": [
+    "pid",
+    "titriyor",
+    "titreme",
+    "sarsinti"
+   ]
+  }
+ ]
+}

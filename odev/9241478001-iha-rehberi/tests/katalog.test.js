@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const oku = (yol) => JSON.parse(readFileSync(new URL(yol, import.meta.url), 'utf8'));
+const katalog = oku('../catalog.json');
+const altin = oku('./golden_eval.json');
+
+test('katalogda en az 20 klip ve yedek klip var, kimlikler tekil', () => {
+  const ids = katalog.clips.map((k) => k.clip_id);
+  assert.ok(ids.length >= 21);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.ok(ids.includes(katalog.fallback_id));
+});
+
+test('her klip 10-60 saniye, kaynak linki ve altyazısı dolu', () => {
+  for (const k of katalog.clips) {
+    const sure = k.end_s - k.start_s;
+    assert.ok(sure >= 10 && sure <= 60, `${k.clip_id}: ${sure} sn`);
+    assert.ok(k.end_s <= k.video_s, k.clip_id);
+    assert.match(k.source_url, /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/);
+    assert.ok(k.title && k.transcript && k.tags.length, k.clip_id);
+  }
+});
+
+test('altın setteki her beklenen klip katalogda var', () => {
+  const ids = new Set(katalog.clips.map((k) => k.clip_id));
+  assert.ok(altin.length >= 25);
+  for (const s of altin) assert.ok(ids.has(s.expected_clip), s.id);
+});
