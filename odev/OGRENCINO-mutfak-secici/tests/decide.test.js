@@ -9,7 +9,7 @@ const FALLBACK = catalog.fallback_clip_id;
 const LLM_SORUSU = 'mutfakta en çok neye dikkat etmeliyim';
 
 describe('decide(): TDD davranışları', () => {
-  it.fails('1) LLM katalog dışı clip_id döndürürse fallback klibi seçilir', async () => {
+  it('1) LLM katalog dışı clip_id döndürürse fallback klibi seçilir', async () => {
     const llm = vi.fn(async () => ({ clip_id: 'UYDURMA_999', confidence: 0.97, reason: 'uydurma' }));
     const r = await decide(LLM_SORUSU, { catalog, llm });
     expect(llm).toHaveBeenCalledTimes(1);
