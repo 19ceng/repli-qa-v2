@@ -39,16 +39,15 @@ arayüz ◄─ yalnızca clip_id ─► catalog.json'dan video_id + start_s/end_
 
 ## Damıtma: katalog nasıl hazırlandı?
 
-`tools/catalog_seed.json` 21 ilk yardım durumu ve 1 fallback ("112'yi arayın") tanımlar. Her durumun etiketleri, YouTube arama sorguları ve transkriptte aranacak **çapa kelimeleri** vardır (ör. burun kanaması → "öne, eğ, sık, bastır").
+`tools/catalog_seed.json`'da 21 ilk yardım durumu ve 1 fallback ("112'yi arayın") tanımlı. Her durumun etiketleri, YouTube arama sorguları ve çapa kelimeleri var.
 
-`tools/distill.py` adımları:
-1. **yt-dlp** ile her sorgu için ilk 6 videonun metadata'sını çeker; hiçbir video indirilmez.
-2. **youtube-transcript-api** ile Türkçe (otomatik) altyazıyı alır.
-3. Çapa kelimelerinin en yoğun geçtiği 15–55 sn'lik pencereyi bulur.
-4. Kızılay, Sağlık Bakanlığı, 112, hastane ve üniversite kanallarına bonus puan verir.
-5. Sonucu `start_s`, `end_s` ve pencerenin transkriptiyle `catalog.json`'a yazar.
+1. **Kaynak bulma:** Her durum için YouTube aramasındaki ilk 6–8 sonucu listeledik. Resmî ve kurumsal kanalları öne aldık: Türk Kızılay, MEB İlk Yardım, il sağlık müdürlükleri, AKUT, ilk yardım eğitim merkezleri.
+2. **Transkript:** Otomatik transkript API'si bu ortamdan erişilemediği için videoları tarayıcıda sessiz ve 3–8 kat hızda oynattık. Ekrandaki Türkçe otomatik altyazıyı zaman damgasıyla topladık; Claude ajanı bunu tarayıcı üzerinden yaptı. Altyazısı olmayan 3 videoyu (Kızılay burun kanaması, Kızılay koma, Hızıroğlu Heimlich) eledik ve altyazılı alternatifleri seçtik.
+3. **Aralık seçimi:** Transkriptte asıl uygulamanın anlatıldığı kısmı (ör. "başı hafifçe öne eğilmiş… burun kanatlarına baskı") 10–60 sn'lik bir aralık olarak işaretledik. Tek bir Kızılay videosundan iki klip çıktı: zehirlenme 27–57. sn, yanık 57–85. sn.
+4. **Transkript temizliği:** Otomatik altyazıdaki bariz yazım hataları düzeltildi; anlam değiştirilmedi.
+5. **Kontrol:** 21 videonun hepsinin gömülebildiği (`oembed` = 200) doğrulandı. Aralıkların hepsi altyazı metniyle eşleştirildi. Gözle izleyerek onaylanan klipler `"verified": true` yapılır: **__/22** *(izledikçe doldurun)*.
 
-Ardından `tools/distill_report.md`'deki her linki **elle izledik**: **__/21** klip ilk denemede doğruydu. **__** klipte aralık ya da video `override` ile elle düzeltildi. Elle doğrulanan klipler `"verified": true` işaretlidir. *(Sayıları doldurun.)* Telif gereği videolar yalnızca gömme oynatıcıyla, orijinal kanaldan oynatılır; her klibin `source_url`'i katalogdadır.
+Aralıklar seed'de `override` olarak kayıtlı; `python tools/distill.py` aynı kataloğu yeniden üretir. YouTube erişimi olan bir makinede, yeni bir durum için altyazıdan otomatik aralık da önerir. Telif gereği videolar yalnızca gömme oynatıcıyla (`youtube-nocookie.com/embed/<id>?start=&end=`) orijinal kanaldan oynatılır; her klibin `source_url`'i katalogdadır.
 
 ## Test: TDD ve regresyon
 
@@ -74,5 +73,5 @@ Doğrulama: `git rebase -x "npm test" --root` ile her commit tek tek yeniden tes
 - **Kullanılan ajan:** Claude (Anthropic). SPEC taslağını, motoru, testleri, eval koşucusunu, damıtma betiğini ve arayüzü ajanla birlikte yazdık. Alan seçimi, kataloğun elle doğrulanması, Vercel yayını ve demo bizde.
 - **"Testler geçti" dendiği ama gerçekte geçmediği an:** İlk `npm test` betiği `node --test tests/` idi. Bu, Node 22'de klasörü bulamıyor ve takımı hiç koşturmuyordu. Pre-commit kancası ilk yeşil commit'i **reddedince** fark ettik ve `node --test` olarak düzelttik. Dal henüz push edilmemişti; düzeltmeyi ilk commit'e de yansıttık, böylece SPEC commit'i yeşil kaldı.
 - **Arayüz hatası:** Ajanın "arayüz hazır" dediği sürümde bekleme sırasında boş meta kutusu görünüyordu: CSS `display:grid`, `hidden` niteliğini eziyordu. Bunu Playwright ekran görüntüsüyle yakaladık.
-- **Testlerin göremediği yer:** Birim testleri bir klibin *doğru saniyeyi* gösterip göstermediğini bilemez. Damıtma betiği "tamam" dese de klipleri tek tek izleyerek doğruladık (bkz. damıtma bölümü).
+- **Testlerin göremediği yer:** Birim testleri bir klibin *doğru saniyeyi* gösterip göstermediğini bilemez. Ajanın ilk seçtiği Kızılay burun kanaması videosunda altyazı yoktu; Kızılay yanık videosu ise soğuk su ile soğutmadan hiç bahsetmiyordu. Bu ikisini altyazıyı okuyarak fark ettik ve değiştirdik. Kalan aralıkları izleyerek onaylıyoruz.
 - **Test dosyası değişiklikleri:** Mevcut testler kolaylaştırılmadı. Sonradan yalnızca `tests/regression_n04.test.js` (yeni) ve `tests/golden_eval.json` (ilk sürüm) eklendi; PR açıklamasında da listelendi.

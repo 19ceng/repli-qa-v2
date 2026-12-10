@@ -22,7 +22,12 @@
         "sık",
         "bastır",
         "kanama"
-      ]
+      ],
+      "override": {
+        "video_id": "JOJzQ39puk0",
+        "start_s": 20,
+        "end_s": 58
+      }
     },
     {
       "clip_id": "YANIK",
@@ -46,7 +51,12 @@
         "dakika",
         "akan",
         "diş macunu"
-      ]
+      ],
+      "override": {
+        "video_id": "qCg8nJUCnUA",
+        "start_s": 57,
+        "end_s": 85
+      }
     },
     {
       "clip_id": "HEIMLICH_YETISKIN",
@@ -73,7 +83,12 @@
         "arkasına",
         "beş",
         "sırt"
-      ]
+      ],
+      "override": {
+        "video_id": "sq7WRBDy_Xs",
+        "start_s": 38,
+        "end_s": 92
+      }
     },
     {
       "clip_id": "HEIMLICH_BEBEK",
@@ -97,7 +112,12 @@
         "göğüs",
         "iki parmak",
         "yüzüstü"
-      ]
+      ],
+      "override": {
+        "video_id": "xg3NfXVpFI4",
+        "start_s": 10,
+        "end_s": 58
+      }
     },
     {
       "clip_id": "KALP_MASAJI",
@@ -123,7 +143,12 @@
         "dakikada",
         "bas",
         "kol"
-      ]
+      ],
+      "override": {
+        "video_id": "pXt_Rc7HOAg",
+        "start_s": 56,
+        "end_s": 100
+      }
     },
     {
       "clip_id": "KOMA_POZISYONU",
@@ -148,7 +173,12 @@
         "el",
         "yanağ",
         "pozisyon"
-      ]
+      ],
+      "override": {
+        "video_id": "wj2_5bRlMtU",
+        "start_s": 70,
+        "end_s": 122
+      }
     },
     {
       "clip_id": "BAYILMA",
@@ -173,7 +203,12 @@
         "sırtüstü",
         "hava",
         "otuz"
-      ]
+      ],
+      "override": {
+        "video_id": "vJdhtUFiHtE",
+        "start_s": 26,
+        "end_s": 86
+      }
     },
     {
       "clip_id": "KANAMA_DIS",
@@ -200,7 +235,12 @@
         "kanama",
         "yükselt",
         "turnike"
-      ]
+      ],
+      "override": {
+        "video_id": "gPi5v0BEAF0",
+        "start_s": 5,
+        "end_s": 43
+      }
     },
     {
       "clip_id": "KIRIK",
@@ -225,7 +265,12 @@
         "hareket",
         "eklem",
         "üçgen"
-      ]
+      ],
+      "override": {
+        "video_id": "Pp43fQClIPE",
+        "start_s": 10,
+        "end_s": 62
+      }
     },
     {
       "clip_id": "BURKULMA",
@@ -251,7 +296,12 @@
         "yüksek",
         "dinlen",
         "bandaj"
-      ]
+      ],
+      "override": {
+        "video_id": "EEV0LHYHh4o",
+        "start_s": 14,
+        "end_s": 70
+      }
     },
     {
       "clip_id": "ARI_SOKMASI",
@@ -276,7 +326,12 @@
         "soğuk",
         "kazı",
         "alerji"
-      ]
+      ],
+      "override": {
+        "video_id": "hbALE9Cx6jc",
+        "start_s": 45,
+        "end_s": 70
+      }
     },
     {
       "clip_id": "HAYVAN_ISIRMASI",
@@ -302,7 +357,12 @@
         "kuduz",
         "dakika",
         "su"
-      ]
+      ],
+      "override": {
+        "video_id": "-RAOS-8f4aM",
+        "start_s": 18,
+        "end_s": 64
+      }
     },
     {
       "clip_id": "ZEHIRLENME",
@@ -329,7 +389,12 @@
         "ağız",
         "çalkala",
         "ulusal zehir"
-      ]
+      ],
+      "override": {
+        "video_id": "qCg8nJUCnUA",
+        "start_s": 27,
+        "end_s": 57
+      }
     },
     {
       "clip_id": "ELEKTRIK_CARPMASI",
@@ -353,7 +418,12 @@
         "kes",
         "tahta",
         "yalıtkan"
-      ]
+      ],
+      "override": {
+        "video_id": "daz8KouSw-s",
+        "start_s": 9,
+        "end_s": 57
+      }
     },
     {
       "clip_id": "SICAK_CARPMASI",
@@ -377,7 +447,12 @@
         "gölge",
         "ıslak",
         "su"
-      ]
+      ],
+      "override": {
+        "video_id": "vZKByzH8_3Q",
+        "start_s": 10,
+        "end_s": 60
+      }
     },
     {
       "clip_id": "DONMA",
@@ -402,7 +477,12 @@
         "ovuştur",
         "battaniye",
         "soğuk"
-      ]
+      ],
+      "override": {
+        "video_id": "7ujbSbXpYV0",
+        "start_s": 0,
+        "end_s": 44
+      }
     },
     {
       "clip_id": "NOBET_EPILEPSI",
@@ -427,7 +507,12 @@
         "başının altına",
         "ağzına",
         "tutma"
-      ]
+      ],
+      "override": {
+        "video_id": "CPTS5l_1-tw",
+        "start_s": 4,
+        "end_s": 58
+      }
     },
     {
       "clip_id": "KALP_KRIZI",
@@ -452,7 +537,12 @@
         "aspirin",
         "112",
         "sol kol"
-      ]
+      ],
+      "override": {
+        "video_id": "2xludH1xutY",
+        "start_s": 6,
+        "end_s": 62
+      }
     },
     {
       "clip_id": "INME",
@@ -478,7 +568,12 @@
         "kol",
         "konuşma",
         "zaman"
-      ]
+      ],
+      "override": {
+        "video_id": "bN9O98mlo8M",
+        "start_s": 29,
+        "end_s": 71
+      }
     },
     {
       "clip_id": "GOZ_YABANCI_CISIM",
@@ -502,7 +597,12 @@
         "su",
         "kapak",
         "kimyasal"
-      ]
+      ],
+      "override": {
+        "video_id": "tTvRsDrkgKw",
+        "start_s": 15,
+        "end_s": 60
+      }
     },
     {
       "clip_id": "SUDA_BOGULMA",
@@ -526,7 +626,12 @@
         "solunum",
         "kurtar",
         "nefes"
-      ]
+      ],
+      "override": {
+        "video_id": "AjU7aNozFm0",
+        "start_s": 36,
+        "end_s": 96
+      }
     },
     {
       "clip_id": "FALLBACK_112",
@@ -543,7 +648,12 @@
         "acil",
         "adres",
         "sakin"
-      ]
+      ],
+      "override": {
+        "video_id": "M_Nz6BKReMs",
+        "start_s": 34,
+        "end_s": 90
+      }
     }
   ]
 }
