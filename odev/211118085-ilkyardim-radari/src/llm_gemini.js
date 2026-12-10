@@ -5,13 +5,17 @@
 // Ücretsiz katmanda gerçek fatura 0 $'dır; raporda yine de liste fiyatıyla maliyet yazılır.
 export const PRICING = {
   'gemini-3.1-flash-lite': { in: 0.25, out: 1.5 },
+  // 3.5-flash-lite fiyat sayfasında listelenmiyor: raporda üst sınır olarak 3.5-flash fiyatı kullanılır.
+  'gemini-3.5-flash-lite': { in: 1.5, out: 9.0 },
+  'gemini-3.5-flash': { in: 1.5, out: 9.0 },
   'gemini-2.5-flash-lite': { in: 0.1, out: 0.4 },
   'gemini-2.5-flash': { in: 0.3, out: 2.5 },
 };
 
 export const DEFAULT_MODEL = 'gemini-3.1-flash-lite';
 // Model meşgulse (429/5xx) ya da kaldırılmışsa (404) sıradakine geçilir. GEMINI_MODEL virgülle zincir alabilir.
-export const DEFAULT_CHAIN = 'gemini-3.1-flash-lite,gemini-2.5-flash-lite,gemini-2.5-flash';
+// 2.5 modelleri yeni anahtarlara 404 veriyor (Aralık 2026, kısıtlı erişimli eski modeller).
+export const DEFAULT_CHAIN = 'gemini-3.1-flash-lite,gemini-3.5-flash-lite,gemini-3.5-flash';
 const RETRYABLE = new Set([404, 429, 500, 502, 503, 504]);
 
 export function buildPrompt(query, catalog) {
