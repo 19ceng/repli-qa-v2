@@ -12,7 +12,7 @@ const sahteLLM = (cevap) => async () => cevap;
 
 // 1. davranış: boş girdi LLM'e gitmeden yedeğe düşer
 for (const bos of ['', '   ', '?!.', null, undefined]) {
-  test(`boş girdi yedeğe düşer: ${JSON.stringify(bos)}`, { todo: true }, async () => {
+  test(`boş girdi yedeğe düşer: ${JSON.stringify(bos)}`, async () => {
     const c = await karar(bos, { katalog, secici: yasakLLM });
     assert.equal(c.clip_id, katalog.fallback_id);
     assert.equal(c.layer, 'fallback');
