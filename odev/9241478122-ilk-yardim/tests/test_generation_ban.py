@@ -7,7 +7,7 @@ from tests import ROOT, SpyLLM
 import router
 
 CONTRACT = {"clip_id", "confidence", "reason", "fallback", "layer", "latency_ms",
-            "emergency_112", "tokens_in", "tokens_out", "cost_usd"}
+            "emergency_112", "tokens_in", "tokens_out", "cost_usd", "red_flag", "trace"}
 GENERATED = "Elbette! Yanık için evde şu kremi hazırlayın: yarım su bardağı yoğurt..."
 NEUTRAL = "qwerty olayı oldu şimdi ne yapayım"
 
