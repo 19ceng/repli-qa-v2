@@ -15,6 +15,7 @@ const holdout = JSON.parse(readFileSync(here('tests/holdout_eval.json'), 'utf8')
 const validIds = new Set([...catalog._ids, catalog.fallback.clip_id]);
 
 const pct = (n, d) => d ? `%${(100 * n / d).toFixed(1)} (${n}/${d})` : '—';
+const LAYERS = ['keyword', 'llm', 'fallback'];
 const p95 = xs => [...xs].sort((a, b) => a - b)[Math.max(0, Math.ceil(xs.length * 0.95) - 1)];
 
 async function runSet(llm, cases = golden) {
@@ -40,7 +41,8 @@ function metrics(rows, rerun) {
     wrongMatch: pct(expectClip.filter(x => !x.r.fallback && !x.okLoose).length, expectClip.length),
     falseFallback: pct(expectClip.filter(x => x.r.fallback).length, expectClip.length),
     repeatConsistency: pct(rows.filter((x, i) => x.r.clip_id === rerun[i].r.clip_id).length, n),
-    sources: Object.entries(rows.reduce((m, x) => (m[x.r.layer] = (m[x.r.layer] ?? 0) + 1, m), {})).map(([k, v]) => `${k}: ${v}`).join(', '),
+    fallbackRate: pct(rows.filter(x => x.r.fallback).length, n),
+    layers: LAYERS.map(l => `${l} ${pct(rows.filter(x => x.r.layer === l).length, n)}`).join(' · '),
     avg: (lat.reduce((a, b) => a + b, 0) / n).toFixed(2),
     p95: p95(lat).toFixed(2),
   };
@@ -81,8 +83,9 @@ function section(title, rows, m) {
 | Fallback başarısı (beklenen fallback'ler) | ${m.fallbackSuccess} |
 | Yanlış eşleşme oranı (klip beklenirken yanlış klip) | ${m.wrongMatch} |
 | Gereksiz fallback oranı (klip beklenirken fallback) | ${m.falseFallback} |
+| Fallback oranı (tüm sorular) | ${m.fallbackRate} |
 | Tekrarlı sorgu tutarlılığı (aynı set 2. kez) | ${m.repeatConsistency} |
-| Karar kaynağı | ${m.sources} |
+| Katman dağılımı | ${m.layers} |
 | Ortalama gecikme | ${m.avg} ms |
 | p95 gecikme | ${m.p95} ms |
 
@@ -128,20 +131,66 @@ let report = `# Eval Raporu — \`241478073-sketchmate\`
 ${section('Mod 1 — Deterministik (LLM kapalı)', det, metrics(det, detRerun))}
 ${holdoutSection(await runSet(null, holdout))}`;
 
+// Sorgu başına maliyet: OpenRouter her başarılı yanıtta token sayısını ve gerçek maliyeti (usage.cost) döndürür.
+// Ücretsiz (:free) modellerde gerçek maliyet 0'dır; karşılaştırma için aynı modelin ücretli sürümünün liste fiyatıyla tahmin de verilir.
+const usage = {calls: 0, prompt: 0, completion: 0, cost: 0, models: {}};
+const resetUsage = () => Object.assign(usage, {calls: 0, prompt: 0, completion: 0, cost: 0, models: {}});
+async function paidPrice(model) {
+  try {
+    const list = (await (await fetch('https://openrouter.ai/api/v1/models')).json()).data ?? [];
+    const m = list.find(x => x.id === model.replace(/:free$/, ''));
+    return m ? {prompt: Number(m.pricing.prompt), completion: Number(m.pricing.completion), id: m.id} : null;
+  } catch { return null; }
+}
+const usd = x => `$${x.toFixed(6)}`;
+
+function costRow(name, rows, m, u, price) {
+  const n = rows.length;
+  const est = price ? (u.prompt * price.prompt + u.completion * price.completion) / n : null;
+  return `| ${name} | ${m.top1} | ${m.loose} | ${m.avg} ms | ${m.p95} ms | ${(u.calls / n).toFixed(2)} | ${((u.prompt + u.completion) / n).toFixed(1)} | ${usd(u.cost / n)} | ${est === null ? '—' : usd(est)} |`;
+}
+
 const models = parseModels(process.env.OPENROUTER_MODEL);
 const llm = createLlmSelector({
   apiKey: process.env.OPENROUTER_API_KEY,
   models,
   timeoutMs: Number(process.env.ROUTER_TIMEOUT_MS) || 4000,
+  onUsage: (u, model) => {
+    usage.calls++; usage.prompt += u.prompt_tokens; usage.completion += u.completion_tokens; usage.cost += u.cost;
+    usage.models[model] = (usage.models[model] ?? 0) + 1;
+  },
 });
+const detM = metrics(det, detRerun);
+const zero = {calls: 0, prompt: 0, completion: 0, cost: 0};
+let compare = costRow('Yalnızca anahtar kelime (kural)', det, detM, zero, null);
 if (llm) {
+  resetUsage();
   const live = await runSet(llm);
+  const liveUsage = {...usage};
   const liveRerun = await runSet(llm);
-  report += '\n' + section(`Mod 2 — Hibrit (deterministik + LLM: \`${models.join(', ')}\`)`, live, metrics(live, liveRerun))
-    + '\n' + holdoutSection(await runSet(llm, holdout));
+  const liveM = metrics(live, liveRerun);
+  const used = Object.keys(liveUsage.models)[0] ?? models[0];
+  const price = await paidPrice(used);
+  compare += '\n' + costRow('JEV System One (kural + LLM)', live, liveM, liveUsage, price);
+  report += '\n' + section(`Mod 2 — Hibrit (deterministik + LLM: \`${models.join(', ')}\`)`, live, liveM)
+    + `
+### Sorgu başına token ve maliyet (Mod 2, altın set ilk tur)
+- LLM çağrısı: ${liveUsage.calls} / ${live.length} soru · kullanılan model: ${Object.entries(liveUsage.models).map(([k, v]) => `\`${k}\` (${v})`).join(', ') || '—'}
+- Toplam token: ${liveUsage.prompt} istem + ${liveUsage.completion} yanıt · sorgu başına ortalama ${((liveUsage.prompt + liveUsage.completion) / live.length).toFixed(1)} token
+- **Gerçek maliyet:** ${usd(liveUsage.cost)} toplam · ${usd(liveUsage.cost / live.length)} / sorgu (OpenRouter \`usage.cost\`; ücretsiz model)
+- **Ücretli olsaydı (tahmin):** ${price ? `\`${price.id}\` liste fiyatıyla ${usd((liveUsage.prompt * price.prompt + liveUsage.completion * price.completion) / live.length)} / sorgu` : 'modelin ücretli sürümü OpenRouter listesinde bulunamadı'}
+` + '\n' + holdoutSection(await runSet(llm, holdout));
 } else {
   report += '\n## Mod 2 — Hibrit (deterministik + LLM)\n\nÇalıştırılmadı: `OPENROUTER_API_KEY` tanımlı değil. Sonuç uydurulmadı.\n';
 }
+
+report += `
+## İki yönlendiricinin kıyası (aynı altın set, ${golden.length} soru)
+
+| Yönlendirici | Top-1 (kesin) | Top-1 (kabul edilebilir) | Ort. gecikme | p95 gecikme | LLM çağrısı / sorgu | Token / sorgu | Gerçek maliyet / sorgu | Ücretli model olsaydı / sorgu |
+|---|---|---|---|---|---|---|---|---|
+${compare}
+`;
 
 writeFileSync(here('eval_report.md'), report);
 console.log(report);

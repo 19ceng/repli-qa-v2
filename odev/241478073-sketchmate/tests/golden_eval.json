@@ -40,5 +40,9 @@
   {"id": "Q39", "type": "repeat", "subtype": "tekrar", "query": "Bir küpün gölgelendirmesini nasıl yaparım? (tekrar)", "expected_clip": "ISIK_03", "expected_category": "isik"},
   {"id": "Q40", "type": "repeat", "subtype": "tekrar", "query": "Göz çizimini tekrar anlatır mısın", "expected_clip": "PORTRE_02", "expected_category": "portre"},
   {"id": "Q41", "type": "repeat", "subtype": "tekrar", "query": "daire çizemiyorum dedim yaa", "expected_clip": "TEMEL_03", "expected_category": "temel"},
-  {"id": "Q42", "type": "repeat", "subtype": "tekrar", "query": "AT KAFASI ÇİZMEYE NEREDEN BAŞLAMALIYIM?", "expected_clip": "HAYVAN_01", "expected_category": "hayvan"}
+  {"id": "Q42", "type": "repeat", "subtype": "tekrar", "query": "AT KAFASI ÇİZMEYE NEREDEN BAŞLAMALIYIM?", "expected_clip": "HAYVAN_01", "expected_category": "hayvan"},
+  {"id": "Q43", "type": "repeat", "subtype": "farkli_yazim", "query": "goz nasil cizilir ya", "expected_clip": "PORTRE_02", "expected_category": "portre", "not": "Türkçe karaktersiz"},
+  {"id": "Q44", "type": "repeat", "subtype": "farkli_yazim", "query": "kulagi bi turlu cizemiyorum kanka", "expected_clip": "PORTRE_05", "expected_category": "portre", "not": "argo + Türkçe karaktersiz"},
+  {"id": "Q45", "type": "repeat", "subtype": "farkli_yazim", "query": "perpektif nasıl yapılıyo", "expected_clip": "PERS_01", "expected_category": "perspektif", "not": "yazım hatası + ağız"},
+  {"id": "Q46", "type": "repeat", "subtype": "farkli_yazim", "query": "dudak cizmek istiyom ama olmuyo", "expected_clip": "PORTRE_04", "expected_category": "portre", "not": "ağız + Türkçe karaktersiz"}
 ]
