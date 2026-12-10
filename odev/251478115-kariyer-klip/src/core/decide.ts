@@ -27,6 +27,6 @@ export async function decide(question: string, deps: DecideDeps): Promise<Decisi
     if (r.confidence < deps.jev.minConfidence) return done(FALLBACK_ID, "fallback", r.confidence, `JEV güveni düşük (${round(r.confidence)})`);
     return done(r.choice, "llm", r.confidence, `JEV seçimi`);
   } catch (e) {
-    return done(FALLBACK_ID, "fallback", 0, `JEV hatası (${e instanceof JevError ? e.code : "bilinmiyor"})`);
+    return done(FALLBACK_ID, "fallback", 0, `JEV hatası (${e instanceof JevError ? (e.code === "http" || e.code === "auth" ? e.message : e.code) : "bilinmiyor"})`);
   }
 }
