@@ -31,7 +31,7 @@ test("boş girdi → LLM çağrılmadan FALLBACK_112", async () => {
 // LLM ne üretirse üretsin (cevap metni, transkript, ses...) kullanıcıya ulaşmaz; oynatılan her şey katalogdan gelir.
 const ALLOWED_KEYS = ["clip_id", "confidence", "reason", "fallback", "layer", "latency_ms", "tokens", "cost_usd"].sort();
 
-test("üretim yasağı: cevapta katalog dışı içerik alanı yok", { todo: "TDD kırmızı: henüz uygulanmadı" }, async () => {
+test("üretim yasağı: cevapta katalog dışı içerik alanı yok", async () => {
   const chatty = async () => ({
     clip_id: "YANIK_01", confidence: 0.9, reason: "yanık",
     answer: "Yanığa diş macunu sürün.", transcript: "uydurma metin", audio_url: "https://x/tts.mp3",
