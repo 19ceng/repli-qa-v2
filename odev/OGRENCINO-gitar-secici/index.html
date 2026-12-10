@@ -3,41 +3,65 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2a1a12" />
   <title>Gitar Seçici · soruna uygun klibi seçer</title>
   <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body>
+  <header class="hero">
+    <div class="neck" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="hero-inner">
+      <p class="eyebrow">repli-qa v2 · Üretme, Seç!</p>
+      <h1>Gitar <span>Seçici</span></h1>
+      <p class="sub">Akor ya da teknik sor. Sistem cevap <strong>üretmez</strong>; hazır kataloğundan tek bir video aralığını <strong>seçip</strong> oynatır.</p>
+    </div>
+  </header>
+
   <main class="wrap">
-    <header>
-      <h1>Gitar Seçici</h1>
-      <p class="sub">Bir gitar akoru ya da tekniği sor; sistem cevap <strong>üretmez</strong>, hazır kataloğundan tek bir video aralığı <strong>seçip</strong> oynatır.</p>
-    </header>
-
-    <form id="ask" autocomplete="off">
-      <label for="q" class="sr-only">Sorun</label>
-      <input id="q" name="q" type="text" maxlength="1000" placeholder="Örn. La minör (Am) nasıl basılır?" />
-      <button type="submit" id="go">Sor</button>
+    <form id="ask" class="ask" autocomplete="off">
+      <label for="q" class="ask-label">Ne öğrenmek istiyorsun?</label>
+      <div class="ask-row">
+        <input id="q" name="q" type="text" maxlength="1000" placeholder="Örn. La minör (Am) nasıl basılır?" />
+        <button type="submit" id="go">Klibi bul</button>
+      </div>
     </form>
-    <div class="chips" id="chips" aria-label="Örnek sorular"></div>
 
-    <section id="wait" class="wait" hidden aria-live="polite">
+    <section class="help" aria-labelledby="helpTitle">
+      <h2 id="helpTitle">Ne sorabilirim?</h2>
+      <p class="help-sub">Bir akora dokun:</p>
+      <div class="chords" id="chords"></div>
+      <p class="help-sub">ya da bir konu seç:</p>
+      <div class="chips" id="chips"></div>
+    </section>
+
+    <section id="wait" class="wait card" hidden aria-live="polite">
       <div class="strings" aria-hidden="true">
         <span></span><span></span><span></span><span></span><span></span><span></span>
       </div>
       <p id="waitMsg">Teller akort ediliyor…</p>
     </section>
 
-    <section id="result" class="result" hidden>
-      <h2 id="clipTitle"></h2>
+    <section id="result" class="result card" hidden>
       <div class="player"><iframe id="player" title="Seçilen klip"
         allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen
         referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-      <dl class="meta">
-        <dt>Kaynak</dt><dd><a id="srcLink" target="_blank" rel="noopener"></a> <span id="range" class="muted"></span></dd>
-        <dt>Neden bu klip?</dt><dd id="reason"></dd>
-        <dt>Karar katmanı</dt><dd><span id="layer" class="badge"></span> <span id="conf" class="muted"></span></dd>
-        <dt>Gecikme</dt><dd><span id="latency"></span> <span class="muted">(sunucuda karar süresi)</span></dd>
-      </dl>
+      <div class="result-body">
+        <div class="result-head">
+          <h2 id="clipTitle"></h2>
+          <span id="layer" class="badge"></span>
+        </div>
+        <div class="why">
+          <h3>Neden bu klip?</h3>
+          <p id="reason"></p>
+        </div>
+        <dl class="meta">
+          <div><dt>Karar katmanı</dt><dd><span id="layerText"></span> <span id="conf" class="muted"></span></dd></div>
+          <div><dt>Gecikme</dt><dd><span id="latency"></span> <span class="muted">(sunucuda karar süresi)</span></dd></div>
+          <div class="wide"><dt>Kaynak</dt><dd><a id="srcLink" target="_blank" rel="noopener"></a> <span id="range" class="muted"></span></dd></div>
+        </dl>
+      </div>
     </section>
 
     <footer class="muted">Videolar YouTube'dan <code>start</code>/<code>end</code> ile gömülür; indirilmez, yeniden yüklenmez. Tüm haklar kanal sahiplerine aittir.</footer>
