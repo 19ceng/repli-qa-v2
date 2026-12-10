@@ -61,6 +61,13 @@ soru ──► Aşama 1: deterministik ön katman (LLM'e gitmez, < 5 ms)
   (video aralığı, başlık, transkript, kaynak linki) `catalog.json` içindeki kayıttan birebir gelir.
 - **API anahtarı istemciye gömülmez.** LLM çağrısı Vercel serverless fonksiyonunda (`api/route.py`) yapılır.
 
+### 3.1 Kırmızı bayrak kuralı (v2.1)
+
+Sistem bir durumu tanıyamayıp fallback'e düşse de, soruda **112'yi gerektiren bir belirti** varsa kırmızı "112'yi ara"
+bandı her zaman gösterilir. Belirti listesi Kızılay eğitimindeki "hemen 112" ölçütlerinden yazıldı (bilinç kaybı /
+bulanıklığı, tepkisizlik, nefes almama / alamama, morarma, göğüs ağrısı / baskısı, durmayan kanama, nöbet, felç belirtisi,
+kan kusma). Kural yalnızca bandı açar; seçilen klibi **değiştirmez** ve kapatmaz.
+
 ## 4. JSON çıktı sözleşmesi
 
 `POST /api/route` gövdesi `{"query": "..."}`. Cevap **tam olarak** iki anahtar içerir:
@@ -77,7 +84,12 @@ soru ──► Aşama 1: deterministik ön katman (LLM'e gitmez, < 5 ms)
     "emergency_112": true,
     "tokens_in": 0,
     "tokens_out": 0,
-    "cost_usd": 0.0
+    "cost_usd": 0.0,
+    "red_flag": null,
+    "trace": [
+      {"step": "girdi", "hit": false, "detail": "17 karakter"},
+      {"step": "hayati anahtar kelime", "hit": true, "detail": "bebek + bogul"}
+    ]
   },
   "clip": { "...": "catalog.json içindeki kaydın birebir kopyası" }
 }
@@ -91,7 +103,9 @@ soru ──► Aşama 1: deterministik ön katman (LLM'e gitmez, < 5 ms)
 | `fallback` | bool | Yalnızca `FALLBACK_112` seçildiğinde `true`. |
 | `layer` | `keyword` \| `llm` \| `fallback` | Kararı veren katman. |
 | `latency_ms` | number | Sunucudaki karar süresi (bekleme animasyonu hariç). |
-| `emergency_112` | bool | Klibin katalogdaki bayrağı; arayüz kırmızı "112'yi ara" bandı gösterir. |
+| `emergency_112` | bool | Klibin katalogdaki bayrağı **veya** soruda kırmızı bayrak belirtisi var (§3.1); arayüz kırmızı "112'yi ara" bandı gösterir. |
+| `red_flag` | string \| null | Soruda bulunan kırmızı bayrak belirtisi (ör. `bilinci bulanik`), yoksa `null`. |
+| `trace` | liste | Kararın geçtiği adımlar: `{step, hit, detail}`. Metinler sistem şablonudur; LLM metni içermez. |
 | `tokens_in`, `tokens_out` | int | LLM'e giden / gelen token sayısı (anahtar kelime katmanında 0). |
 | `cost_usd` | number | `tokens × .env'deki fiyat`; anahtar kelime katmanında 0. |
 
@@ -132,6 +146,10 @@ Altın set `tests/golden_eval.json`: en az 25 soru — 12+ normal, 5+ sınır/be
    LLM uzun bir metin döndürse bile bu metin cevaba sızmaz.
 5. **Hayati anahtar kelime** LLM'e gitmez ve saldırı filtresinden önce değerlendirilir.
 6. **HTTP sözleşmesi:** `POST /api/route` 200 + §4 şekli; GET → 405; bozuk JSON → 400 değil, fallback.
+7. **Kırmızı bayrak (v2.1):** fallback'e düşen ama kırmızı bayrak içeren soruda `emergency_112 = true`; bayraksız
+   soruda klibin kendi bayrağı değişmez; kural `clip_id`'yi asla değiştirmez.
+8. **Karar izi (v2.1):** her kararda `trace` vardır, son adım kararı veren katmandır; LLM'e gitmeyen kararda izde
+   LLM adımı "çağrılmadı" olarak görünür.
 
 ## 8. Regresyon kuralı
 
@@ -139,3 +157,12 @@ Her commit'ten önce **tüm** test takımı çalışır (`tools/hooks/commit-msg
 Tek istisna TDD'nin "kırmızı" adımıdır: mesajı `test(red):` ile başlayan, **yalnızca `tests/` altındaki** dosyaları
 içeren ve takımın gerçekten kırmızı olduğu commit'ler. Böylece `git log`'da her davranış için önce kırmızı test,
 sonra onu yeşile çeviren kod commit'i görünür.
+
+## 9. Değişiklik günlüğü
+
+- **v2.0 (10.12.2026):** ilk sürüm — bu belgenin §1–§8'i, kod yazılmadan önce.
+- **v2.1 (10.12.2026):** ilk eval sonrası. Altın sette 112 recall eşiği (%100) tutmadı (N27, sıcak çarpması tarifi
+  fallback'e düştü ve 112 bandı görünmedi). Eşik gevşetilmedi; bunun yerine §3.1 kırmızı bayrak kuralı ve arayüzde
+  karar izi (§4 `red_flag`, `trace`) eklendi. Önce bu bölüm, sonra kırmızı testler (§7.7–§7.8), sonra kod yazıldı.
+  Ayrıca, anahtar kelimenin kaçırdığı sorular için LLM'siz bir BM25 geri getirme katmanı **denendi ve reddedildi**
+  (sonuçlar `eval_report.md` → *Denenip reddedilen*).
