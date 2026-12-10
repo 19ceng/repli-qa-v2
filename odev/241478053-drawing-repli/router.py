@@ -26,7 +26,7 @@ class Router:
 
     async def route(self, query):
         started = perf_counter()
-        choice = (await self.decide(query, self.candidates)) if self.decide else None
+        choice = (await self.decide(query, self.candidates)) if query.strip() and self.decide else None
         clip_id = FALLBACK_ID
         confidence = 0
         if choice:
