@@ -131,6 +131,9 @@ def distill_clip(seed):
 
 
 def main():
+    for st in (sys.stdout, sys.stderr):  # Windows konsolu (cp1254) için
+        try: st.reconfigure(encoding="utf-8")
+        except Exception: pass
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", nargs="*", help="yalnızca bu clip_id'leri yeniden damıt")
     args = ap.parse_args()
