@@ -1,0 +1,14 @@
+{
+  "functions": {
+    "api/decide.py": {
+      "includeFiles": "{src/**,catalog.json}",
+      "maxDuration": 10
+    }
+  },
+  "headers": [
+    {
+      "source": "/catalog.json",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=300" }]
+    }
+  ]
+}
