@@ -1,0 +1,11 @@
+{
+  "framework": null,
+  "buildCommand": "python tools/build_static.py",
+  "outputDirectory": "public",
+  "functions": {
+    "api/route.py": {
+      "includeFiles": "catalog.json",
+      "excludeFiles": "{public/**,tools/**,tests/**,media/**,demo.mp4}"
+    }
+  }
+}
