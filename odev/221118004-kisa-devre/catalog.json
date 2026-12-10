@@ -1,5 +1,25 @@
 {
   "fallback_clip_id": "F01",
+  "wait_clip": {
+    "clip_id": "W01",
+    "kind": "bekleme",
+    "question": "",
+    "title": "Bekleme: dev Tesla bobini tam güçte",
+    "tags": [
+      "tesla bobini",
+      "yüksek gerilim",
+      "ark",
+      "bekleme"
+    ],
+    "video_id": "RiwYvr7X0Yg",
+    "source_url": "https://www.youtube.com/watch?v=RiwYvr7X0Yg&t=23s",
+    "source_title": "World's Largest Tesla Coil – Full Power Demo",
+    "channel": "Bryan Chan",
+    "start_s": 23,
+    "end_s": 73,
+    "transcript": "[Konuşma yok.]",
+    "verified_by": "goruntu"
+  },
   "clips": [
     {
       "clip_id": "E01",

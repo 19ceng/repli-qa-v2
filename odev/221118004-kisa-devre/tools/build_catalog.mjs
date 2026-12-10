@@ -61,13 +61,13 @@ function transcriptFor(videoId, start, end) {
 
 const videos = new Map(readTsv('videolar.tsv').map((v) => [v.video_id, v]));
 const missing = [];
-const clips = readTsv('kaynaklar.tsv').map((r) => {
+const allClips = readTsv('kaynaklar.tsv').map((r) => {
   const v = videos.get(r.video_id);
   if (!v) throw new Error(`no metadata for ${r.video_id}`);
   if (v.playable_in_embed !== 'True') throw new Error(`${r.video_id} cannot be embedded`);
   const start_s = Number(r.start_s);
   const end_s = Number(r.end_s);
-  const transcript = transcriptFor(r.video_id, start_s, end_s);
+  const transcript = transcriptFor(r.video_id, start_s, end_s) ?? (r.kind === 'bekleme' ? '[Konuşma yok.]' : null);
   if (!transcript) missing.push(`${r.clip_id} (${r.video_id})`);
   return {
     clip_id: r.clip_id,
@@ -92,7 +92,10 @@ if (missing.length) {
   process.exit(1);
 }
 
+const waitClips = allClips.filter((c) => c.kind === 'bekleme');
+if (waitClips.length !== 1) throw new Error(`expected exactly one bekleme row, got ${waitClips.length}`);
+const clips = allClips.filter((c) => c.kind !== 'bekleme');
 const fallback = clips.find((c) => c.kind === 'fallback');
-const out = { fallback_clip_id: fallback.clip_id, clips };
+const out = { fallback_clip_id: fallback.clip_id, wait_clip: waitClips[0], clips };
 writeFileSync(new URL('../catalog.json', here), JSON.stringify(out, null, 2) + '\n');
 console.log(`catalog.json: ${clips.length} clips`);
