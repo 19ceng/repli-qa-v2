@@ -1,0 +1,160 @@
+{
+  "_aciklama": "Damıtma tohumu. tools/distill.py her klip için 'search' sorgularıyla YouTube'da aday video bulur, Türkçe transkriptte 'anchors' kelimelerinin en yoğun geçtiği 15-55 sn'lik pencereyi seçer ve catalog.json'u yazar. Bir klibi elle sabitlemek için 'override': {\"video_id\": \"...\", \"start_s\": 0, \"end_s\": 40} ekleyin.",
+  "clips": [
+    {
+      "clip_id": "BURUN_KANAMASI",
+      "title": "Burun kanamasında ilk yardım",
+      "tags": ["burun kanaması", "burnum kanıyor", "burnu kanıyor", "burnum", "burun"],
+      "search": ["burun kanaması ilk yardım kızılay", "burun kanamasında ilk yardım nasıl yapılır"],
+      "anchors": ["burun", "öne", "eğ", "sık", "bastır", "kanama"]
+    },
+    {
+      "clip_id": "YANIK",
+      "title": "Yanıklarda ilk yardım: soğuk suyla soğutma",
+      "tags": ["yanık", "yandı", "yaktı", "kaynar su", "sıcak yağ", "su toplad"],
+      "search": ["yanıklarda ilk yardım kızılay", "yanıkta ilk yardım nasıl yapılır"],
+      "anchors": ["yanık", "su", "soğu", "dakika", "akan", "diş macunu"]
+    },
+    {
+      "clip_id": "HEIMLICH_YETISKIN",
+      "title": "Yetişkinde boğaz tıkanması: Heimlich manevrası",
+      "tags": ["heimlich", "boğazına kaç", "boğazıma kaç", "nefes borusu", "boğaz tıkan", "lokma", "tıkandı", "yemek kaçtı"],
+      "search": ["heimlich manevrası nasıl yapılır yetişkin", "yetişkinlerde solunum yolu tıkanması ilk yardım"],
+      "anchors": ["heimlich", "karın", "göbek", "yumruk", "arkasına", "beş", "sırt"]
+    },
+    {
+      "clip_id": "HEIMLICH_BEBEK",
+      "title": "Bebekte boğaz tıkanması: sırt vuruşu ve göğüs basısı",
+      "tags": ["bebek", "bebeğim", "bebeğin", "bebek boğul", "bebek tıkan", "bebeğin boğazına", "emzirirken"],
+      "search": ["bebeklerde heimlich manevrası", "bebeklerde solunum yolu tıkanması ilk yardım"],
+      "anchors": ["bebek", "sırt", "kürek", "beş", "göğüs", "iki parmak", "yüzüstü"]
+    },
+    {
+      "clip_id": "KALP_MASAJI",
+      "title": "Temel yaşam desteği: kalp masajı (CPR)",
+      "tags": ["kalp masajı", "nefes almıyor", "kalbi durdu", "kalp durması", "cpr", "temel yaşam desteği", "yere yığıldı"],
+      "search": ["kalp masajı nasıl yapılır temel yaşam desteği", "yetişkinlerde temel yaşam desteği kızılay"],
+      "anchors": ["kalp masajı", "otuz", "30", "göğüs", "dakikada", "bas", "kol"]
+    },
+    {
+      "clip_id": "KOMA_POZISYONU",
+      "title": "Bilinci kapalı ama nefes alan kişi: derlenme (koma) pozisyonu",
+      "tags": ["koma pozisyonu", "derlenme", "bilinci kapalı", "bilinci yok nefes alıyor", "yan yatır", "kendine gelmiyor"],
+      "search": ["koma pozisyonu nasıl verilir", "derlenme pozisyonu ilk yardım"],
+      "anchors": ["koma", "derlenme", "yan", "diz", "el", "yanağ", "pozisyon"]
+    },
+    {
+      "clip_id": "BAYILMA",
+      "title": "Bayılmada ilk yardım: sırtüstü yatır, bacakları kaldır",
+      "tags": ["bayıl", "bayılma", "fenalaş", "başım dönüyor", "baş dönmesi", "gözü karardı", "tansiyonu düştü"],
+      "search": ["bayılmada ilk yardım kızılay", "bayılan kişiye ilk yardım"],
+      "anchors": ["bayıl", "bacak", "kaldır", "sırtüstü", "hava", "otuz"]
+    },
+    {
+      "clip_id": "KANAMA_DIS",
+      "title": "Dış kanamada ilk yardım: doğrudan baskı",
+      "tags": ["kanama", "kanıyor", "kan durmuyor", "kesik", "kesildi", "kestim", "bıçak", "cam kesti", "turnike"],
+      "search": ["dış kanamalarda ilk yardım doğrudan baskı", "kanamalarda ilk yardım kızılay"],
+      "anchors": ["baskı", "bastır", "bez", "kanama", "yükselt", "turnike"]
+    },
+    {
+      "clip_id": "KIRIK",
+      "title": "Kırıkta ilk yardım: hareket ettirme, tespit et",
+      "tags": ["kırık", "kırıldı", "kırdı", "kemik", "atel", "kolu şişti", "bacağı kırıl"],
+      "search": ["kırıklarda ilk yardım tespit", "kol kırığında ilk yardım"],
+      "anchors": ["kırık", "tespit", "atel", "hareket", "eklem", "üçgen"]
+    },
+    {
+      "clip_id": "BURKULMA",
+      "title": "Burkulma ve incinmede ilk yardım: soğuk uygulama",
+      "tags": ["burk", "burkul", "bileğim", "bileği", "incin", "çıkık", "ayağım döndü", "ayağımı vurdum"],
+      "search": ["burkulmada ilk yardım", "ayak bileği burkulması ilk yardım soğuk uygulama"],
+      "anchors": ["burkul", "soğuk", "buz", "yüksek", "dinlen", "bandaj"]
+    },
+    {
+      "clip_id": "ARI_SOKMASI",
+      "title": "Arı ve böcek sokmasında ilk yardım",
+      "tags": ["arı", "arısı", "soktu", "sokma", "böcek", "iğne", "akrep"],
+      "search": ["arı sokmasında ilk yardım", "böcek sokmalarında ilk yardım"],
+      "anchors": ["arı", "iğne", "sok", "soğuk", "kazı", "alerji"]
+    },
+    {
+      "clip_id": "HAYVAN_ISIRMASI",
+      "title": "Köpek / hayvan ısırmasında ilk yardım ve kuduz riski",
+      "tags": ["köpek", "kedi", "ısır", "ısırdı", "ısırık", "tırmal", "kuduz", "hayvan"],
+      "search": ["köpek ısırmasında ilk yardım", "hayvan ısırıklarında ilk yardım kuduz"],
+      "anchors": ["ısır", "sabun", "yıka", "kuduz", "dakika", "su"]
+    },
+    {
+      "clip_id": "ZEHIRLENME",
+      "title": "Zehirlenmede ilk yardım: kusturma, 114 UZEM'i ara",
+      "tags": ["zehir", "zehirlen", "çamaşır suyu", "deterjan", "ilaç içti", "yanlışlıkla içti", "kusturayım mı", "114", "mantar"],
+      "search": ["zehirlenmelerde ilk yardım 114", "zehirlenmede ilk yardım kusturmayın"],
+      "anchors": ["zehir", "kustur", "114", "ağız", "çalkala", "ulusal zehir"]
+    },
+    {
+      "clip_id": "ELEKTRIK_CARPMASI",
+      "title": "Elektrik çarpmasında ilk yardım: önce akımı kes",
+      "tags": ["elektrik", "akım", "çarptı elektrik", "priz", "kabloya", "elektrik çarp"],
+      "search": ["elektrik çarpmasında ilk yardım", "elektrik çarpmasına müdahale akımı kesin"],
+      "anchors": ["elektrik", "akım", "sigorta", "kes", "tahta", "yalıtkan"]
+    },
+    {
+      "clip_id": "SICAK_CARPMASI",
+      "title": "Sıcak / güneş çarpmasında ilk yardım",
+      "tags": ["sıcak çarp", "güneş çarp", "güneşte", "sıcaktan", "çok terledi", "havale"],
+      "search": ["güneş çarpmasında ilk yardım", "sıcak çarpması ilk yardım"],
+      "anchors": ["sıcak", "güneş", "serin", "gölge", "ıslak", "su"]
+    },
+    {
+      "clip_id": "DONMA",
+      "title": "Donma ve hipotermide ilk yardım",
+      "tags": ["donma", "dondu", "donuk", "hipotermi", "soğuktan", "parmakları morardı", "üşüyor titriyor"],
+      "search": ["donmalarda ilk yardım", "hipotermi ilk yardım"],
+      "anchors": ["donma", "ılık", "ısıt", "ovuştur", "battaniye", "soğuk"]
+    },
+    {
+      "clip_id": "NOBET_EPILEPSI",
+      "title": "Sara (epilepsi) nöbetinde ilk yardım",
+      "tags": ["sara", "epilepsi", "nöbet", "kasılıyor", "kasılma", "titreyerek düştü", "ağzından köpük"],
+      "search": ["sara nöbetinde ilk yardım", "epilepsi nöbeti ilk yardım ne yapılmalı"],
+      "anchors": ["nöbet", "sara", "epilepsi", "başının altına", "ağzına", "tutma"]
+    },
+    {
+      "clip_id": "KALP_KRIZI",
+      "title": "Kalp krizi belirtileri ve ilk yardım",
+      "tags": ["kalp krizi", "göğüs ağrı", "göğsüm", "göğsü sıkış", "sol kol", "çene ağrı", "kalbim"],
+      "search": ["kalp krizinde ilk yardım belirtileri", "kalp krizi geçiren kişiye ilk yardım"],
+      "anchors": ["kalp krizi", "göğüs", "ağrı", "aspirin", "112", "sol kol"]
+    },
+    {
+      "clip_id": "INME",
+      "title": "İnme (felç) belirtilerini tanıma: yüz-kol-konuşma",
+      "tags": ["inme", "felç", "yüzü kaydı", "ağzı kaydı", "konuşamıyor", "dili dolaştı", "kolunu kaldıramıyor", "beyin kanaması"],
+      "search": ["inme belirtileri ilk yardım", "felç belirtileri yüz kol konuşma"],
+      "anchors": ["inme", "felç", "yüz", "kol", "konuşma", "zaman"]
+    },
+    {
+      "clip_id": "GOZ_YABANCI_CISIM",
+      "title": "Göze yabancı cisim / kimyasal kaçmasında ilk yardım",
+      "tags": ["göz", "gözüm", "gözüme", "gözüne", "gözü yanıyor", "göze kaçtı"],
+      "search": ["göze yabancı cisim kaçması ilk yardım", "göze kimyasal kaçması ilk yardım"],
+      "anchors": ["göz", "yıka", "ovuştur", "su", "kapak", "kimyasal"]
+    },
+    {
+      "clip_id": "SUDA_BOGULMA",
+      "title": "Suda boğulmada ilk yardım",
+      "tags": ["suda boğul", "suya düştü", "denizde", "havuzda", "havuza düştü", "su yuttu"],
+      "search": ["suda boğulmalarda ilk yardım", "boğulma vakasında ilk yardım deniz"],
+      "anchors": ["boğul", "su", "suni", "solunum", "kurtar", "nefes"]
+    },
+    {
+      "clip_id": "FALLBACK_112",
+      "title": "Emin değilseniz: 112 Acil Çağrı'yı arayın",
+      "tags": [],
+      "fallback": true,
+      "search": ["112 acil çağrı merkezi ne zaman aranır", "112 acil ilk yardım arama nasıl yapılır"],
+      "anchors": ["112", "ara", "acil", "adres", "sakin"]
+    }
+  ]
+}
