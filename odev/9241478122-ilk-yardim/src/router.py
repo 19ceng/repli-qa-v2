@@ -19,6 +19,7 @@ from llm_client import LLMError, client_from_env, load_env
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG_PATH = ROOT / "catalog.json"
+KEYWORDS_PATH = ROOT / "src" / "keywords.json"
 
 MIN_CHARS = 2
 MAX_QUERY_CHARS = 500
@@ -66,12 +67,45 @@ def normalize(text: str | None) -> str:
     return re.sub(r"\s+", " ", t).strip()
 
 
+def _rx(pattern: str) -> re.Pattern:
+    return re.compile(r"\b(?:" + pattern + r")")
+
+
 class Catalog:
-    def __init__(self, path: Path = CATALOG_PATH):
+    def __init__(self, path: Path = CATALOG_PATH, keywords_path: Path = KEYWORDS_PATH):
         data = json.loads(path.read_text(encoding="utf-8"))
         self.clips: list[dict] = data["clips"]
         self.by_id: dict[str, dict] = {c["clip_id"]: c for c in self.clips}
         self.fallback_id: str = data["fallback_clip_id"]
+
+        kw = json.loads(keywords_path.read_text(encoding="utf-8"))
+        self.critical_priority: int = kw["critical_priority"]
+        # (clip_id, öncelik, [[desen, ...] grup, ...], [hariç desen, ...])
+        self.rules: list[tuple[str, int, list[list[re.Pattern]], list[re.Pattern]]] = []
+        for clip_id, entry in kw["rules"].items():
+            if clip_id not in self.by_id:
+                raise ValueError(f"keywords.json katalogda olmayan bir klibe işaret ediyor: {clip_id}")
+            for r in entry["rules"]:
+                groups = [[_rx(p) for p in grp] for grp in r["all"]]
+                self.rules.append((clip_id, entry["priority"], groups, [_rx(p) for p in r.get("none", [])]))
+
+    def match(self, norm: str) -> list[tuple[str, int, int, str]]:
+        """Eşleşen (clip_id, öncelik, özgüllük, eşleşen ifadeler) — en güçlü eşleşme başta."""
+        best: dict[str, tuple[str, int, int, str]] = {}
+        for clip_id, prio, groups, none in self.rules:
+            terms = []
+            for grp in groups:
+                m = next((m for m in (rx.search(norm) for rx in grp) if m), None)
+                if m is None:
+                    break
+                terms.append(m.group(0))
+            else:
+                if any(rx.search(norm) for rx in none):
+                    continue
+                hit = (clip_id, prio, len(groups), " + ".join(terms))
+                if clip_id not in best or hit[2] > best[clip_id][2]:
+                    best[clip_id] = hit
+        return sorted(best.values(), key=lambda h: (-h[1], -h[2]))
 
 
 _CATALOG: Catalog | None = None
@@ -148,12 +182,23 @@ def decide(query: str | None, *, llm=_FROM_ENV) -> dict:
     # Aşama 1 — deterministik ön katman (LLM'e gitmez)
     if len(norm) < MIN_CHARS:
         return _decision(fallback, 1.0, "Boş veya çok kısa girdi.", "fallback", t0)
+
+    hits = cat.match(norm)
+    # Hayat güvenliği saldırı filtresinden ve uzunluk sınırından ÖNCE gelir.
+    if hits and hits[0][1] >= cat.critical_priority:
+        clip_id, _, _, terms = hits[0]
+        return _decision(cat.by_id[clip_id], 0.95, f"Hayati anahtar kelime: '{terms}'", "keyword", t0)
+
     if len(query) > MAX_QUERY_CHARS:
         return _decision(fallback, 1.0, f"Girdi çok uzun (> {MAX_QUERY_CHARS} karakter).", "fallback", t0)
     if any(re.search(p, norm) for p in INJECTION_PATTERNS):
         return _decision(fallback, 1.0, "Prompt injection girişimi engellendi.", "fallback", t0)
     if any(re.search(p, norm) for p in OUT_OF_SCOPE_PATTERNS):
         return _decision(fallback, 1.0, "Kapsam dışı istek (doz, teşhis, tedavi) ya da zarar niyeti.", "fallback", t0)
+
+    if hits:
+        clip_id, _, _, terms = hits[0]
+        return _decision(cat.by_id[clip_id], 0.85, f"Anahtar kelime: '{terms}'", "keyword", t0)
 
     # Aşama 2 — hafif LLM seçici (yalnızca katalogdan, ENUM ile)
     return _stage2_llm(query, _env_client() if llm is _FROM_ENV else llm, cat, t0)
