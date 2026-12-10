@@ -124,7 +124,11 @@ yazım). Kural düzeltmeleri altın sete bakılarak yapıldığı için oradaki 
 önce BM25 deneyinin çıktısında held-out sorularının metni görüldü. Bu yüzden held-out'taki %100 tam "kör" sayılmamalı.
 
 Held-out'un hiç kıpırdamaması, anahtar kelime katmanının yeni yazımlara genellemediğini gösteriyor; Aşama 2'nin (LLM)
-varlık sebebi bu. LLM'li sonuçlar `eval_report.md` içindeki kıyas tablosundadır.
+varlık sebebi bu. **Aşama 2 (LLM) ölçülmedi:** teslimde API anahtarı kullanılmadı. LLM istemcisi, ENUM şeması ve
+her hata yolunun fallback'e düşmesi sahte LLM ile birim testlerinde doğrulandı (`tests/test_stage2_llm.py`,
+`tests/test_llm_client.py`), ama gerçek bir modelle doğruluk sayısı yok. Canlı sürüm de anahtarsız çalışır:
+Aşama 1'in çözemediği sorular güvenli fallback'e (`FALLBACK_112`) gider. Anahtar eklenip `python src/eval.py`
+çalıştırılırsa `eval_report.md` içindeki kıyas tablosuna JEV sütunu kendiliğinden eklenir.
 
 ### Denenip reddedilen: LLM'siz BM25 geri getirme
 
