@@ -24,7 +24,12 @@ const server=createServer(async(request,response)=>{
     try{
       const body=JSON.parse(raw);
       if(typeof body.question!=='string'||body.question.length>240)throw new Error('Soru 240 karakteri aşmamalı.');
-      const route=await routeQuestion(body.question,{apiKey:process.env.OPENROUTER_API_KEY||'',model:process.env.OPENROUTER_MODEL||'qwen/qwen3-8b',mood:typeof body.mood==='string'?body.mood:''});
+      const route=await routeQuestion(body.question,{
+        apiKey:process.env.OPENROUTER_API_KEY||'',
+        model:process.env.OPENROUTER_MODEL||'qwen/qwen3-8b',
+        mood:typeof body.mood==='string'?body.mood:'',
+        recentIds:Array.isArray(body.recent_ids)?body.recent_ids.filter(id=>typeof id==='string').slice(0,20):[]
+      });
       response.writeHead(200,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}).end(JSON.stringify(route));
     }catch(error){
       response.writeHead(400,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}).end(JSON.stringify({error:error.message}));

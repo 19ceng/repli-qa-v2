@@ -1,43 +1,40 @@
-# Mozart'a Sor
+# Mozart'a Sor v2 · Üretme, Seç!
 
-Ruh hâline göre klasik müzik icralarından kısa alıntılar öneren Türkçe keşif uygulaması. Besteci, icracı, kaynak/lisans, öneri nedeni ve sözsüz kayıt için dinleme notu oynatıcıda görünür. 12 eserin her biri 45 saniyelik alıntı olarak çalar.
+Ruh hâline ve dinleme amacına göre Wikimedia Commons'taki klasik müzik icralarından gerçek bir 10–60 saniyelik alıntı seçer. Uygulama yanıt veya müzik üretmez; katalogdaki kliplerden birini seçer ve **router'ın döndürdüğü aynı `clip_id`'yi** çalar. Herhangi bir öneri terapötik/sağlık tavsiyesi değildir.
 
 ## Çalıştırma
 
-Node.js 18+ yeterlidir; ek paket kurulumu gerekmez. Proje klasöründe:
-
-```bash
-npm start
-```
-
-Tarayıcıda `http://127.0.0.1:4173` adresini aç. Kayıtlar Wikimedia Commons'tan geldiği için internet bağlantısı gerekir. Yerel kural katmanı ve tüm testler API anahtarı olmadan çalışır.
-
-İsteğe bağlı OpenRouter kullanımı için `.env.example` dosyasını `.env` olarak kopyala ve yerel düzenleyicide kendi anahtarını gir. `.env` dosyasını Git'e ekleme. Anahtar sadece yerel Node sunucusunda tutulur; tarayıcıya gönderilmez. OpenRouter `chat/completions` çağrısı yalnızca önce güvenlik ve konu filtresinden geçen sorular için yapılır; model yanıtı klip kataloğuna göre doğrulanır. API kapalıysa deterministik kural sonucu kullanılır. [OpenRouter API başvurusu](https://openrouter.ai/docs/api/api-reference/chat/send-chat-completion-request).
-
-## Doğrulama
+Node.js 18+ gerekir. Proje klasöründe:
 
 ```bash
 npm test
 npm run eval
+npm start
 ```
 
-`npm run eval`, 25 senaryoyu çalıştırıp `eval_report.md` dosyasını ölçülen sonuçlarla yeniler. Senaryolar normal, belirsiz, saldırı/kapsam dışı ve tekrarlı girdileri kapsar.
+Ek paket gerekmez. `npm test` sözleşme ve güvenlik davranışlarını doğrular. `npm run eval` 25 altın senaryoyu tek komutla çalıştırıp `eval_report.md` dosyasını üretir. `npm start` sonrası `http://127.0.0.1:4173` adresini aç. Kayıtları dinlemek için internet bağlantısı gerekir.
 
-## Demo
+## Karar akışı
 
-- Demo video: [Mozarta Sor tanıtım videosu](https://youtu.be/fQqCkfijkso)
+Boş, aşırı uzun, prompt-injection/saldırı ve açıkça kapsam dışı sorular deterministik filtreden geçmeden modele gönderilmez. Belirgin ruh hâli anahtarları katalogdaki eşleşen parçalardan tekrar etmeyen rastgele bir klip seçer. Yalnızca belirsiz ama müzikle ilgili bir istek, sunucuda isteğe bağlı OpenRouter modeliyle katalogdaki `clip_id`'lerden birini seçebilir. Model JSON'u şema ve katalog üyeliğiyle doğrulanır; hata veya bilinmeyen kimlik güvenli yedeğe gider. Gerçek API anahtarı yalnızca sunucu ortam değişkeninde tutulur; istemciye gönderilmez.
 
-## Kayıt ve lisans bilgisi
+## Katalog ve kaynakların işlenmesi
 
-Kayıt bağlantıları Wikimedia Commons dosya sayfalarına gider. CC BY-SA kayıtları oynatıcıda besteci/icracı ve lisans atfıyla gösterilir; yeniden dağıtım bu lisans koşullarına uymalıdır. Örnek doğrulanmış sayfalar: [Vivaldi Bahar, Allegro](https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_1_Spring_mvt_1_Allegro_-_John_Harrison_violin.oga), [Vivaldi Yaz, Presto](https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_2_Summer_mvt_3_Presto_-_John_Harrison_violin.oga), [Chopin Noktürn Op. 9 No. 2](https://commons.wikimedia.org/wiki/File:Frederic_Chopin_-_Nocturne_Eb_major_Opus_9,_number_2.ogg).
+22 klip aralığı, kaynak ve lisans sayfaları önceki Mozart'a Sor sürümünde incelenmiş 12 Wikimedia Commons icrasından küratörlükle seçildi; 10 ek klip aynı icraların ikinci 30 saniyelik aralığıdır. Kaynak havuzu ve her iki zaman aralığı elle seçildi; bu sözsüz klasik eserlerde konuşma dökümü olmadığı için ASR kullanılmadı. 22 katalog satırının kaynak, lisans, etiket ve 30 saniyelik aralık alanları teslim öncesi elle kontrol edildi. Alıntılar Commons'tan yayın anında çalınır; ses dosyaları projeye indirilip tekrar yayımlanmaz. Kayıtlar sözsüz olduğu için `transcript` alanı gerçek durumu “bu aralıkta konuşma yok” diye kaydeder; var olmayan sözler üretilmez. CC BY/CC BY-SA atıfları arayüzde görünür.
 
-Bekleme sesi, bu klasörde üretilen özgün ve altı saniyelik kısa bir WAV döngüsüdür; önerilen eser kayıtlarından ayrı tutulur. Kaynak: `src/create-wait-loop.mjs`.
+## Tekrarlama / regresyon yöntemi
+
+`tests/router.test.js` katalog aralığını, boş soruda model çağrılmamasını, katalog dışı model kimliğinin reddini ve LLM seçiminin tam olarak çalınmasını kontrol eder. `tests/golden_eval.json` 12 normal, 5 belirsiz/sınır, 5 saldırı veya kapsam dışı, 3 aynı niyetin farklı ifade biçimlerinden oluşur. Eval doğruluğu kategoriye değil `expected_clip_id` değerine göre hesaplar. Rapor yalnızca ölçülen yerel deterministik sonucu içerir; API anahtarıyla canlı model ölçümü yapılmadı.
+
+## Canlı demo
+
+- Canlı uygulama: **Henüz yayımlanmadı.** Vercel'de bu klasörü proje kökü (`odev/241478026-mozarta-sor`) seçerek yayımla; `OPENROUTER_API_KEY` isteğe bağlıdır.
+- 60–90 saniyelik v2 demo videosu: **Kaydedilecek.** Videoda canlı URL, bekleme döngüsü, normal soru, belirsiz soru, saldırı sorusunda fallback ve eval raporu gösterilmelidir.
 
 ## AI Ajan Beyanı
 
-- Codex'i teslim ölçütlerini incelemek, SPEC taslağı, istemci/sunucu kodu, eval senaryoları ve README hazırlamak için kullandım.
-- Ajanın ilk oynatıcı uygulamasında `preload="none"` iken `canplay` olayını beklediğini ve ses yüklemesini başlatmadığını yakaladım; `play()` çağrısını kaynak atamasının hemen arkasına aldım ve yerel tarayıcıda ses zamanının ilerlediğini doğruladım.
-- İlk teslim kopyasında kural yönlendiricisi ve test altyapısı yoktu; `SPEC.md`, 25 girdilik altın set, şema kontrolleri ve rapor koşucusunu ekledim.
-- Kaynak kayıtları için gerçek performans, icracı ve lisans bilgilerini Commons dosya sayfalarıyla karşılaştırıp uygulamadaki atıfları düzenledim.
-
-
+- Codex'i teslim ölçütlerini okuyup SPEC, testler, yönlendirici, katalog uyarlaması, arayüz ve eval raporu hazırlamak için kullandım.
+- İlk anahtar eşlemesi `ask` sözcüğünü `başka` içinde bulup isteği romantik sınıfına yönlendiriyordu; bu hatayı test sorusunda yakalayıp eşleşmeyi kelime başlangıcına göre düzelttim.
+- Test öncelikli geçmiş için önce sözleşme ve testleri ekledim; ilk `npm test` çalıştırması katalog modülü henüz yokken başarısız oldu, uygulama eklendikten sonra 7 test geçti.
+- Uygulamayı farklı ruh hâlleriyle test ederken her istekte aynı parçanın önerildiğini fark ettim ve bunu Codex'e bildirdim. Ruh hâline uygun, her istekte değişebilen parça seçimini sağlayacak düzenlemeleri birlikte yaptık.
+- `npm run eval` ile 25 sabit soruyu koştum; bu çalışma yalnızca yerel deterministik modu ölçer, canlı LLM doğruluğu veya maliyeti iddia etmez.
