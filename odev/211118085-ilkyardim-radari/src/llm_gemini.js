@@ -63,7 +63,10 @@ export function createGeminiSelector({
       body: JSON.stringify(body),
       signal,
     });
-    if (!res.ok) throw new Error(`Gemini HTTP ${res.status}`);
+    if (!res.ok) {
+      const detail = await res.text().catch(() => '');
+      throw new Error(`Gemini HTTP ${res.status} ${detail.replace(/\s+/g, ' ').slice(0, 160)}`);
+    }
     const data = await res.json();
     const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('') ?? '';
     let parsed;
