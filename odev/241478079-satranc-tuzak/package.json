@@ -1,7 +1,7 @@
 {
-  "name": "hackertubes-repli-qa",
-  "version": "1.0.0",
-  "description": "Hackertubes - Siber Guvenlik Acil Servisi (YZM301 repli-qa)",
+  "name": "satranc-sahne-repli-qa",
+  "version": "2.0.0",
+  "description": "Satranc Sahne - Acilislar, Tuzaklar ve Kurallar Secim Motoru (YZM301 repli-qa v2)",
   "type": "module",
   "scripts": {
     "start": "node src/server.js",
@@ -12,4 +12,3 @@
     "node": ">=20.0.0"
   }
 }
-
