@@ -31,7 +31,7 @@ soru ─► Aşama 1: deterministik ön katman (LLM yok, ~ms)
           ├─ istem YALNIZCA: soru + [clip_id, title, tags] listesi
           ├─ çıktı JSON şemasıyla kısıtlı; clip_id bir enum: katalogdaki ID'ler + FALLBACK_01
           └─ sonuç → llm
-        ─► Güvenlik ağı: API hatası, zaman aşımı (2000 ms), şemaya uymayan veya katalog dışı ID → fallback
+        ─► Güvenlik ağı: API hatası, zaman aşımı (6000 ms, bkz. §7), şemaya uymayan veya katalog dışı ID → fallback
 ```
 
 - **Normalleştirme:** Anahtar kelime eşleşmesinden önce soru küçük harfe çevrilir ve Türkçe karakterler katlanır (ç→c, ğ→g, ı→i, ö→o, ş→s, ü→u). Böylece "sogan dograma" ile "soğan doğrama" aynı biçimde eşleşir.
@@ -90,3 +90,12 @@ Eşiğin altında kalınırsa sonuç `eval_report.md` dosyasına olduğu gibi ya
 - **Kırmızı test ve yeşil takım birlikte:** Test önce `it.fails` ile commit'lenir. Bu, beklenen başarısızlık demektir ve test takımı yeşil kalır. Sonraki commit'te kod yazılır ve test `it` yapılır.
 - **Regresyon:** Her commit'ten önce `npm test` çalıştıran bir pre-commit kancası kullanılır.
 - **Eval:** `npm run eval` komutu altın seti gerçek API'ye karşı ücretsiz katman hız sınırına uyarak çalıştırır ve `eval_report.md` dosyasını üretir.
+
+## 7. Değişiklik kaydı (kod yazıldıktan sonra yapılan değişiklikler)
+
+| Tarih | Değişiklik | Gerekçe |
+|---|---|---|
+| 2026-12-10 | LLM zaman aşımı 2000 ms → **6000 ms** | Gerçek ölçüm: `gemini-3.6-flash` (thinking_level=minimal) yerel makineden 4 başarılı çağrıda 2.967–3.483 ms sürdü. 2000 ms ile LLM'e giden her soru fallback'e düşüyordu (yerel uçtan uca denemede görüldü). `gemini-3.8-flash` aynı gün 2 denemede HTTP 503 (yoğunluk) döndü; model `gemini-3.6-flash` seçildi. |
+| 2026-12-10 | Anahtar kelime katmanı zenginleştirilecek | Daha çok soru LLM'e gitmeden ms içinde çözülsün diye. Altın set buna göre kolaylaştırılmaz. |
+
+**Kabul eşikleri (§5) değiştirilmedi.** p95 < 2,5 sn eşiği, LLM'e giden soru oranına bağlı olarak aşılabilir. Aşılırsa `eval_report.md` dosyasına olduğu gibi yazılır.

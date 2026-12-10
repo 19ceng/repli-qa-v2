@@ -2,7 +2,7 @@
 // Aşama 1 (prefilter.js) -> Aşama 2 (enjekte edilen llm fonksiyonu) -> güvenli fallback.
 import { MAX_QUERY_CHARS, isInjection, keywordMatch } from './prefilter.js';
 
-export const DEFAULT_TIMEOUT_MS = 2000;
+export const DEFAULT_TIMEOUT_MS = 6000; // SPEC.md §7: ölçülen gemini-3.6-flash gecikmesi 3,0–3,5 sn
 
 const clamp01 = (x) => (Number.isFinite(x) ? Math.min(1, Math.max(0, x)) : 0);
 
