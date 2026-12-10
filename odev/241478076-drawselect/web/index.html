@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DrawSelect — Decision, not Generate</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="badge">DECISION, NOT GENERATE · 10–60 SN YOUTUBE SEGMENT SEÇİCİ</div>
+      <h1>DrawSelect</h1>
+      <p>Çizim tekniği sorunu yaz; DrawSelect yeni içerik üretmeden katalogdaki en uygun 10–60 saniyelik YouTube eğitim bölümünü seçsin.</p>
+    </header>
+
+    <section class="card query-card">
+      <form id="queryForm">
+        <label for="queryInput">Çizim tekniği sorunuz</label>
+        <div class="input-row">
+          <input id="queryInput" type="text" placeholder="Örn: Küre üzerinde gölge ve yarı ton nasıl çizilir?" autocomplete="off" />
+          <button type="submit" id="submitBtn">Bölüm Seç</button>
+        </div>
+      </form>
+      <div class="chips" aria-label="Örnek sorular">
+        <button type="button" class="chip" data-q="Küre üzerinde ışık ve çekirdek gölge nasıl çizilir?">Küre &amp; Gölge</button>
+        <button type="button" class="chip" data-q="Tek kaçış noktalı perspektif ile oda nasıl çizilir?">Tek Kaçış Perspektif</button>
+        <button type="button" class="chip" data-q="Loomis yöntemiyle baş oranları nasıl yerleştirilir?">Loomis Baş Oranları</button>
+        <button type="button" class="chip" data-q="Jest çiziminde hareket çizgisi nasıl yakalanır?">Jest &amp; Akış</button>
+        <button type="button" class="chip" data-q="Mürekkep çiziminde çapraz tarama nasıl yapılır?">Çapraz Tarama</button>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card player-card">
+        <div id="waitingState" class="waiting-box hidden">
+          <div class="spinner"></div>
+          <p>Katalog taranıyor, uygun 10–60 sn YouTube bölümü seçiliyor...</p>
+        </div>
+        <div id="emptyState" class="empty-box">
+          <p>Henüz bir soru sormadınız. Yukarıdan bir çizim tekniği sorusu girin veya örnek çiplerden birini seçin.</p>
+        </div>
+        <div id="playerArea" class="hidden">
+          <div class="clip-header">
+            <span id="clipCategory" class="pill">kategori</span>
+            <span id="clipWindow" class="pill subtle">0s – 30s (30 sn)</span>
+          </div>
+          <h2 id="clipTitle">Klip Başlığı</h2>
+          <p id="clipSummary" class="summary"></p>
+          <div class="iframe-wrap">
+            <iframe id="ytFrame" title="DrawSelect YouTube Segment" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+          </div>
+          <div class="clip-links">
+            <span id="clipInstructor">Eğitmen: —</span>
+            <a id="ytLink" href="#" target="_blank" rel="noopener noreferrer">YouTube'da Zaman Damgasında Aç ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card decision-card">
+        <h3>Karar Sözleşmesi (JSON)</h3>
+        <dl class="metrics">
+          <div><dt>clip_id</dt><dd id="mClipId">—</dd></div>
+          <div><dt>layer</dt><dd id="mLayer">—</dd></div>
+          <div><dt>confidence</dt><dd id="mConfidence">—</dd></div>
+          <div><dt>fallback</dt><dd id="mFallback">—</dd></div>
+          <div><dt>latency_ms</dt><dd id="mLatency">—</dd></div>
+        </dl>
+        <div class="reason-box">
+          <strong>Seçim Gerekçesi</strong>
+          <p id="mReason">Henüz karar üretilmedi.</p>
+        </div>
+        <pre id="rawJson" class="json-preview">{}</pre>
+      </aside>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
