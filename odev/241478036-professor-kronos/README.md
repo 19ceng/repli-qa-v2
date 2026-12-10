@@ -1,48 +1,48 @@
-# Profesör Kronos
+# Profesör Kronos — Ödev 9
 
-Retro-fütüristik bir zaman laboratuvarında Türkçe soru sor. Kronos, 12 özgün sesli klipten uygun yanıtı seçer. Bekleme döngüsünden portala geçişi izle, cevabı dinle ve klibin neden seçildiğini gör.
+Türkçe bir uzay veya astronomi sorusu sor. Kronos bekleme döngüsünün ardından NASA kataloğundan doğrulanmış bir bölüm seçer. Yanıtta Türkçe altyazı aktarımı, orijinal kaynak aralığı, seçim gerekçesi, karar katmanı ve gecikme görünür.
 
 ## Kurulum
 
-Ödev klasöründe Python 3.11 veya üstüyle çalıştır.
+Ödev dizininde Python 3.11+ ile çalıştır.
 
 ```powershell
 python -m pip install -r requirements.txt
 python app.py
 ```
 
-Tarayıcıda [yerel laboratuvarı](http://127.0.0.1:5000/) aç. Sistem varsayılan olarak anahtarsız çalışır. Belirsiz sorularda canlı seçim için `.env.example` dosyasını aynı klasöre `.env` adıyla kopyala ve `OPENROUTER_API_KEY` değerini gir. `OPENROUTER_MODEL` tek modeli seçer. Varsayılan `google/gemini-2.5-flash-lite`. Gerçek anahtar sadece sunucu ortamında kullanılır.
+[Laboratuvarı yerelde aç](http://127.0.0.1:5000/). Belirsiz sorularda canlı model için `.env.example` dosyasını `.env` olarak kopyala ve `OPENROUTER_API_KEY` değerini sunucuda tanımla. Varsayılan model `google/gemini-2.5-flash-lite`. Anahtar tarayıcıya gönderilmez.
 
-## Test ve eval
+## Katalog hazırlama
+
+[Katalog](catalog.json), [NASA SVS kaynaklarını](https://svs.gsfc.nasa.gov/) ve yayıncının zaman kodlu altyazılarını gösterir. `start_s` ve `end_s` ana yayındaki saniyelerdir. Bölüm sınırları cümlelerin zaman kodlarına göre seçildi ve `transcript` konuşmanın Türkçe anlam aktarımı olarak yazıldı. Kaynak akışında sekme ve arama gecikmeleri görüldüğü için NASA’nın izin verdiği görseller, kaynakta seçilen aralığa önceden kesilip sessiz MP4 olarak oynatılır. Lisanslı müzik kanalı taşınmaz. Özgün ses için kaynak sayfası açılabilir. [NASA SVS medya koşulları](https://svs.gsfc.nasa.gov/help/)
+
+Tarayıcı, kesitin başından başlayıp kesitin sonunda durur. Bu iki nokta, ana yayındaki katalog aralığına karşılık gelir. Fallback ve önceki bekleme sesi yerel WAV’dır. YouTube medyası kullanılmadı.
+
+Yeni klip eklerken resmi kaynağın WebVTT zaman kodlarında anlamlı bir cümle başlangıcı ve bitişi seç. İzinli kaynak dosyasından kesiti `ffmpeg -ss START -i SOURCE -t DURATION -an -vf scale=-2:360 -c:v libx264 -pix_fmt yuv420p -movflags +faststart CLIP.mp4` ile hazırla. Tarihsel veya varsayımsal ifadeleri aktarımda bağlamıyla koru. Kaynak ofsetlerini, çıktı süresini ve tarayıcı oynatmasını kontrol ettikten sonra katalog ile eval vakasını ekle.
+
+Son katalogda 23 cevap kesiti ve bir yerel fallback var. Yerel Chrome oturumunda her kesitin başlangıcı, oynatma ilerlemesi, süresi ve bitişi kontrol edildi. Ayrıca soru yazarken bekleme, portal geçişi, normal klibin sonunda durma, kaynak gösterimi ve belirsiz/saldırı sorularında fallback doğrulandı.
+
+## Regresyon ve eval
 
 ```powershell
-python -m unittest discover -s tests -v
+python -X utf8 -m unittest discover -s tests -v
 python -X utf8 eval.py
 ```
 
-Repo kökünden yerel CI kontrolü:
+Repo kökünden `python -X utf8 .github/scripts/evaluate_pr.py --dir odev/241478036-professor-kronos` çalıştır. [Eval raporu](eval_report.md) anahtarsız tabanı, simüle modeli ve varsa canlı ölçümleri gösterir. Simüle ölçümde model token ve maliyeti yoktur.
 
-```powershell
-python -X utf8 .github/scripts/evaluate_pr.py --dir odev/241478036-professor-kronos
-```
+Önce `tests/test_odev9_contract.py` v1 uygulamasına karşı çalıştırıldı. Üç test kırmızıydı. Bilinmeyen kimlik ve boş girdi mevcut sürümde zaten güvenli fallback üretip boşken modeli çağırmıyordu. Yeni testlerde bu davranışların `layer` ve `latency_ms` ile birlikte dönmesi bekleniyordu. Üçüncü test eski `category` alanı ve eksik yeni alanlar nedeniyle başarısızdı. Aynı testler uygulama değişikliklerinden sonra yeşil oldu. Ayrı kırmızı test commit’i istemi, her commit öncesi takımın yeşil olmasıyla çakıştığı için kırmızı çalıştırma belgelendi ve uygulama ile testler yeşil halde commit edildi.
 
-[Eval raporu](eval_report.md) etiket doğruluğunu ve p95 gecikmeyi gösterir. Sabit model yanıtlarıyla yapılan simülasyon ayrı raporlanır. Canlı OpenRouter koşusu için anahtar gerekir.
+`tests/test_router.py` mevcut kapsamanın yeni şemaya ve katalog kimliklerine taşınmasının yanı sıra API hatasını ve katalog aralıklarını sınar. `tests/golden_eval.json` yeni astronomi veri setidir.
 
-## Dosyalar
+## Yayın ve demo
 
-- [Teknik şartname](SPEC.md) ve [klip planı](KLIP_PLANI.md)
-- `app.py` ve `router.py` Flask API’si ve JEV System One yönlendiricisi
-- `catalog.json` klip kimlikleri, eşleşme terimleri, transkriptler ve kaynaklar
-- `templates/` ve `static/` laboratuvar, portal ve ses dosyaları
-- `tests/golden_eval.json`, `tests/test_router.py` ve `eval.py` ölçüm ve birim testleri
-- `generate_audio.ps1` yerel Windows Türkçe sesiyle WAV dosyalarını üretir. Hazır kayıtlar Microsoft Tolga sesiyle oluşturuldu.
-
-## Demo
-
-[Demo videosu (Google Drive, 73 saniye)](https://drive.google.com/file/d/1I8yS2Y0tS7Fspqz810SMqVjD7Vo9_hpH/view?usp=sharing) gerçek Chromium oturumunda Mars sorusunun sesli cevabını, belirsiz sorunun anahtarsız fallback’ini ve konu dışı sorunun fallback’ini gösterir. Oynatılan WAV dosyaları kaydın ses kanalına eklendi. [Yerel MP4](demo.mp4)
+Vercel proje kökü `odev/241478036-professor-kronos` olmalıdır. Yapılandırma statik dosyaları Vercel’in `public/static` dizinine hazırlar. Vercel hesabı bağlı olmadığı için girişsiz canlı yayın ve üzerinden çekilecek yeni demo bekliyor. İlk ödevin [73 saniyelik demosu](https://drive.google.com/file/d/1I8yS2Y0tS7Fspqz810SMqVjD7Vo9_hpH/view?usp=sharing) önceki sürüme aittir.
 
 ## AI Ajan Beyanı
 
-- OpenAI Codex ile proje yapısı, ilk klip önerileri, uygulama ve test taslakları hazırlandı.
-- Öğrenci, ilk klip önerilerinin fazla akademik kaldığını belirledi ve konuları kara delik, uzayda ses, dinozorlar ve gökkuşağı gibi daha merak uyandıran sorularla değiştirdi. Senaryolar bu düzeltmeye göre yeniden yazıldı.
-- Codex yerel testleri, tarayıcı akışını ve puanlama kontrolünü yürüttü. Ölçüm raporu simüle model yanıtlarını canlı servis çağrılarından ayrı gösterir.
+- OpenAI Codex’in yardımıyla kaynak altyazıları ve aralıkları incelendi, yönlendirici ve regresyonlar güncellendi.
+- Öğrenci, ilk klip önerilerinin fazla akademik kaldığını belirtti. Ödev 9’da kapsamı uzay ve astronomi olarak belirledi.
+- Ajanın ilk uzaktan medya yaklaşımında Chrome zaman aşımına uğradı. Resmî altyazıdan doğrulanan aralıklar, kaynak atfı korunarak sessiz kesitlerle hazırlandı.
+- Canlı model ve Vercel doğrulaması hesap veya anahtar bulunmadığında yerel ve simüle sonuçlardan ayrı belirtildi.

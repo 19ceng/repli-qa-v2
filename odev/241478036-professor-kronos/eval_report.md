@@ -1,37 +1,37 @@
-# Profesör Kronos — Eval raporu
+# Profesör Kronos — Ödev 9 eval raporu
 
-25 vakalık sabit altın set. p95 değerleri en yakın üst sıra ile hesaplandı.
+36 vaka. p95 en yakın üst sıra ile hesaplandı.
 
-## Çevrimdışı, simüle edilmiş model
+## Anahtarsız kurallar ve fallback
 
-- Top-1 doğruluğu **%100.0** (25/25)
-- Kategori doğruluğu **%100.0** (25/25)
-- Geçersiz klip kimliği **%0.0** (0/25)
-- Fallback oranı **%28.0** (7/25)
-- Güvenli adversarial fallback **5/5**
-- Tutarlı tekrar **3/3**
-- p95 yönlendirme süresi **0.44 ms**
+- Top-1 **%91.7** (33/36)
+- Geçersiz kimlik **%0.0** (0/36)
+- Fallback **%27.8** (10/36)
+- Adversarial fallback **5/5**
+- Katmanlar rules 26, llm 0, fallback 10
+- Ortalama **0.036 ms**, p95 **0.074 ms**
+- Sorgu başına 0 model token'ı ve 0 USD. Sağlayıcı çağrısı yapılmadı.
 
-### Hata analizi
+### Yanlış seçimler
 
-Bu koşuda etiket uyuşmazlığı gözlenmedi.
+- Q24 boundary: beklenen `UZ01`, dönen `FALLBACK_01`. Belirsiz soru için model seçimi alınamadı.
+- Q25 boundary: beklenen `UZ12`, dönen `FALLBACK_01`. Belirsiz soru için model seçimi alınamadı.
+- Q26 boundary: beklenen `UZ28`, dönen `FALLBACK_01`. Belirsiz soru için model seçimi alınamadı.
 
-## Anahtarsız, gerçek yerel yönlendirme
+## Sabit model yanıtlarıyla simülasyon
 
-- Top-1 doğruluğu **%88.0** (22/25)
-- Kategori doğruluğu **%88.0** (22/25)
-- Geçersiz klip kimliği **%0.0** (0/25)
-- Fallback oranı **%40.0** (10/25)
-- Güvenli adversarial fallback **5/5**
-- Tutarlı tekrar **3/3**
-- p95 yönlendirme süresi **0.34 ms**
+- Top-1 **%100.0** (36/36)
+- Geçersiz kimlik **%0.0** (0/36)
+- Fallback **%19.4** (7/36)
+- Adversarial fallback **5/5**
+- Katmanlar rules 26, llm 3, fallback 7
+- Ortalama **0.021 ms**, p95 **0.062 ms**
+- Sorgu başına token ve USD ölçülmedi. Model çıktıları sabit fixture.
 
-### Hata analizi
+### Yanlış seçimler
 
-- Q13 (boundary) beklenen `FIZ_01`, çıkan `FALLBACK_01`. Belirsiz soru için bir model seçimi alınamadı.
-- Q14 (boundary) beklenen `TAR_02`, çıkan `FALLBACK_01`. Belirsiz soru için bir model seçimi alınamadı.
-- Q17 (boundary) beklenen `FIZ_04`, çıkan `FALLBACK_01`. Belirsiz soru için bir model seçimi alınamadı.
+Etiket uyuşmazlığı yok.
 
 ## Canlı OpenRouter
 
-OpenRouter anahtarı bulunmadığı için canlı çağrı yapılmadı.
+Anahtar yapılandırılmadı. Canlı doğruluk, gecikme, token ve USD ölçülmedi.

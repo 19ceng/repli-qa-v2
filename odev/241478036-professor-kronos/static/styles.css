@@ -50,6 +50,9 @@ button:disabled { opacity: .55; cursor: wait; }
 @keyframes ponder { to { transform: rotate(-5deg) translateY(3%); } }
 @keyframes open { 50% { transform: scale(1.08); box-shadow: 0 0 75px #95ffdc, inset 0 0 50px #95ffdc; } }
 .result { background: #172626; border: 1px solid var(--line); border-left: 3px solid var(--brass); padding: 1rem 1.25rem; }
+#clip-video { width: 100%; max-height: 55vh; margin-top: 1rem; border-radius: .35rem; background: #0b1415; }
+.transcript-label { font-size: .9rem; color: var(--signal); margin-bottom: .25rem; }
+#transcript { margin-top: 0; }
 h2 { margin: 0; font: 500 clamp(1.35rem, 3vw, 2rem) Georgia, serif; }
 output { white-space: nowrap; }
 summary { cursor: pointer; font-weight: 600; }

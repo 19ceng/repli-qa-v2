@@ -1,5 +1,7 @@
 # Profesör Kronos — Klip ve sahne planı
 
+Bu belge ilk ödevin özgün ses klibi planını saklar. Ödev 9’un uzay ve astronomi aralıkları [catalog.json](catalog.json) dosyasındadır.
+
 Her klip için hedef süre 20–40 saniye. Örnekler kısa, gündelik ve dolaylı soru biçimlerini kapsar. “Ay”, “uzay”, “ışık” ve “hava” gibi ortak kelimeler tek başına klip seçtirmez. Örneğin Ay’da zıplama `AST_04`, Ay’a ilk iniş `TAR_04` ile eşleşir. Gökkuşağı için damla ve yansıma, mavi gökyüzü için atmosfer ve saçılma ayırt edici ipuçlarıdır.
 
 ## AST_01 — Kara deliğe düşersek ne olur?

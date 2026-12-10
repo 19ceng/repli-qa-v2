@@ -12,7 +12,9 @@ try {
         Where-Object Language -eq 'tr-TR' | Select-Object -First 1
     if (!$voice) { throw 'A Windows tr-TR speech voice is required.' }
     $synth.Voice = $voice
-    $clips = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'catalog.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+    $catalog = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'catalog.json') -Raw -Encoding UTF8 |
+        ConvertFrom-Json
+    $clips = $catalog | Where-Object { $_.clip_id -eq 'FALLBACK_01' }
     foreach ($clip in $clips) {
         $operation = $synth.SynthesizeTextToStreamAsync($clip.transcript)
         $task = $asTask.MakeGenericMethod([Windows.Media.SpeechSynthesis.SpeechSynthesisStream]).Invoke($null, @($operation))
