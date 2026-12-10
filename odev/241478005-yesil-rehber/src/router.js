@@ -8,6 +8,7 @@ export function createRouter(clips, decide) {
       layer, latency_ms: Math.round(performance.now() - start),
     });
     const fallback = (reason) => result('fallback', 0, reason, 'fallback');
+    if (typeof question !== 'string' || !question.trim()) return fallback('invalid_input');
     const selection = await decide(question, candidates);
     if (!ids.has(selection?.clip_id)) return fallback('invalid_decision');
     if (selection.clip_id === 'fallback') return fallback('no_match');
