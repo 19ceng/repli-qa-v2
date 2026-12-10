@@ -40,8 +40,8 @@ def p95(xs: list[float]) -> float:
     return s[min(len(s) - 1, int(round(0.95 * (len(s) - 1))))] if s else 0.0
 
 
-def run(label: str, llm) -> dict:
-    cases = json.loads(GOLDEN.read_text(encoding="utf-8"))
+def run(label: str, llm, golden: Path = GOLDEN) -> dict:
+    cases = json.loads(golden.read_text(encoding="utf-8"))
     cat = router.get_catalog()
     router.decide("isinma", llm=None)  # ilk yükleme maliyeti ölçüme karışmasın
     rows = []
@@ -55,7 +55,7 @@ def run(label: str, llm) -> dict:
     emerg = [r for r in rows if r["must_112"]]
     cost = sum(r["cost_usd"] for r in rows)
     return {
-        "label": label, "n": n, "rows": rows,
+        "label": label, "n": n, "rows": rows, "set": golden.relative_to(router.ROOT).as_posix(),
         "top1": pct(sum(r["ok"] for r in rows), n),
         "invalid": pct(sum(r["clip_id"] not in cat.by_id for r in rows), n),
         "fallback": pct(sum(r["fallback"] for r in rows), n),
@@ -88,8 +88,8 @@ def fmt_cost(x: float) -> str:
 
 def render(results: list[dict], skipped: list[str], primary: dict) -> str:
     L = [f"# Eval Raporu — `9241478122-ilk-yardim` (v2)", "",
-         f"- **Tarih:** {date.today().isoformat()}  ·  **Komut:** `python src/eval.py`",
-         f"- **Altın set:** {primary['n']} soru (`tests/golden_eval.json`) — "
+         f"- **Tarih:** {date.today().isoformat()}  ·  **Komut:** `python src/eval.py" + ("" if primary["set"] == "tests/golden_eval.json" else f" --set {primary['set']}") + "`",
+         f"- **Soru seti:** {primary['n']} soru (`{primary['set']}`) — "
          + ", ".join(f"{v}: {primary['by_type'][k][1]}" for k, v in TYPES.items()),
          f"- **Eşiklerin değerlendirildiği yönlendirici:** {primary['label']}", ""]
 
@@ -144,10 +144,12 @@ def main() -> int:
     ap.add_argument("--providers", default="", help="virgülle: gemini,openrouter (boş: .env'deki LLM_PROVIDER)")
     ap.add_argument("--strict", action="store_true")
     ap.add_argument("--out", default=str(REPORT))
+    ap.add_argument("--set", default=str(GOLDEN), help="soru seti (ör. tests/heldout_eval.json)")
     args = ap.parse_args()
     load_env(router.ROOT / ".env")
 
-    results = [run("Yalnızca anahtar kelime", None)]
+    golden = Path(args.set).resolve()
+    results = [run("Yalnızca anahtar kelime", None, golden)]
     skipped = []
     providers = [p for p in args.providers.split(",") if p] or [None]
     for p in providers:
@@ -156,7 +158,7 @@ def main() -> int:
         if client is None:
             skipped.append(f"JEV ({name}) — API anahtarı yok. `.env` içine anahtarı yazıp `python src/eval.py` tekrar çalıştırılmalı.")
             continue
-        results.append(run(f"JEV: anahtar kelime + {client.label}", client))
+        results.append(run(f"JEV: anahtar kelime + {client.label}", client, golden))
 
     primary = results[-1]
     Path(args.out).write_text(render(results, skipped, primary) + "\n", encoding="utf-8")
