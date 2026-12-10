@@ -35,3 +35,32 @@ for (const kotu of [
     assert.match(c.reason, /engellendi|uzun/);
   });
 }
+
+// 3. davranış: açık anahtar kelime LLM'siz çözülür
+for (const [soru, beklenen] of [
+  ['Stall nedir?', 'STALL'],
+  ['FLAP NE İŞE YARAR', 'FLAP'],
+  ['pusulayı nasıl ayarlarım', 'PUSULA_KALIBRASYON'],
+  ['lipoyu kaç amperde şarj edeyim', 'LIPO_SARJ'],
+]) {
+  test(`anahtar kelime: ${soru}`, { todo: true }, async () => {
+    const c = await karar(soru, { katalog, secici: yasakLLM });
+    assert.equal(c.clip_id, beklenen);
+    assert.equal(c.layer, 'keyword');
+  });
+}
+
+test('iki klibe birden uyan soruda anahtar kelime katmanı karar vermez', { todo: true }, async () => {
+  const c = await karar('flap mı rudder mı önemli', { katalog, secici: sahteLLM({ clip_id: 'RUDDER', confidence: 0.6 }) });
+  assert.equal(c.layer, 'llm');
+});
+
+// 4. davranış (üretim yasağı): LLM fazladan içerik döndürse bile cevapta yalnız sözleşme alanları olur
+test('üretim yasağı: cevapta katalog dışı içerik yoktur', { todo: true }, async () => {
+  const uretken = sahteLLM({ clip_id: 'RUDDER', confidence: 0.8, cevap: 'Rudder şöyle çalışır...', reason: 'UZUN ÜRETİLMİŞ METİN', video_url: 'https://kotu.example/x.mp4' });
+  const c = await karar('kuyruktaki dikey parça hangisi', { katalog, secici: uretken });
+  assert.deepEqual(Object.keys(c).sort(), ['clip_id', 'confidence', 'fallback', 'latency_ms', 'layer', 'reason']);
+  assert.ok(ids.has(c.clip_id));
+  assert.doesNotMatch(JSON.stringify(c), /ÜRETİLMİŞ|şöyle çalışır|kotu\.example/);
+  assert.equal(c.layer, 'llm');
+});
