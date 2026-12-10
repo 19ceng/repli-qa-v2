@@ -47,6 +47,7 @@ Uygulamada **Sınıfta dene** kartları soruyu tek tıklamayla gönderir. Camda 
 ## AI Ajan Beyanı
 
 - Codex'i Ödev 8'i v2 dalına taşımak, kaynak aralıklarını kataloglamak, Türkçe ses kayıtlarını hazırlamak ve arayüzü düzenlemek için kullandım.
+- Hazır sesli anlatımları ilgili YouTube bölümleriyle destekleme fikri bana aitti. Canlı sitede video seçeneğini kendim denedim ve ilk sürümde aradığım konuda oynatıcıyı veya bağlantıyı bulamadığımı bildirdim. Tüm 20 konunun ilgili video bölümüne ulaşmasını istedim. Codex bu kararları katalog ve arayüze uyguladı.
 - Codex karar motorunu, testleri ve değerlendirme koşucusunu hazırladı. Modele sadece katalogdan bir kimlik seçtiriliyor. Ses, video aralığı ve transkript daha önce hazırlanmış kayıttan geliyor.
 - Testler geçtikten sonra canlı sitede **“Halkalı metal çubuk örneğini dene”** düğmesine kendim bastım. Beklediğim motor yağı seviyesi klibi yerine **“Soruyu netleştirelim”** açıldı. Sorunu terminaldeki bir komutla değil, canlı tarayıcı denemesiyle fark ettim. Qwen yerel testte tarifi tanıyordu, ancak GitHub Pages kuralları bu ifadeyi kapsamıyordu.
 - Bu gözlemden sonra Codex yağ çubuğu tariflerini yerel kataloğa ve regresyon testine ekledi. Düzeltmeyi kontrol etmek için Codex `python -X utf8 -B -m unittest discover -s tests -p test_router.py` komutunu çalıştırdı ve canlı sitede aynı düğmenin motor yağı seviyesi klibini açtığını doğruladı.
