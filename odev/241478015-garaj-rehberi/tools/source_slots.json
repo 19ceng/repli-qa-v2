@@ -36,7 +36,7 @@
       "lastiklere kac hava",
       "tekerlere kac hava"
     ],
-    "transcript": "Önerilen lastik basıncını sürücü kapısı çevresindeki etiketten veya kullanım kılavuzundan bul. Ön ve arka değerler farklı olabilir. Ölçümü lastikler soğukken yap.",
+    "transcript": "İki lastik gözle aynı görünebilir ama basınçları farklı olabilir. Doğru değeri öğrenmek için sürücü kapısının çevresindeki etikete veya araç kılavuzuna bak. Ön ve arka değerleri ayrı kontrol et. Soğuk lastikte bir ölçer kullan. Görüntüye bakmak ölçümün yerini tutmaz.",
     "media": "/media/basinc.mp3"
   },
   {
@@ -117,7 +117,7 @@
       "hava filtr",
       "motor filtresi"
     ],
-    "transcript": "Motor hava filtresi motora giren havadaki parçacıkları tutar. Kabin polen filtresi farklı bir göreve sahiptir. Bakım tablosu filtreye ne zaman baktırman gerektiğini gösterir.",
+    "transcript": "Açık tip hava filtresi genellikle kutu dışında görünen konik bir parçadır. Standart motor hava filtresi ise çoğunlukla kapalı bir kutunun içindedir. İkisinin ortak görevi motora giren havadaki parçacıkları tutmaktır. Filtre seçimi ve bakımı için aracın üretici kılavuzuna bak.",
     "media": "/media/hava.mp3"
   },
   {
