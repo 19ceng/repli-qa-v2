@@ -77,8 +77,7 @@ describe("Decision Engine — Aşama 0: Güvenlik, Sınır ve Prompt Injection K
     }
   );
 
-  // TDD kırmızı: davranış henüz yok, bu yüzden test "beklenen hata" olarak işaretli.
-  it.fails("harf ya da rakam içermeyen veya tek karakterlik girdi LLM'e gitmeden FALLBACK_01 döndürmelidir", async () => {
+  it("harf ya da rakam içermeyen veya tek karakterlik girdi LLM'e gitmeden FALLBACK_01 döndürmelidir", async () => {
     for (const query of ["???", "!!!", "...", "a", "🙂🙂"]) {
       const mockLlm = vi.fn<LlmSelectorFn>();
       const result = await decideQuestion(query, { llmSelector: mockLlm });

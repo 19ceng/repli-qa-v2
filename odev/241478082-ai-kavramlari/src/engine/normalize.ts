@@ -14,6 +14,9 @@ export const NON_FALLBACK_CATALOG: CatalogEntry[] = CATALOG.filter(
 
 export const MAX_QUERY_LENGTH = 300;
 
+/** Normalize edilmiş sorguda en az bu kadar harf/rakam yoksa soru LLM'e gitmez. */
+const MIN_CONTENT_CHARS = 2;
+
 const TURKISH_CHAR_MAP: Record<string, string> = {
   ç: "c",
   ğ: "g",
@@ -86,6 +89,13 @@ export function checkSecurityGate(rawQuery: string): {
   }
 
   const normalized = normalizeText(rawQuery);
+  if (normalized.replace(/\s/g, "").length < MIN_CONTENT_CHARS) {
+    return {
+      blocked: true,
+      reason: "Harf ya da rakam içermeyen veya tek karakterlik sorgu güvenli fallback'e yönlendirildi.",
+    };
+  }
+
   for (const rule of BLOCKED_SUBSTRINGS) {
     if (rule.pattern.test(rawQuery) || rule.pattern.test(normalized)) {
       return { blocked: true, reason: rule.reason };
