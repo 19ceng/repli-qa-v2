@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { routeQuery } from "../src/router.js";
+import { routeQuery, buildLlmPrompt } from "../src/router.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const CATALOG = JSON.parse(
@@ -93,4 +93,26 @@ test("TDD-4: Üretim yasağı — yanıtta katalog dışı üretilmiş içerik a
   assert.equal(kwRes.layer, "keyword");
   assert.equal(kwRes.fallback, false);
   assert.equal(llmCalls, 0);
+});
+
+test("TDD-5: LLM zaman aşımı veya API hatasında sistem çökmeden FALLBACK_01 dönmeli ve istem yalnızca clip_id+title+tags içermeli", async () => {
+  const failingLlm = async () => {
+    throw new Error("AbortError: Gemini timeout");
+  };
+
+  const res = await routeQuery("şeker ölçerken hangi damlayı silmeliyim", CATALOG, {
+    mode: "llm-only",
+    llmSelector: failingLlm,
+  });
+
+  assert.equal(res.clip_id, "FALLBACK_01");
+  assert.equal(res.fallback, true);
+  assert.equal(res.layer, "fallback");
+
+  // LLM istemi yalnızca soru + clip_id + title + tags içermeli, tam transkript veya kaynak URL sızdırmamalı
+  const prompt = buildLlmPrompt("inhaler kullanımı", CATALOG);
+  assert.ok(prompt.includes("INHALER_SPREY_01"));
+  assert.ok(prompt.includes("inhaler kullanımı"));
+  assert.equal(prompt.includes("https://www.youtube.com"), false);
+  assert.equal(prompt.includes(CATALOG[0].transcript.slice(0, 40)), false);
 });
