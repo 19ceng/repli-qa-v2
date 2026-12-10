@@ -136,6 +136,7 @@ class TestYouTubeIframePlayerContract(unittest.TestCase):
             self.assertIn(code, js)
 
     def test_single_player_instance_no_seekto_and_ready_vs_playing_separation(self) -> None:
+        html = (PROJECT_ROOT / "web" / "index.html").read_text(encoding="utf-8")
         js = (PROJECT_ROOT / "web" / "app.js").read_text(encoding="utf-8")
         # Tek YT.Player örneği oluşturulmalı ve endSeconds'i bozan seekTo çağrısı olmamalı
         self.assertEqual(js.count("new window.YT.Player"), 1)
@@ -143,7 +144,9 @@ class TestYouTubeIframePlayerContract(unittest.TestCase):
         # onReady yalnızca READY durumunu ayarlamalı; PLAYING yalnızca onStateChange(1) ile gelmeli
         self.assertIn('setPlaybackState("READY")', js)
         self.assertIn("event.data === 1", js)
-        # Video bitiş davranışı ve oynatma hatasında güvenli fallback mevcut olmalı
+        # Video bitiş davranışı, kullanıcı oynat butonu ve hata fallback mevcut olmalı
+        self.assertIn("manualPlayBtn", html)
+        self.assertIn("manualPlayBtn", js)
         self.assertIn("event.data === 0", js)
         self.assertIn("t >= activeClip.end_s", js)
         self.assertIn("triggerFallbackOnEmbedFailure", js)

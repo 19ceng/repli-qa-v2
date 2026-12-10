@@ -115,6 +115,18 @@ body {
 }
 .pill.subtle { background: #101722; color: var(--muted); border: 1px solid var(--border); }
 .pill.state-pill { background: rgba(245, 158, 11, 0.15); color: var(--accent); }
+.play-btn {
+  margin-left: auto;
+  background: var(--accent);
+  color: #111827;
+  border: none;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.play-btn:hover { opacity: 0.92; }
 .summary { color: var(--muted); margin-top: 4px; font-size: 14px; }
 
 .error-box {

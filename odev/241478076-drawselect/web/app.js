@@ -8,6 +8,7 @@ const embedErrorTitle = document.getElementById("embedErrorTitle");
 const embedErrorDetail = document.getElementById("embedErrorDetail");
 const playerStateBadge = document.getElementById("playerStateBadge");
 const currentTimeReadout = document.getElementById("currentTimeReadout");
+const manualPlayBtn = document.getElementById("manualPlayBtn");
 
 const YT_STATE_LABELS = {
   [-1]: "UNSTARTED",
@@ -257,6 +258,14 @@ document.querySelectorAll(".chip").forEach((btn) => {
     askDrawSelect(input.value);
   });
 });
+
+if (manualPlayBtn) {
+  manualPlayBtn.addEventListener("click", () => {
+    if (ytPlayer && typeof ytPlayer.playVideo === "function") {
+      ytPlayer.playVideo();
+    }
+  });
+}
 
 window.DrawSelectPlayer = {
   extractYoutubeId,
