@@ -89,8 +89,7 @@ describe("Decision Engine — Aşama 0: Güvenlik, Sınır ve Prompt Injection K
     }
   });
 
-  // TDD kırmızı: davranış henüz yok, bu yüzden test "beklenen hata" olarak işaretli.
-  it.fails("kavram içermeyen, yalnızca soru kalıbından oluşan girdi LLM'e gitmeden FALLBACK_01 döndürmelidir", async () => {
+  it("kavram içermeyen, yalnızca soru kalıbından oluşan girdi LLM'e gitmeden FALLBACK_01 döndürmelidir", async () => {
     for (const query of ["nedir?", "Bu ne demek?", "ne işe yarar", "How does it work?"]) {
       const mockLlm = vi.fn<LlmSelectorFn>();
       const result = await decideQuestion(query, { llmSelector: mockLlm });

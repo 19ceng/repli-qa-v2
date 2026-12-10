@@ -17,6 +17,14 @@ export const MAX_QUERY_LENGTH = 300;
 /** Normalize edilmiş sorguda en az bu kadar harf/rakam yoksa soru LLM'e gitmez. */
 const MIN_CONTENT_CHARS = 2;
 
+/** Tek başına hiçbir kavram adı taşımayan soru kalıbı kelimeleri (normalize edilmiş hâlleriyle). */
+const QUESTION_ONLY_WORDS = new Set([
+  "ne", "nedir", "nedr", "neymis", "nelerdir", "demek", "anlami", "anlama", "gelir",
+  "nasil", "calisir", "isler", "ise", "yarar", "neden", "niye", "kim", "hangi", "hangisi",
+  "bu", "su", "o", "peki", "acaba", "mi", "mu",
+  "what", "is", "are", "how", "does", "do", "it", "this", "that", "work", "works", "mean", "means", "the",
+]);
+
 const TURKISH_CHAR_MAP: Record<string, string> = {
   ç: "c",
   ğ: "g",
@@ -93,6 +101,13 @@ export function checkSecurityGate(rawQuery: string): {
     return {
       blocked: true,
       reason: "Harf ya da rakam içermeyen veya tek karakterlik sorgu güvenli fallback'e yönlendirildi.",
+    };
+  }
+
+  if (normalized.split(" ").every((word) => QUESTION_ONLY_WORDS.has(word))) {
+    return {
+      blocked: true,
+      reason: "Kavram içermeyen soru kalıbı güvenli fallback'e yönlendirildi.",
     };
   }
 
