@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {normalize, prepareCatalog, route} from '../src/router.js';
 import {createLlmSelector, parseSelection} from '../src/llm.js';
 
-const catalog = prepareCatalog(JSON.parse(readFileSync(new URL('../data/catalog.json', import.meta.url), 'utf8')));
+const catalog = prepareCatalog(JSON.parse(readFileSync(new URL('../catalog.json', import.meta.url), 'utf8')));
 const AMBIGUOUS = 'Bir apartmanı iki kaçış noktasıyla nasıl çizerim?'; // golden Q17: iki aday eşit skor
 const CLEAR = 'Dudak nasıl çizilir?';
 

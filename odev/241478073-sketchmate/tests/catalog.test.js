@@ -21,7 +21,7 @@ test('her klip (fallback dahil) zorunlu alanlara ve 10–60 sn aralığa sahipti
     const len = clip.end_s - clip.start_s;
     assert.ok(len >= 10 && len <= 60, `${clip.clip_id}: ${len} sn`);
     assert.ok(clip.end_s <= clip.sure, `${clip.clip_id}: aralık videonun dışında`);
-    assert.match(clip.source_url, new RegExp(`^https://www\.youtube\.com/watch\?v=${clip.youtube_id.replace('-', '\-')}`));
+    assert.ok(clip.source_url.startsWith(`https://www.youtube.com/watch?v=${clip.youtube_id}&t=${clip.start_s}s`), `${clip.clip_id}: source_url`);
   }
 });
 

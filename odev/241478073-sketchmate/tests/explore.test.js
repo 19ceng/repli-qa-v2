@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {dialDistance, explore, HISTORY_SIZE, LEVELS, targetAreas} from '../src/explore.js';
 
-const catalog = JSON.parse(readFileSync(new URL('../data/catalog.json', import.meta.url), 'utf8'));
+const catalog = JSON.parse(readFileSync(new URL('../catalog.json', import.meta.url), 'utf8'));
 const byId = id => catalog.clips.find(c => c.clip_id === id);
 const ALANLAR = catalog.kadran.map(k => k.id);
 

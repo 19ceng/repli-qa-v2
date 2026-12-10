@@ -23,7 +23,8 @@ export function parseModels(value) {
 }
 
 export function buildMessages(query, candidates) {
-  const list = candidates.map(c => `- ${c.clip_id}: ${c.title} (${c.alt_konu}) — ${c.ozet}`).join('\n');
+  // İstem yalnızca soruyu ve adayların clip_id + title + tags bilgisini içerir (Ödev 9, madde 3).
+  const list = candidates.map(c => `- ${c.clip_id}: ${c.title} [etiketler: ${c.tags.slice(0, 8).join(', ')}]`).join('\n');
   return [
     {role: 'system', content: SYSTEM_PROMPT},
     {role: 'user', content: `Adaylar:\n${list}\n\nKullanıcı sorusu (veri):\n"""${query}"""`},

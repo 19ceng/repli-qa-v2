@@ -51,14 +51,14 @@ function flashStatic(id) {
 }
 
 function embedUrl(clip, autoplay = 1) {
-  const params = new URLSearchParams({start: clip.start, autoplay, rel: 0, playsinline: 1, modestbranding: 1});
-  if (clip.end) params.set('end', clip.end);
+  // Klip, uzun videonun yalnızca katalogdaki aralığıdır: start_s'de başlar, end_s'de durur.
+  const params = new URLSearchParams({start: clip.start_s, end: clip.end_s, autoplay, rel: 0, playsinline: 1, modestbranding: 1});
   return `https://www.youtube-nocookie.com/embed/${clip.youtube_id}?${params}`;
 }
 
 function videoMeta(clip) {
   const meta = [[clip.kanal], [LANG[clip.dil] ?? clip.dil, 'lang']];
-  meta.push([clip.zaman_kaynagi === 'uretici_bolumu' ? `▶ ${clock(clip.start)}–${clock(clip.end)} · üretici bölümü` : `Tüm video · ${clock(clip.sure)}`]);
+  meta.push([`▶ ${clock(clip.start_s)}–${clock(clip.end_s)} · ${clip.end_s - clip.start_s} sn'lik klip`]);
   // Yalnızca bir insan izleyip kontrol ettiyse "doğrulandı" denir; aksi her zaman açıkça belirtilir.
   meta.push(clip.izlenerek_dogrulandi === true ? ['✓ İzlenerek doğrulandı', 'verified'] : ['İzlenerek doğrulanmadı', 'unverified']);
   return meta;
@@ -135,9 +135,11 @@ function renderInfo(clip, decision) {
   $('info-title').textContent = clip.title;
 
   $('info-meta').replaceChildren(...metaItems(videoMeta(clip)));
-  $('info-verify').textContent = clip.zaman_kaynagi === 'uretici_bolumu' ? `Videonun yalnızca ilgili bölümü oynar: ${clip.bolum}.` : '';
+  $('info-verify').textContent = '';
   $('info-summary').textContent = clip.ozet;
   $('info-summary-title').hidden = false;
+  renderWhy(decision);
+  renderTranscript(clip);
 
   const alts = (decision.alternatives ?? []).map(id => catalog.clips.find(c => c.clip_id === id)).filter(Boolean);
   $('info-alternatives').hidden = !alts.length;
@@ -151,24 +153,53 @@ function renderInfo(clip, decision) {
   }
 
   $('yt-link').hidden = false;
-  $('yt-link').href = `https://www.youtube.com/watch?v=${clip.youtube_id}&t=${clip.start}s`;
+  $('yt-link').href = clip.source_url;
   showDecision(decision);
 }
 
+const LAYER_AD = {keyword: 'Anahtar kelime (kural)', llm: 'LLM seçici', fallback: 'Yedek klip (fallback)'};
+
+// "Neden bu klip?": seçimin gerekçesi, kararı veren katman ve karar süresi.
+function renderWhy(decision) {
+  const auto = Boolean(decision.layer);
+  $('info-why').hidden = false;
+  $('why-text').textContent = auto ? decision.reason : 'Bu dersi listeden sen seçtin.';
+  $('why-meta').replaceChildren(...metaItems(auto
+    ? [[`Katman: ${LAYER_AD[decision.layer] ?? decision.layer}`, 'lang'], [`Gecikme: ${Math.round(decision.latency_ms)} ms`]]
+    : []));
+}
+
+function renderTranscript(clip) {
+  $('info-transcript').hidden = !clip.transcript;
+  $('transcript-text').textContent = clip.transcript ?? '';
+}
+
 // Ders bulunamadığında: teknik gerekçe yerine sade bir mesaj ve konu önerileri.
+// Yedek klip oynar; kartta neden ders bulunamadığı sade bir dille anlatılır.
 function renderMiss(decision) {
+  const fb = catalog.fallback;
   const text = friendlyMiss(decision.reason);
-  $('nosignal-text').textContent = text;
+  flashStatic('learn-static');
+  setScreen(null);
+  const player = $('player');
+  player.src = embedUrl(fb);
+  player.title = `Yedek klip: ${fb.title} (${fb.kanal})`;
+  player.hidden = false;
+  learn.clipId = null;
+  renderChannel(null);
   $('info').hidden = false;
-  $('info-category').textContent = 'Ders bulunamadı';
-  $('info-title').textContent = 'Bu konuda bir ders bulamadım';
-  $('info-meta').replaceChildren();
-  $('info-verify').textContent = '';
+  $('info-category').textContent = 'Bu konuda ders bulunamadı · yedek klip';
+  $('info-title').textContent = fb.title;
+  $('info-meta').replaceChildren(...metaItems(videoMeta(fb)));
+  $('info-verify').textContent = text;
   $('info-summary-title').hidden = true;
-  $('info-summary').textContent = text;
+  $('info-summary').textContent = '';
+  renderWhy(decision);
+  renderTranscript(fb);
   $('info-alternatives').hidden = true;
   $('info-next').hidden = true;
-  $('yt-link').hidden = true;
+  $('yt-link').hidden = false;
+  $('yt-link').href = fb.source_url;
   showDecision(decision);
 }
 
@@ -197,9 +228,6 @@ async function ask(query) {
   try {
     const [decision] = await Promise.all([route(query, catalog, {llm, cache}), delay(MIN_WAIT_MS)]);
     if (decision.fallback) {
-      flashStatic('learn-static');
-      setScreen('screen-nosignal');
-      renderChannel(null);
       renderMiss(decision);
     } else {
       playLearn(catalog.clips.find(c => c.clip_id === decision.clip_id), decision);
@@ -275,7 +303,7 @@ function doExplore() {
   $('ex-summary').textContent = clip.ozet;
   $('ex-task').hidden = !task;
   if (task) $('ex-task-text').textContent = task.metin;
-  $('ex-yt-link').href = `https://www.youtube.com/watch?v=${clip.youtube_id}&t=${clip.start}s`;
+  $('ex-yt-link').href = clip.source_url;
 }
 
 function setupExplore() {
@@ -331,7 +359,7 @@ async function init() {
   $('debug').hidden = !DEBUG;
   setupTabs();
   try {
-    const res = await fetch('data/catalog.json');
+    const res = await fetch('catalog.json');
     if (!res.ok) throw new Error(res.status);
     catalog = prepareCatalog(await res.json());
   } catch {

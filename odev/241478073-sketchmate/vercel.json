@@ -3,7 +3,7 @@
   "functions": {
     "api/select.js": {
       "maxDuration": 10,
-      "includeFiles": "data/catalog.json"
+      "includeFiles": "catalog.json"
     }
   },
   "headers": [

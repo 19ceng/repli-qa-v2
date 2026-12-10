@@ -8,7 +8,7 @@ import {prepareCatalog, route} from '../src/router.js';
 
 const KEY = 'test-gizli-anahtar-123';
 const URL_ = 'https://sketchmate.example/api/select';
-const catalog = prepareCatalog(JSON.parse(readFileSync(new URL('../data/catalog.json', import.meta.url), 'utf8')));
+const catalog = prepareCatalog(JSON.parse(readFileSync(new URL('../catalog.json', import.meta.url), 'utf8')));
 const AMBIGUOUS = 'Bir apartmanı iki kaçış noktasıyla nasıl çizerim?';
 const CANDS = ['PERS_02', 'PERS_03'];
 

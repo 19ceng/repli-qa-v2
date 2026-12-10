@@ -84,14 +84,18 @@ function scoreClip(text, tokens, clip) {
   const matched = [];
   for (const kw of clip._kw) {
     const s = kw.includes(' ') ? (new RegExp('(^| )' + kw).test(text) ? 4 : 0) : wordScore(tokens, kw);
-    if (s > 0) { score += s; matched.push(kw); }
+    if (s > 0) { score += s; matched.push(clip._label.get(kw) ?? kw); }
   }
   return {score, matched};
 }
 
 // Katalogu bir kez hazırlar: anahtar kelimeleri normalize eder, ID kümesini çıkarır.
 export function prepareCatalog(catalog) {
-  for (const clip of catalog.clips) clip._kw = [...new Set(clip.keywords.map(normalize))];
+  for (const clip of catalog.clips) {
+    clip._kw = [...new Set(clip.tags.map(normalize))];
+    // Gerekçede normalize edilmiş değil, katalogdaki asıl yazım gösterilir
+    clip._label = new Map(clip.tags.map(t => [normalize(t), t]));
+  }
   catalog._ids = new Set(catalog.clips.map(c => c.clip_id));
   catalog._scope = catalog.kapsam_disi.map(normalize);
   return catalog;

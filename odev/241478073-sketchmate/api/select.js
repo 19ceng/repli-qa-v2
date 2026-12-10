@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 import {prepareCatalog, screenQuery, THRESHOLDS} from '../src/router.js';
 import {callOpenRouter, parseModels} from '../src/llm.js';
 
-const catalog = prepareCatalog(JSON.parse(readFileSync(new URL('../data/catalog.json', import.meta.url), 'utf8')));
+const catalog = prepareCatalog(JSON.parse(readFileSync(new URL('../catalog.json', import.meta.url), 'utf8')));
 const MAX_BODY = 2048;
 const RATE = {limit: 20, windowMs: 60_000};          // örnek başına, IP başına; kotayı kötüye kullanıma karşı korur
 const COOLDOWN = {defaultS: 60, maxS: 600};          // 429 sonrası OpenRouter'a hiç gidilmeyen süre

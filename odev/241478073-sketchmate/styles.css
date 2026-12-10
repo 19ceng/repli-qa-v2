@@ -334,3 +334,12 @@ code { font-family: var(--mono); font-size: .92em; }
   .static.on { animation-duration: .01s; }
   #dial-pointer { transition: none; }
 }
+
+/* Neden bu klip? · transkript */
+.why { margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: var(--blue); }
+.why h3 { margin-top: 0; }
+.why p { font-size: 15px; }
+.why-meta { margin-top: 8px; }
+.transcript { margin-top: 12px; font-size: 14px; color: var(--ink-soft, var(--ink)); }
+.transcript summary { cursor: pointer; font-weight: 600; }
+.transcript p { margin-top: 6px; line-height: 1.55; max-height: 9em; overflow: auto; }

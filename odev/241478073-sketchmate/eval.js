@@ -9,7 +9,7 @@ import {createHandlers} from './api/select.js';
 const here = p => new URL(p, import.meta.url);
 if (existsSync(here('.env'))) process.loadEnvFile(here('.env'));
 
-const catalog = prepareCatalog(JSON.parse(readFileSync(here('data/catalog.json'), 'utf8')));
+const catalog = prepareCatalog(JSON.parse(readFileSync(here('catalog.json'), 'utf8')));
 const golden = JSON.parse(readFileSync(here('tests/golden_eval.json'), 'utf8'));
 const holdout = JSON.parse(readFileSync(here('tests/holdout_eval.json'), 'utf8'));
 const validIds = new Set([...catalog._ids, catalog.fallback.clip_id]);
