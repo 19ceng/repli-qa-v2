@@ -12,7 +12,9 @@ export function createRouter({ catalog, llm }) {
   return {
     async route(question) {
       const t0 = performance.now();
-      const reply = await llm(question, catalog.clips);
+      const q = typeof question === "string" ? question.trim() : "";
+      if (q.length < 2) return result(t0, fallbackId, 1, "Boş veya çok kısa girdi", "fallback");
+      const reply = await llm(q, catalog.clips);
       if (!ids.has(reply.clip_id)) {
         return result(t0, fallbackId, 0, `LLM katalog dışı id döndürdü (${String(reply.clip_id).slice(0, 40)})`, "fallback");
       }
