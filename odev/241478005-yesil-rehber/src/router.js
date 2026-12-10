@@ -14,8 +14,12 @@ function keywordMatch(terms, question) {
   const matches = (term) => term.split(' ').every((part) => words.some((word) =>
     word === part || (part.length >= 4 && word.startsWith(part) && word.length - part.length <= 5)));
   const scored = terms.map(({ id, tags }) => ({ id, matching: tags.filter(matches) }));
-  const viable = scored.filter(({ matching }) => matching.length >= 2 || matching.some((tag) => tag.includes(' ')));
-  return { match: viable.length === 1 ? viable[0].id : undefined, related: scored.some(({ matching }) => matching.length) };
+  const viable = scored.map(({ id, matching }) => ({
+    id, score: matching.reduce((score, tag) => score + (tag.includes(' ') ? 2 : 1), 0),
+  })).sort((a, b) => b.score - a.score);
+  const [best, second] = viable;
+  const match = best?.score >= 2 && best.score > (second?.score ?? 0) ? best.id : undefined;
+  return { match, related: Boolean(best?.score) };
 }
 
 export function createRouter(clips, decide, { timeoutMs = 2000 } = {}) {
@@ -25,8 +29,7 @@ export function createRouter(clips, decide, { timeoutMs = 2000 } = {}) {
   const terms = candidates.filter(({ clip_id }) => clip_id !== 'fallback')
     .map(({ clip_id, tags }) => ({ id: clip_id, tags: [...new Set(tags.map(normalize))] }));
 
-  return async (question) => {
-    const start = performance.now();
+  return async (question, start = performance.now()) => {
     const result = (clip_id, confidence, reason, layer) => ({
       clip_id, confidence, reason, fallback: layer === 'fallback',
       layer, latency_ms: Math.round(performance.now() - start),
@@ -58,7 +61,8 @@ export function createRouter(clips, decide, { timeoutMs = 2000 } = {}) {
       clearTimeout(timer);
     }
     if (selection === timeout) return fallback('timeout');
-    if (!selection || Object.keys(selection).length !== 2 || !ids.has(selection.clip_id)
+    if (!selection || Object.keys(selection).length !== 2 || !Object.hasOwn(selection, 'clip_id')
+        || !Object.hasOwn(selection, 'confidence') || !ids.has(selection.clip_id)
         || !Number.isFinite(selection.confidence) || selection.confidence < 0 || selection.confidence > 1) {
       return fallback('invalid_decision');
     }
