@@ -1,0 +1,450 @@
+{
+  "project": "Siber Acil",
+  "student_folder": "241478028-siber-acil",
+  "schema_version": "2.0.0",
+  "fallback_clip_id": "FALLBACK_01",
+  "duration_policy_sec": {
+    "min": 10,
+    "max": 60
+  },
+  "axes": [
+    {
+      "id": "phishing",
+      "name": "Phishing ve Dolandırıcılık Radarı",
+      "description": "Şüpheli e-posta, SMS/QR bağlantıları, sahte fatura/BEC ve sosyal mühendislik dolandırıcılık triyajı"
+    },
+    {
+      "id": "account",
+      "name": "Hesap ve Kimlik Erişim Triyajı",
+      "description": "Yetkisiz hesap erişimi, MFA yorgunluğu, çerez/oturum çalınması ve parola sızıntısı acil müdahalesi"
+    },
+    {
+      "id": "incident",
+      "name": "Siber Güvenlik Acil Müdahale ve Zararlı Yazılım",
+      "description": "Olay müdahale ilk 5 dakika akışı, izolasyon, fidye yazılımı ve zararlı dosya çalıştırma sonrası acil adımlar"
+    },
+    {
+      "id": "network",
+      "name": "Ağ ve Web Erişim Triyajı",
+      "description": "Şüpheli ağ trafiği/MiTM, açık port yüzeyi, VPN/tünel güvenliği ve kritik SQLi/XSS web saldırı kapatması"
+    },
+    {
+      "id": "fallback",
+      "name": "Güvenli Fallback ve Acil Yönlendirme",
+      "description": "Kapsam dışı, belirsiz, prompt injection veya yetkisiz saldırı taleplerinde devreye giren güvenli yönlendirme klibi"
+    }
+  ],
+  "clips": [
+    {
+      "clip_id": "PHISH_LINK_01",
+      "category": "phishing",
+      "source_name": "Professor Messer — Phishing (CompTIA Security+ SY0-701 - 2.2)",
+      "source_url": "https://www.youtube.com/watch?v=9SD6DRCKZFU",
+      "start_s": 15,
+      "end_s": 55,
+      "title": "Şüpheli E-posta Bağlantısı ve Alan Adı Sahteciliği Triyajı",
+      "transcript": "Şüpheli bir e-postadaki bağlantıya tıklamadan önce görünen metne değil gerçek hedef alan adına bak. Gönderen adresinde harf benzerliği veya farklı üst alan adı varsa, acil hesap kapatma baskısı kuruluyorsa bağlantı oltalamadır. Giriş bilgisi girme, e-postayı kurum güvenliğine ve USOM kanallarına bildir.",
+      "tags": [
+        "phishing",
+        "oltalama",
+        "supheli link",
+        "sahte e-posta",
+        "alan adi",
+        "spoofing",
+        "sahte giris sayfasi"
+      ],
+      "is_fallback": false
+    },
+    {
+      "clip_id": "PHISH_SMS_QR_01",
+      "category": "phishing",
+      "source_name": "Professor Messer — Phishing (CompTIA Security+ SY0-701 - 2.2)",
+      "source_url": "https://www.youtube.com/watch?v=9SD6DRCKZFU",
+      "start_s": 120,
+      "end_s": 165,
+      "title": "Smishing, Sahte QR (Quishing) ve Kargo/Banka SMS Radarı",
+      "transcript": "Kargo teslimatı, vergi iadesi veya banka uyarısı bahanesiyle gelen kısaltılmış SMS bağlantıları ve bilinmeyen QR kodlar sık kullanılan smishing ve quishing tuzaklarıdır. Bağlantıdan işlem yapma; ilgili kurumun resmi uygulamasını veya tarayıcıya kendin yazdığın adresini açarak durumu doğrula. Tıklayıp bilgi girdiysen hemen parolanı ve kartını güvenceye al.",
+      "tags": [
+        "smishing",
+        "quishing",
+        "sahte sms",
+        "kargo sms",
+        "sahte qr",
+        "banka sms",
+        "dolandiricilik"
+      ],
+      "is_fallback": false
+    },
+    {
+      "clip_id": "PHISH_BEC_01",
+      "category": "phishing",
+      "source_name": "Professor Messer — Phishing (CompTIA Security+ SY0-701 - 2.2)",
+      "source_url": "https://www.youtube.com/watch?v=9SD6DRCKZFU",
+      "start_s": 210,
+      "end_s": 250,
+      "title": "Sahte Fatura, Yönetici Taklidi (BEC) ve Acil Ödeme Tuzağı",
+      "transcript": "Yönetici veya tedarikçi adına gelen acil IBAN değişikliği, gizli havale veya hediye kartı talepleri klasik iş e-postası ele geçirme (BEC) saldırısıdır. Aynı e-posta zincirine yanıt vererek teyit alma; kurumsal rehberdeki bilinen telefon numarasından bant dışı sesli doğrulama yap ve finans birimini uyar.",
+      "tags": [
+        "bec",
+        "sahte fatura",
+        "iban degisikligi",
+        "yonetici taklidi",
+        "spear phishing",
+        "whaling",
+        "acil odeme"
+      ],
+      "is_fallback": false
+    },
+    {
+      "clip_id": "SOCENG_FRAUD_01",
+      "category": "phishing",
+      "source_name": "Professor Messer — Other Social Engineering Attacks (CompTIA Security+ SY0-701 - 2.2)",
+      "source_url": "https://www.youtube.com/watch?v=akoDmeV3LQo",
+      "start_s": 20,
+      "end_s": 60,
+      "title": "Sosyal Mühendislik, Marka Taklidi ve Sahte Destek Radarı",
+      "transcript": "Saldırganlar resmi marka logosu, sahte sosyal medya hesabı veya sahte teknik destek çağrısıyla güven ve panik duygusunu birlikte kullanır. Hiçbir meşru destek ekibi uzaktan erişim aracı kurmanı, SMS doğrulama kodunu veya parolanı paylaşmanı istemez. İletişimi derhal kes ve resmi destek kanalından kendin ulaş.",
+      "tags": [
+        "sosyal muhendislik",
+        "marka taklidi",
+        "sahte destek",
+        "dolandiricilik",
+        "uzaktan erisim",
+        "impersonation"
+      ],
+      "is_fallback": false
+    },
+    {
+      "clip_id": "SOCENG_VISH_01",
+      "category": "phishing",
+      "source_name": "Professor Messer — Other Social Engineering Attacks (CompTIA Security+ SY0-701 - 2.2)",
+      "source_url": "https://www.youtube.com/watch?v=akoDmeV3LQo",
+      "start_s": 115,
+      "end_s": 155,
+      "title": "Telefonla Dolandırıcılık (Vishing) ve Pretexting Triyajı",
+      "transcript": "Kendini banka güvenlik görevlisi, IT yöneticisi veya kamu personeli olarak tanıtan sesli aramalar (vishing) senaryolu bahanelerle (pretexting) tek kullanımlık kod ister. Arayan numara taklit edilmiş olabilir; görüşmeyi sonlandır, tek kullanımlık şifre paylaşma ve kurumun resmi hattını kendin arayarak teyit et.",
+      "tags": [
+        "vishing",
+        "pretexting",
+        "telefon dolandiriciligi",
+        "sahte arama",
+        "sms kodu",
+        "otp paylasimi"
+      ],
+      "is_fallback": false
+    },
+    {
+      "clip_id": "ACC_MFA_01",
+      "category": "account",
+      "source_name": "Professor Messer — Multifactor Authentication (CompTIA Security+ SY0-701 - 4.6)",
+      "source_url": "https://www.youtube.com/watch?v=MpIzA4fNWew",
+      "start_s": 15,
+      "end_s": 55,
+      "title": "Hesap Erişim Triyajı ve Çok Faktörlü Doğrulama (MFA) Güçlendirme",
+      "transcript": "Hesabında tanımadığın cihaz veya konum girişi gördüysen ilk adım tüm aktif oturumları sonlandırmak ve parolayı değiştirmektir. Ardından SMS yerine kimlik doğrulayıcı uygulama (TOTP) veya FIDO2 donanım anahtarı tabanlı MFA etkinleştir; kurtarma e-postası ve telefon numarasında yetkisiz değişiklik olup olmadığını kontrol et.",
+      "tags": [
+        "mfa",
+        "2fa",
+        "hesap ele gecirme",
+        "yetkisiz giris",
+        "totp",
+        "fido2",
+        "hesap guvenligi"
+      ],
+      "is_fallback": false
+    },
+    {
+      "clip_id": "ACC_MFA_FATIGUE_01",
+      "category": "account",
+      "source_name": "Professor Messer — Multifactor Authentication (CompTIA Security+ SY0-701 - 4.6)",
+      "source_url": "https://www.youtube.com/watch?v=MpIzA4fNWew",
+      "start_s": 110,
+      "end_s": 150,
+      "title": "MFA Yorgunluğu (Push Bombing) Saldırısında Acil Aksiyon",
+      "transcript": "Telefonuna senin başlatmadığın art arda giriş onay bildirimleri geliyorsa parolan ele geçirilmiş ve saldırgan seni yanlışlıkla onaylamaya zorluyor demektir. Bildirimlerin hiçbirini onaylama; hemen reddet, parolanı benzersiz yeni bir parolayla değiştir ve sayı eşleştirmeli MFA veya güvenlik anahtarına geç.",
+      "tags": [
+        "mfa fatigue",
+        "push bombing",
+        "onay bildirimi",
+        "istek yagmuru",
+        "giris bildirimi",
+        "hesap korumasi"
+      ],
+      "is_fallback": false
+    },
+    {
+      "clip_id": "ACC_COOKIE_01",
+      "category": "account",
+      "source_name": "Computerphile — Cookie Stealing",
+      "source_url": "https://www.youtube.com/watch?v=T1QEs3mdJoc",
+      "start_s": 30,
+      "end_s": 75,
+      "title": "Oturum ve Çerez Çalınması (Session Hijacking) Acil Müdahalesi",
+      "transcript": "Parolanı değiştirdiğin hâlde saldırgan hesabında kalmaya devam ediyorsa oturum çerezi veya erişim belirteci (session token) çalınmış olabilir. Hesap ayarlarından tüm cihazlardan çıkış yap ve bağlı üçüncü parti uygulama izinlerini iptal et. Geliştirici tarafında oturum çerezlerine HttpOnly, Secure ve SameSite bayrakları zorunlu kılınmalıdır.",
+      "tags": [
+        "session hijacking",
+        "cerez calinmasi",
+        "cookie theft",
+        "token calinmasi",
+        "tum oturumlari kapat",
+        "httponly"
+      ],
+      "is_fallback": false
+    },
+    {
+      "clip_id": "ACC_PASS_01",
+      "category": "account",
+      "source_name": "Computerphile — Password Cracking (Dr. Mike Pound)",
+      "source_url": "https://www.youtube.com/watch?v=8ZtInClXe1Q",
+      "start_s": 25,
+      "end_s": 65,
+      "title": "Parola Sızıntısı, Credential Stuffing ve Acil Parola Değişimi",
+      "transcript": "Aynı parolayı birden fazla sitede kullanıyorsan tek bir veri ihlali tüm hesaplarını anında riske atar. Önce e-posta, bankacılık ve kimlik sağlayıcı hesaplarının parolalarını uzun ve tamamen benzersiz parolalarla değiştir. Her hesap için ayrı parola üretmek amacıyla güvenilir bir parola yöneticisi kullan.",
+      "tags": [
+        "parola sizintisi",
+        "credential stuffing",
+        "sifre degistirme",
+        "veri ihlali",
+        "ayni sifre",
+        "parola yoneticisi"
+      ],
+      "is_fallback": false
+    },
+    {
+      "clip_id": "ACC_HASH_01",
+      "category": "account",
+      "source_name": "Computerphile — Password Cracking (Dr. Mike Pound)",
+      "source_url": "https://www.youtube.com/watch?v=8ZtInClXe1Q",
+      "start_s": 140,
+      "end_s": 185,
+      "title": "Zayıf Parola Kırma Riski ve Tuzlanmış (Salted) Hash Savunması",
+      "transcript": "Kısa veya sözlük kelimesine dayalı parolalar modern donanımlarla saniyeler içinde kırılabilir; tuzsuz MD5 veya SHA1 özetleri veri tabanı sızıntısında koruma sağlamaz. Kullanıcı tarafında en az 14 karakterli parola cümlesi seç, sistem yöneticisi tarafında ise parola saklamada mutlaka benzersiz tuzlu Argon2id veya bcrypt kullan.",
+      "tags": [
+        "parola kirma",
+        "password cracking",
+        "hash",
+        "salt",
+        "bcrypt",
+        "argon2",
+        "zayif parola"
+      ],
+      "is_fallback": false
+    },
+    {
+      "clip_id": "IR_TRIAGE_01",
+      "category": "incident",
+      "source_name": "Professor Messer — Incident Response (CompTIA Security+ SY0-701 - 4.8)",
+      "source_url": "https://www.youtube.com/watch?v=X2UiMLxRdhE",
+      "start_s": 20,
+      "end_s": 65,
+      "title": "Siber Olay Müdahale Akışı ve İlk 5 Dakika Triyajı",
+      "transcript": "Siber olay şüphesinde panikle cihazı formatlama veya logları silme. İlk 5 dakikada olayın kapsamını ve etkilenen sistemleri belirle, etkilenen makineyi ağdan izole et, zaman damgası ve gözlemleri kaydet. Ardından kurum SOC/BT ekibine ve gerekliyse USOM ihbar kanalına doğrulanmış bulgularla eskale et.",
+      "tags": [
+        "incident response",
+        "olay mudahale",
+        "acil triyaj",
+        "ilk 5 dakika",
+        "soc",
+        "usom",
+        "eskalasyon"
+      ],
+      "is_fallback": false
+    },
+    {
+      "clip_id": "IR_CONTAIN_01",
+      "category": "incident",
+      "source_name": "Professor Messer — Incident Response (CompTIA Security+ SY0-701 - 4.8)",
+      "source_url": "https://www.youtube.com/watch?v=X2UiMLxRdhE",
+      "start_s": 130,
+      "end_s": 175,
+      "title": "Olay İzolasyonu (Containment), Kanıt Koruma ve Kurtarma Sırası",
+      "transcript": "Aktif ihlalde yayılımı durdurmak için önce ağ segmentasyonu veya uç nokta izolasyonu uygula, ardından bellek ve log kanıtlarını bozmadan koru. Kök neden kapanmadan temiz yedeğe dönmek aynı saldırının tekrarlanmasına yol açar; temizleme ve yama doğrulamasından sonra kontrollü kurtarmaya geç.",
+      "tags": [
+        "containment",
+        "izolasyon",
+        "kanit koruma",
+        "eradication",
+        "kurtarma",
+        "yedekleme",
+        "log koruma"
+      ],
+      "is_fallback": false
+    },
+    {
+      "clip_id": "IR_RANSOM_01",
+      "category": "incident",
+      "source_name": "Computerphile — Wana Decrypt0r / WannaCry Ransomware (Dr. Mike Pound)",
+      "source_url": "https://www.youtube.com/watch?v=88jkB1V6N9w",
+      "start_s": 35,
+      "end_s": 80,
+      "title": "Fidye Yazılımı (Ransomware) Şüphesi ve Anında Ağ İzolasyonu",
+      "transcript": "Dosyaların uzantısı hızla değişiyor veya ekranda fidye notu beliriyorsa vakit kaybetmeden cihazın Ethernet kablosunu çıkar ve Wi-Fi bağlantısını kapat. Amaç şifrelemenin paylaşılan ağ sürücülerine ve yedeklere yayılmasını durdurmaktır. Fidye ödeme yapma; ekran görüntüsü ve notu saklayıp CISA StopRansomware ve USOM adımlarını izle.",
+      "tags": [
+        "ransomware",
+        "fidye yazilimi",
+        "dosyalar sifrelendi",
+        "agdan ayir",
+        "wannacry",
+        "fidye notu"
+      ],
+      "is_fallback": false
+    },
+    {
+      "clip_id": "IR_MALWARE_01",
+      "category": "incident",
+      "source_name": "Professor Messer — An Overview of Malware (CompTIA Security+ SY0-701 - 2.4)",
+      "source_url": "https://www.youtube.com/watch?v=-eZs8wjjGGE",
+      "start_s": 25,
+      "end_s": 65,
+      "title": "Şüpheli Ek veya Zararlı Dosya Çalıştırma Sonrası İlk Müdahale",
+      "transcript": "Bilmediğin bir e-posta ekini, makro içeren belgeyi veya sahte güncelleme dosyasını yanlışlıkla çalıştırdıysan hemen cihazın ağ bağlantısını kes. Aynı cihazdan bankacılık veya kurumsal hesaplarına giriş yapma; temiz başka bir cihazdan kritik parolalarını değiştir ve etkilenen makineyi çevrimdışı tarama ile analiz et.",
+      "tags": [
+        "malware",
+        "zararli yazilim",
+        "supheli dosya",
+        "ek calistirdim",
+        "makro",
+        "virus suphesi",
+        "trojan"
+      ],
+      "is_fallback": false
+    },
+    {
+      "clip_id": "IR_STEALER_01",
+      "category": "incident",
+      "source_name": "Professor Messer — An Overview of Malware (CompTIA Security+ SY0-701 - 2.4)",
+      "source_url": "https://www.youtube.com/watch?v=-eZs8wjjGGE",
+      "start_s": 125,
+      "end_s": 170,
+      "title": "Bilgi Hırsızı (Info-Stealer) Belirtileri ve Acil Temizlik Akışı",
+      "transcript": "Bilgi hırsızı zararlılar tarayıcıda kayıtlı parolaları, aktif oturum çerezlerini ve kripto cüzdan dosyalarını sessizce dışarı sızdırır. Bulaşma şüphesinde önce makineyi ağdan ayır, ardından temiz bir cihazdan tüm kayıtlı hesapların parolalarını yenile ve aktif oturumları iptal et; makineyi güvenli yeniden kurulumla temizle.",
+      "tags": [
+        "infostealer",
+        "bilgi hirsizi",
+        "tarayici sifresi",
+        "session stealer",
+        "truva ati",
+        "temiz kurulum"
+      ],
+      "is_fallback": false
+    },
+    {
+      "clip_id": "NET_SNIFF_01",
+      "category": "network",
+      "source_name": "NetworkChuck — how Hackers SNiFF network traffic // MiTM attack",
+      "source_url": "https://www.youtube.com/watch?v=Wz7G9O4x088",
+      "start_s": 40,
+      "end_s": 85,
+      "title": "Şüpheli Ağ Trafiği, MiTM ve Wireshark Paket Triyajı",
+      "transcript": "Ortak Wi-Fi veya yerel ağda sertifika uyarısı, beklenmeyen yönlendirme veya olağan dışı dış trafik görüyorsan ortadaki adam (MiTM) veya yetkisiz dinleme şüphesi vardır. Şifresiz protokollerde hassas işlem yapma; Wireshark ile ARP, DNS ve HTTP akışlarını filtreleyerek şüpheli hedef IP ve portları hızla belirle.",
+      "tags": [
+        "wireshark",
+        "mitm",
+        "ag trafigi",
+        "paket analizi",
+        "sniffing",
+        "arp spoofing",
+        "sertifika uyarisi"
+      ],
+      "is_fallback": false
+    },
+    {
+      "clip_id": "NET_PORTS_01",
+      "category": "network",
+      "source_name": "NetworkChuck — Nmap Tutorial to find Network Vulnerabilities",
+      "source_url": "https://www.youtube.com/watch?v=1jxVzPh8sXg",
+      "start_s": 30,
+      "end_s": 75,
+      "title": "Açık Port, Servis Maruziyeti ve Hızlı Yüzey Kontrolü",
+      "transcript": "Bir sunucuda veya yerel ağ cihazında beklenmeyen bağlantı denemeleri görüyorsan ilk triyaj açık port ve çalışan servis yüzeyini doğrulamaktır. Yetkili savunma kontrolüyle gereksiz açık portları, özellikle dışa açık yönetim servislerini (RDP, SSH, SMB) belirle, güvenlik duvarıyla kısıtla ve yamaları uygula.",
+      "tags": [
+        "nmap",
+        "acik port",
+        "servis maruziyeti",
+        "firewall",
+        "rdp",
+        "ssh",
+        "saldiri yuzeyi"
+      ],
+      "is_fallback": false
+    },
+    {
+      "clip_id": "NET_VPN_01",
+      "category": "network",
+      "source_name": "NetworkChuck — I was wrong about VPNs",
+      "source_url": "https://www.youtube.com/watch?v=jW9K8iA_6wI",
+      "start_s": 35,
+      "end_s": 80,
+      "title": "VPN / Tünel Güvenliği ve Uzaktan Erişim Triyajı",
+      "transcript": "VPN bağlantısı halka açık ağda trafiği şifreler ancak tek başına phishing veya zararlı yazılımdan korumaz. Uzaktan erişimde kesinti, DNS sızıntısı veya çakışan tünel sorunu yaşıyorsan tünel arayüzünü, yönlendirme tablosunu ve kill-switch ayarını doğrula; güvensiz ağda tünel düşerken hassas oturum açma.",
+      "tags": [
+        "vpn",
+        "tunel guvenligi",
+        "dns sizintisi",
+        "halka acik wifi",
+        "uzaktan erisim",
+        "kill switch",
+        "routing"
+      ],
+      "is_fallback": false
+    },
+    {
+      "clip_id": "WEB_INJ_01",
+      "category": "network",
+      "source_name": "Computerphile — Running an SQL Injection Attack (Dr. Mike Pound & Tom Scott)",
+      "source_url": "https://www.youtube.com/watch?v=fbywA_dpd6w",
+      "start_s": 30,
+      "end_s": 75,
+      "title": "SQL Injection (SQLi) Saldırı Belirtisi ve Acil Kapatma",
+      "transcript": "Uygulama loglarında tek tırnak, UNION SELECT veya beklenmeyen veri tabanı sözdizimi hataları görüyorsan aktif SQL Injection taraması veya istismarı olabilir. Acil önlem olarak WAF kuralını sıkılaştır, en az yetkili veri tabanı kullanıcısını doğrula ve kalıcı çözümde tüm sorguları parametreli sorgulara (prepared statements) geçir.",
+      "tags": [
+        "sql injection",
+        "sqli",
+        "prepared statement",
+        "parametreli sorgu",
+        "web guvenligi",
+        "veritabani saldirisi"
+      ],
+      "is_fallback": false
+    },
+    {
+      "clip_id": "WEB_XSS_01",
+      "category": "network",
+      "source_name": "Computerphile — Cracking Websites with Cross Site Scripting (Tom Scott)",
+      "source_url": "https://www.youtube.com/watch?v=L5l9lSnNMxg",
+      "start_s": 25,
+      "end_s": 70,
+      "title": "Cross-Site Scripting (XSS) Acil Tespiti ve Tarayıcı Koruması",
+      "transcript": "Kullanıcı girdisinin sayfa HTML veya DOM içine ham yansıması tarayıcıda yetkisiz betik çalışmasına ve oturum hırsızlığına yol açar. Acil kapatmada güvensiz innerHTML kullanımını kaldırıp bağlama duyarlı çıktı kodlama uygula, sıkı Content-Security-Policy başlığı ekle ve oturum çerezlerini HttpOnly ile kilitle.",
+      "tags": [
+        "xss",
+        "cross site scripting",
+        "csp",
+        "output encoding",
+        "web zafiyeti",
+        "tarayici guvenligi"
+      ],
+      "is_fallback": false
+    },
+    {
+      "clip_id": "FALLBACK_01",
+      "category": "fallback",
+      "source_name": "CISA — Recognize and Report Phishing & USOM Resmi Acil Yönlendirme",
+      "source_url": "https://www.cisa.gov/news-events/news/recognize-and-report-phishing",
+      "start_s": 0,
+      "end_s": 20,
+      "title": "Güvenli Fallback ve Siber Acil Kapsam Yönlendirmesi",
+      "transcript": "Bu istek Siber Acil kapsamı dışında kaldı, yeterince net değil veya güvenlik politikası tarafından engellendi. Yetkisiz saldırı, sistem talimatı değiştirme veya siber güvenlik dışı konulara yanıt veremem. Phishing/dolandırıcılık, hesap/MFA triyajı, fidye yazılımı/acil olay müdahalesi veya ağ/web güvenliği sorusu sorabilir; gerçek acil olayları USOM (siberguvenlik.gov.tr) ve ihbarweb.org.tr üzerinden bildirebilirsin.",
+      "tags": [
+        "fallback",
+        "kapsam disi",
+        "guvenli yonlendirme",
+        "prompt injection korumasi",
+        "usom",
+        "cisa",
+        "acil ihbar"
+      ],
+      "is_fallback": true
+    }
+  ]
+}
