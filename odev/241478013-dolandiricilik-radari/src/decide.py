@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import re
 import time
+from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeout
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -55,9 +56,14 @@ def has_term(text: str, term: str) -> bool:
 
 
 class Decider:
-    def __init__(self, catalog_path: Path = CATALOG_PATH, llm=None, price_in_per_m: float = 0.0, price_out_per_m: float = 0.0):
+    def __init__(self, catalog_path: Path = CATALOG_PATH, llm=None, timeout_ms: int = 2500,
+                 price_in_per_m: float = 0.0, price_out_per_m: float = 0.0):
         data = json.loads(Path(catalog_path).read_text(encoding="utf-8"))
         self.clips = {c["clip_id"]: c for c in data["clips"]}
+        # LLM'e giden TEK katalog verisi: id + başlık + etiket (transkript/kaynak gitmez).
+        self.options = [{"clip_id": c["clip_id"], "title": c["title"], "tags": c["tags"]} for c in data["clips"]]
+        self.timeout_s = timeout_ms / 1000
+        self._pool = ThreadPoolExecutor(max_workers=4)
         self.fallback_ids = set(data["fallback_ids"])
         self.keywords = {
             cid: ([normalize(k) for k in c["keywords"]["strong"]], [normalize(k) for k in c["keywords"]["weak"]])
@@ -123,7 +129,9 @@ class Decider:
         if self.llm is None:
             return self._without_llm(q, ranked, t0)
         try:
-            out = self.llm(query, list(self.clips.values()))
+            out = self._pool.submit(self.llm, str(query), self.options).result(timeout=self.timeout_s)
+        except FutureTimeout:
+            return self._fallback(f"LLM {self.timeout_s * 1000:.0f} ms içinde yanıt vermedi (zaman aşımı).", t0)
         except Exception as exc:
             return self._fallback(f"LLM hatası: {type(exc).__name__}", t0)
         tokens = (int(out.get("tokens_in", 0)), int(out.get("tokens_out", 0)))
