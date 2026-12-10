@@ -148,5 +148,48 @@ class PreLayerTests(unittest.TestCase):
         self.assertEqual(Decider(llm=None).decide("ATM'de kart kopyalama düzeneği gördüm")["clip_id"], "ATM_KOPYALAMA_01")
 
 
+class LLMBoundaryTests(unittest.TestCase):
+    """Aşama 2 sınırları: zaman aşımı, LLM'e giden veri ve yapılandırılmış (enum) çıktı."""
+
+    def test_timeout_falls_back_quickly(self):
+        import time
+
+        def slow(query, options):
+            time.sleep(1.0)
+            return {"text": '{"clip_id": "QR_KOD_01"}'}
+        t0 = time.perf_counter()
+        d = Decider(llm=slow, timeout_ms=150).decide(VAGUE)
+        self.assertLess((time.perf_counter() - t0) * 1000, 600)
+        self.assertEqual((d["clip_id"], d["layer"]), ("FALLBACK_GENEL", "fallback"))
+        self.assertIn("zaman aşımı", d["reason"])
+
+    def test_llm_only_sees_query_and_id_title_tags(self):
+        seen = {}
+
+        def spy(query, options):
+            seen["query"], seen["options"] = query, options
+            return {"text": '{"clip_id": "QR_KOD_01"}'}
+        Decider(llm=spy).decide(VAGUE)
+        self.assertEqual(seen["query"], VAGUE)
+        self.assertEqual({k for o in seen["options"] for k in o}, {"clip_id", "title", "tags"})
+        self.assertEqual({o["clip_id"] for o in seen["options"]}, CATALOG_IDS)
+
+    def test_gemini_payload_constrains_clip_id_to_catalog_enum(self):
+        from llm import gemini_payload
+        options = [{"clip_id": c["clip_id"], "title": c["title"], "tags": c["tags"]} for c in CATALOG["clips"]]
+        body = gemini_payload(VAGUE, options)
+        schema = body["generationConfig"]["responseSchema"]
+        self.assertEqual(body["generationConfig"]["responseMimeType"], "application/json")
+        self.assertEqual(set(schema["properties"]["clip_id"]["enum"]), CATALOG_IDS)
+        self.assertNotIn("transcript", json.dumps(body, ensure_ascii=False))
+
+    def test_openrouter_payload_uses_json_schema_enum(self):
+        from llm import openrouter_payload
+        options = [{"clip_id": c["clip_id"], "title": c["title"], "tags": c["tags"]} for c in CATALOG["clips"]]
+        body = openrouter_payload(VAGUE, options, "qwen/qwen-2.5-7b-instruct")
+        schema = body["response_format"]["json_schema"]["schema"]
+        self.assertEqual(set(schema["properties"]["clip_id"]["enum"]), CATALOG_IDS)
+
+
 if __name__ == "__main__":
     unittest.main()
