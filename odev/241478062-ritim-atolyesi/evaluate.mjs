@@ -27,5 +27,9 @@ for(const hybrid of [false,true]){
   notes.push('## '+name,'','Gönderilen API isteği: '+calls+'.','',...errors.map(e=>'- '+e),'');
 }
 lines.push('','Bu koşuda '+(process.env.OPENROUTER_API_KEY?'sunucu seçicisi etkin.':'API anahtarı tanımlı değildi. Hibrit sütunu modelin erişilemediği koşulu ölçer. Sıfır token ve maliyet gönderilen API isteği olmamasından kaynaklanır.'),'',...notes);
+try {
+  const comparison=await readFile(new URL('./model_comparison.md',import.meta.url),'utf8');
+  lines.push('',comparison);
+} catch(e) { if(e.code!=='ENOENT')throw e }
 await writeFile(new URL('./eval_report.md',import.meta.url),lines.join('\n'));
 console.log(lines.slice(0,8).join('\n'));

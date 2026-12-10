@@ -5,6 +5,6 @@
 <div id="filters"><button>Üçleme nasıl duyulur?</button><button>Vals mi senkop mu?</button><button>7/8 nasıl sayılır?</button></div>
 <article aria-live="polite"><small id="status">DİNLEME ALANI</small><h2 id="title">Etüt arşivi</h2><div id="bars"></div><p id="transcript">Bir soru yaz veya örneklerden birini seç.</p><a id="source" hidden>Kaydın tamamı</a></article>
 <button id="sound">Bekleme sesini aç</button><p id="reason" role="status"></p><small id="metrics"></small>
-<details><summary>Hafif LLM seçicisi</summary><p>WebGPU destekli tarayıcıda Qwen modelini etkinleştirebilirsin. İlk kullanım model dosyalarını cihazına indirir. Açık ritim terimleri doğrudan eşleşir.</p><button id="enable">Qwen modelini yükle</button><small id="modelState"></small></details>
+<details><summary>Hafif LLM seçicisi</summary><p>Qwen ilk kullanımda yaklaşık 491 MB indirir ve cihazında çalışır. Elinde Q4_K_M GGUF varsa aşağıdan seçerek indirmeyi atlayabilirsin. Açık ritim terimleri doğrudan eşleşir.</p><label>Yerel GGUF (isteğe bağlı) <input id="weightFile" type="file" accept=".gguf"></label> <button id="enable">Qwen modelini yükle</button><small id="modelState"></small></details>
 <audio id="archive" preload="metadata" src="etutler.mp3"></audio><audio id="idle" loop preload="auto" src="bekle.wav"></audio></main>
 <script type="module" src="src/ui.mjs"></script></html>

@@ -1,15 +1,13 @@
 import {decide} from './router.mjs';
-import {requestBody} from './selector.mjs';
+import {loadQwen} from './qwen.mjs';
 const catalog=await fetch('catalog.json').then(r=>r.json());
 const el=id=>document.getElementById(id);
-const archive=el('archive'), idle=el('idle'), model='Qwen2.5-0.5B-Instruct-q4f32_1-MLC';
+const archive=el('archive'), idle=el('idle');
 let engine, timer, end=0, audible=false, generation=0;
 el('enable').onclick=async()=>{
   el('enable').disabled=true;
   try {
-    if(!navigator.gpu) throw Error('WebGPU desteği gerekiyor.');
-    const {CreateMLCEngine}=await import('https://esm.run/@mlc-ai/web-llm@0.2.80');
-    engine=await CreateMLCEngine(model,{initProgressCallback:p=>el('modelState').textContent=p.text});
+    engine=await loadQwen(catalog,text=>el('modelState').textContent=text,el('weightFile').files[0]);
     el('modelState').textContent='Qwen hazır.';
   } catch(e){el('modelState').textContent=e.message;el('enable').disabled=false}
 };
@@ -20,15 +18,7 @@ async function select(question,items) {
       body:JSON.stringify({question}),signal:AbortSignal.timeout(2200)});
     if(!r.ok) throw Error();return r.json();
   }
-  const body=requestBody(question,items,model);
-  const job=engine.chat.completions.create({...body,response_format:{
-    type:'json_object',schema:JSON.stringify(body.response_format.json_schema.schema)}});
-  let timeout;
-  try {
-    const result=await Promise.race([job,new Promise((_,reject)=>{timeout=setTimeout(()=>{
-      engine.interruptGenerate();reject(Error('Süre doldu'));},2100)})]);
-    return JSON.parse(result.choices[0].message.content);
-  } finally {clearTimeout(timeout)}
+  return engine(question);
 }
 function stop(){clearTimeout(timer);archive.pause();idle.pause()}
 function waitLoop(){if(audible)idle.play().catch(()=>{});}

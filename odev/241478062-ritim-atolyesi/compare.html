@@ -1,0 +1,48 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><title>Qwen CPU karşılaştırması</title>
+<h1>Yerel Qwen karşılaştırması</h1><p>Qwen2.5-0.5B-Instruct Q4_K_M GGUF dosyasını seç. Dosya tarayıcıda okunur. Bir kez yüklenen model 27 soruda kural katmanıyla birlikte sınanır.</p>
+<input id="model" type="file" accept=".gguf"><button id="run">Ölçümü başlat</button><pre id="report"></pre>
+<script type="module">
+import {decide} from './src/router.mjs';
+const base='https://cdn.jsdelivr.net/npm/@wllama/wllama@2.3.7/esm/';
+const out=document.querySelector('#report');
+const read=async name=>(await fetch(name)).json();
+document.querySelector('#run').onclick=async e=>{
+ const button=e.currentTarget;button.disabled=true;
+ try{
+ const file=document.querySelector('#model').files[0];if(!file)throw Error('GGUF seçilmedi.');
+ const {Wllama}=await import(base+'index.js');
+ const engine=new Wllama({'single-thread/wllama.wasm':base+'single-thread/wllama.wasm'});
+ await engine.loadModel([file],{n_ctx:2048,n_threads:1});
+ const catalog=await read('catalog.json'),cases=await read('tests/golden_eval.json');
+ const choices=catalog.map(({clip_id,title,tags})=>({clip_id,title,tags}));
+ const grammar='root ::= '+choices.map(c=>JSON.stringify(c.clip_id)).join(' | ');
+ const lines=['# Diferansiyel eval · Qwen CPU','','Qwen2.5-0.5B-Instruct Q4_K_M, tek iş parçacıklı WebAssembly. Model yükleme hariçtir. Sonuçlar aynı 27 sorunun sıralı çalıştırılmasıyla elde edildi.','',
+ '| Yönlendirici | Top-1 | Ortalama ms | p95 ms | Token/soru | API USD/soru | Geçersiz kimlik | Keyword / LLM / fallback |','|---|---:|---:|---:|---:|---:|---:|---|'];
+ const errors=[];
+ for(const hybrid of [false,true]){
+ let tokens=0,correct=0,invalid=0;const counts={keyword:0,llm:0,fallback:0},times=[];
+ for(const [i,c] of cases.entries()){
+ out.textContent=(hybrid?'Qwen':'Kural')+' · '+(i+1)+'/'+cases.length;
+ const select=async q=>{
+ const prompt='<|im_start|>user\n'+JSON.stringify({catalog:choices,question:q})+'<|im_end|>\n<|im_start|>assistant\n';
+ const inputTokens=await engine.tokenize(prompt,true);let generated=0;
+ const id=await engine.createCompletion(prompt,{nPredict:16,useCache:true,sampling:{temp:0,grammar},
+ onNewToken:()=>{generated++}});
+ tokens+=inputTokens.length+generated;
+ return {clip_id:id.trim()};
+ };
+ const r=await decide(c.question,catalog,hybrid?select:null);
+ times.push(r.latency_ms);counts[r.layer]++;if(r.clip_id===c.expected_clip_id)correct++;
+ else errors.push('- '+(hybrid?'Hibrit':'Kural')+' · '+c.question+' → '+r.clip_id+' (beklenen '+c.expected_clip_id+')');
+ if(!catalog.some(item=>item.clip_id===r.clip_id))invalid++;
+ }
+ if(hybrid&&!tokens)throw Error('Model çıkarımı doğrulanamadı.');
+ const n=cases.length;times.sort((a,b)=>a-b);
+ lines.push('| '+[hybrid?'JEV + Qwen':'Kural',correct+'/'+n+' (%'+(100*correct/n).toFixed(1)+')',
+ (times.reduce((a,b)=>a+b,0)/n).toFixed(1),times[Math.ceil(.95*n)-1].toFixed(1),(tokens/n).toFixed(1),'0',invalid,Object.values(counts).map(k=>(100*k/n).toFixed(1)+'%').join(' / ')].join(' | ')+' |');
+ }
+ lines.push('','## Yanlış seçimler','',...errors,'','Token ölçümü her model çağrısındaki girdi ve çıktı tokenlarını içerir. Yerel çıkarımın servis faturası sıfırdır. CPU deneyinde her çıkarımın tamamlanması beklendi. Canlı tarayıcı seçicisi için süre sınırı 2,1 saniyedir.');
+ out.textContent=lines.join('\n');out.dataset.done='yes';await engine.exit();
+ }catch(err){out.textContent=String(err);out.dataset.done='error'}finally{button.disabled=false}
+};
+</script></html>
