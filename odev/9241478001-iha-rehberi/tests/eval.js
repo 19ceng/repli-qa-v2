@@ -99,10 +99,10 @@ ${altin.length} soruda ${h.llmCagri} Gemini yanıtı alındı (yavaş kalan soru
 |---|---|---|---|---|
 ${kacan(h)}
 
-Gemini'nin 4 saniyede yanıt vermediği soru: ${h.zamanAsimi}.
+Gemini'nin 7 saniyede yanıt vermediği soru: ${h.zamanAsimi}.
 
 ## Bu ölçüm neyi göstermez
-- Soruları ve anahtar kelimeleri aynı ekip yazdı; gerçek kullanıcı sorularında doğruluk daha düşük çıkabilir.
+- Soruları ve anahtar kelimeleri aynı kişi yazdı. Altın set koddan önce yazıldı ve değişmedi, ama ilk ölçümden sonra anahtar kelimeler genişletildi (o sırada yalnız anahtar kelimenin Top-1'i %56,7 idi). Gerçek kullanıcı sorularında doğruluk daha düşük çıkabilir.
 - ${altin.length} soruda tek bir yanlış, Top-1'i yaklaşık ${(100 / altin.length).toFixed(1)} puan oynatır.
 - Gecikme, ölçümün yapıldığı bilgisayardan Gemini'ye gidiş dönüştür; Vercel'deki süre farklı olabilir.
 `);

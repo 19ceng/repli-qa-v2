@@ -42,7 +42,7 @@ Bu altı alan dışında alan yoktur. Cevap metni, ses veya video alanı eklemek
 ## 4. Karar katmanları
 1. **Ön katman (LLM yok):** boş girdi, 300 karakteri aşan girdi ve saldırı kalıpları doğrudan yedek klibe gider. Tek bir klibe açıkça uyan anahtar kelime varsa o klip seçilir.
 2. **LLM seçici (Gemini Flash-Lite):** istem yalnızca soruyu ve `clip_id + title + tags` listesini içerir. Çıktı JSON şemasında `enum` ile katalog kimliklerine kısıtlanır. Konu dışı soruda yedek klibi seçer.
-3. **Yedek:** API hatası, zaman aşımı (4 sn) veya katalogda olmayan kimlik gelirse `FALLBACK_01` oynar.
+3. **Yedek:** API hatası, zaman aşımı (7 sn; ilk sürümde 4 sn idi, ölçümde Gemini'nin ücretsiz katmanı isteklerin yaklaşık üçte birini 6 sn bekletince uzatıldı, aşağıdaki eşikler değişmedi) veya katalogda olmayan kimlik gelirse `FALLBACK_01` oynar.
 
 ## 5. Kabul eşikleri
 | Ölçü | Eşik |

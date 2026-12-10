@@ -11,9 +11,9 @@ const listele = (katalog) =>
 const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Ücretsiz katman dakikada 15 istekle sınırlı ve arada bir saniyelerce takılıyor. Yanıt gelene kadar
-// her 0,7 saniyede bir sıradaki modele de sorulur (iki modelin kotası ayrıdır); ilk gelen kullanılır.
-const ARA_MS = 700;
-export const MODELLER = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
+// her 0,9 saniyede bir sıradaki modele de sorulur (iki modelin kotası ayrıdır); ilk gelen kullanılır.
+const ARA_MS = 900;
+export const MODELLER = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.5-flash-lite'];
 
 export function geminiSecici({ modeller = MODELLER, ...ayar }) {
   return async (soru, katalog) => {
@@ -35,7 +35,7 @@ async function sor(soru, katalog, { anahtar, model, olcum }) {
   const yanit = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-goog-api-key': anahtar },
-    signal: AbortSignal.timeout(4000),
+    signal: AbortSignal.timeout(7000),
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: `${YONERGE}\n\n${listele(katalog)}` }] },
       contents: [{ role: 'user', parts: [{ text: `Soru: ${JSON.stringify(soru)}` }] }],

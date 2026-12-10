@@ -232,6 +232,7 @@
     "failsafe"
    ],
    "keywords": [
+    "kumanda cekm",
     "sinyal kop",
     "sinyal kayb",
     "baglanti kop",
@@ -540,6 +541,7 @@
     "gece uçuşu"
    ],
    "keywords": [
+    "gece uc",
     "drone ehliyet",
     "iha ehliyet",
     "drone lisans",
@@ -565,6 +567,9 @@
     "havaalanı"
    ],
    "keywords": [
+    "havaalan",
+    "havaliman",
+    "ucus izni",
     "yasak bolge",
     "nerede uc",
     "nerde uc",
@@ -698,7 +703,9 @@
     "görüntü eğik"
    ],
    "keywords": [
-    "gimbal"
+    "gimbal",
+    "kamera egri",
+    "kamera yamuk"
    ]
   },
   {
@@ -782,6 +789,7 @@
     "hızlı uçak"
    ],
    "keywords": [
+    "hangi motor",
     "dusuk kv",
     "yuksek kv",
     "motor sec"
@@ -875,7 +883,10 @@
    ],
    "keywords": [
     "c degeri",
-    "30c"
+    "30c",
+    "pil sis",
+    "lipo sis",
+    "batarya sis"
    ]
   },
   {
@@ -1040,6 +1051,7 @@
     "tamir"
    ],
    "keywords": [
+    "hangi drone",
     "hazir drone",
     "kendim topla",
     "toplama drone",

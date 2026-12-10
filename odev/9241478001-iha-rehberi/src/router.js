@@ -33,7 +33,7 @@ export function anahtarKelime(metin, katalog) {
   return uyan.length === 1 ? uyan[0] : null;
 }
 
-export async function karar(soru, { katalog, secici, sure = 4000 }) {
+export async function karar(soru, { katalog, secici, sure = 7000 }) {
   const t0 = performance.now();
   const sonuc = (clip_id, layer, confidence, reason) => ({
     clip_id, confidence, reason, fallback: layer === 'fallback', layer,

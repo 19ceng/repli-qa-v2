@@ -17,9 +17,9 @@ GEMINI_API_KEY=... npm run eval           # altın set, eval_report.md yazar
 |---|---|---|
 | Ön katman | `src/router.js` | Boş, uzun ve saldırı girdilerini yedek klibe yollar; tek klibe uyan anahtar kelimeyi LLM'siz çözer |
 | Gemini seçici | `src/gemini.js` | Soruyu ve `clip_id + başlık + etiket` listesini görür; şemadaki enum dışında kimlik seçemez |
-| Yedek | `src/router.js` | Hata, 4 sn aşımı veya geçersiz kimlikte `FALLBACK_01` oynar |
+| Yedek | `src/router.js` | Hata, 7 sn aşımı veya geçersiz kimlikte `FALLBACK_01` oynar |
 
-Gemini'den yalnızca `clip_id` ve `confidence` istenir. Ekrandaki "Neden bu klip?" satırını bile o yazmaz; satır katalogdaki başlıktan kurulur. Ücretsiz Gemini dakikada 15 istekle sınırlı ve arada bir takılıyor; bu yüzden yanıt gelene kadar her 0,7 saniyede bir, kotası ayrı ikinci modele ve sonra yeniden ilkine de sorulur; ilk gelen yanıt kullanılır.
+Gemini'den yalnızca `clip_id` ve `confidence` istenir. Ekrandaki "Neden bu klip?" satırını bile o yazmaz; satır katalogdaki başlıktan kurulur. Ücretsiz Gemini dakikada 15 istekle sınırlı ve arada bir takılıyor; bu yüzden yanıt gelene kadar 0,9 saniye arayla kotası ayrı ikinci modele ve yeniden ilkine de sorulur; ilk gelen yanıt kullanılır.
 
 ## Katalog nasıl damıtıldı?
 Konu başına Türkçe videolar `yt-dlp` ile arandı, altyazıları `youtube-transcript-api` ile zaman damgalı olarak indirildi. Altyazılar baştan sona okunup tek bir soruya cevap veren 10-60 saniyelik bölümler seçildi; başlangıç ve bitiş, cümlelerin altyazıdaki saniyelerine oturtuldu. Seçimler `araclar/damit.py` içindedir, betik bunlardan `catalog.json` üretir. Altyazıların çoğu YouTube'un otomatik altyazısı olduğu için `transcript` alanlarında yazım hataları vardır; bu alan seçimde kullanılmaz.

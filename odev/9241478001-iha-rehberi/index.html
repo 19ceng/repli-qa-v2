@@ -92,7 +92,7 @@
 <script>
 const $ = (id) => document.getElementById(id);
 const KATMAN = { keyword: 'Anahtar kelime eşleşmesi (keyword)', llm: 'Gemini seçimi (llm)', fallback: 'Yedek klip (fallback)' };
-const ORNEK = ['Stall nedir?', 'Kumanda çekmezse ne olur?', 'Havaalanı yanında uçabilir miyim?', 'Pilin üstündeki 4S ne?'];
+const ORNEK = ['Stall nedir?', 'Sinyal koparsa ne olur?', 'Nerede uçabilirim?', 'Pilin üstündeki 4S ne?'];
 const katalog = fetch('catalog.json').then((y) => y.json());
 const saat = (sn) => `${Math.floor(sn / 60)}:${String(sn % 60).padStart(2, '0')}`;
 let sonKlip;
@@ -125,7 +125,7 @@ async function sor(soru) {
   // Karar çok hızlı gelse bile bekleme döngüsü bir an görünsün.
   const enAz = new Promise((r) => setTimeout(r, 900));
   try {
-    const y = await fetch('api/route', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ soru }), signal: AbortSignal.timeout(8000) });
+    const y = await fetch('api/route', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ soru }), signal: AbortSignal.timeout(9500) });
     if (!y.ok) throw new Error(y.status);
     c = await y.json();
   } catch {
