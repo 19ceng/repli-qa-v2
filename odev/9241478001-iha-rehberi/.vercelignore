@@ -1,5 +1,4 @@
 tests
 araclar
 *.md
-*.mp4
 .env*

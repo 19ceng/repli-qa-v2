@@ -1,6 +1,6 @@
 # İHA Rehberi (`9241478001-iha-rehberi`)
 
-**Canlı:** https://iha-rehberi.vercel.app
+**Canlı:** https://iha-rehberi.vercel.app · **Demo video:** https://iha-rehberi.vercel.app/demo.mp4
 
 Drone ve İHA sorularına cevap **üretmez**; 49 kayıtlık katalogdan doğru YouTube parçasını **seçer** ve tam aralığında oynatır.
 
