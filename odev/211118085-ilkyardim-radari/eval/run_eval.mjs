@@ -1,6 +1,8 @@
 // Eval koşucusu (tek komut):  npm run eval            → tam sistem (keyword + Gemini + fallback)
 //                             npm run eval:keyword    → yalnız deterministik katman
 //                             npm run eval:bonus      → ikisini aynı altın sette kıyaslar (+10 bonus tablosu)
+//                             node eval/run_eval.mjs --compare --remote https://<site>.vercel.app   → canlı API'yi ölçer
+//                             node eval/run_eval.mjs --compare --replay eval/live_results.json      → kaydedilmiş canlı sonuçtan rapor
 // Çıktı: eval_report.md (klasör kökü)
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { createEngine } from '../src/engine.js';
@@ -15,7 +17,11 @@ if (existsSync('.env')) {
   }
 }
 
-const args = new Set(process.argv.slice(2));
+const argv = process.argv.slice(2);
+const args = new Set(argv);
+const argVal = (k) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : null; };
+const REMOTE = argVal('--remote');
+const REPLAY = argVal('--replay');
 const DELAY = Number(process.env.EVAL_DELAY_MS ?? 4500); // ücretsiz katman dakika limiti için LLM çağrıları arası bekleme
 const golden = JSON.parse(readFileSync('tests/golden_eval.json', 'utf8'));
 const { catalog, source } = loadCatalog();
@@ -24,7 +30,31 @@ const model = process.env.GEMINI_MODEL || DEFAULT_CHAIN;
 const hasKey = !!process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY !== 'buraya-anahtar';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+function remoteEngine(url) {
+  return { decide: async (q) => {
+    const r = await fetch(new URL('/api/decide', url), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ q }) });
+    return r.json();
+  } };
+}
+function replayEngine(file) {
+  const data = JSON.parse(readFileSync(file, 'utf8'));
+  const byQ = new Map(golden.map((g) => [g.query, g.id]));
+  const byId = new Map(data.rows.map((r) => [r.id, r]));
+  return { decide: async (q) => { const r = byId.get(byQ.get(q)); if (!r) throw new Error(`replay'de yok: ${q}`); return r; } };
+}
+
 async function run(mode) {
+  if (mode === 'full' && (REMOTE || REPLAY)) {
+    const engine = REMOTE ? remoteEngine(REMOTE) : replayEngine(REPLAY);
+    const rows = [];
+    for (const g of golden) {
+      const r = await engine.decide(g.query);
+      rows.push({ ...r, ...g, got: r.clip_id, ok: r.clip_id === g.expected_clip, valid: ids.has(r.clip_id) });
+      process.stdout.write(r.clip_id === g.expected_clip ? '.' : 'x');
+    }
+    process.stdout.write('\n');
+    return summarize(rows, mode, true);
+  }
   const llm = mode === 'full' && hasKey ? createGeminiSelector({ apiKey: process.env.GEMINI_API_KEY, model }) : null;
   const engine = createEngine({ catalog, llm, keywordOnly: mode === 'keyword', timeoutMs: Number(process.env.LLM_TIMEOUT_MS || 4000) });
   const rows = [];
@@ -70,6 +100,8 @@ function summarize(rows, mode, llmOn) {
 
 function modeName(s) {
   if (s.mode === 'keyword') return 'Yalnız anahtar kelime (System 1)';
+  if (REMOTE) return `JEV System One (canlı API ${REMOTE}): keyword + Gemini zinciri`;
+  if (REPLAY) return `JEV System One (canlı API, kayıt: ${REPLAY}): keyword + Gemini zinciri`;
   return s.llmOn ? `JEV System One: keyword + ${model}` : 'Tam sistem — ANAHTAR YOK, LLM katmanı fallback\'e düştü';
 }
 
@@ -105,7 +137,7 @@ function section(s) {
 }
 
 const modes = args.has('--compare') ? ['keyword', 'full'] : args.has('--keyword-only') ? ['keyword'] : ['full'];
-if (modes.includes('full') && !hasKey) console.warn('⚠ GEMINI_API_KEY yok: LLM katmanı devre dışı, belirsiz sorular fallback\'e düşecek.');
+if (modes.includes('full') && !hasKey && !REMOTE && !REPLAY) console.warn('⚠ GEMINI_API_KEY yok: LLM katmanı devre dışı, belirsiz sorular fallback\'e düşecek.');
 const results = [];
 for (const m of modes) { console.log(`→ ${m}`); results.push(await run(m)); }
 
@@ -118,6 +150,7 @@ const out = [
   `- Katalog: \`${source}\` (${catalog.length} kayıt)`,
   `- Model zinciri: \`${model}\` (ilki meşgulse sıradaki) · fiyat (USD/1M giriş-çıkış): ${model.split(',').map((m) => `${m.trim()} ${(PRICING[m.trim()] ?? PRICING[DEFAULT_MODEL]).in}/${(PRICING[m.trim()] ?? PRICING[DEFAULT_MODEL]).out}`).join(', ')} — liste fiyatı; ücretsiz katmanda fatura 0 $`,
   '- Gecikme: sunucu tarafı karar süresi (`latency_ms`); ağ gidiş-dönüşü dahil değil.',
+  ...(REPLAY ? [`- Tam sistem sonuçları canlı Vercel API'sinden alındı (\`${REPLAY}\`, ${JSON.parse(readFileSync(REPLAY, 'utf8')).url}); keyword satırı yerelde koşturuldu.`] : []),
   '',
 ];
 if (results.length === 2) {
@@ -129,6 +162,7 @@ if (results.length === 2) {
 }
 out.push('## Sonuçlar', '');
 for (const s of results) out.push(section(s));
+if (existsSync('eval/notes.md')) out.push(readFileSync('eval/notes.md', 'utf8'));
 writeFileSync('eval_report.md', out.join('\n') + '\n');
 for (const s of results) console.log(`${modeName(s)}: Top-1 ${f(s.top1)}% · fallback ${f(s.fallbackRate)}% · p95 ${s.p95Lat} ms · $/sorgu ${s.avgCost.toFixed(6)}`);
 console.log('✔ eval_report.md yazıldı');

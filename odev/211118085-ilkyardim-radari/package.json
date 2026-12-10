@@ -8,7 +8,8 @@
     "test": "node --test",
     "eval": "node eval/run_eval.mjs",
     "eval:keyword": "node eval/run_eval.mjs --keyword-only",
-    "eval:bonus": "node eval/run_eval.mjs --compare",
+    "eval:bonus": "node eval/run_eval.mjs --compare --remote https://repli-qa-v2-one.vercel.app",
+    "eval:replay": "node eval/run_eval.mjs --compare --replay eval/live_results.json",
     "dev": "node tools/dev_server.mjs",
     "hooks": "node tools/install_hooks.mjs"
   },
