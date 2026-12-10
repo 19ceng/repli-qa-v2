@@ -171,7 +171,8 @@ h1 { margin: 0; font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 800; lette
 .next-label { color: var(--ok); font-weight: 600; }
 
 .why { margin-top: 18px; border-top: 1px solid var(--line); }
-.why summary { display: flex; align-items: center; min-height: 52px; font-weight: 600; cursor: pointer; list-style: none; }
+.why summary { display: flex; align-items: center; gap: 12px; min-height: 52px; font-weight: 600; cursor: pointer; list-style: none; }
+.why-meta { margin-left: auto; font-size: .875rem; font-weight: 400; color: var(--text-2); text-align: right; }
 .why summary::-webkit-details-marker { display: none; }
 .why summary::after { content: ""; width: 8px; height: 8px; margin-left: 10px; border-right: 2px solid var(--text-3); border-bottom: 2px solid var(--text-3); transform: rotate(45deg) translate3d(0, -2px, 0); transition: transform .15s; }
 .why[open] summary::after { transform: rotate(225deg) translate3d(0, -2px, 0); }

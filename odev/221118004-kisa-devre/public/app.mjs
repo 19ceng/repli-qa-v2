@@ -54,6 +54,7 @@ function present(vm) {
   $('katman').textContent = vm.layer;
   $('guven').textContent = vm.confidence;
   $('sure').textContent = vm.latency;
+  $('karar-ozet').textContent = `${vm.layer} · ${vm.latency}`;
   pendingNext = vm.next;
   $('sonraki').hidden = !vm.next;
   if (vm.next) $('sonraki-baslik').textContent = vm.next.title;
