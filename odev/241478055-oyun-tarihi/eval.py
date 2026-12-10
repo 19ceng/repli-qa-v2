@@ -24,14 +24,19 @@ PRICES = {"gemini-3.1-flash-lite": (0.25, 1.50), "gemini-3.5-flash-lite": (0.30,
 
 
 def run(llm, model=None, pace_s=0.0):
+    called = []
+    def counted(q, timeout_s):
+        called.append(q)
+        return llm(q, timeout_s)
     rows = []
     for case in CASES:
-        out = decide.decide(case["query"], llm=llm)
+        out = decide.decide(case["query"], llm=counted if llm else None)
+        if called:  # başarısız (429) çağrıdan sonra da bekle; bekleme decide() dışında, gecikmeye sayılmaz
+            called.clear()
+            time.sleep(pace_s)
         price = PRICES.get(model, (0, 0))
         cost = (out["tokens_in"] * price[0] + out["tokens_out"] * price[1]) / 1e6
         rows.append({**case, **out, "cost": cost, "ok": out["clip_id"] == case["expected_clip"]})
-        if out["layer"] == "llm" or out["tokens_in"]:
-            time.sleep(pace_s)  # ücretsiz katmanın dakikalık istek sınırına takılmamak için
     return rows
 
 

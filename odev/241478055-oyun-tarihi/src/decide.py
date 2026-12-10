@@ -3,6 +3,7 @@
 Sözleşme: SPEC.md §3. Kullanım: python src/decide.py "Mario'nun adı nereden geliyor?"
 Cevap hiçbir içerik taşımaz: yalnızca katalogdaki bir clip_id ve kararın meta verisi.
 """
+import concurrent.futures
 import json
 import os
 import re
@@ -72,7 +73,6 @@ def gemini_llm(query, timeout_s):
     req = urllib.request.Request(
         f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
         data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]})
-    # shortcut: urllib timeout her soket işlemi için ayrı sayılır, toplam bütçe değil; sıkı SLA gerekirse thread+join.
     try:
         with urllib.request.urlopen(req, timeout=timeout_s) as resp:
             data = json.load(resp)
@@ -85,6 +85,9 @@ def gemini_llm(query, timeout_s):
     out["tokens_in"] = usage.get("promptTokenCount", 0)
     out["tokens_out"] = usage.get("candidatesTokenCount", 0) + usage.get("thoughtsTokenCount", 0)
     return out
+
+
+_POOL = concurrent.futures.ThreadPoolExecutor(max_workers=4)  # bütçeyi aşan çağrı arka planda kendi timeout'uyla biter
 
 
 def default_llm():
@@ -128,9 +131,10 @@ def decide(query, llm="env"):
 
     if not llm:
         return _answer(FALLBACK, 0.3, "Net anahtar kelime yok ve LLM yapılandırılmamış", "fallback", t0)
-    timeout_ms = float(os.environ.get("DECIDE_TIMEOUT_MS", 2500))
+    timeout_ms = float(os.environ.get("DECIDE_TIMEOUT_MS", 2300))
     try:
-        out = llm(raw, timeout_ms / 1000)
+        # urllib'in timeout'u soket işlemi başına sayılır; toplam bütçeyi burada kesiyoruz (p95 < 2500 ms).
+        out = _POOL.submit(llm, raw, timeout_ms / 1000).result(timeout=timeout_ms / 1000)
     except TimeoutError:
         return _answer(FALLBACK, 0.3, f"LLM {timeout_ms:.0f} ms içinde dönmedi (zaman aşımı)", "fallback", t0)
     except Exception as exc:  # kota/ağ/JSON hatası kullanıcıya boş ekran olarak yansımasın

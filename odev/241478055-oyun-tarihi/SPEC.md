@@ -62,7 +62,7 @@ sunucu bunları üretmez, değiştirmez.
    Etiketlerle net anahtar kelime eşleşmesi (en iyi skor eşiği ve ikinciye fark) → o klip (`layer: keyword`).
 2. **Aşama 2 · hafif LLM seçici (Gemini Flash):** İsteme **yalnızca** soru ve `clip_id + title + tags` listesi girer.
    Çıktı JSON şeması ile kısıtlanır: `clip_id` bir **enum**'dur (katalog ID'leri). Alan dışı soruda model `FALLBACK_01` seçer.
-3. **Güvenli fallback:** API hatası, zaman aşımı (`DECIDE_TIMEOUT_MS`, varsayılan 2500), bozuk JSON ya da
+3. **Güvenli fallback:** API hatası, zaman aşımı (`DECIDE_TIMEOUT_MS`, varsayılan 2300 — toplam bütçe, p95 eşiğinin altında kalsın diye), bozuk JSON ya da
    katalogda olmayan `clip_id` → `FALLBACK_01` (`layer: fallback`). Sistem asla çökmez, boş ekran kalmaz.
 
 ## 6. TDD ile önce yazılacak davranışlar
