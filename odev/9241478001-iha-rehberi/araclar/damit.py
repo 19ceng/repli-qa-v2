@@ -25,6 +25,7 @@ VIDEO = {
 K = [
  ("FALLBACK_01","qUmNqA8ks8c",22,54,"Yedek klip: bu soruya uygun parça yok","konu dışı, anlamsız soru, saldırı, katalogda yok",""),
  ("DRONE_NEDIR","qUmNqA8ks8c",22,54,"Drone nedir, kaç çeşidi var?","drone çeşitleri, quadcopter, rotor sayısı","drone nedir;drone cesit"),
+ ("HAVADA_KALMA","qUmNqA8ks8c",55,78,"Drone nasıl havada kalır?","motor, pervane, havayı aşağı itme, saat yönü, uçuş prensibi","drone nasil uc;havada kal;havada dur"),
  ("PERVANE_TERS_DONER","qUmNqA8ks8c",104,141,"Pervaneler neden ters yönlere döner?","açısal momentum, denge, motor yönü, kendi etrafında dönmez","pervane ters;motor ters"),
  ("YAW_DONUS","qUmNqA8ks8c",142,198,"Drone kendi ekseninde nasıl döner? (yaw)","sağa sola dönme, yaw, motor hızı, eksen","yaw;kendi ekseninde;kendi etrafinda"),
  ("ILERI_GERI","qUmNqA8ks8c",198,245,"Drone ileri ve geri nasıl gider? (pitch)","öne eğilme, pitch, ileri geri hareket","pitch;ileri git;ileri geri;one egil"),
