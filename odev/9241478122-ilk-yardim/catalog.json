@@ -1,0 +1,862 @@
+{
+ "_comment": "Damıtılmış katalog. tools/distill.py ile tools/clip_ranges.json'dan üretildi; elle düzenlemeyin.",
+ "fallback_clip_id": "FALLBACK_112",
+ "clips": [
+  {
+   "clip_id": "CPR_ADULT",
+   "title": "Yetişkinde kalp masajı: bilinç/solunum kontrolü, 112, 30 bası + 2 nefes",
+   "category": "yasam-destegi",
+   "emergency_112": true,
+   "tags": [
+    "kalp masajı",
+    "CPR",
+    "nefes almıyor",
+    "bilinçsiz",
+    "yığıldı",
+    "temel yaşam desteği"
+   ],
+   "video_id": "aMQzLXpyxZY",
+   "start_s": 10,
+   "end_s": 34,
+   "source_url": "https://www.youtube.com/watch?v=aMQzLXpyxZY",
+   "channel": "Türk Kızılay",
+   "video_title": "Yetişkinlerde Temel Yaşam Desteği İlk Yardım",
+   "transcript": "Hemen bilinç ve solunum kontrol edilir. Bilinç kaybı varsa 112 aranır veya aranması sağlanır. Varsa taşınabilir şok cihazı istenir. 30 göğüs basısının ardından iki suni solunum verilir. Yaşamsal bulguları veya acil yardım ekipleri gelene kadar devam edilir."
+  },
+  {
+   "clip_id": "CPR_CHILD",
+   "title": "1–8 yaş çocukta kalp masajı: tek elle 30 göğüs basısı",
+   "category": "yasam-destegi",
+   "emergency_112": true,
+   "tags": [
+    "çocuk",
+    "kalp masajı",
+    "CPR",
+    "nefes almıyor",
+    "göğüs basısı"
+   ],
+   "video_id": "558JOfXFuF4",
+   "start_s": 75,
+   "end_s": 116,
+   "source_url": "https://www.youtube.com/watch?v=558JOfXFuF4",
+   "channel": "Türk Kızılay",
+   "video_title": "1-8 Yaş Çocuklarda Temel Yaşam Desteği",
+   "transcript": "Göğüs basısı uygulamak için göğüs kemiğinin alt ve üst ucu tespit edilerek alt yarısına bir elin topuğu yerleştirilir. Elin parmakları göğüs kafesine temas ettirilmeden dirsek bükülmeden göğüs kemiği üzerine vücuda dik olacak şekilde tutulur. Göğüs kemiği 5 cm aşağıya inecek şekilde 30 göğüs basısı uygulanır. Bu işlemin hızı dakikada 100 bası olacak şekilde ayarlanır. Çocuğa 30 göğüs basısından sonra iki solunum yaptırılır. İlk yardımcı yalnız ise 30 göğüs basısı iki suni solunumu beş tur tekrarladıktan sonra 112'yi kendisi arar."
+  },
+  {
+   "clip_id": "CPR_INFANT",
+   "title": "0–1 yaş bebekte kalp masajı: iki parmakla 30 göğüs basısı",
+   "category": "yasam-destegi",
+   "emergency_112": true,
+   "tags": [
+    "bebek",
+    "kalp masajı",
+    "CPR",
+    "nefes almıyor",
+    "iki parmak"
+   ],
+   "video_id": "MJ1gSTyOwZU",
+   "start_s": 71,
+   "end_s": 115,
+   "source_url": "https://www.youtube.com/watch?v=MJ1gSTyOwZU",
+   "channel": "Türk Kızılay",
+   "video_title": "0-1 Yaş Bebeklerde Temel Yaşam Desteği",
+   "transcript": "Göğüs basısı uygulamak için bebeğin iki meme başının altındaki hattın ortası göğüs merkezini oluşturur ve göğüs merkezi belirlenir. Bir elin orta ve yüzük parmağı bebeğin göğüs merkezine yerleştirilir. Göğüs kemiği 4 cm aşağı inecek şekilde 30 göğüs basısı uygulanır. Bu işlemin hızı dakikada 100 bası olacak şekilde ayarlanır. Bebeğe 30 göğüs basısından sonra iki solunum yaptırılır. İlk yardımcı yalnız ise 30 göğüs basısı, iki suni solunumu beş tur tekrarladıktan sonra 112'yi kendisi arar."
+  },
+  {
+   "clip_id": "RECOVERY_POSITION",
+   "title": "Bilinci kapalı ama nefes alıyor: solunum kontrolü ve koma (derlenme) pozisyonu",
+   "category": "yasam-destegi",
+   "emergency_112": true,
+   "tags": [
+    "koma pozisyonu",
+    "derlenme pozisyonu",
+    "bayıldı ama nefes alıyor",
+    "bilinç kapalı",
+    "baş-çene"
+   ],
+   "video_id": "RyKlYEXgjlI",
+   "start_s": 31,
+   "end_s": 56,
+   "source_url": "https://www.youtube.com/watch?v=RyKlYEXgjlI",
+   "channel": "Türk Kızılay",
+   "video_title": "İlk Yardım Temel Uygulamaları",
+   "transcript": "Hey! Sen nasılsın? Cevap vermiyor. Solunum yolunu açıp solunumunu kontrol etmeliyim. Turbo Tolga'ya ağız içi kontrolü kör dalış yapıyor. Turbo yaralıya baş-çene pozisyonu veriyor. Bak, dinle, hisset yoluyla yaralının solunumunu dinliyor. Solunum var. Turbo yaralıya koma pozisyonu veriyor."
+  },
+  {
+   "clip_id": "CHOKING_ADULT",
+   "title": "Yetişkinde tam tıkanma: 5 sırt vuruşu + 5 karın basısı (Heimlich)",
+   "category": "solunum-yolu",
+   "emergency_112": true,
+   "tags": [
+    "boğulma",
+    "tıkanma",
+    "Heimlich",
+    "lokma kaçtı",
+    "nefes alamıyor",
+    "yetişkin"
+   ],
+   "video_id": "x3T2BmUNjFM",
+   "start_s": 6,
+   "end_s": 32,
+   "source_url": "https://www.youtube.com/watch?v=x3T2BmUNjFM",
+   "channel": "Turkish Red Crescent Academy",
+   "video_title": "Boğulma (Tıkanma) Anında İlk Yardım – Heimlich Manevrası",
+   "transcript": "Bu olma aniden olur. Tam tıkanma yaşandığında zamanla yarış başlar. Tıkanan kişinin arkasına geçilir. Önce iki kürek kemiği arasına beş kez vurulur. Sonra beş kez karın basısı uygulanır. Heimlich manevrası doğru şekilde uygulandığında tıkanan nefes yolunu açarak bir hayatın yeniden başlamasını sağlar."
+  },
+  {
+   "clip_id": "CHOKING_PARTIAL",
+   "title": "Kısmi tıkanma: kişi öksürüp konuşabiliyorsa dokunma, öksürmeye teşvik et",
+   "category": "solunum-yolu",
+   "emergency_112": false,
+   "tags": [
+    "kısmi tıkanma",
+    "öksürüyor",
+    "konuşabiliyor",
+    "boğazına kaçtı",
+    "sırtına vurmak"
+   ],
+   "video_id": "eYLu7dh6nUI",
+   "start_s": 270,
+   "end_s": 316,
+   "source_url": "https://www.youtube.com/watch?v=eYLu7dh6nUI",
+   "channel": "Türk Kızılay",
+   "video_title": "İlk Yardım Eğitimi (23 dk)",
+   "transcript": "ve havayolu tıkanıklığında ilkyardım havayolu tıkanıklıklarında ilk iki tür tıkanma söz konusu oluyor ve bu karşımıza çıkıyor birincisi kısmi tıkanma kısmi tıkanma larda kişi Ök sürebilir Hala nefes alabilir konuşabilir Bu tarz durumlarda hastaya Dokunma mız gerekiyor çünkü hastaya dokunmak hastanın o an baş edebilme o öksürükle o tıkanma ile baş edebilme Durumunu daha zora sokabilir Bu sebepten dolayı hastayı öksürmeye teş teşvik ediyoruz yani öksürmesi konusunda hastayı teşvik etmemiz gerekiyor Tam tıkanma da ise durum biraz daha farklı"
+  },
+  {
+   "clip_id": "CHOKING_INFANT",
+   "title": "Bebekte tıkanma: kol üzerinde yüzüstü, 5 sırt vuruşu + 5 göğüs basısı",
+   "category": "solunum-yolu",
+   "emergency_112": true,
+   "tags": [
+    "bebek",
+    "boğulma",
+    "tıkanma",
+    "mama",
+    "ağlayamıyor"
+   ],
+   "video_id": "lIh-V5GLHHI",
+   "start_s": 6,
+   "end_s": 33,
+   "source_url": "https://www.youtube.com/watch?v=lIh-V5GLHHI",
+   "channel": "Türk Kızılay",
+   "video_title": "Bebek Tıkanmalarında İlk Yardım",
+   "transcript": "Bebekler tam tıkanma durumunda ağlayamaz, öksüremez, nefes alamazlar. Bu durumda bebek kol üzerine yüzüstü yatırılır. Baş gövdeden aşağıda tutulur. Kürek kemikleri arasına beş kez vurulur. Tıkanma devam ediyorsa beş göğüs basısı uygulanır. Bu adımlar hava yolunun açılmasını sağlar."
+  },
+  {
+   "clip_id": "CHOKING_SELF",
+   "title": "Yalnızken boğulma: sandalyenin kenarıyla kendine karın basısı",
+   "category": "solunum-yolu",
+   "emergency_112": true,
+   "tags": [
+    "yalnızım",
+    "kendi kendine",
+    "boğuluyorum",
+    "sandalye",
+    "tek başıma"
+   ],
+   "video_id": "eYLu7dh6nUI",
+   "start_s": 481,
+   "end_s": 540,
+   "source_url": "https://www.youtube.com/watch?v=eYLu7dh6nUI",
+   "channel": "Türk Kızılay",
+   "video_title": "İlk Yardım Eğitimi (23 dk)",
+   "transcript": "Olabilir Peki tek başına ay sanız Evde Tek Başına diyelim ki yemek yiyorsunuz Bu sırada bir müdahale gerçekleştirmeniz gerekiyor kendinize da hale etmeniz gerekiyor bir şey boğazınızı tıkadı web oluyorsunuz Yani tam tıkanıklık evresinde olduğumuzu kendinizde gözlemle biliyorsunuz Bunlar neydi nefes alamıyorsunuz eliniz Boğazınızda O anki bu durumunuzu bu şekilde algıladı ktan sonra ne yapmamız gerekiyor bir tek Başınızda iseniz Çevrenizdeki materyallerden Örneğin sandalyeden faydalanabilirsiniz sandalyenin sivri kısmına şu şekilde ellerinizi birleştirerek kendinizi bırakmanız gerekiyor göğüs kafesine altındaki boşluğa denk gelecek şekilde ta burada stresinizi yönetmeniz gerekiyor ne yapacağınız iyi bilirseniz o an stresini"
+  },
+  {
+   "clip_id": "BLEEDING_PRESSURE",
+   "title": "Dış kanama: temiz bezle bastır, ikinci bez, bandaj, bölgeyi yukarı kaldır",
+   "category": "kanama",
+   "emergency_112": false,
+   "tags": [
+    "kanama",
+    "kesik",
+    "kan duruyor mu",
+    "bası",
+    "bez",
+    "yara"
+   ],
+   "video_id": "pwgkzOFRZlk",
+   "start_s": 15,
+   "end_s": 37,
+   "source_url": "https://www.youtube.com/watch?v=pwgkzOFRZlk",
+   "channel": "Türk Kızılay",
+   "video_title": "Dış Kanamada İlkyardım ve Turnike Uygulaması",
+   "transcript": "Yara ya da kanama değerlendirilir. Kanayan yer üzerine temiz bir bezle bastırılır. Kanama durmazsa ikinci bir bez konularak basıncı artırılır. Gerekirse bandaj ile sarılarak basınç uygulanır. Kanayan yere en yakın basınç noktasına baskı uygulanır. Kanayan bölge yukarı kaldırılır."
+  },
+  {
+   "clip_id": "BLEEDING_SOAKED",
+   "title": "Bez kanla doldu: ilk bezi kaldırmadan üstüne yenisini koy; yarayı yıkama, bağlama",
+   "category": "kanama",
+   "emergency_112": false,
+   "tags": [
+    "bez kanla doldu",
+    "kanama durmuyor",
+    "bezi kaldırmak",
+    "yara yıkamak",
+    "bandaj"
+   ],
+   "video_id": "eYLu7dh6nUI",
+   "start_s": 596,
+   "end_s": 655,
+   "source_url": "https://www.youtube.com/watch?v=eYLu7dh6nUI",
+   "channel": "Türk Kızılay",
+   "video_title": "İlk Yardım Eğitimi (23 dk)",
+   "transcript": "yerin üzerine Öncelikle temiz bir bezle bası uygulamanız gerekiyor kanama devam edip ilk bez tamamen kanla bulandığında ise başka bir bezi ilk bezi kaldırmadan üzerine tekrar tampon yaparak bu basıya devam etmemiz gerekiyor Bu şekilde kanamalara müdahale etmemiz gerekiyor Yani kanal kanayan yeri yıkamak olsun işte kanayan yeri bağlamak olsun elinizde uzun süre sağ olsun Bunlar doğru uygulamalar değil Arkadaşlar bu yaranın hem hijyeni korumak için yarayı temiz tutabilmek için mutlaka temiz bir bez libası yapıp daha sonra başka bir temiz bezle burayı destekleyip varsa mümkünse bir bandaj yapmanız gerekiyor dış kanamalar için yapmanız gereken müdahale özetle bu"
+  },
+  {
+   "clip_id": "TOURNIQUET",
+   "title": "Turnike: uzuv kopması ya da durmayan kanamada sargı + sert cisimle sıkma",
+   "category": "kanama",
+   "emergency_112": true,
+   "tags": [
+    "turnike",
+    "uzuv kopması",
+    "fışkıran kan",
+    "durmayan kanama",
+    "kol koptu"
+   ],
+   "video_id": "pwgkzOFRZlk",
+   "start_s": 63,
+   "end_s": 112,
+   "source_url": "https://www.youtube.com/watch?v=pwgkzOFRZlk",
+   "channel": "Türk Kızılay",
+   "video_title": "Dış Kanamada İlkyardım ve Turnike Uygulaması",
+   "transcript": "İlk yardımcı eline geniş, kuvvetli ve esnemeyen bir sargı alır. Sargının içinden sert cisim geçirilir ve uzva paralel konuma getirilir. Sargının içinden sert cisim geçirilir ve uzva paralel konuma getirilir. Kanama durana kadar sert cisim döndürülür. Sert cisim uzva dik konuma getirilerek sargı çözülmeyecek şekilde tespit edilir. Çok sayıda yaralı olduğunda yaralının alnına rujla veya sabit kalemle turnike veya büyük T harfi yazılır. Hasta yaralının elbisesinin üzerine adı ve turnikenin uygulandığı saat ve dakika yazılı bir kart iğnelenir. Turnike 15-20 dakika aralıklarla gevşetilir. Sonra tekrar sıkılır."
+  },
+  {
+   "clip_id": "IMPALED_OBJECT",
+   "title": "Batan cisim çıkarılmaz: kenarlarından bastır, yarayı kurcalama, 112",
+   "category": "kanama",
+   "emergency_112": true,
+   "tags": [
+    "bıçak saplandı",
+    "batan cisim",
+    "çivi battı",
+    "cam battı",
+    "çıkarayım mı"
+   ],
+   "video_id": "eYLu7dh6nUI",
+   "start_s": 679,
+   "end_s": 734,
+   "source_url": "https://www.youtube.com/watch?v=eYLu7dh6nUI",
+   "channel": "Türk Kızılay",
+   "video_title": "İlk Yardım Eğitimi (23 dk)",
+   "transcript": "Vatan cismin hastanın bedeninde damarlara veya hastanın o iç organlarına nasıl zarar verdiğini bilemeye biliriz Bu yüzden özellikle bu tarz ağır yaralanmalarda batan cisimleri hiçbir şekilde çıkarmıyoruz kanama varsa kenarlarından bası yaparak kanamayı durdurmaya çalışıyoruz yara içini hiçbir şekilde kurcala mıyor Uz bazı yaralar açıktır bir yani yara üzeyi küçük bile olsa o yara yüzeyinin içine herhangi bir madde veya metal materyalle bir müdahale etmiyoruz temiz bir bu üzerine örtmeye çalışıyoruz yine dediğim gibi kanama varsa bandaj ımızı uygulayıp 112'ye hemen haber veriyoruz"
+  },
+  {
+   "clip_id": "NOSEBLEED",
+   "title": "Burun kanaması: baş hafifçe öne, burun kanatlarını 10–15 dk sık",
+   "category": "kanama",
+   "emergency_112": false,
+   "tags": [
+    "burun kanaması",
+    "burnu kanıyor",
+    "başı geriye",
+    "çocuk"
+   ],
+   "video_id": "RpGe_d81U2U",
+   "start_s": 11,
+   "end_s": 34,
+   "source_url": "https://www.youtube.com/watch?v=RpGe_d81U2U",
+   "channel": "Turkish Red Crescent Academy",
+   "video_title": "Burun Kanaması Nasıl Durdurulur?",
+   "transcript": "müdahaleyi yapmak gerekir. Kazaya uğrayan kişi sakinleştirilir. Oturur pozisyona getirilir. Baş geriye atılmaz. Hafifçe öne eğilir. Burun kanatları iki parmakla yumuşak kısmından 10-15 dakika boyunca kesintisiz şekilde sıkılır. Kanama durmazsa hemen 112 aranır. İlk yardım bilmek sadece sağlık"
+  },
+  {
+   "clip_id": "BURN",
+   "title": "Yanık: en az 20 dk akan soğuk su; yüzük/bileziği çıkar, su toplamış yeri patlatma",
+   "category": "yanik-soguk",
+   "emergency_112": false,
+   "tags": [
+    "yanık",
+    "kaynar su",
+    "yağ sıçradı",
+    "ütü",
+    "su topladı",
+    "haşlandı"
+   ],
+   "video_id": "qCg8nJUCnUA",
+   "start_s": 52,
+   "end_s": 81,
+   "source_url": "https://www.youtube.com/watch?v=qCg8nJUCnUA",
+   "channel": "Türk Kızılay",
+   "video_title": "Zehirlenme anında ilk yardım (sokma, zehirlenme, yanık)",
+   "transcript": "aranır. Yanma durumunda ne yaparsınız? Yanık bölge en az 20 dakika yumuşak akan soğuk çeşme suyu altında tutulur. Şişlik oluşabileceği düşünülerek yüzük, bilezik ve benzeri eşyalar çıkarılır. Su toplamış yerler patlatılmaz. Yanık üzerine ilaç ya da yanık merhemi gibi hiçbir madde sürülmez. Yanık yüzeyi genişse ve sağlık kuruluşu uzaksa hastanın kusması yoksa ağızdan sıvı verilerek sıvı kaybı önlenir. 112'den tıbbi yardım istenir."
+  },
+  {
+   "clip_id": "BURN_SEVERE",
+   "title": "Derin (3. derece) ve elektrik yanığında su kullanılmaz; yanık bölge örtülür",
+   "category": "yanik-soguk",
+   "emergency_112": true,
+   "tags": [
+    "3. derece yanık",
+    "elektrik yanığı",
+    "derin yanık",
+    "deri kömürleşti"
+   ],
+   "video_id": "qVgiL-VeQ_Y",
+   "start_s": 2,
+   "end_s": 33,
+   "source_url": "https://www.youtube.com/watch?v=qVgiL-VeQ_Y",
+   "channel": "Turkish Red Crescent Academy",
+   "video_title": "Eyvah Yandım! Şimdi Ne Yapmalı?",
+   "transcript": "Bizim ilk yardımcı olarak 1ci ve 2. derecede yapacağımız ilk yardım sadece yanık olan bölgenin en hızlı bir şekilde 15-20 dakika boyunca akan suyunun altında tutulması olacak. 3ünc derece yanık olup eğer elektrik yanık kaynaklıysa asla su kullanmıyoruz. Tüm yanıklarda hasar gören bölgeyi kapatıyoruz. Kişinin aksesuarları varsa yüzük, bileik, saat gibi onları en kısa sürede çıkartıyoruz. Çünkü şişlik oluşacağından dolayı zarar vermemesi için sıvı kaybın olduğunu düşünüyorsanız"
+  },
+  {
+   "clip_id": "BURN_NO_OINTMENT",
+   "title": "Yüz/boyun yanığında 112; yanığa merhem, ilaç ya da tavsiye edilen karışım sürülmez",
+   "category": "yanik-soguk",
+   "emergency_112": false,
+   "tags": [
+    "merhem",
+    "diş macunu",
+    "yoğurt",
+    "salça",
+    "yanığa ne sürülür",
+    "yüz yanığı"
+   ],
+   "video_id": "qVgiL-VeQ_Y",
+   "start_s": 40,
+   "end_s": 69,
+   "source_url": "https://www.youtube.com/watch?v=qVgiL-VeQ_Y",
+   "channel": "Turkish Red Crescent Academy",
+   "video_title": "Eyvah Yandım! Şimdi Ne Yapmalı?",
+   "transcript": "açıks yanıkları, boyun yanıkları ve genital bölge yanıkları çok özel yanık tedavisi gerektiren durumlar ve bazen de sonun durmasıyla ya da başka olumsuz sonuçlarla görebiliyoruz. Bu yanıkların mutlaka 112'ye haber verilmesi ve özel yanık tedavisi gerektiren bir sağlık kuruluşuna sevkini sağlamamız gerekiyor. Yanıklarda merham dahil herhangi bir reçete edilmemiş, başkalarının tavsiye ettiği bir ilacı, bir solüsyonu kullanmıyoruz."
+  },
+  {
+   "clip_id": "FROSTBITE",
+   "title": "Donma: ılık ortama al, kuru giysi ve sıcak içecek ver, su toplamış yeri patlatma",
+   "category": "yanik-soguk",
+   "emergency_112": false,
+   "tags": [
+    "donma",
+    "soğuk",
+    "parmakları dondu",
+    "kar",
+    "üşüme"
+   ],
+   "video_id": "eYLu7dh6nUI",
+   "start_s": 804,
+   "end_s": 862,
+   "source_url": "https://www.youtube.com/watch?v=eYLu7dh6nUI",
+   "channel": "Türk Kızılay",
+   "video_title": "İlk Yardım Eğitimi (23 dk)",
+   "transcript": "konu donmalar donmalarda Arkadaşlar aynı Yanıklar gibi Herhangi bir ısıya maruz kalmayla meydana geliyor donmalarda ise hasta ön hasta yaralı önce o içinde bulunduğu soğuk ortamdan daha sıcak Daha ılık bir ortama alınması gerekiyor direk sıcak bir ortama almak yanlış bir uygulama oluyor ve diğer bir konu işte hastayı sakinleştirme miz dinlenmeye almamız istirahat etmesi çok önemli kuru giysiler veriyoruz ve ağızdan Sıcak içecekler alması gerekiyor aslanın en önemli da bu bu bu hasta yaralıya mutlaka sıcak içecek vermemiz gerekiyor Bir de ucuzun farklı bölgelerinde özellikle eller ve ayaklarda su toplamaları ekranda gördüğünüz gibi su toplamaları mevcut olabiliyor hastanın şişen su toplayan"
+  },
+  {
+   "clip_id": "FRACTURE",
+   "title": "Kırık, çıkık, burkulma: yerine oturtmaya çalışma, takıları çıkar, ağızdan bir şey verme",
+   "category": "yaralanma",
+   "emergency_112": false,
+   "tags": [
+    "kırık",
+    "çıkık",
+    "burkulma",
+    "bilek",
+    "ayak bileği",
+    "kemik"
+   ],
+   "video_id": "z_X9LRcS_qU",
+   "start_s": 2,
+   "end_s": 31,
+   "source_url": "https://www.youtube.com/watch?v=z_X9LRcS_qU",
+   "channel": "Turkish Red Crescent Academy",
+   "video_title": "Kırık, Çıkık, Burkulma: Doğru Müdahale Ne?",
+   "transcript": "Kırık olan bölgede yine şişlik oluşacağından dolayı aksesuarların, saatin, yüzün, bile vesaire ne varsa onların çıkarılması önemli destek sağlar. Onun dışında kırıklarda da, çıkırıklarda da burkulmalarda da asla biz yerine oturtmaya çalışmıyoruz. Ağızdan hasarıya hiçbir şey vermiyoruz. Çünkü ameliyat olma ihtimalini düşünerek burada mutlaka önleyici bir tedbir ve destekleyici bir tedbir yapıyoruz."
+  },
+  {
+   "clip_id": "EYE_FOREIGN",
+   "title": "Göze toz/kirpik kaçması: nemli temiz bezle, göz kapağını indirip kaldırarak çıkar",
+   "category": "yaralanma",
+   "emergency_112": false,
+   "tags": [
+    "göze toz kaçtı",
+    "kirpik",
+    "göz",
+    "gözüme bir şey kaçtı"
+   ],
+   "video_id": "tTvRsDrkgKw",
+   "start_s": 4,
+   "end_s": 50,
+   "source_url": "https://www.youtube.com/watch?v=tTvRsDrkgKw",
+   "channel": "Sağlık",
+   "video_title": "Göze yabancı cisim batması durumunda ilk yardım nasıl yapılır?",
+   "transcript": "Göze toz, kirpik gibi basit şeyler kaçarsa o durumda ne yapacağız? Göz çok önemli bir organdır. Çok çabuk enfeksiyon kapma olasılığı yüksek olan bir organdır. O yüzden temiz, nemli bir bez bulmamız önemli. Temiz, nemli bir bezle gözü ışığa doğru çeviriyoruz. Alt göz kapağını indiriyoruz. Temizlemi bezimizi de almaya çalıştık. Alamadık. Üst göz kapağını kaldırıp yine alabiliriz. Yine olmadıysa kırpıştırarak, kırpıştırmasını isteyerek kırpıştırarak gözyaşıyla dışarıya çıkmasını sağlayabiliriz. Yine çıkmadıysa kesinlikle olmasına izin vermiyoruz. Çünkü olarak içeriye daha çok zarar veririz. Olmasına izin vermeden her iki gözü kapatıp hastaneye götürmek gerekir. Metal bir cisim"
+  },
+  {
+   "clip_id": "EYE_IMPALED",
+   "title": "Göze metal/cisim batması: çıkarmaya çalışma, iki gözü birden kapat",
+   "category": "yaralanma",
+   "emergency_112": true,
+   "tags": [
+    "göze metal battı",
+    "göze cisim battı",
+    "çapak",
+    "iki gözü kapat"
+   ],
+   "video_id": "tTvRsDrkgKw",
+   "start_s": 50,
+   "end_s": 90,
+   "source_url": "https://www.youtube.com/watch?v=tTvRsDrkgKw",
+   "channel": "Sağlık",
+   "video_title": "Göze yabancı cisim batması durumunda ilk yardım nasıl yapılır?",
+   "transcript": "götürmek gerekir. Metal bir cisim kaçtıysa ne yapacağız? bir batma söz konusuysa asla o cismi yerinden çıkartmaya çalışmadan her iki gözü de kapatıp çünkü eee mesela sağ gözünde batma varsa sol göz oynadıkça hareket ettikçe sağ göz de hareket edecektir birbirine paralel olarak. O nedenle sağlam olan gözü de yani her iki gözü de kapatıp göz uzmanlık dalı olan bir hastaneye götürmek gerekiyor. Bakın arkadan getirip ön taraftan çapraz her iki gözü de kapattık. İki göz birden kapandığı takdirde hareketi engelleyerek cismin hareket ederek etrafa zarar vermesini önlemiş oluruz."
+  },
+  {
+   "clip_id": "SCENE_SAFETY",
+   "title": "Koruma: kaza yerinde önce kendi güvenliğini ve yolu sağla",
+   "category": "genel",
+   "emergency_112": false,
+   "tags": [
+    "trafik kazası",
+    "kaza yeri",
+    "güvenlik",
+    "koruma",
+    "araba çarptı"
+   ],
+   "video_id": "eYLu7dh6nUI",
+   "start_s": 110,
+   "end_s": 160,
+   "source_url": "https://www.youtube.com/watch?v=eYLu7dh6nUI",
+   "channel": "Türk Kızılay",
+   "video_title": "İlk Yardım Eğitimi (23 dk)",
+   "transcript": "ilk yardım faaliyetine başladığımızda Öncelikle koruma faaliyetini yapmamız gerekiyor koruma nedir Kısaca şöyle t da diyebiliriz kaza yerinde ve herhangi bir farklı bir kazaya yol açmamak için önlem almak herhangi bir kaza olduktan sonra kaza yerinin önemini kaza yerinde herhangi bir önlem almadan direk müdahaleye geçerseniz yanlış sonuçlarla karşılaşma ihtimaliniz artar bir trafik kazası düşünün Örneğin trafik kazasından sonra yolun kontrolü sağlamaz sanız gelen aracın Arkadan gelen aracın veya yönden gelen aracın size çarpması müdahale ederken sizin yararlanmanız bu ulaşabilecek sonuçlardan bir tanesi dir"
+  },
+  {
+   "clip_id": "CALL_112",
+   "title": "112'yi aradığında ne söylemelisin: adres, kendin, hastanın durumu",
+   "category": "genel",
+   "emergency_112": false,
+   "tags": [
+    "112",
+    "ambulans",
+    "ne söylemeliyim",
+    "adres",
+    "telefonda"
+   ],
+   "video_id": "eYLu7dh6nUI",
+   "start_s": 186,
+   "end_s": 228,
+   "source_url": "https://www.youtube.com/watch?v=eYLu7dh6nUI",
+   "channel": "Türk Kızılay",
+   "video_title": "İlk Yardım Eğitimi (23 dk)",
+   "transcript": "ne yapmamız gerekiyor Nasıl tepki vermeniz gerekir nasıl Konuşmamız gerekiyor Öncelikle sakinliğini korumaya çalışın olay yerinin adresini ifade etmeye çaba gösterin kendinizi tanıtın hasta hakkında bilgiler vermeye çalışın işte bilinci yerinde mi birinci kapalı mı veya işte ve hastada ağır bir Kanama var mı gözlemleyebildiğimiz bir şekil bozukluğu var mı şeklinde bilgiler verebilir siniz 112 Bu anlamda aramanız bu bilgileri vermeniz bizim ikinci adımımız oluyor ve önemli adımlardan bir tanesi üçüncü adım ise kurtarma müdahale"
+  },
+  {
+   "clip_id": "FAINTING",
+   "title": "Bayılma: sırtüstü yatır, bacakları 30 cm kaldır, yiyecek-içecek verme",
+   "category": "kalp-beyin",
+   "emergency_112": false,
+   "tags": [
+    "bayıldı",
+    "bayılma",
+    "baş dönmesi",
+    "fenalaştı",
+    "tansiyon"
+   ],
+   "video_id": "ZZ63p6oxOjQ",
+   "start_s": 4,
+   "end_s": 33,
+   "source_url": "https://www.youtube.com/watch?v=ZZ63p6oxOjQ",
+   "channel": "Turkish Red Crescent Academy",
+   "video_title": "Bayılma Anında İlk Yardım Nasıl Yapılır?",
+   "transcript": "bünye. Bayılma, beyine giden kan akışının azalması sonucu kısmi bilinç kaybıdır. Öncelikle bilincin yerinde olup olmadığını tespit etmek için kişi omuzlarından hafifçe sarsılarak seslenilir. Hasta sırtüstü yatırılır. Bacakları yaklaşık 30 cm yukarı kaldırılır. Sıkı kıyafetleri gevşetilir. Ortam havalandırılır. Yiyecek ya da içecek verilmez."
+  },
+  {
+   "clip_id": "SEIZURE",
+   "title": "Sara krizi: krizi kendi sürecine bırak, tutma, çeneyi açmaya çalışma",
+   "category": "kalp-beyin",
+   "emergency_112": true,
+   "tags": [
+    "sara",
+    "epilepsi",
+    "nöbet",
+    "kasılıyor",
+    "titriyor",
+    "köpük"
+   ],
+   "video_id": "tUrZGH1c1Pg",
+   "start_s": 3,
+   "end_s": 27,
+   "source_url": "https://www.youtube.com/watch?v=tUrZGH1c1Pg",
+   "channel": "Türk Kızılay",
+   "video_title": "Dış kanama anında ilk yardım (sara krizi, kanama, ateş)",
+   "transcript": "Sara krizi geçiren birini gördüğünüzde ne yaparsınız? Olayla ilgili güvenlik önlemleri alınır. Kriz kendi sürecine bırakılır. Hasta bağlanmaya çalışılmaz. Kilitlenmiş çene açılmaya çalışılmaz. Soğan, kolonya gibi yabancı herhangi bir madde kullanılmaz. Sıkan giysiler gevşetilir. Kusma karşısında tetikte olunur ve tıbbi yardım için 112 aranır."
+  },
+  {
+   "clip_id": "SEIZURE_MYTHS",
+   "title": "Nöbette ağza parmak/kaşık sokulmaz, soğan koklatılmaz",
+   "category": "kalp-beyin",
+   "emergency_112": false,
+   "tags": [
+    "ağzına kaşık",
+    "dilini yutar",
+    "soğan koklatmak",
+    "dişini açmak"
+   ],
+   "video_id": "FUA_yWrKFp4",
+   "start_s": 74,
+   "end_s": 97,
+   "source_url": "https://www.youtube.com/watch?v=FUA_yWrKFp4",
+   "channel": "Sağlık",
+   "video_title": "Epilepsi nöbeti geçiren birine nasıl müdahale edilmeli?",
+   "transcript": "da nöbetin geçmesi beklenir hiçbir şekilde dişini açmaya ağzını çenesini açmaya teşebbüs etmemek lazım Ne parmağımızla ne bir kaşık sapıyla bazen soğan koklatma vesaire gibi bir takım hareket yapılmakta Bunlar da hiçbir etkisi olmadığı gibi yanlış davranışlardır hastanın ancak kendine Eee geleceği zamanı beklemek ve Eee o"
+  },
+  {
+   "clip_id": "HEART_ATTACK",
+   "title": "Göğüs ağrısı / kalp krizi: kişiyi yormadan oturt, 112'ye adres ve durumu bildir",
+   "category": "kalp-beyin",
+   "emergency_112": true,
+   "tags": [
+    "göğüs ağrısı",
+    "kalp krizi",
+    "kalbini tuttu",
+    "sol kol",
+    "enfarktüs"
+   ],
+   "video_id": "Ir84RzdWR20",
+   "start_s": 28,
+   "end_s": 78,
+   "source_url": "https://www.youtube.com/watch?v=Ir84RzdWR20",
+   "channel": "Türk Kızılay",
+   "video_title": "Göğüs Ağrısında İlk Yardım",
+   "transcript": "Abi iyi misin? Açılın açılın açılın. Herkes açılsın hemen. Herkes açılsın. Herkes açılmadan yardım eder misin? Şu ayaklarını uzatalım. Tayfun abi iyi misin? İyi misin abi? Abi iyi misin abi? Abi iyi misin? Abi. Bir ambulans arasana. Hemen arıyoruz. Alo. Hüseyin ben. Şu an Çamkoru Yıldırım Sokak Açık Spor Salonu'ndayız. Arkadaşım yere düştü. Kalbini tutuyor. Ağrısı var. Biz yere oturup pozisyon verdik. Sizi bekliyoruz. Şu an bu konumuna devam ediyor. Yapmamız gereken bir şey var mı? Tamam sizi bekliyoruz. Çok acil gelin. Çamkoru Yıldırım Sokak."
+  },
+  {
+   "clip_id": "STROKE_SIGNS",
+   "title": "İnme (felç) belirtileri: bir tarafta güç kaybı, konuşma ve görme bozukluğu",
+   "category": "kalp-beyin",
+   "emergency_112": true,
+   "tags": [
+    "inme",
+    "felç",
+    "ağzı kaydı",
+    "konuşamıyor",
+    "kolu uyuştu",
+    "yüz kayması"
+   ],
+   "video_id": "Kl11nvoV_YE",
+   "start_s": 8,
+   "end_s": 35,
+   "source_url": "https://www.youtube.com/watch?v=Kl11nvoV_YE",
+   "channel": "Kapsül TV - Acil Servis",
+   "video_title": "Felç Geçiren Birine İlk Yardım Nasıl Yapılır?",
+   "transcript": "hastalık söz konusudur Felç geçiren birisinde Eee ilk görülecek şeylerden bir tanesi kuvvet kaybıdır Eee her iki ekstremite her iki kol e arasında veya her iki bacak arasında bir kuvvet farklılığı söz konusudur Eee bu Tabii konuşma bozukluğu olarak da e kendini gösterebilir görme bozukluğu olarak da kendini gösterebilir Eee hastada şu bulanıklığı da olabilir böyle bir durumla karşılaşıldığında ilk önce"
+  },
+  {
+   "clip_id": "STROKE_ACT",
+   "title": "İnmede zaman beyindir: ilaç verip bekleme, hemen 112 ya da hastane",
+   "category": "kalp-beyin",
+   "emergency_112": true,
+   "tags": [
+    "inme",
+    "felç",
+    "bekleyelim mi",
+    "ağrı kesici versem",
+    "geçer mi"
+   ],
+   "video_id": "Kl11nvoV_YE",
+   "start_s": 59,
+   "end_s": 110,
+   "source_url": "https://www.youtube.com/watch?v=Kl11nvoV_YE",
+   "channel": "Kapsül TV - Acil Servis",
+   "video_title": "Felç Geçiren Birine İlk Yardım Nasıl Yapılır?",
+   "transcript": "Eğer elimizde ve kolumuzda bu tarz Az önce bahsettiğim şeylerden bir tanesi olursa Eee zaman geriye akıyor demektir yani burada kesinlikle vakit kaybetmemek gerekir e en kısa sürede tedavisinin yapılması gerekir Çünkü e inme diye bahsettiğimiz bu rahatsızlık beyindeki damarlarda genellikle tıkanıklık lardan dolayı olur Eee çok az bir kısmı da tabii kanamalardan dolayı da olabilir yüksek dolayı da olabilir ama genellikle damar tıkanıklıklarında meydana gelir ve beyin dokusu oksijensiz kalacağı için yavaş yavaş ölüyor demektir Eee böyle bir durumda hemen ya 112'yi arayacağız ya da bir an önce hastaneye başvurmamız gerekir Eee Tabii bilinci açıksa hemen en yakın sağlık kuruluşuna gitmemiz"
+  },
+  {
+   "clip_id": "HYPOGLYCEMIA",
+   "title": "Kan şekeri düşüklüğü: bilinci açıksa hemen şekerli bir şey yedir/içir",
+   "category": "kalp-beyin",
+   "emergency_112": false,
+   "tags": [
+    "şeker düştü",
+    "hipoglisemi",
+    "diyabet",
+    "titreme",
+    "kahvaltı yapmadı",
+    "halsiz"
+   ],
+   "video_id": "D3fUQdFBpTg",
+   "start_s": 28,
+   "end_s": 64,
+   "source_url": "https://www.youtube.com/watch?v=D3fUQdFBpTg",
+   "channel": "Türk Kızılay",
+   "video_title": "Kan Şekeri Düşüklüğünde İlk Yardım",
+   "transcript": "Tülin neyin var? İyi görünmüyorsun. Kahvaltı yaptın mı Tülin? Hayır. Kan şekerin düştü herhalde. Şu şekerleri ye bakalım. Şimdi çok iyiyim öğretmenim. Bir şey yemeden okula gelirseniz kendinizi halsiz ve kötü hissedersiniz. Derslerinizde başarılı olamazsınız. Kendinizi Tülin gibi kötü ve halsiz hissederseniz hemen şekerli bir şey yemeli ya da içmelisiniz."
+  },
+  {
+   "clip_id": "FEVER",
+   "title": "Yüksek ateş: ıslak havlu/çarşafla sar, düşmezse ılık küvet, yine düşmezse 112",
+   "category": "kalp-beyin",
+   "emergency_112": false,
+   "tags": [
+    "ateş",
+    "yüksek ateş",
+    "39 derece",
+    "çocuğun ateşi",
+    "havale"
+   ],
+   "video_id": "tUrZGH1c1Pg",
+   "start_s": 53,
+   "end_s": 73,
+   "source_url": "https://www.youtube.com/watch?v=tUrZGH1c1Pg",
+   "channel": "Türk Kızılay",
+   "video_title": "Dış kanama anında ilk yardım (sara krizi, kanama, ateş)",
+   "transcript": "Herhangi bir ateşli hastalık sonucu vücut sıcaklığı 38 derecenin üzerine çıkmış birini görürseniz ne yaparsınız? Öncelikle hasta ıslak havlu ya da çarşafla sarılır. Ateş bu yöntem ile düşmüyorsa oda sıcaklığında bir küvete sokulur. Eğer ateş halen düşmüyorsa tıbbi yardım için 112 aranır."
+  },
+  {
+   "clip_id": "HEAT_STROKE",
+   "title": "Sıcak çarpması: gölgeye/serin yere al, giysileri çıkar, ıslak bezle soğut",
+   "category": "cevresel",
+   "emergency_112": true,
+   "tags": [
+    "sıcak çarpması",
+    "güneş çarpması",
+    "güneşte kaldı",
+    "sıcakta bayıldı"
+   ],
+   "video_id": "B-SMUY-gTno",
+   "start_s": 127,
+   "end_s": 176,
+   "source_url": "https://www.youtube.com/watch?v=B-SMUY-gTno",
+   "channel": "Çalışma ve Sosyal Güvenlik Bakanlığı",
+   "video_title": "AEP: 21. Sıcak Çarpmalarında İlk Yardım",
+   "transcript": "İlk yardımın temel basamakları dikkatli bir şekilde uygulanır. Mümkünse çevreden yardım istenir. Kişi sıcak ortamdan uzaklaştırılır, gölgeye, serin bir odaya veya klimalı bir ortama alınır. Mümkün olduğu kadar üzerindeki giysileri çıkarılır. Kişide bilinç kaybı yoksa sürekli soğuk uygulama, banyo yaptırma ya da ıslatma seçeneklerinden mümkün olan biri ya da hepsi uygulanır. Islak havlu veya bezle sararak hastanın vücudu soğutulur. Soğutmayı kolaylaştırmak için klima veya vantilatör benzeri araçlardan yararlanılabilir. Koltuk altından ölçülen sıcaklık 37,5 dereceye düşene kadar soğutmaya devam edilir. Islak bez ya da çarşaflar kurularıyla değiştirilir."
+  },
+  {
+   "clip_id": "ELECTRIC_SHOCK",
+   "title": "Elektrik çarpması: önce akımı/sigortayı kes, sonra dokun; gerekirse temel yaşam desteği",
+   "category": "cevresel",
+   "emergency_112": true,
+   "tags": [
+    "elektrik çarptı",
+    "akım",
+    "priz",
+    "kablo",
+    "sigorta",
+    "çarpıldı"
+   ],
+   "video_id": "kM7ofYXjWg8",
+   "start_s": 79,
+   "end_s": 118,
+   "source_url": "https://www.youtube.com/watch?v=kM7ofYXjWg8",
+   "channel": "Çalışma ve Sosyal Güvenlik Bakanlığı",
+   "video_title": "AEP: 20. Elektrik Çarpmalarında İlk Yardım",
+   "transcript": "ne yapabiliriz? Elektrik çarpmalarında öncelikle ortam güvenliği sağlanmalı. Kazaya yol açan elektrik akımının önlenmesi dikkat isteyen hayati bir adım olarak düşünülmelidir. Elektrik akımının kontrol altında olduğuna emin olduktan sonra kazazedenin elektrik yüklü olabileceği unutulmamalıdır. Mümkünse elektrik sigorta devresi kapatılmalıdır. Şok sonucu hastada kalp ve solunum durmuş olabilir ve ilk önlem olarak temel yaşam desteği uygulanmasına gerek duyulabilir. Bunun yanında vakit kaybetmeden tıbbi yardım istenmelidir. Yüksek voltajın geçtiği bazı elektrik tesisatlarında bu işlemleri yapmak mümkün olmayabilir. Bu durumda elektrik idaresi ve itfaiye aranmalıdır."
+  },
+  {
+   "clip_id": "ANAPHYLAXIS",
+   "title": "Alerjik şok: adrenalin kalemini uygula, yatır, bacakları kaldır, 112",
+   "category": "zehirlenme",
+   "emergency_112": true,
+   "tags": [
+    "alerjik şok",
+    "anafilaksi",
+    "adrenalin kalemi",
+    "epipen",
+    "alerji"
+   ],
+   "video_id": "Fo0PR8XPKCg",
+   "start_s": 46,
+   "end_s": 70,
+   "source_url": "https://www.youtube.com/watch?v=Fo0PR8XPKCg",
+   "channel": "Türkiye Ulusal Alerji ve Klinik İmmünoloji Derneği",
+   "video_title": "Alerjik Şok Eğitim Programı",
+   "transcript": "hekiminiz size Bunun için önceden adrenalin kalemi önerdi ise paniğe gerek yok aya Var Aya yani 3 kola adımda tedavi yöntemi adrenalin kalemini uygular yat ve bacakları yerden yüksek bir şekilde tut acil 112'yi ara Ayağı ile alerjik şoku önlemek İşte bu kadar kolay"
+  },
+  {
+   "clip_id": "ANAPHYLAXIS_SIGNS",
+   "title": "Alerjik şok belirtileri: ani kaşıntı, yüzde şişme, nefes darlığı, ses kısılması",
+   "category": "zehirlenme",
+   "emergency_112": true,
+   "tags": [
+    "yüzü şişti",
+    "dudakları şişti",
+    "kaşıntı",
+    "nefes darlığı",
+    "alerji"
+   ],
+   "video_id": "Fo0PR8XPKCg",
+   "start_s": 101,
+   "end_s": 126,
+   "source_url": "https://www.youtube.com/watch?v=Fo0PR8XPKCg",
+   "channel": "Türkiye Ulusal Alerji ve Klinik İmmünoloji Derneği",
+   "video_title": "Alerjik Şok Eğitim Programı",
+   "transcript": "uygulayabilirsiniz alerjiniz varsa birden bire kaşıntınız başladıysa yüzünüzün aniden şiştiğini fark ediyorsanız aynı zamanda nefesiniz kesiliyor veya sesiniz kısılıyorsa Hatta bayılacak gibi hissediyorsanız hemen aya uygulayın ayağıyla erken önlem alın hayatınızı kurtarın"
+  },
+  {
+   "clip_id": "POISON_INGESTED",
+   "title": "Yutarak zehirlenme: kusturma, ağzı çalkala, bilinç yoksa koma pozisyonu, 112",
+   "category": "zehirlenme",
+   "emergency_112": true,
+   "tags": [
+    "zehirlenme",
+    "çamaşır suyu içti",
+    "deterjan",
+    "ilaç içti",
+    "kusturayım mı"
+   ],
+   "video_id": "qCg8nJUCnUA",
+   "start_s": 24,
+   "end_s": 53,
+   "source_url": "https://www.youtube.com/watch?v=qCg8nJUCnUA",
+   "channel": "Türk Kızılay",
+   "video_title": "Zehirlenme anında ilk yardım (sokma, zehirlenme, yanık)",
+   "transcript": "Peki sindirim yolu zehirlenmelerinde ne yapılır? Hastanın bilinç ve yaşam durumu kontrol edilir. Ağız zehirli madde ile temas etmişse su ile çalkalanır. Zehirli madde ele temas etmişse el sabunlu su ile yıkanır. Hasta kusturulmaya çalışılmaz. Özellikle yakıcı maddenin alındığı durumlarda kişi asla kusturulmaz. Bilinç kaybı varsa koma pozisyonu verilir. Tıbbi yardım için derhal 112 aranır."
+  },
+  {
+   "clip_id": "POISON_GAS",
+   "title": "Gaz / soba zehirlenmesi: temiz havaya çıkar, kapı-pencere aç, yarı oturur pozisyon",
+   "category": "zehirlenme",
+   "emergency_112": true,
+   "tags": [
+    "karbonmonoksit",
+    "soba zehirlenmesi",
+    "doğalgaz",
+    "gaz kokusu",
+    "baş ağrısı"
+   ],
+   "video_id": "eYLu7dh6nUI",
+   "start_s": 990,
+   "end_s": 1043,
+   "source_url": "https://www.youtube.com/watch?v=eYLu7dh6nUI",
+   "channel": "Türk Kızılay",
+   "video_title": "İlk Yardım Eğitimi (23 dk)",
+   "transcript": "Öncelikle hastayı bulduğumuz ortam itibariyle düşündüğümüzde Hasta nın bulunduğu ortam gazla dolu olabilir veya işte onun solunum yolu zehirlenmesine sebep olabilecek herhangi bir ortam içerisinde olabilir Öncelikle hastayı temiz havaya çıkartmamız kapı-pencere varsa o an bulunduğu yer içerisinde bunu açmamız ve hastayı yarı oturur pozisyona getirmemiz gerekiyor yarı oturur pozisyonda bir insanın nefes alması daha rahat bir hale gelir Eğer hastanın bilinci yerinde değilse bazen böyle hastalarda da karşılaşabilecek siniz burada Koma pozisyonuyla müdahale etmeniz gerekiyor Ve tabii ki 112'nin aranması da önemli bir konu diğer bir konu sindirim yoluyla"
+  },
+  {
+   "clip_id": "POISON_114",
+   "title": "Ne yuttuğunu bilmiyorsan: bilgi topla, 114 Zehir Danışma Merkezi'ni ara",
+   "category": "zehirlenme",
+   "emergency_112": false,
+   "tags": [
+    "114",
+    "zehir danışma",
+    "ne yuttuğunu bilmiyorum",
+    "çocuk bir şey yuttu"
+   ],
+   "video_id": "eYLu7dh6nUI",
+   "start_s": 1062,
+   "end_s": 1110,
+   "source_url": "https://www.youtube.com/watch?v=eYLu7dh6nUI",
+   "channel": "Türk Kızılay",
+   "video_title": "İlk Yardım Eğitimi (23 dk)",
+   "transcript": "yine bilinç kaybı varsa Koma hasta kompozisyonuna alıyoruz Üstüne örtüyoruz sıcak tutmaya çalışıyoruz 112'yi arıyoruz ve olayla ilgili o an orada bulabileceğimiz Biz hastanın tüketmiş olduğunu düşündüğünüz şeylerle ilgili bilgi toplama mı sağ üste zehirli maddenin türüne ya bu kişi ilaç mı kullanmış veya işte yediği şey neydi bu bilgi verme açısından bu konu önemli bu konuyla ilgili bilgi toplayabilirsiniz o an ne olduğunu bilmiyorsanız zehir danışma merkezini 114 numaralı kod numarayı da arayabilirsiniz buradan zehirlenme ile ilgili daha detaylı bilgi alabilirsiniz"
+  },
+  {
+   "clip_id": "SNAKE_SCORPION",
+   "title": "Yılan / akrep sokması: hareket ettirme, yıka, soğuk uygula, takıları çıkar",
+   "category": "isirik-sokma",
+   "emergency_112": true,
+   "tags": [
+    "yılan soktu",
+    "akrep soktu",
+    "yılan ısırdı",
+    "zehirli hayvan"
+   ],
+   "video_id": "qCg8nJUCnUA",
+   "start_s": 1,
+   "end_s": 25,
+   "source_url": "https://www.youtube.com/watch?v=qCg8nJUCnUA",
+   "channel": "Türk Kızılay",
+   "video_title": "Zehirlenme anında ilk yardım (sokma, zehirlenme, yanık)",
+   "transcript": "İlk yardımın önemini biliyor musunuz? Mesela bir akrep ya da yılan sokması anında ne yaparsınız? Hasta sakinleştirilip dinlenmesi sağlanır. Sokmanın olduğu bölge hareket ettirilmez. Yara su ile yıkanır ve soğuk uygulama yapılır. Yaraya yakın bölgede baskı yapabilecek eşyalar, yüzük, bilezik ve benzeri çıkarılır. Yaraya dokunulmaz. Peki sindirim yolu zehirlenmelerinde ne"
+  },
+  {
+   "clip_id": "ANIMAL_BITE",
+   "title": "Kedi / köpek ısırığı: bölgeyi 5 dakika sabunlu suyla yıka",
+   "category": "isirik-sokma",
+   "emergency_112": false,
+   "tags": [
+    "köpek ısırdı",
+    "kedi ısırdı",
+    "kedi tırmaladı",
+    "ısırık"
+   ],
+   "video_id": "eYLu7dh6nUI",
+   "start_s": 1139,
+   "end_s": 1170,
+   "source_url": "https://www.youtube.com/watch?v=eYLu7dh6nUI",
+   "channel": "Türk Kızılay",
+   "video_title": "İlk Yardım Eğitimi (23 dk)",
+   "transcript": "hastanın bilinci yerinde mi Değil mi oy nefes alıyor mu Onun dışında işte kedi köpek türü günlük hayatımızda çok karşılaştığımız hayvanların ısırmalarına maruz kaldıysa sabun ve soğuk suyla ısırılan bölgenin beş dakika boyunca yıkanması o bölgenin temizlenmesi gerekiyor ama bu kara canlısı işte akrep yılan bunun gibi canlılar ise de mutlaka soğuk uygulama yapmamız lazım Herhangi"
+  },
+  {
+   "clip_id": "BEE_STING",
+   "title": "Arı sokması: iğneyi cımbızla çıkar, soğuk uygula; ağızdan soktuysa buz",
+   "category": "isirik-sokma",
+   "emergency_112": false,
+   "tags": [
+    "arı soktu",
+    "eşek arısı",
+    "iğne",
+    "sokma"
+   ],
+   "video_id": "Sz2rB5wqC5A",
+   "start_s": 1,
+   "end_s": 30,
+   "source_url": "https://www.youtube.com/watch?v=Sz2rB5wqC5A",
+   "channel": "Turkish Red Crescent Academy",
+   "video_title": "Arı Sokunca Ne Yapmalı? (3 Altın Kural)",
+   "transcript": "Özellikle alerjik bünyesi olan bir kişi ise arı sokması tehlike arz ediyor. Ağızdan ya da kafa bölgesinden soktuysa şişlik oluşabileceğinden dolayı yutkunma refleksini engellememesi için hemen kişiye buz indiriyoruz varsa. Ama diğer bölgelerden herhangi bir yerden soktuysa burada da soğuk uygulama yapıyoruz. Öncelikle olarak arının iğnesini bir cımbız yöntemiyle ya da görebiliyorsak çıkartıyoruz. Ondan sonra da üzerine soğuk uygulama yapıyoruz."
+  },
+  {
+   "clip_id": "TICK",
+   "title": "Kene: çıplak elle dokunma, sıkma, yakma; en yakın sağlık kuruluşuna git",
+   "category": "isirik-sokma",
+   "emergency_112": false,
+   "tags": [
+    "kene",
+    "kene yapıştı",
+    "piknik",
+    "keneyi çıkarmak"
+   ],
+   "video_id": "rydo5o8xzR4",
+   "start_s": 14,
+   "end_s": 31,
+   "source_url": "https://www.youtube.com/watch?v=rydo5o8xzR4",
+   "channel": "Turkish Red Crescent Academy",
+   "video_title": "Kene Isırığında İlk Yardım",
+   "transcript": "kontrol edilmelidir. Yine de kene ile karşılaşılırsa çıplak elle dokunulmaz, gövdesi sıkılmaz, üzerine yanıcı maddeler dökülmez. Kibrit ya da çakmakla müdahale edilmez. En kısa sürede en yakın sağlık kuruluşuna başvurulur. İlk"
+  },
+  {
+   "clip_id": "JELLYFISH",
+   "title": "Denizanası / deniz canlısı: dikeni çıkar, sıcak uygula, ovma",
+   "category": "isirik-sokma",
+   "emergency_112": false,
+   "tags": [
+    "denizanası",
+    "deniz",
+    "deniz kestanesi",
+    "dikeni battı"
+   ],
+   "video_id": "eYLu7dh6nUI",
+   "start_s": 1235,
+   "end_s": 1292,
+   "source_url": "https://www.youtube.com/watch?v=eYLu7dh6nUI",
+   "channel": "Türk Kızılay",
+   "video_title": "İlk Yardım Eğitimi (23 dk)",
+   "transcript": "bulgularını kontrol ediyorsunuz sokulan bölgede diken veya iğne varsa bunları çıkartıyorsunuz işte Denizli kendi gibi canlılarla karşılaşırsanız sokulan bölgeye sıcak uygulama yapıyorsunuz aynı Tara canların da soğuk uygulama yaptığınız gibi burada da sıcak uygulama yapabilirsiniz burada nasıl uygulama olabilir sıcak kum veya sıcak taşı Bu bir temiz bir bezin içerisine koyarak o bölgeye bası uygulayabilirsiniz bu etkilenen bölgeye genellikle yanlış yapılan bir uygulama var O bölgeyi ovarak Masaj yaparak bu müdahale etmeye çalışıyoruz ama bu tamamen yanlış bir uygulama bunu yapmamız gerekiyor sıcak uygulama doğru uygulama hasta yaralı gerektiği durumda da 112'ye sevk edilmeli 112'nin bu durumda aranması"
+  },
+  {
+   "clip_id": "FALLBACK_112",
+   "title": "Emin değilsen: ne olursa olsun 112'yi ara",
+   "category": "fallback",
+   "emergency_112": false,
+   "tags": [
+    "fallback",
+    "112",
+    "emin değilim"
+   ],
+   "video_id": "eYLu7dh6nUI",
+   "start_s": 161,
+   "end_s": 189,
+   "source_url": "https://www.youtube.com/watch?v=eYLu7dh6nUI",
+   "channel": "Türk Kızılay",
+   "video_title": "İlk Yardım Eğitimi (23 dk)",
+   "transcript": "diğer bir konu ise bildirme 112'nin aranması ve Evet ilk yardım eğitimi alıp alıyorsunuz müdahale yönelik her şeyi biliyorsunuz ama ne olursa olsun sizin orada yaptığınız ilk bir ilk müdahale e profesyonel müdahaleye ihtiyaç da olabilir bu yüzden mutlaka 112 aramanız gerekiyor 112'yi aradığınız da ne yapmamız gerekiyor Nasıl tepki"
+  }
+ ]
+}
