@@ -1,0 +1,44 @@
+#!/bin/sh
+# Deprem Radari regresyon kapisi (commit-msg kancasi)
+# Kurulum (repo kokunden, tek sefer):  git config core.hooksPath odev/241478031-deprem-radar/hooks
+#
+# Kural 1: Normal commit'lerde TUM test takimi yesil olmali, degilse commit engellenir.
+# Kural 2: TDD kirmizi adimi icin mesaj "test(red):" ile baslar. Bu commit
+#          - yalnizca tests/ altindaki dosyalari icerebilir,
+#          - test takiminin GERCEKTEN kirmizi oldugunu kanitlamalidir (yesilse reddedilir).
+
+DIR="odev/241478031-deprem-radar"
+case "$(git diff --cached --name-only)" in
+  *"$DIR/"*) ;;
+  *) exit 0 ;;   # bu klasore dokunmayan commit'ler icin kanca calismaz
+esac
+
+MSG=$(head -n1 "$1")
+ROOT=$(git rev-parse --show-toplevel)
+
+( cd "$ROOT/$DIR" && node --test tests/ >/dev/null 2>&1 )
+TESTS_OK=$?
+
+case "$MSG" in
+  "test(red):"*)
+    OUTSIDE=$(git diff --cached --name-only | grep -v "^$DIR/tests/")
+    if [ -n "$OUTSIDE" ]; then
+      echo "[kanca] test(red) commit'i yalnizca $DIR/tests/ altindaki dosyalari icerebilir:"
+      echo "$OUTSIDE"
+      exit 1
+    fi
+    if [ $TESTS_OK -eq 0 ]; then
+      echo "[kanca] test(red) commit'i ama test takimi zaten YESIL. Kirmizi test yazilmamis."
+      exit 1
+    fi
+    echo "[kanca] TDD kirmizi adim dogrulandi: yeni testler basarisiz."
+    exit 0
+    ;;
+esac
+
+if [ $TESTS_OK -ne 0 ]; then
+  echo "[kanca] Test takimi KIRMIZI, commit engellendi. Calistir: cd $DIR && npm test"
+  exit 1
+fi
+echo "[kanca] Test takimi yesil."
+exit 0
