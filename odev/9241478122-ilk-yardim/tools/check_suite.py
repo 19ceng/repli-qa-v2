@@ -16,28 +16,54 @@ from __future__ import annotations
 import argparse
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent  # odev/<klasör>
 RED_PREFIX = "test(red):"
 
 
-def run_suite() -> bool:
+def _git(*args: str, **kw) -> str:
+    return subprocess.run(["git", *args], cwd=HERE, capture_output=True, text=True,
+                          encoding="utf-8", check=True, **kw).stdout
+
+
+def _rel() -> str:
+    root = Path(_git("rev-parse", "--show-toplevel").strip()).resolve()
+    return HERE.relative_to(root).as_posix() + "/"
+
+
+def run_suite(cwd: Path = HERE) -> bool:
     proc = subprocess.run(
         [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-t", "."],
-        cwd=HERE, capture_output=True, text=True, encoding="utf-8", errors="replace",
+        cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace",
     )
-    tail = (proc.stderr or proc.stdout).strip().splitlines()[-3:]
-    print("  " + "\n  ".join(tail))
-    return proc.returncode in (0, 5)  # 5 = hiç test yok
+    out = (proc.stderr or proc.stdout).strip()
+    print("  " + "\n  ".join(out.splitlines()[-3:]))
+    # Python 3.12: setUpClass çökerse "Ran 0 tests … FAILED" yine de 5 (hiç test yok) koduyla döner.
+    # Bu durum yeşil sayılmamalı; 5 yalnızca gerçekten hiç test yoksa kabul edilir.
+    return proc.returncode == 0 or (proc.returncode == 5 and "FAILED" not in out)
+
+
+def run_suite_on_index() -> bool:
+    """Takımı çalışma dizininde değil, commit'lenecek (staged) anlık görüntü üzerinde koşar.
+
+    Böylece commit'e girmeyen, yalnızca diskte duran bir dosya sonucu etkileyemez.
+    """
+    root = _git("rev-parse", "--show-toplevel").strip()
+    files = _git("ls-files", "--full-name", "--", ".").splitlines()  # index'teki dosyalar
+    with tempfile.TemporaryDirectory(prefix="regresyon-") as tmp:
+        for f in files:
+            blob = subprocess.run(["git", "show", f":{f}"], cwd=root, capture_output=True, check=True).stdout
+            dest = Path(tmp) / f
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(blob)
+        return run_suite(Path(tmp) / _rel())
 
 
 def staged_files() -> list[str]:
-    root = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=HERE,
-                          capture_output=True, text=True).stdout.strip()
-    rel = HERE.relative_to(Path(root).resolve()).as_posix() + "/"
-    out = subprocess.run(["git", "diff", "--cached", "--name-only"], cwd=HERE,
-                         capture_output=True, text=True).stdout.splitlines()
+    rel = _rel()
+    out = _git("diff", "--cached", "--name-only").splitlines()
     return [f[len(rel):] for f in out if f.startswith(rel)]
 
 
@@ -57,7 +83,7 @@ def main() -> int:
         return 0  # bu commit bizim klasörümüze dokunmuyor
     first_line = Path(args.msg_file).read_text(encoding="utf-8").strip().splitlines()[0]
     print(f"[regresyon] {len(files)} dosya · tüm test takımı çalışıyor…")
-    green = run_suite()
+    green = run_suite_on_index()
 
     if first_line.startswith(RED_PREFIX):
         outside = [f for f in files if not f.startswith("tests/")]
