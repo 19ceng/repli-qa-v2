@@ -188,6 +188,44 @@ footer { font-size: .8rem; margin-top: 2rem; text-align: center; }
 @keyframes bounce { 0% { transform: scale(1); } 30% { transform: translateY(-6px) scale(1.06); } 60% { transform: translateY(1px) scale(.98); } 100% { transform: none; } }
 .chord b { background: linear-gradient(135deg, var(--wood), var(--coral)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
+/* Geniş ekran yan süsleri: içeriğin dışındaki boşlukta, tıklanamaz, yalnız ≥1280px */
+.side { display: none; }
+@media (min-width: 1280px) {
+  .side {
+    display: block; position: fixed; top: 0; bottom: 0; z-index: 2; pointer-events: none;
+    width: calc((100vw - 860px) / 2 - 24px); max-width: 300px;
+  }
+  .side-left { left: 12px; } .side-right { right: 12px; }
+  .side-guitar {
+    position: absolute; top: 50%; left: 50%; width: min(62%, 190px); height: auto; max-height: 70vh;
+    filter: drop-shadow(0 18px 30px rgba(42, 26, 18, .25));
+    animation: gsway 6s ease-in-out infinite alternate;
+  }
+  .acoustic { transform: translate(-50%, -45%) rotate(-10deg); --r: -10deg; }
+  .electric { transform: translate(-50%, -45%) rotate(10deg); --r: 10deg; animation-delay: -3s; }
+  .fl { position: absolute; animation: drift 7s ease-in-out infinite; opacity: .85; }
+  .note { font-size: 2rem; font-weight: 700; color: var(--coral); }
+  .side-right .note { color: #8a3ee0; }
+  .note.n2 { color: var(--rose); } .note.n3 { color: var(--amber); }
+  .n1 { top: 18%; left: 18%; } .n2 { top: 70%; left: 72%; animation-delay: -2.3s; } .n3 { top: 42%; left: 80%; animation-delay: -4.6s; }
+  .pick {
+    width: 22px; height: 26px; border-radius: 50% 50% 50% 50% / 38% 38% 62% 62%;
+    background: linear-gradient(135deg, var(--amber), var(--coral));
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .5);
+  }
+  .side-right .pick { background: linear-gradient(135deg, #ff5e8a, #7a2bd6); }
+  .p1 { top: 30%; left: 8%; animation-duration: 9s; animation-delay: -1.5s; }
+  .p2 { top: 84%; left: 30%; animation-duration: 8s; animation-delay: -5s; }
+}
+@keyframes gsway {
+  from { transform: translate(-50%, -45%) rotate(calc(var(--r) - 3deg)); }
+  to { transform: translate(-50%, -47%) rotate(calc(var(--r) + 3deg)); }
+}
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) rotate(-12deg); }
+  50% { transform: translate(10px, -26px) rotate(14deg); }
+}
+
 /* Hareketi azalt: tüm hareket durur, içerik aynı kalır */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
