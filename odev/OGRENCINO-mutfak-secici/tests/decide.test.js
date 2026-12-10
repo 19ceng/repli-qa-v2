@@ -17,4 +17,12 @@ describe('decide(): TDD davranışları', () => {
     expect(r.fallback).toBe(true);
     expect(r.layer).toBe('fallback');
   });
+
+  it.fails.each([[''], ['   '], ['\n\t ']])('2) boş girdi (%j) LLM çağrılmadan fallback\'e düşer', async (q) => {
+    const llm = vi.fn(async () => ({ clip_id: 'PILAV_01', confidence: 0.9, reason: 'x' }));
+    const r = await decide(q, { catalog, llm });
+    expect(llm).not.toHaveBeenCalled();
+    expect(r.clip_id).toBe(FALLBACK);
+    expect(r.layer).toBe('fallback');
+  });
 });
