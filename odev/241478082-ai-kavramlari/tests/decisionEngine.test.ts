@@ -214,8 +214,7 @@ describe("Decision Engine — Üretim Yasağı ve Güvenli Fallback Garantisi", 
     expect(result.layer).toBe("fallback");
   });
 
-  // TDD kırmızı: davranış henüz yok, bu yüzden test "beklenen hata" olarak işaretli.
-  it.fails("LLM geçici bir hata (503 UNAVAILABLE) verirse bir kez yeniden dener ve klibi seçer", async () => {
+  it("LLM geçici bir hata (503 UNAVAILABLE) verirse bir kez yeniden dener ve klibi seçer", async () => {
     const mockLlm = vi.fn<LlmSelectorFn>(async () => {
       if (mockLlm.mock.calls.length === 1) {
         throw Object.assign(new Error("This model is currently experiencing high demand."), { status: 503 });
@@ -231,6 +230,21 @@ describe("Decision Engine — Üretim Yasağı ve Güvenli Fallback Garantisi", 
     expect(mockLlm).toHaveBeenCalledTimes(2);
     expect(result.clip_id).toBe("QUANTIZATION_01");
     expect(result.layer).toBe("llm");
+  });
+
+  it("kalıcı bir LLM hatası (400) yeniden denenmez ve FALLBACK_01 döner", async () => {
+    const mockLlm = vi.fn<LlmSelectorFn>(async () => {
+      throw Object.assign(new Error("API key not valid."), { status: 400 });
+    });
+
+    const result = await decideQuestion(
+      "Büyük modelleri küçük donanıma sığdırmak için kullanılan sıkıştırma tekniği nedir?",
+      { llmSelector: mockLlm }
+    );
+
+    expect(mockLlm).toHaveBeenCalledTimes(1);
+    expect(result.clip_id).toBe("FALLBACK_01");
+    expect(result.layer).toBe("fallback");
   });
 
   it("GEMINI_API_KEY yoksa çökmeden FALLBACK_01 döndürür", async () => {

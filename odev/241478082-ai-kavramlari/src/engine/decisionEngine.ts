@@ -56,6 +56,14 @@ export function llmTemplateReason(clipId: string): string {
 }
 const DEFAULT_TIMEOUT_MS = 8000;
 
+/** Gemini'nin geçici yük/kota hataları: tek bir yeniden denemeye değer. */
+const TRANSIENT_LLM_STATUS = new Set([429, 500, 503]);
+
+function isTransientLlmError(err: unknown): boolean {
+  const status = (err as { status?: unknown } | null)?.status;
+  return typeof status === "number" && TRANSIENT_LLM_STATUS.has(status);
+}
+
 function sanitizeReason(rawReason: string): string {
   const cleaned = rawReason.replace(/\s+/g, " ").trim();
   if (cleaned.length <= 150) return cleaned;
@@ -237,11 +245,19 @@ export async function decideQuestionWithUsage(
   }
 
   try {
-    const llmResult = await selector({
+    const input: LlmSelectionInput = {
       query: rawQuery.trim(),
       catalogSummaries: buildCatalogSummaries(),
       allowedClipIds: VALID_CLIP_IDS,
-    });
+    };
+    let llmResult: LlmSelectionOutput;
+    try {
+      llmResult = await selector(input);
+    } catch (err) {
+      // Geçici hatada tek bir yeniden deneme; o da başarısız olursa dıştaki catch fallback döndürür.
+      if (!isTransientLlmError(err)) throw err;
+      llmResult = await selector(input);
+    }
 
     const parsed = LlmPayloadSchema.safeParse(llmResult);
     if (!parsed.success || !VALID_CLIP_ID_SET.has(parsed.data.clip_id)) {
