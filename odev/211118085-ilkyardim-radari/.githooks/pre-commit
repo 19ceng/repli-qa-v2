@@ -1,0 +1,8 @@
+#!/bin/sh
+# Regresyon kapısı: her commit'ten önce TÜM test takımı koşar.
+# Kurulum (bir kez): npm run hooks
+# TDD "kırmızı" commit'leri için tek istisna: mesajı "test(red):" ile başlar ve --no-verify ile atılır (README'ye bakın).
+DIR="$(dirname "$0")/.."
+cd "$DIR" || exit 1
+echo "[pre-commit] npm test ..."
+npm test --silent || { echo "[pre-commit] TESTLER KIRMIZI, commit iptal."; exit 1; }
