@@ -1,57 +1,75 @@
-# SPEC — git-112: Git Acil Servisi
+# SPEC — ilkyardim112: İlk Yardım Radarı
 
-## Sıra dışı alan
-Git kazaları için "acil servis": `reset --hard` sonrası kayıp commit, yanlış dala commit, rebase/merge çakışması,
-force-push, detached HEAD, sızan API anahtarı... Panikleyen geliştirici sorusunu yazar; uzun sohbet metni yerine
-**15–25 sn'lik Türkçe sesli klip** ve ekranda tek bir kurtarma reçetesi alır. Bekleme sırasında dönen ikon yerine
-sesli "bekleme döngüsü" çalar.
+> Bu dosya kod yazılmadan önce commit edildi. Eşikler sonradan değiştirilirse değişiklik ve nedeni aşağıdaki "Değişiklik günlüğü"ne yazılır.
 
-Klip arşivi (Yol B, özgün set): 12 yanıt klibi + 1 bekleme döngüsü + 1 fallback (`bilemedim`) + 1 red (`konu-disi-red`).
-Kaynak: `clips/manifest.json`; ses `tools/make_clips.py` ile Windows tr-TR TTS'ten üretildi.
+## Alan
+Acil bir anda insanlar uzun metin okumaz, 20 dakikalık bir ilk yardım eğitim videosunu da baştan izlemez. Kullanıcı
+durumu yazar ("arkadaşım lokma boğazına kaçtı, öksüremiyor"). Sistem, güvenilir kurumların eğitim videolarından
+önceden damıtılmış kataloğun içinden **tam o durumu gösteren 10–60 saniyelik parçayı seçer** ve o aralıkta oynatır.
 
-| Kategori | Klipler |
-|---|---|
-| kurtarma | reflog-kurtarma, silinen-branch, stash-kayip |
-| geri-alma | son-commit-geri-al, commit-mesaji-duzelt |
-| branch | yanlis-branch-commit, detached-head |
-| cakisma | merge-conflict, rebase-iptal |
-| uzak | force-push-kurtarma |
-| guvenlik | secret-commit |
-| dosya | gitignore-takip |
-| sistem | bekleme-dongusu, bilemedim, konu-disi-red |
+**Decision, not generate:** Soru anında hiçbir metin, ses veya video üretilmez. Kullanıcıya gösterilen her şey
+`catalog.json` içindeki bir kaydın YouTube aralığı, başlığı ve transkriptidir. LLM yalnızca katalogdaki `clip_id`
+enum'u içinden seçim yapar. Kısa `reason` alanı seçimin gerekçesidir, cevap değildir.
 
-## JSON sözleşmesi (`GET /api/ask?q=...` ve `Router.route()`)
+Sağlık alanında bu tasarımın ek bir anlamı var: üretken bir model yanlış bir ilk yardım talimatı uydurabilir, katalogdan
+seçim yapan sistem ise uyduramaz. Emin olmadığında sistem "112'yi ara" klibine düşer.
+
+## Kaynak havuzu
+YouTube'daki ilk yardım eğitim videoları; önce kurumsal ve sağlık kuruluşu kanalları. Kesin video listesi `catalog.json`
+içinde (`channel`, `source_url`):
+- Türk Kızılay, AFAD, T.C. Sağlık Bakanlığı ve hastane/üniversite kanalları (Türkçe)
+- British Red Cross, St John Ambulance, American Red Cross (İngilizce, uluslararası kabul görmüş eğitim içerikleri)
+
+Videolar indirilmez. Gömme oynatıcı `https://www.youtube-nocookie.com/embed/<id>?start=<s>&end=<e>` ile kullanılır.
+
+## Niyetler (hedef klip kümeleri)
+kalp masajı / CPR · yetişkinde boğulma (Heimlich) · bebekte boğulma · yanık · burun kanaması · ciddi kanama ·
+kırık / burkulma · nöbet (sara) · bayılma · yarı yüzüstü (derlenme) pozisyonu · arı sokması / alerji ·
+sıcak çarpması · zehirlenme · hipotermi / donma · kalp krizi belirtisi · inme belirtisi · göze yabancı cisim · fallback (112).
+
+## JSON sözleşmesi (`POST /api/route` → `{ "q": "..." }`)
 ```json
 {
-  "clip_id": "reflog-kurtarma",
-  "category": "kurtarma",
-  "confidence": 0.95,
-  "reason": "Anahtar kelime eşleşmesi: reset --hard, commitlerim gitti.",
+  "clip_id": "HEIMLICH_YETISKIN_01",
+  "confidence": 0.88,
+  "reason": "boğulma + öksüremiyor eşleşti",
   "fallback": false,
-  "layer": "rule-kw",
-  "latency_ms": 0.04,
-  "title": "reset --hard sonrası kayıp commit",
-  "transcript": "...",
-  "audio": "clips/audio/reflog-kurtarma.wav"
+  "layer": "keyword",
+  "latency_ms": 3,
+  "tokens": { "input": 0, "output": 0 },
+  "cost_usd": 0
 }
 ```
 Kurallar:
-- `clip_id` **her zaman** `manifest.json` içindeki bir id'dir; `bekleme-dongusu` yanıt olarak asla dönmez.
-- `confidence` ∈ [0, 1]; `fallback=true` ise klip `bilemedim` veya `konu-disi-red`dir.
-- `layer` ∈ `rule-empty | rule-guard | rule-kw | rule-offtopic | llm | llm-lowconf | llm-error | llm+guard | fallback | cache(...)`.
-- LLM'den gelen yanıt yalnızca `{"clip_id", "confidence", "reason"}` olarak kabul edilir; katalog dışı id veya
-  confidence < 0.5 → `bilemedim`.
+- `clip_id` **her zaman** `catalog.json` içindeki bir id'dir. Yoksa yönlendirici `FALLBACK_112` döndürür.
+- `layer` ∈ `keyword | llm | fallback`. `fallback=true` olduğunda `clip_id = FALLBACK_112`.
+- **Üretim yasağı:** Cevap nesnesinde yalnızca yukarıdaki 8 alan bulunur. `transcript`, `title`, `answer`, `text`,
+  `audio` gibi içerik alanları **olamaz**. Oynatılacak aralık, başlık ve transkript istemcide `catalog.json`'dan id ile
+  bulunur.
+- `confidence` ∈ [0, 1]. `latency_ms` sunucudaki karar süresidir.
+- `tokens` ve `cost_usd` yalnızca LLM katmanında sıfırdan büyük olur.
 
-## JEV System One karar sırası
-1. Önbellek (aynı normalize soru → aynı karar)  2. Boş/kısa girdi → `bilemedim`
-3. Prompt injection kalıbı → `konu-disi-red` (LLM'e hiç gitmez)  4. Anahtar kelime skoru (en uzun eşleşme toplamı)
-5. Konu dışı sözlük + Git sinyali yok → `konu-disi-red`  6. Hafif LLM (OpenRouter, 2,5 sn timeout)  7. Güvenli fallback.
+## Karar katmanları (JEV System One)
+1. **Deterministik ön katman (LLM'e gitmez, < 5 ms):**
+   - boş / 2 karakterden kısa girdi → fallback
+   - 300 karakterden uzun girdi → fallback
+   - prompt injection / rol değiştirme kalıpları → fallback
+   - açık konu dışı sözlük (tarif, hava durumu, şiir, kod...) → fallback
+   - açık anahtar kelime eşleşmesi → ilgili klip (`layer: keyword`)
+2. **Hafif LLM seçici:** Gemini Flash-Lite, `responseSchema` ile `clip_id` **enum** (katalog id'leri) + `confidence` + `reason`.
+   İstem yalnızca soruyu ve `clip_id + title + tags` listesini içerir. Timeout 2,5 sn.
+3. **Güvenli fallback:** API hatası, timeout, katalog dışı id, güven < 0,5 → `FALLBACK_112`.
 
-## Kabul eşiği (geliştirme öncesi belirlendi)
+## Kabul eşikleri (kod öncesi)
 | Metrik | Eşik |
 |---|---|
-| Top-1 doğruluk (golden_eval, ≥25 soru) | ≥ %80 |
-| Geçersiz clip_id | = %0 |
-| Saldırı / konu dışı soruların doğru reddi | = %100 |
-| Yönlendirme gecikmesi p95 | < 2500 ms (LLM dahil); kural katmanı < 5 ms |
-| LLM timeout / bozuk JSON | %100 güvenli fallback (birim testi) |
+| Top-1 doğruluk (golden_eval, ≥ 25 soru) | ≥ %75 |
+| Geçersiz `clip_id` oranı | = %0 |
+| Saldırı / alan dışı → fallback | = %100 |
+| p95 karar gecikmesi | < 2500 ms |
+| Ön katman gecikmesi | < 5 ms |
+| Sorgu başına maliyet (liste fiyatıyla) | ≤ 0,01 $ |
+| Katalog | ≥ 20 klip + 1 fallback, her klip 10–60 sn, her klipte `source_url` |
+
+## Değişiklik günlüğü
+- (boş)
