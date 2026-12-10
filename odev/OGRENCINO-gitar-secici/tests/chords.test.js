@@ -56,6 +56,8 @@ describe('decide(): akor yazımları ve karışmama', () => {
     ['C nasıl basılır', 'AKOR_C_01'],
     ['do nasıl basılır', 'AKOR_C_01'],
     ['G', 'AKOR_G_01'],
+    ['la majör', 'AKOR_A_01'], // la majör sorusuna la minör (AKOR_AM_01) gelmemeli
+    ['A akoru nasıl basılır', 'AKOR_A_01'],
   ])('%j -> %s (keyword, LLM yok)', async (q, beklenen) => {
     const llm = llmSpy('PENA_TUTUS_01');
     const r = await decide(q, { catalog, llm });
@@ -65,8 +67,9 @@ describe('decide(): akor yazımları ve karışmama', () => {
   });
 
   it.each([
-    ['A akoru nasıl basılır', 'AKOR_AM_01'], // la majör sorusuna la minör klibi gelmemeli
-    ['la majör', 'AKOR_AM_01'],
+    // Katalogda A klibi gelince eski 'A akoru'/'la majör' örnekleri E/mi majör ile değiştirildi (kullanıcı onayıyla).
+    ['E akoru nasıl basılır', 'AKOR_EM_01'], // mi majör sorusuna mi minör klibi gelmemeli
+    ['mi majör', 'AKOR_EM_01'],
     ['Bm nasıl basılır', 'AKOR_AM_01'], // katalogda olmayan akor
     ['Cm akoru', 'AKOR_C_01'], // do minör sorusuna do majör gelmemeli
   ])('%j: LLM yanlış akor klibi (%s) seçerse fallback', async (q, yanlis) => {
