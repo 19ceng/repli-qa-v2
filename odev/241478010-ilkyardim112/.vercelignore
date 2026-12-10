@@ -1,0 +1,5 @@
+.env
+tests
+.githooks
+SPEC.md
+eval_report.md

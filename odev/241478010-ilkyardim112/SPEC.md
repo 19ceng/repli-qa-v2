@@ -72,4 +72,5 @@ Kurallar:
 | Katalog | ≥ 20 klip + 1 fallback, her klip 10–60 sn, her klipte `source_url` |
 
 ## Değişiklik günlüğü
-- (boş)
+- **10 Aralık — model:** `gemini-3.1-flash-lite` denemelerde sürekli HTTP 503 döndürdü. Yerine `gemini-3.5-flash-lite` geçildi ve `thinkingLevel: "minimal"` ayarı eklendi (ölçülen gecikme 3,3 sn → 0,6 sn). Eşikler değişmedi.
+- **10 Aralık — timeout:** LLM timeout'u 2,5 sn'den 2,3 sn'ye indirildi. Ağ yüküyle birlikte p95 eşiğinin (2500 ms) aşılmaması için yapıldı. Ayrıca kuyruk gecikmesi için 1,2 sn'de ikinci kopya istek atılıyor (hedged request). Eşikler değişmedi.
