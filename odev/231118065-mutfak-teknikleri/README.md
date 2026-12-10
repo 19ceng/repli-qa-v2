@@ -14,7 +14,7 @@ npm start
 
 ## Katalog nasıl hazırlandı?
 
-Temel Mutfak Teknikleri serisinde tek kesime ayrılmış videolar, Eno Bayram'ın eğitiminde bölüm başlangıçları ve soğan eğitimindeki zaman işaretleri kullanıldı. Her kayıt orijinal video bağlantısını ve 10–60 saniyelik aralığı içerir. Kısa tanımlar, kaynak açıklamaları ve indekslenen bölüm özetleriyle hazırlandı. `transcript_kind: segment_summary` işaretli alanlar konuşmanın özeti olarak kayıtlıdır. Her aralığın elle oynatma kontrolü ve erişilebilir altyazının birebir doğrulaması tamamlanmalıdır. Yedek yönlendirme için 15 saniyelik özgün bir video hazırlandı ve katalogda ekran metni kayıtlıdır.
+Temel Mutfak Teknikleri serisinde tek kesime ayrılmış videolar, Eno Bayram'ın eğitiminde bölüm başlangıçları ve soğan eğitimindeki zaman işaretleri kullanıldı. Her kayıt orijinal video bağlantısını ve 10–60 saniyelik aralığı içerir. Yirmi klibin başlangıç, orta ve bitişine yakın zamanlı önizleme kareleri görsel olarak incelendi. Bazı aralıklar, kapanış görüntülerini ve komşu teknikleri çıkarmak için daraltıldı. `transcript_kind: segment_summary` işaretli alanlar kaynak açıklamaları ve indekslenen bölüm özetlerinden yazıldı. Bu alanlar birebir altyazı yerine klip özeti içerir. Özgün 15 saniyelik yedek klibin ekran metni katalogda kayıtlıdır.
 
 ## Test ve eval
 

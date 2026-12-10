@@ -3,7 +3,7 @@
     "clip_id": "JULIENNE_HAVUC",
     "source_url": "https://www.youtube.com/watch?v=FTZ5fbo78Eo",
     "start_s": 4,
-    "end_s": 40,
+    "end_s": 35,
     "title": "Havucu jülyen doğrama",
     "transcript": "Havuç ince levhalara ve ardından kibrit çöpü gibi eşit şeritlere ayrılıyor.",
     "tags": [
@@ -91,14 +91,15 @@
     "clip_id": "RONDELLE",
     "source_url": "https://www.youtube.com/watch?v=ehStnqdVZ4o",
     "start_s": 3,
-    "end_s": 30,
+    "end_s": 26,
     "title": "Rondelle halka kesimi",
-    "transcript": "Yuvarlak gövdeli sebze eşit kalınlıkta daireler halinde dilimleniyor.",
+    "transcript": "Havuç eşit kalınlıkta daireler halinde dilimleniyor.",
     "tags": [
       "rondelle",
       "rondel",
       "bozuk para",
-      "halka"
+      "halka",
+      "havuç"
     ],
     "aliases": [
       "rondelle",
@@ -174,8 +175,8 @@
   {
     "clip_id": "YUKSEK_KESIM",
     "source_url": "https://www.youtube.com/watch?v=RMGTxas_SsI",
-    "start_s": 316,
-    "end_s": 352,
+    "start_s": 330,
+    "end_s": 356,
     "title": "Yüksek bıçak kesimi",
     "transcript": "Bıçak kaldırılıp orta bölümü veya topuğu ile aşağı yönde kesiyor.",
     "tags": [
@@ -193,8 +194,8 @@
   {
     "clip_id": "ALCAK_KESIM",
     "source_url": "https://www.youtube.com/watch?v=RMGTxas_SsI",
-    "start_s": 342,
-    "end_s": 388,
+    "start_s": 357,
+    "end_s": 384,
     "title": "Alçak bıçak kesimi",
     "transcript": "Bıçağın ucu tahta yakınında kalırken bıçak kaydırılarak kesiliyor.",
     "tags": [
@@ -212,8 +213,8 @@
   {
     "clip_id": "MACEDOINE",
     "source_url": "https://www.youtube.com/watch?v=RMGTxas_SsI",
-    "start_s": 554,
-    "end_s": 605,
+    "start_s": 549,
+    "end_s": 596,
     "title": "Macédoine küp kesimi",
     "transcript": "Brunoise'dan daha iri ve birbirine eşit küplerin hazırlanışı açıklanıyor.",
     "tags": [
@@ -232,20 +233,20 @@
     "transcript_kind": "segment_summary"
   },
   {
-    "clip_id": "FARMATIERE",
+    "clip_id": "PARMENTIER",
     "source_url": "https://www.youtube.com/watch?v=RMGTxas_SsI",
-    "start_s": 589,
-    "end_s": 640,
-    "title": "Orta boy küp kesimi",
-    "transcript": "Farklı küp boyutları sırasında orta ve büyük boy kesimler karşılaştırılıyor.",
+    "start_s": 598,
+    "end_s": 626,
+    "title": "Parmentier orta boy küpler",
+    "transcript": "Havuçtan çıkarılan eşit çubuklar enine kesilerek orta boy küpler elde ediliyor.",
     "tags": [
       "orta küp",
-      "farmatière",
+      "parmentier",
       "medium dice"
     ],
     "aliases": [
-      "farmatière",
-      "farmatiğe",
+      "parmentier",
+      "parmantiyer",
       "orta boy küp",
       "medium dice"
     ],
@@ -275,8 +276,8 @@
   {
     "clip_id": "PAYSANNE",
     "source_url": "https://www.youtube.com/watch?v=RMGTxas_SsI",
-    "start_s": 817,
-    "end_s": 863,
+    "start_s": 843,
+    "end_s": 902,
     "title": "Paysanne ince sebze dilimleri",
     "transcript": "Sebze önce boyuna bölünüyor, ardından şekli korunarak ince dilimler çıkarılıyor.",
     "tags": [
@@ -355,8 +356,8 @@
   {
     "clip_id": "SARIMSAK_KIYMA",
     "source_url": "https://www.youtube.com/watch?v=RMGTxas_SsI",
-    "start_s": 1240,
-    "end_s": 1298,
+    "start_s": 1287,
+    "end_s": 1347,
     "title": "Sarımsağı kıyma",
     "transcript": "Sarımsak ince dilimleniyor ve bıçak ucu tahtada kalacak şekilde küçük parçalara kıyılıyor.",
     "tags": [
@@ -378,8 +379,8 @@
   {
     "clip_id": "SARIMSAK_PURESI",
     "source_url": "https://www.youtube.com/watch?v=RMGTxas_SsI",
-    "start_s": 1310,
-    "end_s": 1363,
+    "start_s": 1381,
+    "end_s": 1438,
     "title": "Sarımsağı püre yapma",
     "transcript": "Kıyılmış sarımsak bıçak ve tahta arasında ezilerek püre kıvamına getiriliyor.",
     "tags": [
