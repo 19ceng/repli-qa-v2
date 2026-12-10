@@ -1,11 +1,13 @@
 """Vercel serverless fonksiyonu: POST /api/decide {"query": "..."} -> SPEC §3 JSON. Anahtar yalnızca sunucu ortamında."""
+import importlib.util
 import json
-import sys
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
-import decide  # noqa: E402
+# Bu dosyanın adı da "decide": "import decide" kendini döndürebilirdi; motor dosya yolundan, ayrı adla yüklenir.
+_spec = importlib.util.spec_from_file_location("karar_motoru", Path(__file__).resolve().parent.parent / "src" / "decide.py")
+decide = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(decide)
 
 
 def answer_for(raw_body: bytes) -> dict:
