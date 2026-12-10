@@ -25,4 +25,30 @@ describe('decide(): TDD davranışları', () => {
     expect(r.clip_id).toBe(FALLBACK);
     expect(r.layer).toBe('fallback');
   });
+
+  // 3) Üretim yasağı: cevap yalnızca SPEC.md'deki 6 alandan oluşur; oynatılan şey
+  //    daima catalog.json'daki bir kayıttır. LLM fazladan içerik alanı uydursa bile geçmez.
+  const SOZLESME = ['clip_id', 'confidence', 'fallback', 'latency_ms', 'layer', 'reason'];
+  const IDS = catalog.clips.map((c) => c.clip_id);
+  const kotuLLM = async () => ({
+    clip_id: 'PILAV_01', confidence: 0.8, reason: 'pilav',
+    tarif: 'Pirinci yıka, 1:1,5 su koy...', video_url: 'https://ornek.invalid/uretilmis.mp4',
+  });
+  const senaryolar = [
+    ['llm (fazladan alan uyduran model)', LLM_SORUSU, kotuLLM],
+    ['fallback (boş girdi)', '', kotuLLM],
+    ['fallback (LLM hatası)', LLM_SORUSU, async () => { throw new Error('503'); }],
+  ];
+
+  it.fails.each(senaryolar)('3) %s: cevapta katalog dışı içerik alanı yok', async (_ad, q, llm) => {
+    const r = await decide(q, { catalog, llm });
+    expect(Object.keys(r).sort()).toEqual(SOZLESME);
+    expect(IDS).toContain(r.clip_id);
+    expect(['keyword', 'llm', 'fallback']).toContain(r.layer);
+    expect(Number.isInteger(r.latency_ms) && r.latency_ms >= 0).toBe(true);
+    expect(r.confidence).toBeGreaterThanOrEqual(0);
+    expect(r.confidence).toBeLessThanOrEqual(1);
+    expect(typeof r.reason === 'string' && r.reason.length <= 200).toBe(true);
+    expect(r.fallback).toBe(r.clip_id === FALLBACK);
+  });
 });
