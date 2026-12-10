@@ -30,6 +30,8 @@ yeşile çeviren kod commit'i görünür. Kod değiştiren hiçbir commit kırm�
 
 ## Demo video
 
+Canlı site: https://watthappens.vercel.app/
+
 [demo.mp4](demo.mp4) (81 sn). Kayıt yerel sunucuda (`node src/main.mjs`), model katmanı
 Gemini 3.5 Flash Lite ile alındı. Videonun üstüne sonradan yazı eklenmedi. Sırası:
 
