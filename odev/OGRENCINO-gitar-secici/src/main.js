@@ -7,7 +7,7 @@ const $ = (id) => document.getElementById(id);
 
 // Bekleme döngüsü mesajları: önceden yazılmış sabit metinler (soru anında üretilmez).
 const WAIT_MESSAGES = ['Teller akort ediliyor…', 'Pena aranıyor…', 'Katalog karıştırılıyor…', 'Doğru saniye aranıyor…'];
-const MIN_WAIT_MS = 700; // döngü görünsün diye; latency_ms bundan etkilenmez (sunucuda ölçülür)
+const MIN_WAIT_MS = 1200; // çok kısa cevaplarda da animasyon görünsün diye; gösterilen latency_ms bundan etkilenmez (sunucuda ölçülür)
 
 // "Ne sorabilirim?" butonları: akorlar katalogdaki chord alanından gelir (katalogda olmayan akor gösterilmez).
 const SOLFEJ = { C: 'do majör', D: 're majör', G: 'sol majör', A: 'la majör', Am: 'la minör', Em: 'mi minör', Dm: 're minör' };
@@ -58,7 +58,11 @@ function render(r) {
   $('layerText').textContent = LAYER_LABEL[r.layer] ?? r.layer;
   $('conf').textContent = `güven ${Number(r.confidence).toFixed(2)}`;
   $('latency').textContent = `${r.latency_ms} ms`;
-  $('result').hidden = false;
+  const card = $('result');
+  card.hidden = false;
+  card.classList.remove('enter');
+  void card.offsetWidth; // animasyonu her cevapta yeniden başlat
+  card.classList.add('enter');
 }
 
 async function ask(q) {
@@ -98,6 +102,9 @@ function askButton(parent, cls, html, query) {
   b.innerHTML = html;
   b.title = query;
   b.addEventListener('click', () => {
+    b.classList.remove('bounce');
+    void b.offsetWidth;
+    b.classList.add('bounce');
     $('q').value = query;
     ask(query);
   });
@@ -109,3 +116,21 @@ for (const ch of CHORD_ORDER.filter((c) => chords.has(c))) {
 }
 for (const [label, query] of TOPICS) askButton($('chips'), '', label, query);
 askButton($('chips'), 'attack', 'Saldırı dene →', ATTACK_EXAMPLE);
+
+// Başlıktaki teller: fareyle üzerinden geçince veya parmakla dokunup sürükleyince titreşir.
+function twang(el) {
+  if (!el || !el.parentElement || el.parentElement.id !== 'neck') return;
+  el.classList.remove('twang');
+  void el.offsetWidth;
+  el.classList.add('twang');
+}
+const neck = $('neck');
+for (const s of neck.children) {
+  s.addEventListener('pointerenter', () => twang(s));
+  s.addEventListener('pointerdown', () => twang(s));
+  s.addEventListener('animationend', () => s.classList.remove('twang'));
+}
+neck.addEventListener('touchmove', (e) => {
+  const t = e.touches[0];
+  twang(document.elementFromPoint(t.clientX, t.clientY));
+}, { passive: true });
