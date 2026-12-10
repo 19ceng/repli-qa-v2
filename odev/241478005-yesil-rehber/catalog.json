@@ -5,8 +5,13 @@
     "start_s": 40,
     "end_s": 54,
     "title": "Büyük yetiştirme kabına tahliye vanası takma",
-    "transcript": "[İngilizce konuşmanın Türkçe çevirisi] Önce tahliye vanası adaptörünün dişlerine sızdırmazlık bandı sarıyoruz. Sonra elle sıkıp takıyoruz.",
-    "tags": ["tahliye vanası", "drenaj", "büyük yetiştirme kabı", "mobil bahçe"]
+    "transcript": "[Türkçe çeviri; İngilizce orijinal döküm kaynak sayfasında] Önce tahliye vanası adaptörünün dişlerine sızdırmazlık bandı sarıyoruz. Sonra elle sıkıp takıyoruz.",
+    "tags": [
+      "tahliye vanası",
+      "drenaj",
+      "büyük yetiştirme kabı",
+      "mobil bahçe"
+    ]
   },
   {
     "clip_id": "buyuk_yetistirme_kabi_filtre_kumasi",
@@ -14,8 +19,12 @@
     "start_s": 54,
     "end_s": 81,
     "title": "Büyük yetiştirme kabına filtre kumaşı yerleştirme",
-    "transcript": "[İngilizce konuşmanın Türkçe çevirisi] Ucu eğimli kesilmiş, 24 inç uzunluğunda ve 2 inç çapında bir PVC boruyu kaba yerleştirin. Kabın drenajı için tabana önce 4 inç çakıl gerekiyor. [Çakıl tabana yayılıyor.] Filtre kumaşını yerleştirin.",
-    "tags": ["filtre kumaşı", "büyük yetiştirme kabı", "mobil bahçe"]
+    "transcript": "[Türkçe çeviri; İngilizce orijinal döküm kaynak sayfasında] Ucu eğimli kesilmiş, 24 inç uzunluğunda ve 2 inç çapında bir PVC boruyu kaba yerleştirin. Kabın drenajı için tabana önce 4 inç çakıl gerekiyor. [Çakıl tabana yayılıyor.] Filtre kumaşını yerleştirin.",
+    "tags": [
+      "filtre kumaşı",
+      "büyük yetiştirme kabı",
+      "mobil bahçe"
+    ]
   },
   {
     "clip_id": "yetistirme_kabi_toprak_kompost",
@@ -23,8 +32,12 @@
     "start_s": 7,
     "end_s": 24,
     "title": "Yetiştirme kabına toprak ve kompost ekleme",
-    "transcript": "[İngilizce konuşmanın Türkçe çevirisi] Fideliğin önerdiği yetiştirme toprağını ekleyin. Sonra organik besinleri karıştırın. [Bob kaba kompost döküyor.] Teşekkürler, Bob.",
-    "tags": ["kompost", "toprak karışımı", "yetiştirme kabı"]
+    "transcript": "[Türkçe çeviri; İngilizce orijinal döküm kaynak sayfasında] Fideliğin önerdiği yetiştirme toprağını ekleyin. Sonra organik besinleri karıştırın. [Bob kaba kompost döküyor.] Teşekkürler, Bob.",
+    "tags": [
+      "kompost",
+      "toprak karışımı",
+      "yetiştirme kabı"
+    ]
   },
   {
     "clip_id": "yetistirme_kabi_bitki_araligi",
@@ -32,8 +45,12 @@
     "start_s": 24,
     "end_s": 38,
     "title": "Yetiştirme kabında bitkilere yer ayırma",
-    "transcript": "[İngilizce konuşmanın Türkçe çevirisi] Düzeni planlarken bitkilerle kabın kenarı arasında yaklaşık bir el genişliği bırakmayı unutmayın. Bitkiler büyüdüğünde ne kadar yer kaplayacaklarını düşünün. Çok sık dikmeyin.",
-    "tags": ["dikim aralığı", "yetiştirme kabı", "bitki yerleşimi"]
+    "transcript": "[Türkçe çeviri; İngilizce orijinal döküm kaynak sayfasında] Düzeni planlarken bitkilerle kabın kenarı arasında yaklaşık bir el genişliği bırakmayı unutmayın. Bitkiler büyüdüğünde ne kadar yer kaplayacaklarını düşünün. Çok sık dikmeyin.",
+    "tags": [
+      "dikim aralığı",
+      "yetiştirme kabı",
+      "bitki yerleşimi"
+    ]
   },
   {
     "clip_id": "frenk_sogani_fidesi_dikimi",
@@ -41,8 +58,13 @@
     "start_s": 38,
     "end_s": 71,
     "title": "Frenk soğanı fidesi dikme",
-    "transcript": "[İngilizce konuşmanın Türkçe çevirisi] Şimdi size Frenk soğanı dikmeyi göstereceğim. Önce saksı boyutlarında bir çukur açın. Sonra saksıyı dikkatlice eğip Frenk soğanını çıkarın. Açtığımız çukura nasıl tam oturduğunu görün. Ardından kök topunun çevresini hafifçe bastırın. İşte ilk otları diktiniz.",
-    "tags": ["frenk soğanı", "fide dikimi", "kök topu", "balkon bahçesi"]
+    "transcript": "[Türkçe çeviri; İngilizce orijinal döküm kaynak sayfasında] Şimdi size Frenk soğanı dikmeyi göstereceğim. Önce saksı boyutlarında bir çukur açın. Sonra saksıyı dikkatlice eğip Frenk soğanını çıkarın. Açtığımız çukura nasıl tam oturduğunu görün. Ardından kök topunun çevresini hafifçe bastırın. İşte ilk otları diktiniz.",
+    "tags": [
+      "frenk soğanı",
+      "fide dikimi",
+      "kök topu",
+      "balkon bahçesi"
+    ]
   },
   {
     "clip_id": "marul_fidesi_cimlenme",
@@ -50,143 +72,205 @@
     "start_s": 0,
     "end_s": 18,
     "title": "Marul fidesinin topraktan çıkışı",
-    "transcript": "[Sessiz hızlandırılmış çekim. Marul fidesi yetiştirme ortamının yüzeyinden çıkıyor, yükseliyor ve ilk yapraklarını açıyor.]",
-    "tags": ["marul", "çimlenme", "tohum", "fide"]
+    "transcript": "[Sessiz klip; konuşma yok. Hızlandırılmış çekim. Marul fidesi yetiştirme ortamının yüzeyinden çıkıyor, yükseliyor ve ilk yapraklarını açıyor.]",
+    "tags": [
+      "marul",
+      "çimlenme",
+      "tohum",
+      "fide"
+    ]
   },
   {
-    "clip_id": "nergis_sogani_dikim_derinligi",
-    "source_url": "https://gardensmart.tv/video_clips/2013_show8_1.mp4",
-    "start_s": 20,
-    "end_s": 35,
-    "title": "Nergis soğanını doğru derinliğe dikme",
-    "transcript": "[T?rk?e b?l?m ?zeti] Nergis soğanı için dikim derinliği soğanın boyutunun üç katı olarak örnekleniyor.",
-    "tags": ["nergis", "çiçek soğanı", "dikim derinliği"]
+    "clip_id": "lithops_ilk_cicek",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3d/Lithops_flower_bud_growth_and_first_bloom_-_Time_lapse_HD_video.ogv/Lithops_flower_bud_growth_and_first_bloom_-_Time_lapse_HD_video.ogv.360p.vp9.webm",
+    "start_s": 0,
+    "end_s": 34,
+    "title": "Lithops tomurcuğu ve ilk çiçek",
+    "transcript": "[Sessiz klip; konuşma yok. Görüntü betimi] Tomurcuk iki yaprak arasından yükseliyor ve sarı çiçek açılıyor.",
+    "tags": [
+      "lithops",
+      "taş bitkisi",
+      "lithops çiçeği",
+      "tomurcuk"
+    ]
   },
   {
-    "clip_id": "gul_budama_surgun_yonu",
-    "source_url": "https://gardensmart.tv/video_clips/Biltmore1_rose_pruning_final.m4v",
-    "start_s": 27,
-    "end_s": 47,
-    "title": "Gül budarken yeni sürgünü yönlendirme",
-    "transcript": "[T?rk?e b?l?m ?zeti] Gül dalı, yeni sürgünün büyümesi istenen yöne bakan yaprak referans alınarak kısaltılıyor.",
-    "tags": ["gül", "budama", "sürgün yönü"]
+    "clip_id": "yesil_mercimek_mikrofiliz",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Lentil_microgreens_growth_time_lapse.webm",
+    "start_s": 0,
+    "end_s": 10,
+    "title": "Mercimek mikrofilizlerinin gece büyümesi",
+    "transcript": "[Sessiz klip; konuşma yok. Görüntü betimi] Işık altında yeşil mercimek mikrofilizleri hızlandırılmış çekimde uzuyor.",
+    "tags": [
+      "mercimek",
+      "mikrofiliz",
+      "mercimek filizi",
+      "yetiştirme ışığı"
+    ]
   },
   {
-    "clip_id": "buyuk_saksi_sulama_sikligi",
-    "source_url": "https://gardensmart.tv/video_clips/2021_show42_1.mp4",
-    "start_s": 13,
-    "end_s": 46,
-    "title": "Saksı boyutu ve toprağın kuruma hızı",
-    "transcript": "[T?rk?e b?l?m ?zeti] Küçük saksıların daha çabuk kuruması ve büyük saksıların sulama sıklığına etkisi karşılaştırılıyor.",
-    "tags": ["saksı boyutu", "sulama sıklığı", "toprak nemi"]
+    "clip_id": "cilek_cicekten_meyveye",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Strawberry_growth_%28Video%29.webm",
+    "start_s": 0,
+    "end_s": 11,
+    "title": "Çileğin çiçekten meyveye gelişimi",
+    "transcript": "[Sessiz klip; konuşma yok. Görüntü betimi] İşaretlenen çiçeğin ardından yeşil meyve gelişiyor ve çilek kızarmaya başlıyor.",
+    "tags": [
+      "çilek",
+      "çilek meyvesi",
+      "olgunlaşma"
+    ]
   },
   {
-    "clip_id": "saksida_biber_dikimi_destek",
-    "source_url": "https://gardensmart.tv/video_clips/2011_show26_2.mp4",
-    "start_s": 21,
-    "end_s": 44,
-    "title": "Saksıda biber fidesi dikme ve destekleme",
-    "transcript": "[T?rk?e b?l?m ?zeti] Biber fidesi saksıya aktarılıyor, gübre ekleniyor ve dikey destek yerleştiriliyor.",
-    "tags": ["biber", "fide dikimi", "destek", "saksı"]
+    "clip_id": "fittonia_sulama_sonrasi",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/46/Fittonia_watered.ogv/Fittonia_watered.ogv.480p.vp9.webm",
+    "start_s": 0,
+    "end_s": 17,
+    "title": "Fittonia yapraklarının sulamadan sonra toparlanması",
+    "transcript": "[Sessiz klip; konuşma yok. Görüntü betimi] Sarkmış Fittonia yaprakları sulama sonrası hızlandırılmış çekimde dikleşiyor.",
+    "tags": [
+      "fittonia",
+      "fittonia sulama",
+      "sarkmış yaprak",
+      "sinir bitkisi"
+    ]
   },
   {
-    "clip_id": "iri_yaprakli_ortanca_budama",
-    "source_url": "https://gardensmart.tv/video_clips/2016_show18_2.mp4",
-    "start_s": 30,
-    "end_s": 65,
-    "title": "İri yapraklı ortancada çiçeklenmeyi koruyan budama",
-    "transcript": "[T?rk?e b?l?m ?zeti] Dipten kesmenin ikinci yıl dallarını ortadan kaldırdığı anlatılıyor, en yaşlı dalları seçerek budama örnekleniyor.",
-    "tags": ["ortanca", "budama", "çiçeklenme", "eski dallar"]
+    "clip_id": "serissa_bonsai_ciceklenme",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Timelapse_of_a_Serissa_japonica_flower_opening.webm",
+    "start_s": 0,
+    "end_s": 25,
+    "title": "Serissa bonsainin çiçek açması",
+    "transcript": "[Sessiz klip; konuşma yok. Görüntü betimi] Serissa dalındaki açık renkli tomurcuk, hızlandırılmış çekimde açılıyor.",
+    "tags": [
+      "serissa",
+      "serissa bonsai",
+      "serissa çiçeği"
+    ]
   },
   {
-    "clip_id": "acelya_gubreleme",
-    "source_url": "https://gardensmart.tv/video_clips/2021_show10_1.mp4",
-    "start_s": 28,
-    "end_s": 52,
-    "title": "Açelya için gübre seçimi ve zamanlama",
-    "transcript": "[T?rk?e b?l?m ?zeti] Açelyalar için asit seven bitki gübresi, nemli toprak ve ilkbahar zamanlaması ele alınıyor.",
-    "tags": ["açelya", "gübre", "ilkbahar"]
+    "clip_id": "feslegen_tirtil_hasari",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ed/Time-lapse_of_a_caterpillar_eating_a_basil.ogv/Time-lapse_of_a_caterpillar_eating_a_basil.ogv.360p.vp9.webm",
+    "start_s": 0,
+    "end_s": 11,
+    "title": "Fesleğen yapraklarında tırtıl hasarı",
+    "transcript": "[Sessiz klip; konuşma yok. Görüntü betimi] Yeşil bir tırtıl hızlandırılmış çekimde fesleğen yaprağını yiyor.",
+    "tags": [
+      "fesleğen",
+      "tırtıl",
+      "yaprak hasarı",
+      "delik yaprak"
+    ]
   },
   {
-    "clip_id": "ortanca_mavi_renk_toprak_ph",
-    "source_url": "https://gardensmart.tv/video_clips/4401_tip2.mp4",
-    "start_s": 26,
-    "end_s": 46,
-    "title": "Ortancanın mavi rengi ve toprak pH’ı",
-    "transcript": "[T?rk?e b?l?m ?zeti] Ortancanın mavi çiçek rengi ile toprak pH'ı arasındaki ilişki ele alınıyor.",
-    "tags": ["ortanca", "toprak pH", "mavi çiçek"]
+    "clip_id": "sabah_sefasi_destek",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/51/Winden_einer_Purpur-Prunkwinde_%C3%BCber_4_Stunden_25_Minuten.ogv/Winden_einer_Purpur-Prunkwinde_%C3%BCber_4_Stunden_25_Minuten.ogv.360p.vp9.webm",
+    "start_s": 0,
+    "end_s": 21,
+    "title": "Sabah sefasının desteğe sarılması",
+    "transcript": "[Sessiz klip; konuşma yok. Görüntü betimi] İnce sürgün hızlandırılmış çekimde dikey ipin etrafına sarılıyor.",
+    "tags": [
+      "sabah sefası",
+      "ip desteği",
+      "sarılıcı bitki",
+      "mor gündüz sefası"
+    ]
   },
   {
-    "clip_id": "gubre_npk_etiketi",
-    "source_url": "https://gardensmart.tv/video_clips/2013_show5_1.mp4",
-    "start_s": 26,
-    "end_s": 47,
-    "title": "Gübre paketindeki NPK sayılarını okuma",
-    "transcript": "[T?rk?e b?l?m ?zeti] Gübre etiketindeki üç sayının azot, fosfor ve potasyum yüzdelerini gösterdiği açıklanıyor.",
-    "tags": ["gübre", "NPK", "azot", "fosfor", "potasyum"]
+    "clip_id": "epiphyllum_cicek_acilisi",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Epiphyllum_Time-lapse_-_10.30.10.webm",
+    "start_s": 6,
+    "end_s": 38,
+    "title": "Epiphyllum çiçeğinin açılması",
+    "transcript": "[Sessiz klip; konuşma yok. Görüntü betimi] Sarkık tomurcuk genişliyor ve uzun, açık renkli taç yapraklar açılıyor.",
+    "tags": [
+      "epiphyllum",
+      "orkide kaktüsü",
+      "epiphyllum çiçeği"
+    ]
   },
   {
-    "clip_id": "bonsai_dikim_harci",
-    "source_url": "https://gardensmart.tv/video_clips/Bonsai_tip3.mp4",
-    "start_s": 23,
+    "clip_id": "bezelye_fidesi_isik",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/52/Pea_de-etiolation.ogv/Pea_de-etiolation.ogv.360p.vp9.webm",
+    "start_s": 0,
     "end_s": 50,
-    "title": "Bonsai için lava taşı, ponza ve akadama karışımı",
-    "transcript": "[T?rk?e b?l?m ?zeti] Bonsai harcında lava taşı, ponza ve akadamanın hava, su ve besin tutma işlevleri karşılaştırılıyor.",
-    "tags": ["bonsai", "dikim harcı", "akadama", "ponza", "drenaj"]
+    "title": "Bezelye fidelerinin ışığa tepkisi",
+    "transcript": "[Sessiz klip; konuşma yok. Görüntü betimi] Soluk bezelye fidelerinin yaprakları ışık altında açılıyor ve yeşilleniyor.",
+    "tags": [
+      "bezelye",
+      "bezelye fidesi",
+      "ışığa tepki",
+      "sararmış fide"
+    ]
   },
   {
-    "clip_id": "yaprak_doken_bonsai_budama",
-    "source_url": "https://gardensmart.tv/video_clips/Bonsai_tip4.mp4",
-    "start_s": 29,
-    "end_s": 51,
-    "title": "Yaprak döken bonsaide yön budaması",
-    "transcript": "[T?rk?e b?l?m ?zeti] Yaprak döken bonsaide dal yönünün tomurcuk seçerek nasıl belirlendiği gösteriliyor.",
-    "tags": ["bonsai", "budama", "yaprak döken", "tomurcuk"]
+    "clip_id": "aechmea_ciceklenme",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c4/Zeitraffer_Lanzenrosette_Aechmea_fasciata.ogv/Zeitraffer_Lanzenrosette_Aechmea_fasciata.ogv.360p.vp9.webm",
+    "start_s": 0,
+    "end_s": 21,
+    "title": "Aechmea rozetinin çiçeklenmesi",
+    "transcript": "[Sessiz klip; konuşma yok. Görüntü betimi] Yaprak rozetinin ortasından çıkan pembe çiçek durumu büyüyüp açılıyor.",
+    "tags": [
+      "aechmea",
+      "bromelya",
+      "aechmea çiçeği",
+      "yaprak rozeti"
+    ]
   },
   {
-    "clip_id": "su_hazneli_saksi_samandira",
-    "source_url": "https://gardensmart.tv/video_clips/2011_show25_1.mp4",
-    "start_s": 29,
-    "end_s": 45,
-    "title": "Su hazneli saksının şamandırasını okuma",
-    "transcript": "[T?rk?e b?l?m ?zeti] Su haznesi, şamandıra göstergesinin konumu izlenerek dolduruluyor.",
-    "tags": ["sulama", "su haznesi", "kendinden sulamalı saksı", "şamandıra"]
+    "clip_id": "feslegen_fide_gelisimi",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/04/Timelapse-Basil-growing.ogv/Timelapse-Basil-growing.ogv.240p.vp9.webm",
+    "start_s": 0,
+    "end_s": 33,
+    "title": "Fesleğen fidelerinin ilk yaprakları",
+    "transcript": "[Konuşma tespit edilmedi. Görüntü betimi] Yetiştirme yüzeyinden çıkan fesleğen fideleri yükseliyor ve ilk yaprakları açılıyor.",
+    "tags": [
+      "fesleğen",
+      "fesleğen fidesi",
+      "ilk yaprak",
+      "fesleğen çimlenme"
+    ]
   },
   {
-    "clip_id": "ejder_begonyasi_uc_alma",
-    "source_url": "https://gardensmart.tv/video_clips/2016_show38_tip1.mp4",
-    "start_s": 29,
-    "end_s": 46,
-    "title": "Ejder begonyasında uç alma",
-    "transcript": "[T?rk?e b?l?m ?zeti] Ejder begonyasında uç almanın yeni sürgünlere ve çiçeklenmeye etkisi anlatılıyor.",
-    "tags": ["begonya", "uç alma", "çimdikleme", "çiçeklenme"]
+    "clip_id": "echinopsis_cicek_acilisi",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/a/af/%D0%A2%D0%B0%D0%B9%D0%BC%D0%BB%D0%B0%D0%BF%D1%81_%D0%B2%D1%96%D0%B4%D0%B5%D0%BE_%D1%86%D0%B2%D1%96%D1%82%D1%96%D0%BD%D0%BD%D1%8F_%D0%BA%D0%B0%D0%BA%D1%82%D1%83%D1%81%D0%B0_Echinopsis_oxygona.webm",
+    "start_s": 4,
+    "end_s": 15,
+    "title": "Echinopsis kaktüsünün çiçek açması",
+    "transcript": "[Konuşma tespit edilmedi. Görüntü betimi] Pencere önündeki Echinopsis kaktüsünün açık renkli çiçeği genişleyerek açılıyor.",
+    "tags": [
+      "echinopsis",
+      "echinopsis çiçeği",
+      "kaktüs çiçeği"
+    ]
   },
   {
-    "clip_id": "domates_fidesi_govdeyi_gomerek_dikim",
-    "source_url": "https://gardensmart.tv/video_clips/2013_show10_1.mp4",
-    "start_s": 40,
-    "end_s": 57,
-    "title": "Domates fidesini gövdenin bir kısmını gömerek dikme",
-    "transcript": "[T?rk?e b?l?m ?zeti] Domates fidesi biyobozunur saksısıyla dikiliyor ve gövdenin bir bölümü toprağın altında bırakılıyor.",
-    "tags": ["domates", "fide dikimi", "gövde", "biyobozunur saksı"]
+    "clip_id": "egrelti_su_emilimi",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Pleopeltis_polypodioides_water_absorption_timelapse.webm",
+    "start_s": 0,
+    "end_s": 10,
+    "title": "Susuz kalmış eğrelti otunun suya tepkisi",
+    "transcript": "[Konuşma tespit edilmedi. Görüntü betimi] Yakın çekimde Pleopeltis eğreltisinin su emdiği kısa hızlandırılmış bölüm görülüyor.",
+    "tags": [
+      "eğrelti",
+      "pleopeltis",
+      "su emilimi",
+      "susuz eğrelti"
+    ]
   },
   {
-    "clip_id": "sukulent_saksi_az_su",
-    "source_url": "https://gardensmart.tv/video_clips/5007_tip2.mp4",
-    "start_s": 5,
-    "end_s": 24,
-    "title": "Yazın az su isteyen sukulent saksısı",
-    "transcript": "[T?rk?e b?l?m ?zeti] Yazın az sulanan sukulentler ve bunların karışık saksılarda kullanılması ele alınıyor.",
-    "tags": ["sukulent", "sulama", "yaz", "karma saksı"]
-  },
-  {
-    "clip_id": "misir_sogani_yavru_soganlarla_cogaltma",
-    "source_url": "https://gardensmart.tv/video_clips/2009_show_1513_tip1.mp4",
-    "start_s": 35,
-    "end_s": 49,
-    "title": "Mısır soğanını tepedeki küçük soğanlarla çoğaltma",
-    "transcript": "[T?rk?e b?l?m ?zeti] Mısır soğanının tepesindeki küçük soğanların ayrılarak yeniden dikilebileceği gösteriliyor.",
-    "tags": ["mısır soğanı", "ağaç soğanı", "çoğaltma", "soğancık"]
+    "clip_id": "bahce_fiskiyeli_sulama",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Lawn_sprinkler_from_Gardena_watering_a_garden_in_Germany.webm",
+    "start_s": 0,
+    "end_s": 37,
+    "title": "Bahçede fıskiye ile sulama",
+    "transcript": "[Konuşma tespit edilmedi. Görüntü betimi] Çim kenarındaki sulama fıskiyesi suyu bahçenin farklı bölümlerine yayıyor.",
+    "tags": [
+      "bahçe fıskiyesi",
+      "fıskiye",
+      "çim sulama",
+      "yağmurlama"
+    ]
   },
   {
     "clip_id": "fallback",
@@ -195,6 +279,10 @@
     "end_s": 18,
     "title": "Soruyu yeniden sorma",
     "transcript": "[Sessiz video, ekran yazısı] YEŞİL REHBER. Bu soru için uygun bir klip bulunamadı. Bitkinin adını ve bakım konusunu belirterek tekrar sor. Örnek · Orkidemin saksısını nasıl değiştirebilirim?",
-    "tags": ["fallback", "yardım", "soruyu yeniden yazma"]
+    "tags": [
+      "fallback",
+      "yardım",
+      "soruyu yeniden yazma"
+    ]
   }
 ]
