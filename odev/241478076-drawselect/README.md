@@ -56,8 +56,9 @@ DrawSelect'in temel ilkesi **"Decision, not Generate"** yaklaşımıdır:
   - `yt-dlp` ile video indirilmeden (`--skip-download`) `.info.json` meta verisi ve `.en.json3` YouTube altyazı/otomatik altyazı zaman damgaları çekildi.
   - Video bölümleri (`chapters`) ve konu anahtar kelimeleri üzerinden **30–55 saniyelik** pencereler (`start_s`, `end_s`) seçildi ve yalnızca bu aralıktaki gerçek konuşma metni `transcript` alanına alındı.
 - **Doğrulama Durumu:**
-  - **22 / 22 kayıt** URL erişimi, video süresi, YouTube bölüm başlıkları ve `[start_s, end_s]` konuşma metni açısından `yt-dlp` meta/altyazı çıktısı üzerinden okunarak kontrol edildi.
-  - Videolar tarayıcıda kare-kare sesli olarak henüz izlenmemiştir (yalnızca YouTube meta verisi, bölüm sınırları ve transkript metni doğrulandı).
+  - **22 / 22 kayıt** URL erişimi, video süresi, YouTube bölüm başlıkları ve `[start_s, end_s]` konuşma metni açısından `yt-dlp` meta/altyazı çıktısı üzerinden doğrulandı.
+  - **Otomatik Tarayıcı (`catalog_audit.md`, Playwright + Chrome):** **22 / 22** klip `onReady` verdi (100/101/150/153 hatası: `0`); **2 / 22** klip başlangıç+bitiş tam oynatma doğrulamasını geçti, **9 / 22** klip yalnızca başlangıç oynatmasını geçti (`seekTo(end_s)` adımında hata/zaman aşımı), **11 / 22** klip otomatik Chrome ortamında `ERROR_5` ile başlatılamadı.
+  - **İnsan Tarafından Manuel Görsel İzleme:** **0 / 22** (otomatik tarayıcı testi manuel görsel izleme olarak sayılmamıştır).
 
 ### Damıtma Yöntemi (Planlanan)
 *(Canlı LLM çağrıları ve kullanıcı sorgu logları toplandıktan sonra doldurulacaktır.)*
@@ -84,7 +85,9 @@ python .github/scripts/evaluate_pr.py --base v2/main --head HEAD
 - [src/catalog.py](src/catalog.py) — Katalog yükleyici, `clip_id` doğrulayıcı ve `build_embed_url` üreticisi
 - [src/router.py](src/router.py) — Boş girdi/güvenlik ön-filtresi, anahtar kelime katmanı, opsiyonel LLM ve güvenli fallback
 - [src/server.py](src/server.py) — `/api/health`, `/api/catalog`, `/api/route` uç noktaları ve web arayüzü sunucusu
-- [web/](web/index.html) — YouTube zaman damgalı segment oynatıcı ve karar JSON paneli
+- [api/](api/route.py) & [vercel.json](vercel.json) — Vercel Python Serverless Function uç noktaları ve statik `web/` yapılandırması (`OPENROUTER_API_KEY` yalnızca sunucu tarafında okunur)
+- [web/](web/index.html) — YouTube IFrame Player API oynatıcı, durum yönetimi (`UNSTARTED`/`PLAYING`/`PAUSED`/`ENDED`/`BUFFERING`), hata fallback mekanizması ve karar JSON paneli
+- [catalog_audit.md](catalog_audit.md) — 22 klip için Playwright + Chrome YouTube IFrame API denetim tablosu
 - [tests/golden_eval.json](tests/golden_eval.json) — 36 soruluk (`normal`, `boundary`, `adversarial`, `repeat`) altın eval seti
 - [tests/run_eval.py](tests/run_eval.py) ve [eval_report.md](eval_report.md) — Eval koşucusu ve ölçülen deterministik metrik raporu
 

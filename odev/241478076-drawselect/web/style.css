@@ -6,6 +6,7 @@
   --muted: #9fb0c7;
   --accent: #f59e0b;
   --accent-2: #38bdf8;
+  --danger: #ef4444;
 }
 
 * { box-sizing: border-box; }
@@ -17,7 +18,7 @@ body {
   line-height: 1.5;
 }
 .container {
-  max-width: 1120px;
+  max-width: 1140px;
   margin: 0 auto;
   padding: 28px 20px 48px;
 }
@@ -103,7 +104,7 @@ body {
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-.clip-header { display: flex; gap: 8px; margin-bottom: 8px; }
+.clip-header { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
 .pill {
   font-size: 12px;
   font-weight: 600;
@@ -113,7 +114,18 @@ body {
   border-radius: 999px;
 }
 .pill.subtle { background: #101722; color: var(--muted); border: 1px solid var(--border); }
+.pill.state-pill { background: rgba(245, 158, 11, 0.15); color: var(--accent); }
 .summary { color: var(--muted); margin-top: 4px; font-size: 14px; }
+
+.error-box {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+.error-box p { margin: 4px 0 0; color: #fecaca; }
 
 .iframe-wrap {
   position: relative;
@@ -124,7 +136,8 @@ body {
   border: 1px solid var(--border);
   background: #000;
 }
-.iframe-wrap iframe {
+.iframe-wrap iframe,
+.iframe-wrap #ytPlayerHost {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -135,6 +148,8 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
   margin-top: 10px;
   font-size: 13px;
   color: var(--muted);

@@ -25,6 +25,41 @@ ALLOWED_WEB_FILES = {"index.html", "style.css", "app.js"}
 MAX_BODY_BYTES = 8192
 
 
+def build_health_payload() -> dict[str, Any]:
+    return {"status": "ok", "project": "DrawSelect", "principle": "Decision, not Generate"}
+
+
+def build_catalog_payload() -> dict[str, Any]:
+    clips = catalog.get_all_clips()
+    return {"count": len(clips), "clips": clips}
+
+
+def handle_route_payload(raw_body: bytes) -> tuple[int, dict[str, Any]]:
+    """POST /api/route gövdesini doğrular, yönlendirir ve (status, payload) döner."""
+    if len(raw_body) > MAX_BODY_BYTES:
+        return int(HTTPStatus.REQUEST_ENTITY_TOO_LARGE), {"error": "İstek gövdesi çok büyük."}
+
+    try:
+        body = json.loads((raw_body or b"{}").decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return int(HTTPStatus.BAD_REQUEST), {"error": "Geçersiz JSON gövdesi."}
+
+    if not isinstance(body, dict):
+        return int(HTTPStatus.BAD_REQUEST), {"error": "JSON nesnesi bekleniyor."}
+
+    query = body.get("query", "")
+    if not isinstance(query, str):
+        query = ""
+
+    cat = catalog.load_catalog()
+    decision = router.route(query, catalog=cat)
+    clip = catalog.get_clip(decision["clip_id"], cat) or catalog.get_clip(router.FALLBACK_CLIP_ID, cat)
+    clip_payload = dict(clip) if clip else None
+    if clip_payload:
+        clip_payload["embed_url"] = catalog.build_embed_url(clip_payload)
+    return int(HTTPStatus.OK), {"decision": decision, "clip": clip_payload}
+
+
 class DrawSelectHandler(BaseHTTPRequestHandler):
     """DrawSelect karar API'si ve statik arayüz sunucusu."""
 
@@ -70,14 +105,10 @@ class DrawSelectHandler(BaseHTTPRequestHandler):
             self._serve_web_file(path.lstrip("/"))
             return
         if path == "/api/health":
-            self._send_json(
-                HTTPStatus.OK,
-                {"status": "ok", "project": "DrawSelect", "principle": "Decision, not Generate"},
-            )
+            self._send_json(HTTPStatus.OK, build_health_payload())
             return
         if path == "/api/catalog":
-            clips = catalog.get_all_clips()
-            self._send_json(HTTPStatus.OK, {"count": len(clips), "clips": clips})
+            self._send_json(HTTPStatus.OK, build_catalog_payload())
             return
 
         self._send_json(HTTPStatus.NOT_FOUND, {"error": "Uç nokta bulunamadı."})
@@ -99,27 +130,8 @@ class DrawSelectHandler(BaseHTTPRequestHandler):
             return
 
         raw_body = self.rfile.read(length) if length > 0 else b"{}"
-        try:
-            body = json.loads(raw_body.decode("utf-8"))
-        except (UnicodeDecodeError, json.JSONDecodeError):
-            self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Geçersiz JSON gövdesi."})
-            return
-
-        if not isinstance(body, dict):
-            self._send_json(HTTPStatus.BAD_REQUEST, {"error": "JSON nesnesi bekleniyor."})
-            return
-
-        query = body.get("query", "")
-        if not isinstance(query, str):
-            query = ""
-
-        cat = catalog.load_catalog()
-        decision = router.route(query, catalog=cat)
-        clip = catalog.get_clip(decision["clip_id"], cat) or catalog.get_clip(router.FALLBACK_CLIP_ID, cat)
-        clip_payload = dict(clip) if clip else None
-        if clip_payload:
-            clip_payload["embed_url"] = catalog.build_embed_url(clip_payload)
-        self._send_json(HTTPStatus.OK, {"decision": decision, "clip": clip_payload})
+        status, payload = handle_route_payload(raw_body)
+        self._send_json(status, payload)
 
 
 def create_server(host: str = "127.0.0.1", port: int = 8000) -> ThreadingHTTPServer:

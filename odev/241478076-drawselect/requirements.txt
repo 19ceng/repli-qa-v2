@@ -1,0 +1,1 @@
+# DrawSelect yalnızca Python 3.11+ standart kütüphanesi ile çalışır; harici paket bağımlılığı yoktur.
