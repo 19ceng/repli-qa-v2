@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İHA Rehberi</title>
+<meta name="description" content="Drone ve İHA sorularına hazır videoların tam ilgili saniyelerini oynatan rehber.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M7 7l18 18M25 7L7 25' stroke='%23d9480f' stroke-width='4' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root { --gok:#e3ebf0; --kagit:#f7fafb; --murekkep:#12283a; --soluk:#4d6373; --cizgi:#b9c8d2; --turuncu:#d9480f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--gok); color:var(--murekkep); font:1.0625rem/1.5 Barlow,system-ui,sans-serif; }
+  main { max-width:820px; margin:0 auto; padding:clamp(1.25rem,4vw,3rem) 1.25rem 4rem; }
+  h1 { font:600 clamp(2.4rem,7vw,3.6rem)/1 "Barlow Condensed",sans-serif; margin:0 0 .5rem; text-wrap:balance; }
+  .giris { margin:0 0 1.5rem; color:var(--soluk); max-width:34rem; }
+  form { display:flex; gap:.5rem; }
+  input { flex:1; min-width:0; font:inherit; color:inherit; padding:.8rem 1rem; border:2px solid var(--murekkep); border-radius:6px; background:var(--kagit); }
+  button { font:inherit; font-weight:600; cursor:pointer; border-radius:6px; border:2px solid var(--murekkep); }
+  form button { background:var(--murekkep); color:#fff; padding:.8rem 1.4rem; }
+  form button:disabled { opacity:.55; cursor:wait; }
+  :focus-visible { outline:3px solid var(--turuncu); outline-offset:2px; }
+  .ornekler { display:flex; flex-wrap:wrap; gap:.4rem; margin:.75rem 0 1.5rem; }
+  .ornekler button { background:none; border:1px solid var(--cizgi); font-weight:500; font-size:.95rem; padding:.35rem .7rem; color:inherit; }
+  .ornekler button:hover { border-color:var(--murekkep); }
+  .sahne { position:relative; aspect-ratio:16/9; background:var(--murekkep); border-radius:6px; overflow:hidden; display:grid; place-items:center; color:#cfdde6; }
+  .sahne iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .bekle { text-align:center; }
+  .bekle svg { width:min(190px,40vw); display:block; margin:0 auto .75rem; animation:suzul 3s ease-in-out infinite; }
+  .pervane { transform-box:fill-box; transform-origin:center; animation:don 2.4s linear infinite; }
+  .ariyor .pervane { animation-duration:.25s; }
+  .ariyor svg { animation-duration:1s; }
+  @keyframes don { to { transform:rotate(360deg); } }
+  @keyframes suzul { 50% { transform:translateY(-8px); } }
+  .kesit { margin:.9rem 0 1.4rem; }
+  .serit { position:relative; height:14px; border-radius:3px; background:var(--cizgi); }
+  .serit i { position:absolute; top:-4px; bottom:-4px; min-width:8px; background:var(--turuncu); border-radius:3px; }
+  .kesit p { margin:.6rem 0 0; font-variant-numeric:tabular-nums; }
+  h2 { font-size:1.35rem; line-height:1.25; margin:0 0 .6rem; text-wrap:balance; }
+  dl { display:grid; grid-template-columns:max-content 1fr; gap:.3rem 1.25rem; margin:0 0 1rem; }
+  dt { color:var(--soluk); } dd { margin:0; }
+  a { color:inherit; text-decoration-color:var(--turuncu); text-underline-offset:3px; }
+  .tekrar { background:none; color:inherit; padding:.5rem 1rem; }
+  .not { margin-top:2.5rem; font-size:.95rem; color:var(--soluk); max-width:60ch; }
+  [hidden] { display:none !important; }
+  @media (max-width:520px) { form { flex-direction:column; } dl { grid-template-columns:1fr; gap:0; } dd { margin-bottom:.5rem; } }
+  @media (prefers-reduced-motion:reduce) { .bekle svg, .pervane { animation:none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>İHA Rehberi</h1>
+  <p class="giris">Drone veya İHA hakkında bir şey sor. Cevap yazmam; hazır videolardan sorunu anlatan parçayı bulup oynatırım.</p>
+
+  <form id="form">
+    <input id="soru" name="soru" maxlength="300" autocomplete="off" aria-label="Sorun" placeholder="LiPo pili kaç amperde şarj etmeliyim?">
+    <button id="sor">Klibi bul</button>
+  </form>
+  <div class="ornekler" id="ornekler"></div>
+
+  <div class="sahne" id="sahne">
+    <div class="bekle" id="bekle">
+      <svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true">
+        <path d="M24 22 96 58M96 22 24 58"/><rect x="46" y="28" width="28" height="24" rx="6" fill="#12283a"/><circle cx="60" cy="40" r="4" fill="#d9480f" stroke="none"/>
+        <path class="pervane" d="M8 22h32"/><path class="pervane" d="M80 22h32"/><path class="pervane" d="M8 58h32"/><path class="pervane" d="M80 58h32"/>
+      </svg>
+      <span id="durum" role="status">Sorunu bekliyorum</span>
+    </div>
+    <iframe id="oynatici" title="Seçilen video parçası" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen hidden></iframe>
+  </div>
+
+  <section id="sonuc" hidden>
+    <div class="kesit">
+      <div class="serit" aria-hidden="true"><i id="parca"></i></div>
+      <p id="aralik"></p>
+    </div>
+    <h2 id="baslik"></h2>
+    <dl>
+      <dt>Neden bu klip?</dt><dd id="neden"></dd>
+      <dt>Kararı veren</dt><dd id="katman"></dd>
+      <dt>Karar süresi</dt><dd id="gecikme"></dd>
+      <dt>Kaynak</dt><dd><a id="kaynak" target="_blank" rel="noopener"></a></dd>
+    </dl>
+    <button class="tekrar" id="tekrar" type="button">Parçayı baştan oynat</button>
+  </section>
+
+  <p class="not">Bütün parçalar YouTube'daki özgün videolardan, kendi kanallarından oynar. Uçuş kuralları değişebilir; uçmadan önce SHGM'nin güncel duyurularına bak.</p>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const KATMAN = { keyword: 'Anahtar kelime eşleşmesi (keyword)', llm: 'Gemini seçimi (llm)', fallback: 'Yedek klip (fallback)' };
+const ORNEK = ['Stall nedir?', 'Kumanda çekmezse ne olur?', 'Havaalanı yanında uçabilir miyim?', 'Pilin üstündeki 4S ne?'];
+const katalog = fetch('catalog.json').then((y) => y.json());
+const saat = (sn) => `${Math.floor(sn / 60)}:${String(sn % 60).padStart(2, '0')}`;
+let sonKlip;
+
+function oynat(k) {
+  const p = new URLSearchParams({ start: k.start_s, end: k.end_s, autoplay: 1, rel: 0, playsinline: 1 });
+  // Aynı adres yeniden atanınca da baştan yüklensin diye iframe önce boşaltılır.
+  $('oynatici').src = 'about:blank';
+  $('oynatici').src = `https://www.youtube.com/embed/${k.video_id}?${p}`;
+  $('oynatici').hidden = false;
+  $('bekle').hidden = true;
+}
+
+function bekle(acik) {
+  $('sor').disabled = acik;
+  if (!acik) return;
+  $('oynatici').hidden = true;
+  $('oynatici').src = 'about:blank';
+  $('bekle').hidden = false;
+  $('bekle').classList.add('ariyor');
+  $('durum').textContent = 'Uygun parçayı arıyorum';
+  $('sonuc').hidden = true;
+}
+
+async function sor(soru) {
+  bekle(true);
+  const t0 = performance.now();
+  const { clips, fallback_id } = await katalog;
+  let c;
+  // Karar çok hızlı gelse bile bekleme döngüsü bir an görünsün.
+  const enAz = new Promise((r) => setTimeout(r, 900));
+  try {
+    const y = await fetch('api/route', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ soru }), signal: AbortSignal.timeout(8000) });
+    if (!y.ok) throw new Error(y.status);
+    c = await y.json();
+  } catch {
+    c = { clip_id: fallback_id, layer: 'fallback', fallback: true, reason: 'Sunucuya ulaşılamadı, yedek klip oynuyor.', latency_ms: Math.round(performance.now() - t0) };
+  }
+  await enAz;
+
+  const k = sonKlip = clips.find((x) => x.clip_id === c.clip_id);
+  $('parca').style.left = `${100 * k.start_s / k.video_s}%`;
+  $('parca').style.width = `${100 * (k.end_s - k.start_s) / k.video_s}%`;
+  $('aralik').textContent = `${saat(k.video_s)} uzunluğundaki videonun ${saat(k.start_s)} ile ${saat(k.end_s)} arası (${k.end_s - k.start_s} saniye)`;
+  $('baslik').textContent = k.title;
+  $('neden').textContent = c.reason;
+  $('katman').textContent = KATMAN[c.layer];
+  $('gecikme').textContent = `${c.latency_ms} ms`;
+  $('kaynak').textContent = `${k.channel}, YouTube`;
+  $('kaynak').href = `${k.source_url}&t=${k.start_s}s`;
+  $('sonuc').hidden = false;
+  bekle(false);
+  oynat(k);
+}
+
+$('form').addEventListener('submit', (e) => { e.preventDefault(); sor($('soru').value); });
+$('tekrar').addEventListener('click', () => oynat(sonKlip));
+for (const o of ORNEK) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = o;
+  b.onclick = () => { $('soru').value = o; sor(o); };
+  $('ornekler').append(b);
+}
+</script>
+</body>
+</html>
