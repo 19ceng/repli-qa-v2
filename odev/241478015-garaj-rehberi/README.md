@@ -38,6 +38,8 @@ Uygulamada **Sınıfta dene** kartları soruyu tek tıklamayla gönderir. Camda 
 
 [GitHub Pages](https://kurtulusyuksel.github.io/repli-qa/) statik sürümü anahtar kelime katmanını ve katalog fallback’ini içerir. Sunucu üzerinde OpenRouter çalıştırmak için proje kökü bu klasör olan bir Vercel projesi oluşturulur ve `OPENROUTER_API_KEY`, `OPENROUTER_MODEL` sunucu ortamına eklenir. Anahtar HTML, JavaScript ve katalogda bulunmaz.
 
+Üst bölümdeki [atölye fotoğrafı](https://unsplash.com/s/photos/repair-car) [Unsplash lisansı](https://unsplash.com/license) kapsamında kullanılır.
+
 ## AI Ajan Beyanı
 
 - Codex, Ödev 8’in v2 dalına taşınması, uzun kaynak kayıtlarının çevrimdışı hazırlanması ve sınırların ölçülmesinde kullanıldı.
