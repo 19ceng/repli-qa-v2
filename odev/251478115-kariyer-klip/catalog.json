@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "Aralıklar ve transkript özetleri zaman damgalı video notlarından çıkarıldı; 'verified': true olanlar elle izlenip kontrol edildi.",
+ "note": "Aralıklar ve transkript özetleri zaman damgalı video notlarından çıkarıldı. 'verified': true olanlar canlı sitede elle izlendi (başlangıç ve konu doğru); transkriptler hâlâ özettir.",
  "clips": [
   {
    "clip_id": "MLK_KENDINI_TANIT_01",
@@ -12,7 +12,7 @@
    "title": "Kendinden bahset: profesyonel kal, hayat hikâyesi anlatma",
    "transcript": "Kendinden bahset sorusunda tüm hayat hikâyesini anlatma; işe alımcı profesyonel olarak ne yaptığını duymak ister. Üniversiteden bugüne kronolojik gidebilir ya da şu anki işinden geriye doğru anlatabilirsin.",
    "transcript_kind": "ozet",
-   "verified": false,
+   "verified": true,
    "tags": [
     "kendini tanit",
     "kendinden bahset",
@@ -21,7 +21,8 @@
     "tanitim",
     "ilk soru",
     "mulakat"
-   ]
+   ],
+   "verified_note": "2026-12-10: canlı sitede izlendi; başlangıç saniyesi ve konu doğru"
   },
   {
    "clip_id": "MLK_HIKAYE_02",
@@ -119,7 +120,7 @@
    "title": "Kariyer beklentin nedir? 5 yıl sonra?",
    "transcript": "Kariyer beklentisi sorusu hedef odaklı olup olmadığını anlamak için sorulur. Hedefini tutarlı ve samimi anlat; '5 yıl sonra sizin yerinizde olacağım' gibi yapay cevaplardan kaçın.",
    "transcript_kind": "ozet",
-   "verified": false,
+   "verified": true,
    "tags": [
     "kariyer hedef",
     "kariyer beklenti",
@@ -128,7 +129,8 @@
     "kendini nerede goruyorsun",
     "hedefin",
     "gelecek"
-   ]
+   ],
+   "verified_note": "2026-12-10: canlı sitede izlendi; başlangıç saniyesi ve konu doğru"
   },
   {
    "clip_id": "MLK_POZISYON_BECERI_07",
@@ -161,7 +163,7 @@
    "title": "Güçlü ve zayıf yönlerin neler?",
    "transcript": "Güçlü yönlerine örnek ver, gelişime açık yönlerini yapıcı anlat. Zayıflığı fırsat olarak çerçevele, 'yapamıyorum' gibi olumsuz ifadelerden kaçın. Ardından iletişim ve İngilizce çalışma üzerine örnek cevap.",
    "transcript_kind": "ozet",
-   "verified": false,
+   "verified": true,
    "tags": [
     "zayif yon",
     "guclu yon",
@@ -170,7 +172,8 @@
     "gelisime acik",
     "kusur",
     "zayif"
-   ]
+   ],
+   "verified_note": "2026-12-10: canlı sitede izlendi; başlangıç saniyesi ve konu doğru"
   },
   {
    "clip_id": "MLK_SIRKET_ARASTIRMA_09",
@@ -182,7 +185,7 @@
    "title": "Şirketimizi araştırdın mı?",
    "transcript": "Görüşmeci gerçek ilgini ölçer. Şirketi önceden araştır; tahmin yürütme, emin olmadığın rakam ve operasyon detayı verme. Örnek: web sitesini inceledim, sosyal medyadan takip ediyorum.",
    "transcript_kind": "ozet",
-   "verified": false,
+   "verified": true,
    "tags": [
     "sirket",
     "arastir",
@@ -191,7 +194,8 @@
     "firmayi",
     "sirketimiz hakkinda",
     "ne biliyorsun"
-   ]
+   ],
+   "verified_note": "2026-12-10: canlı sitede izlendi; başlangıç saniyesi ve konu doğru"
   },
   {
    "clip_id": "MLK_MOTIVASYON_10",
@@ -224,7 +228,7 @@
    "title": "ATS: CV'n neden ilk elemede düşer?",
    "transcript": "CV iş, burs ve akademik başvurularda kullanılır. Şirketler her CV'yi okumak yerine aday takip sistemi (ATS) kullanır; CV başvurduğun işe uymalı ve ilgili anahtar kelimeleri içermeli. Güzel tasarım tek başına yetmez.",
    "transcript_kind": "ozet",
-   "verified": false,
+   "verified": true,
    "tags": [
     "ats",
     "aday takip",
@@ -234,7 +238,8 @@
     "donus yok",
     "cevap gelmiyor",
     "otomatik"
-   ]
+   ],
+   "verified_note": "2026-12-10: canlı sitede izlendi; başlangıç saniyesi ve konu doğru"
   },
   {
    "clip_id": "CV_ILANA_GORE_12",
@@ -267,7 +272,7 @@
    "title": "LinkedIn linkini ekle, LinkedIn'den de başvur",
    "transcript": "CV'ye LinkedIn linkini eklemeyi unutma. İş ararken LinkedIn hesabı aç; işverenlere dünya çapında ulaşan bir başvuru kanalıdır, oradan da başvur.",
    "transcript_kind": "ozet",
-   "verified": false,
+   "verified": true,
    "tags": [
     "linkedin",
     "profil",
@@ -275,7 +280,8 @@
     "network",
     "ag",
     "sosyal medya"
-   ]
+   ],
+   "verified_note": "2026-12-10: canlı sitede izlendi; başlangıç saniyesi ve konu doğru"
   },
   {
    "clip_id": "CV_KISISEL_EGITIM_14",
@@ -370,7 +376,7 @@
    "title": "Deneyimin azken CV'yi doldurmak",
    "transcript": "Temel bilgiler: ad, adres, telefon, e-posta, profil, bölüm ve önceki işler. İkinci sınıf öğrencisinin iş deneyimi azdır; CV'yi olabildiğince doldur ama abartma ve yalan yazma.",
    "transcript_kind": "ozet",
-   "verified": false,
+   "verified": true,
    "tags": [
     "deneyimsiz",
     "deneyimim yok",
@@ -380,7 +386,8 @@
     "bos",
     "staj icin cv",
     "yeni mezun"
-   ]
+   ],
+   "verified_note": "2026-12-10: canlı sitede izlendi; başlangıç saniyesi ve konu doğru"
   },
   {
    "clip_id": "CV_FOTOGRAF_19",
@@ -392,14 +399,15 @@
    "title": "CV'ye fotoğraf koymalı mıyım?",
    "transcript": "Bazı İK çalışanları fotoğrafı gereksiz bulur; konuşmacı ise fotoğrafın önemli olduğunu düşünür. Ardından projeler ve sertifikaların listelendiği bir CV örneği gösterilir.",
    "transcript_kind": "ozet",
-   "verified": false,
+   "verified": true,
    "tags": [
     "fotograf",
     "foto",
     "resim",
     "vesikalik",
     "resimli"
-   ]
+   ],
+   "verified_note": "2026-12-10: canlı sitede izlendi; başlangıç saniyesi ve konu doğru"
   },
   {
    "clip_id": "CV_WORD_PDF_20",
@@ -411,7 +419,7 @@
    "title": "Word şablonuyla CV hazırla, PDF olarak kaydet",
    "transcript": "Word'de şablonlar bölümünden 'diğer şablonlar'a gir, 'özgeçmiş' arat. Şablonu aç, fotoğrafını ve adını gir, Dosya > Dışa Aktar ile PDF olarak kaydet.",
    "transcript_kind": "ozet",
-   "verified": false,
+   "verified": true,
    "tags": [
     "word",
     "pdf",
@@ -419,7 +427,8 @@
     "sablon",
     "dosya",
     "indir"
-   ]
+   ],
+   "verified_note": "2026-12-10: canlı sitede izlendi; başlangıç saniyesi ve konu doğru"
   },
   {
    "clip_id": "FALLBACK",
@@ -431,12 +440,13 @@
    "title": "Bunu bilemem; ama en sık sorulan mülakat sorularına bakalım",
    "transcript": "En sık sorulan altı mülakat sorusuna giriş: konuşmacı 1000'den fazla adayla görüşmüş bir işe alım uzmanı olarak bu soruları ve neden sorulduklarını anlatacağını söyler.",
    "transcript_kind": "ozet",
-   "verified": false,
+   "verified": true,
    "tags": [
     "fallback",
     "yedek"
    ],
-   "role": "fallback"
+   "role": "fallback",
+   "verified_note": "2026-12-10: canlı sitede izlendi; başlangıç saniyesi ve konu doğru"
   }
  ]
 }
