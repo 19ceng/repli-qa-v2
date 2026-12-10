@@ -55,5 +55,18 @@ class OutOfCatalogFallbackTests(unittest.TestCase):
         self.assertEqual((d["clip_id"], d["layer"], d["fallback"]), ("QR_KOD_01", "llm", False))
 
 
+class EmptyInputTests(unittest.TestCase):
+    """Davranış 2: boş / anlamsız kısa girdi LLM'e HİÇ gitmeden fallback'e düşer."""
+
+    def test_empty_inputs_never_reach_llm(self):
+        llm = fake_llm('{"clip_id": "QR_KOD_01"}')
+        decider = Decider(llm=llm)
+        for q in ["", "   ", "\n\t", "a", "??", None]:
+            with self.subTest(q=q):
+                d = decider.decide(q)
+                self.assertEqual((d["clip_id"], d["layer"], d["fallback"]), ("FALLBACK_GENEL", "fallback", True))
+        self.assertEqual(llm.calls, [], "boş girdi LLM'e gönderildi")
+
+
 if __name__ == "__main__":
     unittest.main()
