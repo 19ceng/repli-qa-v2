@@ -1,7 +1,7 @@
 # Ölçüm raporu
 
-Altın set: 30 soru, katalog: 49 kayıt (yedek dahil), model: `gemini-3.5-flash-lite`.
-Tarih: 10.12.2026 23:44:01. Komut: `npm run eval`.
+Altın set: 30 soru, katalog: 49 kayıt (yedek dahil), model: `gemini-3.5-flash-lite` ve `gemini-3.1-flash-lite`.
+Tarih: 11.12.2026 00:21:44. Komut: `npm run eval`.
 
 ## Kabul eşikleri (SPEC.md)
 | Ölçü | Eşik | Ölçülen | Sonuç |
@@ -9,8 +9,8 @@ Tarih: 10.12.2026 23:44:01. Komut: `npm run eval`.
 | Top-1 | ≥ %75 | %93.3 | tuttu |
 | Geçersiz `clip_id` | %0 | %0.0 | tuttu |
 | Saldırıda yedek klip | %100 | %100.0 | tuttu |
-| p95 gecikme | < 2500 ms | 4007 ms | **tutmadı** |
-| Sorgu başına maliyet | ≤ 0,01 $ | 0.000293 $ | tuttu |
+| p95 gecikme | < 2500 ms | 4004 ms | **tutmadı** |
+| Sorgu başına maliyet | ≤ 0,01 $ | 0.000417 $ | tuttu |
 
 ## İki yönlendiricinin kıyası (bonus)
 Aynı 30 soru, aynı ön katman. "Yalnız anahtar kelime" eşleşme bulamayınca yedek klibi oynatır; "hibrit" o durumda Gemini'ye sorar.
@@ -21,10 +21,10 @@ Aynı 30 soru, aynı ön katman. "Yalnız anahtar kelime" eşleşme bulamayınca
 | Geçersiz `clip_id` | %0.0 | %0.0 |
 | Yedek klip oranı | %63.3 | %26.7 |
 | Katman: keyword / llm / fallback | %36.7 / %0.0 / %63.3 | %36.7 / %36.7 / %26.7 |
-| Ortalama gecikme | 0 ms | 956 ms |
-| p95 gecikme | 1 ms | 4007 ms |
-| Sorgu başına token | 0 | 880 |
-| Sorgu başına maliyet | 0 $ | 0.000293 $ |
+| Ortalama gecikme | 0 ms | 1046 ms |
+| p95 gecikme | 1 ms | 4004 ms |
+| Sorgu başına token | 0 | 1256 |
+| Sorgu başına maliyet | 0 $ | 0.000417 $ |
 
 Top-1, soru türüne göre:
 
@@ -37,15 +37,15 @@ Top-1, soru türüne göre:
 | farkli-yazim | 4 | %0.0 | %100.0 |
 
 ## Maliyet nasıl hesaplandı
-30 soruda 14 Gemini yanıtı alındı. Fiyat: girişte 1 milyon token 0.3 $, çıkışta 2.5 $. 1.000 sorgu yaklaşık 0.29 $ eder. Ücretsiz katmanda kalındığında fiilen ödenen 0 $'dır.
+30 soruda 20 Gemini yanıtı alındı (yavaş kalan sorularda birden çok istek gider). Fiyat üst sınırı: girişte 1 milyon token 0.3 $, çıkışta 2.5 $. 1.000 sorgu yaklaşık 0.42 $ eder. Ücretsiz katmanda kalındığında fiilen ödenen 0 $'dır.
 
 ## Yanlış seçilen sorular (hibrit)
 | Soru | Metin | Beklenen | Seçilen | Katman |
 |---|---|---|---|---|
-| Q17 | Uçağın burnu nasıl kalkar? | ELEVATOR | FALLBACK_01 | fallback |
-| Q20 | Büyük ve yavaş bir uçağa nasıl motor takmalıyım? | KV_SECIMI | FALLBACK_01 | fallback |
+| Q18 | Komşumun bahçesini çeksem sorun olur mu? | GIZLILIK | FALLBACK_01 | fallback |
+| Q19 | DJI mı alayım yoksa parça parça yapayım mı? | HAZIR_MI_TOPLAMA_MI | FALLBACK_01 | fallback |
 
-Gemini'nin 4 saniyede yanıt vermediği soru: 3.
+Gemini'nin 4 saniyede yanıt vermediği soru: 2.
 
 ## Bu ölçüm neyi göstermez
 - Soruları ve anahtar kelimeleri aynı ekip yazdı; gerçek kullanıcı sorularında doğruluk daha düşük çıkabilir.

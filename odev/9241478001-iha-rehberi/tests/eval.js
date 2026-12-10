@@ -59,7 +59,7 @@ const kacan = (o) => o.satirlar.filter((x) => !x.dogru).map((x) =>
 
 writeFileSync(new URL('../eval_report.md', import.meta.url), `# Ölçüm raporu
 
-Altın set: ${altin.length} soru, katalog: ${katalog.clips.length} kayıt (yedek dahil), model: \`${MODELLER.join('` + yedeği `')}\`.
+Altın set: ${altin.length} soru, katalog: ${katalog.clips.length} kayıt (yedek dahil), model: \`${MODELLER.slice(0, 2).join('` ve `')}\`.
 Tarih: ${new Date().toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul' })}. Komut: \`npm run eval\`.
 
 ## Kabul eşikleri (SPEC.md)
@@ -92,7 +92,7 @@ Top-1, soru türüne göre:
 ${turler.map((t) => `| ${t} | ${adet(t)} | ${a.tur(t)} | ${h.tur(t)} |`).join('\n')}
 
 ## Maliyet nasıl hesaplandı
-${altin.length} soruda ${h.llmCagri} Gemini yanıtı alındı (yavaş kalan sorularda iki model birden sorulur). Fiyat üst sınırı: girişte 1 milyon token ${FIYAT.giris} $, çıkışta ${FIYAT.cikis} $. 1.000 sorgu yaklaşık ${(h.maliyet * 1000).toFixed(2)} $ eder. Ücretsiz katmanda kalındığında fiilen ödenen 0 $'dır.
+${altin.length} soruda ${h.llmCagri} Gemini yanıtı alındı (yavaş kalan sorularda birden çok istek gider). Fiyat üst sınırı: girişte 1 milyon token ${FIYAT.giris} $, çıkışta ${FIYAT.cikis} $. 1.000 sorgu yaklaşık ${(h.maliyet * 1000).toFixed(2)} $ eder. Ücretsiz katmanda kalındığında fiilen ödenen 0 $'dır.
 
 ## Yanlış seçilen sorular (hibrit)
 | Soru | Metin | Beklenen | Seçilen | Katman |

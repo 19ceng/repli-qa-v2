@@ -10,16 +10,24 @@ const listele = (katalog) =>
 
 const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// Ücretsiz katman dakikada 15 istekle sınırlı ve arada bir saniyelerce takılıyor. İlk model 0,8 sn
-// içinde dönmezse ya da hata verirse kotası ayrı olan ikinci model de sorulur; önce gelen kullanılır.
-const IKINCI_ISTEK_MS = 800;
-export const MODELLER = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
+// Ücretsiz katman dakikada 15 istekle sınırlı ve arada bir saniyelerce takılıyor. Yanıt gelene kadar
+// her 0,7 saniyede bir sıradaki modele de sorulur (iki modelin kotası ayrıdır); ilk gelen kullanılır.
+const ARA_MS = 700;
+export const MODELLER = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
 
 export function geminiSecici({ modeller = MODELLER, ...ayar }) {
   return async (soru, katalog) => {
-    const ilk = sor(soru, katalog, { ...ayar, model: modeller[0] });
-    const erken = await Promise.race([ilk.catch(() => null), bekle(IKINCI_ISTEK_MS)]);
-    return erken ?? Promise.any([ilk, sor(soru, katalog, { ...ayar, model: modeller[1] })]);
+    let bitti = false;
+    const istekler = modeller.map(async (model, i) => {
+      await bekle(i * ARA_MS);
+      if (bitti) return null;
+      return sor(soru, katalog, { ...ayar, model });
+    });
+    try {
+      return await Promise.any(istekler);
+    } finally {
+      bitti = true;
+    }
   };
 }
 
