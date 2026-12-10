@@ -6,7 +6,7 @@ While a waiting loop runs, the engine **decides** which existing YouTube clip an
 embeds that 10–60 s segment, with a link to the original video. Nothing is generated at question time:
 no avatar, no TTS, no LLM-written answer. The LLM may only pick a `clip_id` from the catalog.
 
-- **Live demo:** _TODO: Vercel URL after deployment (see "Deploy")_
+- **Live demo:** https://repli-qa-9231118121-pipeline-er.vercel.app/ (API health check: [`/api/route`](https://repli-qa-9231118121-pipeline-er.vercel.app/api/route))
 - **Demo video (60–90 s):** _TODO: record for v2 (the v1 video showed the old TTS avatar)_
 - Contract, thresholds, architecture: [`SPEC.md`](SPEC.md) · Measured results: [`eval_report.md`](eval_report.md)
 - **Live eval (2026-12-09, free model `nvidia/nemotron-3.5-super-vl:free`):** Top-1 100 % golden (53/53) and
@@ -81,6 +81,10 @@ The key must stay on the server, so the site runs on Vercel (GitHub Pages cannot
 4. Deploy, open the URL, try the "Paraphrase → LLM" chip: the badge should say `layer: llm`.
 
 Without the key the site still works; Stage 2 answers become `layer: fallback`.
+
+Vercel's folder picker and production branch follow the repository's default branch. This folder lives on
+`odev9/9231118121-pipeline-er`, so that branch was made the fork's default branch before importing; every push
+to it redeploys the site.
 
 ## Catalog: 21 clips + fallback
 
