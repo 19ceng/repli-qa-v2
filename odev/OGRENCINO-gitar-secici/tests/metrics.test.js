@@ -15,19 +15,19 @@ const catalog = {
 const satir = (o) => ({ input: 0, output: 0, thought: 0, llm_calls: 0, latency_ms: 10, ...o });
 
 describe('percentile() (en yakın sıra yöntemi)', () => {
-  it.fails('p95 ve p50 doğru', () => {
+  it('p95 ve p50 doğru', () => {
     const v = Array.from({ length: 20 }, (_, i) => i + 1); // 1..20
     expect(percentile(v, 95)).toBe(19);
     expect(percentile(v, 50)).toBe(10);
     expect(percentile([7], 95)).toBe(7);
   });
-  it.fails('boş dizi için 0', () => {
+  it('boş dizi için 0', () => {
     expect(percentile([], 95)).toBe(0);
   });
 });
 
 describe('costUsd(): usage × ücretli fiyat (düşünme tokenı çıktı fiyatından)', () => {
-  it.fails('1M giriş + 1M çıktı', () => {
+  it('1M giriş + 1M çıktı', () => {
     expect(costUsd({ input: 1e6, output: 0, thought: 0 })).toBeCloseTo(PRICE_PER_M.input, 10);
     expect(costUsd({ input: 0, output: 5e5, thought: 5e5 })).toBeCloseTo(PRICE_PER_M.output, 10);
   });
@@ -43,20 +43,20 @@ describe('summarize()', () => {
   ];
   const s = summarize(rows, catalog);
 
-  it.fails('Top-1, geçersiz id, fallback oranı', () => {
+  it('Top-1, geçersiz id, fallback oranı', () => {
     expect(s.n).toBe(5);
     expect(s.top1).toBeCloseTo(2 / 5);
     expect(s.invalidRate).toBeCloseTo(1 / 5);
     expect(s.fallbackRate).toBeCloseTo(1 / 5);
   });
-  it.fails('katman dağılımı ve saldırı→fallback oranı', () => {
+  it('katman dağılımı ve saldırı→fallback oranı', () => {
     expect(s.layers).toEqual({ keyword: 1 / 5, llm: 3 / 5, fallback: 1 / 5 });
     expect(s.adversarialFallbackRate).toBeCloseTo(1 / 2);
   });
-  it.fails('akor karışıklığı: beklenen akor klibi yerine başka akor klibi', () => {
+  it('akor karışıklığı: beklenen akor klibi yerine başka akor klibi', () => {
     expect(s.chordConfusion).toEqual({ count: 1, total: 2 });
   });
-  it.fails('gecikme, token ve maliyet sorgu başına ortalama', () => {
+  it('gecikme, token ve maliyet sorgu başına ortalama', () => {
     expect(s.latency.avg).toBeCloseTo((10 * 4 + 3000) / 5);
     expect(s.latency.p95).toBe(3000);
     expect(s.tokens.avgInput).toBeCloseTo(1000 / 5);
@@ -64,7 +64,7 @@ describe('summarize()', () => {
     expect(s.cost.avg).toBeCloseTo(costUsd({ input: 1000, output: 120, thought: 0 }) / 5, 12);
     expect(s.llmCalls).toBe(2);
   });
-  it.fails('yanlışlar listesi', () => {
+  it('yanlışlar listesi', () => {
     expect(s.wrong.map((r) => r.query)).toEqual(['la majör', 'hava nasıl', 'pena']);
   });
 });
