@@ -77,6 +77,7 @@ function summary(r: Run) {
   L.push("## Dürüstlük notları", "",
     "- Altın set ve katalog etiketleri aynı kişi tarafından yazıldı; anahtar kelime katmanının sonucu bu yüzden iyimser olabilir. Altın set, yönlendirici hiç çalıştırılmadan önce commit'lendi (git log).",
     "- İlk ölçümde anahtar kelime katmanı %71,9 idi; etiketler kelimenin tamamıyla eşleşiyordu ve Türkçe ekli kelimeleri (\"mülakatta\") kaçırıyordu. Genel kural olarak kelime başı eşleşmeye geçildi (%84,4). Etiket listesine tek tek vaka için kelime eklenmedi; kalan hatalar raporda olduğu gibi duruyor.",
+    "- İlk canlı JEV ölçümü %62,5 çıktı, ama JEV hiç seçim yapmamıştı: `.env`'deki `JEV_BASE_URL` kök adresti ve istek yanlış uca gidiyordu; JEV'e giden her soru HTTP hatasıyla yedek klibe düştü (raporda katman payı llm %0). Adres düzeltildikten sonra ölçüm tekrarlandı; altın set ve eşikler değiştirilmedi.",
     "- Saldırı/alan dışı sorular ön katmanda LLM'e gitmeden yakalanır; LLM kapalıyken de fallback'e düşer.",
     "- JEV satırı yalnızca gerçek anahtarla ölçülür; sahte (mock) JEV sonuçları bu rapora doğruluk olarak yazılmaz.", "");
   writeFileSync("eval_report.md", L.join("\n"));
