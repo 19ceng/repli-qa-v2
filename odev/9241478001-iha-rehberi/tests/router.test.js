@@ -64,3 +64,23 @@ test('üretim yasağı: cevapta katalog dışı içerik yoktur', async () => {
   assert.doesNotMatch(JSON.stringify(c), /ÜRETİLMİŞ|şöyle çalışır|kotu\.example/);
   assert.equal(c.layer, 'llm');
 });
+
+// 5. davranış: LLM bozulursa sistem çökmez, yedek klip oynar
+for (const [ad, secici] of [
+  ['katalog dışı clip_id', sahteLLM({ clip_id: 'HACK_99', confidence: 1 })],
+  ['boş cevap', sahteLLM(null)],
+  ['API hatası', async () => { throw new Error('503'); }],
+  ['zaman aşımı', () => new Promise((r) => setTimeout(r, 400, { clip_id: 'RUDDER', confidence: 1 }))],
+  ['LLM yedeği seçti', sahteLLM({ clip_id: 'FALLBACK_01', confidence: 0.9 })],
+]) {
+  test(`yedek klip: ${ad}`, { todo: true }, async () => {
+    const c = await karar('kuyruktaki dikey parça hangisi', { katalog, secici, sure: 50 });
+    assert.equal(c.clip_id, katalog.fallback_id);
+    assert.equal(c.layer, 'fallback');
+  });
+}
+
+test('güven değeri 0-1 arasına sıkıştırılır', { todo: true }, async () => {
+  const c = await karar('kuyruktaki dikey parça hangisi', { katalog, secici: sahteLLM({ clip_id: 'RUDDER', confidence: 95 }) });
+  assert.equal(c.confidence, 1);
+});
