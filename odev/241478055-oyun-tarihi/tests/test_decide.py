@@ -86,6 +86,21 @@ class Stage2Tests(unittest.TestCase):
         self.assertEqual((out["clip_id"], out["layer"]), ("FALLBACK_01", "fallback"))
         self.assertIn("zaman aşımı", out["reason"])
 
+    def test_slow_llm_cut_at_total_budget(self):
+        # Eval'de urllib'in soket başına zaman aşımı 2500 ms bütçeyi 2818 ms'ye taşırdı: bütçe toplam süre olmalı.
+        import os
+        import time
+        def hangs(q, timeout_s):
+            time.sleep(1.0)
+            return {"clip_id": "TETRIS_DOGUS_01"}
+        os.environ["DECIDE_TIMEOUT_MS"] = "100"
+        try:
+            out = decide.decide(VAGUE, llm=hangs)
+        finally:
+            del os.environ["DECIDE_TIMEOUT_MS"]
+        self.assertEqual(out["clip_id"], "FALLBACK_01")
+        self.assertLess(out["latency_ms"], 400)
+
     def test_api_error_falls_back(self):
         def broken(q, timeout_s):
             raise ConnectionError("429 quota")
