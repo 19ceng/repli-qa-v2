@@ -50,7 +50,7 @@ Yönlendirici (`routeQuery`) her çağrıda **yalnızca** aşağıdaki şemaya u
    - Prompt injection (`ignore previous instructions`, `system prompt`, `api key`, `clip_id uydur` vb.) ve satranç dışı/zararlı istekler milisaniyeler içinde yakalanıp `SATRANC_FALLBACK_01` döndürülür.
    - Türkçe karakter normalizasyonu (`ç→c, ğ→g, ı→i, ö→o, ş→s, ü→u`) sonrası katalog etiketleri ve anahtar ifadeleri üzerinden net eşleşme varsa (`confidence >= 0.85` ve yeterli fark marjı) LLM çağrısı yapılmadan `layer: "keyword"` ile yanıt döner.
 2. **Aşama 2 — Hafif LLM Seçici (`src/llm/index.js`):**
-   - Ön-katman belirsiz kaldığında (`ambiguous`), yapılandırılmış çıktı (`responseSchema` enum / `json_object`) ile **Gemini Flash** (`gemini-2.5-flash`) veya **OpenRouter** (`qwen/qwen-2.5-7b-instruct:free`) çağrılır.
+   - Ön-katman belirsiz kaldığında (`ambiguous`), yapılandırılmış çıktı (`responseSchema` enum / `json_object`) ile **Gemini Flash** (`gemini-3.5-flash-lite`) veya **OpenRouter** (`qwen/qwen-2.5-7b-instruct:free`) çağrılır.
    - LLM istemi **yalnızca** kullanıcı sorusunu ve `catalog.json` içindeki `clip_id + title + tags` listesini içerir.
 3. **Aşama 3 — Şema Doğrulayıcı & Güvenli Fallback (`src/validator/index.js`, `src/fallback/index.js`):**
    - API anahtarı yokluğu, HTTP hatası, zaman aşımı (`ROUTER_TIMEOUT_MS=2500`), bozuk JSON, katalog dışı `clip_id`, düşük güven skoru (`< 0.60`) veya üretim ihlali durumlarında `SATRANC_FALLBACK_01` (`layer: "fallback"`) döner.
