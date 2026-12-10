@@ -208,3 +208,23 @@ test('POST: OpenRouter isteği düşünmeyi kapatır ve kısa yanıt ister', asy
   assert.deepEqual(s.calls[0].body.reasoning, {enabled: false});
   assert.ok(s.calls[0].body.max_tokens <= 100);
 });
+
+// ---- Ödev 9 · TDD: LLM seçici yapılandırılmış çıktı ve maliyet ölçümü (önce kırmızı yazıldı) ----
+test('TDD-4: OpenRouter isteği çıktıyı JSON şeması + enum (aday ID\'leri ve NONE) ile kısıtlar', async () => {
+  const s = setup();
+  await s.POST(post({query: AMBIGUOUS, candidates: CANDS}));
+  const rf = s.calls[0].body.response_format;
+  assert.equal(rf?.type, 'json_schema');
+  assert.deepEqual(rf.json_schema.schema.properties.clip_id.enum, [...CANDS, 'NONE']);
+  assert.equal(rf.json_schema.strict, true);
+  assert.equal(s.calls[0].body.provider?.require_parameters, true, 'şemayı desteklemeyen model sessizce atlanmamalı');
+});
+
+test('TDD-5: callOpenRouter token kullanımını ve maliyeti döndürür (eval maliyet raporu için)', async () => {
+  const {callOpenRouter} = await import('../src/llm.js');
+  const fetchImpl = async () => new Response(JSON.stringify({choices: [{message: {content: '{"clip_id": "PERS_03", "confidence": 0.9}'}}],
+    usage: {prompt_tokens: 114, completion_tokens: 23, cost: 0}}), {status: 200});
+  const r = await callOpenRouter({apiKey: KEY, models: ['m:free'], fetchImpl}, AMBIGUOUS, catalog.clips.filter(c => CANDS.includes(c.clip_id)));
+  assert.equal(r.status, 'ok');
+  assert.deepEqual(r.usage, {prompt_tokens: 114, completion_tokens: 23, cost: 0});
+});
