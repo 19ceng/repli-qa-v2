@@ -1,0 +1,54 @@
+# repli-qa v2: Decision, not Generate (Yapay Zeka Kavramları Video İndeksi)
+
+YZM301 Ödev 9 kapsamında geliştirilen bu proje, serbest metin veya açıklama üreten bir sohbet botu **değildir**. Kullanıcının yapay zeka kavramlarına dair sorularını deterministik ön filtre ve yapılandırılmış Gemini 2.5 Flash yönlendiricisi üzerinden yalnızca `catalog.json` içindeki önceden küratörlüğü yapılmış 10–60 saniyelik YouTube video kesitlerine yönlendiren bir **Karar Motorudur (Decision Engine)**.
+
+## Kurulum ve Çalıştırma (3 Komut)
+
+```bash
+npm install
+npm test
+npm run dev
+```
+
+> **Not (Gemini API Anahtarı):** Dolaylı/kavramsal soruları Aşama 2 (Gemini 2.5 Flash) katmanında çözmek için `.env.example` dosyasını `.env` olarak kopyalayıp `GEMINI_API_KEY` değerini tanımlayın. `GEMINI_API_KEY` tanımlı değilken sistem çökmeden güvenli `FALLBACK_01` modunda çalışmaya devam eder. Vercel dağıtımında `GEMINI_API_KEY` değişkenini Vercel Environment Variables içine ekleyin; istemci paketine (`VITE_*`) kesinlikle gömülmez.
+
+Değerlendirme setini çalıştırıp `eval_report.md` dosyasını güncellemek için:
+
+```bash
+npm run eval
+```
+
+---
+
+## Mimari Özet
+
+1. **Aşama 0 — Güvenlik ve Sınır Kapısı (< 10 ms):** Boş sorgular, 300 karakteri aşan girdiler, XSS/HTML kalıpları, prompt injection (`ignore previous instructions`, `system prompt`) ve alan dışı sohbet/üretim istekleri LLM'e gitmeden doğrudan `FALLBACK_01` döndürür.
+2. **Aşama 1 — Deterministik Anahtar Kelime Katmanı (< 10 ms):** Türkçe karakter katlama (`ç→c, ğ→g, ı→i, ö→o, ş→s, ü→u`) ve kelime sınırı eşleşmesi ile doğrudan kavram sorularını ve yaygın yazım varyasyonlarını (`rag nedr`, `halusinasyon`, `ajanik ai`) sıfır API maliyetiyle çözer.
+3. **Aşama 2 — Yapılandırılmış LLM Seçici (`api/decide.ts` / Gemini 2.5 Flash):** Dolaylı sorularda Gemini API'ye yalnızca soru + katalogdaki `{ clip_id, title, tags }` özeti gönderilir ve `responseJsonSchema` ile `clip_id` alanı geçerli katalog ID'lerinin `enum` listesine zorlanır.
+
+---
+
+## Katalog Damıtma Süreci
+
+`catalog.json` içinde 22 yapay zekâ kavramı ve 1 `FALLBACK_01` kaydı var. Videolar herkese açık YouTube içeriğidir; hiçbiri indirilmez veya yeniden yüklenmez, gömme oynatıcı `start`/`end` parametreleriyle oynatılır. Kavramların çoğunda Türkçe videolar seçildi ("ne ulan bu?" serisi, Samet Akın, Bebar Bilim, Gurkan Karaman vb.). Türkçe kaynağı olmayan veya Türkçe videosunda aralığı doğrulanamayan kavramlarda IBM Technology, Fireship ve AI Coffee Break gibi İngilizce kanallar kullanıldı. Her video kimliği YouTube `oEmbed` ile varlık ve gömme izni açısından kontrol edildi. **Aralık doğrulama:** Klibin "X nedir?" sorusunu doğrudan cevaplaması için her aralık bir çapaya bağlandı. Çapa, ya video açıklamasındaki bölüm (chapter) başlığıdır (ör. RAG "rag nedir?" 3:07, MCP "nedir bu mcp?" 0:18, Overfitting 2:10), ya da videonun otomatik altyazısının o saniyede okunmasıdır (RAG, MCP, Fine-Tuning, Halüsinasyon). Altyazıdan doğrulanan kayıtlarda `transcript` alanı videoda gerçekten söylenen cümledir ve hafifçe düzeltilmiştir. Çapa, kayıttaki `anchor` alanına yazıldı. Bu şekilde 22 kayıt `needs_review: false` oldu. Türkçe videosunda bölüm ya da altyazı bulunmayan Transformer, Attention, Embeddings ve Context Window için 3Blue1Brown'un (Türkçe altyazılı) transformer/attention bölümleri, Tokenization için Andrej Karpathy, Diffusion için Computerphile kullanıldı. Fine-Tuning klibi RAG videosunun "neden fine-tune etmiyoruz?" bölümüne, Prompt Injection ve Distillation klipleri bölümleri olan IBM videolarına taşındı. Agents için Jeff Su'nun "Level 3: AI Agents" bölümü, Vector DB için IBM, Fallback için 3Blue1Brown'un "Large Language Models explained briefly" videosu kullanıldı. Yalnızca Edge AI (IBM, "Edge AI vs. Distributed AI") altyazı ya da bölümle doğrulanamadığı için `needs_review: true` olarak kaldı. Her kayıttaki `summary_tr`, çevrimdışı yazılmış sabit bir Türkçe özettir ve arayüzde "Kısaca" kartında gösterilir. Soru anında üretilmez.
+
+---
+
+## Regresyon Test Yöntemi
+
+Her değişiklik veya commit öncesinde şu üç doğrulama adımı çalıştırılır:
+1. **`npm test` (`vitest run`):** Katalog şemasını (`22 + 1` kayıt ve `10–60s` kesit süresi), Aşama 0 güvenlik/injection kapısını, Aşama 1 anahtar kelime eşleşmelerini, Aşama 2 enum şema kısıtını ve API anahtarı yokluğu/zaman aşımı/geçersiz ID senaryolarında `FALLBACK_01` garantisini test eder.
+2. **`npm run eval` (`tsx tests/run_eval.ts`):** `tests/golden_eval.json` içindeki 28 soruluk altın seti hem Hibrit Karar Motoru hem de Sadece Anahtar Kelime Motoru üzerinde koşturup `SPEC.md` kabul eşiklerine göre `eval_report.md` çıktısını günceller.
+3. **`npm run build` (`tsc -b && vite build`):** Katı TypeScript derlemesi ve üretim paketlemesini doğrular.
+
+Test takımı ayrıca şunları kilitler: kullanıcıya giden `reason` her zaman sabit bir şablondur (LLM'in serbest metni arayüze gitmez, yalnızca eval raporunda "LLM ham gerekçe" olarak görünür), her katalog kaydının `source_url`'i kendi `video_id`'sini içerir ve her kayıtta `summary_tr` ile `needs_review` alanları bulunur.
+
+---
+
+## AI Ajan Beyanı
+
+- **Kullanım:** Ajan; `SPEC.md` iskeleti, Zod şemaları, karar motoru (`src/engine/*`, `api/decide.ts`), React arayüzü, test dosyası ve eval koşucusunun yazımında, sonra da Türkçe video aramasında kullanıldı.
+- **"Bitti" dendiği halde bitmeyen 1 — transkriptler:** İlk sürümde ajan kataloğu "damıtılmış" olarak teslim etti. Oysa `transcript` alanları videoda söylenen cümleler değil, ajanın yazdığı özetlerdi; 17 klibin aralığı da izlenmeden tahmin edilmişti. Bunu `catalog.json`'u açıp videoları ilgili saniyede oynatarak fark ettim. Bu kayıtlar artık `needs_review: true` ile işaretli.
+- **"Bitti" dendiği halde bitmeyen 2 — canlı API:** `npm test` ve `npm run build` yeşildi, ama Vercel API fonksiyonları dosya dosya derleyip Node ESM ile çalıştırdığı için uzantısız importlar (`../src/engine/decisionEngine`) canlıda `ERR_MODULE_NOT_FOUND` verecekti. Fonksiyonu `npx tsc api/decide.ts --module nodenext --outDir <geçici>` ile derleyip `node` ile çağırınca hata görüldü. Importlara `.js` uzantısı ve JSON için `with { type: "json" }` eklenince aynı komutla düzeldiği doğrulandı.
+- **"Bitti" dendiği halde bitmeyen 3 — eval:** `eval_report.md` "GEÇTİ" diyordu, ama rapor `GEMINI_API_KEY` olmadan koşulmuştu: LLM katmanı %0'dı ve bonus tablosundaki iki yönlendirici birebir aynıydı. Raporun başındaki "API Anahtarı Yok" satırından fark edildi. Gerçek LLM ölçümü için eval anahtarla yeniden koşulmalıdır.
+- **Test değişiklikleri:** Ajan testleri gevşetmedi, yalnızca ekledi: şablon `reason` için 2 test, katalog bütünlüğü (`summary_tr`, `needs_review`, `source_url`↔`video_id`) için 1 test. Bu testlerin her biri önce kırmızı koşuldu, sonra kod veya veri değiştirildi.
