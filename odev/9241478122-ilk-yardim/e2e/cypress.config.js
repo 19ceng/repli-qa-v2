@@ -15,7 +15,7 @@ module.exports = defineConfig({
   videosFolder: process.env.DEMO_VIDEOS || "cypress/videos",
   env: { NO_COMMAND_LOG: 1 }, // videoda yalnızca uygulama görünsün
   e2e: {
-    baseUrl: process.env.DEMO_URL || "http://127.0.0.1:8000",
+    baseUrl: process.env.DEMO_URL || "http://localhost:8000",
     supportFile: false,
     specPattern: "cypress/e2e/**/*.cy.js",
     setupNodeEvents(on) {
