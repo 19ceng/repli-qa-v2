@@ -476,19 +476,32 @@ export async function routeQuery(query, catalog, options = {}) {
     );
   }
 
-  // Aşama 2: Hafif LLM seçici
+  // Aşama 2: Hafif LLM seçici (hata veya zaman aşımında çökmeden fallback)
   if (typeof llmSelector === "function") {
-    const raw = await llmSelector(query, catalog);
-    return sanitizeDecision(
-      {
-        clip_id: raw?.clip_id,
-        confidence: raw?.confidence,
-        reason: raw?.reason,
-        layer: "llm",
-        latency_ms: performance.now() - t0,
-      },
-      catalog
-    );
+    try {
+      const raw = await llmSelector(query, catalog);
+      return sanitizeDecision(
+        {
+          clip_id: raw?.clip_id,
+          confidence: raw?.confidence,
+          reason: raw?.reason,
+          layer: "llm",
+          latency_ms: performance.now() - t0,
+        },
+        catalog
+      );
+    } catch (_err) {
+      return sanitizeDecision(
+        {
+          clip_id: FALLBACK_CLIP_ID,
+          confidence: 0.5,
+          reason: "LLM katmanı zaman aşımı veya API hatası verdi; güvenli fallback seçildi.",
+          layer: "fallback",
+          latency_ms: performance.now() - t0,
+        },
+        catalog
+      );
+    }
   }
 
   return sanitizeDecision(
