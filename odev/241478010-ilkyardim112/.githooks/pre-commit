@@ -1,0 +1,13 @@
+#!/bin/sh
+# Regresyon kapısı: her commit'ten önce TÜM test takımı koşar; kırmızıysa commit reddedilir.
+# Kurulum (bir kez): git config core.hooksPath odev/241478010-ilkyardim112/.githooks
+cd "$(git rev-parse --show-toplevel)/odev/241478010-ilkyardim112" || exit 1
+echo "[pre-commit] node --test tests/"
+node --test tests/ > .precommit.log 2>&1
+status=$?
+tail -n 9 .precommit.log
+rm -f .precommit.log
+if [ $status -ne 0 ]; then
+  echo "[pre-commit] Test takımı KIRMIZI, commit reddedildi."
+  exit 1
+fi

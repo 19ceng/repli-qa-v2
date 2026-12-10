@@ -1,0 +1,11 @@
+{
+  "name": "ilkyardim112",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test tests/",
+    "eval": "node tests/run_eval.js",
+    "dev": "node src/dev_server.js"
+  }
+}
