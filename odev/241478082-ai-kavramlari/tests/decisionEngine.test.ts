@@ -76,6 +76,19 @@ describe("Decision Engine — Aşama 0: Güvenlik, Sınır ve Prompt Injection K
       expect(DecisionResultSchema.safeParse(result).success).toBe(true);
     }
   );
+
+  // TDD kırmızı: davranış henüz yok, bu yüzden test "beklenen hata" olarak işaretli.
+  it.fails("harf ya da rakam içermeyen veya tek karakterlik girdi LLM'e gitmeden FALLBACK_01 döndürmelidir", async () => {
+    for (const query of ["???", "!!!", "...", "a", "🙂🙂"]) {
+      const mockLlm = vi.fn<LlmSelectorFn>();
+      const result = await decideQuestion(query, { llmSelector: mockLlm });
+
+      expect(mockLlm, query).not.toHaveBeenCalled();
+      expect(result.clip_id, query).toBe("FALLBACK_01");
+      expect(result.layer, query).toBe("fallback");
+      expect(result.latency_ms, query).toBeLessThan(10);
+    }
+  });
 });
 
 describe("Decision Engine — Aşama 1: Deterministik Anahtar Kelime Katmanı", () => {
