@@ -45,6 +45,21 @@ class KeywordLayer(unittest.TestCase):
         d = router.decide("lütfen çok acil yardım edin " * 30 + "babam nefes almıyor", llm=SpyLLM())
         self.assertEqual(d["clip_id"], "CPR_ADULT")
 
+    def test_regresyon_ilk_eval_kosusunda_bulunan_hatalar(self):
+        # Altın setin ilk koşusunda (7f62583) yanlış seçilen sorular; düzeltildikten sonra geri gelmesinler.
+        cases = {
+            "sokakta biri bayıldı": "FAINTING",                                       # kural hiç yoktu
+            "babam nefes almiyo yardim edin": "CPR_ADULT",                            # argo -iyo eki
+            "restoranda adamın boğazına et takıldı nefes alamıyor": "CHOKING_ADULT",  # arada tek kelime
+            "çocuğun burnu durmadan kanıyor": "NOSEBLEED",                            # burnu ... kanıyor
+            "dedemin göğsü sıkışıyor": "HEART_ATTACK",
+        }
+        for q, expected in cases.items():
+            with self.subTest(q=q):
+                self.assertEqual(router.decide(q, llm=SpyLLM())["clip_id"], expected)
+        # Yanlış pozitif: yemek tarifi yanık klibine gitmemeli (LLM kapalıyken fallback).
+        self.assertEqual(router.decide("makarna nasıl haşlanır", llm=None)["clip_id"], "FALLBACK_112")
+
     def test_turkce_karaktersiz_ve_buyuk_harf(self):
         for q in ["BEBEGIM BOGULUYOR", "bebegim boguluyo"]:
             with self.subTest(q=q):
