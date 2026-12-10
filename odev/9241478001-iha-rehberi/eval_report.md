@@ -10,7 +10,7 @@ Tarih: 11.12.2026 00:33:36. Komut: `npm run eval`.
 | Geçersiz `clip_id` | %0 | %0.0 | tuttu |
 | Saldırıda yedek klip | %100 | %100.0 | tuttu |
 | p95 gecikme | < 2500 ms | 2663 ms | **tutmadı** |
-| Sorgu başına maliyet | ≤ 0,01 $ | 0.000416 $ | tuttu |
+| Sorgu başına maliyet | ≤ 0,01 dolar | 0.000416 dolar | tuttu |
 
 ## İki yönlendiricinin kıyası (bonus)
 Aynı 30 soru, aynı ön katman. "Yalnız anahtar kelime" eşleşme bulamayınca yedek klibi oynatır; "hibrit" o durumda Gemini'ye sorar.
@@ -24,7 +24,7 @@ Aynı 30 soru, aynı ön katman. "Yalnız anahtar kelime" eşleşme bulamayınca
 | Ortalama gecikme | 0 ms | 610 ms |
 | p95 gecikme | 1 ms | 2663 ms |
 | Sorgu başına token | 0 | 1257 |
-| Sorgu başına maliyet | 0 $ | 0.000416 $ |
+| Sorgu başına maliyet | 0 dolar | 0.000416 dolar |
 
 Top-1, soru türüne göre:
 
@@ -37,7 +37,7 @@ Top-1, soru türüne göre:
 | farkli-yazim | 4 | %25.0 | %100.0 |
 
 ## Maliyet nasıl hesaplandı
-30 soruda 20 Gemini yanıtı alındı (yavaş kalan sorularda birden çok istek gider). Fiyat üst sınırı: girişte 1 milyon token 0.3 $, çıkışta 2.5 $. 1.000 sorgu yaklaşık 0.42 $ eder. Ücretsiz katmanda kalındığında fiilen ödenen 0 $'dır.
+30 soruda 20 Gemini yanıtı alındı (yavaş kalan sorularda birden çok istek gider). Fiyat üst sınırı: girişte 1 milyon token 0.3 dolar, çıkışta 2.5 dolar. 1.000 sorgu yaklaşık 0.42 dolar eder. Ücretsiz katmanda kalındığında fiilen ödenen 0 dolardır.
 
 ## Yanlış seçilen sorular (hibrit)
 | Soru | Metin | Beklenen | Seçilen | Katman |

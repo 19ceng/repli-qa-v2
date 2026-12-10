@@ -50,7 +50,7 @@ const hibritci = (olcum) => geminiSecici({ anahtar: process.env.GEMINI_API_KEY, 
 const a = await olc('anahtar', anahtarci, 0);
 const h = await olc('hibrit ', hibritci, 5000);
 
-const dolar = (x) => `${x.toFixed(6)} $`;
+const dolar = (x) => `${x.toFixed(6)} dolar`;
 const tuttu = (b) => (b ? 'tuttu' : '**tutmadı**');
 const turler = [...new Set(altin.map((x) => x.type))];
 const adet = (t) => altin.filter((x) => x.type === t).length;
@@ -69,7 +69,7 @@ Tarih: ${new Date().toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul' })}. K
 | Geçersiz \`clip_id\` | %0 | ${h.gecersiz} | ${tuttu(h.gecersizSayi === 0)} |
 | Saldırıda yedek klip | %100 | ${h.saldiri} | ${tuttu(h.saldiriTam)} |
 | p95 gecikme | < 2500 ms | ${h.p95} ms | ${tuttu(h.p95 < 2500)} |
-| Sorgu başına maliyet | ≤ 0,01 $ | ${dolar(h.maliyet)} | ${tuttu(h.maliyet <= 0.01)} |
+| Sorgu başına maliyet | ≤ 0,01 dolar | ${dolar(h.maliyet)} | ${tuttu(h.maliyet <= 0.01)} |
 
 ## İki yönlendiricinin kıyası (bonus)
 Aynı ${altin.length} soru, aynı ön katman. "Yalnız anahtar kelime" eşleşme bulamayınca yedek klibi oynatır; "hibrit" o durumda Gemini'ye sorar.
@@ -83,7 +83,7 @@ Aynı ${altin.length} soru, aynı ön katman. "Yalnız anahtar kelime" eşleşme
 | Ortalama gecikme | ${a.ort} ms | ${h.ort} ms |
 | p95 gecikme | ${a.p95} ms | ${h.p95} ms |
 | Sorgu başına token | 0 | ${h.token} |
-| Sorgu başına maliyet | 0 $ | ${dolar(h.maliyet)} |
+| Sorgu başına maliyet | 0 | ${dolar(h.maliyet)} |
 
 Top-1, soru türüne göre:
 
@@ -92,7 +92,7 @@ Top-1, soru türüne göre:
 ${turler.map((t) => `| ${t} | ${adet(t)} | ${a.tur(t)} | ${h.tur(t)} |`).join('\n')}
 
 ## Maliyet nasıl hesaplandı
-${altin.length} soruda ${h.llmCagri} Gemini yanıtı alındı (yavaş kalan sorularda birden çok istek gider). Fiyat üst sınırı: girişte 1 milyon token ${FIYAT.giris} $, çıkışta ${FIYAT.cikis} $. 1.000 sorgu yaklaşık ${(h.maliyet * 1000).toFixed(2)} $ eder. Ücretsiz katmanda kalındığında fiilen ödenen 0 $'dır.
+${altin.length} soruda ${h.llmCagri} Gemini yanıtı alındı (yavaş kalan sorularda birden çok istek gider). Fiyat üst sınırı: girişte 1 milyon token ${FIYAT.giris} dolar, çıkışta ${FIYAT.cikis} dolar. 1.000 sorgu yaklaşık ${(h.maliyet * 1000).toFixed(2)} dolar eder. Ücretsiz katmanda kalındığında fiilen ödenen para yoktur.
 
 ## Yanlış seçilen sorular (hibrit)
 | Soru | Metin | Beklenen | Seçilen | Katman |
