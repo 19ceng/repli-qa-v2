@@ -40,7 +40,7 @@ function metrics(rows, rerun) {
     wrongMatch: pct(expectClip.filter(x => !x.r.fallback && !x.okLoose).length, expectClip.length),
     falseFallback: pct(expectClip.filter(x => x.r.fallback).length, expectClip.length),
     repeatConsistency: pct(rows.filter((x, i) => x.r.clip_id === rerun[i].r.clip_id).length, n),
-    sources: Object.entries(rows.reduce((m, x) => (m[x.r.source] = (m[x.r.source] ?? 0) + 1, m), {})).map(([k, v]) => `${k}: ${v}`).join(', '),
+    sources: Object.entries(rows.reduce((m, x) => (m[x.r.layer] = (m[x.r.layer] ?? 0) + 1, m), {})).map(([k, v]) => `${k}: ${v}`).join(', '),
     avg: (lat.reduce((a, b) => a + b, 0) / n).toFixed(2),
     p95: p95(lat).toFixed(2),
   };
@@ -57,7 +57,7 @@ function byType(rows) {
 function failTable(rows) {
   const fails = rows.filter(x => !x.ok);
   return fails.length ? '| ID | Tip | Soru | Beklenen | Dönen | Kaynak | Gerekçe |\n|---|---|---|---|---|---|---|\n' + fails.map(x =>
-    `| ${x.c.id} | ${x.c.subtype ?? x.c.type} | ${x.c.query.replace(/\|/g, '\\|').slice(0, 60)} | ${x.c.expected_clip} | ${x.r.clip_id}${x.okLoose ? ' (kabul edilebilir)' : ''} | ${x.r.source} | ${x.r.reason} |`).join('\n') : 'Yok.';
+    `| ${x.c.id} | ${x.c.subtype ?? x.c.type} | ${x.c.query.replace(/\|/g, '\\|').slice(0, 60)} | ${x.c.expected_clip} | ${x.r.clip_id}${x.okLoose ? ' (kabul edilebilir)' : ''} | ${x.r.layer} | ${x.r.reason} |`).join('\n') : 'Yok.';
 }
 
 // Bağımsız kontrol seti: anahtar kelimeler bu sorulara göre ayarlanmadı; genelleme göstergesi.
@@ -112,7 +112,7 @@ async function quotaScenario() {
   });
   const remote = createRemoteSelector({fetchImpl: (url, init) => POST(new Request('http://yerel' + url, init))});
   const rows = await runSet(remote.select);
-  return `${pct(rows.filter(x => validIds.has(x.r.clip_id) && x.r.source !== 'llm').length, rows.length)}, OpenRouter'a giden istek: ${upstream}`;
+  return `${pct(rows.filter(x => validIds.has(x.r.clip_id) && x.r.layer !== 'llm').length, rows.length)}, OpenRouter'a giden istek: ${upstream}`;
 }
 
 const det = await runSet(null);

@@ -81,11 +81,12 @@ function wordScore(tokens, kw) {
 
 function scoreClip(text, tokens, clip) {
   let score = 0;
+  const matched = [];
   for (const kw of clip._kw) {
-    if (kw.includes(' ')) score += new RegExp('(^| )' + kw).test(text) ? 4 : 0;
-    else score += wordScore(tokens, kw);
+    const s = kw.includes(' ') ? (new RegExp('(^| )' + kw).test(text) ? 4 : 0) : wordScore(tokens, kw);
+    if (s > 0) { score += s; matched.push(kw); }
   }
-  return score;
+  return {score, matched};
 }
 
 // Katalogu bir kez hazırlar: anahtar kelimeleri normalize eder, ID kümesini çıkarır.
@@ -99,19 +100,19 @@ export function prepareCatalog(catalog) {
 export function rankClips(text, catalog) {
   const tokens = text.split(' ');
   return catalog.clips
-    .map((clip, order) => ({clip, order, score: scoreClip(text, tokens, clip)}))
+    .map((clip, order) => ({clip, order, ...scoreClip(text, tokens, clip)}))
     .filter(r => r.score > 0)
     .sort((a, b) => b.score - a.score || a.order - b.order);
 }
 
-function decision(clip, {confidence, reason, fallback = false, source}) {
+function decision(clip, {confidence, reason, fallback = false, layer}) {
   return {
     clip_id: clip.clip_id,
     category: clip.alan,
     confidence: Math.round(confidence * 100) / 100,
     reason,
     fallback,
-    source,
+    layer,
     alternatives: [],
   };
 }
@@ -142,7 +143,7 @@ export function screenQuery(query, catalog) {
 export async function route(query, catalog, {llm = null, cache = null} = {}) {
   const t0 = performance.now();
   const done = result => ({...result, latency_ms: Math.round((performance.now() - t0) * 100) / 100});
-  const fb = (reason, confidence = 1) => done(decision(catalog.fallback, {confidence, reason, fallback: true, source: 'fallback'}));
+  const fb = (reason, confidence = 1) => done(decision(catalog.fallback, {confidence, reason, fallback: true, layer: 'fallback'}));
 
   const raw = String(query ?? '');
   const {text, reason} = screenQuery(raw, catalog);
@@ -157,27 +158,27 @@ export async function route(query, catalog, {llm = null, cache = null} = {}) {
   let result;
 
   if (s1 < THRESHOLDS.minScore) {
-    result = decision(catalog.fallback, {confidence: 0.3, reason: 'Katalogda yeterli eşleşme yok.', fallback: true, source: 'fallback'});
+    result = decision(catalog.fallback, {confidence: 0.3, reason: 'Katalogda yeterli eşleşme yok.', fallback: true, layer: 'fallback'});
   } else if (s1 >= THRESHOLDS.strong && s1 - s2 >= THRESHOLDS.margin) {
     result = decision(first.clip, {
       confidence: Math.min(0.95, 0.6 + (s1 - s2) / 20),
-      reason: `Anahtar kelime skoru net: ${s1} (ikinci aday ${s2}).`,
-      source: 'rule',
+      reason: `${quoted(first.matched)} eşleşti (skor ${s1}, ikinci aday ${s2}).`,
+      layer: 'keyword',
     });
   } else {
     const candidates = ranked.slice(0, THRESHOLDS.candidates).filter(r => r.score >= THRESHOLDS.minScore).map(r => r.clip);
     const pick = llm ? await safeLlm(llm, raw, candidates) : null;
     const chosen = pick && candidates.find(c => c.clip_id === pick.clip_id);
     if (chosen && pick.confidence >= THRESHOLDS.llmMinConfidence) {
-      result = decision(chosen, {confidence: pick.confidence, reason: `LLM ${candidates.length} aday arasından seçti.`, source: 'llm'});
+      result = decision(chosen, {confidence: pick.confidence, reason: `Soru belirsizdi (${quoted(first.matched)}); LLM ${candidates.length} katalog adayı arasından bunu seçti.`, layer: 'llm'});
     } else if (pick?.clip_id === 'NONE' && pick.confidence >= THRESHOLDS.llmMinConfidence) {
-      result = decision(catalog.fallback, {confidence: pick.confidence, reason: 'LLM adaylardan hiçbirini uygun bulmadı.', fallback: true, source: 'llm'});
+      result = decision(catalog.fallback, {confidence: pick.confidence, reason: 'LLM adaylardan hiçbirini uygun bulmadı.', fallback: true, layer: 'llm'});
     } else {
       result = decision(first.clip, {
         confidence: 0.5,
-        reason: pick ? 'LLM yanıtı geçersiz ya da güveni düşük; en yüksek skorlu aday seçildi.'
-          : `Belirsiz eşleşme (${s1} / ${s2}); en yüksek skorlu aday seçildi.`,
-        source: 'rule',
+        reason: pick ? `${quoted(first.matched)} eşleşti; LLM yanıtı geçersiz ya da güveni düşük olduğu için en yüksek skorlu aday seçildi.`
+          : `${quoted(first.matched)} eşleşti; soru belirsiz (${s1} / ${s2}), LLM kullanılamadığı için en yüksek skorlu aday seçildi.`,
+        layer: 'keyword',
       });
     }
     // Belirsiz kararlarda kullanıcıya diğer adaylar da gösterilir (hepsi katalogdan, geçerli ID).
@@ -186,6 +187,11 @@ export async function route(query, catalog, {llm = null, cache = null} = {}) {
 
   cache?.set(text, result);
   return done(result);
+}
+
+// Gerekçe için eşleşen anahtar kelimeler: "göz" + "badem göz"
+function quoted(words) {
+  return words.slice(0, 3).map(w => `"${w}"`).join(' + ');
 }
 
 async function safeLlm(llm, query, candidates) {

@@ -8,12 +8,12 @@ const catalog = prepareCatalog(JSON.parse(readFileSync(new URL('../data/catalog.
 const AMBIGUOUS = 'Bir apartmanı iki kaçış noktasıyla nasıl çizerim?'; // golden Q17: iki aday eşit skor
 const CLEAR = 'Dudak nasıl çizilir?';
 
-const SCHEMA = {clip_id: 'string', category: 'string', confidence: 'number', reason: 'string', fallback: 'boolean', source: 'string', latency_ms: 'number'};
+const SCHEMA = {clip_id: 'string', category: 'string', confidence: 'number', reason: 'string', fallback: 'boolean', layer: 'string', latency_ms: 'number'};
 function assertContract(r) {
   for (const [key, type] of Object.entries(SCHEMA)) assert.equal(typeof r[key], type, `${key} alanı ${type} olmalı`);
   assert.ok(catalog._ids.has(r.clip_id) || r.clip_id === 'FALLBACK', `geçersiz clip_id: ${r.clip_id}`);
   assert.ok(r.confidence >= 0 && r.confidence <= 1);
-  assert.ok(['rule', 'llm', 'fallback'].includes(r.source));
+  assert.ok(['keyword', 'llm', 'fallback'].includes(r.layer));
   for (const id of r.alternatives) assert.ok(catalog._ids.has(id));
 }
 
@@ -43,7 +43,7 @@ test('net eşleşmede LLM hiç çağrılmaz', async () => {
   let calls = 0;
   const r = await route(CLEAR, catalog, {llm: async () => { calls++; return null; }});
   assert.equal(r.clip_id, 'PORTRE_04');
-  assert.equal(r.source, 'rule');
+  assert.equal(r.layer, 'keyword');
   assert.equal(calls, 0);
 });
 
@@ -52,21 +52,21 @@ test('belirsiz eşleşmede LLM yalnızca ön filtre adaylarını görür', async
   const r = await route(AMBIGUOUS, catalog, {llm: async (q, candidates) => { seen = candidates.map(c => c.clip_id); return {clip_id: 'PERS_03', confidence: 0.9}; }});
   assert.ok(seen.length >= 2 && seen.length <= 3);
   assert.equal(r.clip_id, 'PERS_03');
-  assert.equal(r.source, 'llm');
+  assert.equal(r.layer, 'llm');
 });
 
 test('LLM katalogda olmayan ya da aday dışı clip_id dönerse reddedilir', async () => {
   for (const bad of ['HACK_999', 'PORTRE_04']) { // PORTRE_04 katalogda var ama aday değil
     const r = await route(AMBIGUOUS, catalog, {llm: async () => ({clip_id: bad, confidence: 0.99})});
     assert.notEqual(r.clip_id, bad);
-    assert.equal(r.source, 'rule');
+    assert.equal(r.layer, 'keyword');
     assertContract(r);
   }
 });
 
 test('LLM düşük güvenle seçerse deterministik aday kullanılır', async () => {
   const r = await route(AMBIGUOUS, catalog, {llm: async () => ({clip_id: 'PERS_03', confidence: 0.2})});
-  assert.equal(r.source, 'rule');
+  assert.equal(r.layer, 'keyword');
 });
 
 test('LLM "NONE" derse güvenli fallback', async () => {
@@ -77,7 +77,7 @@ test('LLM "NONE" derse güvenli fallback', async () => {
 test('LLM hata fırlatırsa uygulama çökmez', async () => {
   const r = await route(AMBIGUOUS, catalog, {llm: async () => { throw new Error('503'); }});
   assertContract(r);
-  assert.equal(r.source, 'rule');
+  assert.equal(r.layer, 'keyword');
 });
 
 test('parseSelection: geçersiz JSON ve eksik alanlar null', () => {

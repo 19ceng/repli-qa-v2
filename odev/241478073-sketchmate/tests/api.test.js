@@ -175,7 +175,7 @@ test('remote: ağ hatası ya da zaman aşımı → null; router yine geçerli kl
   for (const r of [broken, hang]) {
     const d = await route(AMBIGUOUS, catalog, {llm: r.select});
     assert.ok(catalog._ids.has(d.clip_id));
-    assert.equal(d.source, 'rule');
+    assert.equal(d.layer, 'keyword');
   }
 });
 
