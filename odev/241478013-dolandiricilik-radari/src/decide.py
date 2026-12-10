@@ -14,6 +14,15 @@ ROOT = Path(__file__).resolve().parent.parent
 CATALOG_PATH = ROOT / "catalog.json"
 GENERAL_FALLBACK = "FALLBACK_GENEL"
 
+_TR_FOLD = str.maketrans({"ı": "i", "ğ": "g", "ü": "u", "ş": "s", "ö": "o", "ç": "c", "â": "a", "î": "i", "û": "u",
+                          "’": "", "'": "", "`": ""})
+
+
+def normalize(text) -> str:
+    """Türkçe güvenli küçük harf + karakter katlama ('Şifremi' → 'sifremi'): Türkçe karaktersiz yazımı da yakalar."""
+    text = str(text or "").replace("İ", "i").replace("I", "ı").lower().translate(_TR_FOLD)
+    return re.sub(r"\s+", " ", text).strip()
+
 
 class Decider:
     def __init__(self, catalog_path: Path = CATALOG_PATH, llm=None):
@@ -37,6 +46,9 @@ class Decider:
 
     def decide(self, query: str) -> dict:
         t0 = time.perf_counter()
+        q = normalize(query)
+        if len(re.sub(r"[^a-z0-9]", "", q)) < 3:
+            return self._fallback("Ön katman: girdi boş veya çok kısa.", t0)
         try:
             out = self.llm(query, list(self.clips.values()))
         except Exception as exc:
