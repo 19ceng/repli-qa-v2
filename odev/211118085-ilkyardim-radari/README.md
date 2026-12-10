@@ -3,7 +3,7 @@
 > **Üretme, seç.** "Burnum durmadan kanıyor" yazan kullanıcıya yeni bir metin yazılmaz. Damıtılmış katalogdaki resmî kaynaklı ilk yardım videosunun **tam ilgili 10–60 saniyesi** oynatılır.
 
 - **Canlı:** https://repli-qa-v2-one.vercel.app/
-- **Demo video (60–90 sn):** `https://youtu.be/j0HIuk0NiI8
+- **Demo video (60–90 sn):** https://youtu.be/j0HIuk0NiI8
 - **Sözleşme ve eşikler:** [`SPEC.md`](SPEC.md) · **Ölçüm:** [`eval_report.md`](eval_report.md)
 
 ## Kurulum (3 komut)
@@ -45,7 +45,7 @@ arayüz ◄─ yalnızca clip_id ─► catalog.json'dan video_id + start_s/end_
 2. **Transkript:** Otomatik transkript API'si bu ortamdan erişilemediği için videoları tarayıcıda sessiz ve 3–8 kat hızda oynattık. Ekrandaki Türkçe otomatik altyazıyı zaman damgasıyla topladık; Claude ajanı bunu tarayıcı üzerinden yaptı. Altyazısı olmayan 3 videoyu (Kızılay burun kanaması, Kızılay koma, Hızıroğlu Heimlich) eledik ve altyazılı alternatifleri seçtik.
 3. **Aralık seçimi:** Transkriptte asıl uygulamanın anlatıldığı kısmı (ör. "başı hafifçe öne eğilmiş… burun kanatlarına baskı") 10–60 sn'lik bir aralık olarak işaretledik. Tek bir Kızılay videosundan iki klip çıktı: zehirlenme 27–57. sn, yanık 57–85. sn.
 4. **Transkript temizliği:** Otomatik altyazıdaki bariz yazım hataları düzeltildi; anlam değiştirilmedi.
-5. **Kontrol:** 21 videonun hepsinin gömülebildiği (`oembed` = 200) doğrulandı. Aralıkların hepsi altyazı metniyle eşleştirildi. Gözle izleyerek onaylanan klipler `"verified": true` yapılır: **__/22** *(izledikçe doldurun)*.
+5. **Kontrol:** 21 videonun hepsinin gömülebildiği (`oembed` = 200) doğrulandı. Aralıkların hepsi altyazı metniyle eşleştirildi. Gözle izleyerek onaylanan klipler `"verified": true` yapılır: **5/22** *(izledikçe doldurun)*.
 
 Aralıklar seed'de `override` olarak kayıtlı; `python tools/distill.py` aynı kataloğu yeniden üretir. YouTube erişimi olan bir makinede, yeni bir durum için altyazıdan otomatik aralık da önerir. Telif gereği videolar yalnızca gömme oynatıcıyla (`youtube-nocookie.com/embed/<id>?start=&end=`) orijinal kanaldan oynatılır; her klibin `source_url`'i katalogdadır.
 
