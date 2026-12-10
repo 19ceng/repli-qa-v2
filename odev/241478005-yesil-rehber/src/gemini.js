@@ -1,4 +1,4 @@
-export const defaultModel = 'gemini-3.6-flash';
+export const defaultModel = 'gemini-3.5-flash-lite';
 
 export function createGemini({ apiKey, model = defaultModel, fetchImpl = fetch, onUsage = () => {} } = {}) {
   return async (question, candidates, signal) => {

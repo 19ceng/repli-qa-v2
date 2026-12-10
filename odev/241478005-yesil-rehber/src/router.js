@@ -22,7 +22,7 @@ function keywordMatch(terms, question) {
   return { match, related: Boolean(best?.score) };
 }
 
-export function createRouter(clips, decide, { timeoutMs = 2000 } = {}) {
+export function createRouter(clips, decide, { timeoutMs = 2000, useProvider = true } = {}) {
   const candidates = clips.map(({ clip_id, title, tags }) => ({ clip_id, title, tags }));
   const ids = new Set(candidates.map(({ clip_id }) => clip_id));
   if (!ids.has('fallback')) throw new Error('Fallback klibi gerekli.');
@@ -42,6 +42,7 @@ export function createRouter(clips, decide, { timeoutMs = 2000 } = {}) {
     const { match, related } = keywordMatch(terms, normalized);
     if (match) return result(match, 1, 'keyword_match', 'keyword');
     if (!related && !plantWords.test(normalized) && unrelated.test(normalized)) return fallback('no_match');
+    if (!useProvider) return fallback('no_match');
 
     const controller = new AbortController();
     const timeout = Symbol('timeout');
