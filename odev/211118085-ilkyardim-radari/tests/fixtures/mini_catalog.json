@@ -1,0 +1,6 @@
+[
+  {"clip_id": "BURUN_KANAMASI", "title": "Burun kanamasında ilk yardım", "source_url": "https://www.youtube.com/watch?v=AAAAAAAAAAA", "video_id": "AAAAAAAAAAA", "start_s": 10, "end_s": 40, "transcript": "başı öne eğin", "tags": ["burun kanamasi", "burnum kaniyor", "burun"]},
+  {"clip_id": "YANIK", "title": "Yanıkta ilk yardım", "source_url": "https://www.youtube.com/watch?v=BBBBBBBBBBB", "video_id": "BBBBBBBBBBB", "start_s": 5, "end_s": 35, "transcript": "20 dakika suya tutun", "tags": ["yanik", "yaktim", "yandi"]},
+  {"clip_id": "KANAMA_DIS", "title": "Dış kanamada ilk yardım", "source_url": "https://www.youtube.com/watch?v=CCCCCCCCCCC", "video_id": "CCCCCCCCCCC", "start_s": 0, "end_s": 30, "transcript": "temiz bezle bastırın", "tags": ["kanama", "kaniyor", "kesik"]},
+  {"clip_id": "FALLBACK_112", "title": "Emin değilseniz 112'yi arayın", "source_url": "https://www.youtube.com/watch?v=DDDDDDDDDDD", "video_id": "DDDDDDDDDDD", "start_s": 0, "end_s": 20, "transcript": "112", "tags": [], "fallback": true}
+]
