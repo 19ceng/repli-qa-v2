@@ -91,7 +91,7 @@ def render(results, main_name):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--models", default=os.environ.get("GEMINI_MODEL", "gemini-3.1-flash-lite"), help="virgülle ayrılmış Gemini modelleri")
+    ap.add_argument("--models", default=os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite"), help="virgülle ayrılmış Gemini modelleri")
     ap.add_argument("--keyword-only", action="store_true", help="LLM çağrısı yapma (anahtar olsa bile)")
     ap.add_argument("--pace", type=float, default=4.5, help="LLM çağrıları arası bekleme (sn), ücretsiz katman RPM için")
     args = ap.parse_args()

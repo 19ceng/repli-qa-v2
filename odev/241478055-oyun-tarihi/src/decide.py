@@ -66,10 +66,10 @@ def response_schema():
 
 
 def gemini_llm(query, timeout_s):
-    model = os.environ.get("GEMINI_MODEL", "gemini-3.1-flash-lite")
+    model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
     body = {"contents": [{"role": "user", "parts": [{"text": build_prompt(query)}]}],
             "generationConfig": {"temperature": 0, "responseMimeType": "application/json",
-                                 "responseSchema": response_schema(), "thinkingConfig": {"thinkingLevel": "low"}}}
+                                 "responseSchema": response_schema(), "thinkingConfig": {"thinkingLevel": "minimal"}}}
     req = urllib.request.Request(
         f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
         data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]})
