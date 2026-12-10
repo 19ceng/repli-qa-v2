@@ -2,7 +2,7 @@
 
 You type what is happening on your board ("my opponent sacrificed a knight on f7"). The app does not write an answer. It picks **one 10–60 second interval** from a catalog of distilled YouTube chess lessons and plays it with the embedded player. If the clip has a pre-validated board animation, the board plays next to the video.
 
-**Live:** https://satranc-tuzak.vercel.app · **Demo video (60–90 s):** _link goes here_ · **PR:** [19ceng/repli-qa-v2#2](https://github.com/19ceng/repli-qa-v2/pull/2)
+**Live:** https://satranc-tuzak.vercel.app · **Demo video (1:19):** https://youtu.be/vQ_R83VlY3o · **PR:** [19ceng/repli-qa-v2#2](https://github.com/19ceng/repli-qa-v2/pull/2)
 
 [Demo](#demo) · [What it does](#what-it-does) · [How it works](#how-it-works) · [Distillation](#distillation) · [Eval](#eval) · [Regression](#regression) · [Run it](#run-it) · [Known limits](#known-limits) · [Türkçe](#türkçe)
 
@@ -123,7 +123,7 @@ Video clips are embedded from their original YouTube pages and belong to their c
 
 Tahtada ne gördüğünü yazıyorsun ("rakip atını f7'ye feda etti"). Uygulama cevap yazmaz. Damıtılmış YouTube satranç derslerinden **tek bir 10–60 saniyelik aralık** seçer ve gömülü oynatıcıda oynatır. Klibin chess.js ile doğrulanmış bir tahta animasyonu varsa tahta videonun yanında oynar.
 
-**Canlı:** https://satranc-tuzak.vercel.app · **Demo videosu:** _link eklenecek_
+**Canlı:** https://satranc-tuzak.vercel.app · **Demo videosu (1:19):** https://youtu.be/vQ_R83VlY3o
 
 ### Demo
 
