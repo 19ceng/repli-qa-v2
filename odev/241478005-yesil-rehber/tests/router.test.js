@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createRouter } from '../src/router.js';
+import { selectClip } from '../public/catalog-selection.js';
 
 const clips = [
   { clip_id: 'fallback', title: 'Tekrar sor', tags: ['yardım'] },
@@ -25,4 +26,19 @@ test('boş giriş Gemini çağrısı olmadan fallback seçer', async () => {
   assert.equal(calls, 0);
   assert.equal(decision.clip_id, 'fallback');
   assert.equal(decision.reason, 'invalid_input');
+});
+
+test('çıktı yalnızca SPEC alanlarını içerir ve oynatıcı medyayı katalogdan alır', async () => {
+  const route = createRouter(clips, async () => ({
+    clip_id: 'marul', confidence: 1,
+  }));
+  const result = await route('Bitki bakımı için hangi bölümü izlemeliyim?');
+  assert.deepEqual(Object.keys(result).sort(), [
+    'clip_id', 'confidence', 'fallback', 'latency_ms', 'layer', 'reason',
+  ]);
+  const ready = { ...clips[1], source_url: 'https://example.com/catalog.webm', start_s: 10, end_s: 30 };
+  const catalog = [clips[0], ready];
+  const forged = { clip_id: 'marul', clip: { source_url: 'https://example.com/forged.webm' } };
+  assert.strictEqual(selectClip(forged, catalog), ready);
+  assert.strictEqual(selectClip({ clip_id: 'uydurma', clip: forged.clip }, catalog), clips[0]);
 });
