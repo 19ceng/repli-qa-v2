@@ -1,0 +1,435 @@
+[
+  {
+    "clip_id": "JULIENNE_HAVUC",
+    "source_url": "https://www.youtube.com/watch?v=FTZ5fbo78Eo",
+    "start_s": 4,
+    "end_s": 40,
+    "title": "Havucu jülyen doğrama",
+    "transcript": "Havuç ince levhalara ve ardından kibrit çöpü gibi eşit şeritlere ayrılıyor.",
+    "tags": [
+      "havuç",
+      "jülyen",
+      "julienne",
+      "kibrit çöpü"
+    ],
+    "aliases": [
+      "jülyen",
+      "julienne",
+      "julyen",
+      "jülyen kesimi"
+    ],
+    "credit": "Temel Mutfak Teknikleri",
+    "transcript_kind": "segment_summary"
+  },
+  {
+    "clip_id": "BRUNOISE",
+    "source_url": "https://www.youtube.com/watch?v=lNHS6u32yN8",
+    "start_s": 24,
+    "end_s": 77,
+    "title": "Brunoise ince küpler",
+    "transcript": "İnce şeritler enine kesilerek küçük ve eşit küplere çevriliyor.",
+    "tags": [
+      "brunoise",
+      "brunoaz",
+      "sıçan dişi",
+      "küçük küp"
+    ],
+    "aliases": [
+      "brunoise",
+      "brunoaz",
+      "brunoa",
+      "sıçan dişi",
+      "toplu iğne başı"
+    ],
+    "credit": "Temel Mutfak Teknikleri",
+    "transcript_kind": "segment_summary"
+  },
+  {
+    "clip_id": "CHIFFONADE",
+    "source_url": "https://www.youtube.com/watch?v=6dn_yp3QQUw",
+    "start_s": 4,
+    "end_s": 48,
+    "title": "Şifonat yaprak kesimi",
+    "transcript": "Yapraklar üst üste konup rulo yapılır. Rulo ince şeritler çıkacak şekilde kesilir.",
+    "tags": [
+      "şifonat",
+      "chiffonade",
+      "fesleğen",
+      "yaprak rulosu"
+    ],
+    "aliases": [
+      "şifonat",
+      "chiffonade",
+      "tütün kıyımı"
+    ],
+    "credit": "Temel Mutfak Teknikleri",
+    "transcript_kind": "segment_summary"
+  },
+  {
+    "clip_id": "BATONNET_PATATES",
+    "source_url": "https://www.youtube.com/watch?v=ykuXJ4ZP5kA",
+    "start_s": 33,
+    "end_s": 87,
+    "title": "Patatesi batonnet kesme",
+    "transcript": "Patates eşit kalınlıkta uzun çubuklara ayrılıyor.",
+    "tags": [
+      "patates",
+      "batonnet",
+      "baton",
+      "kalın çubuk"
+    ],
+    "aliases": [
+      "batonnet",
+      "batonet",
+      "baton kesim",
+      "parmak doğrama"
+    ],
+    "credit": "Temel Mutfak Teknikleri",
+    "transcript_kind": "segment_summary"
+  },
+  {
+    "clip_id": "RONDELLE",
+    "source_url": "https://www.youtube.com/watch?v=ehStnqdVZ4o",
+    "start_s": 3,
+    "end_s": 30,
+    "title": "Rondelle halka kesimi",
+    "transcript": "Yuvarlak gövdeli sebze eşit kalınlıkta daireler halinde dilimleniyor.",
+    "tags": [
+      "rondelle",
+      "rondel",
+      "bozuk para",
+      "halka"
+    ],
+    "aliases": [
+      "rondelle",
+      "rondel",
+      "vişi kesim",
+      "bozuk para kesimi"
+    ],
+    "credit": "Temel Mutfak Teknikleri",
+    "transcript_kind": "segment_summary"
+  },
+  {
+    "clip_id": "BICAK_TUTUS",
+    "source_url": "https://www.youtube.com/watch?v=RMGTxas_SsI",
+    "start_s": 30,
+    "end_s": 83,
+    "title": "Şef bıçağını tutma",
+    "transcript": "Bıçağın sapa yakın kısmında başparmak ve işaret parmağıyla denge kurma gösteriliyor.",
+    "tags": [
+      "şef bıçağı",
+      "bıçak tutuşu",
+      "işaret parmağı"
+    ],
+    "aliases": [
+      "bıçağını nasıl tutmalıyım",
+      "bıçak tutuşu",
+      "bıçak tutma",
+      "bıçağı nasıl tut"
+    ],
+    "credit": "Eno Bayram",
+    "transcript_kind": "segment_summary"
+  },
+  {
+    "clip_id": "PENCE_TUTUSU",
+    "source_url": "https://www.youtube.com/watch?v=RMGTxas_SsI",
+    "start_s": 110,
+    "end_s": 164,
+    "title": "Destek elinde pençe tutuşu",
+    "transcript": "Malzemeyi tutan elin parmak uçları içe kıvrılıyor, bıçak eklem hizasında yönlendiriliyor.",
+    "tags": [
+      "pençe",
+      "destek eli",
+      "parmak güvenliği"
+    ],
+    "aliases": [
+      "pençe tutuşu",
+      "ayı pençesi",
+      "destek elini tut"
+    ],
+    "credit": "Eno Bayram",
+    "transcript_kind": "segment_summary"
+  },
+  {
+    "clip_id": "SALINIM_KESIM",
+    "source_url": "https://www.youtube.com/watch?v=RMGTxas_SsI",
+    "start_s": 197,
+    "end_s": 250,
+    "title": "Bıçakla salınım hareketi",
+    "transcript": "Bıçağın ucu tahtadayken sap ve topuk hareket ettirilerek tekrar eden kesiş gösteriliyor.",
+    "tags": [
+      "sallanma",
+      "bıçak ucu",
+      "topuk",
+      "rocking"
+    ],
+    "aliases": [
+      "salınım kesimi",
+      "salınım hareketi",
+      "rocking cut"
+    ],
+    "credit": "Eno Bayram",
+    "transcript_kind": "segment_summary"
+  },
+  {
+    "clip_id": "YUKSEK_KESIM",
+    "source_url": "https://www.youtube.com/watch?v=RMGTxas_SsI",
+    "start_s": 316,
+    "end_s": 352,
+    "title": "Yüksek bıçak kesimi",
+    "transcript": "Bıçak kaldırılıp orta bölümü veya topuğu ile aşağı yönde kesiyor.",
+    "tags": [
+      "high cut",
+      "yüksek kesim",
+      "bıçak topuğu"
+    ],
+    "aliases": [
+      "high cut",
+      "yüksek kesim"
+    ],
+    "credit": "Eno Bayram",
+    "transcript_kind": "segment_summary"
+  },
+  {
+    "clip_id": "ALCAK_KESIM",
+    "source_url": "https://www.youtube.com/watch?v=RMGTxas_SsI",
+    "start_s": 342,
+    "end_s": 388,
+    "title": "Alçak bıçak kesimi",
+    "transcript": "Bıçağın ucu tahta yakınında kalırken bıçak kaydırılarak kesiliyor.",
+    "tags": [
+      "low cut",
+      "alçak kesim",
+      "bıçak ucu"
+    ],
+    "aliases": [
+      "low cut",
+      "alçak kesim"
+    ],
+    "credit": "Eno Bayram",
+    "transcript_kind": "segment_summary"
+  },
+  {
+    "clip_id": "MACEDOINE",
+    "source_url": "https://www.youtube.com/watch?v=RMGTxas_SsI",
+    "start_s": 554,
+    "end_s": 605,
+    "title": "Macédoine küp kesimi",
+    "transcript": "Brunoise'dan daha iri ve birbirine eşit küplerin hazırlanışı açıklanıyor.",
+    "tags": [
+      "macédoine",
+      "masedon",
+      "küp",
+      "sebze"
+    ],
+    "aliases": [
+      "macédoine",
+      "macedoine",
+      "masedon",
+      "makedon kesim"
+    ],
+    "credit": "Eno Bayram",
+    "transcript_kind": "segment_summary"
+  },
+  {
+    "clip_id": "FARMATIERE",
+    "source_url": "https://www.youtube.com/watch?v=RMGTxas_SsI",
+    "start_s": 589,
+    "end_s": 640,
+    "title": "Orta boy küp kesimi",
+    "transcript": "Farklı küp boyutları sırasında orta ve büyük boy kesimler karşılaştırılıyor.",
+    "tags": [
+      "orta küp",
+      "farmatière",
+      "medium dice"
+    ],
+    "aliases": [
+      "farmatière",
+      "farmatiğe",
+      "orta boy küp",
+      "medium dice"
+    ],
+    "credit": "Eno Bayram",
+    "transcript_kind": "segment_summary"
+  },
+  {
+    "clip_id": "OBLIK",
+    "source_url": "https://www.youtube.com/watch?v=RMGTxas_SsI",
+    "start_s": 776,
+    "end_s": 824,
+    "title": "Oblik sebze kesimi",
+    "transcript": "Sebze açılı kesiliyor ve bir sonraki kesit için çevrilerek düzensiz köşeli parçalar oluşturuluyor.",
+    "tags": [
+      "oblik",
+      "oblique",
+      "döndürerek kesme"
+    ],
+    "aliases": [
+      "oblik",
+      "oblique",
+      "döndürerek kesim"
+    ],
+    "credit": "Eno Bayram",
+    "transcript_kind": "segment_summary"
+  },
+  {
+    "clip_id": "PAYSANNE",
+    "source_url": "https://www.youtube.com/watch?v=RMGTxas_SsI",
+    "start_s": 817,
+    "end_s": 863,
+    "title": "Paysanne ince sebze dilimleri",
+    "transcript": "Sebze önce boyuna bölünüyor, ardından şekli korunarak ince dilimler çıkarılıyor.",
+    "tags": [
+      "paysanne",
+      "peyzen",
+      "ince çeyrek dilim"
+    ],
+    "aliases": [
+      "paysanne",
+      "peyzen",
+      "peyzan"
+    ],
+    "credit": "Eno Bayram",
+    "transcript_kind": "segment_summary"
+  },
+  {
+    "clip_id": "LOZANGE",
+    "source_url": "https://www.youtube.com/watch?v=RMGTxas_SsI",
+    "start_s": 968,
+    "end_s": 1015,
+    "title": "Lozange elmas kesimi",
+    "transcript": "Düz sebze levhasındaki çapraz kesimlerle baklava biçimli parçalar hazırlanıyor.",
+    "tags": [
+      "lozange",
+      "elmas kesim",
+      "baklava"
+    ],
+    "aliases": [
+      "lozange",
+      "elmas kesim",
+      "baklava kesimi"
+    ],
+    "credit": "Eno Bayram",
+    "transcript_kind": "segment_summary"
+  },
+  {
+    "clip_id": "SOGAN_YEMEKLIK",
+    "source_url": "https://www.youtube.com/watch?v=yhXBnyt46e0",
+    "start_s": 61,
+    "end_s": 110,
+    "title": "Soğanı yemeklik doğrama",
+    "transcript": "Soğan boyunca sık kesikler açılıyor ve enine kesilerek küçük küpler elde ediliyor.",
+    "tags": [
+      "soğan",
+      "yemeklik",
+      "küp soğan"
+    ],
+    "aliases": [
+      "yemeklik",
+      "küp soğan",
+      "soğanı küp"
+    ],
+    "credit": "Soğan Soyma ve Doğrama Teknikleri",
+    "transcript_kind": "segment_summary"
+  },
+  {
+    "clip_id": "SOGAN_PIYAZLIK",
+    "source_url": "https://www.youtube.com/watch?v=yhXBnyt46e0",
+    "start_s": 122,
+    "end_s": 169,
+    "title": "Soğanı piyazlık kesme",
+    "transcript": "Yarım soğan ince yarım daireler halinde dilimleniyor.",
+    "tags": [
+      "soğan",
+      "piyazlık",
+      "yarım ay"
+    ],
+    "aliases": [
+      "piyazlık",
+      "yarım ay soğan",
+      "soğanı yarım ay"
+    ],
+    "credit": "Soğan Soyma ve Doğrama Teknikleri",
+    "transcript_kind": "segment_summary"
+  },
+  {
+    "clip_id": "SARIMSAK_KIYMA",
+    "source_url": "https://www.youtube.com/watch?v=RMGTxas_SsI",
+    "start_s": 1240,
+    "end_s": 1298,
+    "title": "Sarımsağı kıyma",
+    "transcript": "Sarımsak ince dilimleniyor ve bıçak ucu tahtada kalacak şekilde küçük parçalara kıyılıyor.",
+    "tags": [
+      "sarımsak",
+      "kıyma",
+      "ince sarımsak",
+      "chop"
+    ],
+    "aliases": [
+      "sarımsak nasıl kıyılır",
+      "sarımsak kıyma",
+      "sarımsağı kıy",
+      "sarımsağı nasıl kıycam",
+      "sarımsak ince kıyım"
+    ],
+    "credit": "Eno Bayram",
+    "transcript_kind": "segment_summary"
+  },
+  {
+    "clip_id": "SARIMSAK_PURESI",
+    "source_url": "https://www.youtube.com/watch?v=RMGTxas_SsI",
+    "start_s": 1310,
+    "end_s": 1363,
+    "title": "Sarımsağı püre yapma",
+    "transcript": "Kıyılmış sarımsak bıçak ve tahta arasında ezilerek püre kıvamına getiriliyor.",
+    "tags": [
+      "sarımsak",
+      "püre",
+      "ezme"
+    ],
+    "aliases": [
+      "sarımsak püresi",
+      "sarımsağı ez",
+      "sarımsak ezmesi"
+    ],
+    "credit": "Eno Bayram",
+    "transcript_kind": "segment_summary"
+  },
+  {
+    "clip_id": "TURNE_PATATES",
+    "source_url": "https://www.youtube.com/watch?v=RMGTxas_SsI",
+    "start_s": 1446,
+    "end_s": 1499,
+    "title": "Turne kesimi",
+    "transcript": "Kenarlar açılı yontularak küçük fıçıya benzeyen oval bir şekil elde ediliyor.",
+    "tags": [
+      "turne",
+      "tourné",
+      "patates",
+      "yedi yüz"
+    ],
+    "aliases": [
+      "turne",
+      "tourné",
+      "tourne",
+      "fıçı kesimi"
+    ],
+    "credit": "Eno Bayram",
+    "transcript_kind": "segment_summary"
+  },
+  {
+    "clip_id": "FALLBACK",
+    "source_url": "/media/fallback.webm",
+    "start_s": 0,
+    "end_s": 15,
+    "title": "Soruyu biraz netleştir",
+    "transcript": "Malzemeyi ve öğrenmek istediğin tekniği birlikte yaz. Havuç jülyen nasıl kesilir? Soğanı piyazlık nasıl doğrarım?",
+    "tags": [
+      "yedek",
+      "netleştirme"
+    ],
+    "aliases": [],
+    "credit": "Mutfak Teknikleri",
+    "transcript_kind": "on_screen_text"
+  }
+]
