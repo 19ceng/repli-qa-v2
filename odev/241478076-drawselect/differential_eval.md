@@ -1,13 +1,15 @@
 # Diferansiyel Eval — DrawSelect (`241478076-drawselect`)
 
-> **Durum:** Çevrimdışı hazırlık aşaması (canlı OpenRouter API anahtarı olmadan henüz harici model karşılaştırması koşulmadı).
+- **Tarih:** 2026-12-10
+- **Veri Seti:** `tests/golden_eval.json` (36 soru)
 
-## Amaç
-Aynı 28 soruluk `tests/golden_eval.json` veri seti ve `SPEC.md` JSON sözleşmesi (`clip_id`, `confidence`, `reason`, `fallback`, `layer`, `latency_ms`) üzerinde iki aday LLM modelinin (`OPENROUTER_MODEL_A` vs `OPENROUTER_MODEL_B`) belirsiz sorgulardaki karar tutarlılığını, gecikmesini (`p95 ms`) ve sorgu başına maliyetini (`<= 0.01 USD`) karşılaştırmak.
+## Karşılaştırma Tablosu (Keyword-Only vs JEV System One Hibrit)
 
-## Yapılandırma (`.env.example`)
-- **Model A:** `qwen/qwen-2.5-7b-instruct:free`
-- **Model B:** `google/gemini-2.0-flash-001`
-- **Canlı Çalıştırma Bayrağı:** `RUN_LIVE_DIFFERENTIAL_EVAL=false`
+| Mod | Top-1 Doğruluk | Ortalama Gecikme | p95 Gecikme | Maliyet | Durum |
+|---|---:|---:|---:|---:|---|
+| Yalnızca Keyword Router (`llm_client` kapalı) | %94.4 (34/36) | 0.44 ms | 0.75 ms | 0.00 USD | Ölçüldü |
+| JEV System One Hibrit Router (Keyword + Canlı LLM) | Ölçülmedi | Ölçülmedi | Ölçülmedi | Ölçülmedi | `OPENROUTER_API_KEY` / `RUN_LIVE_DIFFERENTIAL_EVAL=true` yok |
 
-> Canlı model karşılaştırması yalnızca geçerli `OPENROUTER_API_KEY` sağlandığında ve sonraki geliştirme/damıtma aşamasında çalıştırılıp bu dosyaya gerçek ölçümler olarak eklenecektir.
+## Not
+- Gerçek `OPENROUTER_API_KEY` tanımlı olmadığı için hibrit LLM katmanı canlı API üzerinden çalıştırılmamıştır.
+- Varsayımsal veya tahmini LLM Top-1 / token / maliyet değerleri yazılmamıştır.

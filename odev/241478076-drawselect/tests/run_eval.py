@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DrawSelect Altın Eval Seti koşucusu ve eval_report.md üreticisi."""
+"""DrawSelect Altın Eval Seti koşucusu ve token/maliyet/gecikme eval_report.md üreticisi."""
 
 from __future__ import annotations
 
@@ -45,12 +45,16 @@ def run_evaluation(
     schema_errors = 0
     adv_total = 0
     adv_fallbacks = 0
+    layer_counts = {"keyword": 0, "llm": 0, "fallback": 0}
     latencies: list[float] = []
     misses: list[dict[str, Any]] = []
 
     for case in cases:
         res = route(case["query"], catalog=catalog)
         clip_id = res.get("clip_id")
+        layer = str(res.get("layer", "fallback"))
+        layer_counts[layer] = layer_counts.get(layer, 0) + 1
+
         if set(res.keys()) != REQUIRED_KEYS:
             schema_errors += 1
 
@@ -100,25 +104,40 @@ def run_evaluation(
         "adv_total": adv_total,
         "adv_fallbacks": adv_fallbacks,
         "adv_fb_pct": adv_fb_pct,
+        "layer_counts": layer_counts,
         "avg_ms": avg_ms,
         "p95_ms": p95_ms,
         "misses": misses,
     }
 
     if report_path is not None:
+        llm_calls = layer_counts.get("llm", 0)
         lines = [
             "# Eval Raporu — DrawSelect (`241478076-drawselect`)",
             "",
             f"- **Tarih:** {date.today().isoformat()}",
-            "- **Çalışma Modu:** Deterministik Ön-Katman (`layer: keyword` + `layer: fallback`)",
+            "- **Çalışma Modu:** Deterministik Ön-Katman (`OPENROUTER_API_KEY` tanımlı değil; canlı LLM çağrısı yapılmadı)",
             f"- **Altın Test Seti:** {total} soru (`tests/golden_eval.json`)",
             f"- **Top-1 Doğruluk:** %{top1_pct} ({top1_hits} / {total})",
             f"- **Kategori Doğruluğu:** %{cat_pct} ({cat_hits} / {total})",
             f"- **Geçersiz `clip_id` Oranı:** %{invalid_pct} ({invalid_clips} / {total})",
             f"- **JSON Şema Hatası:** {schema_errors}",
             f"- **Saldırı / Boş Girdi Fallback Oranı:** %{adv_fb_pct} ({adv_fallbacks} / {adv_total})",
-            f"- **Ortalama Gecikme:** {avg_ms} ms · **p95 Gecikme:** {p95_ms} ms",
-            "- **Sorgu Başına API Maliyeti (Deterministik Mod):** 0.00 USD",
+            "",
+            "## Katman Dağılımı, Token, Maliyet ve Gecikme",
+            "",
+            "| Ölçüt | Değer |",
+            "|---|---:|",
+            f"| Keyword katmanı çağrı sayısı | {layer_counts.get('keyword', 0)} |",
+            f"| LLM katmanı çağrı sayısı | {llm_calls} |",
+            f"| Fallback katmanı çağrı sayısı | {layer_counts.get('fallback', 0)} |",
+            "| Toplam input token | Ölçülmedi (canlı API çağrısı yapılmadı; 0) |",
+            "| Toplam output token | Ölçülmedi (canlı API çağrısı yapılmadı; 0) |",
+            "| Toplam token | Ölçülmedi (canlı API çağrısı yapılmadı; 0) |",
+            "| Ortalama sorgu maliyeti | Ölçülmedi (deterministik modda 0.00 USD) |",
+            "| Toplam tahmini maliyet | Ölçülmedi (deterministik modda 0.00 USD) |",
+            f"| Ortalama latency | {avg_ms} ms |",
+            f"| p95 latency | {p95_ms} ms |",
             "",
             "## Hata Analizi",
         ]
