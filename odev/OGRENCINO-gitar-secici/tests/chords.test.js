@@ -8,7 +8,7 @@ import catalog from '../catalog.json' with { type: 'json' };
 const FALLBACK = catalog.fallback_clip_id;
 
 describe('parseChords(): farklı yazımlar aynı akor', () => {
-  it.fails.each([
+  it.each([
     ['la minör nasıl basılır', ['Am']],
     ['La Minor', ['Am']],
     ['Am akoru', ['Am']],
@@ -35,7 +35,7 @@ describe('parseChords(): farklı yazımlar aynı akor', () => {
     expect(parseChords(q)).toEqual(beklenen);
   });
 
-  it.fails.each([
+  it.each([
     ['ama nasıl çalarım'],
     ['çalmak istiyorum'],
     ['sol elimin parmakları acıyor'],
@@ -50,7 +50,7 @@ describe('parseChords(): farklı yazımlar aynı akor', () => {
 describe('decide(): akor yazımları ve karışmama', () => {
   const llmSpy = (clip_id) => vi.fn(async () => ({ clip_id, confidence: 0.9, reason: 'llm' }));
 
-  it.fails.each([
+  it.each([
     ['Am', 'AKOR_AM_01'],
     ['AM nasıl basılır', 'AKOR_AM_01'],
     ['C nasıl basılır', 'AKOR_C_01'],
@@ -64,7 +64,7 @@ describe('decide(): akor yazımları ve karışmama', () => {
     expect(r.layer).toBe('keyword');
   });
 
-  it.fails.each([
+  it.each([
     ['A akoru nasıl basılır', 'AKOR_AM_01'], // la majör sorusuna la minör klibi gelmemeli
     ['la majör', 'AKOR_AM_01'],
     ['Bm nasıl basılır', 'AKOR_AM_01'], // katalogda olmayan akor
