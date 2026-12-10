@@ -53,8 +53,8 @@ Geliştirme boyunca **Sommerville 8.2 TDD** disiplini uygulandı: önce karar mo
 Detaylı çıktı için [`eval_report.md`](eval_report.md) dosyasına bakın:
 - **Top-1 Doğruluk:** **%92.86** (26/28) — Kabul eşiği: `>= %75`
 - **Geçersiz `clip_id`:** **%0.0** (0)
-- **p95 Gecikme:** **3.48 ms** (Ortalama: **0.84 ms**) — Kabul eşiği: `< 2500 ms`
-- **Sorgu Başına Maliyet:** **$0.000000** (API anahtarsız deterministik + güvenli fallback koşumunda ölçüldü; `.env` ile Gemini Flash veya OpenRouter `:free` açıldığında gerçek token ve maliyet otomatik raporlanır)
+- **p95 Gecikme:** **1623.78 ms** (Ortalama: **203.64 ms**) — Kabul eşiği: `< 2500 ms`
+- **Sorgu Başına Maliyet:** **$0.000015** (`gemini-3.5-flash-lite`, ortalama **134.43 token**; kabul eşiği `<= $0.01`)
 
 ---
 

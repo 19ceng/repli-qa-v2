@@ -3,6 +3,7 @@ import { FALLBACK_CLIP_ID } from "../fallback/index.js";
 
 // Yaklaşık token maliyetleri (USD / 1M token): Gemini 2.5 Flash & OpenRouter :free
 const MODEL_PRICING_PER_1M = {
+  "gemini-3.5-flash-lite": { input: 0.10, output: 0.40 },
   "gemini-2.5-flash": { input: 0.15, output: 0.60 },
   "gemini-2.0-flash": { input: 0.10, output: 0.40 },
   free: { input: 0.0, output: 0.0 },
@@ -69,7 +70,7 @@ export function resolveLlmConfig(options = {}) {
     return {
       provider: "gemini",
       apiKey: geminiKey.trim(),
-      model: options.model ?? process.env.GEMINI_MODEL ?? "gemini-2.5-flash",
+      model: options.model ?? process.env.GEMINI_MODEL ?? "gemini-3.5-flash-lite",
     };
   }
   if (hasOpenRouter) {
