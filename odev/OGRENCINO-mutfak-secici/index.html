@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mutfak Seçici · soruna uygun klibi seçer</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>Mutfak Seçici</h1>
+      <p class="sub">Bir mutfak tekniği sor; sistem cevap <strong>üretmez</strong>, hazır kataloğundan tek bir video aralığı <strong>seçip</strong> oynatır.</p>
+    </header>
+
+    <form id="ask" autocomplete="off">
+      <label for="q" class="sr-only">Sorun</label>
+      <input id="q" name="q" type="text" maxlength="1000" placeholder="Örn. Soğan nasıl küp küp doğranır?" />
+      <button type="submit" id="go">Sor</button>
+    </form>
+    <div class="chips" id="chips" aria-label="Örnek sorular"></div>
+
+    <section id="wait" class="wait" hidden aria-live="polite">
+      <div class="pot" aria-hidden="true">
+        <span class="steam s1"></span><span class="steam s2"></span><span class="steam s3"></span>
+        <div class="lid"></div><div class="body"></div>
+      </div>
+      <p id="waitMsg">Tencere ısınıyor…</p>
+    </section>
+
+    <section id="result" class="result" hidden>
+      <h2 id="clipTitle"></h2>
+      <div class="player"><iframe id="player" title="Seçilen klip"
+        allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen
+        referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      <dl class="meta">
+        <dt>Kaynak</dt><dd><a id="srcLink" target="_blank" rel="noopener"></a> <span id="range" class="muted"></span></dd>
+        <dt>Neden bu klip?</dt><dd id="reason"></dd>
+        <dt>Karar katmanı</dt><dd><span id="layer" class="badge"></span> <span id="conf" class="muted"></span></dd>
+        <dt>Gecikme</dt><dd><span id="latency"></span> <span class="muted">(sunucuda karar süresi)</span></dd>
+      </dl>
+    </section>
+
+    <footer class="muted">Videolar YouTube'dan <code>start</code>/<code>end</code> ile gömülür; indirilmez, yeniden yüklenmez. Tüm haklar kanal sahiplerine aittir.</footer>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
