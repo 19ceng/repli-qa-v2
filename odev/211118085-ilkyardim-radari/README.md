@@ -72,7 +72,7 @@ Doğrulama: `git rebase -x "npm test" --root` ile her commit tek tek yeniden tes
 ## AI ajan beyanı
 
 - **Kullanılan ajan:** Claude (Anthropic). SPEC taslağını, motoru, testleri, eval koşucusunu, damıtma betiğini ve arayüzü ajanla birlikte yazdık. Alan seçimi, kataloğun elle doğrulanması, Vercel yayını ve demo bizde.
-- **"Testler geçti" dendiği ama gerçekte geçmediği an:** İlk `npm test` betiği `node --test tests/` idi. Bu, Node 22'de klasörü bulamıyor ve takımı hiç koşturmuyordu. Pre-commit kancası ilk yeşil commit'i **reddedince** fark ettik ve `node --test` olarak düzelttik.
+- **"Testler geçti" dendiği ama gerçekte geçmediği an:** İlk `npm test` betiği `node --test tests/` idi. Bu, Node 22'de klasörü bulamıyor ve takımı hiç koşturmuyordu. Pre-commit kancası ilk yeşil commit'i **reddedince** fark ettik ve `node --test` olarak düzelttik. Dal henüz push edilmemişti; düzeltmeyi ilk commit'e de yansıttık, böylece SPEC commit'i yeşil kaldı.
 - **Arayüz hatası:** Ajanın "arayüz hazır" dediği sürümde bekleme sırasında boş meta kutusu görünüyordu: CSS `display:grid`, `hidden` niteliğini eziyordu. Bunu Playwright ekran görüntüsüyle yakaladık.
 - **Testlerin göremediği yer:** Birim testleri bir klibin *doğru saniyeyi* gösterip göstermediğini bilemez. Damıtma betiği "tamam" dese de klipleri tek tek izleyerek doğruladık (bkz. damıtma bölümü).
 - **Test dosyası değişiklikleri:** Mevcut testler kolaylaştırılmadı. Sonradan yalnızca `tests/regression_n04.test.js` (yeni) ve `tests/golden_eval.json` (ilk sürüm) eklendi; PR açıklamasında da listelendi.
