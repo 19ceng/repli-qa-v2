@@ -104,8 +104,8 @@
   {
     "id": "Q18",
     "category": "indirect",
-    "query": "Yapay zekayı telefon veya sensör gibi bulut dışı cihazlarda doğrudan çalıştırma yaklaşımı nedir?",
-    "expected_clip_id": "EDGE_AI_01"
+    "query": "Modelin bir sonraki kelimeyi seçerken daha rastgele ya da daha tutarlı davranmasını ayarlayan parametre hangisidir?",
+    "expected_clip_id": "TEMPERATURE_01"
   },
   {
     "id": "Q19",

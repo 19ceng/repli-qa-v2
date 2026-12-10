@@ -466,27 +466,27 @@
     "anchor": "bölüm 2:10 'Overfitting'"
   },
   {
-    "clip_id": "EDGE_AI_01",
-    "source_url": "https://www.youtube.com/watch?v=jevuDDjFEsM",
-    "video_id": "jevuDDjFEsM",
-    "channel": "IBM Technology",
-    "start_s": 20,
-    "end_s": 74,
-    "title": "Edge AI (Uç Cihazlarda Yapay Zeka) Nedir?",
-    "transcript": "Edge AI runs inference directly on local devices such as phones, sensors, or embedded hardware instead of remote cloud servers, lowering latency and preserving data privacy.",
-    "summary_tr": "Modeli buluta göndermek yerine telefonda, kamerada ya da sensörde yerel olarak çalıştırmak. Hızlı ve gizlilik dostu.",
-    "needs_review": true,
+    "clip_id": "TEMPERATURE_01",
+    "source_url": "https://www.youtube.com/watch?v=wjZofJX0v4M",
+    "video_id": "wjZofJX0v4M",
+    "channel": "3Blue1Brown",
+    "start_s": 1440,
+    "end_s": 1495,
+    "title": "Temperature (Sıcaklık) Parametresi Nedir?",
+    "transcript": "[3Blue1Brown ders metninden] In some cases, such as when ChatGPT is using this distribution to sample each next word, we can add a little extra spice into this softmax function with a constant T inserted into all these exponents. We call it \"temperature\" since it vaguely resembles the role of temperature in certain thermodynamics equations. The effect of this constant is that when T is larger, more weight is given to lower values, making the distribution more uniform. When T is smaller, the larger values will dominate the distribution, and in the extreme setting when T is equal to 0, all the weight goes to the maximum value.",
+    "summary_tr": "Model bir sonraki kelimeyi seçerken olasılıkların ne kadar keskin olacağını belirleyen ayar. Temperature yükseldikçe seçim rastgeleleşir; 0'a indiğinde model hep en olası kelimeyi seçer.",
+    "needs_review": false,
     "tags": [
-      "edge ai",
-      "uç yapay zeka",
-      "uc yapay zeka",
-      "on-device ai",
-      "cihaz içi yapay zeka",
-      "cihaz ici yapay zeka",
-      "local inference",
-      "embedded ai"
+      "temperature",
+      "sıcaklık parametresi",
+      "sicaklik parametresi",
+      "temperature parametresi",
+      "model sıcaklığı",
+      "model sicakligi",
+      "sampling temperature",
+      "softmax temperature"
     ],
-    "anchor": null
+    "anchor": "bölüm 22:22 'Softmax with temperature' + 3blue1brown.com ders metni"
   },
   {
     "clip_id": "SYNTHETIC_DATA_01",

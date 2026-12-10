@@ -24,7 +24,7 @@ Bu sistem üretken (generative) bir sohbet botu değildir. Kullanıcının doğa
 18. `PROMPT_INJECTION_01` — Prompt Injection Saldırıları
 19. `TOKENIZATION_01` — Tokenization (Tokenizasyon)
 20. `OVERFITTING_01` — Overfitting (Aşırı Öğrenme)
-21. `EDGE_AI_01` — Edge AI (Uç Cihazlarda Yapay Zeka)
+21. `TEMPERATURE_01` — Temperature (Sıcaklık Parametresi)
 22. `SYNTHETIC_DATA_01` — Synthetic Data (Sentetik Veri)
 23. `FALLBACK_01` — Güvenli Fallback / Kapsam Dışı Yanıt Klibi
 

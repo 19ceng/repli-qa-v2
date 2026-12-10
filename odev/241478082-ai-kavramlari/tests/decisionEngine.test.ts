@@ -17,6 +17,15 @@ describe("catalog.json sözleşme doğrulaması", () => {
     expect(ids).toContain("FALLBACK_01");
   });
 
+  it("tüm kayıtların zaman aralığı doğrulanmıştır (needs_review: false) ve TEMPERATURE_01, EDGE_AI_01'in yerini almıştır", () => {
+    const pending = catalogData.filter((item) => item.needs_review).map((item) => item.clip_id);
+    expect(pending, "doğrulanmamış kayıtlar").toEqual([]);
+
+    const ids = catalogData.map((item) => item.clip_id);
+    expect(ids).toContain("TEMPERATURE_01");
+    expect(ids).not.toContain("EDGE_AI_01");
+  });
+
   it("her kayıt şema kurallarına ve 10-60 saniye klip süresi şartına uymalıdır", () => {
     for (const entry of catalogData) {
       const parsed = CatalogEntrySchema.safeParse(entry);
