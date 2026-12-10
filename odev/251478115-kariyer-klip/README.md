@@ -3,7 +3,7 @@
 CV, staj ya da mülakat sorunu yazarsın. Sistem cevap **yazmaz**: Türkçe kariyer videolarından önceden ayıklanmış 20 parçadan sorunla eşleşen **tek bir parçayı** seçer ve YouTube gömme oynatıcısında **tam o aralıkta** (`start`–`end`) oynatır.
 
 - **Canlı uygulama:** https://repli-qa-v2-six.vercel.app/
-- **Demo videosu (60–90 sn):** _(link buraya)_
+- **Demo videosu (60–90 sn):** https://youtu.be/ymvYe41vz2w
 - **Sözleşme ve eşikler:** [`SPEC.md`](SPEC.md) · **Katalog:** [`catalog.json`](catalog.json) · **Eval:** [`eval_report.md`](eval_report.md)
 
 ## Kurulum (3 komut)
