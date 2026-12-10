@@ -31,8 +31,9 @@ class Router:
         confidence = 0
         if choice:
             data = json.loads(choice.text)
-            clip_id = data["clip_id"]
-            confidence = data["confidence"]
+            if data["clip_id"] in self.catalog:
+                clip_id = data["clip_id"]
+                confidence = data["confidence"]
         fallback = clip_id == FALLBACK_ID
         return {
             "clip_id": clip_id,
