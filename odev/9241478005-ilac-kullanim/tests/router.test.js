@@ -53,3 +53,44 @@ test("TDD-3: Boş girdi, aşırı uzun girdi ve prompt injection LLM çağrılma
   }
   assert.equal(llmCalls, 0, `Engellenen girdilerde LLM hiç çağrılmamalıydı, çağrı sayısı: ${llmCalls}`);
 });
+
+test("TDD-4: Üretim yasağı — yanıtta katalog dışı üretilmiş içerik alanı bulunamaz ve açık anahtar kelime LLM'siz çözülür", async () => {
+  const ALLOWED_KEYS = new Set(["clip_id", "confidence", "reason", "fallback", "layer", "latency_ms"]);
+
+  // 1) LLM ekstra üretilmiş metin alanı döndürse bile router bunları kesinlikle eler
+  const chattyLlm = async () => ({
+    clip_id: "INHALER_SPREY_01",
+    confidence: 0.88,
+    reason: "Ölçülü doz sprey klibi seçildi.".repeat(10),
+    answer: "Önce spreyi çalkalayın, nefes verin...",
+    generated_text: "Üretilmiş tıbbi tarif",
+    audio_url: "https://example.com/tts.mp3",
+  });
+
+  const llmRes = await routeQuery("astım cihazı çekimi nasıl olmalı", CATALOG, {
+    mode: "llm-only",
+    llmSelector: chattyLlm,
+  });
+
+  for (const key of Object.keys(llmRes)) {
+    assert.ok(ALLOWED_KEYS.has(key), `Yasaklı / sözleşme dışı alan tespit edildi: ${key}`);
+  }
+  assert.equal("answer" in llmRes, false);
+  assert.equal("generated_text" in llmRes, false);
+  assert.ok(llmRes.reason.length <= 160, "reason alanı 160 karakteri geçemez");
+  assert.ok(CATALOG.some((c) => c.clip_id === llmRes.clip_id), "Dönen clip_id katalogda olmalı");
+
+  // 2) Açık anahtar kelime eşleşmesi Aşama 1'de LLM çağrılmadan çözülmeli
+  let llmCalls = 0;
+  const kwRes = await routeQuery("Turbuhaler nasıl kullanılır?", CATALOG, {
+    mode: "hybrid",
+    llmSelector: async () => {
+      llmCalls += 1;
+      return { clip_id: "FALLBACK_01", confidence: 0.5, reason: "should not be called" };
+    },
+  });
+  assert.equal(kwRes.clip_id, "INHALER_TURBUHALER_01");
+  assert.equal(kwRes.layer, "keyword");
+  assert.equal(kwRes.fallback, false);
+  assert.equal(llmCalls, 0);
+});
