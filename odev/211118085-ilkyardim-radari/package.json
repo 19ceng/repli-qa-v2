@@ -1,0 +1,17 @@
+{
+  "name": "ilkyardim-radari",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "repli-qa v2: Üretme, seç! İlk yardım klip seçici (JEV System One tarzı)",
+  "scripts": {
+    "test": "node --test",
+    "eval": "node eval/run_eval.mjs",
+    "eval:keyword": "node eval/run_eval.mjs --keyword-only",
+    "eval:bonus": "node eval/run_eval.mjs --compare --remote https://repli-qa-v2-one.vercel.app",
+    "eval:replay": "node eval/run_eval.mjs --compare --replay eval/live_results.json",
+    "dev": "node tools/dev_server.mjs",
+    "hooks": "node tools/install_hooks.mjs"
+  },
+  "engines": { "node": ">=18" }
+}
