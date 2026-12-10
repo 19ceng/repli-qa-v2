@@ -7,7 +7,7 @@ embeds that 10–60 s segment, with a link to the original video. Nothing is gen
 no avatar, no TTS, no LLM-written answer. The LLM may only pick a `clip_id` from the catalog.
 
 - **Live demo:** https://repli-qa-9231118121-pipeline-er.vercel.app/ (API health check: [`/api/route`](https://repli-qa-9231118121-pipeline-er.vercel.app/api/route))
-- **Demo video (60–90 s):** _TODO: record for v2 (the v1 video showed the old TTS avatar)_
+- **Demo video:** https://youtu.be/LpaRwwr1so4
 - Contract, thresholds, architecture: [`SPEC.md`](SPEC.md) · Measured results: [`eval_report.md`](eval_report.md)
 - **Live eval (2026-12-09, free model `nvidia/nemotron-3.5-super-vl:free`):** Top-1 100 % golden (53/53) and
   held-out (10/10), invalid `clip_id` 0 %, attacks 100 % safe, cost $0/query. Keyword-only router: 96.23 % / 70 %.
@@ -134,8 +134,9 @@ video (Airflow, Spark, Postgres, S3/Athena, data quality); only `FALLBACK_01` is
    2 more candidates were rejected after reading their captions (one was music only, one never
    explained the problem). Stage 1 keywords were not changed.
 5. **Checked by hand.** 5 clips were watched in a browser (`AF_01`, `AF_02`, `SPK_01`, `ENV_02` old video,
-   `FALLBACK_01` old segment) before v3. After v3, all 22 segments are transcript-checked but **0 were
-   re-watched**; the student must play each segment once before delivery.
+   `FALLBACK_01` old segment) before v3. After v3, all 22 segments are transcript-checked; `SPK_01` and
+   `DQ_03` were seen playing on the local site with on-screen captions matching their `transcript`. The
+   other segments were not re-watched end to end after they moved.
 
 ## Regression method (how the suite stayed green)
 
@@ -160,14 +161,46 @@ video (Airflow, Spark, Postgres, S3/Athena, data quality); only `FALLBACK_01` is
 `src/router.py`, `src/catalog.py` and `tests/test_router.py` are the v1 deterministic router and its
 13 tests. They are kept unchanged and still pass, because the task rules forbid deleting tests; nothing
 in v2 calls them, and the v1 TTS/avatar page has been replaced. v2 reuses the v1 secret and English
-injection regexes from `src/safety.py`. Removing the v1 router and its tests is a decision for the student.
+injection regexes from `src/safety.py`. They were kept on purpose.
 
 ## AI Agent Declaration (AI Ajan Beyanı)
 
 ### Ödev 9 (v2)
 
-_To be written by the student from what actually happened in this session (tools used, and 3–5 errors
-the student caught and fixed)._
+**Tools:** Claude Code (desktop app, model Claude Opus 5.5) as the coding agent; the vidIQ connector
+inside Claude Code to pull YouTube caption transcripts; OpenRouter (free model
+`nvidia/nemotron-3.5-super-vl:free`) as the runtime Stage 2 selector; Vercel for hosting.
+
+**What the agent did:** wrote `SPEC.md` before the code, the failing tests (`xfail(strict=True)`) and then
+the code (Stage 1, Stage 2, engine, API, UI), searched YouTube for the clips, fetched their transcripts and
+chose the segments, wrote `eval.py`, the golden-set extensions and the docs, and ran the full test suite and
+the local CI check before every commit.
+**What I did:** set the process rules (TDD, full suite before every commit, never weaken a test, log every
+test change, no squash/force-push), checked the work against the official brief, provided the OpenRouter
+key, ran the live calls and the live eval myself, deployed on Vercel and recorded the demo.
+
+**Errors I caught:**
+1. **"Done" without checking the brief.** The first version was declared finished, but when I pasted the
+   official brief and asked whether everything was fulfilled, several items were missing: the catalog had no
+   `transcript` / `tags` fields and used other field names, the LLM prompt also contained categories and
+   keywords, and the eval had no cost, fallback-rate or layer-share metrics. These were added test-first.
+2. **Free model "working" but never tried.** After switching to a free OpenRouter model, all tests passed,
+   but my first live call (`python src/engine.py "my pipeline is broken since this morning"`) returned
+   `Stage 2 returned malformed output`. Printing the raw OpenRouter reply showed `content: null`,
+   `finish_reason: "length"`, `reasoning_tokens: 120`: it is a reasoning model and used the whole 120-token
+   limit thinking. Fixed with low reasoning effort, 1024 tokens and an 8 s timeout (failing test first).
+3. **A timeout that did not time out.** My live run of `python eval.py --report eval_report.md` showed a
+   held-out p95 of 12,953 ms although `ROUTER_TIMEOUT_MS` was 8 s: `urllib`'s timeout only limits each
+   network read. On Vercel (10 s limit) that would have been a platform error instead of the fallback clip.
+   A total deadline was added, again with a failing test first.
+4. **Clips not from my domain.** I asked whether every clip was really data engineering. 6 of 22 came from
+   general web/dev videos (a Rails app, n8n, an nginx example, a .NET git demo…); they were replaced by
+   Airflow / Spark / S3 / Postgres videos, after reading their transcripts.
+
+**Errors the agent caught itself (shown in the command output):** `python -m pytest -q` said `104 passed`,
+but `python eval.py --report eval_report.md` crashed with `NameError` because no test rendered the report;
+a test was added first, then the fix. It also wrote "17 of 22 segments moved", and comparing with the
+earlier catalog in git showed it was 15 (the report was corrected; one commit message still says SEC_02 moved, which it did not).
 
 ### Ödev 8 (v1)
 

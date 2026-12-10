@@ -34,17 +34,17 @@ and the UI embeds exactly that segment with a link to the original video.
   "clip_id": "SPK_02",
   "category": "spark",
   "title": "Data skew & straggler tasks",
-  "youtube_id": "XXXXXXXXXXX",
-  "start_s": 12,
-  "end_s": 58,
-  "source_url": "https://www.youtube.com/watch?v=XXXXXXXXXXX&t=12s",
-  "channel": "…",
-  "video_title": "…",
-  "segment_basis": "why this start/end was chosen",
-  "transcript": "what is said inside start_s–end_s (caption text)",
-  "tags": ["spark", "data skew", "straggler task", "veri çarpıklığı"],
-  "keywords": {"en": ["data skew", "straggler"], "tr": ["veri çarpıklığı", "tek task bitmiyor"]},
-  "patterns": ["\b199/200\b"]
+  "youtube_id": "9Ss-_y7njKE",
+  "start_s": 40,
+  "end_s": 100,
+  "source_url": "https://www.youtube.com/watch?v=9Ss-_y7njKE&t=40s",
+  "channel": "Afaque Ahmad",
+  "video_title": "Why Data Skew Will Ruin Your Spark Performance",
+  "segment_basis": "transcript-checked: job stuck on the last task = one oversized partition (0:40-1:40)",
+  "transcript": "okay so I believe a lot of us have been in cases wherein our spark jobs have been stuck at the very last minute (caption text of the segment, shortened here)",
+  "tags": ["spark", "data skew", "straggler task", "199/200", "veri çarpıklığı"],
+  "keywords": {"en": ["data skew", "skew"], "tr": ["veri çarpıklığı", "çarpık veri"]},
+  "patterns": ["\\bstraggler\\b"]
 }
 ```
 
@@ -55,8 +55,8 @@ and the UI embeds exactly that segment with a link to the original video.
 
 - Segment rule: `10 ≤ end_s − start_s ≤ 60`, `start_s ≥ 0`, `youtube_id` matches `^[A-Za-z0-9_-]{11}$`.
 - Segments were first anchored to creator chapter markers or single-topic short videos (v2.0),
-  then re-checked against the caption text (v3, see `README.md` → Distillation). They must still be
-  spot-checked by a human before delivery.
+  then re-checked against the caption text (v3, see `README.md` → Distillation, which also says which
+  segments were seen playing).
 
 ### Source pool (added after code, 2026-12-09)
 
