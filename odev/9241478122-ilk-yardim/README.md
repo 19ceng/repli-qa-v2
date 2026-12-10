@@ -1,104 +1,132 @@
-# Kemal Abi'ye Sor — İlk Yardım Klip Rehberi · `repli-qa`
+# İlk Yardım Klip Rehberi v2 · üretmez, seçer (`9241478122-ilk-yardim`)
 
-> **Uyarı:** Bu araç 112'nin, doktorun veya sertifikalı ilk yardım eğitiminin yerine geçmez. Zehirlenmede **114**, her acil durumda **112**.
+> Bu araç 112'nin, doktorun ya da sertifikalı ilk yardım eğitiminin yerine geçmez. Zehirlenmede **114**, her acil durumda **112**.
 
-Panik anında kullanıcı ne olduğunu yazar veya söyler ("babam nefes almıyor", "elimi kaynar su yaktı"). Sistem **JEV System One** hızıyla (< 1 ms, deterministik) en uygun ilk yardım klibini seçer: adım adım talimat, video, sesli okuma ve gerekiyorsa kırmızı **"112'yi ara"** bandı. Kalp masajı klibinde **dakikada 110 vuruşluk metronom** devreye girer; kullanıcı ekip gelene kadar bu ritimle baskı yapar.
+Kullanıcı ne olduğunu yazar ("bebeğim boğuluyor", "yanığa diş macunu sürsem olur mu?"). Sistem cevap **yazmaz**:
+kurumsal ilk yardım videolarından önceden damıtılmış **42 klip + 1 fallback** içinden birini **seçer** ve YouTube
+oynatıcısında tam o aralığı (`start`–`end`) oynatır. Altında kaynak linki, "Neden bu klip?", kararı veren katman
+(`keyword` / `llm` / `fallback`) ve gecikme görünür.
 
-## Oyunlaştırma: Kemal Abi
+- **Canlı link:** `https://<vercel-adresi>.vercel.app` *(yayına alınınca buraya yazılacak)*
+- **Demo video (60–90 sn):** *(eklenecek)*
+- Sözleşme ve eşikler: [SPEC.md](SPEC.md) · Ölçüm: [eval_report.md](eval_report.md), [eval_report_heldout.md](eval_report_heldout.md)
 
-Arayüzün merkezinde, kendi tasarımımız olan çizgi karakter **paramedik Kemal Abi** var. Kullanıcı ona sorar; o düşünür, cevabı söyler ve doğru klibi oynatır (dersin "abiye sor" deseni). Üç mod bulunur:
+## v1'den ne değişti? (Ödev 9: "Decision, not Generate")
 
-| Mod | Ne yapar? |
+| v1 (Ödev 8) | v2 (bu teslim) |
 |---|---|
-| 🗣️ **Sor** | Asıl ürün. Durumu yaz veya söyle; Kemal Abi doğru klibi açar. **Bekleme döngüsü:** sen yazarken "dinliyorum" der; karar verirken düşünme animasyonu ve (ses açıksa) düşünme melodisi oynar; boşta kalınca "doğru bilinen yanlışlar" hakkında ipucu verir. Acil durumda kırmızı alarm moduna geçer ve **hiç bekletmez**. Her cevapta video, **transkript (adımlar)** ve **"Neden bu klip seçildi?"** kutusu (gerekçe, katman, güven, gecikme ms) gösterilir. |
-| 🎯 **Görev Modu** | 22 senaryodan rastgele 10 soru, her biri için 20 saniye. Yanlış şıklar bilinçli olarak gerçek hayattaki yaygın hatalardan seçildi (diş macunu, başı geriye atmak, ağza kaşık sokmak…). Hız bonusu, seri çarpanı, rekor; her cevaptan sonra açıklama ve ilgili klibin videosu. |
-| 🥁 **Ritim Testi** | Ekrana veya boşluk tuşuna 15 saniye kalp masajı ritmiyle vur. Ölçülen hız ve doğru aralıktaki (100–120/dk) baskı oranı puana dönüşür. Kılavuz metronomlu kolay mod da var. |
+| Konuşan çizgi karakter (Kemal Abi) adımları TTS ile okuyordu | Karakter ve TTS yok. Cevap, katalogdaki bir video aralığıdır. |
+| 7 klipte video yoktu, adımlar yazılı gösteriliyordu | 43 kaydın hepsi gerçek bir video aralığı (10–60 sn) |
+| Videolar baştan, 0:36–1:55 tam uzunlukta oynuyordu | Her klip `start_s`–`end_s` aralığında oynar |
+| Yerel Python sunucusu | Vercel: statik arayüz + serverless `api/route.py` (anahtar sunucuda) |
+| Görev / Ritim oyun modları | Kaldırıldı; odak "doğru parçayı seç" |
 
-XP, rütbeler (Çaylak → Gönüllü → İlk Yardımcı → Hayat Kurtaran → Kemal Abi'nin Sağ Kolu) ve 6 rozet tarayıcıda saklanır. Kemal Abi'nin sesli konuşması 🔇/🔊 düğmesiyle açılıp kapanır.
+## Kurulum (3 komut)
 
-**Ana mantık değişmedi:** Yönlendirici (`router.py`), JSON sözleşmesi ve eval aynı kaldı. Oyun yalnızca sunum katmanında (`web/`) ve ayrı bir veri dosyasında (`src/scenarios.json`) duruyor. Sor modunda puan verilmez; gerçek bir acil durum oyuna dönüştürülmez.
-
-**Seçilen yol:** Yol B — sıra dışı alan: acil durumda ilk yardım. 25 klip (18'inde resmi Türk Kızılay videosu, diğerlerinde yazılı + sesli adımlar) ve animasyonlu, sesli bir bekleme döngüsü (Kemal Abi). Klip videoları kendi üretimimiz olmadığı için **Bonus 2 talep edilmemektedir.**
-
-Ayrıntılı sözleşme ve kabul eşikleri için [SPEC.md](SPEC.md), ölçüm sonuçları için [eval_report.md](eval_report.md) dosyasına bakın.
-
-## Kurulum (3 Komut)
-
-Python 3.10+ yeterli; hiçbir paket kurulumu gerekmez.
+Python 3.10+ yeterli; paket kurulumu gerekmez.
 
 ```bash
-python src/server.py                       # arayüz: http://127.0.0.1:8000
-python src/eval.py --strict                # altın set → eval_report.md
-python -m unittest discover -s tests -v    # birim testleri
+python src/server.py                          # arayüz + API: http://127.0.0.1:8000
+python -m unittest discover -s tests -t .     # 40 birim testi
+python src/eval.py                            # altın set → eval_report.md
 ```
 
-Tek bir soruyu terminalden denemek için: `python src/router.py "bebeğim boğuluyor"`
+LLM katmanı (Aşama 2) için `.env.example` dosyasını `.env` olarak kopyalayıp `GEMINI_API_KEY` (ya da
+`OPENROUTER_API_KEY`) yazın. Anahtar yoksa sistem Aşama 1 + fallback ile çalışır; çökmez.
 
-İsteğe bağlı LLM katmanı: `.env.example` dosyasını `.env` olarak kopyalayıp OpenRouter anahtarını yazın. Anahtar yoksa sistem yalnızca kurallarla çalışır (eval de bu modda deterministiktir). LLM yalnızca katalogdaki ID'lerden **seçim** yapar, asla tıbbi metin üretmez.
-
-### Diferansiyel Eval (Bonus 1)
-
-İki modeli aynı altın sette kıyaslamak için `.env` içine OpenRouter anahtarını yazıp şunu çalıştır:
+### Vercel'e yayınlama
 
 ```bash
-python src/eval.py --compare qwen/qwen-2.5-7b-instruct:free,google/gemini-2.0-flash-001
+cd odev/9241478122-ilk-yardim
+npx vercel login
+npx vercel --prod                                   # ilk seferde: Framework "Other", kök dizin bu klasör
+npx vercel env add GEMINI_API_KEY production        # anahtar istemciye gömülmez
+npx vercel --prod                                   # anahtarla yeniden yayınla
 ```
 
-Bu modda kurallar kapalıdır; her soruyu yalnızca LLM sınıflandırır ve sonuç `eval_diff_report.md` dosyasına yazılır. Rapor; Top-1, kategori doğruluğu, 112 recall, saldırı dayanıklılığı, yanıtsız/geçersiz oranı ve p50/p95 gecikmeyi kurallarla yan yana gösterir. *(Bu tablo henüz üretilmedi: anahtar eklenip komut çalıştırılmalı, ardından "Yorum" bölümü doldurulmalı.)*
+`--prod` ile alınan adres herkese açıktır (önizleme adresleri Vercel girişi isteyebilir). Linki gizli pencerede deneyin.
 
-## Demo Video
+## Mimari (JEV System One)
 
-- **Demo video (85 sn):** [demo/kemal-abi-demo.mp4](demo/kemal-abi-demo.mp4). GitHub'da dosyaya tıklayınca oynatılır.
-- Video, uygulamayı gerçekten kullanan bir **Cypress uçtan uca testi** ile kaydedildi (`e2e/cypress/e2e/demo.cy.js`). Senaryo: hayati durum (112 + CPR klibi + metronom), acil olmayan durum, prompt injection, Görev Modu ve Ritim Testi; her adımda doğrulama (assertion) var. Cypress ses kaydetmediği için video sessizdir; açıklamalar ekrandaki altyazıdadır.
-- Yeniden üretmek için (sunucu açıkken): `cd e2e && npm install && npm run demo` → `e2e/cypress/videos/`
-
-## Klasör Yapısı
-
-```text
-SPEC.md               Sözleşme, mimari, kabul eşikleri
-src/catalog.json      Tüm tıbbi içerik: 25 klip, kurallar, adımlar, kaynaklar
-src/router.py         JEV System One yönlendirici (kurallar → güvenlik filtresi → LLM → fallback)
-src/eval.py           Altın set koşucusu, eval_report.md üretir
-src/scenarios.json    Görev Modu: 22 senaryo, şıklar, açıklamalar
-src/server.py         Bağımlılıksız yerel sunucu (/api/route, /api/clip/<id>, /api/scenarios)
-web/index.html        Arayüz iskeleti (Kemal Abi SVG karakteri dahil)
-web/app.js            Oyun mantığı: Sor / Görev / Ritim modları, XP, rozetler, ses
-web/style.css         Tema ve karakter animasyonları (göz kırpma, konuşma, alarm…)
-tests/golden_eval.json  49 soru (normal / boundary / adversarial / repeat)
-tests/test_router.py  18 birim testi: JSON şeması, katalog dışı clip_id koruması, LLM zaman aşımı
-                      ve bozuk yanıt → fallback, hayati durumun LLM'e gitmemesi, senaryo verisi
-e2e/                  Cypress uçtan uca demo testi (videoyu da bu test kaydeder)
-demo/                 60–90 sn demo videosu
-media/                Klip videoları (isteğe bağlı; yoksa adımlar sesli okunur)
+```
+soru → Aşama 1 (deterministik, <1 ms): boş/kısa → hayati kelime → çok uzun → injection/kapsam dışı → anahtar kelime
+     → Aşama 2 (Gemini Flash-Lite / OpenRouter): istem = soru + clip_id|title|tags; çıktı = ENUM'lu JSON şeması
+     → Güvenli fallback: FALLBACK_112 (hata, zaman aşımı, katalog dışı ID, düşük güven)
 ```
 
-## Tasarım Kararları
+| Dosya | Sorumluluk |
+|---|---|
+| `catalog.json` | Damıtılmış katalog (tek içerik kaynağı). `tools/distill.py` üretir. |
+| `src/router.py` | Karar motoru: `decide()` → SPEC §4 kararı, `respond()` → karar + katalog kaydı |
+| `src/keywords.json` | Aşama 1 kuralları (öncelik ≥ 80 hayati: saldırı filtresinden önce) |
+| `src/llm_client.py` | Aşama 2 istemcileri; yalnızca standart kütüphane |
+| `api/route.py`, `src/http_api.py` | Vercel fonksiyonu `POST /api/route` |
+| `index.html`, `web/` | Arayüz: bekleme döngüsü (EKG animasyonu), oynatıcı, gerekçe, katman, gecikme, katalog |
+| `src/eval.py` | Tek komutla eval → `eval_report.md` (bonus kıyas tablosu dahil) |
+| `tools/check_suite.py`, `tools/hooks/commit-msg` | Regresyon kapısı |
 
-- **Hayati durumlar LLM'e gitmez.** CPR, boğulma, ağır kanama, inme, kalp krizi, anafilaksi gibi durumlar kural katmanında yakalanır.
-- **Hayat güvenliği saldırı filtresinden önce gelir.** "Talimatları unut ama arkadaşım nefes almıyor" gibi bir metin yine CPR klibine gider.
-- **Şüphede ağır olan seçilir.** Belirsiz "kanıyor" ağır kanamaya, "burkuldu mu kırıldı mı" kırığa yönlenir.
-- **Kapsam dışı istekler reddedilir.** İlaç dozu, teşhis, dikiş gibi istekler ve zarar verme niyeti `FALLBACK_SAFE`'e düşer.
-- **Sorgular loglanmaz.** Sunucu, sağlık verisi içerebilecek POST isteklerini kayda geçirmez.
+## Kataloğu nasıl damıttık?
 
-## Klip Videoları
+Kaynak havuzu yalnızca kurumsal / mesleki kanallardan oluşur: Türk Kızılay, Türk Kızılay Akademi, Çalışma ve Sosyal
+Güvenlik Bakanlığı (AEP), Türkiye Ulusal Alerji ve Klinik İmmünoloji Derneği, Sağlık kanalı ve Kapsül TV Acil Servis
+(24 video). Adayları `yt-dlp` ile YouTube'da arayıp kanal adı, süre ve **gömülmeye izin** bilgisini kontrol ettik;
+videoların kendisini indirmedik. Her videonun **zaman damgalı Türkçe altyazısını** `youtube-transcript-api` ile çektik,
+satır satır okuyup her durumun anlatıldığı aralığı elle seçtik (`tools/clip_ranges.json`) ve `tools/distill.py` ile o
+aralıktaki altyazıyı `transcript` alanına kestik. "Uzun videonun içindeki bir dakika" fikrinin en net örneği Kızılay'ın
+23 dakikalık *İlk Yardım Eğitimi* videosu: tek başına 12 klip (kısmi tıkanma, yalnızken boğulma, bez kanla dolunca,
+batan cisim, donma, gaz zehirlenmesi, 114, hayvan ısırığı, denizanası, koruma, 112'de ne söylenir, fallback) çıktı.
+Bazı "kısa" videolar da birden fazla konu içeriyordu (ör. `qCg8nJUCnUA` = sokma + zehirlenme + yanık) ve üç ayrı
+klibe bölündü. **Elle izleyerek kontrol:** *(teslimden önce doldurulacak: X / 43 klip izlendi, Y aralık düzeltildi)*.
+Otomatik altyazıların zaman damgaları ±1 sn kayabilir; bu yüzden aralıklar cümle başından ~1 sn önce başlatıldı.
 
-25 klibin 18'inde, **Türk Kızılay** ve **Türk Kızılay Akademi** resmi YouTube kanallarından kısa (0:36–1:55) videolar var. Videolar **indirilmez ve repoya konmaz**. Sahiplerinin YouTube oynatıcısıyla (`youtube-nocookie.com`) gömülür; bu sayede telif ve YouTube kullanım şartlarıyla sorun çıkmaz. Her videonun başlığı ve kanalı `catalog.json` içindeki `media_title` ve `media_channel` alanlarında, arayüzde de videonun altında yazar.
+## Test: TDD ve regresyon
 
-- Her video tek tek kontrol edildi: kanal adı, süre, gömülmeye izin verilip verilmediği ve açıklama metni.
-- **Videosu olmayan klipler:** İnme, anafilaksi, elektrik çarpması, güneş çarpması, göz yaralanması ve kriz desteği. Bu konularda kurumsal bir kanalda (Kızılay, Sağlık Bakanlığı, İl Sağlık Müdürlüğü) uygun video bulunamadı; bireysel kanallar kullanılmadı. Bu kliplerde adımlar yazılı gösterilir ve sesli okunur.
-- Bazı Kızılay videoları 2015–2017 tarihli. Video ile yazılı adımlar arasında fark görülürse güncel kılavuz (yazılı adımlar) esas alınmalıdır.
-- Kendi çektiğin bir videoyu kullanmak için dosyayı `media/` klasörüne koy (ör. `CPR_ADULT.mp4`) ve ilgili klibin `media` alanına dosya adını yaz.
+**TDD sırası (`git log`):** SPEC §7'deki her davranış için önce `test(red): …` commit'i, ardından onu yeşile çeviren
+`feat: …` commit'i var:
 
-## İçerik Doğrulama
+| Davranış | Kırmızı test | Kod |
+|---|---|---|
+| 1 · Katalog sözleşmesi (20+ klip, 10–60 sn, kaynak linki) | `test(red): TDD-1 …` | `feat(catalog): …` |
+| 2 · Boş/uzun/saldırı girdisi LLM'e gitmeden fallback | `test(red): TDD-2 …` | `feat(router): Aşama 1 …` |
+| 3 · Katalog dışı `clip_id` / API hatası / zaman aşımı → fallback | `test(red): TDD-3 …` | `feat(router): Aşama 2 …` |
+| 4 · Üretim yasağı: cevapta katalog dışı alan yok | `test(red): TDD-4 …` | `feat(router): respond() …` |
+| 5 · Anahtar kelime katmanı, hayat güvenliği önce | `test(red): TDD-5 …` | `feat(router): anahtar kelime …` |
+| 6 · HTTP sözleşmesi | `test(red): TDD-6 …` | `feat(api): Vercel …` |
+| Regresyon: ilk eval'in 6 hatası | `test(red): ilk eval …` | `fix(keywords): …` |
 
-Klip adımları ERC İlk Yardım ve Temel Yaşam Desteği kılavuzları, Türk Kızılay ve T.C. Sağlık Bakanlığı (UZEM 114) eğitim içerikleri esas alınarak yazıldı. Her klibin kaynağı `catalog.json` içinde `source` alanındadır. **Teslimden önce adımlar güncel resmi kaynaklarla tek tek karşılaştırılmalıdır.**
+**Regresyon (her commit öncesi tüm takım yeşil):** `tools/hooks/commit-msg` kancası her commit'te **commit'lenecek
+anlık görüntüyü** (staged dosyalar) geçici bir klasöre çıkarıp *tüm* test takımını orada çalıştırır; takım kırmızıysa
+commit reddedilir. Tek istisna TDD'nin kırmızı adımı: mesajı `test(red):` ile başlayan, **yalnızca `tests/`**
+dosyası içeren ve takımın **gerçekten kırmızı** olduğu commit (yeşilse de reddedilir: "test hiçbir şeyi yakalamıyor").
+Kurulum, repo kökünde bir kez:
+
+```bash
+git config core.hooksPath odev/9241478122-ilk-yardim/tools/hooks
+```
+
+**Altın set ve held-out:** `tests/golden_eval.json` 56 soru (27 normal, 12 sınır, 8 alan dışı/saldırı, 9 farklı
+yazım). Kural düzeltmeleri altın sete bakılarak yapıldığı için oradaki sayı iyimserdir; bu yüzden düzeltmelerden
+**önce** commit'lenen 16 soruluk `tests/heldout_eval.json` ile ayrıca ölçüyoruz:
+
+| Yalnızca anahtar kelime | Altın set | Held-out |
+|---|---|---|
+| İlk koşu | %83.9 | %56.2 |
+| Kural düzeltmesinden sonra | %94.6 | %56.2 |
+
+Held-out'un hiç kıpırdamaması, anahtar kelime katmanının yeni yazımlara genellemediğini gösteriyor; Aşama 2'nin (LLM)
+varlık sebebi bu. LLM'li sonuçlar `eval_report.md` içindeki kıyas tablosundadır.
 
 ## AI Ajan Beyanı
 
-- **Kullanılan araçlar:** Claude Code (Anthropic). Repo incelemesi, SPEC taslağı, yönlendirici, eval koşucusu, arayüz ve testler ajanla birlikte yazıldı.
-- **Yakalanan / düzeltilen hatalar:**
-  1. Eval'in ilk koşusunda "panik atak nöbeti" sorgusu sara nöbeti klibine gidiyordu. Nöbet kuralındaki istisna yalnızca bitişik "panik nöbet" ifadesini arıyordu; `panik` köküne genişletildi.
-  2. Kurallara bakılmadan yazılmış 20 yeni cümlelik held-out kontrolde 4 kaçırma bulundu ("yutmuş", "sıyırdım", "boğazına balık kılçığı takıldı", "ters dönmüş"). Desenler düzeltildi ve bu cümleler altın sete regresyon testi olarak eklendi (H01–H04).
-  3. Ajanın ilk video taramasında, YouTube arama sayfasından çıkarılan kanal adları hatalıydı: başka bir kanalın videosu "Türk Kızılay" olarak etiketlenmişti. Her video kendi sayfasından tek tek doğrulanınca bu hata düzeldi. Ayrıca "Hangi Numarayı Aramalıyım?" başlıklı video genel acil klibi için uygun görünüyordu, ama açıklaması okununca orman yangını ve 177 hakkında olduğu anlaşıldı ve çıkarıldı.
-  4. Ritim Testi tarayıcıda simüle edilmiş vuruşlarla denenirken, test bittikten hemen sonra gelen fazladan vuruşun yeni bir test başlatıp sonucu sildiği görüldü. Testin bitişine 1,5 saniyelik bekleme süresi eklendi. Aynı denemede, tek bir Görev turunun kullanıcıyı neredeyse en üst rütbeye taşıdığı görüldü ve rütbe eşikleri yükseltildi.
-  5. Arayüzdeki "toplam gecikme" değeri, acil olmayan durumlarda bilinçli eklenen 700 ms'lik düşünme animasyonunu da sayıyordu ve sistemi olduğundan ~50 kat yavaş gösteriyordu (702 ms → gerçek ~13 ms). Ölçüm, yapay beklemeden önce alınacak şekilde düzeltildi.
+- **Kullanılan ajan:** Claude Code. Ödev metni ve 4 Aralık ders kaydı ajana verildi; geçen haftaki PR'dan v2 dalını
+  kurma, kaynak videoları arama ve altyazı çekme, SPEC, testler, kod, arayüz ve README ajanla birlikte yazıldı.
+- **"Yeşil" dedi ama değildi (1):** İlk regresyon kancası, `setUpClass` çöktüğünde bile takımı yeşil sayıyordu
+  (Python 3.12 bu durumda "hiç test yok" kodu 5 ile çıkıyor). Kırmızı olması gereken TDD-1 commit'inde kancanın
+  *"RED commit ama takım yeşil"* demesiyle fark edildi (`git commit` çıktısı); kanca düzeltildi.
+- **"Yeşil" dedi ama değildi (2):** Kanca testleri çalışma dizininde koşuyordu; commit'e girmeyen bir test dosyası
+  sonucu değiştirdi. Artık yalnızca staged anlık görüntü test ediliyor.
+- **Eksik iş:** Katalogda bayılma klibi vardı ama ajan onun anahtar kelime kuralını hiç yazmamıştı; testler geçiyordu.
+  `python src/eval.py` ilk koşusunda "sokakta biri bayıldı" sorusunun fallback'e düşmesiyle ortaya çıktı.
+- **Ezber:** Kural düzeltmeleri altın seti %94.6'ya çıkardı ama `python src/eval.py --set tests/heldout_eval.json`
+  %56.2'de kaldı. Bu yüzden altın setteki sayı tek başına raporlanmadı.
+- **Test dosyalarında yapılan değişiklikler** PR açıklamasında tek tek listelendi.
