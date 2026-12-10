@@ -18,6 +18,7 @@
   #cover { display: grid; place-items: center; background: radial-gradient(circle, #232336, #000); }
   #cover[hidden] { display: none; }  /* display:grid, hidden özelliğini ezmesin */
   #status { display: inline-block; margin-top: 10px; padding: 3px 12px; border-radius: 99px; font-size: 14px; background: var(--panel); border: 1px solid var(--line); }
+  #status.warn { background: var(--fb); color: #111; font-weight: 600; border-color: var(--fb); }
   form { display: flex; gap: 8px; margin-top: 12px; }
   input { flex: 1; padding: 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font-size: 16px; }
   button { padding: 10px 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--accent); color: #111; font-weight: 600; font-size: 15px; cursor: pointer; }
@@ -79,7 +80,6 @@
     <details><summary class="muted">Ham karar JSON'u (SPEC §3)</summary><pre id="raw">—</pre></details>
   </aside>
 </main>
-<script src="https://www.youtube.com/iframe_api"></script>
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
@@ -97,7 +97,7 @@ window.onYouTubeIframeAPIReady = () => {
     playerVars: {rel: 0, modestbranding: 1, playsinline: 1},
     events: {onStateChange: e => {
       if (e.data !== YT.PlayerState.ENDED) return;
-      if (mode === 'clip') $('status').textContent = '✔ Klip bitti, bekleme döngüsüne dönüldü';
+      if (mode === 'clip') { $('status').classList.remove('warn'); $('status').textContent = '✔ Klip bitti, bekleme döngüsüne dönüldü'; }
       playWait();  // döngü kendini tekrarlar; klip bitince de döngüye dönülür
     }},
   });
@@ -117,7 +117,9 @@ function show(result, roundTripMs) {
   const clip = clips[result.clip_id];
   mode = 'clip';
   load(clip);  // her zaman katalogdaki kaydın aralığı: start_s -> end_s
-  $('status').textContent = '▶ ' + result.clip_id;
+  // Yedek klip başka bir videodan kesit: YouTube o videonun başlığını gösterdiği için durumu açıkça yaz.
+  $('status').textContent = result.fallback ? '🤷 Bu soruya uygun klip arşivde yok — yedek klip oynuyor' : '▶ ' + result.clip_id;
+  $('status').classList.toggle('warn', result.fallback);
   $('title').textContent = clip.title;
   const link = document.createElement('a');
   link.href = `${clip.source_url}&t=${clip.start_s}s`;
@@ -140,6 +142,7 @@ async function ask(query) {
   // Döngü yeni başlıyorsa oturması beklenir: aynı anda iki loadVideoById çağrısında YouTube ilkini tutuyor.
   const settle = mode === 'wait' ? 0 : 1500;
   if (mode !== 'wait') playWait();
+  $('status').classList.remove('warn');
   $('status').textContent = '⏳ Karar veriliyor… (bekleme döngüsü)';
   const t0 = performance.now();
   const settled = new Promise(r => setTimeout(r, settle));
@@ -160,5 +163,7 @@ $('start').addEventListener('click', () => catalogReady.then(playWait));
 $('ask').addEventListener('submit', e => { e.preventDefault(); ask($('q').value); });
 document.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => { $('q').value = b.dataset.q; ask(b.dataset.q); }));
 </script>
+<!-- API, onYouTubeIframeAPIReady tanımlandıktan SONRA yüklenmeli; önbellekten erken gelirse oynatıcı hiç kurulmuyordu. -->
+<script src="https://www.youtube.com/iframe_api"></script>
 </body>
 </html>
