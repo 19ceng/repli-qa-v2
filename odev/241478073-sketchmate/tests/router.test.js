@@ -150,3 +150,33 @@ test('arşivde olmayan konu ve benzer yazılışlı kelimeler alakasız klip get
     assert.equal((await route(q, catalog)).clip_id, 'FALLBACK', q);
   }
 });
+
+// ---- Ödev 9 · TDD: karar motorunun üç zorunlu davranışı (önce kırmızı yazıldı) ----
+const LAYERS = ['keyword', 'llm', 'fallback'];
+const ALLOWED_KEYS = new Set(['clip_id', 'category', 'confidence', 'reason', 'fallback', 'layer', 'alternatives', 'latency_ms', 'cached']);
+
+test('TDD-1: LLM katalog dışı clip_id döndürürse sistem çökmez; karar anahtar kelime katmanından gelir', async () => {
+  const r = await route(AMBIGUOUS, catalog, {llm: async () => ({clip_id: 'UYDURMA_42', confidence: 0.99})});
+  assert.ok(catalog._ids.has(r.clip_id), 'oynatılacak klip katalogda olmalı');
+  assert.equal(r.layer, 'keyword');
+});
+
+test('TDD-2: boş girdi LLM\'e gitmeden fallback katmanında çözülür', async () => {
+  let calls = 0;
+  const r = await route('   ', catalog, {llm: async () => { calls++; return {clip_id: 'PORTRE_02', confidence: 1}; }});
+  assert.equal(calls, 0);
+  assert.equal(r.clip_id, 'FALLBACK');
+  assert.equal(r.layer, 'fallback');
+});
+
+test('TDD-3: üretim yasağı — cevap nesnesinde katalog dışı içerik alanı yoktur, LLM metni cevaba sızmaz', async () => {
+  const uretilmis = 'Göz çizmek için önce bir badem şekli çiz, sonra irisi ekle.';
+  const sneaky = async (q, c) => ({clip_id: c[0].clip_id, confidence: 0.9, answer: uretilmis, reason: uretilmis});
+  for (const q of [CLEAR, AMBIGUOUS, '', 'Ağaç nasıl çizilir?']) {
+    const r = await route(q, catalog, {llm: sneaky});
+    for (const key of Object.keys(r)) assert.ok(ALLOWED_KEYS.has(key), `sözleşme dışı alan: ${key}`);
+    assert.ok(LAYERS.includes(r.layer), `layer: ${r.layer}`);
+    assert.ok(r.clip_id === 'FALLBACK' || catalog._ids.has(r.clip_id));
+    assert.ok(!JSON.stringify(r).includes(uretilmis), 'LLM tarafından üretilmiş metin cevaba girmemeli');
+  }
+});
