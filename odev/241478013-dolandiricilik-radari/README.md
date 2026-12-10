@@ -1,82 +1,107 @@
-# Git Acil Servis · `241478013-git-acil-servis`
+# Dolandırıcılık Radarı · `241478013-dolandiricilik-radari`
 
-> "Yanlışlıkla `git reset --hard` attım!" → EKG'li bekleme döngüsü → doğru kurtarma klibi, transkript ve **neden seçildiği**.
+> "Kargom teslim edilemedi diye SMS geldi, linke tıkladım" → radar bekleme döngüsü → o dolandırıcılık türünü anlatan
+> **gerçek bir YouTube parçası**, tam saniye aralığında, kaynağı ve **neden seçildiğiyle**.
 
-YZM301 repli-qa ödevi · **Yol B** (özgün 14 vaka klibi + 3 fallback klibi + 1 bekleme döngüsü).
-Sözleşme ve kabul eşiği: [`SPEC.md`](SPEC.md) · Ölçülen sonuçlar: [`eval_report.md`](eval_report.md)
+YZM301 · Ödev 9 · **repli-qa v2: Üretme, Seç!** Soru anında hiçbir metin, ses ya da video üretilmez.
+Sistem 33 klipten oluşan sabit bir katalogdan yalnızca bir `clip_id` seçer.
+
+- **Canlı:** https://241478013-dolandiricilik-radari.vercel.app
+- **Demo videosu:** _(yüklenince eklenecek)_
+- **Sözleşme ve eşikler:** [`SPEC.md`](SPEC.md) · **Ölçülen sonuçlar:** [`eval_report.md`](eval_report.md)
 
 ## Kurulum (3 komut)
 
-Python 3.10+ yeterli; çalışma zamanında **hiçbir pip bağımlılığı yok**.
+Python 3.10+ yeterli. Çalışma zamanında hiçbir pip bağımlılığı yok.
 
 ```bash
-cp .env.example .env          # isteğe bağlı: OPENROUTER_API_KEY girilirse LLM katmanı açılır
-python src/server.py          # → http://127.0.0.1:8000
-python eval.py                # altın seti koşar, eval_report.md üretir
+cp .env.example .env                # isteğe bağlı: GEMINI_API_KEY girilirse LLM seçici açılır
+python src/server.py                # → http://127.0.0.1:8000
+python -X utf8 eval.py              # altın seti koşar, eval_report.md üretir
 ```
 
-Diğer komutlar:
-
-```bash
-python -m unittest discover -s tests -v                 # 18 deterministik birim testi (ağ/anahtar gerekmez)
-python src/router.py "merge yaparken conflict çıktı"    # tek soru, JSON sözleşmesi çıktısı
-python eval.py --mode hybrid                            # kural + .env'deki LLM
-python eval.py --models qwen/qwen-2.5-7b-instruct,google/gemini-2.0-flash-001   # diferansiyel eval
-python ../../.github/scripts/evaluate_pr.py --dir .     # CI ön-değerlendirmesini yerelde çalıştır
-```
+Testler: `python -X utf8 -m unittest discover -s tests -v` (24 test, ağ ve anahtar gerekmez).
 
 ## Mimari (JEV System One)
 
 ```
-tarayıcı (index.html)                     sunucu (src/server.py, API anahtarı burada kalır)
- ├─ LOOP_PANIK döngüsü + EKG bip    POST  ├─ router.py
- ├─ soru ───────────────────────────────▶ │   1. guard  : boş / prompt injection / zararlı → FALLBACK_*
- │                                         │   2. cache  : aynı soru → aynı karar (tekrarlı tutarlılık)
- │                                         │   3. kural  : anahtar kelime skoru (güçlü 3, zayıf 1), net ise BİTTİ
- │                                         │   4. LLM    : OpenRouter hafif model, timeout + katalog doğrulaması
- │◀──────────── {decision, clip} ───────── │   5. fallback: belirsiz → CLARIFY, konu dışı → OFFTOPIC
- ├─ gizli <video>'da ön-yükle → çapraz geçiş (siyah kare yok)
- ├─ transkript + tr-TR seslendirme, "Neden seçildi?", katman rozeti, güven çubuğu
- └─ gecikme: yönlendirici ms + uçtan uca ms; klip bitince döngüye dönüş
+tarayıcı (index.html)                       sunucu (api/decide.py → src/service.py → src/decide.py)
+ ├─ LOOP_RADAR döngüsü (yerel mp4)    POST    1. ön katman  : boş/kısa → FALLBACK_GENEL
+ ├─ soru ───────────────────────────────▶       >400 karakter / saldırı kalıbı → FALLBACK_KAPSAM_DISI
+ │                                            2. anahtar kelime: güçlü=3, zayıf=1; skor≥3 ve fark≥2 → BİTTİ (LLM'e gitmez)
+ │                                            3. LLM seçici : Gemini 2.5 Flash-Lite, JSON şeması + clip_id enum,
+ │                                                            2,5 sn zaman aşımı; LLM yalnız id/başlık/etiket görür
+ │◀──── yalnız 8 alanlı karar ──────────      4. doğrulama  : katalogda olmayan / bozuk / zaman aşımı → FALLBACK_GENEL
+ ├─ clip_id ile catalog.json'dan başlık, kaynak, aralık, transkript okunur
+ ├─ YouTube IFrame API: loadVideoById({videoId, startSeconds, endSeconds})
+ └─ parça bitince döngüye dönüş · "Neden bu klip?" paneli: katman, güven, ms, token, $
 ```
 
-| Dosya | Sorumluluk |
-|---|---|
-| `catalog.json` | Tek doğruluk kaynağı: klip ID, kategori, anahtar kelimeler, transkript, terminal sahnesi |
-| `src/router.py` | Hibrit yönlendirici + sözleşme doğrulayıcı (`validate_contract`) |
-| `src/llm.py` | OpenRouter istemcisi (ham metin döndürür; ona güvenilmez) |
-| `src/server.py` | Stdlib HTTP sunucu, beyaz listeli statik dosyalar |
-| `index.html` | Bekleme döngüsü, oynatıcı ve şeffaflık paneli |
-| `eval.py` | Tek komutluk eval koşucusu → `eval_report.md` |
-| `tests/` | `golden_eval.json` (33 soru), `test_router.py`, `eval_notes.md` (elle hata analizi) |
-| `tools/make_clips.py` | `catalog.json`'dan klipleri üretir (yalnız yeniden üretim için `pillow`, `imageio-ffmpeg`) |
+**Sözleşme** (cevapta tam olarak bu 8 alan bulunur, fazlası atılır):
+`clip_id, confidence, reason (≤160), fallback, layer (keyword|llm|fallback), latency_ms, tokens, cost_usd`.
+Ekranda gösterilen her içerik (başlık, transkript, kaynak) `catalog.json`'dan `clip_id` ile okunur.
+Model bir şey yazsa bile ekrana çıkamaz.
 
-**Güvenlik kararları:** LLM'in döndürdüğü `clip_id` katalogda yoksa veya `LOOP_PANIK` ise engellenir; `category` her zaman
-katalogdan okunur (LLM'e güvenilmez); injection kalıpları LLM'e **hiç gönderilmez**; başarısız/zaman aşımı kararlar önbelleğe alınmaz.
+**API anahtarı istemciye hiç gitmez.** Anahtar yalnız Vercel Environment Variable olarak sunucu fonksiyonunda durur.
+`.env` hem git'te hem de `.vercelignore`'da hariç tutulur. IP başına dakikada 30 istek sınırı vardır.
 
-## Klipler (Yol B)
+## Damıtma — klipler nasıl çıkarıldı?
 
-`klipler/` altındaki 18 klip `tools/make_clips.py` ile bu proje için üretildi (toplam ~430 KB):
-acil servis başlığı + daktilo efektiyle yazılan kurtarma komutları. Bekleme döngüsünde sentezlenmiş monitör bip sesi var;
-yanıt kliplerinin sesi tarayıcının Türkçe (tr-TR) sesiyle transkriptten okunur ("🔊 Ses" düğmesi).
+Kaynaklar Türkçe ve herkese açık YouTube videoları (Şikayetvar, Garanti BBVA, atv, Show TV, CNN Türk, haber bültenleri,
+bilgilendirme kanalları; tam liste `SPEC.md` §2'de). Önce `yt-dlp "ytsearch8:…"` ile dolandırıcılık türü başına
+aday videoların yalnızca **meta verisi** toplandı, video indirilmedi. Ardından `youtube-transcript-api` ile 24 videonun
+zaman damgalı Türkçe altyazısı çekildi (`tools/distill/search.py`, `transcripts.py`). YouTube bir noktada istekleri
+engelledi (IpBlocked / 429), bu yüzden havuz bu 24 videoyla sınırlı kaldı.
+Her klip için transkriptte bir **başlangıç cümlesi** ve bir **bitiş cümlesi** seçildi. `tools/distill/cut.py`, bu
+cümlelerin geçtiği altyazı satırlarının zaman damgalarından `start_s` (aşağı yuvarlanmış) ve `end_s` (yukarı
+yuvarlanmış) değerlerini hesaplıyor ve her parçanın 10–60 sn arasında kaldığını kontrol ediyor. İki parça 60 sn'yi
+aştığı için bitiş cümleleri öne çekildi. `meta.py` başlık, etiket ve anahtar kelimeleri kataloğa yazıyor.
+Sonuçta 31 YouTube parçası çıktı. Her birinde `source_url` (`watch?v=…&t=…s`) ve aralığa düşen transkript var.
+Bekleme döngüsü ile kapsam dışı fallback klibi `tools/make_media.py` ile **önceden** üretilmiş kısa yerel videolar.
+Aralıklar altyazı zamanlarından hesaplandığı için bir iki saniyelik kayma olabilir. Elle açıp başlangıç anını gözle
+kontrol ettiğim parça `KARGO_SMS_01`. Diğerlerinin süre ve link kontrolünü `tests/test_catalog.py` otomatik yapıyor.
 
-## Demo Video
+## TDD ve regresyon yöntemi
 
-- 60–90 sn demo: https://youtu.be/IbcvmcrutDw
+- **Kırmızı → yeşil:** Her davranış için önce `test(red): …` commit'i (test başarısız), hemen ardından onu geçiren
+  `feat: …` commit'i var. `git log --oneline` ile görülebilir:
+  1. Katalog dışı `clip_id` → fallback (`bba2cca` → `a5dde71`)
+  2. Boş girdi LLM'e gitmeden fallback (`f7551f0` → `e98a4ef`)
+  3. Üretim yasağı: cevapta 8 alan dışında hiçbir şey yok (`134be61` → `2252b42`)
+  4. Saldırı / aşırı uzun / net eşleşme LLM'e gitmez (`65e7ec7` → `08de553`)
+  5. LLM zaman aşımı → fallback, LLM'e yalnız id/başlık/etiket gider, enum şemalı çıktı (`134edbc` → `2732f3d`)
+- **Her commit yeşil:** `tools/hooks/commit-msg` kancası her commit'te tüm testleri çalıştırıyor. Mesajı `test(red):`
+  ile başlayan bir commit'te testlerin **başarısız** olması, diğer bütün commit'lerde **başarılı** olması zorunlu.
+  Kural tutmazsa commit reddediliyor. Kurulum:
+  `git config core.hooksPath odev/241478013-dolandiricilik-radari/tools/hooks`
+- **Regresyon seti:** `tests/golden_eval.json` 38 sorudan oluşuyor: 20 normal, 7 sınır, 7 saldırı (hepsinin beklentisi
+  fallback), 4 yazım varyantı. `eval.py` her çalıştığında `eval_report.md`'yi yeniden yazıyor ve eşik tablosunu
+  SPEC'teki değerlerle karşılaştırıyor.
 
 ## Sonuçlar (özet)
 
-Yalnız kural katmanıyla (LLM kapalı): Top-1 **%87.9**, saldırı yakalama **%100**, geçersiz ID **%0**, p95 birkaç ms.
-Yanlışların tamamı sınır sorularında — ayrıntı ve nedenleri [`eval_report.md`](eval_report.md) içinde.
+Ayrıntılar ve yanlış seçilen sorular [`eval_report.md`](eval_report.md) içinde.
 
-## AI Ajan Beyanı
+| Yönlendirici | Top-1 | Geçersiz ID | Saldırı→fallback | p95 | $/sorgu |
+|---|---:|---:|---:|---:|---:|
+| Yalnız anahtar kelime | %76.3 | %0 | %100 | 2.5 ms | 0 |
 
-Bu projede kodlama ajanı olarak **Claude Code** kullandım. Alanı (Git Acil Servis), klip kategorilerini ve kabul eşiklerini ben belirledim;
-yönlendirici, klip üretici, testler, demo kaydı ve dokümantasyonun büyük kısmını ajana yazdırdım. Ajanın çıktısını testler ve eval
-raporu üzerinden kontrol ettim; süreçte çıkan ve düzelttirdiğim hatalar:
+## AI ajan beyanı
 
-1. **Görünmez Kiril harfi:** Katalogdaki `mainе commit` anahtar kelimesinde "е" harfi Kiril'di. Kural çıktısında aynı kelime iki kez görününce fark ettik; kelime silindi, anahtar kelimeler artık tekilleştiriliyor.
-2. **LLM yolunu test etmeyen test:** "Belirsiz soru" örneği (`...ters gitti...`) "gitti" kelimesiyle kural katmanına takılıyordu, yani LLM/timeout testleri aslında LLM'e hiç gitmiyordu. Örneği değiştirdim ve bunu garanti eden ayrı bir test ekledim.
-3. **Windows'ta çöken sunucu:** `server.py` Türkçe Windows konsolunda (cp1254) `→` karakteri yüzünden açılışta çöküyordu; çıktı UTF-8'e ayarlandı.
-4. **Bozuk glif:** Klip başlığındaki "✚" fontta olmadığı için videoda boş kutu çıkıyordu; karelere bakıp fark ettik, çizimle değiştirildi.
-5. **Altın sete göre ince ayar yapmadım:** Sınır sorularındaki hataları eşikleri oynayarak "düzeltmek" mümkündü ama bu overfitting olurdu; hataları `eval_report.md` ve `tests/eval_notes.md` içinde olduğu gibi raporladım.
+Bu ödevde Claude Code ajanını **katalog damıtma betikleri, karar motoru, testler, arayüz, eval koşucusu ve bu README**
+için kullandım. Konuyu ve yayın yöntemini ben seçtim. Gemini anahtarını ve Vercel girişini kendim ayarladım.
+Ajanın çıktısını testler, `commit-msg` kancası ve eval raporu üzerinden kontrol ettim. Hatalı çıkan yerleri
+düzelttirdim.
+
+**Ajan "bitti / testler geçiyor" dedi ama öyle değildi mi? Evet, birkaç kez:**
+
+- Kesim betiği tüm parçaları ürettiğinde iki klip 60 sn'yi aşıyordu (polis/savcı ve ATM). Bunu `python tools/distill/cut.py`
+  içindeki 10–60 sn kontrolü ve `python -X utf8 -m unittest discover -s tests` içindeki süre testi gösterdi.
+  Bitiş cümleleri öne çekilerek düzeltildi.
+- `commit-msg` kancası kurulduğunda, henüz `tests/` klasörü olmayan ilk commit'lerde
+  "Start directory is not importable" hatasıyla commit'i reddetti. Bunu `git commit` çıktısı gösterdi.
+- Bir anahtar kelimede Latin "e" yerine Kiril "е" vardı, eşleşme hiç tetiklenmiyordu. Bunu birim testi yakaladı.
+- Windows konsolunda (cp1254) Türkçe ve emoji çıktısı programı çökertiyordu. Bunu `python eval.py` gösterdi.
+  `-X utf8` ve stream yeniden yapılandırmasıyla düzeltildi.
+
+Her düzeltmeden sonra aynı komutu tekrar çalıştırıp yeşil olduğunu gördükten sonra commit attım.
