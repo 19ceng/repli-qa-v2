@@ -1,5 +1,7 @@
 # İHA Rehberi (`9241478001-iha-rehberi`)
 
+**Canlı:** https://iha-rehberi.vercel.app
+
 Drone ve İHA sorularına cevap **üretmez**; 49 kayıtlık katalogdan doğru YouTube parçasını **seçer** ve tam aralığında oynatır.
 
 - Sözleşme ve eşikler: [SPEC.md](SPEC.md)
@@ -20,6 +22,9 @@ GEMINI_API_KEY=... npm run eval           # altın set, eval_report.md yazar
 | Yedek | `src/router.js` | Hata, 7 sn aşımı veya geçersiz kimlikte `FALLBACK_01` oynar |
 
 Gemini'den yalnızca `clip_id` ve `confidence` istenir. Ekrandaki "Neden bu klip?" satırını bile o yazmaz; satır katalogdaki başlıktan kurulur. Ücretsiz Gemini dakikada 15 istekle sınırlı ve arada bir takılıyor; bu yüzden yanıt gelene kadar 0,9 saniye arayla kotası ayrı ikinci modele ve yeniden ilkine de sorulur; ilk gelen yanıt kullanılır.
+
+## Ölçümde ne gördük?
+Tutmayan tek eşik p95 gecikme. Neden, Gemini'nin ücretsiz katmanı: düşük hızda bile isteklerin yaklaşık üçte birini 6 saniye kadar bekletti. İlk sürümde (4 sn sınır, tek model) bu sorular yedeğe düşüyordu ve Top-1 %87-93 arasında oynuyordu. Sınır 7 saniyeye çıkarılıp ikinci model eklenince Top-1 %100 oldu; son iki ölçümde p95 4,8 ve 2,7 sn çıktı. Yani doğruluk için hızdan verildi.
 
 ## Katalog nasıl damıtıldı?
 Konu başına Türkçe videolar `yt-dlp` ile arandı, altyazıları `youtube-transcript-api` ile zaman damgalı olarak indirildi. Altyazılar baştan sona okunup tek bir soruya cevap veren 10-60 saniyelik bölümler seçildi; başlangıç ve bitiş, cümlelerin altyazıdaki saniyelerine oturtuldu. Seçimler `araclar/damit.py` içindedir, betik bunlardan `catalog.json` üretir. Altyazıların çoğu YouTube'un otomatik altyazısı olduğu için `transcript` alanlarında yazım hataları vardır; bu alan seçimde kullanılmaz.

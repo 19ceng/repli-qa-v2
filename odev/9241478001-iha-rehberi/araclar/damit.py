@@ -58,7 +58,7 @@ K = [
  ("ELRS","bqKYmz-s9L0",171,200,"ELRS kumanda protokolü nedir?","elrs, expresslrs, açık kaynak, alıcı","elrs;expresslrs"),
  ("CROSSFIRE","bqKYmz-s9L0",338,384,"Crossfire ne zaman tercih edilir?","crossfire, tbs, uzun menzil, sinyal güveni","crossfire"),
  ("KV_DEGERI","f8En2PA9CPM",90,131,"Motorun KV değeri nedir?","kv, rpm, devir, fırçasız motor","kv nedir;kv deger;rpm"),
- ("KV_SECIMI","f8En2PA9CPM",131,191,"Düşük KV mi, yüksek KV mi?","düşük kv, yüksek kv, motor seçimi, itme gücü, hızlı uçak","hangi motor;dusuk kv;yuksek kv;motor sec"),
+ ("KV_SECIMI","f8En2PA9CPM",131,191,"Düşük KV mi, yüksek KV mi?","düşük kv, yüksek kv, motor seçimi, itme gücü, hızlı uçak","dusuk kv;yuksek kv;motor sec"),
  ("PERVANE_SECIMI","f8En2PA9CPM",223,257,"Büyük pervane mi, küçük pervane mi?","pervane boyu, pervane seçimi, itki","buyuk pervane;kucuk pervane;pervane sec;pervane boy"),
  ("ESC_SECIMI","f8En2PA9CPM",286,338,"Kaç amperlik ESC almalıyım?","esc, elektronik hız kontrolcüsü, amper, akım","esc"),
  ("PIL_S_DEGERI","f8En2PA9CPM",368,398,"Pildeki S ne demek? (2S, 3S, 4S)","lipo, hücre sayısı, voltaj, 3s, 4s","s degeri;hucre;2s;3s;4s;6s"),
@@ -69,7 +69,7 @@ K = [
  ("GORUNTU_SISTEMI","FHuQ1O4s_vA",158,201,"Analog mu dijital mi? FPV görüntü sistemi","analog, dji o4, walksnail, hdzero, gözlük, video verici","analog;goruntu sistem;walksnail;hdzero"),
  ("KUMANDA_SECIMI","FHuQ1O4s_vA",201,257,"İlk kumandayı nasıl seçerim?","kumanda seçimi, radiomaster, edgetx, hall sensör, mod 2","kumanda sec;kumanda al;hangi kumanda;radiomaster"),
  ("SIMULATOR","FHuQ1O4s_vA",258,309,"Önce simülatörde mi çalışmalıyım?","simülatör, liftoff, velocidrone, pratik, başlangıç","simulator;liftoff;velocidrone"),
- ("HAZIR_MI_TOPLAMA_MI","FHuQ1O4s_vA",309,365,"Hazır drone mu almalı, kendim mi toplamalı?","bnf, hazır drone, toplama, lehim, tamir","hangi drone;hazir drone;kendim topla;toplama drone;bnf"),
+ ("HAZIR_MI_TOPLAMA_MI","FHuQ1O4s_vA",309,365,"Hazır drone mu almalı, kendim mi toplamalı?","bnf, hazır drone, toplama, lehim, tamir","hazir drone;kendim topla;toplama drone;bnf"),
  ("ILK_UCUS","FHuQ1O4s_vA",433,456,"İlk uçuştan önce üç altın kural","ilk uçuş, güvenlik, pervane sök, açık alan, lipo çantası","ilk ucus;ilk kez uc"),
  ("PID_AYARI","FBiEllbRIVk",212,261,"Drone titriyor: PID ayarı nasıl yapılır?","pid, titreme, sarsıntı, ayar, betaflight, inav","pid;titriyor;titreme;sarsinti"),
 ]
