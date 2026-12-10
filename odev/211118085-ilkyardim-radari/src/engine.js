@@ -5,13 +5,19 @@ import { guard } from './guard.js';
 
 export const FALLBACK_ID = 'FALLBACK_112';
 
+// Cevabın alabileceği TEK alanlar. İçerik (metin/ses/video) alanı yoktur: üretim yasağının sözleşmesi.
+export const ALLOWED_KEYS = Object.freeze(new Set([
+  'clip_id', 'confidence', 'reason', 'fallback', 'layer', 'latency_ms', 'tokens_in', 'tokens_out', 'cost_usd',
+]));
+
 export function createEngine({ catalog, llm = null, timeoutMs = 4000, now = () => performance.now() }) {
   const byId = new Map(catalog.map((c) => [c.clip_id, c]));
   if (!byId.has(FALLBACK_ID)) throw new Error(`Katalogda ${FALLBACK_ID} yok`);
 
   function result(t0, fields) {
     const clip_id = byId.has(fields.clip_id) ? fields.clip_id : FALLBACK_ID;
-    return {
+    // Nesne sıfırdan kurulur; LLM'in döndürdüğü fazladan alanlar asla kopyalanmaz.
+    return Object.freeze({
       clip_id,
       confidence: clip_id === FALLBACK_ID ? 0 : clamp01(fields.confidence ?? 0),
       reason: String(fields.reason ?? '').slice(0, 120),
@@ -21,7 +27,7 @@ export function createEngine({ catalog, llm = null, timeoutMs = 4000, now = () =
       tokens_in: fields.tokens_in ?? 0,
       tokens_out: fields.tokens_out ?? 0,
       cost_usd: fields.cost_usd ?? 0,
-    };
+    });
   }
 
   async function decide(query) {
