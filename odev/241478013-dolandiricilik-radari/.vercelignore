@@ -1,0 +1,6 @@
+.env
+tests
+tools
+eval.py
+eval_report.md
+**/__pycache__

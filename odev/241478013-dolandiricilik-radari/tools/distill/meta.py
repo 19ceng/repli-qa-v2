@@ -1,0 +1,115 @@
+"""Elle yazılmış başlık / etiket / anahtar kelimeleri cuts.json ile birleştirip catalog.json üretir."""
+import json
+import sys
+from pathlib import Path
+
+cuts = {c["clip_id"]: c for c in json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))}
+OUT = Path(sys.argv[2])
+
+# clip_id: (başlık, etiketler, güçlü anahtar kelimeler, zayıf anahtar kelimeler)
+M = {
+    "KARGO_SMS_01": ("Sahte kargo SMS'i: 'adres hatalı, paketiniz teslim edilemedi'", ["kargo", "sms", "link", "teslimat ücreti", "kart bilgisi"],
+                     ["kargo", "paket", "teslim edilemedi", "teslimat", "gonderiniz", "adres bilgi"], ["sms", "link", "mesaj"]),
+    "KARGO_SMS_02": ("Kargo mesajındaki linke tıklayınca ne oluyor? (canlandırma)", ["kargo", "sms", "oltalama", "canlandırma"],
+                     ["kargo linki", "kargo mesaj", "kargo sms", "29,90", "hizmet bedeli"], ["kargo", "bekliyordum"]),
+    "ICRA_SMS_01": ("'Adınıza icra takibi başlatıldı' SMS'i: UYAP'tan kontrol et", ["icra", "haciz", "sms", "uyap", "e-devlet"],
+                    ["icra", "haciz", "uyap", "avukatlik burosu", "hukuk burosu", "dava dosya"], ["borc", "odeme yap"]),
+    "EDEVLET_SAHTE_01": ("e-Devlet'in birebir kopyası: sahte ceza dosyası linki", ["e-devlet", "sahte site", "ceza", "sms", "link"],
+                         ["e-devlet", "edevlet", "ceza dosya", "mahkeme karari", "trafik cezasi"], ["ceza", "devlet"]),
+    "EDEVLET_YAS_01": ("'Yaş doğrulaması yapın, hesabınız kapatılacak' mesajı", ["e-devlet", "yaş doğrulama", "sosyal medya", "şifre"],
+                       ["yas dogrulama", "15 yas", "hesabiniz kapatilacak", "dogrulama yapin"], ["sosyal medya hesab", "kapatilacak"]),
+    "POLIS_SAVCI_01": ("Polis/savcı diye arayıp kimlik bilgilerini söyleyenler", ["polis", "savcı", "telefon", "kimlik bilgisi"],
+                       ["polis", "savci", "komiser", "emniyet", "jandarma", "polisim"], ["terör", "teror", "sorusturma", "kimlik bilgilerimi"]),
+    "POLIS_SAVCI_02": ("Polis, asker ya da savcı telefonda para veya altın istemez", ["polis", "savcı", "asker", "altın", "yaşlılar"],
+                       ["altin", "asker", "savcilik", "terör örgütü", "teror orgutu", "paranizi guvence"], ["polis", "yasli", "annem", "babam"]),
+    "BANKA_ARAMA_01": ("'Bankanızın güvenlik biriminden arıyoruz' — SMS kodunu isteyen arama", ["banka", "telefon", "sms kodu", "güvenli hesap"],
+                       ["bankadan ariyoruz", "banka gorevlisi", "bankaci", "guvenlik birimi", "guvenli hesap", "musteri temsilcisi", "sifremi istedi", "sms kodu"],
+                       ["banka", "supheli islem", "hesabimdan"]),
+    "BANKA_MOBIL_ONAY_01": ("Bankacı gibi arayıp mobil onay bildirimi gönderenler", ["banka", "mobil onay", "casus yazılım", "bildirim"],
+                            ["mobil onay", "onay bildirimi", "onayladim", "casus yazilim"], ["banka", "uygulama", "onay"]),
+    "OLTALAMA_01": ("Oltalama: bir linkin sahte olduğunu nasıl anlarım?", ["oltalama", "phishing", "e-posta", "link", "https"],
+                    ["oltalama", "phishing", "fishing", "e-posta", "eposta", "mail", "askiya alindi"], ["link", "tikla", "sahte site"]),
+    "SAHTE_SITE_01": ("Sahte alışveriş sitesi: adres çubuğunu harf harf oku", ["sahte site", "alan adı", "e-ticaret", "url"],
+                      ["alisveris sitesi", "sahte site", "e-ticaret", "alan adi", "adres cubugu", "internet sitesi"], ["site", "indirim", "ucuz"]),
+    "SAHTE_SITE_02": ("Sahte site: ödemeyi kime yapıyorsun? (kişisel IBAN, kripto)", ["sahte site", "iban", "havale", "kripto", "ödeme"],
+                      ["sadece havale", "kisisel iban", "farkli iban", "havale istiyor", "kripto ile odeme"], ["iban", "havale", "eft"]),
+    "KAPORA_01": ("İkinci el ilanda kapora tuzağı", ["ikinci el", "kapora", "ilan", "güvenli ödeme"],
+                  ["kapora", "ikinci el", "sahibinden", "letgo", "ilan", "kiralik ev"], ["satici", "ucuz"]),
+    "ODEME_ISTE_01": ("FAST 'Ödeme İste' bildirimi: para alacağını sanırken göndermek", ["fast", "ödeme iste", "kapora", "banka bildirimi"],
+                      ["odeme iste", "fast", "odeme talebi", "para istedi bildirimi"], ["bildirim", "onay ver", "aliciyim"]),
+    "YATIRIM_01": ("Yatırım vaadiyle dolandırıcılığın işaretleri (Garanti BBVA)", ["yatırım", "yüksek kazanç", "sosyal medya", "uzman"],
+                   ["yatirim", "yuksek kazanc", "garantili getiri", "kazanc vaadi", "parani katla"], ["kazanc", "getiri", "uzman"]),
+    "YATIRIM_02": ("'%20 garantili getiri' grupları ve sahte borsa uygulaması", ["yatırım", "telegram", "kripto", "spk", "borsa"],
+                   ["telegram grubu", "borsa uygulama", "kripto", "spk", "bitcoin", "coin", "forex", "parami cekemiyorum", "komisyon istiyorlar"], ["yatirim", "telegram"]),
+    "WHATSAPP_KOD_01": ("'Yanlışlıkla sana kod gitti, atar mısın?' — WhatsApp hesabı ele geçirme", ["whatsapp", "6 haneli kod", "hesap çalma", "iki adımlı doğrulama"],
+                        ["6 haneli", "alti haneli", "yanlislikla kod", "kodu atar misin", "dogrulama kodu", "whatsapp hesab", "whatsappim calindi"], ["kod", "whatsapp"]),
+    "WHATSAPP_KOD_02": ("Tanıdığından gelen kod isteği ve iki adımlı doğrulama (skeç)", ["whatsapp", "kod", "iki adımlı doğrulama", "skeç"],
+                        ["iki adimli", "teyzem kod", "kod istedi", "kodu gonderdim"], ["kod", "teyze"]),
+    "TANIDIK_PARA_01": ("'Anne bu benim yeni numaram' — acil para isteyen mesaj", ["whatsapp", "yeni numara", "aile", "acil para"],
+                        ["yeni numaram", "telefonum bozuldu", "numaram degisti", "suya dustu", "anne bu benim"], ["acil para", "anne", "kardesim"]),
+    "TANIDIK_PARA_02": ("WhatsApp'tan en yakının bile para istese hemen gönderme", ["whatsapp", "para isteme", "siber güvenlik başkanlığı"],
+                        ["arkadasim para istedi", "yakinim para istedi", "borc para", "para istiyor whatsapp"], ["arkadas", "borc"]),
+    "SES_TAKLIDI_01": ("Yapay zekâ ile kopyalanmış ses: çocuğunun sesiyle para isteyen arama", ["yapay zeka", "ses taklidi", "deepfake", "aile parolası"],
+                       ["yapay zeka", "deepfake", "ses taklid", "sesini kopyala", "ses klon", "sesli mesaj"], ["ses", "sesi"]),
+    "SES_TAKLIDI_02": ("'Abi kaza yaptım, karakoldayım' — tanıdık ses, sahte arama (skeç)", ["ses taklidi", "kaza", "karakol", "aile"],
+                       ["kaza yaptim", "karakoldayim", "kaza yapti", "gece yarisi aradi"], ["kaza", "karakol"]),
+    "ATM_KOPYALAMA_01": ("ATM'deki kart kopyalama düzeneği ve gizli kamera", ["atm", "kart kopyalama", "gizli kamera", "şifre"],
+                         ["atm", "bankamatik", "kart kopyalama", "kart sikis", "gizli kamera", "duzenek"], ["kart", "sifre"]),
+    "KART_KOPYALAMA_01": ("Restoranda sahte garsonun kart kopyalama oyunu", ["kredi kartı", "restoran", "pos", "kopyalama"],
+                          ["garson", "restoran", "pos cihaz", "kartim kopyalan"], ["kredi karti", "kart"]),
+    "ROMANTIK_01": ("İnternetten tanışıp aşk vaadiyle dolandırma", ["romantik", "sosyal medya", "tanışma", "buluşma"],
+                    ["ask", "sevgili", "flort", "tanisma sitesi", "internetten tanistim", "bulusma", "evlilik vaadi"], ["tanistim", "kadin", "erkek"]),
+    "IS_ILANI_01": ("Sahte 'evden iş' ilanı: 'deneme için 105 TL gönderiyoruz'", ["iş ilanı", "evden çalışma", "çağrı merkezi", "hesap açma"],
+                    ["is ilani", "evden is", "evden calis", "cagri merkezi", "ek gelir", "maas vaat", "begeni karsiligi", "gorev karsiligi"], ["is", "basvuru", "maas"]),
+    "HESAP_KIRALAMA_01": ("'Hesabını kullandır, komisyon kazan' — farkında olmadan suç ortaklığı", ["banka hesabı", "hesap kiralama", "komisyon", "suç"],
+                          ["hesabimi kullan", "hesap kirala", "iban kirala", "hesabina para gelecek", "komisyon kazan", "kartini kullandir"], ["komisyon", "hesabim"]),
+    "CEKILIS_01": ("'Çekilişi kazandınız, sadece kargo ücreti ödeyin'", ["çekiliş", "hediye", "kargo ücreti", "sosyal medya"],
+                   ["cekilis", "kazandiniz", "hediye kazan", "odul kazan", "piyango", "hediye ceki"], ["hediye", "kazandim"]),
+    "QR_KOD_01": ("Sahte QR kod etiketi: otopark ve restoran masaları", ["qr kod", "otopark", "ödeme sayfası", "quishing"],
+                  ["qr", "karekod", "quishing"], ["etiket", "otopark", "okuttum"]),
+    "SAHTE_MUSTERI_HIZMETLERI_01": ("Google'da çıkan sahte müşteri hizmetleri numarası ve uzaktan erişim", ["müşteri hizmetleri", "uzaktan erişim", "anydesk", "reklam"],
+                                    ["musteri hizmetleri", "cagri merkezi numarasi", "uzaktan erisim", "anydesk", "teamviewer", "ekranimi"], ["destek", "numara"]),
+    "DOLANDIRILDIM_01": ("Dolandırıldım! İlk dakikalarda yapılacaklar", ["dolandırıldım", "banka", "112", "savcılık", "delil"],
+                         ["dolandirildim", "param gitti", "para gonderdim", "kandirildim", "ne yapmaliyim", "sikayet", "suc duyurusu", "parami geri"], ["gitti", "kaptirdim"]),
+    "FALLBACK_GENEL": ("Emin değilsen: dolandırıcılığa karşı 5 altın kural", ["genel", "kurallar", "fallback"], [], []),
+}
+
+catalog = {
+    "version": 2,
+    "loop_clip": {"clip_id": "LOOP_RADAR", "source_type": "local", "source_url": "klipler/LOOP_RADAR.mp4", "start_s": 0, "end_s": 6,
+                  "title": "Bekleme döngüsü: radar taranıyor", "transcript": "", "tags": ["bekleme"]},
+    "fallback_ids": ["FALLBACK_GENEL", "FALLBACK_KAPSAM_DISI"],
+    "clips": [],
+}
+for cid, (title, tags, strong, weak) in M.items():
+    c = cuts[cid]
+    catalog["clips"].append({
+        "clip_id": cid,
+        "title": title,
+        "source_type": "youtube",
+        "video_id": c["video_id"],
+        "source_url": f"https://www.youtube.com/watch?v={c['video_id']}&t={c['start_s']}s",
+        "source_channel": c["channel"],
+        "source_title": c["video_title"],
+        "start_s": c["start_s"],
+        "end_s": c["end_s"],
+        "transcript": c["transcript"],
+        "tags": tags,
+        "keywords": {"strong": strong, "weak": weak},
+    })
+catalog["clips"].append({
+    "clip_id": "FALLBACK_KAPSAM_DISI",
+    "title": "Radar yalnızca dolandırıcılık vakalarına bakar",
+    "source_type": "local",
+    "video_id": None,
+    "source_url": "klipler/FALLBACK_KAPSAM_DISI.mp4",
+    "source_channel": "Dolandırıcılık Radarı (önceden kaydedilmiş)",
+    "source_title": "Kapsam dışı / güvenlik fallback kartı",
+    "start_s": 0,
+    "end_s": 12,
+    "transcript": "Bu radar yalnızca dolandırıcılık şüphesi taşıyan durumlara bakar. Başına gelen şüpheli mesajı, aramayı ya da ilanı anlat.",
+    "tags": ["kapsam dışı", "güvenlik", "fallback"],
+    "keywords": {"strong": [], "weak": []},
+})
+OUT.write_text(json.dumps(catalog, ensure_ascii=False, indent=1), encoding="utf-8")
+print(len(catalog["clips"]), "klip")
