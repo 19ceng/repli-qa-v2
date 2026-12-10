@@ -10,7 +10,7 @@
     "eval:keyword": "node eval/run_eval.mjs --keyword-only",
     "eval:bonus": "node eval/run_eval.mjs --compare",
     "dev": "node tools/dev_server.mjs",
-    "hooks": "git config core.hooksPath \"$(git rev-parse --show-prefix).githooks\""
+    "hooks": "node tools/install_hooks.mjs"
   },
   "engines": { "node": ">=18" }
 }
