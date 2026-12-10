@@ -1,5 +1,6 @@
 import { FALLBACK_ID, isCatalogId } from "./catalog";
 import { JevError, jevChoose } from "./jev";
+import { prefilter } from "./prefilter";
 import type { DecideDeps, Decision, Layer } from "./types";
 
 const round = (x: number) => Math.round(x * 100) / 100;
@@ -12,7 +13,13 @@ export async function decide(question: string, deps: DecideDeps): Promise<Decisi
   });
   const text = question.trim();
 
-  if (!deps.jev) return done(FALLBACK_ID, "fallback", 0, "seçici yapılandırılmamış");
+  // Aşama 1: deterministik ön katman (LLM'e gitmez).
+  const pre = prefilter(text);
+  if (pre.kind === "fallback") return done(FALLBACK_ID, "fallback", 1, pre.reason);
+  if (pre.kind === "keyword") return done(pre.clip_id, "keyword", pre.confidence, pre.reason);
+
+  // Aşama 2: JEV seçici. Anahtar yoksa (yerel demo) zayıf anahtar kelime eşleşmesi ya da yedek klip.
+  if (!deps.jev) return pre.best ? done(pre.best.clip_id, "keyword", 0.5, "zayıf anahtar kelime eşleşmesi (JEV kapalı)") : done(FALLBACK_ID, "fallback", 0, "JEV kapalı, anahtar kelime yok");
   try {
     const r = await jevChoose(deps.jev, text, deps.fetchImpl);
     if (!isCatalogId(r.choice)) return done(FALLBACK_ID, "fallback", 0, `JEV katalog dışı kimlik döndü (${String(r.choice).slice(0, 40)})`);
