@@ -3,22 +3,22 @@
   "critical_priority": 80,
   "rules": {
     "CPR_INFANT": {"priority": 100, "rules": [
-      {"all": [["bebe(k|g)"], ["nefes\\w* (almiyor|yok)", "solumuyor", "kalbi? durdu", "nabz?i?\\w* yok", "kalp masaj", "cpr", "hareket etmiyor"]]}
+      {"all": [["bebe(k|g)"], ["nefes\\w* (almiyor?|yok)", "solumuyor", "kalbi? durdu", "nabz?i?\\w* yok", "kalp masaj", "cpr", "hareket etmiyor"]]}
     ]},
     "CPR_CHILD": {"priority": 100, "rules": [
-      {"all": [["cocu(k|g)", "oglum", "kizim", "[1-8] yas"], ["nefes\\w* (almiyor|yok)", "solumuyor", "kalbi? durdu", "nabz?i?\\w* yok", "kalp masaj", "cpr"]],
+      {"all": [["cocu(k|g)", "oglum", "kizim", "[1-8] yas"], ["nefes\\w* (almiyor?|yok)", "solumuyor", "kalbi? durdu", "nabz?i?\\w* yok", "kalp masaj", "cpr"]],
        "none": ["bebe(k|g)"]}
     ]},
     "CPR_ADULT": {"priority": 100, "rules": [
-      {"all": [["nefes\\w* (almiyor|yok)", "solumuyor", "solunum\\w* yok", "nefes almayi birakti", "nefesi durdu"]]},
+      {"all": [["nefes\\w* (almiyor?|yok)", "solumuyor", "solunum\\w* yok", "nefes almayi birakti", "nefesi durdu"]]},
       {"all": [["kalbi? durdu", "kalp durmasi", "nabz?i?\\w* yok", "kalp masaj", "cpr", "temel yasam destegi", "suni teneffus"]]},
       {"all": [["bilinci kapali", "bilincsiz", "tepki vermiyor", "yanit vermiyor", "cevap vermiyor", "uyanmiyor", "kendinde degil", "kipirdamiyor", "yere yigildi"]],
-       "none": ["nefes al(iyor|abiliyor)", "nefesi var", "soluyor", "nefes alip veriyor"]},
+       "none": ["nefes al(iyor?|abiliyor)", "nefesi var", "soluyor", "nefes alip veriyor"]},
       {"all": [["suda", "denizde", "havuzda", "golde", "suya", "sudan"], ["bogul", "batti", "cikardi", "cikardik", "cikardim"]],
        "none": ["nefes aliyor", "nefesi var", "oksur"]}
     ]},
     "RECOVERY_POSITION": {"priority": 95, "rules": [
-      {"all": [["bilinci kapali", "bilincsiz", "baygin", "tepki vermiyor", "uyanmiyor", "kendinde degil", "bayildi", "kendine gelmiyor"], ["nefes al(iyor|abiliyor)", "nefesi var", "soluyor", "nefes alip veriyor"]]},
+      {"all": [["bilinci kapali", "bilincsiz", "baygin", "tepki vermiyor", "uyanmiyor", "kendinde degil", "bayildi", "kendine gelmiyor"], ["nefes al(iyor?|abiliyor)", "nefesi var", "soluyor", "nefes alip veriyor"]]},
       {"all": [["koma pozisyon", "derlenme pozisyon", "kurtarma pozisyon", "yan yatir"]]}
     ]},
     "CHOKING_INFANT": {"priority": 99, "rules": [
@@ -29,7 +29,7 @@
       {"all": [["bogul", "tikan", "bogazim", "bogazima", "nefes alamiyorum"], ["yalniz", "tek basima", "kendi kendime", "kimse yok", "evde tek"]]}
     ]},
     "CHOKING_ADULT": {"priority": 97, "rules": [
-      {"all": [["bogul", "tikan", "heimlich", "lokma", "bogaz\\w* (bir sey |yemek |kemik |kilcik )?(kacti|takildi|tikandi|kaldi)", "kilcik takildi"]],
+      {"all": [["bogul", "tikan", "heimlich", "lokma", "bogaz\\w* (bir sey |\\w+ )?(kacti|takildi|tikandi|kaldi)", "kilcik takildi"]],
        "none": ["oksur(uyor|ebiliyor|meye)", "konusabiliyor", "suda", "denizde", "havuzda", "golde", "bebe(k|g)"]}
     ]},
     "CHOKING_PARTIAL": {"priority": 70, "rules": [
@@ -55,7 +55,7 @@
       {"all": [["kanama", "kaniyor", "kan akiyor", "kan geliyor", "kesik", "kestim", "kesti", "kesildi", "yarildi", "kanadi"]], "none": ["burn"]}
     ]},
     "NOSEBLEED": {"priority": 70, "rules": [
-      {"all": [["burn\\w* kan", "burun kanamasi", "burnu kaniyor", "burnundan kan", "burnumdan kan"]]}
+      {"all": [["burn\\w* (\\w+ )?kan", "burun kanamasi", "burnu kaniyor", "burnundan kan", "burnumdan kan"]]}
     ]},
     "BURN_SEVERE": {"priority": 88, "rules": [
       {"all": [["yan(ik|ig|di|mis)", "yakti", "yaktim"], ["3 derece", "ucuncu derece", "derin", "komur", "elektrik", "kizarmadi beyazladi", "deri soyuldu"]]},
@@ -66,7 +66,7 @@
       {"all": [["yuz\\w*", "boyn\\w*", "boyun"], ["yanik", "yanig", "yandi"]]}
     ]},
     "BURN": {"priority": 62, "rules": [
-      {"all": [["yan(ik|ig|di|dim|mis)", "yakti", "yaktim", "haslandi", "haslan", "kaynar", "yag sicra", "utu", "sicak su dok", "sicak cay dok"]],
+      {"all": [["yan(ik|ig|di|dim|mis)", "yakti", "yaktim", "haslandi", "haslanmis", "kaynar", "yag sicra", "utu", "sicak su dok", "sicak cay dok"]],
        "none": ["gunes", "sicak carp", "midem yan", "gozum yan"]}
     ]},
     "FROSTBITE": {"priority": 60, "rules": [
@@ -87,6 +87,10 @@
     "CALL_112": {"priority": 55, "rules": [
       {"all": [["112", "ambulans"], ["ne (soyle|diyecegim|diyeyim|demeli|anlatmali)", "ararken", "aradigimda", "telefonda", "nasil aranir"]]}
     ]},
+    "FAINTING": {"priority": 62, "rules": [
+      {"all": [["bayildi", "bayilma", "bayiliyor", "bayilacak", "fenalasti", "basi donuyor", "bas donmesi", "gozleri karardi"]],
+       "none": ["sara", "nobet", "kasil"]}
+    ]},
     "SEIZURE": {"priority": 90, "rules": [
       {"all": [["sara", "epilepsi", "nobet", "kasiliyor", "kasilma", "titreyerek", "agzindan kopuk", "kopuk geliyor", "gozleri kaydi"]],
        "none": ["panik", "kasik", "sogan", "dilini yut", "(disini|cenesini|agzini) ac", "parmak"]}
@@ -96,7 +100,7 @@
       {"all": [["dilini yut", "sogan kokla", "kolonya kokla", "(disini|cenesini|agzini) ac"]]}
     ]},
     "HEART_ATTACK": {"priority": 94, "rules": [
-      {"all": [["gogus\\w* agri", "gogsu agri", "gogsum (agriyor|sikisiyor|yaniyor|sikisti)", "kalp kriz", "kalbini tut", "kalbi sikis", "enfarktus", "sol kol\\w* (agri|uyus)"]]}
+      {"all": [["gogus\\w* agri", "gogsu agri", "gogs\\w* sikis", "gogsum (agriyor|sikisiyor|yaniyor|sikisti)", "kalp kriz", "kalbini tut", "kalbi sikis", "enfarktus", "sol kol\\w* (agri|uyus)"]]}
     ]},
     "STROKE_ACT": {"priority": 93, "rules": [
       {"all": [["inme", "felc"], ["bekle", "ilac", "agri kesici", "gecer mi", "yatsin", "uyusun", "dinlensin"]]}
