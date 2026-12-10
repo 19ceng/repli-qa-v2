@@ -1,0 +1,46 @@
+#!/bin/sh
+# Regresyon kapısı: her commit'ten önce TÜM test takımı koşar.
+#   - Normal commit: takım yeşil değilse commit reddedilir.
+#   - "test(red): ..." commit'i (TDD'nin kırmızı adımı): takım KIRMIZI olmalı;
+#     yanlışlıkla yeşil bir "kırmızı test" commit'lenemez.
+# Kurulum (repo kökünde bir kez):
+#   git config core.hooksPath odev/241478013-dolandiricilik-radari/tools/hooks
+
+DIR="odev/241478013-dolandiricilik-radari"
+[ -d "$DIR" ] || exit 0
+
+PY=""
+for cand in "$PYTHON" python3 python py "$LOCALAPPDATA/Programs/Python/Python312/python.exe"; do
+  [ -n "$cand" ] && "$cand" -c "import sys; sys.exit(0)" >/dev/null 2>&1 && PY="$cand" && break
+done
+[ -n "$PY" ] || { echo "commit-msg: Python bulunamadı (PYTHON değişkenini ayarlayın)"; exit 1; }
+
+if [ -d "$DIR/tests" ]; then
+  (cd "$DIR" && "$PY" -X utf8 -m unittest discover -s tests -q) >/tmp/radar-tests.log 2>&1
+  status=$?
+else
+  echo "tests/ klasörü henüz yok" >/tmp/radar-tests.log
+  status=0
+fi
+[ $status -eq 5 ] && status=0   # henüz hiç test yoksa (unittest 'NO TESTS RAN')
+
+first=$(head -n 1 "$1")
+case "$first" in
+  "test(red):"*)
+    if [ $status -eq 0 ]; then
+      echo "commit-msg: 'test(red)' commit'i ama test takımı YEŞİL. Kırmızı test yazılmamış."
+      exit 1
+    fi
+    echo "commit-msg: TDD kırmızı adımı — beklenen başarısızlık kaydedildi."
+    tail -n 3 /tmp/radar-tests.log
+    ;;
+  *)
+    if [ $status -ne 0 ]; then
+      echo "commit-msg: test takımı KIRMIZI, commit reddedildi:"
+      tail -n 25 /tmp/radar-tests.log
+      exit 1
+    fi
+    echo "commit-msg: test takımı yeşil ✓ ($(grep -Eo 'Ran [0-9]+ tests?' /tmp/radar-tests.log || echo 'test yok'))"
+    ;;
+esac
+exit 0

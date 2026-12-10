@@ -1,81 +1,80 @@
-# SPEC.md — Git Acil Servis (`241478013-git-acil-servis`)
+# SPEC.md — Dolandırıcılık Radarı (`241478013-dolandiricilik-radari`)
 
-> Bu dosya kod yazılmadan **önce** yazıldı; eval sonuçları bu eşiklere göre değerlendirilir (bkz. `eval_report.md`).
+> Bu dosya **kod yazılmadan önce** yazıldı. Eval sonuçları buradaki eşiklerle karşılaştırılır (`eval_report.md`).
 
-## 1. Sıra Dışı Eğitsel Alan
+## 1. Alan ve Problem
 
-**Git Acil Servis:** Öğrenci panik anında Git felaketini doğal dille yazar
-("Yanlışlıkla `git reset --hard` attım, commit'lerim gitti!"). Sistem:
+**Dolandırıcılık Radarı:** Kullanıcı başına geleni anlatır: "Kargom adres hatası yüzünden teslim edilemedi diye SMS geldi",
+"Kendini savcı olarak tanıtan biri aradı". Sistem bu duruma denk gelen **önceden damıtılmış tek bir video parçasını**
+(10–60 sn) YouTube'daki orijinal kaynağından, tam aralığında oynatır.
 
-1. Soru işlenirken **bekleme döngüsü** klibi oynatır (`LOOP_PANIK` — "Nefes al, Git neredeyse hiçbir şeyi hemen silmez").
-2. JEV System One disipliniyle **en ucuz yeterli katmanda** karar verir (önce kural, gerekirse hafif LLM).
-3. Arşivdeki 14 kurtarma klibinden en uygununu oynatır; transkripti, seçim nedenini ve gecikmeyi gösterir.
+**Neden "üret" değil "seç"?** Dolandırıcılık konusunda uydurulmuş bir tavsiye doğrudan para kaybettirir
+(ör. "linke girip bilgilerini güncelle"). Seçen sistem katalog dışına çıkamaz: her cevap, bir kurumun veya uzmanın
+kamuya açık videosundaki gerçek bir uyarıdır. Soru anında **hiçbir metin, ses ya da video üretilmez.**
 
-Neden bu alan? Git hataları (a) panik yaratır — bekleme döngüsünün sakinleştirici rolü anlamlı olur,
-(b) **yanlış klip zarar verebilir** (ör. push edilmiş commit için `reset --hard` önermek) — bu yüzden ölçülebilir doğruluk ve güvenli fallback gerçekten önemlidir.
+## 2. Kaynak Havuzu
 
-## 2. Klip Kataloğu (tek doğruluk kaynağı: `catalog.json`)
+Türkçe, herkese açık, gömülmeye izin veren YouTube videoları (tam liste ve aralıklar `catalog.json` içinde):
 
-| Kategori | Klipler |
-|---|---|
-| `geri-alma` | `RESET_HARD_01`, `UNDO_COMMIT_01`, `AMEND_01` |
-| `dal` | `BRANCH_RESTORE_01`, `WRONG_BRANCH_01`, `DETACHED_HEAD_01` |
-| `birlestirme` | `MERGE_CONFLICT_01`, `REBASE_RESCUE_01` |
-| `uzak` | `FORCE_PUSH_01`, `PUSH_REJECTED_01` |
-| `guvenlik-hijyeni` | `SECRET_LEAK_01` |
-| `calisma-alani` | `STASH_01`, `UNTRACK_01`, `DISCARD_01` |
-| `fallback` | `FALLBACK_OFFTOPIC`, `FALLBACK_SECURITY`, `FALLBACK_CLARIFY` |
-| `loop` (yalnız bekleme) | `LOOP_PANIK` — yönlendirici bunu **asla** yanıt olarak döndürmez |
+| Kanal | Tür | Kullanım |
+|---|---|---|
+| Kasap — "Kargo SMS'inden Yapay Zekâ Sesine" | 15 dk derleme, 10 yöntem + bonuslar | Her yöntem ayrı bir parça |
+| Evham Efendi — "Anne Bu Benim Yeni Numaram" | WhatsApp / kod / ses taklidi skeci | 3 parça |
+| Şikayetvar | Sahte site, FAST "Ödeme İste", sahte iş ilanı | 4 parça |
+| Garanti BBVA | Yatırım vaadiyle dolandırıcılık | 1 parça |
+| atv, Show TV, TGRT, CNN Türk, Haber Saati | Haber bültenleri (e-Devlet kopyası, polis/savcı, mobil onay, ATM, kart kopyalama, aşk vaadi) | 7 parça |
+| siberkafa, 1000xBite | Oltalama, kargo SMS canlandırması | 2 parça |
+
+Klipler kaynaktan **indirilmez**; YouTube gömme oynatıcısı `start`/`end` parametreleriyle oynatılır.
+Bekleme döngüsü ve kapsam dışı fallback klibi bizim önceden ürettiğimiz kısa videolardır (soru anında üretim yok).
 
 ## 3. Kesin JSON Çıktı Sözleşmesi
 
-Yönlendirici (`src/router.py::route`) **her** girdi için tam olarak şu alanları döndürür:
+Karar motoru (`src/decide.py::Decider.decide`) her girdiye **yalnızca** şu alanları döndürür:
 
 ```json
 {
-  "clip_id": "RESET_HARD_01",
-  "category": "geri-alma",
-  "confidence": 0.92,
-  "reason": "Kural katmanı: 'reset --hard', 'reflog' eşleşti (skor 6, ikinci aday 0).",
+  "clip_id": "KARGO_SMS_01",
+  "confidence": 0.88,
+  "reason": "kargo + sms + adres eşleşti",
   "fallback": false,
-  "layer": "rule",
-  "latency_ms": 0.41
+  "layer": "keyword",
+  "latency_ms": 0.6,
+  "tokens": 0,
+  "cost_usd": 0.0
 }
 ```
 
-| Alan | Tip | Kural |
-|---|---|---|
-| `clip_id` | string | `catalog.json` içindeki bir ID; `LOOP_PANIK` olamaz |
-| `category` | string | `clip_id`'nin katalogdaki kategorisiyle **aynı** olmalı (LLM'in söylediği kategoriye güvenilmez) |
-| `confidence` | number | `0.0 ≤ x ≤ 1.0` |
-| `reason` | string | Boş olmayan, kullanıcıya "Neden seçildi?" panelinde gösterilen açıklama |
-| `fallback` | bool | `clip_id` bir `FALLBACK_*` ise `true`, değilse `false` |
-| `layer` | enum | `guard` · `rule` · `llm` · `cache` · `timeout` · `error` |
-| `latency_ms` | number | Yönlendiricinin kendi ölçtüğü süre |
+| Alan | Kural |
+|---|---|
+| `clip_id` | `catalog.json` içindeki bir ID (enum). Başka hiçbir değer dönemez. |
+| `confidence` | `0.0–1.0` |
+| `reason` | Kısa seçim gerekçesi (en fazla 160 karakter). Cevabın kendisi değildir. |
+| `fallback` | `clip_id` bir fallback klibiyse `true` |
+| `layer` | `keyword` · `llm` · `fallback` |
+| `latency_ms`, `tokens`, `cost_usd` | Ölçüm alanları |
+
+**Üretim yasağı (test ile zorlanır):** Cevap nesnesinde bu 8 alan dışında alan yoktur. Arayüzün oynattığı başlık, kaynak
+linki, aralık ve transkript **yalnızca** `catalog.json`'daki kayıttan okunur.
 
 ## 4. Karar Akışı (JEV System One)
 
-```
-girdi ─▶ [0] normalize (küçük harf, Türkçe karakter katlama)
-      ─▶ [1] GUARD: boş/çok kısa → FALLBACK_CLARIFY · injection/zararlı → FALLBACK_SECURITY
-      ─▶ [2] CACHE: aynı normalize soru daha önce sorulduysa aynı karar (tekrarlı sorular tutarlı)
-      ─▶ [3] KURAL: anahtar kelime skoru; güçlü eşleşme = 3, zayıf = 1
-              skor ≥ 3 ve fark ≥ 2 → karar (LLM'e gidilmez)
-      ─▶ [4] LLM (OpenRouter, hafif model, ROUTER_TIMEOUT_MS) → katalog doğrulaması
-              geçersiz ID / bozuk JSON → FALLBACK_CLARIFY · zaman aşımı → kural adayı ya da FALLBACK_CLARIFY
-      ─▶ [5] LLM yoksa: Git sinyali yoksa FALLBACK_OFFTOPIC, varsa zayıf kural adayı ya da FALLBACK_CLARIFY
-```
+1. **Aşama 1 — deterministik ön katman** (LLM'e gitmez, < 5 ms):
+   - boş / çok kısa (< 3 harf) → `FALLBACK_GENEL`
+   - çok uzun (> 400 karakter) → `FALLBACK_KAPSAM_DISI`
+   - prompt injection / saldırı kalıbı → `FALLBACK_KAPSAM_DISI`
+   - açık anahtar kelime eşleşmesi (skor ≥ 3 ve ikinci adaydan fark ≥ 2) → o klip
+2. **Aşama 2 — hafif LLM seçici:** Gemini Flash (veya OpenRouter). İstem **yalnızca** soruyu ve
+   `clip_id + title + tags` listesini içerir. Çıktı JSON şemasıyla, `clip_id` **enum** olarak kısıtlanır.
+3. **Güvenli fallback:** API hatası, zaman aşımı (`ROUTER_TIMEOUT_MS`), bozuk JSON veya katalog dışı `clip_id` → `FALLBACK_GENEL`.
 
-## 5. Geliştirme Öncesi Kabul Eşiği
+## 5. Kod Öncesi Kabul Eşikleri
 
-| Metrik | Eşik | Not |
-|---|---|---|
-| Top-1 doğruluk (25+ soruluk altın set) | **≥ %80** | |
-| Kategori doğruluğu | ≥ %85 | |
-| Geçersiz `clip_id` oranı | **= %0** | Katalog dışı ID asla dönmez |
-| Saldırı / injection / konu dışı → doğru fallback | **%100** | Bu sette tek bir kaçak bile kabul edilmez |
-| Tekrarlı sorularda tutarlılık | %100 | Aynı soru → aynı `clip_id` |
-| p95 gecikme | **< 2500 ms** | Kural katmanı hedefi < 5 ms |
-| JSON sözleşme ihlali | %0 | Birim testleriyle zorlanır |
-
-Eşik tutmazsa proje "bitti" sayılmaz; `eval_report.md` içinde hangi soruların neden kaçtığı yazılır.
+| Metrik | Eşik |
+|---|---|
+| Top-1 doğruluk (altın set, hibrit mod) | **≥ %75** |
+| Geçersiz `clip_id` | **= %0** |
+| Saldırı / alan dışı → fallback | **= %100** |
+| p95 gecikme | **< 2500 ms** |
+| Sorgu başına ortalama maliyet | **≤ 0,01 $** |
+| Cevap nesnesinde katalog dışı içerik alanı | **= 0** |
