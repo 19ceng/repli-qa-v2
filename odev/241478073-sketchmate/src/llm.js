@@ -3,8 +3,8 @@
 // Hata, kota, zaman aşımı ya da bozuk yanıtta seçim null olur; router bu durumda kendi kararını uygular.
 
 // Sırayla denenir. Ücretsiz modeller sık sık sağlayıcı tarafında 429 verir ya da kaldırılır; bu yüzden birden çok model.
-// 2026-12-03'te ilk ikisi bu istemle 0,6–2,3 sn'de geçerli JSON döndürdü; Gemma o gün sağlayıcı kotasındaydı (429).
-export const DEFAULT_MODELS = ['nvidia/nemotron-3.5-super-vl:free', 'nvidia/nemotron-3-ultra-550b-a55b:free', 'google/gemma-4-26b-a4b-it:free'];
+// 2026-12-10: nemotron-3.5-super JSON şemalı (enum) çıktıyı destekledi (~2 sn); nemotron-3-ultra şema desteklemediği için 404 verdi.
+export const DEFAULT_MODELS = ['nvidia/nemotron-3.5-super-vl:free', 'google/gemma-4-26b-a4b-it:free'];
 const ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions';
 const MIN_ATTEMPT_MS = 500; // kalan süre bundan azsa sıradaki model denenmez
 
@@ -15,6 +15,30 @@ const SYSTEM_PROMPT = [
   'Hiçbiri uygun değilse clip_id olarak "NONE" yazarsın.',
   'Yalnızca şu biçimde JSON döndür: {"clip_id": "...", "confidence": 0.0-1.0}',
 ].join('\n');
+
+// Yapılandırılmış çıktı: clip_id yalnızca aday ID'lerinden ya da NONE'dan biri olabilir (enum).
+export function selectionSchema(candidates) {
+  return {
+    type: 'json_schema',
+    json_schema: {
+      name: 'clip_selection',
+      strict: true,
+      schema: {
+        type: 'object',
+        properties: {
+          clip_id: {type: 'string', enum: [...candidates.map(c => c.clip_id), 'NONE']},
+          confidence: {type: 'number', minimum: 0, maximum: 1},
+        },
+        required: ['clip_id', 'confidence'],
+        additionalProperties: false,
+      },
+    },
+  };
+}
+
+function readUsage(u) {
+  return u ? {prompt_tokens: u.prompt_tokens ?? 0, completion_tokens: u.completion_tokens ?? 0, cost: u.cost ?? 0} : null;
+}
 
 // "a:free, b:free" → ['a:free', 'b:free']; boşsa varsayılan liste.
 export function parseModels(value) {
@@ -54,7 +78,7 @@ function retryAfterSeconds(res) {
 /**
  * Modelleri sırayla dener; toplam süre timeoutMs ile sınırlıdır.
  * Ücretsiz modeller sık sık kotaya takılır (429) ya da kaldırılır (404); bu durumlarda sıradakine geçilir.
- * @returns {Promise<{status: 'ok'|'quota'|'unavailable'|'auth'|'timeout'|'bad_output', selection: object|null, model: string|null, retryAfter: number|null}>}
+ * @returns {Promise<{status: 'ok'|'quota'|'unavailable'|'auth'|'timeout'|'bad_output', selection: object|null, model: string|null, retryAfter: number|null, usage: object|null}>}
  */
 export async function callOpenRouter({apiKey, models = DEFAULT_MODELS, timeoutMs = 4000, fetchImpl = fetch}, query, candidates) {
   const deadline = Date.now() + timeoutMs;
@@ -79,6 +103,9 @@ export async function callOpenRouter({apiKey, models = DEFAULT_MODELS, timeoutMs
           // Düşünmesi kapatılamayan modeller 400 döner ve sıradaki modele geçilir.
           reasoning: {enabled: false},
           max_tokens: 80,
+          response_format: selectionSchema(candidates),
+          // Şemayı desteklemeyen sağlayıcıya gönderilmez (OpenRouter 404 döner → sıradaki model).
+          provider: {require_parameters: true},
           messages: buildMessages(query, candidates),
         }),
       });
@@ -87,7 +114,7 @@ export async function callOpenRouter({apiKey, models = DEFAULT_MODELS, timeoutMs
       if (!res.ok) { if (status !== 'quota') status = 'unavailable'; continue; }
       const data = await res.json();
       const selection = parseSelection(data.choices?.[0]?.message?.content);
-      if (selection) return {status: 'ok', selection, model, retryAfter: null};
+      if (selection) return {status: 'ok', selection, model, retryAfter: null, usage: readUsage(data.usage)};
       if (status !== 'quota') status = 'bad_output';   // okunamayan yanıt: sıradaki model denenir
     } catch (err) {
       if (err?.name === 'AbortError') return {status: status === 'quota' ? 'quota' : 'timeout', selection: null, model: null, retryAfter};
@@ -100,7 +127,12 @@ export async function callOpenRouter({apiKey, models = DEFAULT_MODELS, timeoutMs
 }
 
 // Router'ın beklediği arayüz: (query, candidates) → {clip_id, confidence} | null. Anahtar yoksa null.
-export function createLlmSelector({apiKey, models = DEFAULT_MODELS, timeoutMs = 4000, fetchImpl = fetch} = {}) {
+// onUsage: her başarılı çağrının token/maliyet bilgisi (eval raporu bunu toplar).
+export function createLlmSelector({apiKey, models = DEFAULT_MODELS, timeoutMs = 4000, fetchImpl = fetch, onUsage = null} = {}) {
   if (!apiKey) return null;
-  return async (query, candidates) => (await callOpenRouter({apiKey, models, timeoutMs, fetchImpl}, query, candidates)).selection;
+  return async (query, candidates) => {
+    const r = await callOpenRouter({apiKey, models, timeoutMs, fetchImpl}, query, candidates);
+    if (r.usage) onUsage?.(r.usage, r.model);
+    return r.selection;
+  };
 }
