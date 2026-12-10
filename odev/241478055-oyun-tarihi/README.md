@@ -1,6 +1,6 @@
 # 🕹️ Oyun Tarihi Arşivi — Üretme, Seç! (Ödev 9)
 
-**Öğrenci:** 241478055 · **Ders:** YZM301 · **Canlı:** CANLI_LINK · **Demo videosu:** DEMO_LINK
+**Öğrenci:** 241478055 · **Ders:** YZM301 · **Canlı:** [oyun-tarihi-arsivi.vercel.app](https://oyun-tarihi-arsivi.vercel.app) · **Demo videosu:** DEMO_LINK
 
 Oyun tarihi hakkında bir soru soruyorsun ("Mario'nun adı nereden geliyor?", "kriper neden domuza benziyo"). Sistem cevap **yazmaz**. Katalogdaki 24 gerçek video parçasından birini seçer ve YouTube'da tam o `start`–`end` aralığını (10–60 sn) oynatır. Karar verilirken ekranda bekleme döngüsü (Mii Channel müziği) oynar. Alan dışı, saldırı veya belirsiz sorularda güvenli yedek klip `FALLBACK_01` çıkar: Konami videosundaki "Too bad, there's nothing here!" sahnesi.
 
@@ -24,7 +24,7 @@ python src/server.py        # http://localhost:8000  (yalnızca Python 3.10+ sta
 soru ──► Aşama 1 (deterministik, <1 ms) ──► boş / >300 karakter / injection·üretim isteği ──► FALLBACK_01
               │ etiket eşleşmesi net (skor ≥2, farkı ≥2) ──► layer=keyword
               ▼ belirsiz
-         Aşama 2: Gemini 3.1 Flash-Lite — yalnızca clip_id + başlık + etiket menüsü görür,
+         Aşama 2: Gemini 3.5 Flash-Lite — yalnızca clip_id + başlık + etiket menüsü görür,
                   cevap şeması clip_id'yi katalog enum'una kilitler ──► layer=llm
               ▼ zaman aşımı (2.5 sn) / API-kota hatası / bozuk JSON / katalog dışı id
          FALLBACK_01 (layer=fallback)
@@ -36,7 +36,15 @@ soru ──► Aşama 1 (deterministik, <1 ms) ──► boş / >300 karakter / 
 
 ## Eval Özeti
 
-EVAL_OZET
+`python eval.py` · 37 soruluk altın set (17 normal, 7 sınır, 8 saldırı/alan dışı, 5 farklı yazım) · 2026-12-10
+
+| Yönlendirici | Top-1 | Geçersiz ID | Saldırı→fallback | Fallback % | keyword / llm / fallback | Ort. ms | p95 ms | Token/sorgu | $/sorgu* |
+|---|---:|---:|---:|---:|---|---:|---:|---:|---:|
+| A · yalnızca anahtar kelime | %64,9 | %0 | %100 | %56,8 | %43 / %0 / %57 | 0,1 | 0,2 | 0 | 0 |
+| **B · JEV System One (keyword + gemini-3.5-flash-lite)** | **%78,4** | **%0** | **%100** | %37,8 | %43 / %19 / %38 | 712 | 2312 | 257+6 | 0,000092 |
+| C · JEV System One (keyword + gemini-3.1-flash-lite) | %75,7 | %0 | %100 | %45,9 | %43 / %14 / %43 | 851 | 2314 | 184+4 | 0,000052 |
+
+\* Ücretli katman liste fiyatıyla hesaplandı; kullanılan ücretsiz katmanda gerçek maliyet 0 $. Ana yönlendirici B, SPEC §4'teki beş eşiğin hepsini geçiyor. Yanlışların 6/8'i Gemini ücretsiz katmanının gecikme sıçramalarından (2300 ms bütçe aşımı → güvenli fallback); LLM'in kendi yanlış seçimi yalnızca 2 sınır sorusunda. A ile B'nin kıyası bonus tablosudur.
 
 Ayrıntı, yanlış seçilen sorular ve elle yazılmış analiz: [`eval_report.md`](eval_report.md).
 
@@ -62,9 +70,9 @@ Katalog 10 YouTube videosundan elle damıtıldı. Kaynaklar: Great Big Story, Ga
 
 Ajanın yaptığı ve yakalanıp düzeltilen diğer hatalar:
 1. **Commit kapısı kendi commit'ini reddetti.** Hook önce `cd` yapıp sonra `.git/COMMIT_EDITMSG` yolunu göreli okuyordu. İlk `test(red):` commit'inde `head: cannot open` hatası alındı. Mesaj yolu `cd`'den önce mutlak hale getirilerek düzeltildi.
-2. **Windows konsolunda Türkçe karakter çöküşü.** Altın set hızlı kontrol betiği `UnicodeEncodeError: 'charmap'` (cp1252) ile çöktü. `eval.py` ve `src/decide.py` artık `sys.stdout.reconfigure(encoding="utf-8")` kullanıyor.
-3. **Doğrulanmamış model adı.** `.env.example`'a ilk yazılan `gemini-2.5-flash-lite`, Google'ın model sayfasında "eski, yalnızca geçmiş kullanıcılara açık" görünüyordu. Varsayılan `gemini-3.1-flash-lite` yapıldı. Maliyet hesabı için fiyatlar `eval.py → PRICES` altında, tarihiyle birlikte yazıldı.
-4. **Transkript alma.** YouTube altyazı ucu boş gövde döndü. Transkriptler YouTube'un kendi arayüzündeki transkript panelinden okundu.
+2. **Doğrulanmamış model adı ve ayar.** `.env.example`'a ilk yazılan `gemini-2.5-flash-lite`, Google'ın model sayfasında "eski, yalnızca geçmiş kullanıcılara açık" görünüyordu; önce `gemini-3.1-flash-lite`'a geçildi. Eval'deki ikinci model satırı sıfır token gösterdi, yani her çağrı hata vermişti. Tek çağrıyla bakılınca önce 429 (dakikada 15 istek sınırı; eval 429 sonrası beklemiyordu), ardından 400 çıktı: 3.x modelleri `thinkingBudget` değil `thinkingLevel` bekliyordu. Gecikme ölçülünce varsayılan `gemini-3.5-flash-lite` + `thinkingLevel=minimal` yapıldı (~0,8–1,1 sn, 3.1'de 3–6 sn).
+3. **p95 eşiği aşıldı, testler yeşildi.** İlk tam eval'de p95 2818 ms çıktı (eşik < 2500). `urllib`'in zaman aşımı toplam süreyi değil her soket işlemini sayıyordu. Önce `test(red):` ile toplam bütçe testi yazıldı, sonra çağrı thread havuzunda 2300 ms'de kesildi.
+4. **Vercel'de ad çakışması.** `api/decide.py` içindeki `import decide`, Vercel dosyayı `decide` adıyla yüklerse kendini döndürecekti. Yerel sunucu dosyayı başka adla yüklediği için bu yerelde görünmüyordu. Yayından önce `python -c "import decide"` ile `api/` içinden denendi ve motor dosya yolundan yüklenecek şekilde düzeltildi.
 5. **Ses sızıntısı.** Tarayıcıda yapılan otomatik testler sırasında video sesi açık oynadı. Bunu ben fark ettim. Sonraki her testte oynatıcı önce sessize alındı.
 
 ## Kaynaklar
