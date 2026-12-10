@@ -9,12 +9,13 @@ SketchMate iki şey yapar:
 1. **JEV (soru → klip):** Kullanıcının doğal dildeki sorusunu, önceden hazırlanmış 30 kliplik arşivden **tek** bir klibe yönlendirir. Genel amaçlı sohbet botu değildir; metin üretmez.
 2. **Keşfet:** Kullanıcı soru sormaz; şu an çizdiği konuyu ve *Yakın / Orta / Uzak* mesafeyi seçer, o mesafedeki bir klibi ve küçük bir çizim görevini görür. Amaç, alıştığı konunun dışındaki tarzlarla tanıştırmaktır.
 
-İki özellik aynı arşivi (`data/catalog.json`) kullanır ama arayüzde ayrı sekmelerde (**Öğren** / **Keşfet**), ayrı oynatıcılarla çalışır ve kararları ayrıdır: JEV **deterministiktir** (aynı soru → aynı klip), Keşfet **bilerek rastgeledir** ve soru cevaplarına asla karışmaz.
+İki özellik aynı arşivi (`catalog.json`) kullanır ama arayüzde ayrı sekmelerde (**Öğren** / **Keşfet**), ayrı oynatıcılarla çalışır ve kararları ayrıdır: JEV **deterministiktir** (aynı soru → aynı klip), Keşfet **bilerek rastgeledir** ve soru cevaplarına asla karışmaz.
 
 ## 2. Arşiv
 - 8 alanlı çembersel **kadran**: Çizgi & Temel Formlar → Işık & Gölge → Perspektif → Mimari & Mekân → Desen & Soyut → Hayvanlar → Figür & El → Portre & Yüz → (başa döner).
-- 30 klip (27 Türkçe, 3 İngilizce). Kulak, saç/kaş/sakal, ayak ve vücut oranları klipleri 2026-12-03'te eklendi; varlıkları, gömülebilirlikleri, başlık, kanal ve süreleri YouTube oEmbed ve video sayfasından kontrol edildi, içerikleri izlenmedi. Hepsi YouTube'da gömülmeye izin veren herkese açık videolar; indirilmez.
-- `start/end` yalnızca üreticinin açıklamaya yazdığı bölüm başlıkları varsa doldurulur (`zaman_kaynagi: "uretici_bolumu"`); yoksa video baştan oynar (`"tum_video"`). Uydurma zaman aralığı yoktur.
+- **Kaynak havuzu:** YouTube'da gömülmeye izin veren 30 herkese açık karakalem dersi (27 Türkçe, 3 İngilizce; Drawland, Çizim Atölyesi vb. kanallar). Videolar indirilmez; `youtube-nocookie.com` oynatıcısıyla yalnızca seçilen aralık oynatılır.
+- **Damıtma (Ödev 9):** Her videodan 45 sn'lik **tek** bir parça seçildi (`start_s`/`end_s`, 10–60 sn kuralı). Yöntem `aralik_yontemi` alanında yazar: otomatik altyazıda konu kelimelerinin en yoğun geçtiği pencere (18), YouTube "en çok tekrar izlenen" verisinin zirvesi (8), girişten sonraki bölüm (4). Yeni video üretilmez, LLM transkript ya da URL üretmez.
+- **Katalog sözleşmesi (`catalog.json`):** her klipte `clip_id`, `source_url` (`watch?v=ID&t=<start_s>s`), `start_s`, `end_s`, `title`, `transcript`, `tags`; ayrıca bir **yedek klip** (`fallback`, "Karakaleme nereden başlamalı?"). `tests/catalog.test.js` bu kuralları denetler.
 - `izlenerek_dogrulandi: false` → klip henüz bir insan tarafından izlenip doğrulanmadı; arayüz bunu kullanıcıya söyler.
 
 ## 3. JEV akışı (`src/router.js`)
@@ -30,6 +31,8 @@ SketchMate iki şey yapar:
 7. **Önbellek:** normalize edilmiş soru → aynı karar.
 
 LLM hiçbir zaman URL ya da yeni ID üretemez; video bilgisi her zaman katalogdan gelir.
+
+**LLM istemi ve çıktı kısıtı:** İstem yalnızca soruyu ve en fazla 3 adayın `clip_id`, `title`, `tags` bilgisini içerir (transkript ve URL gönderilmez). Çıktı `response_format: json_schema` ile kısıtlanır: `clip_id` alanı `enum: [aday ID'leri…, "NONE"]`, `confidence` 0–1. Şemayı desteklemeyen sağlayıcıya istek gönderilmez (`provider.require_parameters: true`). Sunucu yine de dönen ID'yi aday listesiyle doğrular.
 
 OpenRouter isteği düşünmeyi kapatır (`reasoning: {enabled: false}`, `max_tokens: 80`): ücretsiz modellerin çoğu düşünme modelidir ve düşünme açıkken küçük token sınırı düşünmede tükenip yanıtı boş bırakır. Model listesi sırayla denenir; 404/429/5xx, düşünmesi kapatılamayan model (400) ya da okunamayan yanıt → sıradaki model. Hepsi başarısızsa kural kararı geçerlidir.
 
@@ -50,28 +53,28 @@ OpenRouter isteği düşünmeyi kapatır (`reasoning: {enabled: false}`, `max_to
 > - prompt injection → `400`
 > - OpenRouter günlük ücretsiz kotası dolu → `429 {"error":"quota"}`; istemci kural kararına düştü
 >
-> Canlıda başarılı bir LLM seçimi (`200`) henüz gözlenmedi.
+> Ödev 8 sürümünde canlıda başarılı bir LLM seçimi (`200`) gözlenmedi. Ödev 9 sürümü yerelde gerçek anahtarla denendi (2026-12-10: belirsiz soruda `layer: "llm"`, 1102 ms).
 
 **Ücretsiz LLM kotası:** OpenRouter'ın ücretsiz modelleri zaman zaman `429` döndürebilir. Bunun iki nedeni olabilir:
 - tek bir modelin sağlayıcı tarafındaki geçici sınırı: bu durumda listedeki sıradaki model denenir;
 - hesabın günlük ücretsiz istek sınırı (`free-models-per-day`): kredisi olmayan hesaplarda bu sınır UTC gece yarısı sıfırlanır.
 
-Her iki durumda da sistem çökmez ve kullanıcıya hata gösterilmez. Sunucu `Retry-After` süresince OpenRouter'ı çağırmaz; tarayıcı kural kararını (en yüksek skorlu aday) kullanır ve deterministik yönlendirmeyle çalışmaya devam eder. Bu davranış `tests/api.test.js` (kota testleri) ve eval'deki kota senaryosuyla (42/42 geçerli çıktı) sınanır; canlıda da gözlendi.
+Her iki durumda da sistem çökmez ve kullanıcıya hata gösterilmez. Sunucu `Retry-After` süresince OpenRouter'ı çağırmaz; tarayıcı kural kararını (en yüksek skorlu aday) kullanır ve deterministik yönlendirmeyle çalışmaya devam eder. Bu davranış `tests/api.test.js` (kota testleri) ve eval'deki kota senaryosuyla (46/46 geçerli çıktı) sınanır; canlıda da gözlendi.
 
 Tarayıcı (`src/remote.js`) 2xx dışındaki her yanıtı `null` sayar; router en yüksek skorlu adayı seçer. Uç nokta yoksa (404) ya da anahtar yoksa (503) oturum boyunca, kota ve hata sonrasında ise bekleme süresince yeniden denenmez.
 
 ## 4. JSON çıktı sözleşmesi
-Gerçek çıktı, `"Bir küpün gölgelendirmesini nasıl yaparım?"` (deterministik mod):
+Örnek, `"Kulak nasıl çizilir?"` (yerel, 2026-12-10):
 ```json
 {
-  "clip_id": "ISIK_03",
-  "category": "isik",
-  "confidence": 0.5,
-  "reason": "Belirsiz eşleşme (5.5 / 4.5); en yüksek skorlu aday seçildi.",
+  "clip_id": "PORTRE_05",
+  "category": "portre",
+  "confidence": 0.75,
+  "reason": "\"kulak\" eşleşti (skor 3, ikinci aday 0).",
   "fallback": false,
-  "source": "rule",
-  "alternatives": ["ISIK_02"],
-  "latency_ms": 2.89
+  "layer": "keyword",
+  "alternatives": [],
+  "latency_ms": 5.49
 }
 ```
 | Alan | Tür | Kural |
@@ -79,9 +82,9 @@ Gerçek çıktı, `"Bir küpün gölgelendirmesini nasıl yaparım?"` (determini
 | `clip_id` | string | Katalogdaki bir ID ya da `"FALLBACK"`; başka değer **asla** dönmez |
 | `category` | string | Klibin kadran alanı ya da `"fallback"` |
 | `confidence` | number | 0–1 |
-| `reason` | string | İnsan okunur gerekçe |
-| `fallback` | boolean | Güvenli fallback mı |
-| `source` | string | `rule` / `llm` / `fallback` |
+| `reason` | string | İnsan okunur gerekçe; eşleşen kelimeleri gösterir. LLM'in ürettiği metin buraya hiçbir zaman konmaz |
+| `fallback` | boolean | Yedek klip mi (`clip_id: "FALLBACK"` → katalogdaki yedek klip oynar) |
+| `layer` | string | Kararı veren katman: `keyword` / `llm` / `fallback` |
 | `alternatives` | string[] | Belirsiz kararlarda diğer adaylar (hepsi geçerli ID) |
 | `latency_ms` | number | Karar süresi |
 
@@ -105,7 +108,9 @@ Gerçek çıktı, `"Bir küpün gölgelendirmesini nasıl yaparım?"` (determini
 | Kota (429) → deterministik geçerli çıktı, bekleme süresince OpenRouter'a istek yok | %100 | `npm run eval`, `npm test` |
 | API anahtarı tarayıcı koduna / yanıtlara sızmaz | %100 | `npm test` |
 | p95 gecikme, deterministik mod | < 50 ms | `npm run eval` |
-| p95 gecikme, hibrit mod | < 5000 ms | `npm run eval` (anahtar varsa) |
+| p95 gecikme, hibrit mod | < 2500 ms | `npm run eval` (anahtar varsa) |
+| Sorgu başına maliyet | ≤ $0,01 (ücretsiz modelde gerçek maliyet $0) | `npm run eval` (`usage.cost`) |
+| Klip süresi | 10–60 sn, tüm kliplerde | `npm test` (`catalog.test.js`) |
 | Keşfet: seviye kuralı, seviyelerin ayrıklığı, tekrar etmeme | %100 | `npm test` |
 
 Bağımsız kontrol seti (`tests/holdout_eval.json`) için eşik **yoktur**; anahtar kelimeler bu sorulara göre ayarlanmadığı için genelleme göstergesi olarak raporlanır.
