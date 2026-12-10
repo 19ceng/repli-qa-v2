@@ -8,7 +8,7 @@ oynatıcısında tam o aralığı (`start`–`end`) oynatır. Altında kaynak li
 (`keyword` / `llm` / `fallback`) ve gecikme görünür.
 
 - **Canlı link:** `https://<vercel-adresi>.vercel.app` *(yayına alınınca buraya yazılacak)*
-- **Demo video (60–90 sn):** *(eklenecek)*
+- **Demo video (60–90 sn):** *(link eklenecek)* — Cypress ile kaydedilir, her adım assertion içerir: `cd e2e && npm install && npm run demo` (canlı adres için `DEMO_URL=https://... npm run demo`). Senaryo: normal soru → bekleme döngüsü → sınır soru → injection → fallback → `eval_report.md`.
 - Sözleşme ve eşikler: [SPEC.md](SPEC.md) · Ölçüm: [eval_report.md](eval_report.md), [eval_report_heldout.md](eval_report_heldout.md)
 
 ## v1'den ne değişti? (Ödev 9: "Decision, not Generate")
