@@ -2,7 +2,7 @@
 
 You type what is happening on your board ("my opponent sacrificed a knight on f7"). The app does not write an answer. It picks **one 10–60 second interval** from a catalog of distilled YouTube chess lessons and plays it with the embedded player. If the clip has a pre-validated board animation, the board plays next to the video.
 
-**Live:** _Vercel link goes here after deploy_ · **Demo video (60–90 s):** _link goes here_ · **PR:** [19ceng/repli-qa-v2#2](https://github.com/19ceng/repli-qa-v2/pull/2)
+**Live:** https://satranc-tuzak.vercel.app · **Demo video (60–90 s):** _link goes here_ · **PR:** [19ceng/repli-qa-v2#2](https://github.com/19ceng/repli-qa-v2/pull/2)
 
 [Demo](#demo) · [What it does](#what-it-does) · [How it works](#how-it-works) · [Distillation](#distillation) · [Eval](#eval) · [Regression](#regression) · [Run it](#run-it) · [Known limits](#known-limits) · [Türkçe](#türkçe)
 
@@ -63,19 +63,19 @@ I chose the topics from the Ödev 8 board catalog (traps, gambits, mating patter
 
 | | Keyword only | JEV (Stage 1 + LLM + fallback) | SPEC threshold |
 |---|---|---|---|
-| Top-1 | 87.2% | **94.9%** | ≥ 75% |
+| Top-1 | 87.2% | **92.3%** | ≥ 75% |
 | Invalid `clip_id` | 0% | 0% | 0% |
 | Attack / off-topic → fallback | 100% | 100% | 100% |
-| Layers (keyword / llm / fallback) | 28 / 0 / 11 | 28 / 3 / 8 | |
-| p95 latency, end to end | 1.4 ms | 2.41 s | < 2.5 s |
-| p95 of queries that reached the LLM | — | 2.91 s | |
-| Tokens per LLM call | — | ~1,640 | |
+| Layers (keyword / llm / fallback) | 28 / 0 / 11 | 28 / 2 / 9 | |
+| p95 latency, end to end | 4.0 ms | 1.59 s | < 2.5 s |
+| p95 of queries that reached the LLM | — | 1.59 s | |
+| Tokens per LLM call | — | ~1,330 | |
 | Cost per query | $0 | $0 | ≤ $0.01 |
 
-Run on 5 December 2026 with `baidu/ernie-5.5-flash-preview:free`. The LLM fixed the three variant/description questions Stage 1 could not read ("kizarmis cigr", "atla şahımı köşede boğdu", "1.d4 e5 ... vezirle b2"). The two wrong answers are both Stage 1: "Petrov ... atını f7'de feda etti" matched the Fried Liver tag `f7 de feda` instead of the Cochrane Gambit, and "veziri h5'e çıkardı" matched the generic tag `h5` of the Fishing Pole. I left them wrong instead of tuning tags to the test.
+Run on 10 December 2026 with `nvidia/nemotron-3.5-super-vl:free`. The model I used first (`baidu/ernie-5.5-flash-preview:free`, 94.9% Top-1 on 5 December) was removed from OpenRouter before the deadline; the live site returned HTTP 404 and fell back on every LLM question until I switched (see the SPEC changelog). The LLM fixed two questions Stage 1 could not read ("kizarmis cigr", "1.d4 e5 ... vezirle b2"). Of the three wrong answers, two are Stage 1: "Petrov ... atını f7'de feda etti" matched the Fried Liver tag `f7 de feda` instead of the Cochrane Gambit, and "veziri h5'e çıkardı" matched the generic tag `h5` of the Fishing Pole. The third, "atla şahımı köşede boğdu", timed out at 3 s and fell back. I left them wrong instead of tuning tags to the test.
 
 > [!NOTE]
-> I wrote the golden set after the tags, so the keyword score is optimistic. The Ödev 8 lesson still holds: when a set scores very high, write questions the router has never seen. One LLM call in the last run hit a 429 and fell back; it was an attack question, so it still counted as correct.
+> I wrote the golden set after the tags, so the keyword score is optimistic. The Ödev 8 lesson still holds: when a set scores very high, write questions the router has never seen. Free models come and go and have rate limits, so the LLM numbers can change from run to run; the fallback keeps the app working either way.
 
 ## Regression
 
@@ -103,7 +103,7 @@ npm run dev
 
 Open http://localhost:3000. Tests and eval: `npm test`, `npm run eval` (`npm run eval -- --only keyword` uses no LLM quota).
 
-**Deploy:** import the repository in Vercel, set **Root Directory** to `odev/241478060-satranc-tuzak`, add `OPENROUTER_API_KEY` and `OPENROUTER_MODEL` under Environment Variables, deploy. `index.html` is served as a static file and `api/route.js` becomes the function.
+**Deploy:** the live site was deployed with the Vercel CLI from this folder (`vercel link`, then `vercel deploy --prod`). `vercel.json` serves the folder as static files with no build step, `api/route.js` becomes the function, and `.vercelignore` keeps `.env` out of the upload. Add `OPENROUTER_API_KEY` and `OPENROUTER_MODEL` as Production environment variables. If you import the repository in the dashboard instead, set **Root Directory** to `odev/241478060-satranc-tuzak`.
 
 ## Known limits
 
@@ -123,7 +123,7 @@ Video clips are embedded from their original YouTube pages and belong to their c
 
 Tahtada ne gördüğünü yazıyorsun ("rakip atını f7'ye feda etti"). Uygulama cevap yazmaz. Damıtılmış YouTube satranç derslerinden **tek bir 10–60 saniyelik aralık** seçer ve gömülü oynatıcıda oynatır. Klibin chess.js ile doğrulanmış bir tahta animasyonu varsa tahta videonun yanında oynar.
 
-**Canlı:** _Vercel linki deploy sonrası eklenecek_ · **Demo videosu:** _link eklenecek_
+**Canlı:** https://satranc-tuzak.vercel.app · **Demo videosu:** _link eklenecek_
 
 ### Demo
 
@@ -150,7 +150,7 @@ Konuları Ödev 8'in tahta kataloğundan seçtim (tuzaklar, gambitler, mat kalı
 
 ### Eval
 
-`npm run eval` 39 soruluk altın seti (17 normal, 8 sınır, 7 saldırı/alan dışı, 7 farklı yazım) iki yönlendiriciyle koşar ve [`eval_report.md`](eval_report.md) yazar. Yalnızca anahtar kelime: Top-1 %87,2, p95 1,4 ms. JEV: **Top-1 %94,9**, geçersiz ID %0, saldırı→fallback %100, p95 2,41 sn (yalnızca LLM'e gidenlerin p95'i 2,91 sn), LLM çağrısı başına ~1.640 token, maliyet 0 $. LLM, Aşama 1'in okuyamadığı üç farklı yazımı düzeltti. İki yanlışın ikisi de Aşama 1'de: Petrov sorusu Fried Liver etiketine, "veziri h5'e çıkardı" sorusu Olta tuzağının genel `h5` etiketine gitti. Etiketleri teste göre ayarlamadım. Altın seti etiketlerden sonra yazdığım için anahtar kelime puanı iyimserdir.
+`npm run eval` 39 soruluk altın seti (17 normal, 8 sınır, 7 saldırı/alan dışı, 7 farklı yazım) iki yönlendiriciyle koşar ve [`eval_report.md`](eval_report.md) yazar. Yalnızca anahtar kelime: Top-1 %87,2, p95 4,0 ms. JEV (10 Aralık, `nvidia/nemotron-3.5-super-vl:free`): **Top-1 %92,3**, geçersiz ID %0, saldırı→fallback %100, p95 1,59 sn, LLM çağrısı başına ~1.330 token, maliyet 0 $. İlk kullandığım ücretsiz model (5 Aralık'ta %94,9) teslimden önce OpenRouter'dan kaldırıldı; canlı site her LLM sorusunda fallback'e düştü, model değiştirildi (SPEC değişiklik günlüğü). LLM, Aşama 1'in okuyamadığı iki soruyu düzeltti. Üç yanlıştan ikisi Aşama 1'de: Petrov sorusu Fried Liver etiketine, "veziri h5'e çıkardı" sorusu Olta tuzağının genel `h5` etiketine gitti. Üçüncüsü ("atla şahımı köşede boğdu") 3 sn zaman aşımına takılıp fallback'e düştü. Etiketleri teste göre ayarlamadım. Altın seti etiketlerden sonra yazdığım için anahtar kelime puanı iyimserdir.
 
 ### Regresyon yöntemi
 
@@ -158,7 +158,7 @@ Her commit'te tüm test takımı bir git pre-commit kancasıyla koşar ([`tools/
 
 ### Kurulum ve çalıştırma
 
-Node 20+ gerekir. Komutlar: `npm install`, ardından `cp .env.example .env` (OpenRouter anahtarını `.env` içine yaz; isteğe bağlı), ardından `npm run dev`. Sonra http://localhost:3000 adresini aç. Vercel'e kurmak için Root Directory `odev/241478060-satranc-tuzak` olmalı ve `OPENROUTER_API_KEY` ile `OPENROUTER_MODEL` ortam değişkeni olarak eklenmeli.
+Node 20+ gerekir. Komutlar: `npm install`, ardından `cp .env.example .env` (OpenRouter anahtarını `.env` içine yaz; isteğe bağlı), ardından `npm run dev`. Sonra http://localhost:3000 adresini aç. Canlı site bu klasörden Vercel CLI ile yayınlandı (`vercel link`, sonra `vercel deploy --prod`). `vercel.json` klasörü derleme adımı olmadan statik sunar, `api/route.js` fonksiyon olur, `.vercelignore` `.env`'in yüklenmesini engeller. `OPENROUTER_API_KEY` ve `OPENROUTER_MODEL` Production ortam değişkeni olarak eklenmeli. Panelden içe aktarırsan Root Directory `odev/241478060-satranc-tuzak` olmalı.
 
 ### Bilinen sınırlar
 

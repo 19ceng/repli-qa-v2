@@ -3,7 +3,7 @@
 "use strict";
 
 const ENDPOINT = "https://openrouter.ai/api/v1/chat/completions";
-const DEFAULT_MODEL = "baidu/ernie-5.5-flash-preview:free"; // ücretsiz, JSON şeması destekli; 5 Aralık ölçümü: düşünme kapalıyken 28 klipte ~1,7 sn
+const DEFAULT_MODEL = "nvidia/nemotron-3.5-super-vl:free"; // ücretsiz, JSON şeması destekli. 10 Aralık: önceki ernie-5.5-flash-preview:free OpenRouter'dan kalktı (HTTP 404); bu model 3/3 doğru, ~1,2 sn
 
 const SYSTEM =
   "Sen bir satranç klip seçicisisin. Cevap yazmazsın, açıklama üretmezsin. " +
