@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { route } from "../src/router.js";
+import { getClipMap } from "../src/catalog.js";
 
 test("TDD-1: bos, cok kisa, cok uzun ve prompt injection girdileri LLM'e gitmeden fallback'e dusmeli", async () => {
   let llmCalled = 0;
@@ -91,4 +92,41 @@ test("TDD-2: LLM katalog disi clip_id dondururse veya zaman asimina ugrarsa fall
   assert.equal(res3.clip_id, "YATAKTA_GECE_13");
   assert.equal(res3.fallback, false);
   assert.equal(res3.layer, "llm");
+});
+
+test("TDD-3: uretim yasagi — karar nesnesi icerik alani tasimaz, oynatilan her sey catalog.json kaydidir", async () => {
+  const mod = await import("../src/router.js");
+  assert.equal(typeof mod.resolvePlayback, "function", "resolvePlayback fonksiyonu tanimli olmali");
+
+  const allowedKeys = new Set(["clip_id", "confidence", "reason", "fallback", "layer", "latency_ms"]);
+  const forbiddenKeys = ["answer", "text", "generated_text", "audio", "video_url", "transcript", "html"];
+
+  const queries = [
+    "Depremde yataktaysam ne yapmalıyım?",
+    "Hayat üçgeni doğru mu?",
+    "boş değil ama alakasız kek tarifi ver",
+  ];
+
+  const catalogMap = getClipMap();
+  for (const q of queries) {
+    const decision = await route(q, { useLlm: false });
+    for (const k of Object.keys(decision)) {
+      assert.ok(allowedKeys.has(k), `Sozlesme disi alan bulundu: ${k}`);
+    }
+    for (const bad of forbiddenKeys) {
+      assert.equal(bad in decision, false, `Uretim yasagi ihlali: ${bad}`);
+    }
+
+    const playback = mod.resolvePlayback(decision);
+    const official = catalogMap.get(decision.clip_id);
+    assert.ok(official, "Secilen clip_id catalog.json icinde olmali");
+    assert.equal(playback.source_url, official.source_url);
+    assert.equal(playback.start_s, official.start_s);
+    assert.equal(playback.end_s, official.end_s);
+    assert.equal(playback.transcript, official.transcript);
+    assert.equal(
+      playback.embed_url,
+      `https://www.youtube.com/embed/${official.video_id}?start=${official.start_s}&end=${official.end_s}&autoplay=1&rel=0`
+    );
+  }
 });
