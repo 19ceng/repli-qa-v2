@@ -54,7 +54,11 @@ function present(vm) {
   $('katman').textContent = vm.layer;
   $('guven').textContent = vm.confidence;
   $('sure').textContent = vm.latency;
-  $('karar-ozet').textContent = `${vm.layer} · ${vm.latency}`;
+  // The latency stays on one line, so "1132 ms" never wraps away from the layer on narrow screens.
+  const latency = document.createElement('span');
+  latency.className = 'nowrap';
+  latency.textContent = vm.latency;
+  $('karar-ozet').replaceChildren(`${vm.layer} · `, latency);
   pendingNext = vm.next;
   $('sonraki').hidden = !vm.next;
   if (vm.next) $('sonraki-baslik').textContent = vm.next.title;

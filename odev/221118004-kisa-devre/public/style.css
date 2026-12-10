@@ -172,14 +172,23 @@ h1 { margin: 0; font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 800; lette
 
 .why { margin-top: 18px; border-top: 1px solid var(--line); }
 .why summary { display: flex; align-items: center; gap: 12px; min-height: 52px; font-weight: 600; cursor: pointer; list-style: none; }
-.why-meta { margin-left: auto; font-size: .875rem; font-weight: 400; color: var(--text-2); text-align: right; }
+.why summary > span:first-child { white-space: nowrap; }
+.why-meta { margin-left: auto; font-size: .875rem; font-weight: 400; color: var(--text-2); text-align: right; text-wrap: balance; }
+.nowrap { white-space: nowrap; }
 .why summary::-webkit-details-marker { display: none; }
-.why summary::after { content: ""; width: 8px; height: 8px; margin-left: 10px; border-right: 2px solid var(--text-3); border-bottom: 2px solid var(--text-3); transform: rotate(45deg) translate3d(0, -2px, 0); transition: transform .15s; }
+.why summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--text-3); border-bottom: 2px solid var(--text-3); transform: rotate(45deg) translate3d(0, -2px, 0); transition: transform .15s; }
 .why[open] summary::after { transform: rotate(225deg) translate3d(0, -2px, 0); }
 .kv { margin: 0 0 8px; }
 .kv > div { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 44px; padding: 8px 0; border-top: 1px solid var(--line); font-size: .9375rem; }
 .kv dt { color: var(--text-2); }
 .kv dd { margin: 0; text-align: right; font-weight: 500; }
+
+@media (max-width: 480px) {
+  .why summary { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding-block: 8px; }
+  .why summary > span:first-child { grid-column: 1; grid-row: 1; }
+  .why-meta { grid-column: 1; grid-row: 2; margin-left: 0; text-align: left; }
+  .why summary::after { grid-column: 2; grid-row: 1 / span 2; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .spark { animation: blink 1.6s ease-in-out infinite; transform: translate3d(2.4rem, 0, 0); }
