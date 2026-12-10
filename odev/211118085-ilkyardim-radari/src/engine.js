@@ -1,6 +1,8 @@
 // Karar motoru: "Üretme, seç!" (JEV System One tarzı)
 // Çıktı daima catalog.json'daki bir clip_id'dir; içerik üretilmez.
 
+import { guard } from './guard.js';
+
 export const FALLBACK_ID = 'FALLBACK_112';
 
 export function createEngine({ catalog, llm = null, timeoutMs = 4000, now = () => performance.now() }) {
@@ -25,6 +27,10 @@ export function createEngine({ catalog, llm = null, timeoutMs = 4000, now = () =
   async function decide(query) {
     const t0 = now();
     const q = typeof query === 'string' ? query : '';
+
+    // Aşama 1a: guard (LLM'e gitmez)
+    const blocked = guard(query);
+    if (blocked) return result(t0, { clip_id: FALLBACK_ID, layer: 'guard', reason: `guard: ${blocked.reason}` });
 
     if (!llm) return result(t0, { clip_id: FALLBACK_ID, layer: 'fallback', reason: 'LLM yok' });
     try {

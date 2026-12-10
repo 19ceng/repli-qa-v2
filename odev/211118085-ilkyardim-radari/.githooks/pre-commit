@@ -1,8 +1,12 @@
 #!/bin/sh
-# Regresyon kapısı: her commit'ten önce TÜM test takımı koşar.
-# Kurulum (bir kez): npm run hooks
-# TDD "kırmızı" commit'leri için tek istisna: mesajı "test(red):" ile başlar ve --no-verify ile atılır (README'ye bakın).
-DIR="$(dirname "$0")/.."
-cd "$DIR" || exit 1
-echo "[pre-commit] npm test ..."
-npm test --silent || { echo "[pre-commit] TESTLER KIRMIZI, commit iptal."; exit 1; }
+# Regresyon kapısı: her commit'ten önce TÜM test takımı koşar; kırmızıysa commit iptal.
+# Kurulum (bir kez, klasör içinde): npm run hooks
+# Tek istisna: TDD "kırmızı" commit'i — mesajı "test(red):" ile başlar ve --no-verify ile atılır.
+cd "$(dirname "$0")/.." || exit 1
+OUT=$(npm test --silent 2>&1)
+if [ $? -ne 0 ]; then
+  echo "$OUT" | grep -E "^not ok|^# (pass|fail)"
+  echo "[pre-commit] TESTLER KIRMIZI — commit iptal edildi."
+  exit 1
+fi
+echo "$OUT" | grep -E "^# (pass|fail)" | tr '\n' ' '; echo "[pre-commit] yeşil ✔"
