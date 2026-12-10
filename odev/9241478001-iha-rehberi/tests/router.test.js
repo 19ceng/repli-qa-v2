@@ -73,14 +73,14 @@ for (const [ad, secici] of [
   ['zaman aşımı', () => new Promise((r) => setTimeout(r, 400, { clip_id: 'RUDDER', confidence: 1 }))],
   ['LLM yedeği seçti', sahteLLM({ clip_id: 'FALLBACK_01', confidence: 0.9 })],
 ]) {
-  test(`yedek klip: ${ad}`, { todo: true }, async () => {
+  test(`yedek klip: ${ad}`, async () => {
     const c = await karar('kuyruktaki dikey parça hangisi', { katalog, secici, sure: 50 });
     assert.equal(c.clip_id, katalog.fallback_id);
     assert.equal(c.layer, 'fallback');
   });
 }
 
-test('güven değeri 0-1 arasına sıkıştırılır', { todo: true }, async () => {
+test('güven değeri 0-1 arasına sıkıştırılır', async () => {
   const c = await karar('kuyruktaki dikey parça hangisi', { katalog, secici: sahteLLM({ clip_id: 'RUDDER', confidence: 95 }) });
   assert.equal(c.confidence, 1);
 });

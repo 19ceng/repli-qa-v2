@@ -33,7 +33,7 @@ export function anahtarKelime(metin, katalog) {
   return uyan.length === 1 ? uyan[0] : null;
 }
 
-export async function karar(soru, { katalog, secici }) {
+export async function karar(soru, { katalog, secici, sure = 4000 }) {
   const t0 = performance.now();
   const sonuc = (clip_id, layer, confidence, reason) => ({
     clip_id, confidence, reason, fallback: layer === 'fallback', layer,
@@ -50,7 +50,20 @@ export async function karar(soru, { katalog, secici }) {
   if (bulunan) return sonuc(bulunan.klip.clip_id, 'keyword', 0.95, `Anahtar kelime eşleşti: ${bulunan.anahtar}`);
 
   // LLM yalnız kimlik seçer. Ondan gelen başka hiçbir alan cevaba taşınmaz; gerekçe katalogdan yazılır.
-  const secim = await secici(String(soru), katalog);
-  const klip = katalog.clips.find((k) => k.clip_id === secim.clip_id);
-  return sonuc(klip.clip_id, 'llm', secim.confidence, `Yapay zekâ listeden bu başlığı seçti: ${klip.title}`);
+  let secim;
+  let saat;
+  try {
+    const gecikti = new Promise((_, red) => { saat = setTimeout(() => red(new Error('zaman aşımı')), sure); });
+    secim = await Promise.race([secici(String(soru), katalog), gecikti]);
+  } catch {
+    return yedek('Seçici yanıt vermedi, yedek klip oynuyor.');
+  } finally {
+    clearTimeout(saat);
+  }
+
+  const klip = katalog.clips.find((k) => k.clip_id === secim?.clip_id);
+  if (!klip) return yedek('Seçici katalogda olmayan bir klip istedi.');
+  if (klip.clip_id === katalog.fallback_id) return yedek('Bu soruya uygun klip yok.');
+  const guven = Math.min(1, Math.max(0, Number(secim.confidence) || 0));
+  return sonuc(klip.clip_id, 'llm', guven, `Yapay zekâ listeden bu başlığı seçti: ${klip.title}`);
 }
