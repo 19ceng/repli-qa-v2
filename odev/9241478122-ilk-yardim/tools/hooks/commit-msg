@@ -1,0 +1,9 @@
+#!/bin/sh
+# Regresyon kapısı — kurulum (repo kökünde, bir kez):
+#   git config core.hooksPath odev/9241478122-ilk-yardim/tools/hooks
+# Windows'ta "python3" Microsoft Store kısayolu olabilir; gerçekten çalışan ilk yorumlayıcıyı seç.
+for c in python3 python py; do
+  if "$c" -c "import sys" >/dev/null 2>&1; then PY=$c; break; fi
+done
+[ -z "$PY" ] && { echo "[regresyon] Python bulunamadı"; exit 1; }
+exec "$PY" "$(git rev-parse --show-toplevel)/odev/9241478122-ilk-yardim/tools/check_suite.py" --msg-file "$1"
