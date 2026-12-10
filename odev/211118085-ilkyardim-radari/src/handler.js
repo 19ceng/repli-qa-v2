@@ -1,7 +1,7 @@
 // Ortak HTTP mantığı: Vercel fonksiyonu (api/decide.js) ve yerel dev sunucusu bunu kullanır.
 // Kural: bu fonksiyon ASLA exception fırlatmaz; her durumda SPEC §3 sözleşmesine uyan bir cevap döner.
 import { createEngine, FALLBACK_ID } from './engine.js';
-import { createGeminiSelector, DEFAULT_MODEL } from './llm_gemini.js';
+import { createGeminiSelector, DEFAULT_CHAIN } from './llm_gemini.js';
 import { loadCatalog } from './load_catalog.js';
 
 let cached = null;
@@ -13,7 +13,7 @@ export function getEngine(env = process.env, opts = {}) {
   const { catalog, source } = opts.root ? loadCatalog(opts.root, opts) : loadCatalog();
   let llm = null;
   if (env.GEMINI_API_KEY) {
-    llm = createGeminiSelector({ apiKey: env.GEMINI_API_KEY, model: env.GEMINI_MODEL || DEFAULT_MODEL });
+    llm = createGeminiSelector({ apiKey: env.GEMINI_API_KEY, model: env.GEMINI_MODEL || DEFAULT_CHAIN });
   }
   cached = { engine: createEngine({ catalog, llm, timeoutMs: Number(env.LLM_TIMEOUT_MS || 4000) }), source, llm: !!llm };
   return cached;

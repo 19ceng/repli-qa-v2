@@ -10,6 +10,9 @@ export const PRICING = {
 };
 
 export const DEFAULT_MODEL = 'gemini-3.1-flash-lite';
+// Model meşgulse (429/5xx) ya da kaldırılmışsa (404) sıradakine geçilir. GEMINI_MODEL virgülle zincir alabilir.
+export const DEFAULT_CHAIN = 'gemini-3.1-flash-lite,gemini-2.5-flash-lite,gemini-2.5-flash';
+const RETRYABLE = new Set([404, 429, 500, 502, 503, 504]);
 
 export function buildPrompt(query, catalog) {
   const lines = catalog
@@ -29,12 +32,12 @@ export function buildPrompt(query, catalog) {
 
 export function createGeminiSelector({
   apiKey,
-  model = DEFAULT_MODEL,
+  model = DEFAULT_CHAIN,
   fetchImpl = globalThis.fetch,
   signal,
 } = {}) {
   if (!apiKey) throw new Error('GEMINI_API_KEY yok');
-  const price = PRICING[model] ?? PRICING[DEFAULT_MODEL];
+  const models = String(model).split(',').map((m) => m.trim()).filter(Boolean);
 
   return async function select(query, catalog) {
     const ids = catalog.filter((c) => !c.fallback).map((c) => c.clip_id);
@@ -56,17 +59,22 @@ export function createGeminiSelector({
         },
       },
     };
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
-    const res = await fetchImpl(url, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-goog-api-key': apiKey },
-      body: JSON.stringify(body),
-      signal,
-    });
-    if (!res.ok) {
+    let res, used, lastErr;
+    for (const m of models) {
+      used = m;
+      res = await fetchImpl(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'x-goog-api-key': apiKey },
+        body: JSON.stringify(body),
+        signal,
+      });
+      if (res.ok) break;
       const detail = await res.text().catch(() => '');
-      throw new Error(`Gemini HTTP ${res.status} ${detail.replace(/\s+/g, ' ').slice(0, 160)}`);
+      lastErr = new Error(`Gemini HTTP ${res.status} (${m}) ${detail.replace(/\s+/g, ' ').slice(0, 120)}`);
+      if (!RETRYABLE.has(res.status)) throw lastErr;
     }
+    if (!res.ok) throw lastErr;
+    const price = PRICING[used] ?? PRICING[DEFAULT_MODEL];
     const data = await res.json();
     const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('') ?? '';
     let parsed;
@@ -80,6 +88,7 @@ export function createGeminiSelector({
       tokens_in,
       tokens_out,
       cost_usd: (tokens_in * price.in + tokens_out * price.out) / 1e6,
+      model: used,
     };
   };
 }

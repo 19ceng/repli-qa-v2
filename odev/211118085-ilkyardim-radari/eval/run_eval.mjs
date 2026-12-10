@@ -4,7 +4,7 @@
 // Çıktı: eval_report.md (klasör kökü)
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { createEngine } from '../src/engine.js';
-import { createGeminiSelector, DEFAULT_MODEL, PRICING } from '../src/llm_gemini.js';
+import { createGeminiSelector, DEFAULT_MODEL, DEFAULT_CHAIN, PRICING } from '../src/llm_gemini.js';
 import { loadCatalog } from '../src/load_catalog.js';
 
 // .env (varsa) oku — anahtar repoya girmez
@@ -20,7 +20,7 @@ const DELAY = Number(process.env.EVAL_DELAY_MS ?? 4500); // ücretsiz katman dak
 const golden = JSON.parse(readFileSync('tests/golden_eval.json', 'utf8'));
 const { catalog, source } = loadCatalog();
 const ids = new Set(catalog.map((c) => c.clip_id));
-const model = process.env.GEMINI_MODEL || DEFAULT_MODEL;
+const model = process.env.GEMINI_MODEL || DEFAULT_CHAIN;
 const hasKey = !!process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY !== 'buraya-anahtar';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -116,7 +116,7 @@ const out = [
   `- Komut: \`node eval/run_eval.mjs ${[...args].join(' ')}\``,
   `- Altın set: \`tests/golden_eval.json\` (${golden.length} soru)`,
   `- Katalog: \`${source}\` (${catalog.length} kayıt)`,
-  `- Model: \`${model}\` · fiyat: $${(PRICING[model] ?? PRICING[DEFAULT_MODEL]).in} / 1M giriş, $${(PRICING[model] ?? PRICING[DEFAULT_MODEL]).out} / 1M çıkış (liste fiyatı; ücretsiz katmanda fatura 0 $)`,
+  `- Model zinciri: \`${model}\` (ilki meşgulse sıradaki) · fiyat (USD/1M giriş-çıkış): ${model.split(',').map((m) => `${m.trim()} ${(PRICING[m.trim()] ?? PRICING[DEFAULT_MODEL]).in}/${(PRICING[m.trim()] ?? PRICING[DEFAULT_MODEL]).out}`).join(', ')} — liste fiyatı; ücretsiz katmanda fatura 0 $`,
   '- Gecikme: sunucu tarafı karar süresi (`latency_ms`); ağ gidiş-dönüşü dahil değil.',
   '',
 ];
