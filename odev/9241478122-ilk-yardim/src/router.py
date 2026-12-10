@@ -8,6 +8,7 @@
 
 from __future__ import annotations
 
+import copy
 import json
 import re
 import sys
@@ -156,6 +157,18 @@ def decide(query: str | None, *, llm=_FROM_ENV) -> dict:
 
     # Aşama 2 — hafif LLM seçici (yalnızca katalogdan, ENUM ile)
     return _stage2_llm(query, _env_client() if llm is _FROM_ENV else llm, cat, t0)
+
+
+def respond(query: str | None, *, llm=_FROM_ENV) -> dict:
+    """HTTP cevabı: karar + seçilen klibin catalog.json kaydının birebir kopyası. Başka hiçbir şey yok."""
+    decision = decide(query, llm=llm)
+    return {"decision": decision, "clip": copy.deepcopy(get_catalog().by_id[decision["clip_id"]])}
+
+
+def embed_url(clip: dict) -> str:
+    """Kaynağın başından değil, tam aralıktan oynatan YouTube gömme linki."""
+    return (f"https://www.youtube-nocookie.com/embed/{clip['video_id']}"
+            f"?start={clip['start_s']}&end={clip['end_s']}&autoplay=1&rel=0")
 
 
 if __name__ == "__main__":
