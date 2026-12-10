@@ -1,0 +1,21 @@
+#!/bin/sh
+# Regresyon kapısı: odev klasörüne dokunan her commit'ten önce tüm test takımı çalışır.
+# Kural: src/, api/, catalog.json gibi kod/veri değiştiren commit'ler YALNIZCA yeşil takımla geçer.
+# Tek istisna TDD'nin 1. adımı: sadece tests/ altındaki dosyaları değiştiren commit kırmızı olabilir.
+DIR="odev/241478060-satranc-tuzak"
+STAGED=$(git diff --cached --name-only -- "$DIR")
+[ -z "$STAGED" ] && exit 0
+cd "$DIR" || exit 1
+if npm test --silent >/tmp/odev9-test.log 2>&1; then
+  echo "pre-commit: test takımı yeşil ($(grep -c '^✔' /tmp/odev9-test.log) test)."
+  exit 0
+fi
+ONLY_TESTS=$(echo "$STAGED" | grep -v "^$DIR/tests/" || true)
+if [ -z "$ONLY_TESTS" ]; then
+  echo "pre-commit: KIRMIZI ama yalnızca tests/ değişti -> TDD kırmızı adımı olarak izin verildi."
+  grep '^✖' /tmp/odev9-test.log | head -5
+  exit 0
+fi
+echo "pre-commit: test takımı KIRMIZI, commit reddedildi. Kod değiştiren commit yeşil olmalı."
+grep '^✖' /tmp/odev9-test.log | head -10
+exit 1

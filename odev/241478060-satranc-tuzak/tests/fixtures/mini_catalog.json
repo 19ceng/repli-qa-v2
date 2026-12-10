@@ -1,0 +1,12 @@
+{
+  "clips": [
+    {"clip_id": "COBAN_MATI_01", "title": "Çoban Matı", "tags": ["coban mati", "scholars mate", "vh5", "f7"], "category": "hizli-matlar",
+     "video_id": "AAAAAAAAAAA", "source_url": "https://www.youtube.com/watch?v=AAAAAAAAAAA", "start_s": 10, "end_s": 40, "transcript": "test", "channel": "test", "lang": "tr"},
+    {"clip_id": "FRIED_LIVER_01", "title": "Kızarmış Ciğer", "tags": ["kizarmis ciger", "fried liver", "f7 ye feda"], "category": "acik-oyunlar",
+     "video_id": "BBBBBBBBBBB", "source_url": "https://www.youtube.com/watch?v=BBBBBBBBBBB", "start_s": 60, "end_s": 105, "transcript": "test", "channel": "test", "lang": "en"},
+    {"clip_id": "KORIDOR_MATI_01", "title": "Koridor Matı", "tags": ["koridor mati", "back rank", "arka sira"], "category": "temel-matlar",
+     "video_id": "CCCCCCCCCCC", "source_url": "https://www.youtube.com/watch?v=CCCCCCCCCCC", "start_s": 5, "end_s": 35, "transcript": "test", "channel": "test", "lang": "en"},
+    {"clip_id": "FALLBACK_01", "title": "Bu soruyu tanımadım", "tags": [], "category": "fallback",
+     "video_id": "DDDDDDDDDDD", "source_url": "https://www.youtube.com/watch?v=DDDDDDDDDDD", "start_s": 0, "end_s": 20, "transcript": "test", "channel": "test", "lang": "en"}
+  ]
+}
