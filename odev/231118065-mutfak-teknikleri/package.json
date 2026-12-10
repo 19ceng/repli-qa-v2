@@ -1,0 +1,13 @@
+{
+  "name": "repli-qa-mutfak-teknikleri",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tests/regression/*.test.mjs",
+    "test:red": "node --test tests/pending/*.test.mjs"
+  }
+}
