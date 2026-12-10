@@ -1,0 +1,15 @@
+{
+  "name": "deprem-radar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "repli-qa v2 - Deprem Radari: AFAD/Kizilay videolarindan dogru parcayi SECEN JEV System One yonlendirici",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/",
+    "eval": "node eval.js",
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
