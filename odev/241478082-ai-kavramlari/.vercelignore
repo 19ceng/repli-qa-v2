@@ -1,0 +1,3 @@
+# Vercel CLI .gitignore'u okumaz: yerel anahtar dosyası dağıtıma yüklenmesin.
+.env
+.env.*
