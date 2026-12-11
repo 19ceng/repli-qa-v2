@@ -12,7 +12,11 @@ from src.gemini_decision import DEFAULT_MODEL, MAX_COST_USD, GeminiDecision, est
 from src.router import FALLBACK_ID, Router, TokenUsage
 
 
-def test_sdk_adapter_sends_selection_only_and_records_usage(monkeypatch):
+@pytest.mark.parametrize(("model", "thinking"), [
+    (DEFAULT_MODEL, types.ThinkingLevel.LOW),
+    ("gemini-3.5-flash-lite", types.ThinkingLevel.MINIMAL),
+])
+def test_sdk_adapter_sends_selection_only_and_records_usage(monkeypatch, model, thinking):
     response = SimpleNamespace(
         text='{"clip_id":"goz-cizimi","confidence":0.94}',
         usage_metadata=types.GenerateContentResponseUsageMetadata(
@@ -28,12 +32,12 @@ def test_sdk_adapter_sends_selection_only_and_records_usage(monkeypatch):
 
     def client(*, api_key, http_options):
         assert api_key == "unit-test-placeholder"
-        assert http_options.timeout == 2000
+        assert http_options.timeout == 10_000
         assert http_options.retry_options.attempts == 1
         return SimpleNamespace(aio=aio())
 
     monkeypatch.setattr("src.gemini_decision.genai.Client", client)
-    router = Router(GeminiDecision("unit-test-placeholder", DEFAULT_MODEL))
+    router = Router(GeminiDecision("unit-test-placeholder", model))
     run = asyncio.run(router.resolve("Hangisi daha uygun?"))
 
     assert run.decision.layer == "llm"
@@ -41,7 +45,7 @@ def test_sdk_adapter_sends_selection_only_and_records_usage(monkeypatch):
     assert 0 < estimate_usage_cost(DEFAULT_MODEL, run.usage) < MAX_COST_USD
     sdk.assert_awaited_once()
     sent = sdk.await_args.kwargs
-    assert sent["model"] == DEFAULT_MODEL
+    assert sent["model"] == model
     body = json.loads(sent["contents"])
     assert set(body) == {"query", "catalog"}
     assert body["query"] == "Hangisi daha uygun?"
@@ -50,6 +54,7 @@ def test_sdk_adapter_sends_selection_only_and_records_usage(monkeypatch):
     assert config.response_mime_type == "application/json"
     assert set(config.response_json_schema["properties"]["clip_id"]["enum"]) == set(router.catalog)
     assert config.response_json_schema["additionalProperties"] is False
+    assert config.thinking_config.thinking_level == thinking
     assert config.tools is None
     assert "unit-test-placeholder" not in sent["contents"]
 

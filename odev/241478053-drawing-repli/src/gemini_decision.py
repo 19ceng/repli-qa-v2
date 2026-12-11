@@ -11,7 +11,7 @@ from google.genai import types
 from google.genai.errors import APIError
 
 from src.router import (
-    FALLBACK_ID, TIMEOUT_SECONDS, ModelReply, ProviderFailure,
+    FALLBACK_ID, ModelReply, ProviderFailure,
     RequestBudgetExceeded, TokenUsage, normalize,
 )
 
@@ -97,15 +97,21 @@ class GeminiDecision:
             raise RequestBudgetExceeded
 
         options = types.HttpOptions(
-            timeout=int(TIMEOUT_SECONDS * 1000),
+            # Gemini requires at least ten seconds for a server deadline. Router enforces two locally.
+            timeout=10_000,
             retry_options=types.HttpRetryOptions(attempts=1),
+        )
+        thinking = (
+            types.ThinkingLevel.MINIMAL
+            if self.model == "gemini-3.5-flash-lite"
+            else types.ThinkingLevel.LOW
         )
         config = types.GenerateContentConfig(
             system_instruction=INSTRUCTIONS,
             response_mime_type="application/json",
             response_json_schema=selection_schema,
             max_output_tokens=MAX_OUTPUT_TOKENS,
-            thinking_config=types.ThinkingConfig(thinking_level=types.ThinkingLevel.LOW),
+            thinking_config=types.ThinkingConfig(thinking_level=thinking),
         )
         try:
             async with genai.Client(api_key=self.api_key, http_options=options).aio as client:
