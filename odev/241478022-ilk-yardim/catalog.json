@@ -1,0 +1,191 @@
+[
+  {
+    "clip_id": "CPR_YETISKIN_01",
+    "source_url": "https://www.youtube.com/watch?v=M4ACYp75mjU",
+    "start_s": 45,
+    "end_s": 95,
+    "title": "Yetişkinlerde Kalp Masajı (CPR) Nasıl Yapılır?",
+    "transcript": "Bilinci kapalı ve nefes almayan yetişkinde göğüs kafesinin tam ortasına iki el üst üste konularak dakikada 100-120 bası hızında, 5 cm derinliğinde 30 kalp masajı uygulanır.",
+    "tags": ["kalp masajı", "cpr", "temel yaşam desteği", "kalp durması", "nefes almıyor", "göğüs basısı"]
+  },
+  {
+    "clip_id": "HEIMLICH_YETISKIN_01",
+    "source_url": "https://www.youtube.com/watch?v=7CgtIgSyAiU",
+    "start_s": 30,
+    "end_s": 78,
+    "title": "Yetişkinlerde Boğulma ve Heimlich Manevrası",
+    "transcript": "Tam tıkanma yaşayan kişi konuşamaz, öksüremez ve boğazını tutar. Arkasına geçilerek göbek deliği ile göğüs kemiği arasına yumruk yerleştirilir ve içe-yukarı doğru kuvvetlice bastırılır.",
+    "tags": ["heimlich", "boğulma", "nefes borusu tıkanması", "yemek kaçtı", "tam tıkanma", "öksüremiyor"]
+  },
+  {
+    "clip_id": "HEIMLICH_BEBEK_01",
+    "source_url": "https://www.youtube.com/watch?v=lUS4q9t44zY",
+    "start_s": 20,
+    "end_s": 65,
+    "title": "Bebeklerde Boğulma Müdahalesi (Sırt Vurusu)",
+    "transcript": "Bebek yüzüstü ön kol üzerine yatırılır, başı gövdesinden aşağıda tutulur. İki kürek kemiği arasına 5 kez süpürür tarzda vurulur, ardından sırtüstü çevrilip 5 kez göğüs basısı yapılır.",
+    "tags": ["bebek boğulma", "bebek heimlich", "sırt vurusu", "bebek nefes", "süt kaçtı"]
+  },
+  {
+    "clip_id": "KOMA_POZISYONU_01",
+    "source_url": "https://www.youtube.com/watch?v=GmqXqwSV3bo",
+    "start_s": 15,
+    "end_s": 58,
+    "title": "İyileşme (Koma) Pozisyonu Nasıl Verilir?",
+    "transcript": "Bilinci kapalı ancak solunumu normal olan yaralı yan yatırılır. Üstteki bacak dik açı yapacak şekilde öne alınır, baş hafifçe geriye eğilerek hava yolunun açık kalması sağlanır.",
+    "tags": ["koma pozisyonu", "iyileşme pozisyonu", "yan yatırma", "bilinci kapalı nefes alıyor", "hava yolu"]
+  },
+  {
+    "clip_id": "YANIK_ILK_YARDIM_01",
+    "source_url": "https://www.youtube.com/watch?v=EaJHFQHDQkY",
+    "start_s": 18,
+    "end_s": 62,
+    "title": "Yanıklarda İlk Yardım: Soğuk Su Uygulaması",
+    "transcript": "Yanık bölge en az 15-20 dakika akan serin su altında tutulmalıdır. Kesinlikle diş macunu, yoğurt veya salça sürülmez; oluşan su kabarcıkları patlatılmaz.",
+    "tags": ["yanık", "kaynar su", "el yandı", "su toplaması", "yoğurt", "diş macunu"]
+  },
+  {
+    "clip_id": "KANAMA_DURDURMA_01",
+    "source_url": "https://www.youtube.com/watch?v=NxO5LvgqZe0",
+    "start_s": 25,
+    "end_s": 70,
+    "title": "Dış Kanamalarda Doğrudan Bası Uygulaması",
+    "transcript": "Kanayan yaranın üzerine temiz bir bez veya gazlı bez ile doğrudan ve kesintisiz bastırılır. İlk bez kanla dolarsa kaldırılmaz, üzerine ikinci bir bez eklenerek basıya devam edilir.",
+    "tags": ["kanama", "kesik", "kan durdurma", "bası", "yara", "bandaj"]
+  },
+  {
+    "clip_id": "BURUN_KANAMASI_01",
+    "source_url": "https://www.youtube.com/watch?v=PmmHz8k8b9M",
+    "start_s": 12,
+    "end_s": 52,
+    "title": "Burun Kanamasında Doğru Pozisyon",
+    "transcript": "Kişi oturtulur ve başı hafifçe öne eğilir; asla geriye yaslanmaz. Burun kanatları iki parmakla 10 dakika boyunca sıkılır ve ağızdan nefes alması sağlanır.",
+    "tags": ["burun kanaması", "burun kanıyor", "baş öne eğme", "burun sıkma"]
+  },
+  {
+    "clip_id": "BAYILMA_ILK_YARDIM_01",
+    "source_url": "https://www.youtube.com/watch?v=ddHKwkMwNyI",
+    "start_s": 10,
+    "end_s": 48,
+    "title": "Bayılma (Senkop) Durumunda Şok Pozisyonu",
+    "transcript": "Bayılan kişi sırtüstü yatırılır, sıkan giysiler gevşetilir ve bacakları 30 cm yukarı kaldırılır. Yüzüne su serpilmez, tokat atılmaz; 1-2 dakika içinde kendine gelmezse 112 aranır.",
+    "tags": ["bayılma", "göz kararması", "ayak kaldırma", "şok pozisyonu", "tansiyon düşmesi"]
+  },
+  {
+    "clip_id": "KIRIK_TESPIT_01",
+    "source_url": "https://www.youtube.com/watch?v=2v8tbPAMR8k",
+    "start_s": 35,
+    "end_s": 82,
+    "title": "Kırık ve Çıkıklarda Sabitleme (Atel)",
+    "transcript": "Kırık olduğundan şüphelenilen uzuv hareket ettirilmez ve düzeltilmeye çalışılmaz. Kırığın alt ve üst eklemlerini içine alacak şekilde sert bir destekle olduğu pozisyonda sabitlenir.",
+    "tags": ["kırık", "çıkık", "atel", "kol kırılması", "bacak kırılması", "sabitleme"]
+  },
+  {
+    "clip_id": "BURKULMA_RICE_01",
+    "source_url": "https://www.youtube.com/watch?v=4aM9d6rQ2pU",
+    "start_s": 14,
+    "end_s": 54,
+    "title": "Burkulmalarda Soğuk Uygulama ve Dinlendirme",
+    "transcript": "Ayak bileği burkulduğunda eklem dinlendirilir, havlu içine sarılmış buz ile 15 dakika soğuk kompres uygulanır, elastik bandajla sarılır ve kalp seviyesinden yukarıda tutulur.",
+    "tags": ["burkulma", "ayak burkulması", "şişlik", "buz koyma", "elastik bandaj"]
+  },
+  {
+    "clip_id": "EPILEPSI_NOBET_01",
+    "source_url": "https://www.youtube.com/watch?v=Ovsw7tdNXsQ",
+    "start_s": 22,
+    "end_s": 68,
+    "title": "Sara (Epilepsi) Nöbeti Geçiren Kişiye Müdahale",
+    "transcript": "Nöbet geçiren kişinin hareketleri engellenmez, ağzına kaşık veya bez sokulmaz. Başının altına yumuşak bir şey konur, çevredeki sert cisimler uzaklaştırılır ve nöbet bitince yan yatırılır.",
+    "tags": ["epilepsi", "sara nöbeti", "kasılma", "nöbet geçirme", "ağız açma"]
+  },
+  {
+    "clip_id": "ZEHIRLENME_01",
+    "source_url": "https://www.youtube.com/watch?v=k4v7x2n8mQ1",
+    "start_s": 16,
+    "end_s": 56,
+    "title": "Ağız Yoluyla Zehirlenmelerde İlk Yardım",
+    "transcript": "Çamaşır suyu veya yakıcı madde içen kişi kesinlikle kusturulmaz. Ağız su ile çalkalanır, maddenin kutusu veya etiketi alınarak derhal 112 Acil ve 114 Zehir Danışma aranır.",
+    "tags": ["zehirlenme", "çamaşır suyu", "kusturma", "ilaç içme", "114", "zehir danışma"]
+  },
+  {
+    "clip_id": "ARI_BOCEK_SOKMASI_01",
+    "source_url": "https://www.youtube.com/watch?v=9x2m7kL4pQ8",
+    "start_s": 15,
+    "end_s": 50,
+    "title": "Arı ve Böcek Sokmalarında İlk Müdahale",
+    "transcript": "Arının iğnesi deride kaldıysa cımbızla sıkmadan, tırnak veya kart kenarıyla sıyırılarak çıkarılır. Bölgeye soğuk uygulanır; nefes darlığı veya dudak şişmesi varsa hemen 112 aranır.",
+    "tags": ["arı sokması", "böcek sokması", "alerji", "anafilaksi", "iğne çıkarma", "şişlik"]
+  },
+  {
+    "clip_id": "SICAK_CARPMASI_01",
+    "source_url": "https://www.youtube.com/watch?v=3n8p5vK2wL1",
+    "start_s": 20,
+    "end_s": 60,
+    "title": "Sıcak Çarpması ve Güneş Çarpmasında Soğutma",
+    "transcript": "Kişi hemen serin ve gölge bir ortama alınır, fazla giysileri çıkarılır. Boyun, koltuk altı ve kasıklara ıslak bez konur; bilinci açıksa yudum yudum serin su içirilir.",
+    "tags": ["sıcak çarpması", "güneş çarpması", "yüksek ateş", "hararet", "serinletme"]
+  },
+  {
+    "clip_id": "HIPOTERMI_DONMA_01",
+    "source_url": "https://www.youtube.com/watch?v=7m4k9pQ2xR5",
+    "start_s": 18,
+    "end_s": 58,
+    "title": "Hipotermi ve Soğuk Yanığında İlk Yardım",
+    "transcript": "Islak giysiler çıkarılıp kuru battaniyeye sarılır. Donmuş bölge kesinlikle ovulmaz ve doğrudan sıcak suya sokulmaz; vücut ısısı yavaşça ve kademeli olarak artırılır.",
+    "tags": ["hipotermi", "donma", "soğuk yanığı", "üşüme", "battaniye"]
+  },
+  {
+    "clip_id": "ELEKTRIK_CARPMASI_01",
+    "source_url": "https://www.youtube.com/watch?v=5k8n2mP9qW3",
+    "start_s": 12,
+    "end_s": 52,
+    "title": "Elektrik Çarpmasında Güvenli Müdahale",
+    "transcript": "Yaralıya dokunmadan önce mutlaka sigorta kapatılır veya akım kesilir. Akım kesilemiyorsa kuru tahta veya plastik gibi yalıtkan bir cisimle kişi kaynaktan uzaklaştırılır.",
+    "tags": ["elektrik çarpması", "priz", "sigorta", "yalıtkan", "akım kesme"]
+  },
+  {
+    "clip_id": "GOZ_YABANCI_CISIM_01",
+    "source_url": "https://www.youtube.com/watch?v=8p3v6nL1kM4",
+    "start_s": 15,
+    "end_s": 48,
+    "title": "Göze Yabancı Cisim Kaçmasında İlk Yardım",
+    "transcript": "Göz kesinlikle ovuşturulmaz. Toz veya kirpik gibi yüzeysel cisimler temiz ılık suyla göz yıkanarak çıkarılır; göze saplanmış bir cisim varsa çıkarılmaz, iki göz kapatılarak hastaneye gidilir.",
+    "tags": ["göze cisim kaçtı", "göz yıkama", "göz ovuşturma", "çapak", "göz yaralanması"]
+  },
+  {
+    "clip_id": "KALP_KRIZI_01",
+    "source_url": "https://www.youtube.com/watch?v=6q9w2rT4yU7",
+    "start_s": 20,
+    "end_s": 62,
+    "title": "Kalp Krizi Belirtileri ve İlk Yardım",
+    "transcript": "Göğüste baskı, sıkışma, sol kola veya çeneye yayılan ağrı ve soğuk terleme varsa 112 aranır. Kişi hareket ettirilmez, yarı oturur pozisyonda dinlendirilir.",
+    "tags": ["kalp krizi", "göğüs ağrısı", "sol kol ağrısı", "soğuk terleme", "yarı oturur"]
+  },
+  {
+    "clip_id": "KOPAN_UZUV_01",
+    "source_url": "https://www.youtube.com/watch?v=2w5e8rT1yU9",
+    "start_s": 25,
+    "end_s": 72,
+    "title": "Kopan Uzvun (Parmak/El) Doğru Taşınması",
+    "transcript": "Kopan parça temiz nemli bir beze sarılıp su geçirmez poşete konur, ardından buzlu su dolu ikinci bir torbanın içine yerleştirilir. Kopan uzuv asla doğrudan buza temas ettirilmez.",
+    "tags": ["kopan parmak", "kopan uzuv", "buz poşeti", "uzuv taşıma", "amputasyon"]
+  },
+  {
+    "clip_id": "TRAFIK_KAZASI_BOYUN_01",
+    "source_url": "https://www.youtube.com/watch?v=1a4s7dF2gH6",
+    "start_s": 18,
+    "end_s": 58,
+    "title": "Trafik Kazasında Baş-Boyun Sabitlemesi",
+    "transcript": "Araç içi kazalarda yangın veya patlama tehlikesi yoksa yaralı araçtan çıkarılmaz. Omurga zedelenmesini önlemek için baş ve boyun iki elle sabitlenir ve 112 beklenir.",
+    "tags": ["trafik kazası", "omurga", "boyun sabitleme", "araçtan çıkarma", "rentek"]
+  },
+  {
+    "clip_id": "FALLBACK_112_01",
+    "source_url": "https://www.youtube.com/watch?v=0z9x8cV7bN3",
+    "start_s": 10,
+    "end_s": 40,
+    "title": "Acil Durumda 112 Nasıl Aranır ve Güvenlik Çemberi",
+    "transcript": "Emin olmadığınız her acil durumda önce kendi güvenliğinizi sağlayın ve 112 Acil Çağrı Merkezini arayın. Konumu, yaralı sayısını ve durumu net şekilde bildirip telefonu kapatmayın.",
+    "tags": ["112", "acil çağrı", "genel ilk yardım", "güvenlik", "fallback"]
+  }
+]
