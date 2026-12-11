@@ -34,7 +34,7 @@ const CATALOG = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, "catalog.json"), 
 const GOLDEN = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, "tests", "golden_eval.json"), "utf8"));
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || "";
-const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash-lite";
+const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-flash-lite-latest";
 const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY || "";
 const OPENROUTER_MODEL = process.env.OPENROUTER_MODEL || "qwen/qwen-2.5-7b-instruct:free";
 const ROUTER_TIMEOUT_MS = Number(process.env.ROUTER_TIMEOUT_MS || 5000);

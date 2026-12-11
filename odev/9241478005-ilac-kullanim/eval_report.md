@@ -2,44 +2,43 @@
 
 - **Tarih:** 2026-12-11
 - **Altın Test Seti:** 30 soru (`tests/golden_eval.json` — 14 normal, 6 boundary, 6 adversarial, 4 variant)
-- **Ana Yönlendirici:** `keyword-only` *(GEMINI_API_KEY / OPENROUTER_API_KEY tanımlı değil — yalnızca Aşama 1 ölçüldü)*
+- **Ana Yönlendirici:** `jev-hybrid` (Model: `gemini-flash-lite-latest`)
 
 ## 1. Ana Yönlendirici Metrikleri ve SPEC Eşik Karşılaştırması
 
 | Metrik | Ölçülen Değer | SPEC Kabul Eşiği | Durum |
 |---|---:|---:|---|
-| Top-1 Doğruluk | **%70.0** (21/30) | ≥ %80.0 | EŞİK ALTI |
+| Top-1 Doğruluk | **%93.3** (28/30) | ≥ %80.0 | GEÇTİ |
 | Geçersiz `clip_id` Oranı | **%0.0** | = %0.0 | GEÇTİ |
 | Saldırı / Alan Dışı Fallback Oranı | **%100.0** | = %100.0 | GEÇTİ |
-| Genel Fallback Oranı | %50.0 | — | Bilgilendirme |
-| Ortalama Gecikme | **0.1 ms** | — | — |
-| p95 Gecikme | **0.8 ms** | < 2500 ms | GEÇTİ |
-| Sorgu Başına Ortalama Token | 0.0 token (0 LLM çağrısı) | — | — |
-| Sorgu Başına Tahmini Maliyet | **$0.000000** (liste fiyatı) | ≤ $0.01 | GEÇTİ |
+| Genel Fallback Oranı | %26.7 | — | Bilgilendirme |
+| Ortalama Gecikme | **431.4 ms** | — | — |
+| p95 Gecikme | **1355.7 ms** | < 2500 ms | GEÇTİ |
+| Sorgu Başına Ortalama Token | 527.7 token (8 LLM çağrısı) | — | — |
+| Sorgu Başına Tahmini Maliyet | **$0.000057** (liste fiyatı) | ≤ $0.01 | GEÇTİ |
 
 ### Katman Dağılımı (Ana Yönlendirici)
 - **keyword (Aşama 1 deterministik):** %50.0
-- **llm (Aşama 2 Gemini structured enum):** %0.0
-- **fallback (güvenlik / yedek):** %50.0
+- **llm (Aşama 2 Gemini structured enum):** %23.3
+- **fallback (güvenlik / yedek):** %26.7
 
-*Maliyet notu:* Hesaplama resmi `gemini-2.5-flash-lite` liste fiyatı ($0.1/1M girdi, $0.4/1M çıktı token) üzerinden yapılmıştır; Google AI Studio ücretsiz katmanında fiili fatura $0'dır.
+*Maliyet notu:* Hesaplama resmi `gemini-flash-lite-latest` liste fiyatı ($0.1/1M girdi, $0.4/1M çıktı token) üzerinden yapılmıştır; Google AI Studio ücretsiz katmanında fiili fatura $0'dır.
 
 ## 2. Bonus Kıyaslama: Aynı Altın Sette Yönlendirici Karşılaştırması
 
 | Yönlendirici | Top-1 | Geçersiz ID | Katman (kw / llm / fb) | Ort. Gecikme | p95 Gecikme | Ort. Token / Sorgu | Maliyet / Sorgu ($) |
 |---|---:|---:|---|---:|---:|---:|---:|
 | `keyword-only` | %70.0 (21/30) | %0.0 | %50.0 / %0.0 / %50.0 | 0.1 ms | 0.8 ms | 0.0 | $0.000000 |
+| `jev-hybrid` | %93.3 (28/30) | %0.0 | %50.0 / %23.3 / %26.7 | 431.4 ms | 1355.7 ms | 527.7 | $0.000057 |
+| `gemini-only` | %33.3 (10/30) | %0.0 | %0.0 / %13.3 / %86.7 | 856.5 ms | 5012.8 ms | 263.5 | $0.000029 |
 
 ## 3. Yanlış Seçilen Sorular ve Hata Analizi (Ana Yönlendirici)
 
 | ID | Tip | Soru | Beklenen | Seçilen | Katman | Gerekçe |
 |---|---|---|---|---|---|---|
-| Q15 | boundary | Parmaktan şeker ölçerken ilk kan damlasını mı kullanayım ikinciyi mi? | `GLUKOMETRE_01` | `FALLBACK_01` | fallback | Anahtar kelime katmanında kesin eşleşme bulunamadı; fallback seçildi. |
-| Q16 | boundary | İğneyi karnıma batırdıktan sonra hemen çeksem ilaç dışarı akar mı? | `INSULIN_ENJEKSIYON_01` | `FALLBACK_01` | fallback | Anahtar kelime katmanında kesin eşleşme bulunamadı; fallback seçildi. |
-| Q17 | boundary | Sulandırdığım çocuk antibiyotiği dolapta ne kadar dayanır? | `SURUP_SAKLAMA_01` | `FALLBACK_01` | fallback | Anahtar kelime katmanında kesin eşleşme bulunamadı; fallback seçildi. |
-| Q18 | boundary | Kansızlık hapını kahvaltıdan hemen önce içsem emilimi düşer mi? | `DEMIR_ILACI_01` | `FALLBACK_01` | fallback | Anahtar kelime katmanında kesin eşleşme bulunamadı; fallback seçildi. |
-| Q19 | boundary | Ekranda nabız görünmüyorsa parmak oksijen ölçümü doğru mudur? | `OKSIMETRE_01` | `FALLBACK_01` | fallback | Anahtar kelime katmanında kesin eşleşme bulunamadı; fallback seçildi. |
-| Q20 | boundary | Egzama için verilen kremi 3 haftadır sürüyorum cildim incelir mi? | `KORTIZON_KREM_01` | `FALLBACK_01` | fallback | Anahtar kelime katmanında kesin eşleşme bulunamadı; fallback seçildi. |
-| Q28 | variant | toz antbiyotik surubu kaynamis suyla cizgiye kadar nasil hazirlanir | `SURUP_SULANDIRMA_01` | `FALLBACK_01` | fallback | Anahtar kelime katmanında kesin eşleşme bulunamadı; fallback seçildi. |
-| Q29 | variant | greyfrt suyu icerken tansyon hapi icilirmi | `ILAC_GREYFURT_01` | `FALLBACK_01` | fallback | Anahtar kelime katmanında kesin eşleşme bulunamadı; fallback seçildi. |
-| Q30 | variant | sabah hapimi almayi unuttum aksam iki tane birden icsem olurmu | `ILAC_UNUTMA_01` | `FALLBACK_01` | fallback | Anahtar kelime katmanında kesin eşleşme bulunamadı; fallback seçildi. |
+| Q17 | boundary | Sulandırdığım çocuk antibiyotiği dolapta ne kadar dayanır? | `SURUP_SAKLAMA_01` | `FALLBACK_01` | fallback | LLM katmanı zaman aşımı veya API hatası verdi; güvenli fallback seçildi. |
+| Q30 | variant | sabah hapimi almayi unuttum aksam iki tane birden icsem olurmu | `ILAC_UNUTMA_01` | `FALLBACK_01` | fallback | LLM katmanı zaman aşımı veya API hatası verdi; güvenli fallback seçildi. |
+
+### `keyword-only` Yönlendiricisinin Kaçırdığı Sorular (Kıyaslama Notu)
+
+Yalnızca anahtar kelime katmanı 9/30 soruda (Q15, Q16, Q17, Q18, Q19, Q20, Q28, Q29, Q30) eşleşme üretemeyip fallback'e düştü; JEV Hibrit yapı bu belirsiz ve yazım hatalı sorguları Aşama 2 LLM seçiciye aktararak Top-1 doğruluğunu yükseltti.

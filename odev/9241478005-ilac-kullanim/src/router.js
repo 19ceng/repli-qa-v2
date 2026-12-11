@@ -372,7 +372,7 @@ export function buildLlmPrompt(query, catalog) {
 
 export function createGeminiSelector({
   apiKey,
-  model = "gemini-2.5-flash-lite",
+  model = "gemini-flash-lite-latest",
   timeoutMs = 2500,
   fetchImpl = globalThis.fetch,
   onUsage = null,
@@ -400,6 +400,7 @@ export function createGeminiSelector({
           generationConfig: {
             temperature: 0.0,
             maxOutputTokens: 120,
+            thinkingConfig: { thinkingLevel: "MINIMAL" },
             responseMimeType: "application/json",
             responseSchema: {
               type: "OBJECT",
