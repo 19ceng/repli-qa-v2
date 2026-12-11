@@ -2,7 +2,7 @@
 
 Kullanıcı bir mutfak sorusu sorar; sistem **hiçbir şey üretmez**, `catalog.json` içinden en uygun YouTube klibini seçer ve yalnızca `start_s–end_s` aralığını oynatır. Karar katmanı (keyword / llm / fallback) ve gecikme arayüzde görünür.
 
-- Canlı link: TODO (Vercel)
+- Canlı link: https://repli-qa-241478071-yemek-teknikleri.vercel.app/
 - Demo video: TODO
 
 ## Kurulum (3 komut)
