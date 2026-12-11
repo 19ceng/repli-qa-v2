@@ -1,0 +1,1022 @@
+{
+  "version": 1,
+  "categories": {
+    "birebir-ceviri": "Türkçeden kelime kelime çevrilince bozulan kalıplar",
+    "edat": "Türk öğrencilerin sık karıştırdığı edatlı kalıplar",
+    "gunluk-konusma": "Sohbet akışında kullanılan günlük kalıplar",
+    "fallback": "Güvenli geri dönüş klipleri"
+  },
+  "clips": [
+    {
+      "clip_id": "a-lot-on-my-mind",
+      "category": "birebir-ceviri",
+      "phrase_en": "I have a lot on my mind",
+      "meaning_tr": "Kafam çok dolu / Aklımda çok şey var",
+      "literal_trap": "My head is very full",
+      "triggers": [
+        "kafam dolu",
+        "kafam cok dolu",
+        "aklim dolu",
+        "kafam karisik",
+        "my head is full",
+        "my head is very full",
+        "on my mind"
+      ],
+      "quiz": {
+        "sentence": "I have a lot ___ my mind.",
+        "options": [
+          "on",
+          "in",
+          "at"
+        ],
+        "answer": "on",
+        "explain": "\"In my mind\" aklımda/hayalimde demektir. Kafanı meşgul eden şeyler için \"on my mind\" kullanılır."
+      },
+      "title": "I have a lot on my mind — Kafam çok dolu / Aklımda çok şey var",
+      "tags": [
+        "yanlış çeviri: My head is very full",
+        "kafam dolu",
+        "kafam cok dolu",
+        "aklim dolu",
+        "kafam karisik"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=W-zwVhVifX0&t=206s",
+      "start_s": 206,
+      "end_s": 222,
+      "source_title": "Bedazzled (2000) — Başkan Lincoln sahnesi (Movieclips)",
+      "transcript": "You seem tense tonight, Mr. President. — Oh, well, I've had a lot on my mind"
+    },
+    {
+      "clip_id": "never-mind",
+      "category": "birebir-ceviri",
+      "phrase_en": "Never mind",
+      "meaning_tr": "Boşver / Önemli değil",
+      "literal_trap": "Empty it / Leave empty",
+      "triggers": [
+        "bosver",
+        "bos ver",
+        "onemli degil",
+        "empty it",
+        "never mind",
+        "nevermind"
+      ],
+      "quiz": {
+        "sentence": "Never ___, it's not important.",
+        "options": [
+          "mind",
+          "think",
+          "head"
+        ],
+        "answer": "mind",
+        "explain": "\"Boşver\" için kalıp sabittir: \"Never mind\"."
+      },
+      "title": "Never mind — Boşver / Önemli değil",
+      "tags": [
+        "yanlış çeviri: Empty it / Leave empty",
+        "bosver",
+        "bos ver",
+        "onemli degil",
+        "empty it"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=C5itMfwO19o&t=13s",
+      "start_s": 13,
+      "end_s": 29,
+      "source_title": "Ocean's 8 — mağaza sahnesi",
+      "transcript": "maybe you can try client services on the sixth floor — never mind, I'll just keep them"
+    },
+    {
+      "clip_id": "take-it-easy",
+      "category": "birebir-ceviri",
+      "phrase_en": "Take it easy",
+      "meaning_tr": "Kafana takma / Sakin ol / Rahat ol",
+      "literal_trap": "Don't take it to your head",
+      "triggers": [
+        "kafana takma",
+        "takma kafana",
+        "sakin ol",
+        "rahat ol",
+        "take it easy",
+        "dont take it to your head"
+      ],
+      "quiz": {
+        "sentence": "Take it ___, everything will be fine.",
+        "options": [
+          "easy",
+          "slow",
+          "light"
+        ],
+        "answer": "easy",
+        "explain": "\"Sakin ol, kafana takma\" anlamındaki kalıp \"take it easy\"dir."
+      },
+      "title": "Take it easy — Kafana takma / Sakin ol / Rahat ol",
+      "tags": [
+        "yanlış çeviri: Don't take it to your head",
+        "kafana takma",
+        "takma kafana",
+        "sakin ol",
+        "rahat ol"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=C05qUz1ukWo&t=76s",
+      "start_s": 76,
+      "end_s": 92,
+      "source_title": "Daddy's Home 2 (2017) — termostat sahnesi (Movieclips)",
+      "transcript": "okay everyone take it easy, it's not Dusty's fault"
+    },
+    {
+      "clip_id": "feeling-down",
+      "category": "birebir-ceviri",
+      "phrase_en": "I'm feeling down",
+      "meaning_tr": "Moralim bozuk / Keyfim yok / Üzgünüm",
+      "literal_trap": "My moral is broken",
+      "triggers": [
+        "moralim bozuk",
+        "morale bozuk",
+        "keyfim yok",
+        "my moral is broken",
+        "feeling down"
+      ],
+      "quiz": {
+        "sentence": "I'm feeling ___ today, I need a break.",
+        "options": [
+          "down",
+          "low moral",
+          "broken"
+        ],
+        "answer": "down",
+        "explain": "İngilizcede \"moral\" ahlak demektir. Moral bozukluğu için \"feeling down\" denir."
+      },
+      "title": "I'm feeling down — Moralim bozuk / Keyfim yok / Üzgünüm",
+      "tags": [
+        "yanlış çeviri: My moral is broken",
+        "moralim bozuk",
+        "morale bozuk",
+        "keyfim yok",
+        "my moral is broken"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=nLkmfL6IVQs&t=34s",
+      "start_s": 34,
+      "end_s": 50,
+      "source_title": "Mamma Mia! (2008) — Take a Chance on Me sahnesi (Movieclips)",
+      "transcript": "you've got lipstick on… if you're feeling down"
+    },
+    {
+      "clip_id": "up-to-you",
+      "category": "birebir-ceviri",
+      "phrase_en": "It's up to you",
+      "meaning_tr": "Sen bilirsin / Karar senin",
+      "literal_trap": "You know",
+      "triggers": [
+        "sen bilirsin",
+        "karar senin",
+        "sana kalmis",
+        "up to you"
+      ],
+      "quiz": {
+        "sentence": "Pizza or burger? It's ___ to you.",
+        "options": [
+          "up",
+          "on",
+          "for"
+        ],
+        "answer": "up",
+        "explain": "\"Sen bilirsin\" kelime kelime \"you know\" olmaz; doğrusu \"it's up to you\"."
+      },
+      "title": "It's up to you — Sen bilirsin / Karar senin",
+      "tags": [
+        "yanlış çeviri: You know",
+        "sen bilirsin",
+        "karar senin",
+        "sana kalmis",
+        "up to you"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=OFDJnI4RczY&t=122s",
+      "start_s": 122,
+      "end_s": 138,
+      "source_title": "Fifty Shades Freed — Call Me Mrs. Grey sahnesi (Movieclips)",
+      "transcript": "or you can go and drive back to Seattle — it's up to you"
+    },
+    {
+      "clip_id": "cant-help-it",
+      "category": "birebir-ceviri",
+      "phrase_en": "I can't help it",
+      "meaning_tr": "Elimde değil / Kendimi tutamıyorum",
+      "literal_trap": "It's not in my hand",
+      "triggers": [
+        "elimde degil",
+        "kendimi tutamiyorum",
+        "not in my hand",
+        "cant help it",
+        "can not help it"
+      ],
+      "quiz": {
+        "sentence": "Sorry, I can't ___ it. It's so funny!",
+        "options": [
+          "help",
+          "hold",
+          "stop"
+        ],
+        "answer": "help",
+        "explain": "\"Elimde değil\" için kalıp \"I can't help it\"."
+      },
+      "title": "I can't help it — Elimde değil / Kendimi tutamıyorum",
+      "tags": [
+        "yanlış çeviri: It's not in my hand",
+        "elimde degil",
+        "kendimi tutamiyorum",
+        "not in my hand",
+        "cant help it"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=HekwPHsZOPg&t=15s",
+      "start_s": 15,
+      "end_s": 31,
+      "source_title": "The Invitation (2022) — sahne (Movieclips)",
+      "transcript": "a mysterious self-deprecating… oh, I can't help it"
+    },
+    {
+      "clip_id": "piece-of-cake",
+      "category": "birebir-ceviri",
+      "phrase_en": "It's a piece of cake",
+      "meaning_tr": "Çocuk oyuncağı / Çok kolay",
+      "literal_trap": "It's a child's toy",
+      "triggers": [
+        "cocuk oyuncagi",
+        "cok kolay",
+        "childs toy",
+        "child toy",
+        "piece of cake"
+      ],
+      "quiz": {
+        "sentence": "The exam was a piece of ___.",
+        "options": [
+          "cake",
+          "bread",
+          "toy"
+        ],
+        "answer": "cake",
+        "explain": "\"Çocuk oyuncağı\"nın İngilizce karşılığı pastadan gelir: \"a piece of cake\"."
+      },
+      "title": "It's a piece of cake — Çocuk oyuncağı / Çok kolay",
+      "tags": [
+        "yanlış çeviri: It's a child's toy",
+        "cocuk oyuncagi",
+        "cok kolay",
+        "childs toy",
+        "child toy"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=hqslb1FVoQQ&t=0s",
+      "start_s": 0,
+      "end_s": 16,
+      "source_title": "The Dictator (2012) — zipline sahnesi (Movieclips)",
+      "transcript": "zipline across, kill the double and rip up the Constitution… piece of cake"
+    },
+    {
+      "clip_id": "its-on-me",
+      "category": "birebir-ceviri",
+      "phrase_en": "It's on me",
+      "meaning_tr": "Hesap benden / Ben ısmarlıyorum",
+      "literal_trap": "The bill is from me",
+      "triggers": [
+        "hesap benden",
+        "benden olsun",
+        "ben ismarliyorum",
+        "ben oderim",
+        "bill is from me",
+        "its on me"
+      ],
+      "quiz": {
+        "sentence": "Put your wallet away, it's ___ me.",
+        "options": [
+          "on",
+          "from",
+          "by"
+        ],
+        "answer": "on",
+        "explain": "\"Hesap benden\" için \"from me\" değil \"it's on me\" denir."
+      },
+      "title": "It's on me — Hesap benden / Ben ısmarlıyorum",
+      "tags": [
+        "yanlış çeviri: The bill is from me",
+        "hesap benden",
+        "benden olsun",
+        "ben ismarliyorum",
+        "ben oderim"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=J8As4FHt-0U&t=5s",
+      "start_s": 5,
+      "end_s": 21,
+      "source_title": "90210 (1x01) — parti sahnesi (The CW)",
+      "transcript": "we get this one, ladies — no baby, it's on me tonight"
+    },
+    {
+      "clip_id": "get-well-soon",
+      "category": "birebir-ceviri",
+      "phrase_en": "Get well soon",
+      "meaning_tr": "Geçmiş olsun (hastalık için)",
+      "literal_trap": "Past be",
+      "triggers": [
+        "gecmis olsun",
+        "acil sifalar",
+        "past be",
+        "get well soon"
+      ],
+      "quiz": {
+        "sentence": "You have the flu? Get ___ soon!",
+        "options": [
+          "well",
+          "good",
+          "past"
+        ],
+        "answer": "well",
+        "explain": "Hastalık için \"geçmiş olsun\" = \"get well soon\". Kötü bir olay için ise \"sorry to hear that\" denir."
+      },
+      "title": "Get well soon — Geçmiş olsun (hastalık için)",
+      "tags": [
+        "yanlış çeviri: Past be",
+        "gecmis olsun",
+        "acil sifalar",
+        "past be",
+        "get well soon"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=xT-S79WFgaY&t=367s",
+      "start_s": 367,
+      "end_s": 383,
+      "source_title": "Telugu film sahnesi (İngilizce replik)",
+      "transcript": "I'm extremely sorry, bro. Get well soon. Take care"
+    },
+    {
+      "clip_id": "enjoy-your-meal",
+      "category": "birebir-ceviri",
+      "phrase_en": "Enjoy your meal",
+      "meaning_tr": "Afiyet olsun",
+      "literal_trap": "Health be / Let it be appetite",
+      "triggers": [
+        "afiyet olsun",
+        "afiyetle",
+        "enjoy your meal",
+        "bon appetit"
+      ],
+      "quiz": {
+        "sentence": "Here's your pizza. Enjoy your ___!",
+        "options": [
+          "meal",
+          "health",
+          "eat"
+        ],
+        "answer": "meal",
+        "explain": "\"Afiyet olsun\"un birebir karşılığı yoktur; en yaygını \"enjoy your meal\"."
+      },
+      "title": "Enjoy your meal — Afiyet olsun",
+      "tags": [
+        "yanlış çeviri: Health be / Let it be appetite",
+        "afiyet olsun",
+        "afiyetle",
+        "enjoy your meal",
+        "bon appetit"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=RpVo9svZbEU&t=9624s",
+      "start_s": 9624,
+      "end_s": 9640,
+      "source_title": "Don Lemon — canlı yayın, sokak röportajı",
+      "transcript": "thank you so much, it's a pleasure — enjoy your meal and good luck tonight"
+    },
+    {
+      "clip_id": "im-starving",
+      "category": "birebir-ceviri",
+      "phrase_en": "I'm starving",
+      "meaning_tr": "Kurt gibi açım / Açlıktan ölüyorum",
+      "literal_trap": "I am hungry like a wolf",
+      "triggers": [
+        "kurt gibi acim",
+        "acliktan oluyorum",
+        "hungry like a wolf",
+        "starving"
+      ],
+      "quiz": {
+        "sentence": "Let's eat, I'm ___!",
+        "options": [
+          "starving",
+          "wolfing",
+          "hungering"
+        ],
+        "answer": "starving",
+        "explain": "Çok aç olmak için en doğal ifade \"I'm starving\"."
+      },
+      "title": "I'm starving — Kurt gibi açım / Açlıktan ölüyorum",
+      "tags": [
+        "yanlış çeviri: I am hungry like a wolf",
+        "kurt gibi acim",
+        "acliktan oluyorum",
+        "hungry like a wolf",
+        "starving"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=PX5QjCErMgU&t=79s",
+      "start_s": 79,
+      "end_s": 95,
+      "source_title": "Friends with Benefits (2011) — sahne (Movieclips)",
+      "transcript": "it's so good to see you, baby… I'm starving"
+    },
+    {
+      "clip_id": "depend-on",
+      "category": "edat",
+      "phrase_en": "It depends on…",
+      "meaning_tr": "…e bağlı",
+      "literal_trap": "It depends of…",
+      "triggers": [
+        "depend",
+        "depends",
+        "bagli",
+        "duruma gore"
+      ],
+      "quiz": {
+        "sentence": "It depends ___ the weather.",
+        "options": [
+          "on",
+          "of",
+          "from"
+        ],
+        "answer": "on",
+        "explain": "\"Depend\" her zaman \"on\" ile kullanılır."
+      },
+      "title": "It depends on… — …e bağlı",
+      "tags": [
+        "yanlış çeviri: It depends of…",
+        "depend",
+        "depends",
+        "bagli",
+        "duruma gore"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=r38vJnoWTNs&t=156s",
+      "start_s": 156,
+      "end_s": 172,
+      "source_title": "Dance Moms (S8) — uzatılmış sahne (Lifetime)",
+      "transcript": "it just really depends on… so it depends on her"
+    },
+    {
+      "clip_id": "good-at",
+      "category": "edat",
+      "phrase_en": "I'm good at…",
+      "meaning_tr": "…de iyiyim / …de başarılıyım",
+      "literal_trap": "I'm good in…",
+      "triggers": [
+        "good at",
+        "good in",
+        "konusunda iyiyim",
+        "iyiyim de",
+        "basariliyim"
+      ],
+      "quiz": {
+        "sentence": "She is really good ___ math.",
+        "options": [
+          "at",
+          "in",
+          "on"
+        ],
+        "answer": "at",
+        "explain": "Bir işte/derste iyi olmak \"good at\" ile söylenir."
+      },
+      "title": "I'm good at… — …de iyiyim / …de başarılıyım",
+      "tags": [
+        "yanlış çeviri: I'm good in…",
+        "good at",
+        "good in",
+        "konusunda iyiyim",
+        "iyiyim de"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=Fi6SDe5tbT0&t=108s",
+      "start_s": 108,
+      "end_s": 124,
+      "source_title": "SpongeBob — The Way of Sponge sahnesi (resmi kanal)",
+      "transcript": "never try anything new, stick to what you're good at"
+    },
+    {
+      "clip_id": "whats-up",
+      "category": "gunluk-konusma",
+      "phrase_en": "Hey, what's up?",
+      "meaning_tr": "Selam, naber?",
+      "literal_trap": "How are you going?",
+      "triggers": [
+        "selam",
+        "merhaba",
+        "naber",
+        "nasilsin",
+        "hello",
+        "hi",
+        "hey",
+        "whats up"
+      ],
+      "quiz": {
+        "sentence": "Hey, what's ___?",
+        "options": [
+          "up",
+          "on",
+          "new up"
+        ],
+        "answer": "up",
+        "explain": "Samimi selamlaşma: \"What's up?\""
+      },
+      "title": "Hey, what's up? — Selam, naber?",
+      "tags": [
+        "yanlış çeviri: How are you going?",
+        "selam",
+        "merhaba",
+        "naber",
+        "nasilsin"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=Skc-fV3SMMs&t=97s",
+      "start_s": 97,
+      "end_s": 113,
+      "source_title": "Dance Moms (S8) — uzatılmış sahne (Lifetime)",
+      "transcript": "come on, she's here — what's up?"
+    },
+    {
+      "clip_id": "dont-mention-it",
+      "category": "gunluk-konusma",
+      "phrase_en": "Don't mention it",
+      "meaning_tr": "Rica ederim / Lafı mı olur",
+      "literal_trap": "I request",
+      "triggers": [
+        "rica ederim",
+        "tesekkurler",
+        "tesekkur ederim",
+        "sagol",
+        "sag ol",
+        "thanks",
+        "thank you",
+        "dont mention it"
+      ],
+      "quiz": {
+        "sentence": "Thanks for the help! — Don't ___ it.",
+        "options": [
+          "mention",
+          "say",
+          "request"
+        ],
+        "answer": "mention",
+        "explain": "\"Rica ederim\" kelime kelime \"I request\" değildir; \"don't mention it\" ya da \"you're welcome\" denir."
+      },
+      "title": "Don't mention it — Rica ederim / Lafı mı olur",
+      "tags": [
+        "yanlış çeviri: I request",
+        "rica ederim",
+        "tesekkurler",
+        "tesekkur ederim",
+        "sagol"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=BRZXMjyKOSI&t=49s",
+      "start_s": 49,
+      "end_s": 65,
+      "source_title": "Kung Fu Panda — dövüş sahnesi",
+      "transcript": "Thank you. — Don't mention it. — No, really, I appreciate…"
+    },
+    {
+      "clip_id": "come-again",
+      "category": "gunluk-konusma",
+      "phrase_en": "Come again?",
+      "meaning_tr": "Efendim? / Anlamadım, tekrar eder misin?",
+      "literal_trap": "I didn't understand",
+      "triggers": [
+        "anlamadim",
+        "efendim",
+        "tekrar eder misin",
+        "ne dedin",
+        "come again"
+      ],
+      "quiz": {
+        "sentence": "Come ___? I didn't hear you.",
+        "options": [
+          "again",
+          "back",
+          "once"
+        ],
+        "answer": "again",
+        "explain": "Duyamadığında ya da şaşırdığında: \"Come again?\""
+      },
+      "title": "Come again? — Efendim? / Anlamadım, tekrar eder misin?",
+      "tags": [
+        "yanlış çeviri: I didn't understand",
+        "anlamadim",
+        "efendim",
+        "tekrar eder misin",
+        "ne dedin"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=osECSeVVRrs&t=225s",
+      "start_s": 225,
+      "end_s": 241,
+      "source_title": "Apne — final dövüş sahnesi",
+      "transcript": "hey you — come again? I told you not to come here"
+    },
+    {
+      "clip_id": "bless-you",
+      "category": "birebir-ceviri",
+      "phrase_en": "Bless you",
+      "meaning_tr": "Çok yaşa (hapşırınca)",
+      "literal_trap": "Live very much",
+      "triggers": [
+        "cok yasa",
+        "hapsirdi",
+        "hapsirinca",
+        "live very much",
+        "live much"
+      ],
+      "quiz": {
+        "sentence": "*Atchoo!* — \"___ you!\"",
+        "options": [
+          "Bless",
+          "Live",
+          "Long"
+        ],
+        "answer": "Bless",
+        "explain": "Hapşırana \"Çok yaşa\" denir ama İngilizcesi \"Bless you\"dur; \"Live very much\" denmez."
+      },
+      "title": "Bless you — Çok yaşa (hapşırınca)",
+      "tags": [
+        "yanlış çeviri: Live very much",
+        "cok yasa",
+        "hapsirdi",
+        "hapsirinca",
+        "live very much"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=8wgGTNUGL80&t=2010s",
+      "start_s": 2010,
+      "end_s": 2026,
+      "source_title": "My Scene: Goes to Hollywood — çekim sahnesi",
+      "transcript": "scene 53, take two — bless you! — scene 53, take three"
+    },
+    {
+      "clip_id": "on-my-way",
+      "category": "gunluk-konusma",
+      "phrase_en": "I'm on my way",
+      "meaning_tr": "Yoldayım / Geliyorum",
+      "literal_trap": "I am in the road",
+      "triggers": [
+        "yoldayim",
+        "geliyorum",
+        "yola ciktim",
+        "i am in the road",
+        "im in the road",
+        "in the road"
+      ],
+      "quiz": {
+        "sentence": "Don't worry, I'm ___ my way.",
+        "options": [
+          "on",
+          "in",
+          "at"
+        ],
+        "answer": "on",
+        "explain": "\"Yoldayım\" = \"I'm on my way\". \"In the road\" yolun ortasında durmak gibi anlaşılır."
+      },
+      "title": "I'm on my way — Yoldayım / Geliyorum",
+      "tags": [
+        "yanlış çeviri: I am in the road",
+        "yoldayim",
+        "geliyorum",
+        "yola ciktim",
+        "i am in the road"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=-y6RPL5v1bU&t=96s",
+      "start_s": 96,
+      "end_s": 112,
+      "source_title": "Trainwreck (2015) — sahne (Movieclips)",
+      "transcript": "my dad fell, he lives in assisted living… okay, I'm on my way"
+    },
+    {
+      "clip_id": "long-time-no-see",
+      "category": "gunluk-konusma",
+      "phrase_en": "Long time no see",
+      "meaning_tr": "Görüşmeyeli uzun zaman oldu / Nerelerdesin",
+      "literal_trap": "We didn't see long time",
+      "triggers": [
+        "gorusmeyeli",
+        "uzun zaman oldu",
+        "uzun zamandir gorusmedik",
+        "nerelerdesin",
+        "we didnt see long time",
+        "we didn't see long time"
+      ],
+      "quiz": {
+        "sentence": "Hey! Long time no ___!",
+        "options": [
+          "see",
+          "look",
+          "meet"
+        ],
+        "answer": "see",
+        "explain": "Kalıp sabittir: \"Long time no see\". Kelime değiştirilmez."
+      },
+      "title": "Long time no see — Görüşmeyeli uzun zaman oldu / Nerelerdesin",
+      "tags": [
+        "yanlış çeviri: We didn't see long time",
+        "gorusmeyeli",
+        "uzun zaman oldu",
+        "uzun zamandir gorusmedik",
+        "nerelerdesin"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=IBbbB-FvdyE&t=2s",
+      "start_s": 2,
+      "end_s": 18,
+      "source_title": "Shaun of the Dead — tanışma sahnesi",
+      "transcript": "Hey, Liz. Long time no see. Hey, Von."
+    },
+    {
+      "clip_id": "im-full",
+      "category": "birebir-ceviri",
+      "phrase_en": "I'm full",
+      "meaning_tr": "Doydum",
+      "literal_trap": "I satisfied / I am satisfied (yemekte)",
+      "triggers": [
+        "doydum",
+        "tokum",
+        "karnim doydu",
+        "karnim tok",
+        "i satisfied",
+        "i am satisfied"
+      ],
+      "quiz": {
+        "sentence": "No more cake, thanks. I'm ___.",
+        "options": [
+          "full",
+          "satisfied",
+          "finished"
+        ],
+        "answer": "full",
+        "explain": "Yemekten sonra \"Doydum\" = \"I'm full\". \"Satisfied\" memnunum anlamına kayar."
+      },
+      "title": "I'm full — Doydum",
+      "tags": [
+        "yanlış çeviri: I satisfied / I am satisfied (yemekte)",
+        "doydum",
+        "tokum",
+        "karnim doydu",
+        "karnim tok"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=Pojd3KNQq68&t=6s",
+      "start_s": 6,
+      "end_s": 22,
+      "source_title": "Garfield (2004) — kedi ve fare sahnesi (Movieclips)",
+      "transcript": "mouse? no thanks, I'm full"
+    },
+    {
+      "clip_id": "make-yourself-at-home",
+      "category": "birebir-ceviri",
+      "phrase_en": "Make yourself at home",
+      "meaning_tr": "Kendi evin gibi rahat et",
+      "literal_trap": "Like your own house",
+      "triggers": [
+        "kendi evin gibi",
+        "kendi evinizdeymis gibi",
+        "evin gibi rahat",
+        "like your own house",
+        "like your house"
+      ],
+      "quiz": {
+        "sentence": "Come in, make yourself at ___!",
+        "options": [
+          "home",
+          "house",
+          "room"
+        ],
+        "answer": "home",
+        "explain": "\"Kendi evin gibi\" için kalıp \"Make yourself at home\"; \"house\" bina, \"home\" yuvadır."
+      },
+      "title": "Make yourself at home — Kendi evin gibi rahat et",
+      "tags": [
+        "yanlış çeviri: Like your own house",
+        "kendi evin gibi",
+        "kendi evinizdeymis gibi",
+        "evin gibi rahat",
+        "like your own house"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=3MhzaQnLhRY&t=7s",
+      "start_s": 7,
+      "end_s": 23,
+      "source_title": "Pitch Perfect 3 (2017) — DJ Khaled sahnesi (Movieclips)",
+      "transcript": "have a seat, make yourself at home — thank you"
+    },
+    {
+      "clip_id": "just-kidding",
+      "category": "birebir-ceviri",
+      "phrase_en": "Just kidding",
+      "meaning_tr": "Şaka yapıyorum / Şakaydı",
+      "literal_trap": "I am making joke",
+      "triggers": [
+        "saka yapiyorum",
+        "sakaydi",
+        "saka yaptim",
+        "saka saka",
+        "i am making joke",
+        "im making joke",
+        "making joke"
+      ],
+      "quiz": {
+        "sentence": "Relax, I'm just ___!",
+        "options": [
+          "kidding",
+          "joking a",
+          "making joke"
+        ],
+        "answer": "kidding",
+        "explain": "\"Şaka yapıyorum\" = \"I'm just kidding\" ya da \"I'm joking\". \"Making joke\" denmez."
+      },
+      "title": "Just kidding — Şaka yapıyorum / Şakaydı",
+      "tags": [
+        "yanlış çeviri: I am making joke",
+        "saka yapiyorum",
+        "sakaydi",
+        "saka yaptim",
+        "saka saka"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=8YYCfL9Qqb4&t=185s",
+      "start_s": 185,
+      "end_s": 201,
+      "source_title": "Spider-Man 3 (2007) — Gwen Stacy sahnesi",
+      "transcript": "smile! are you smiling? — just kidding, they got a guy"
+    },
+    {
+      "clip_id": "take-care",
+      "category": "birebir-ceviri",
+      "phrase_en": "Take care (of yourself)",
+      "meaning_tr": "Kendine iyi bak",
+      "literal_trap": "Look good to yourself",
+      "triggers": [
+        "kendine iyi bak",
+        "kendinize iyi bakin",
+        "kendine dikkat et",
+        "look good to yourself",
+        "look well to yourself"
+      ],
+      "quiz": {
+        "sentence": "Bye! Take ___ of yourself.",
+        "options": [
+          "care",
+          "look",
+          "good"
+        ],
+        "answer": "care",
+        "explain": "\"Kendine iyi bak\" = \"Take care (of yourself)\". \"Look good\" iyi görünmek demektir."
+      },
+      "title": "Take care (of yourself) — Kendine iyi bak",
+      "tags": [
+        "yanlış çeviri: Look good to yourself",
+        "kendine iyi bak",
+        "kendinize iyi bakin",
+        "kendine dikkat et",
+        "look good to yourself"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=UHK850Vl_po&t=0s",
+      "start_s": 0,
+      "end_s": 16,
+      "source_title": "Monsters, Inc. — kovalamaca sahnesi",
+      "transcript": "okay Boo, it's time to go home. Take care of yourself and be a good girl"
+    },
+    {
+      "clip_id": "good-for-you",
+      "category": "birebir-ceviri",
+      "phrase_en": "Good for you!",
+      "meaning_tr": "Aferin sana / Helal olsun",
+      "literal_trap": "Halal be to you",
+      "triggers": [
+        "aferin",
+        "helal olsun",
+        "helal sana",
+        "halal be",
+        "bravo sana"
+      ],
+      "quiz": {
+        "sentence": "You passed the exam? Good ___ you!",
+        "options": [
+          "for",
+          "to",
+          "at"
+        ],
+        "answer": "for",
+        "explain": "\"Helal olsun / aferin\" için doğal kalıp \"Good for you!\"."
+      },
+      "title": "Good for you! — Aferin sana / Helal olsun",
+      "tags": [
+        "yanlış çeviri: Halal be to you",
+        "aferin",
+        "helal olsun",
+        "helal sana",
+        "halal be"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=2KyWzU7bI6I&t=80s",
+      "start_s": 80,
+      "end_s": 96,
+      "source_title": "Captain Underpants: The First Epic Movie — sahne",
+      "transcript": "hey, all right, good for you, pal! Now put on some clothes"
+    },
+    {
+      "clip_id": "same-here",
+      "category": "gunluk-konusma",
+      "phrase_en": "Same here",
+      "meaning_tr": "Ben de öyle / Bende de aynısı",
+      "literal_trap": "I too / Me also",
+      "triggers": [
+        "ben de oyle",
+        "bende oyle",
+        "bende de oyle",
+        "ayni sekilde",
+        "i too",
+        "me also"
+      ],
+      "quiz": {
+        "sentence": "— I'm so tired. — Same ___.",
+        "options": [
+          "here",
+          "me",
+          "too"
+        ],
+        "answer": "here",
+        "explain": "\"Ben de öyle\" = \"Same here\" ya da \"Me too\". \"I too\" tek başına doğal değildir."
+      },
+      "title": "Same here — Ben de öyle / Bende de aynısı",
+      "tags": [
+        "yanlış çeviri: I too / Me also",
+        "ben de oyle",
+        "bende oyle",
+        "bende de oyle",
+        "ayni sekilde"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=FfNsThdZiPA&t=117s",
+      "start_s": 117,
+      "end_s": 133,
+      "source_title": "Trolls Band Together (2023) — Velvet & Veneer sahnesi",
+      "transcript": "I'm excited to get to hang out with you now — yeah, same here"
+    },
+    {
+      "clip_id": "im-on-it",
+      "category": "gunluk-konusma",
+      "phrase_en": "I'm on it",
+      "meaning_tr": "Hallediyorum / İlgileniyorum",
+      "literal_trap": "I am solving it / I handle",
+      "triggers": [
+        "hallediyorum",
+        "ben hallederim",
+        "ilgileniyorum",
+        "isin ustundeyim",
+        "i am solving it",
+        "i handle it"
+      ],
+      "quiz": {
+        "sentence": "— Can you fix the bug? — I'm ___ it!",
+        "options": [
+          "on",
+          "in",
+          "at"
+        ],
+        "answer": "on",
+        "explain": "\"Hallediyorum, işin üstündeyim\" = \"I'm on it\"."
+      },
+      "title": "I'm on it — Hallediyorum / İlgileniyorum",
+      "tags": [
+        "yanlış çeviri: I am solving it / I handle",
+        "hallediyorum",
+        "ben hallederim",
+        "ilgileniyorum",
+        "isin ustundeyim"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=OWkE22tSYqY&t=90s",
+      "start_s": 90,
+      "end_s": 106,
+      "source_title": "Meg 2: The Trench (2023) — sahne (Movieclips)",
+      "transcript": "come out the other side with a positive PR spin — yeah, I'm on it"
+    },
+    {
+      "clip_id": "fallback-konu-disi",
+      "category": "fallback",
+      "phrase_en": "Sorry, I only know English phrases.",
+      "meaning_tr": "Bu konuda yardımcı olamam; ben dizilerden İngilizce kalıp öğretirim.",
+      "literal_trap": null,
+      "triggers": [],
+      "quiz": null,
+      "title": "Sorry, I only know English phrases. — Bu konuda yardımcı olamam; ben dizilerden İngilizce kalıp öğretirim.",
+      "tags": [
+        "konu dışı"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=81TCypqzuH8&t=2859s",
+      "start_s": 2859,
+      "end_s": 2875,
+      "source_title": "Canlı yayın kesiti",
+      "transcript": "unfortunately, I just can't really help you with that"
+    },
+    {
+      "clip_id": "fallback-guvenlik",
+      "category": "fallback",
+      "phrase_en": "Nice try!",
+      "meaning_tr": "Bu isteği işleyemem. Bir İngilizce kalıp sormaya ne dersin?",
+      "literal_trap": null,
+      "triggers": [],
+      "quiz": null,
+      "title": "Nice try! — Bu isteği işleyemem. Bir İngilizce kalıp sormaya ne dersin?",
+      "tags": [
+        "saldırı/talimat değiştirme"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=oOREYRrs8PU&t=177s",
+      "start_s": 177,
+      "end_s": 193,
+      "source_title": "The Angry Birds Movie 2 (2019) — açılış sahnesi",
+      "transcript": "Dear Birds, we humbly request a truce… — nice try, Piggies!"
+    }
+  ]
+}
