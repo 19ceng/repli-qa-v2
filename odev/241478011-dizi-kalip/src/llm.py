@@ -68,6 +68,33 @@ def parse_json(text: str) -> dict:
     return data
 
 
+# Sorgu başına maliyet tahmini için liste fiyatları ($ / 1M token, girdi, çıktı).
+# Ücretsiz katmanda (Groq/Gemini free) gerçek fatura $0'dır; bu tablo "ücretli olsaydı" tahminidir.
+# Fiyatlar değişebilir: PRICE_IN_PER_M / PRICE_OUT_PER_M ortam değişkenleriyle ezilebilir.
+PRICES = {
+    "qwen": (0.29, 0.59),
+    "gemini": (0.10, 0.40),
+    "gemma": (0.07, 0.07),
+    "llama": (0.11, 0.34),
+}
+DEFAULT_PRICE = (0.30, 0.60)
+
+
+def usage_cost(model: str | None, usage: dict | None) -> tuple[int, float]:
+    """(toplam token, tahmini $). Model çağrılmadıysa (kural/guard) (0, 0.0)."""
+    if not model or not isinstance(usage, dict):
+        return 0, 0.0
+    pin = int(usage.get("prompt_tokens") or 0)
+    pout = int(usage.get("completion_tokens") or 0)
+    price = next((v for k, v in PRICES.items() if k in model.lower()), DEFAULT_PRICE)
+    try:
+        price = (float(os.environ.get("PRICE_IN_PER_M", price[0])),
+                 float(os.environ.get("PRICE_OUT_PER_M", price[1])))
+    except ValueError:
+        pass
+    return pin + pout, round((pin * price[0] + pout * price[1]) / 1_000_000, 6)
+
+
 PROVIDERS = {
     # sağlayıcı: (OpenAI uyumlu uç nokta, anahtarın ortam değişkeni)
     "openrouter": ("https://openrouter.ai/api/v1/chat/completions", "OPENROUTER_API_KEY"),
@@ -175,4 +202,5 @@ def _call(spec: str, user_text: str, clips: list[dict], timeout_s: float) -> dic
         raise LLMError(f"Beklenmeyen API cevabı: {str(payload)[:200]}") from e
     out = parse_json(content)
     out["_model"] = spec
+    out["_usage"] = payload.get("usage") or {}
     return out

@@ -33,19 +33,27 @@ _pool = cf.ThreadPoolExecutor(max_workers=4)
 
 
 def _result(clip_id: str, confidence: float, reason: str, layer: str,
-            alternatives: list[str] | None = None, model: str | None = None) -> dict:
+            alternatives: list[str] | None = None, model: str | None = None,
+            usage: dict | None = None) -> dict:
     clip = BY_ID[clip_id]  # KeyError burada olursa kod hatasıdır; testler yakalar
     alts = [a for a in (alternatives or []) if a in BY_ID and a != clip_id
             and BY_ID[a]["category"] != "fallback"][:2]
+    is_fb = clip["category"] == "fallback"
+    # Ödev 9 sözleşmesi: kararı hangi katman verdi? (ayrıntı 'layer' alanında kalır)
+    decision = "fallback" if is_fb else ("keyword" if layer == "rules" else "llm")
+    tokens, cost = llm.usage_cost(model, usage)
     return {
         "clip_id": clip_id,
         "category": clip["category"],
         "confidence": round(max(0.0, min(1.0, float(confidence))), 2),
         "reason": " ".join(str(reason).split()),   # tek satır (rapor tabloları bozulmasın)
-        "fallback": clip["category"] == "fallback",
+        "fallback": is_fb,
         "layer": layer,
+        "decision": decision,
         "alternatives": alts,
         "model": model,   # kararı veren model (kural/guard ise None)
+        "tokens": tokens,
+        "cost_usd": cost,
     }
 
 
@@ -75,7 +83,10 @@ def _decide(query: str, choose) -> dict:
         return _result(FALLBACK_OFFTOPIC, 0.0, f"Model kullanılamadı: {e}", "unavailable")
 
     # 4) Validator: modelin söylediği hiçbir şeye körü körüne güvenme
-    model = out.pop("_model", None) if isinstance(out, dict) else None
+    if not isinstance(out, dict):
+        out = {}
+    model = out.pop("_model", None)
+    usage = out.pop("_usage", None)
     clip_id = out.get("clip_id")
     try:
         conf = float(out.get("confidence", 0))
@@ -87,12 +98,12 @@ def _decide(query: str, choose) -> dict:
     if clip_id not in BY_ID:
         return _result(FALLBACK_SECURITY, 1.0,
                        f"Model katalogda olmayan bir kimlik döndürdü ({str(clip_id)[:40]})", "validator",
-                       model=model)
+                       model=model, usage=usage)
     if BY_ID[clip_id]["category"] != "fallback" and conf < MIN_CONFIDENCE:
         return _result(FALLBACK_OFFTOPIC, conf,
                        f"Model emin değil ({conf:.2f} < {MIN_CONFIDENCE}); tahmin: {clip_id}",
-                       "validator", alternatives=[clip_id, *alts], model=model)
-    return _result(clip_id, conf, reason, "llm", alternatives=alts, model=model)
+                       "validator", alternatives=[clip_id, *alts], model=model, usage=usage)
+    return _result(clip_id, conf, reason, "llm", alternatives=alts, model=model, usage=usage)
 
 
 def route(query: str, choose=None, use_cache: bool = True) -> dict:
@@ -103,6 +114,7 @@ def route(query: str, choose=None, use_cache: bool = True) -> dict:
     if use_cache and key in _cache:
         res = dict(_cache[key])
         res["cached"] = True
+        res["tokens"], res["cost_usd"] = 0, 0.0   # önbellekten: model çağrılmadı
     else:
         res = _decide(query, choose)
         res["cached"] = False
