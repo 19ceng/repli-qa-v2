@@ -160,3 +160,23 @@ Mermaid'in demo sayfası elle yazılmış diyagram metnini çizer. Burada ise di
 6. Çıktı `flowchart TD` ile başlar. Serbest metindeki karakterler (`"`, `<script>` gibi) şemada görünmez.
 7. Serbest metin eşleme: "bacaklar birbirine yapıştı" metni `kopru` belirtisine eşlenir.
 8. Boş seçim geçerli ama boş bir şema verir: adım listesi boştur.
+
+## 10.5 Lehim Kliniği genişlemesi (aynı saf fonksiyon, üç yeni çıktı)
+
+`diagnose()` artık aynı girdiden üç ek içerik üretir. Üçü de deterministiktir ve yalnızca güvenilir veriden gelir:
+
+- **`joint_svg`:** Eklemin kesit çizimi (SVG). Her belirtinin `teshis.json` içinde bir `defect` görseli vardır. Seçili her belirti için `data-defect` / `data-symptom` / `data-step` taşıyan bir `<g>` çizilir. `data-step`, o kusuru düzelten ilk adımın numarasıdır. Belirti yoksa sağlıklı eklem çizilir (`data-state="healthy"`). Çizimde `script`, `on*` öznitelikleri ve bağlantı bulunmaz.
+- **`timeline`:** Mermaid `gantt` metni. Her adım bir görevdir; süresi klip süresi (izle) ile o fazın `hands_on_s` değerinin (uygula) toplamıdır. Risk puanı 4 ve üstü olan belirtilerden gelen adımlar `crit` olarak işaretlenir. Görev etiketlerinde `:` `;` `#` bulunmaz.
+- **`summary`:** `watch_s`, `hands_on_s` ve `total_s` (adımların toplamı) ile `risk` alanı. Risk hesabı şöyledir:
+  - Puan, seçili belirtilerin en yüksek `risk` değeridir. Üç veya daha fazla belirti varsa +1 eklenir; puan en fazla 5 olur.
+  - Seviye eşlemesi: 0 → yok, 1-2 → düşük, 3 → orta, 4 → yüksek, 5 → kritik.
+  - `drivers`, en yüksek riskli belirtilerin sıralı listesidir.
+
+TDD davranışları (`tests/test_clinic.py`):
+
+9. Gantt: `gantt` ile başlar. Görev sayısı adım sayısına eşittir. Etiketlerde ayırıcı karakter yoktur. Yüksek riskli adımlar `crit` olarak işaretlenir.
+10. Süre özeti adımların toplamına eşittir. Boş seçimde tüm süreler sıfırdır.
+11. Risk eşlemesi ve +1 kuralı tutar.
+12. SVG her alt küme için geçerli bir XML'dir. Kusur grupları seçimle birebir örtüşür ve `data-step` doğrudur. Belirtilerin sırası çizimi değiştirmez. Çizimde betik veya olay özniteliği yoktur.
+
+Tarayıcıdaki **onarım modu** ve **determinizm kanıtı** (aynı seçimi 12 farklı sırayla gönderip parmak izlerini karşılaştırma) yalnızca bu çıktıları gösterir; yeni içerik üretmez.
