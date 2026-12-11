@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lehim Kliniği · belirtiden kesite, plana, onarıma</title>
+<style>
+  :root{--bg:#14110f;--panel:#1d1916;--panel2:#231e1a;--line:#3a312a;--ink:#f2e9df;--mute:#a8998a;--tin:#c9ccd1;--amber:#ffb23e;--hot:#ff6a2b;--ok:#7fd18b;--bad:#ef4444;--mono:"Cascadia Mono",Consolas,ui-monospace,monospace}
+  *{box-sizing:border-box}
+  body{margin:0;color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif;min-height:100vh;
+    background:
+      radial-gradient(1100px 480px at 85% -10%,#2b1d12 0,transparent 60%),
+      linear-gradient(90deg,transparent 0 63px,#1f2a1f22 63px 65px,transparent 65px) 0 0/128px 128px,
+      linear-gradient(0deg,transparent 0 95px,#1f2a1f22 95px 97px,transparent 97px) 0 0/160px 160px,
+      var(--bg)}
+  main{max-width:1240px;margin:0 auto;padding:26px 20px 60px}
+  header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  h1{font:800 34px/1.1 "Bahnschrift","Segoe UI",sans-serif;letter-spacing:.5px;margin:0}
+  h1 span{color:var(--amber)}
+  .tag{font:600 12px/1 var(--mono);color:var(--bg);background:var(--amber);padding:5px 8px;border-radius:3px;text-transform:uppercase}
+  nav{margin-left:auto;font-size:14px}
+  a{color:var(--amber)}
+  p.lead{color:var(--mute);margin:8px 0 20px;max-width:860px}
+  p.lead b{color:var(--ink)}
+  .grid{display:grid;grid-template-columns:320px 1fr;gap:18px;align-items:start}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+  h2{font:600 12px/1.2 var(--mono);letter-spacing:1.5px;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+  .group{font:600 11px/1 var(--mono);color:var(--amber);letter-spacing:1px;text-transform:uppercase;margin:14px 0 4px;opacity:.85}
+  .group:first-child{margin-top:0}
+  .sym{display:flex;gap:10px;align-items:flex-start;padding:6px 8px;border-radius:6px;cursor:pointer;font-size:14.5px;transition:background .15s}
+  .sym:hover,.sym.hl{background:#2f261e}
+  .sym.hl{box-shadow:inset 3px 0 0 var(--amber)}
+  .sym input{accent-color:var(--amber);width:17px;height:17px;margin-top:3px;flex:none}
+  .sym .lab{flex:1}
+  .sym.from-text{outline:1px dashed var(--amber)}
+  .dots{font:11px/1 var(--mono);color:var(--line);letter-spacing:1px;margin-top:5px;white-space:nowrap}
+  .dots i{font-style:normal;color:var(--hot)}
+  fieldset{border:0;padding:0;margin:14px 0 0}
+  legend{font:600 11px/1 var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+  .seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .seg label{flex:1;text-align:center;padding:8px 6px;font-size:13px;cursor:pointer;color:var(--mute)}
+  .seg input{position:absolute;opacity:0;pointer-events:none}
+  .seg label:has(input:checked){background:var(--amber);color:#1a1209;font-weight:700}
+  .seg label:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:-2px}
+  .free{display:flex;gap:8px;margin-top:16px}
+  .free input{flex:1;min-width:0;background:#15120f;border:1px solid var(--line);color:var(--ink);font:inherit;font-size:14px;padding:10px 12px;border-radius:6px;outline:none}
+  .free input:focus{border-color:var(--amber)}
+  button{background:var(--amber);color:#1a1209;border:0;font:700 14px/1 inherit;padding:10px 14px;border-radius:6px;cursor:pointer}
+  button:disabled{opacity:.4;cursor:not-allowed}
+  button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600}
+  button.ghost:hover:not(:disabled){border-color:var(--amber)}
+  button.big{font-size:15px;padding:12px 18px}
+  #textNote{color:var(--mute);font-size:13px;min-height:1.5em;margin:6px 0 0}
+  .right{display:grid;gap:18px;min-width:0}
+  /* kesit */
+  .joint-wrap{position:relative}
+  #joint svg{width:100%;height:auto;display:block;border-radius:10px}
+  #joint .defect{cursor:pointer}
+  #joint .defect .marker circle{transition:r .15s}
+  #joint .defect:hover .marker circle,#joint .defect.hl .marker circle{r:16;fill:#fff}
+  #joint .defect.dim{opacity:.35}
+  .readout{font:13px/1.4 var(--mono);color:var(--mute);margin-top:8px;min-height:1.4em}
+  .readout b{color:var(--amber)}
+  /* göstergeler */
+  .kpis{display:grid;grid-template-columns:1.25fr 1fr 1fr 1.4fr;gap:12px}
+  .kpi{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+  .kpi .k{font:600 11px/1 var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--mute)}
+  .kpi .v{font:800 30px/1.1 "Bahnschrift","Segoe UI",sans-serif;margin-top:8px;font-variant-numeric:tabular-nums}
+  .kpi .s{font:12px/1.35 var(--mono);color:var(--mute);margin-top:4px}
+  .gauge{display:flex;gap:10px;align-items:center}
+  .gauge svg{width:92px;flex:none}
+  .lvl-yok{color:var(--ok)}.lvl-düşük{color:#c7d36b}.lvl-orta{color:var(--amber)}.lvl-yüksek{color:var(--hot)}.lvl-kritik{color:var(--bad)}
+  .fpv{font:700 18px/1.2 var(--mono);color:var(--ok);margin-top:10px;word-break:break-all}
+  #proof{margin-top:8px;padding:7px 10px;font-size:12.5px}
+  #proofOut{font:12px/1.35 var(--mono);color:var(--mute);margin-top:6px;min-height:1.35em}
+  #proofOut b{color:var(--ok)}
+  #proofOut .no{color:var(--bad)}
+  /* sekmeler */
+  .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:-4px 0 12px;flex-wrap:wrap}
+  .tabs button{background:transparent;color:var(--mute);border:0;border-bottom:2px solid transparent;border-radius:0;padding:10px 12px;font-weight:600}
+  .tabs button[aria-selected="true"]{color:var(--amber);border-bottom-color:var(--amber)}
+  .tabs .sp{flex:1}
+  .view{min-height:320px;overflow:auto}
+  .view[hidden]{display:none}
+  #diagram,#gantt{display:flex;align-items:center;justify-content:center;padding:6px}
+  #diagram svg{max-width:100%;height:auto}
+  #gantt svg{width:100%;height:auto}
+  .empty{color:var(--mute);text-align:center}
+  .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+  pre{background:#0f0d0b;border:1px solid var(--line);border-radius:6px;padding:12px;font:12px/1.45 var(--mono);overflow:auto;max-height:420px;margin:0}
+  pre .h{color:var(--amber)}
+  /* onarım modunda akış şeması */
+  #diagram g.node.rp-done rect,#diagram g.node.rp-done polygon,#diagram g.node.rp-done path{stroke:var(--ok)!important;fill:#16301f!important}
+  #diagram g.node.rp-cur rect,#diagram g.node.rp-cur polygon,#diagram g.node.rp-cur path{stroke:var(--amber)!important;stroke-width:3px!important;fill:#3b2a12!important}
+  #diagram g.node.rp-cur{filter:drop-shadow(0 0 8px #ffb23e88)}
+  #diagram g.node.hover-hl rect{stroke:#fff!important;stroke-width:3px!important}
+  /* onarım modu */
+  #repair{border-color:var(--amber);box-shadow:0 0 0 1px #ffb23e33,0 10px 40px #0008}
+  .rp-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .rp-head h2{margin:0;color:var(--amber)}
+  .rp-head .sp{flex:1}
+  .bar{height:6px;background:#0f0d0b;border-radius:3px;overflow:hidden;margin:12px 0}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),var(--ok));transition:width .3s}
+  #stepper{list-style:none;padding:0;margin:0 0 14px;display:flex;gap:6px;flex-wrap:wrap}
+  #stepper button{width:34px;height:34px;padding:0;border-radius:50%;background:var(--panel2);color:var(--mute);border:1px solid var(--line);font:700 13px/1 var(--mono)}
+  #stepper .done button{background:#16301f;color:var(--ok);border-color:var(--ok)}
+  #stepper .cur button{background:var(--amber);color:#1a1209;border-color:var(--amber)}
+  #stepper .q button{border-style:dashed}
+  .rp-card h3{margin:0 0 4px;font-size:19px}
+  .rp-card .why{color:var(--mute);margin:0 0 10px}
+  .rp-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .verdict{font-size:17px;padding:14px;border-radius:8px;margin-top:12px}
+  .verdict.ok{background:#16301f;border:1px solid var(--ok)}
+  .verdict.bad{background:#301616;border:1px solid var(--bad)}
+  /* adımlar */
+  #steps{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+  .step{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:8px;padding:12px 16px;scroll-margin-top:16px;transition:box-shadow .2s}
+  .step.crit{border-left-color:var(--hot)}
+  .step.verify{border-left-color:var(--ok)}
+  .step.flash,.step.hl{box-shadow:0 0 0 2px var(--amber)}
+  .step-head{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+  .num{font:800 20px/1 "Bahnschrift",sans-serif;color:var(--amber);min-width:26px}
+  .step.verify .num{color:var(--ok)}
+  .step h3{margin:0;font-size:16px;flex:1}
+  .phase{font:600 11px/1 var(--mono);color:var(--mute);text-transform:uppercase;border:1px solid var(--line);padding:4px 6px;border-radius:3px}
+  .time{font:12px/1 var(--mono);color:var(--mute)}
+  .why{color:var(--mute);margin:4px 0 0 38px;font-size:14px}
+  .from{margin:4px 0 0 38px;font-size:12px;color:var(--mute)}
+  .play{margin:8px 0 0 38px}
+  .frame{position:relative;aspect-ratio:16/9;background:#000;margin:10px 0 0 38px;border-radius:6px;overflow:hidden;max-width:640px}
+  .rp-card .frame,.rp-card .play{margin-left:0}
+  .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  h2.sec{margin:26px 0 10px}
+  footer{margin-top:34px;color:var(--mute);font-size:13px;max-width:900px}
+  @media (max-width:980px){.kpis{grid-template-columns:1fr 1fr}}
+  @media (max-width:860px){.grid{grid-template-columns:1fr}.why,.from,.play,.frame{margin-left:0}}
+  @media print{body{background:#fff;color:#000}.grid>.panel:first-child,.tools,.play,nav,#repair,#proof,.tabs{display:none}.grid{display:block}.view[hidden]{display:block}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Lehim <span>Kliniği</span></h1><span class="tag">ödev 10 · deterministik</span>
+    <nav><a href="/">← Lehim Acil (tek soru, tek klip)</a></nav>
+  </header>
+  <p class="lead">Lehimde ne görüyorsan işaretle. Aynı seçimden program <b>dört şey üretir</b>: eklemin <b>kesit çizimi</b>, <b>Mermaid</b> ile çizilen <b>onarım akışı</b>, adımların <b>zaman çizelgesi</b> ve <b>risk puanı</b>. Sonra <b>onarım modunda</b> adım adım, her adımın gerçek video klibiyle ilerlersin. LLM yok, rastgelelik yok: aynı girdi her zaman bayt bayt aynı çıktıyı verir. Bunu sayfanın kendisi de kanıtlıyor.</p>
+
+  <div class="grid">
+    <section class="panel" id="left" aria-label="Belirtiler">
+      <h2>Belirtiler</h2>
+      <div id="symList"></div>
+      <fieldset id="ctx"></fieldset>
+      <div class="free">
+        <input id="q" maxlength="300" autocomplete="off" placeholder="ya da yaz: bacaklar birbirine yapıştı" aria-label="Serbest metinle belirti bul">
+        <button id="mapBtn" class="ghost" type="button">İşaretle</button>
+      </div>
+      <p id="textNote" aria-live="polite"></p>
+      <div class="tools"><button id="clear" class="ghost" type="button">Temizle</button></div>
+    </section>
+
+    <div class="right">
+      <section class="panel" aria-label="Eklem kesiti">
+        <h2>Eklem kesiti · sunucuda Python ile çizildi</h2>
+        <div class="joint-wrap"><div id="joint"></div></div>
+        <div class="readout" id="readout" aria-live="polite">Numaralı işaretler onarım adımlarını gösterir. Üzerine gel ya da tıkla.</div>
+      </section>
+
+      <section class="kpis" aria-label="Göstergeler">
+        <div class="kpi">
+          <div class="k">Risk</div>
+          <div class="gauge"><svg viewBox="0 0 100 60" id="gauge" aria-hidden="true"></svg>
+            <div><div class="v" id="riskV">0</div><div class="s" id="riskS">yok</div></div></div>
+        </div>
+        <div class="kpi"><div class="k">Toplam süre</div><div class="v" id="timeV">0:00</div><div class="s" id="timeS">izle 0:00 · uygula 0:00</div></div>
+        <div class="kpi"><div class="k">Adım</div><div class="v" id="stepV">0</div><div class="s" id="stepS">belirti seçilmedi</div></div>
+        <div class="kpi"><div class="k">Parmak izi · SHA-256</div><div class="fpv" id="fp">-</div>
+          <button id="proof" class="ghost" type="button">Determinizmi kanıtla</button>
+          <div id="proofOut" aria-live="polite"></div></div>
+      </section>
+
+      <section class="panel" aria-label="Onarım planı">
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-view="vFlow">Akış şeması</button>
+          <button role="tab" aria-selected="false" data-view="vGantt">Zaman çizelgesi</button>
+          <button role="tab" aria-selected="false" data-view="vSrc">Mermaid kaynağı</button>
+          <span class="sp"></span>
+          <button id="startRepair" type="button" disabled>🛠 Onarım modunu başlat</button>
+        </div>
+        <div class="view" id="vFlow"><div id="diagram"><p class="empty">Soldan en az bir belirti işaretle.</p></div></div>
+        <div class="view" id="vGantt" hidden><div id="gantt"><p class="empty">Zaman çizelgesi belirti seçince oluşur.</p></div></div>
+        <div class="view" id="vSrc" hidden><pre id="src"></pre></div>
+        <div class="tools">
+          <button id="copyLink" class="ghost" type="button">Bağlantıyı kopyala</button>
+          <button id="dlSvg" class="ghost" type="button">Şemayı SVG indir</button>
+          <button id="dlMmd" class="ghost" type="button">.mmd indir</button>
+          <button id="print" class="ghost" type="button">Yazdır</button>
+        </div>
+      </section>
+
+      <section class="panel" id="repair" hidden aria-label="Onarım modu">
+        <div class="rp-head"><h2>Onarım modu</h2><span class="time" id="rpCount"></span><span class="sp"></span>
+          <button id="rpExit" class="ghost" type="button">Çık</button></div>
+        <div class="bar"><i id="rpBar" style="width:0"></i></div>
+        <ol id="stepper"></ol>
+        <div id="rpCard" class="rp-card"></div>
+      </section>
+    </div>
+  </div>
+
+  <h2 class="sec">Tüm adımlar</h2>
+  <ol id="steps" aria-label="Adımlar"></ol>
+
+  <footer>Kesit SVG'si, akış şeması metni, gantt metni ve risk puanı sunucuda <code>src/diagnose.py</code> tarafından üretilir. Kaynak olarak yalnızca <code>teshis.json</code> ve klip kataloğundaki sabit veriler kullanılır. Yazdığın serbest metin hiçbir çıktıya girmez; sadece belirti işaretlemek için kullanılır. Mermaid 11.17.2 <code>strict</code> güvenlik modunda çalışır. Videolar YouTube'dan gömülü oynar.</footer>
+</main>
+
+<script type="module">
+import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs";
+
+mermaid.initialize({
+  startOnLoad: false,
+  securityLevel: "strict",
+  theme: "base",
+  flowchart: { htmlLabels: true, curve: "basis" },
+  gantt: { useMaxWidth: true, barHeight: 26, barGap: 6, topPadding: 56, leftPadding: 150, fontSize: 13, sectionFontSize: 12 },
+  themeVariables: {
+    darkMode: true, fontFamily: "Segoe UI, system-ui, sans-serif", fontSize: "14px",
+    background: "#1d1916", primaryColor: "#2a231d", primaryTextColor: "#f2e9df",
+    primaryBorderColor: "#ffb23e", lineColor: "#a8998a", secondaryColor: "#241e19",
+    tertiaryColor: "#1d1916", clusterBkg: "#18140f", clusterBorder: "#3a312a", titleColor: "#ffb23e",
+    edgeLabelBackground: "#1d1916",
+    sectionBkgColor: "#241e19", altSectionBkgColor: "#1d1916", sectionBkgColor2: "#241e19",
+    taskBkgColor: "#5a4122", taskBorderColor: "#ffb23e", taskTextColor: "#f2e9df",
+    taskTextLightColor: "#f2e9df", taskTextOutsideColor: "#f2e9df", taskTextDarkColor: "#f2e9df",
+    critBkgColor: "#6b1f12", critBorderColor: "#ff6a2b", gridColor: "#3a312a",
+    doneTaskBkgColor: "#16301f", doneTaskBorderColor: "#7fd18b", todayLineColor: "#ffb23e"
+  }
+});
+
+const $ = (id) => document.getElementById(id);
+let meta, last = null, seq = 0, fp = "", repair = null;  // repair: {i} = tamamlanan adım sayısı
+
+function el(tag, props = {}, ...kids) {
+  const n = Object.assign(document.createElement(tag), props);
+  n.append(...kids);
+  return n;
+}
+const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+
+function readHash() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  const m = p.get("m");
+  return { s: (p.get("s") || "").split(",").filter(Boolean), kart: p.get("kart"), havya: p.get("havya"),
+           m: m !== null && /^\d+$/.test(m) ? Number(m) : null };
+}
+
+function state() {
+  const s = [...document.querySelectorAll("#symList input:checked")].map((i) => i.value);
+  const ctx = {};
+  for (const k of Object.keys(meta.context)) ctx[k] = document.querySelector(`input[name="${k}"]:checked`).value;
+  return { s, ...ctx };
+}
+const query = (st, sList = st.s) => new URLSearchParams({ s: sList.join(","), kart: st.kart, havya: st.havya }).toString();
+
+function writeHash() {
+  const st = state();
+  const p = new URLSearchParams(query(st));
+  if (repair) p.set("m", repair.i);
+  history.replaceState(null, "", "#" + p.toString());
+}
+
+function build() {
+  const h = readHash();
+  let group = null;
+  for (const sym of meta.symptoms) {
+    if (sym.group !== group) { group = sym.group; $("symList").append(el("div", { className: "group", textContent: group })); }
+    const box = el("input", { type: "checkbox", value: sym.id, checked: h.s.includes(sym.id) });
+    const dots = el("span", { className: "dots", title: `risk ${sym.risk}/5` },
+      el("i", { textContent: "●".repeat(sym.risk) }), "●".repeat(5 - sym.risk));
+    const row = el("label", { className: "sym" }, box, el("span", { className: "lab", textContent: sym.label }), dots);
+    row.dataset.id = sym.id;
+    $("symList").append(row);
+  }
+  for (const [key, c] of Object.entries(meta.context)) {
+    const chosen = c.values.includes(h[key]) ? h[key] : c.default;
+    const seg = el("div", { className: "seg" });
+    for (const v of c.values) {
+      seg.append(el("label", {}, el("input", { type: "radio", name: key, value: v, checked: v === chosen }), c.labels[v]));
+    }
+    $("ctx").append(el("legend", { textContent: key === "kart" ? "Kart" : "Havya" }), seg);
+  }
+  if (h.m !== null) repair = { i: h.m };
+  $("left").addEventListener("change", () => { repair = null; update(); });
+  // Elle değiştirilen ya da yapıştırılan bağlantı (replaceState bu olayı tetiklemez).
+  window.addEventListener("hashchange", () => {
+    const n = readHash();
+    for (const b of document.querySelectorAll("#symList input")) b.checked = n.s.includes(b.value);
+    for (const [key, c] of Object.entries(meta.context)) {
+      const v = c.values.includes(n[key]) ? n[key] : c.default;
+      document.querySelector(`input[name="${key}"][value="${v}"]`).checked = true;
+    }
+    repair = n.m !== null ? { i: n.m } : null;
+    update();
+  });
+}
+
+async function sha(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].slice(0, 6).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+// Parmak izi, üretilen içeriğin tamamını kapsar: akış + gantt + kesit + adım sırası.
+const fpText = (r) => [r.mermaid, r.timeline, r.joint_svg, r.steps.map((s) => s.clip_id).join(",")].join("\n§\n");
+
+async function update() {
+  const st = state();
+  const my = ++seq;
+  const r = await fetch("/api/diagnose?" + query(st)).then((x) => x.json());
+  if (my !== seq) return;  // daha yeni bir istek var
+  last = r;
+  if (repair) repair.i = Math.max(0, Math.min(repair.i, r.steps.length + 1));
+  if (repair && !r.steps.length) repair = null;
+  writeHash();
+  fp = await sha(fpText(r));
+  $("fp").textContent = fp;
+  $("proofOut").textContent = "";
+  renderJoint(r);
+  renderKpis(r);
+  renderSource(r);
+  renderSteps(r.steps);
+  $("startRepair").disabled = !r.steps.length;
+  if (!r.steps.length) {
+    $("diagram").replaceChildren(el("p", { className: "empty", textContent: "Soldan en az bir belirti işaretle." }));
+    $("gantt").replaceChildren(el("p", { className: "empty", textContent: "Zaman çizelgesi belirti seçince oluşur." }));
+    ganttFor = null;
+  } else {
+    const flow = await mermaid.render("g" + my, r.mermaid);
+    if (my !== seq) return;
+    $("diagram").innerHTML = flow.svg;   // Mermaid strict modda temizlenmiş SVG; etiketler yalnızca güvenilir veriden
+    ganttFor = null;
+    await renderGantt();
+  }
+  renderRepair();
+}
+
+// Gantt, genişliğini kapsayıcıdan ölçer: gizli sekmede çizilirse küçük kalır. Bu yüzden
+// yalnızca sekmesi görünürken (ve içerik değiştiyse) çizilir.
+let ganttFor = null;
+async function renderGantt() {
+  if (!last || !last.timeline || $("vGantt").hidden || ganttFor === fp) return;
+  const my = seq, want = fp;
+  const { svg } = await mermaid.render("t" + my, last.timeline);
+  if (my !== seq) return;
+  $("gantt").innerHTML = svg;
+  ganttFor = want;
+}
+
+/* ---------- kesit ---------- */
+function renderJoint(r) {
+  $("joint").innerHTML = r.joint_svg;   // sunucu sabit şekillerden üretir; metinler html.escape'li (SPEC 10.5)
+  const labelOf = Object.fromEntries(meta.symptoms.map((s) => [s.id, s.label]));
+  const groups = [...$("joint").querySelectorAll("g.defect")];
+  $("readout").textContent = groups.length
+    ? `${groups.length} kusur çizildi. Numaralı işaretler onarım adımlarını gösterir. Üzerine gel ya da tıkla.`
+    : "Sağlıklı eklem. Belirti işaretledikçe kusurlar kesitte belirir.";
+  for (const g of groups) {
+    const sid = g.dataset.symptom, n = Number(g.dataset.step);
+    const step = r.steps.find((s) => s.n === n);
+    g.addEventListener("mouseenter", () => {
+      groups.forEach((o) => o.classList.toggle("dim", o !== g));
+      highlight(sid, n, true);
+      $("readout").replaceChildren(el("b", { textContent: labelOf[sid] }), ` → adım ${n}: ${step ? step.title : ""}`);
+    });
+    g.addEventListener("mouseleave", () => { groups.forEach((o) => o.classList.remove("dim")); highlight(sid, n, false); });
+    g.addEventListener("click", () => {
+      const li = $("step-" + n);
+      li.scrollIntoView({ behavior: "smooth", block: "center" });
+      li.classList.add("flash");
+      setTimeout(() => li.classList.remove("flash"), 1400);
+    });
+  }
+}
+
+function flowNode(id) {
+  return [...$("diagram").querySelectorAll("g.node")].find((g) => g.id.includes(`-flowchart-${id}-`));
+}
+
+function highlight(sid, n, on) {
+  document.querySelector(`.sym[data-id="${CSS.escape(sid)}"]`)?.classList.toggle("hl", on);
+  $("step-" + n)?.classList.toggle("hl", on);
+  flowNode("N" + n)?.classList.toggle("hover-hl", on);
+}
+
+/* ---------- göstergeler ---------- */
+function renderKpis(r) {
+  const { risk, watch_s, hands_on_s, total_s } = r.summary;
+  const colors = ["#7fd18b", "#c7d36b", "#c7d36b", "#ffb23e", "#ff6a2b", "#ef4444"];
+  const arc = (from, to, color, w) => {
+    const a = (t) => Math.PI * (1 - t), R = 40;
+    const p = (t) => `${50 + R * Math.cos(a(t))},${52 - R * Math.sin(a(t))}`;
+    return `<path d="M${p(from)} A${R},${R} 0 0 1 ${p(to)}" stroke="${color}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
+  };
+  let g = arc(0, 1, "#3a312a", 10);
+  if (risk.score) g += arc(0, risk.score / 5, colors[risk.score], 10);
+  $("gauge").innerHTML = g;   // yalnızca sayısal değerlerden kurulan SVG
+  $("riskV").textContent = `${risk.score}/5`;
+  $("riskV").className = "v lvl-" + risk.level;
+  const labelOf = Object.fromEntries(meta.symptoms.map((s) => [s.id, s.label]));
+  $("riskS").textContent = risk.level + (risk.drivers.length ? " · " + risk.drivers.map((d) => labelOf[d]).join(", ") : "");
+  $("timeV").textContent = mmss(total_s);
+  $("timeS").textContent = `izle ${mmss(watch_s)} · uygula ${mmss(hands_on_s)}`;
+  $("stepV").textContent = r.steps.length;
+  const phases = new Set(r.steps.map((s) => s.phase)).size;
+  $("stepS").textContent = r.steps.length ? `${r.symptoms.length} belirti · ${phases} faz` : "belirti seçilmedi";
+}
+
+function renderSource(r) {
+  const pre = $("src");
+  pre.replaceChildren();
+  const block = (title, text) => pre.append(el("span", { className: "h", textContent: `%% ${title}\n` }), text, "\n");
+  block("akış şeması (flowchart)", r.mermaid);
+  if (r.timeline) block("zaman çizelgesi (gantt)", r.timeline);
+}
+
+/* ---------- adımlar ---------- */
+function player(s, auto) {
+  const btn = el("button", { className: "ghost play", type: "button", textContent: `▶ Klibi oynat (${s.watch_s} sn)` });
+  btn.addEventListener("click", () => {
+    btn.replaceWith(el("div", { className: "frame" }, el("iframe", {
+      src: `https://www.youtube.com/embed/${encodeURIComponent(s.youtube_id)}?start=${s.start_s}&end=${s.end_s}&autoplay=1&rel=0`,
+      title: s.title, allow: "autoplay; encrypted-media; picture-in-picture", allowFullscreen: true
+    })));
+  });
+  return btn;
+}
+
+const highRisk = () => new Set(meta.symptoms.filter((s) => s.risk >= 4).map((s) => s.id));
+
+function renderSteps(steps) {
+  const labelOf = Object.fromEntries(meta.symptoms.map((s) => [s.id, s.label]));
+  const hot = highRisk();
+  $("steps").replaceChildren(...steps.map((s) => {
+    const crit = s.symptoms.some((x) => hot.has(x));
+    const li = el("li", { id: "step-" + s.n, className: "step" + (s.phase === "dogrulama" ? " verify" : "") + (crit ? " crit" : "") });
+    li.append(
+      el("div", { className: "step-head" },
+        el("span", { className: "num", textContent: s.n }),
+        el("h3", { textContent: s.title }),
+        el("span", { className: "time", textContent: `izle ${mmss(s.watch_s)} + uygula ${mmss(s.hands_on_s)}` }),
+        el("span", { className: "phase", textContent: s.phase_label })),
+      el("p", { className: "why", textContent: s.why }));
+    if (s.symptoms.length) li.append(el("p", { className: "from", textContent: "Belirti: " + s.symptoms.map((x) => labelOf[x]).join(" · ") }));
+    li.append(player(s));
+    return li;
+  }));
+}
+
+/* ---------- onarım modu ---------- */
+function renderRepair() {
+  const steps = last ? last.steps : [];
+  $("repair").hidden = !repair;
+  paintFlow();
+  if (!repair) return;
+  const N = steps.length, i = repair.i;   // i: tamamlanan adım; i === N -> soru; i === N+1 -> sonuç
+  const done = Math.min(i, N);
+  $("rpBar").style.width = `${(100 * done) / N}%`;
+  const left = steps.slice(done).reduce((a, s) => a + s.watch_s + s.hands_on_s, 0);
+  $("rpCount").textContent = `${done}/${N} adım · kalan ≈ ${mmss(left)}`;
+  $("stepper").replaceChildren(...steps.map((s, k) => {
+    const b = el("button", { type: "button", textContent: s.n, title: s.title });
+    b.onclick = () => go(k);
+    return el("li", { className: k < i ? "done" : k === i ? "cur" : "" }, b);
+  }), (() => {
+    const b = el("button", { type: "button", textContent: "?", title: "Devre çalışıyor mu?" });
+    b.onclick = () => go(N);
+    return el("li", { className: "q" + (i >= N ? " cur" : "") }, b);
+  })());
+
+  const card = $("rpCard");
+  if (i < N) {
+    const s = steps[i];
+    const back = el("button", { className: "ghost", type: "button", textContent: "← Geri", disabled: i === 0 });
+    back.onclick = () => go(i - 1);
+    const next = el("button", { className: "big", type: "button", textContent: "Yaptım ✓" });
+    next.onclick = () => go(i + 1);
+    card.replaceChildren(
+      el("div", { className: "time", textContent: `${s.phase_label} · izle ${mmss(s.watch_s)} + uygula ${mmss(s.hands_on_s)}` }),
+      el("h3", { textContent: `${s.n}. ${s.title}` }),
+      el("p", { className: "why", textContent: s.why }),
+      player(s),
+      el("div", { className: "rp-actions" }, back, next));
+  } else if (i === N) {
+    const yes = el("button", { className: "big", type: "button", textContent: "Evet, çalışıyor" });
+    const no = el("button", { className: "ghost big", type: "button", textContent: "Hayır" });
+    const back = el("button", { className: "ghost", type: "button", textContent: "← Geri" });
+    yes.onclick = () => { repair.result = "ok"; go(N + 1); };
+    no.onclick = () => { repair.result = "bad"; go(N + 1); };
+    back.onclick = () => go(N - 1);
+    card.replaceChildren(el("h3", { textContent: "Devre çalışıyor mu?" }),
+      el("p", { className: "why", textContent: "Gücü ver ve devreyi dene. Tüm adımlar bitti." }),
+      el("div", { className: "rp-actions" }, back, no, yes));
+  } else {
+    const ok = repair.result !== "bad";
+    const again = el("button", { className: "ghost", type: "button", textContent: ok ? "Baştan izle" : "Belirtileri yeniden işaretle" });
+    again.onclick = () => {
+      if (ok) return go(0);
+      repair = null; writeHash(); renderRepair();
+      $("left").scrollIntoView({ behavior: "smooth" });
+    };
+    card.replaceChildren(
+      el("div", { className: "verdict " + (ok ? "ok" : "bad"),
+        textContent: ok ? `✓ Onarım tamam. Plan ${N} adımda yaklaşık ${mmss(last.summary.total_s)} sürdü.`
+                        : "Devre hâlâ çalışmıyor. Yeni gördüğün belirtileri işaretle; plan yeniden üretilir." }),
+      el("div", { className: "rp-actions" }, again));
+  }
+}
+
+function go(i) {
+  repair.i = Math.max(0, Math.min(i, last.steps.length + 1));
+  writeHash();
+  renderRepair();
+}
+
+function paintFlow() {
+  $("diagram").querySelectorAll("g.node").forEach((g) => g.classList.remove("rp-done", "rp-cur"));
+  if (!repair || !last) return;
+  const N = last.steps.length;
+  last.steps.forEach((s, k) => {
+    const g = flowNode("N" + s.n);
+    if (g) g.classList.add(k < repair.i ? "rp-done" : k === repair.i ? "rp-cur" : "_");
+  });
+  if (repair.i >= N) flowNode("Q")?.classList.add("rp-cur");
+  if (repair.i === N + 1) flowNode(repair.result === "bad" ? "again" : "done")?.classList.add("rp-cur");
+}
+
+$("startRepair").onclick = () => {
+  repair = { i: 0 };
+  writeHash();
+  renderRepair();
+  $("repair").scrollIntoView({ behavior: "smooth", block: "start" });
+};
+$("rpExit").onclick = () => { repair = null; writeHash(); renderRepair(); };
+
+/* ---------- determinizm kanıtı ---------- */
+function shuffled(a) {
+  const b = [...a];
+  for (let k = b.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [b[k], b[j]] = [b[j], b[k]]; }
+  return b;
+}
+$("proof").onclick = async () => {
+  const st = state();
+  if (!st.s.length) { $("proofOut").textContent = "Önce en az bir belirti seç (2+ daha anlamlı)."; return; }
+  $("proof").disabled = true;
+  $("proofOut").textContent = "12 farklı sırayla sunucuya soruluyor…";
+  const orders = Array.from({ length: 12 }, () => shuffled(st.s));
+  const prints = await Promise.all(orders.map((o) =>
+    fetch("/api/diagnose?" + query(st, o) + "&_p=" + Math.random().toString(36).slice(2), { cache: "no-store" })
+      .then((x) => x.json()).then((r) => sha(fpText(r)))));
+  const same = prints.filter((p) => p === fp).length;
+  $("proofOut").replaceChildren(
+    el("b", { className: same === 12 ? "" : "no", textContent: `${same}/12 aynı ${same === 12 ? "✓" : "✗"}` }),
+    ` · ${new Set(orders.map((o) => o.join(","))).size} farklı sıra · tümü ${same === 12 ? fp : "farklı!"}`);
+  $("proof").disabled = false;
+};
+
+/* ---------- sekmeler, araçlar ---------- */
+document.querySelectorAll(".tabs [data-view]").forEach((t) => t.addEventListener("click", () => {
+  document.querySelectorAll(".tabs [data-view]").forEach((o) => {
+    o.setAttribute("aria-selected", String(o === t));
+    $(o.dataset.view).hidden = o !== t;
+  });
+  renderGantt();
+}));
+
+function download(name, type, text) {
+  const a = el("a", { href: URL.createObjectURL(new Blob([text], { type })), download: name });
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+$("dlMmd").onclick = () => last && download("lehim-klinigi.mmd", "text/plain", last.mermaid + "\n" + last.timeline);
+$("dlSvg").onclick = () => {
+  const svg = $("diagram").querySelector("svg");
+  if (svg) download("lehim-akis.svg", "image/svg+xml", new XMLSerializer().serializeToString(svg));
+};
+$("print").onclick = () => window.print();
+$("copyLink").onclick = async () => {
+  await navigator.clipboard.writeText(location.href);
+  $("copyLink").textContent = "Kopyalandı ✓";
+  setTimeout(() => ($("copyLink").textContent = "Bağlantıyı kopyala"), 1500);
+};
+$("clear").onclick = () => {
+  document.querySelectorAll("#symList input").forEach((i) => (i.checked = false));
+  document.querySelectorAll(".sym").forEach((l) => l.classList.remove("from-text"));
+  $("textNote").textContent = "";
+  repair = null;
+  update();
+};
+
+async function mapText() {
+  const q = $("q").value.trim();
+  if (!q) return;
+  const r = await fetch("/api/diagnose?q=" + encodeURIComponent(q)).then((x) => x.json());
+  document.querySelectorAll(".sym").forEach((l) => l.classList.remove("from-text"));
+  for (const id of r.from_text) {
+    const box = document.querySelector(`#symList input[value="${CSS.escape(id)}"]`);
+    box.checked = true;
+    box.parentElement.classList.add("from-text");
+  }
+  $("textNote").textContent = r.from_text.length
+    ? `Metinden ${r.from_text.length} belirti işaretlendi (kesikli çerçeve).`
+    : "Metinde tanıdık bir belirti bulunamadı; listeden seç.";
+  repair = null;
+  update();
+}
+$("mapBtn").onclick = mapText;
+$("q").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); mapText(); } });
+
+meta = await fetch("/api/diagnose?meta=1").then((x) => x.json());
+build();
+update();
+</script>
+</body>
+</html>

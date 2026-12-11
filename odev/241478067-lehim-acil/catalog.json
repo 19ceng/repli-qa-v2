@@ -1,0 +1,552 @@
+{
+  "fallback_clip_id": "FALLBACK_01",
+  "clips": [
+    {
+      "clip_id": "KABLO_EKLEME_01",
+      "source_url": "https://www.youtube.com/watch?v=NSqPHQ1zQco&t=0s",
+      "youtube_id": "NSqPHQ1zQco",
+      "start_s": 0,
+      "end_s": 60,
+      "title": "İki kabloyu lehimle birleştirme (soy, bük, makaron)",
+      "transcript": "This is how you solder two wires together. Start by taking your wire strippers and strip back about half an inch of insulation material from the end of each wire, exposing the copper strands underneath. With both wire ends stripped, you'll want to twist the wire strands together to keep them from fraying and make them easier to work with. Next, you'll take a little bit of heat shrink tubing and slide it over the ends of one of the wires, making sure to slide it far enough out of the way that it doesn't heat up while you're soldering. Then take your two wire ends and twist them together. You're not relying on this connection to securely hold the wires in place, simply to hold the wires together while you solder. Now take your solder and your soldering iron and you'll want to heat the wires from underneath with the soldering iron, allowing the solder to flow through the wires from above. This ensures that you get up to temperature and the solder",
+      "tags": [
+        "kablo ekleme",
+        "iki kablo",
+        "tel birlestirme",
+        "kablo uzatma",
+        "makaron",
+        "daralan makaron",
+        "kablo soyma",
+        "kopan kablo"
+      ]
+    },
+    {
+      "clip_id": "POMPA_01",
+      "source_url": "https://www.youtube.com/watch?v=SBYHnNnE8Hs&t=31s",
+      "youtube_id": "SBYHnNnE8Hs",
+      "start_s": 31,
+      "end_s": 78,
+      "title": "Lehim pompası nasıl kullanılır",
+      "transcript": "Lehim pompası bir yüzeyde bulunan lehimi hava hareketiyle, vakum hareketiyle içine çeken bir ekipman. Bu arkadaşın içerisinde bir yay var. Biz bu kolu aşağı doğru bastırarak bu yayı kuruyoruz. Ondan sonra şurada bir düğmesi var. Düğmeye basıyoruz. yayı serbest bırakıyor ve içeride bir vakum etkisi yaratıyor. Bu vakum etkisiyle de ucundaki boşluktan ön tarafında bulunan lehimi içeri doğru çekiyor. Biz bu pompaları genellikle bacaklı lehimlenmiş malzemelerde kullanıyoruz. Yani alıyoruz pompayı kurduk. Havyayla bacağın yanına değdirdik. Bacağı ve etrafındaki lehimi erittik. Sonra bunu oturttuk. Yani bacağı içeri aldık. Ondan sonra bastık ve oradaki lehimi çekti. Ama bu arkadaşta en çok sorun yaşayacağınız şey",
+      "tags": [
+        "pompa nasil",
+        "pompa kullanimi",
+        "lehim pompasi nasil",
+        "pompa ile sokme",
+        "desoldering pump",
+        "lehim emme"
+      ]
+    },
+    {
+      "clip_id": "POMPA_02",
+      "source_url": "https://www.youtube.com/watch?v=YWxn0x7oBeE&t=0s",
+      "youtube_id": "YWxn0x7oBeE",
+      "start_s": 0,
+      "end_s": 53,
+      "title": "Pompa lehimi çekmiyorsa: uç temizliği ve doğru açı",
+      "transcript": "Merhaba arkadaşlar. Bugün sizlere lehim pompası kullanarak nasıl lehim sökebilirsiniz onu göstereceğim. İlk olarak lehim pompamızın ucu temiz olması gerekiyor arkadaşlar. Eğer ucu temiz olmazsa lehimi sökemezsiniz. Lim sökeceğimiz bölgeye havyemizi yaklaştırıyoruz. Şurayı sökeceğim. Şu şekilde. Çok dibe sokmadan arkadaşlar dibine sokarsak orada lehim kalır. Şu şekilde ısıtıyoruz. Gördüğünüz gibi leimin ısındığını",
+      "tags": [
+        "pompa cekmiyor",
+        "pompa ucu",
+        "pompa tikandi",
+        "pompa calismiyor",
+        "pompa emmiyor"
+      ]
+    },
+    {
+      "clip_id": "FITIL_01",
+      "source_url": "https://www.youtube.com/watch?v=SBYHnNnE8Hs&t=183s",
+      "youtube_id": "SBYHnNnE8Hs",
+      "start_s": 183,
+      "end_s": 242,
+      "title": "Lehim fitili (örgülü bakır) ile lehim alma",
+      "transcript": "genel olarak lehim pompası dediğimiz arkadaş bu şekilde çalışıyor. Şimdi bir de fitil ne yapacağımıza bakalım. Lane fitilleri aslında örgülü bakır bir tel gibi düşünebilirsiniz. Bu örgülerin arasındaki çok ince boşluklar kılcallık etkisi sayesinde lehim sıvılaştığında içeri doğru çekilmesini sağlıyor. Yani dolma kalemler nasıl çalışıyorsa, tahta kalemleri nasıl çalışıyorsa bunların hepsi aslında kılcallık etkisiyle çalışıyor. Bu arkadaş da öyle çalışıyor. Yani bu arkadaşı bir yüzeye değdirmeden önce ne yapacağız o zaman? lehim malzememizin sıvı olmasını sağlayacağız. Tabii ki bunu ısıtıp bununla beraber de lehim malzemesini ısıtıp sıvılaştırabilirsiniz. Bu size kalmış. Ama dediğim gibi lehimin gayet akışkan olmuş olması gerekiyor. Bu akışkanlığa artı katacak şeylerden biri nedir? Pastadır. Tavsiyem bu fitilleri kullanıyorken pastada dökün olabildiğince bu sayede çok daha sıvı, çok daha akışkan lehimleri çok daha",
+      "tags": [
+        "fitil",
+        "lehim fitili",
+        "orgulu bakir",
+        "desoldering wick",
+        "bakir orgu",
+        "lehim emici serit"
+      ]
+    },
+    {
+      "clip_id": "SOKME_01",
+      "source_url": "https://www.youtube.com/watch?v=bG7yW9FigJA&t=104s",
+      "youtube_id": "bG7yW9FigJA",
+      "start_s": 104,
+      "end_s": 148,
+      "title": "Çok bacaklı inatçı parçayı sökme: lehim ekleyip birlikte ısıt",
+      "transcript": "solder they do not remove 100 of the solder so the part will probably still be stuck in place you can see here that the leads are stuck to the sides of the hulls i've found that you can use your soldering iron to heat up the leads and push them loose this helps to finish removing the part [Music] here's a trick that makes it very easy to remove the part if the leads are close enough together to do this instead of removing solder add more add enough solder to connect both of the leads together now when you melt the solder it will melt on both of the leads at the same time and it will be easy to pull apart out you may still need to remove some of the",
+      "tags": [
+        "parca cikmiyor",
+        "inatci parca",
+        "parca sokme",
+        "entegre sokme",
+        "parca yapisik",
+        "eleman sokme"
+      ]
+    },
+    {
+      "clip_id": "PED_01",
+      "source_url": "https://www.youtube.com/watch?v=bG7yW9FigJA&t=148s",
+      "youtube_id": "bG7yW9FigJA",
+      "start_s": 148,
+      "end_s": 193,
+      "title": "Bakır ped kalktı: aşırı ısının sonucu",
+      "transcript": "remaining solder from the holes but you can use the methods that i've already described to do that and finally i need to discuss possible damage that could result if you're not careful the copper pads that the parts are soldered to may pull off of the board this can happen if too much heat is applied if heat is applied for too long or if the part is pulled off while the solder is still holding it if the copper pad does come off you can still replace the part but you will need to compensate for the missing copper pad if you have any tips or advice that you would like to share for desoldering and removing parts from circuit boards please leave a comment and let us know",
+      "tags": [
+        "ped kalkti",
+        "pad kalkti",
+        "bakir ped",
+        "bakir soyuldu",
+        "yol kalkti",
+        "ped koptu",
+        "bakir yol"
+      ]
+    },
+    {
+      "clip_id": "UC_OKSIT_01",
+      "source_url": "https://www.youtube.com/watch?v=yTcxn773G-4&t=15s",
+      "youtube_id": "yTcxn773G-4",
+      "start_s": 15,
+      "end_s": 61,
+      "title": "Havya ucu lehim tutmuyor: oksit ve pirinç tel temizliği",
+      "transcript": "clean put the iron away and turned off the soldering station so you give the tip a quick clean on a damp sponge and try and melt some solder and it just won't wet onto the tip of the soldiering line so you can't melt that solder at all so you go to step two and try cleaning the soldiering tip with the brass wool and you can see here someone's cranked the temperature right up to 380 degrees because they were having trouble soldiering before and it still won't really melt there's a little whiff of the flux melting so you give it another scrub a bit harder this time and finally the solder begins to melt but what you'll see is that the solder doesn't actually tin the tip of the soldering iron the solder just melts and remains on the wire because the tip has been completely oxidized and then if you go to my lab at home you can see that",
+      "tags": [
+        "uc lehim tutmuyor",
+        "lehim tutmuyor",
+        "uc oksit",
+        "oksitlenmis uc",
+        "pirinc tel",
+        "lehim yapismiyor",
+        "uc kalaylanmiyor"
+      ]
+    },
+    {
+      "clip_id": "UC_KARARMA_01",
+      "source_url": "https://www.youtube.com/watch?v=UN0On3_pgYo&t=230s",
+      "youtube_id": "UN0On3_pgYo",
+      "start_s": 230,
+      "end_s": 279,
+      "title": "Kararmış havya ucunu limon tuzu ile kurtarma",
+      "transcript": "miktar lehim teli ne bir miktarda iyi montuna yavaş yavaş dokunuyorum bakın gördüğünüz gibi ile limon tuzu köprü gibi oluyor sanki böyle bir kaynama oluyor gibi da bu şekilde kaçta bunun bu hocayı seçersin iyi bakın yavaş yavaş Havya ucu parlamaya başladı bıt Abi bu havyanın ucunu bu şekilde işlemi yaptıktan sonra eğer bu şekilde bir bir süngerle de ona benzer bir şey varsa işlemi yaptıktan sonra buradaki bulaşık tellerde şu şekilde sürerseniz plastik naylon kısımdan daha kolay",
+      "tags": [
+        "kararmis uc",
+        "kararan uc",
+        "siyah uc",
+        "limon tuzu",
+        "sitrik asit",
+        "uc kurtarma",
+        "yanmis uc",
+        "kapkara",
+        "karardi",
+        "kara uc",
+        "uc siyahlasti"
+      ]
+    },
+    {
+      "clip_id": "UC_TEMIZLIK_01",
+      "source_url": "https://www.youtube.com/watch?v=2biEg8uS3FY&t=875s",
+      "youtube_id": "2biEg8uS3FY",
+      "start_s": 875,
+      "end_s": 918,
+      "title": "Havya ucunu sert tel veya zımpara ile kazımayın",
+      "transcript": "olmazsa olmaz araçlar değil ama olduğu zaman işinizi çok kolaylaştırdığını söyleyebilirim Bunlara ek olarak bu şekilde havaya temizleme telleri de alabilirsiniz Bunlar yumuşak metallerden yapılan teller oluyor bazen böyle evdeki bulaşık tellerinde Bu amaç kullandığını görüyorum arkadaşlar Fakat bu havyanızın ucu özel bir kaplamayla kaplı Eğer sert bir telde bunu temizlemeye devam ederseniz zımpara etkisi görüp havyanın ucuna zarar verebilirsiniz O yüzden bu şekilde yumuşak metallerden üretilmiş telleri almamız önemli bu arkadaş aynı zamanda kolay lehimlenebilen de bir malzeme yani havyanın ucundaki lehimi çok rahatlıkla kendi üzerime alabilecek bir malzeme yine bunda Dilerseniz",
+      "tags": [
+        "zimpara",
+        "bulasik teli",
+        "sert tel",
+        "uc kazima",
+        "ucu zimparala",
+        "uc temizligi"
+      ]
+    },
+    {
+      "clip_id": "SICAKLIK_01",
+      "source_url": "https://www.youtube.com/watch?v=TPzRZGy0ejQ&t=39s",
+      "youtube_id": "TPzRZGy0ejQ",
+      "start_s": 39,
+      "end_s": 90,
+      "title": "Doğru havya sıcaklığı ve uç boyu",
+      "transcript": "And that's a great question. And the answer is you have to get the solder joint hot enough to melt the solder. And most solder melts around um 180 to 190 degrees Celsius. That's uh 360 to 370 degrees Fahrenheit. So you have to get the solder joint hotter than this. There's a few things that will impact the temperature that you need on the iron. If you have a if you have a high effect soldering iron with a a large soldering tip that transfers uh heat very, very efficiently, then you don't need that high of a temperature. Maybe you can uh maybe 250 degrees Celsius is enough.",
+      "tags": [
+        "sicaklik",
+        "kac derece",
+        "derece",
+        "havya ayari",
+        "isi ayari",
+        "temperature",
+        "uc boyu"
+      ]
+    },
+    {
+      "clip_id": "UC_KORUMA_01",
+      "source_url": "https://www.youtube.com/watch?v=yTcxn773G-4&t=78s",
+      "youtube_id": "yTcxn773G-4",
+      "start_s": 78,
+      "end_s": 121,
+      "title": "Havyayı kapatmadan önce uca lehim bırak",
+      "transcript": "absolutely no reason to have the soldering iron set to 380 degrees I've got it set to 305 here but anywhere between 300 and 330 degrees will generally give you good results unless you're using a very particular solder that has a very high melting point or a very low melting point and one habit to try and train yourself into is to wipe the soldiering tip only when you're about to form a solder joint so it feels counterintuitive but you shouldn't actually wipe the solder off the tip of the soldering iron when you've done some soldiering because you want to keep that solder on there to prevent the tip from oxidizing and the final thing you need to do before you turn off your soldering iron is to clean the tip and give it a big blob of solder and then you can turn off your solder line and leave the",
+      "tags": [
+        "kapatmadan once",
+        "havya kapatma",
+        "ucu koruma",
+        "uc omru",
+        "uca lehim birak",
+        "kalaylama"
+      ]
+    },
+    {
+      "clip_id": "PASTA_01",
+      "source_url": "https://www.youtube.com/watch?v=2biEg8uS3FY&t=166s",
+      "youtube_id": "2biEg8uS3FY",
+      "start_s": 166,
+      "end_s": 210,
+      "title": "Lehim pastası (flux) ne işe yarar",
+      "transcript": "işinizi görebilecek bir ürün bunun yanında loothed marka bir de lehim pastamız var bu lehim pastası lehim anındaki oksitlenmeyi önleyip lehimin yayılmasına ve lehimin yapılan yüzeyi rahat bir şekilde uygulanmasına Lehimli oraya tutunmasına yardımcı olur özellikle amatör kişiler lehimleme esnasında yüksek ısıyı olması gerekenden daha uzun bir süre lehim teline veya yüzeye maruz bıraktığı için lehim tellerinin içerisindeki Kulaksız dağılır ve lehim kayganlığını tutunabildiğini kaybeder bir hale gelir o noktalarda lehim pastası ile oraya müdahale ederek tekrar o lehimin canlanması tutunabilirliğini arttırılmasını sağlamak mümkün Bu da bizim lehim hastamızdı onu da kenara koyuyorum lehim sonra bırakacağım çünkü bunun hakkında söylemek istedim bazı şeyler var Bir de havyamızı açalım havyamız 60 gücüne",
+      "tags": [
+        "pasta",
+        "lehim pastasi",
+        "flux",
+        "reçine",
+        "recine",
+        "pasta ne ise"
+      ]
+    },
+    {
+      "clip_id": "FLUX_ASIT_01",
+      "source_url": "https://www.youtube.com/watch?v=bGckVJeG6b8&t=1s",
+      "youtube_id": "bGckVJeG6b8",
+      "start_s": 1,
+      "end_s": 45,
+      "title": "Tesisat (asitli) flux elektronikte kullanılmaz",
+      "transcript": "[music] Flux is a very important part of soldering. Flux is necessary to reduce the oxides that tend to form whenever you have hot metals in contact with the air. In electronics, we use a rosin core solder or a mild solder or water- soluble solder. Make sure that you choose something that's not plumbing flux or acid core flux because that will tend to corrode the parts over time. It's okay for pipes, but not for electronics. So, in this case, we're looking at rosin solder flux. Comes in a paste form. If the temperature is a little bit colder, it'll tend to crystallize and solidify, but it can be melted with a little bit of heat from the soldering iron. Now, when you heat flux, it tends to produce smoke. So, it's good to have some",
+      "tags": [
+        "asitli",
+        "asit",
+        "tesisat",
+        "tesisatci",
+        "su borusu",
+        "plumbing",
+        "hirdavat flux"
+      ]
+    },
+    {
+      "clip_id": "FLUX_TEMIZLIK_01",
+      "source_url": "https://www.youtube.com/watch?v=OWNAjwhwzro&t=162s",
+      "youtube_id": "OWNAjwhwzro",
+      "start_s": 162,
+      "end_s": 191,
+      "title": "Flux kalıntısını izopropil alkolle temizleme",
+      "transcript": "mention about using flux you can see here that after i apply the solder it looks like there's a burn mark on the board next to it that's actually residue from the flux and it should be cleaned off you can use isopropyl alcohol to scrub it off i'm using a little scrub brush with it but a cotton swab would also work [Music] that's it for now stay tuned for the",
+      "tags": [
+        "izopropil",
+        "alkol",
+        "kalinti",
+        "flux kalintisi",
+        "yapiskan kalinti",
+        "kart temizleme",
+        "pasta artigi"
+      ]
+    },
+    {
+      "clip_id": "SOGUK_LEHIM_01",
+      "source_url": "https://www.youtube.com/watch?v=5F4sX2Pn-Iw&t=19s",
+      "youtube_id": "5F4sX2Pn-Iw",
+      "start_s": 19,
+      "end_s": 66,
+      "title": "Soğuk/çatlak lehim nasıl tanınır",
+      "transcript": "Cold, cracked, or dry joints all amount to the same thing. A solder connection between a component and a circuit which has failed due to either mechanical or thermal stress. They're not always easy to spot. A good joint like this one looks like a volcano with no circular crack running around the pin. I have a really obvious example here. This is a voltage regulator and they get hot. The constant heating and cooling has caused a fracture in all three of its pin solder joints. Gentle pressure on the regulator shows that this component is hardly attached to the board. But they're not always that obvious. There's a smaller cracked joint right",
+      "tags": [
+        "soguk lehim",
+        "mat lehim",
+        "catlak lehim",
+        "cold joint",
+        "kotu lehim",
+        "gri lehim",
+        "temassizlik"
+      ]
+    },
+    {
+      "clip_id": "SOGUK_LEHIM_02",
+      "source_url": "https://www.youtube.com/watch?v=5F4sX2Pn-Iw&t=80s",
+      "youtube_id": "5F4sX2Pn-Iw",
+      "start_s": 80,
+      "end_s": 127,
+      "title": "Soğuk lehimi pasta ve taze lehimle yeniden eritme",
+      "transcript": "solder on the pins until it melts again. This is called reflowing and can get you out of a jam. But as we can see, it's not always ideal. This is sort of fixed now, but the old solder didn't flow well. A better fix would be to add in some flux and fresh solder. Extra flux is not a requirement, but makes the job easier by cleaning off surface contaminants and making the solder flow better. New solder usually contains a flux core, but adding extra refreshes the old solder as well. When you're soldering, make sure you hold the iron on the component leg and the board to heat both at the same time. Now the component is soldered back in properly with no more movement on the pins in the",
+      "tags": [
+        "soguk lehim duzelt",
+        "yeniden erit",
+        "reflow",
+        "tazele",
+        "lehim yenile",
+        "rotus"
+      ]
+    },
+    {
+      "clip_id": "SUREKLILIK_01",
+      "source_url": "https://www.youtube.com/watch?v=iIQ14vTxVK0&t=28s",
+      "youtube_id": "iIQ14vTxVK0",
+      "start_s": 28,
+      "end_s": 78,
+      "title": "Multimetre ile süreklilik (bip) testi",
+      "transcript": "open circuit as there is no continuity. The appliance will not work properly until that component is replaced. To test a component for continuity, first set the multimeter to the ohms or resistance with tone setting. Safely disconnect the power and remove the wires or connectors. Now remove the component or isolate it. Next, touch each probe to each component terminal. If there is no continuity, then the multimeter will display OL or open loop. This means the component will need to be replaced. If there is continuity, you'll get a reading above 0 ohms,",
+      "tags": [
+        "multimetre",
+        "avometre",
+        "sureklilik",
+        "bip testi",
+        "kisa devre",
+        "baglanti kontrol",
+        "olcum"
+      ]
+    },
+    {
+      "clip_id": "SMD_01",
+      "source_url": "https://www.youtube.com/watch?v=wUyetZ5RtPs&t=0s",
+      "youtube_id": "wUyetZ5RtPs",
+      "start_s": 0,
+      "end_s": 58,
+      "title": "SMD entegre sürükleme (drag) lehimleme",
+      "transcript": "This video will give a quick demonstration of drag soldering on a.5 mm pitch surface mount chip. Drag soldering involves simply dragging the soldering iron across the pins rather than soldering each pin at a time. I've already tacked opposing corners of this FT232 RL. And now I'm going to bridge two of the pins on the end. This is my trick to use just the right amount of solder. It's very easy to create a lot of bridges otherwise. Now apply liquid flux to the pins. The flux helps clean the joints and also to spread the heat around. It's actually easier to use a huge tip rather than a small one. The key to this process is keeping multiple pins hot at once. So, if I use a smaller tip, I'll typically use the side of the tip rather than the very end of it. Ideally, you would drag along the toes or ends of the pins, but sometimes you'll have to drag along what I'll call the ankles in order to grab some solder bridges. The important thing is to pass along the pins several times. Even if it looks",
+      "tags": [
+        "smd",
+        "drag",
+        "surukleme",
+        "ince bacak",
+        "yuzey montaj",
+        "qfp",
+        "smd entegre"
+      ]
+    },
+    {
+      "clip_id": "SMD_KOPRU_01",
+      "source_url": "https://www.youtube.com/watch?v=9SboSxxRpfY&t=0s",
+      "youtube_id": "9SboSxxRpfY",
+      "start_s": 0,
+      "end_s": 52,
+      "title": "SMD bacaklar arası köprüyü fitil ve pasta ile giderme",
+      "transcript": "if you have a chip with a bunch of bridging like this you can try to get rid of it with a copper braid you just put it there over the bridging area and heat it with the iron trying not to move it because you don't want to break the pads so that first bridging is gone now I can go for this next one let's put some bridging back what if we don't have a copper braid on hand well if we have some flux in this case I'm gonna use flux paste I probably took more than I need if you apply flux paste here flux helps solder flow where it's meant to on the metal and not so much anywhere else",
+      "tags": [
+        "smd kopru",
+        "entegre bacak kopru",
+        "bacaklar arasi kopru",
+        "ince bacak kopru",
+        "smd bacak yapisti"
+      ]
+    },
+    {
+      "clip_id": "KOPRU_01",
+      "source_url": "https://www.youtube.com/watch?v=WzZD_aBsk38&t=865s",
+      "youtube_id": "WzZD_aBsk38",
+      "start_s": 865,
+      "end_s": 910,
+      "title": "Delikli kartta iki bacak birbirine lehimlendi",
+      "transcript": "Eee burada şöyle bir harit verelim mesela fazla leyim yaptınız buradaki bacak birleşti ne yapmamız gerekiyor bu noktada L ppı kullanmanız gerekiyor tekrardan bur iice ısıtıyorum görmüş olduğunuz gibi tamamen sıvı halde pompam kurdum daha sonra buraya getirip basıyorum gördüğünüz gibi biraz azaldı Bu işlemi tekrar uyguluyorum buradaki pompasın iyi çalışması için bu kısma tamamen Yakınlaştır gerekiyor uat Kolay kol yakem deil y biraz değdirebilir şu şekilde çektiğimde bein Ponpon temizliyorum şu şekilde burada görmüş olduğunuz gibi iki",
+      "tags": [
+        "kopru",
+        "birbirine yapisti",
+        "bacaklar birlesti",
+        "iki bacak",
+        "kisa devre lehim",
+        "lehim tasti"
+      ]
+    },
+    {
+      "clip_id": "IYI_LEHIM_01",
+      "source_url": "https://www.youtube.com/watch?v=WzZD_aBsk38&t=441s",
+      "youtube_id": "WzZD_aBsk38",
+      "start_s": 441,
+      "end_s": 500,
+      "title": "İyi lehim nasıl yapılır: az ama yeterli lehim",
+      "transcript": "ve lehimleme aşamasına geçebilirsiniz şimdi leim yaparken dikkat etmemiz gereken nokta şu ilk olarak olarak havamız buradaki leyim yüzeyine tamamen değmesi gerekiyor Yani şöyle ucuyla bir Değme gerçekleştirdiğinizde buradaki leim düzgün olmayacaktır Çünkü Oranın iyi ısınması gerekiyor lehimi tutabilmesi için ilk olarak Havamızı şöyle yandan tam olarak yüzeye değdiriyorum leyim telimizi daha sonra değdim direkt erimeye başlıyor zaten burada lehimi çok oraya koymamanız gerekiyor Eğer oraya çok fazla leem koyarsanız hatta örnek gösterelim şurada mesela lehim fazla koyduğunda şu şekilde bir Top şeklinde bir Eee lehimleme olacaktır Bu çok uygun değildir hem dar alanlarda diğer bacaklara değecektir Eee hem de bazı noktalarda soğumadan dolayı çatlamalar oluşturacaktır yani ne kadar az lehim koyarsanız o kadar iyi ama buradaki yüzeyin de tamamen örtülmesi gerekiyor ilk beyimizi yaptıktan sonra bacakları keselim yan keski yardımıyla öle lehimin",
+      "tags": [
+        "iyi lehim",
+        "dogru lehim",
+        "nasil lehim",
+        "lehim yapma",
+        "top lehim",
+        "fazla lehim",
+        "konik",
+        "parlak lehim"
+      ]
+    },
+    {
+      "clip_id": "KONDANSATOR_YON_01",
+      "source_url": "https://www.youtube.com/watch?v=WzZD_aBsk38&t=610s",
+      "youtube_id": "WzZD_aBsk38",
+      "start_s": 610,
+      "end_s": 670,
+      "title": "Elektrolitik kondansatörün yönü (uzun bacak +)",
+      "transcript": "kondansatörler imizde bir bacak uzun bir bacak kısa devre üzerinde e şurada görmüş olduğunuz yuvarlaklara takacağız kondansatörler imizi Toplamda 4 adet var E buradaki dairelerin bir tarafı çizgili bir tarafı boş çizgili olan kısım eksi anlamına gelmekte kondansatörler imizde kısa bacak ek aynı zamanda kondansatör üzerine şurada bir tarafında çizgi vardır eksi aşağı doğru eksi çizgisi Bu da yine eki bacağın oradaki ilgili bacak olduğunu gösteriyor ilk konduz takalım şu en aşağıdan başlayalım uzun bacak ı kısa bacak eksi ve aynı zamanda eksi bacakta taralı kısma gelecek şu şekilde taktıktan sonra kör taktıktan sonra şöyle yana doğru yatırabilirsiniz Orada yatması için bir yer var daha sonra devreye çevirip yine kondan düşmemesi için bir bacağını arkaya Bir bacağını öne kıvırıyorum ve leyim işlemini gerçekleştiriyorum Eee dirençlerde yön yoktu yani dirençleri",
+      "tags": [
+        "kondansator",
+        "kapasitor",
+        "elektrolitik",
+        "kutup",
+        "yonu",
+        "eksi serit",
+        "capacitor"
+      ]
+    },
+    {
+      "clip_id": "LED_YON_01",
+      "source_url": "https://www.youtube.com/watch?v=WzZD_aBsk38&t=818s",
+      "youtube_id": "WzZD_aBsk38",
+      "start_s": 818,
+      "end_s": 865,
+      "title": "LED'in yönü: uzun bacak artı",
+      "transcript": "şöyle bir ayrıntı var yine yönlü bir eleman Yani sağ bacak Sol bacak farkı var bir bacağı uzun bir bacağı kısa uzun olan bacağımız artı Kısa olan bacağımız da eksi Devrem üzerinde baktığımızda ledler çevresinde yer alıyor şurada görmüş olduğunuz gibi yuvarlaklar hepsinin üzer led yazıyor zaten burada dikkat edilmesi gereken nokta e ledim artı bacağı Yani uzun bacağı çam ağacımızın üst kısmına gelmesi gerekiyor Yani şu şekilde zaten e buradaki şekil üzerinde de küçük bir artı işareti var şu şekilde takıyoruz tam oturmasını sağladıktan sonra şöle bacaklar yine sağa sola açıp değim işlemini gerçekleştirebiliriz",
+      "tags": [
+        "led",
+        "led yonu",
+        "uzun bacak",
+        "anot",
+        "katot",
+        "led yanmiyor"
+      ]
+    },
+    {
+      "clip_id": "LEHIM_TELI_01",
+      "source_url": "https://www.youtube.com/watch?v=dUeKsQ0mcSI&t=20s",
+      "youtube_id": "dUeKsQ0mcSI",
+      "start_s": 20,
+      "end_s": 70,
+      "title": "Lehim teli seçimi: 60/40 alaşım, 0.75 ve 1.2 mm",
+      "transcript": "beğenirsiniz ve faydalı olur Öncelikle lehim telleri Kalay ve kurşunun karışımıyla meydana gelmiş yumuşak bir iletkendir arkadaşlar lehim tellerinin kesitleri 0.75 1.2 milim şöyle yan yana göstereyim arkadaşlar ince ve hassas elektronik kartlar için 0.75 milim lehimleme yapılırken rahat bir şekilde kullanım alanına sahip olan yerlerde kalın yani 1.2 milim lehim teli kullanılabilir arkadaşlar lehim telinin üzerinde % 60 Kalay % 40 Kurşun bulunmalıdır ki lehim güzel yapışsın kullanacağımız lehim telinin üzerinde mutlaka TSE onayı olması gerekiyor arkadaşlar piyasada bulunan her lehim",
+      "tags": [
+        "lehim teli",
+        "hangi tel",
+        "60 40",
+        "kalay",
+        "kursunlu",
+        "kursunsuz",
+        "tel kalinligi",
+        "mm tel"
+      ]
+    },
+    {
+      "clip_id": "TEMIZ_YUZEY_01",
+      "source_url": "https://www.youtube.com/watch?v=dUeKsQ0mcSI&t=101s",
+      "youtube_id": "dUeKsQ0mcSI",
+      "start_s": 101,
+      "end_s": 150,
+      "title": "Lehimden önce yüzey temizliği",
+      "transcript": "edeceğimiz ikinci bir nokta lehim yapacağımız zeminin temiz olması ve gerçekten iletken olması arkadaşlar lehim yapacağımız iletken kablonun veya Bakırın uçlarının temiz olması ve parlak olması gerekmektedir oksitlenmiş veya bakır özelliğini kaybetmiş iletkenlerde lehim yapmak gerçekten zordur Bazı ince kabloları soyduğum bakır gibi gözükse de aslında çakmağı tuttuğumuzda yanarak yok olduğunu görmekteyiz bu yüzden de Lehim yaparken tutmamasından sürekli şikayet etmekteyiz arkadaşlar Aslında lehim telimiz sağlam lehim makinemiz Sağlam",
+      "tags": [
+        "temiz yuzey",
+        "yuzey temizligi",
+        "kirli",
+        "pas",
+        "bakir yuzey",
+        "yag",
+        "yuzey hazirlik"
+      ]
+    },
+    {
+      "clip_id": "SOGUTMA_01",
+      "source_url": "https://www.youtube.com/watch?v=dUeKsQ0mcSI&t=388s",
+      "youtube_id": "dUeKsQ0mcSI",
+      "start_s": 388,
+      "end_s": 424,
+      "title": "Lehime üflemeyin, kendi soğusun",
+      "transcript": "ybilginn için üflemeye ceğiz arkadaşlar kendi kendine soğumasını bekleyeceğiz Lehim yaparken lehim üzerine üflendiği anda pütür pütür olacaktır ve sağlıklı bir lehim olmayacaktır bu O yüzden kendi sıcaklığında soğumasını beklememiz gerekmektedir Evet arkadaşlar şimdi arkalarına destek lehimler de atalım [Müzik] Evet arkadaşlar görmüş olduğunuz gibi",
+      "tags": [
+        "ufle",
+        "uflemek",
+        "sogutma",
+        "sogusun",
+        "hizli sogut",
+        "bekle"
+      ]
+    },
+    {
+      "clip_id": "STAND_SUNGER_01",
+      "source_url": "https://www.youtube.com/watch?v=2biEg8uS3FY&t=75s",
+      "youtube_id": "2biEg8uS3FY",
+      "start_s": 75,
+      "end_s": 135,
+      "title": "Havya standı ve süngeri: ıslak değil nemli",
+      "transcript": "edebilmeniz etrafa zarar vermesini engellemeniz gerekiyor Bu yüzden de stantlar son derece önemli bu setin içerisindeki stantta çok rahatlıkla ihtiyacınızı görebilecek basit bir ürün gördüğünüz gibi 2 dakikada hemen Kullanıma hazır hale geliyor Şuradaki metal boruyu buradaki plastiğin içine soktuktan sonra bunu yerine oturtup civatasını takmanız yeterli bunun yanından Bir de Sünger geliyor özellikle yeni başlayan kişilerin bu süngeri yanlış kullandığını görüyorum onu da şöyle kullanmamız lazım Burada bildiğimiz çeşme suyu var bunu suyun içine soktuktan sonra iyice ıslandı Emin olup sonra tamamen sıkmamız gerekiyor Yani nemli kalacak bu cıvık cıvık ıslak bir şekilde bırakmayacağız sıcak havayı buna değdirdiğimiz zaman onu şoklamamız gerekiyor böyle nemli olması yeterli göçünüzün yettiği kadar Bunu sıkıyorsunuz daha sonra da yerine koyduktan sonra artık Memi gidene kadar bu bezi hamile temizlemek için kullanabiliriz standınız bu şekildeydi",
+      "tags": [
+        "sunger",
+        "nemli",
+        "islak sunger",
+        "havya standi",
+        "stand",
+        "havya altligi"
+      ]
+    },
+    {
+      "clip_id": "GUVENLIK_YANIK_01",
+      "source_url": "https://www.youtube.com/watch?v=3ht_JmfaCNM&t=19s",
+      "youtube_id": "3ht_JmfaCNM",
+      "start_s": 19,
+      "end_s": 61,
+      "title": "Sıcak havya güvenliği: stand ve yanıcı maddeler",
+      "transcript": "need to consider chemical effects because we're working with some materials that may be toxic and we want to make sure that we treat those properly. So, to begin with, we'll talk about the iron itself. Now, the iron is is very hot. This is uh set at 650° F. At this temperature you get an instant third-degree burn if it comes in contact with your skin. So, first be sure to grip the soldering iron by its insulating grip. Second, make sure that you're working with a proper stand so that when you're not using your iron, you can safely leave it unattended without having to worry about it running into a rolling into some flammable materials. And third, keep an eye on your your work surface. You want to make sure that you're on something that's not",
+      "tags": [
+        "yanik",
+        "yaktim",
+        "elimi yaktim",
+        "sicak havya",
+        "yangin",
+        "guvenlik",
+        "parmak",
+        "yanici"
+      ]
+    },
+    {
+      "clip_id": "KURSUN_01",
+      "source_url": "https://www.youtube.com/watch?v=3ht_JmfaCNM&t=61s",
+      "youtube_id": "3ht_JmfaCNM",
+      "start_s": 61,
+      "end_s": 106,
+      "title": "Kurşun zehirliliği: el yıkama, çocuklar",
+      "transcript": "going to catch fire very easily. So, don't do soldering on your carpet. Try to keep papers and cardboards away and any kind of flammable liquids. Now, let's talk about chemicals. Now, as you know, most solders that are in common use today do contain lead and lead is known to be toxic to the human body as any heavy metal would be. Uh so, it's important to make sure that the uh lead isn't allowed to be ingested by anyone and that really uh mainly means babies. You don't want to let a toddler or someone else near lead solder. And so, be sure that your work area is kept free of any debris and that your your young children are kept away from uh your work area. And and I I guess a more a less important point is the fumes",
+      "tags": [
+        "kursun",
+        "zehirli",
+        "zehir",
+        "el yika",
+        "cocuk",
+        "toksik",
+        "yemek"
+      ]
+    },
+    {
+      "clip_id": "DUMAN_01",
+      "source_url": "https://www.youtube.com/watch?v=3ht_JmfaCNM&t=106s",
+      "youtube_id": "3ht_JmfaCNM",
+      "start_s": 106,
+      "end_s": 161,
+      "title": "Lehim dumanı: havalandırma ve duman emici",
+      "transcript": "that um are generated when you solder. The the flux creates a smoke and the smoke is an irritant. If you're If you're exposed to it for long enough, you'll begin to develop sore throat and you may get some irritation in your in your lungs. So, you don't want to breathe the the vapors for very long. So, make sure you're in a well-ventilated area or control the vapors in some way. Uh if you're doing a lot of soldering, you may want to consider a fume extractor. Uh this is an inexpensive part. This works using uh an activated carbon filter. And the carbon filter uh acts to as as an adsorbent which can stick the vapor particles directly to the the the filter. And this will last many many months and it will greatly abate any kind of solder vapor. And finally, there's also a minor concern with the lead that as you solder, tiny particles of lead oxide may become formed. So, that's another reason",
+      "tags": [
+        "duman",
+        "koku",
+        "havalandirma",
+        "duman emici",
+        "fan",
+        "solumak",
+        "nefes"
+      ]
+    },
+    {
+      "clip_id": "FALLBACK_01",
+      "source_url": "https://www.youtube.com/watch?v=WzZD_aBsk38&t=11s",
+      "youtube_id": "WzZD_aBsk38",
+      "start_s": 11,
+      "end_s": 43,
+      "title": "Bu soruya uygun klip yok: lehim setine genel giriş",
+      "transcript": "Merhaba arkadaşlar ben robotistan İlge Yeni bir video ile tekrar karşınızdayım bugün sizler için oluşturduğumuz lame kitini inceleyeceğiz kiim incelerken aynı zamanda nasıl lame yapılır Bunu öğreneceğiz e Hem yeni başlayanlar için hem de daha önceden lan bilgisi olan ancak ekipman sahibi olmayanlar için oluşturduğumuz bir kit e Temel leyim ihtiyaçlarınızı karşılayacak ekipmanlar içerisinde mevcut şimdi kiim bir inceleyelim bakalım içerisinden neler çıkacak kutuyu açtığımızda Havya",
+      "tags": [
+        "genel",
+        "giris",
+        "fallback"
+      ]
+    }
+  ]
+}

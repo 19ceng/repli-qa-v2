@@ -1,0 +1,13 @@
+{
+  "cleanUrls": true,
+  "functions": {
+    "api/decide.py": {
+      "includeFiles": "{src/**,catalog.json}",
+      "maxDuration": 10
+    },
+    "api/diagnose.py": {
+      "includeFiles": "{src/**,catalog.json,teshis.json}",
+      "maxDuration": 10
+    }
+  }
+}
