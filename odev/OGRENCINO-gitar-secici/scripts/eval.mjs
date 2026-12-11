@@ -38,8 +38,22 @@ async function run(mode, cases, catalog, opts) {
       });
       llm = (q, cat) => { usage.llm_calls++; return select(q, cat); };
     }
-    const r = await decide(c.query, { catalog, llm, timeoutMs: opts.timeoutMs });
-    const row = { id: c.id, type: c.type, query: c.query, expected: c.expected, ...r, ...usage };
+    let r;
+    let rtt_ms = null;
+    if (mode !== 'keyword' && opts.url) {
+      // Canlı site: POST <url>/api/decide. Token sayıları X-LLM-Usage başlığından gelir.
+      const t0 = performance.now();
+      const res = await fetch(new URL('/api/decide', opts.url), {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q: c.query }),
+      });
+      rtt_ms = Math.round(performance.now() - t0);
+      r = await res.json();
+      const [input, output, thought, calls] = (res.headers.get('x-llm-usage') || '0,0,0,0').split(',').map(Number);
+      Object.assign(usage, { input, output, thought, llm_calls: calls });
+    } else {
+      r = await decide(c.query, { catalog, llm, timeoutMs: opts.timeoutMs });
+    }
+    const row = { id: c.id, type: c.type, query: c.query, expected: c.expected, ...r, ...usage, rtt_ms };
     if (mode === 'keyword') row.llm_calls = 0; // gerçek çağrı yapılmadı
     rows.push(row);
     process.stdout.write(`[${mode}] ${String(i + 1).padStart(2)}/${cases.length} ${row.clip_id === c.expected ? 'OK ' : 'YANLIŞ'} ${row.layer.padEnd(8)} ${row.latency_ms} ms  ${c.id}\n`);
@@ -86,7 +100,9 @@ function wrongTable(rows) {
     ...rows.map((r) => `| ${r.id} | ${r.type} | ${esc(r.query) || '_(boş)_'} | ${r.expected} | ${r.clip_id} | ${r.layer} | ${esc(r.reason)} |`)].join('\n');
 }
 
-function report({ date, model, timeoutMs, delayMs, kw, hy, sKw, sHy }) {
+function report({ date, model, timeoutMs, delayMs, kw, hy, sKw, sHy, url }) {
+  const rtts = hy.map((r) => r.rtt_ms).filter((x) => x != null);
+  const rttLine = rtts.length ? `\n- Canlı site: ${url} · ağ dahil tur süresi ort. ${Math.round(rtts.reduce((a, b) => a + b, 0) / rtts.length)} ms, en çok ${Math.max(...rtts)} ms (tablodaki gecikme = sunucudaki latency_ms)` : '\n- Mod: yerel (decide() bu bilgisayarda çağrıldı)';
   return `# eval_report.md — gitar-secici
 
 Bu dosya \`npm run eval\` ile otomatik üretildi. Elle düzenlenmedi.
@@ -96,7 +112,7 @@ Bu dosya \`npm run eval\` ile otomatik üretildi. Elle düzenlenmedi.
 - Model: \`${model}\` (Gemini Interactions API, thinking_level=minimal)
 - Zaman aşımı: ${timeoutMs} ms · çağrılar arası bekleme: ${delayMs} ms
 - Fiyat: $${PRICE_PER_M.input} / 1M giriş, $${PRICE_PER_M.output} / 1M çıktı+düşünme (ücretli katman). Ücretsiz katmanda gerçek ödeme: **$0**.
-- Token sayıları API cevabındaki \`usage\` alanından alındı (tahmin değil).
+- Token sayıları API cevabındaki \`usage\` alanından alındı (tahmin değil).${rttLine}
 
 ## 1. Ana sonuç: anahtar kelime + Gemini
 
@@ -161,21 +177,22 @@ async function main() {
   const catalog = readJson('catalog.json');
   const { cases } = readJson('tests/golden_eval.json');
   const apiKey = process.env.GEMINI_API_KEY;
+  const url = process.env.EVAL_URL || ''; // verilirse ikinci mod canlı siteye gider (anahtar sunucuda)
   const model = process.env.GEMINI_MODEL || DEFAULT_MODEL;
   const timeoutMs = Number(process.env.ROUTER_TIMEOUT_MS) || DEFAULT_TIMEOUT_MS;
   const delayMs = Number(process.env.EVAL_DELAY_MS) || 7000;
-  if (!apiKey) {
+  if (!apiKey && !url) {
     console.error('GEMINI_API_KEY yok: .env dosyasına yazın (.env.example\'a bakın). Eval durdu.');
     process.exit(1);
   }
 
   const kw = await run('keyword', cases, catalog, { timeoutMs });
-  const hy = await run('hybrid', cases, catalog, { apiKey, model, timeoutMs, delayMs });
+  const hy = await run('hybrid', cases, catalog, { apiKey, model, timeoutMs, delayMs, url });
   const sKw = withErrors(summarize(kw, catalog), []);
   const sHy = withErrors(summarize(hy, catalog), hy);
 
   const date = new Date().toISOString();
-  fs.writeFileSync(path.join(ROOT, 'eval_report.md'), report({ date, model, timeoutMs, delayMs, kw, hy, sKw, sHy }));
+  fs.writeFileSync(path.join(ROOT, 'eval_report.md'), report({ date, model, timeoutMs, delayMs, kw, hy, sKw, sHy, url }));
   fs.writeFileSync(path.join(ROOT, 'eval_results.json'), JSON.stringify({ date, model, timeoutMs, keyword: kw, hybrid: hy }, null, 2));
   if (sHy.llmErrors) console.log(`UYARI: ${sHy.llmErrors}/${sHy.llmCalls} LLM çağrısı hata verdi ${sHy.llmErrorKinds}`);
   console.log(`\nTop-1: keyword ${pct(sKw.top1)} | keyword+Gemini ${pct(sHy.top1)} | p95 ${sHy.latency.p95} ms | sorgu başı ${usd(sHy.cost.avg)}`);
