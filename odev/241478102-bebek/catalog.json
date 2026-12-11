@@ -1,0 +1,247 @@
+[
+  {
+    "clip_id": "FALLBACK",
+    "source_url": "./README.md",
+    "start_s": 0,
+    "end_s": 10,
+    "title": "Uygun kayıt bulunamadı",
+    "transcript": "Cevap havuzunda bu soruyu doğrudan karşılayan bir kayıt bulunamadı. Rehberden başka bir soru seçebilir veya sorunu farklı kelimelerle tekrar yazabilirsin.",
+    "tags": [],
+    "audio_url": "./media/FALLBACK.wav"
+  },
+  {
+    "clip_id": "S045",
+    "source_url": "https://www.kentandmedwaylms.nhs.uk/relationship-joys-and-stresses",
+    "start_s": 0,
+    "end_s": 11.3,
+    "title": "Bebek sahibi olmaya hazır oluşumuz farklıysa nasıl konuşabiliriz?",
+    "transcript": "Sakin bir zamanda ebeveynlik konusunda her birinizin umutlarını ve kaygılarını konuşun. Zamanlama, destek ve sorumluluk paylaşımı konularını ayrı ayrı ele almak görüşmeyi kolaylaştırabilir.",
+    "tags": [
+      "Bebek sahibi olmaya hazır oluşumuz farklıysa nasıl konuşabiliriz"
+    ],
+    "audio_url": "./media/S045.wav"
+  },
+  {
+    "clip_id": "S049",
+    "source_url": "https://hsgm.saglik.gov.tr/depo/Yayinlarimiz/Rehberler/AILE_HEKIMLIGI_REHBERI_2025.pdf#page=46",
+    "start_s": 0,
+    "end_s": 11.34,
+    "title": "Aile hekimi gebelik öncesi danışmanlık verebilir mi?",
+    "transcript": "Aile hekiminize gebelik öncesi danışmanlık için başvurabilirsiniz. Sağlık öykünüz ve riskleriniz üzerinden ilk değerlendirme yapılabilir, gerektiğinde ilgili birime yönlendirilebilirsiniz.",
+    "tags": [
+      "Aile hekimi gebelik öncesi danışmanlık verebilir mi"
+    ],
+    "audio_url": "./media/S049.wav"
+  },
+  {
+    "clip_id": "S001",
+    "source_url": "https://doi.org/10.1097/AOG.0000000000003013",
+    "start_s": 0,
+    "end_s": 10.82,
+    "title": "Gebelik planlamadan önce hangi doktora gitmeliyiz?",
+    "transcript": "Gebelik öncesi görüşme için aile hekiminiz veya kadın hastalıkları ve doğum uzmanıyla başlayabilirsiniz. Hastalık öykünüz, ilaçlarınız ve önceki gebelikleriniz görüşmede değerlendirilir.",
+    "tags": [
+      "Gebelik planlamadan önce hangi doktora gitmeliyiz"
+    ],
+    "audio_url": "./media/S001.wav"
+  },
+  {
+    "clip_id": "S155",
+    "source_url": "https://www.sogc.org/common/Uploaded%20files/ACSC/ACSC2024/gui441CPG2309E.pdf",
+    "start_s": 0,
+    "end_s": 13.1,
+    "title": "NST sırasında bebeğin hareket etmemesi durumunda ne olur?",
+    "transcript": "Bebek uykudayken kaydın değerlendirilmesi için daha fazla zaman gerekebilir. Sonucu gebelik haftası ve diğer bulgularla birlikte değerlendiren ekip, kaydın uzatılması veya ek inceleme gerekip gerekmediğine karar verir.",
+    "tags": [
+      "NST sırasında bebeğin hareket etmemesi"
+    ],
+    "audio_url": "./media/S155.wav"
+  },
+  {
+    "clip_id": "S159",
+    "source_url": "https://www.nhs.uk/pregnancy/common-symptoms/pelvic-pain/",
+    "start_s": 0,
+    "end_s": 11.62,
+    "title": "Son haftalarda kasık ve kalça baskısını doktora nasıl anlatayım?",
+    "transcript": "Baskının yerini, ne zaman başladığını, yürürken veya yatakta dönerken değişip değişmediğini ve günlük hareketlerinizi nasıl etkilediğini anlatın. Ebe veya hekim gerekirse fizyoterapiye yönlendirebilir.",
+    "tags": [
+      "gebelik sonunda kasık ve kalçaya baskı"
+    ],
+    "audio_url": "./media/S159.wav"
+  },
+  {
+    "clip_id": "S228",
+    "source_url": "https://www.nhsbt.nhs.uk/cord-blood-bank/about-donation/public-and-private-cord-blood-banks/",
+    "start_s": 0,
+    "end_s": 13.34,
+    "title": "Kordon kanı bağışıyla özel saklama arasındaki farkı nereden öğrenebilirim?",
+    "transcript": "Kamu bankasına bağışlanan örnek uygun bir hasta veya onaylı araştırmalar için kullanılabilir. Özel saklama, örneğin aile için ayrıldığı ücretli hizmettir. Yerel başvuru koşullarını doğum hastanenizden ve kordon kanı bankasından teyit edin.",
+    "tags": [
+      "kordon kanı bağışı ve özel saklama farkı"
+    ],
+    "audio_url": "./media/S228.wav"
+  },
+  {
+    "clip_id": "S199",
+    "source_url": "https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/breastfeeding/expressing-breast-milk/",
+    "start_s": 0,
+    "end_s": 12.66,
+    "title": "Doğumdan sonra sağım pompasına ihtiyaç olup olmadığını ne zaman değerlendirmeliyiz?",
+    "transcript": "Doğumdan sonra bebek memeyi tutmakta zorlanırsa veya anneyle ayrı kalırsa süt sağma ihtiyacını ekiple erken konuşun. Ebe veya emzirme danışmanı, elle sağmanın mı pompanın mı uygun olacağını değerlendirmenize yardımcı olabilir.",
+    "tags": [
+      "doğumdan sonra süt sağım pompasına ihtiyaç"
+    ],
+    "audio_url": "./media/S199.wav"
+  },
+  {
+    "clip_id": "S281",
+    "source_url": "https://www.nhs.uk/mental-health/conditions/postnatal-depression/",
+    "start_s": 0,
+    "end_s": 13.06,
+    "title": "Bebeğe bağlanmakta zorlandığımı sağlık çalışanına nasıl anlatabilirim?",
+    "transcript": "Bebeğe yakınlık kurmakta ne zamandır zorlandığınızı ve bunun bakım ile uykunuzu nasıl etkilediğini aile hekiminize veya ebenize açıkça söyleyin. Örneğin “Bebeğimin bakımını yapıyorum ama ona karşı yakınlık hissetmekte zorlanıyorum” diyebilirsiniz.",
+    "tags": [
+      "Bebeğe bağlanmakta zorlandığımı sağlık çalışanına nasıl anlatabilirim"
+    ],
+    "audio_url": "./media/S281.wav"
+  },
+  {
+    "clip_id": "S307",
+    "source_url": "https://enabiz.gov.tr/document/User_Manual.pdf",
+    "start_s": 0,
+    "end_s": 11.98,
+    "title": "Sarılık kontrolünden sonra tekrar test istenirse sonuçları nereden izlerim?",
+    "transcript": "Sonuç sisteme işlendiğinde e-Nabız’da çocuğunuzun kaydındaki Tahlillerim bölümünü kontrol edebilirsiniz. Tekrar testin nerede yapılacağını, sonucun ne zaman çıkacağını ve kimin değerlendireceğini testi isteyen birime sorun.",
+    "tags": [
+      "Sarılık kontrolünden sonra tekrar test istenirse sonuçları nereden izlerim"
+    ],
+    "audio_url": "./media/S307.wav"
+  },
+  {
+    "clip_id": "S282",
+    "source_url": "https://www.sabp.nhs.uk/our-services/addressing-fear-loss-and-trauma-afloat/birth-trauma",
+    "start_s": 0,
+    "end_s": 11.26,
+    "title": "Doğumla ilgili istenmeyen anılar tekrar ediyorsa nereden destek alabilirim?",
+    "transcript": "Doğumu yeniden yaşıyor gibi hissettiğiniz anları, kâbusları veya kaçındığınız durumları aile hekiminize ya da doğum yaptığınız ekibe anlatın. Doğum travması konusunda deneyimli ruh sağlığı desteğine yönlendirme isteyin.",
+    "tags": [
+      "Doğumla ilgili istenmeyen anılar tekrar ediyorsa nereden destek alabilirim"
+    ],
+    "audio_url": "./media/S282.wav"
+  },
+  {
+    "clip_id": "S398",
+    "source_url": "https://www.healthychildren.org/English/tips-tools/ask-the-pediatrician/Pages/Is-it-safe-for-my-baby-to-travel-in-a-car-seat-a-few-hours-at-a-time.aspx",
+    "start_s": 0,
+    "end_s": 11.9,
+    "title": "Uzun yol boyunca bebeğin bakım molalarını nasıl planlayalım?",
+    "transcript": "Uzun yola çıkmadan önce bez ve beslenme için güvenli duraklar seçin. Durduğunuzda bebeği koltuktan çıkarın, hareket hâlindeki araçta koltukta bağlı tutun. Varınca uykusu sürüyorsa düz, güvenli uyku yüzeyine taşıyın.",
+    "tags": [
+      "Uzun yol boyunca bebeğin bakım molalarını nasıl planlayalım"
+    ],
+    "audio_url": "./media/S398.wav"
+  },
+  {
+    "clip_id": "S361",
+    "source_url": "https://www.cdc.gov/hygiene/about/about-breast-pump-hygiene.html",
+    "start_s": 0,
+    "end_s": 11.22,
+    "title": "Pompa parçalarının temizlik talimatını nerede bulurum?",
+    "transcript": "Pompanın kullanım kılavuzunda hangi parçaların ayrılacağına ve yıkanacağına bakın. Sütle temas eden parçaların her kullanımdan sonra nasıl temizleneceğini CDC’nin pompa hijyeni rehberinden kontrol edebilirsiniz.",
+    "tags": [
+      "Pompa parçalarının temizlik talimatını nerede bulurum"
+    ],
+    "audio_url": "./media/S361.wav"
+  },
+  {
+    "clip_id": "S473",
+    "source_url": "https://www.cdc.gov/school-health-conditions/media/pdfs/20_316712-A_FA_guide_508tag.pdf",
+    "start_s": 0,
+    "end_s": 13.26,
+    "title": "Dışarıda yiyecek paylaşırken alerji bilgisini aileye nasıl aktaralım?",
+    "transcript": "Alerjenin adını ve çocuğa sunulmaması gereken yiyecekleri açıkça söyleyin. İçeriği belli olmayan yiyeceği paylaşmadan önce etiketi ve hazırlanma koşullarını kontrol edin. Varsa yazılı alerji planını bakım verenlere verin.",
+    "tags": [],
+    "audio_url": "./media/S473.wav"
+  },
+  {
+    "clip_id": "S519",
+    "source_url": "https://www.nhs.uk/conditions/night-terrors/",
+    "start_s": 0,
+    "end_s": 13.02,
+    "title": "Gece kâbusla uyanmak ile gece terörünü doktora nasıl tarif edebilirim?",
+    "transcript": "Olayın gecenin hangi saatinde olduğunu, çocuğun uyanıp uyanmadığını ve sabah hatırlayıp hatırlamadığını not edin. NHS’ye göre gece terörü çoğunlukla gecenin erken kısmındadır ve çocuk hatırlamayabilir; kâbustan sonra uyanıp anlatabilir.",
+    "tags": [],
+    "audio_url": "./media/S519.wav"
+  },
+  {
+    "clip_id": "S520",
+    "source_url": "https://www.healthiertogether.nhs.uk/child-under-5-years/snoring-obstructive-sleep-apnoea",
+    "start_s": 0,
+    "end_s": 12.86,
+    "title": "Düzenli horlama ve uykuda nefes duraklaması fark edersem kime başvurayım?",
+    "transcript": "Düzenli horlamayla birlikte nefes duraklamasını çocuk doktoruna bildirin. Ne sıklıkta olduğunu ve varsa gündüz uykululuğunu not edin. Sağlık ekibi gerekirse kulak burun boğaz veya uyku değerlendirmesine yönlendirir.",
+    "tags": [],
+    "audio_url": "./media/S520.wav"
+  },
+  {
+    "clip_id": "S503",
+    "source_url": "https://www.cdc.gov/act-early/milestones/4-years.html",
+    "start_s": 0,
+    "end_s": 12.38,
+    "title": "Dört yaşındaki çocuğum yaşadığı bir olayı anlatamıyorsa neyi gözlemleyelim?",
+    "transcript": "Gününden basit bir olay hakkında konuşurken neleri kendiliğinden anlattığını ve kısa sorulara nasıl yanıt verdiğini not edin. CDC, dördüncü yaş için gününden en az bir olayı anlatmayı gözlem listesine alır.",
+    "tags": [],
+    "audio_url": "./media/S503.wav"
+  },
+  {
+    "clip_id": "S536",
+    "source_url": "https://www.asha.org/practice-portal/clinical-topics/pediatric-feeding-and-swallowing/",
+    "start_s": 0,
+    "end_s": 12.1,
+    "title": "Çocuğum bir dokudaki yiyeceklerin hepsini reddediyor, kime danışalım?",
+    "transcript": "Belirli dokular sürekli reddediliyorsa çocuk doktoruna danışın. Kabul ettiği dokuları, öğün süresini ve öksürme ya da öğürme olup olmadığını anlatın. Gerekirse beslenme ve yutma değerlendirmesi yapılabilir.",
+    "tags": [],
+    "audio_url": "./media/S536.wav"
+  },
+  {
+    "clip_id": "S141",
+    "source_url": "https://www.nhs.uk/tests-and-treatments/amniocentesis/",
+    "title": "Amniyosentez önerildiyse riskleri ve alternatifleri kim açıklayabilir?",
+    "transcript": "Amniyosentez önerildiyse, testi öneren doktor veya ebe ile görüşün. Testin neden önerildiğini, olası yararlarını ve risklerini, başka hangi seçeneklerin değerlendirilebileceğini sorun. Sonucun ne anlama geleceğini ve karar için ne kadar süreniz olduğunu da görüşmede netleştirebilirsiniz.",
+    "tags": [
+      "amniyosentez danışmanlığı",
+      "amniyosentez seçenekleri"
+    ],
+    "start_s": 0,
+    "end_s": 22.775,
+    "audio_url": "./media/S141.wav"
+  },
+  {
+    "clip_id": "S149",
+    "source_url": "https://sapancadh.saglik.gov.tr/TR-783369/hasta-ve-hasta-yakinlarina-yonelik-bilgilendirme.html",
+    "title": "Kontrollerde tercüman veya refakatçi isteyebilir miyim?",
+    "transcript": "Kontrolden önce hastanenin hasta kabul birimine ulaşın. Hangi dilde veya işaret dilinde desteğe ihtiyaç duyduğunuzu söyleyin. Bir yakınınızın görüşmeye katılmasını da istiyorsanız, muayene için geçerli refakatçi uygulamasını aynı birimden teyit edin.",
+    "tags": [
+      "muayenede tercüman",
+      "dil desteği",
+      "refakatçi"
+    ],
+    "start_s": 0,
+    "end_s": 19.449,
+    "audio_url": "./media/S149.wav"
+  },
+  {
+    "clip_id": "S415",
+    "source_url": "https://www.royalberkshire.nhs.uk/media/yjqemk5o/complementary-feeding-weaning-your-baby_nov24.pdf#page=5",
+    "title": "Ailede vejetaryen besleniyoruz, bebek için diyetisyen desteğini nasıl buluruz?",
+    "transcript": "Bebeğiniz için vejetaryen beslenmeyi planlarken çocuk doktorunuzla görüşün ve çocuk beslenmesi alanında çalışan bir diyetisyene yönlendirme isteyin. Görüşmeye bebeğin yaşını ve şu anda tükettiği besinleri not alarak gidebilirsiniz. Bu kayıt kişiye özel beslenme planı vermez.",
+    "tags": [
+      "vejetaryen bebek",
+      "bebek beslenmesi",
+      "çocuk diyetisyeni"
+    ],
+    "start_s": 0,
+    "end_s": 21.203,
+    "audio_url": "./media/S415.wav"
+  }
+]

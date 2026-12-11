@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="tr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bebek · Ebeveyn rehberi</title>
+<style>
+* { box-sizing: border-box } body { margin: 0; background: #faf6ea; color: #243728; font: 1.05rem/1.55 system-ui,sans-serif }
+main { width: min(92%, 43rem); margin: 7vh auto } section { background: #f1eee3; padding: 1.5rem; border-radius: 1.5rem }
+h1 { line-height: 1.15; margin-top: 0 } button, input, select { font: inherit; border: 1px solid #718369; border-radius: .7rem; padding: .6rem .85rem }
+button { background: #cfdbc2; color: inherit; cursor: pointer } input, select, audio { width: 100%; margin: .35rem 0 .75rem }
+a { color: #28543a }  .doctor { display: block; width: min(100%, 26rem); aspect-ratio: 43 / 28; margin: .35rem auto 1rem; }
+.doctor svg { display: block; width: 100%; height: 100%; }
+.doctor-head, .doctor-mouth { transform-box: fill-box; transform-origin: center; }
+.doctor[data-mode="thinking"] .doctor-head, .doctor[data-speaking] .doctor-head { animation: doctor-nod 2.2s ease-in-out infinite; }
+.doctor[data-speaking] .doctor-mouth { animation: doctor-talk .38s ease-in-out infinite alternate; }
+.doctor-dots { display: none; }
+.doctor[data-mode="thinking"] .doctor-dots { display: block; animation: doctor-pulse 1.2s ease-in-out infinite; }
+@keyframes doctor-nod { 50% { transform: translateY(-3px) rotate(2deg); } }
+@keyframes doctor-talk { from { transform: scaleY(.35); } to { transform: scaleY(1.5); } }
+@keyframes doctor-pulse { 50% { opacity: .3; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .doctor * { animation: none !important; } } [hidden] { display: none }
+</style></head>
+<body><main>
+<p>Bebek · Ebeveyn rehberi</p>
+<section id="question"><h1>Aklında ne var?</h1>
+<form><label for="query">Sorunu yaz</label><input id="query" maxlength="500" placeholder="Gebelik, doğum veya çocuk bakımı"><button>Yanıtı bul</button></form>
+<label for="bank-search">Soru rehberinde ara</label><input id="bank-search" type="search" placeholder="Örneğin emzirme">
+<label for="examples">Soru rehberinden seç</label><select id="examples"><option value="">Soru seç</option></select>
+<p id="bank-count" role="status"></p>
+<p id="error" role="status"></p></section>
+<section id="thinking" hidden><h1>Yanıt aranıyor</h1><div class="doctor" id="thinking-doctor" role="img" aria-label="Yanıt arayan kadın doktor"></div></section>
+<section id="answer" hidden><h1 id="title" tabindex="-1"></h1><div class="doctor" id="answer-doctor" role="img" aria-label="Yanıtı seslendiren kadın doktor"></div><p id="playback" role="status"></p>
+<audio controls preload="auto"></audio><p><a id="source" rel="noopener noreferrer" target="_blank">Orijinal kaynağı aç</a></p>
+<p id="decision"></p><details><summary>Metni görüntüle</summary><p id="transcript"></p></details>
+<button id="back" type="button">Yeni soru sor</button></section>
+</main>
+<template id="doctor-art">
+<svg viewBox="0 0 430 280" aria-hidden="true">
+  <ellipse cx="215" cy="244" rx="109" ry="17" fill="#ccd3be"/>
+  <rect x="115" y="211" width="200" height="31" rx="15" fill="#b6c6a7"/>
+  <path d="M147 218v-39c0-20 15-36 36-40l32-5 32 5c21 4 36 20 36 40v39z" fill="#e4e6d7" stroke="#b2bba7" stroke-width="2"/>
+  <path d="M187 144h56l-5 73h-46z" fill="#8fa980"/>
+  <path d="m189 144-25 25 24 28 12-10m41-43 25 25-24 28-12-10" fill="none" stroke="#faf8ec" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M190 157c-11 12-13 42 6 45 10 1 15-6 16-15" fill="none" stroke="#4f6b54" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="213" cy="185" r="6" fill="#728975" stroke="#dae4cf" stroke-width="2"/>
+  <g class="doctor-head">
+    <circle cx="245" cy="66" r="18" fill="#553b32"/>
+    <ellipse cx="215" cy="98" rx="48" ry="48" fill="#49352d"/>
+    <rect x="202" y="125" width="27" height="27" rx="10" fill="#bf876d"/>
+    <ellipse cx="175" cy="109" rx="9" ry="11" fill="#d29479"/>
+    <ellipse cx="255" cy="109" rx="9" ry="11" fill="#d29479"/>
+    <ellipse cx="215" cy="106" rx="40" ry="43" fill="#e8ad8c"/>
+    <path d="M176 101c-5-29 10-47 38-48 25-1 45 18 43 45-12-8-24-20-30-30-12 16-35 27-51 33z" fill="#654739"/>
+    <path d="M187 91c12-4 22-12 28-21" fill="none" stroke="#876052" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="201" cy="106" r="3.5" fill="#3e5144"/>
+    <circle cx="229" cy="106" r="3.5" fill="#3e5144"/>
+    <path d="M186 101h23l-2 12h-17zm23 3h12m0-3h23l-4 12h-17z" fill="none" stroke="#516d56" stroke-width="2"/>
+    <circle cx="177" cy="120" r="2" fill="#f7d793"/>
+    <circle cx="253" cy="120" r="2" fill="#f7d793"/>
+    <ellipse class="doctor-mouth" cx="215" cy="128" rx="6" ry="2.7" fill="#8a4f46"/>
+  </g>
+  <rect x="190" y="187" width="58" height="42" rx="7" fill="#708c66" transform="rotate(-7 219 208)"/>
+  <rect x="196" y="191" width="46" height="31" rx="4" fill="#f7edcf" transform="rotate(-7 219 208)"/>
+  <path d="m202 203 27-3m-26 9 23-3" stroke="#a7af98" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="190" cy="214" r="8" fill="#d79b7d"/>
+  <circle cx="245" cy="211" r="8" fill="#d79b7d"/>
+  <g class="doctor-dots" fill="#829d73"><circle cx="307" cy="104" r="5"/><circle cx="323" cy="104" r="5"/><circle cx="339" cy="104" r="5"/></g>
+</svg>
+</template>
+<script type="module" src="./src/app.mjs?v=doctor-2"></script></body></html>
