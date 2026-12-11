@@ -29,6 +29,12 @@ Tutmayan tek eşik p95 gecikme. Neden, Gemini'nin ücretsiz katmanı: düşük h
 ## Katalog nasıl damıtıldı?
 Konu başına Türkçe videolar `yt-dlp` ile arandı, altyazıları `youtube-transcript-api` ile zaman damgalı olarak indirildi. Altyazılar baştan sona okunup tek bir soruya cevap veren 10-60 saniyelik bölümler seçildi; başlangıç ve bitiş, cümlelerin altyazıdaki saniyelerine oturtuldu. Seçimler `araclar/damit.py` içindedir, betik bunlardan `catalog.json` üretir. 49 kaydın 4'ü (STALL, ELEVATOR, PUSULA_KALIBRASYON, FALLBACK_01) sitede oynatılarak kontrol edildi; kalan 45'in sınırı yalnızca altyazıya dayanır. Altyazıların çoğu YouTube'un otomatik altyazısı olduğu için `transcript` alanlarında yazım hataları vardır; bu alan seçimde kullanılmaz.
 
+## Kendi klibimiz (Remotion)
+"Stall nedir?" sorusunda YouTube yerine `klipler/stall.mp4` oynar: 25 saniyelik, Remotion ile kodlanmış animasyon. Önceden üretildi, soru anında bir şey üretilmez. Havanın hareketi Joukowski kanadı çevresindeki akıştan hesaplanır; kopma girdapları ve kaldırma eğrisi temsilîdir. Kaynağı `remotion/` klasöründe:
+```bash
+cd remotion && npm install && npm run uret
+```
+
 ## Regresyon: her commit'ten önce yeşil test
 `araclar/hooks/pre-commit` kancası `npm test` çalıştırır, kırmızıysa commit'i durdurur. Açmak için:
 ```bash

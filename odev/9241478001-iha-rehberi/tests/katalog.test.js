@@ -29,7 +29,7 @@ test('altın setteki her beklenen klip katalogda var', () => {
   for (const s of altin) assert.ok(ids.has(s.expected_clip), s.id);
 });
 
-test('kendi ürettiğimiz klip (Remotion): dosyası depoda, 10-60 saniye', { todo: true }, () => {
+test('kendi ürettiğimiz klip (Remotion): dosyası depoda, 10-60 saniye', () => {
   const bizim = katalog.clips.filter((k) => k.file);
   assert.ok(bizim.some((k) => k.clip_id === 'STALL'));
   for (const k of bizim) {

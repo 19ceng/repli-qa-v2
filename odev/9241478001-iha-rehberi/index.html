@@ -26,7 +26,7 @@
   .ornekler button { background:none; border:1px solid var(--cizgi); font-weight:500; font-size:.95rem; padding:.35rem .7rem; color:inherit; }
   .ornekler button:hover { border-color:var(--murekkep); }
   .sahne { position:relative; aspect-ratio:16/9; background:var(--murekkep); border-radius:6px; overflow:hidden; display:grid; place-items:center; color:#cfdde6; }
-  .sahne iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .sahne iframe, .sahne video { position:absolute; inset:0; width:100%; height:100%; border:0; }
   .bekle { text-align:center; }
   .bekle svg { width:min(190px,40vw); display:block; margin:0 auto .75rem; animation:suzul 3s ease-in-out infinite; }
   .pervane { transform-box:fill-box; transform-origin:center; animation:don 2.4s linear infinite; }
@@ -78,6 +78,7 @@
       <span id="durum" role="status">Sorunu bekliyorum</span>
     </div>
     <iframe id="oynatici" title="Seçilen video parçası" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen hidden></iframe>
+    <video id="video" title="Seçilen animasyon" controls playsinline hidden></video>
   </div>
 
   <section id="sonuc" hidden>
@@ -96,7 +97,7 @@
   </section>
   </div>
 
-  <p class="not">Bütün parçalar YouTube'daki özgün videolardan, kendi kanallarından oynar. Uçuş kuralları değişebilir; uçmadan önce SHGM'nin güncel duyurularına bak.</p>
+  <p class="not">Parçalar YouTube'daki özgün videolardan, kendi kanallarından oynar; stall animasyonunu Remotion ile biz hazırladık. Uçuş kuralları değişebilir; uçmadan önce SHGM'nin güncel duyurularına bak.</p>
 </main>
 
 <script>
@@ -108,12 +109,18 @@ const saat = (sn) => `${Math.floor(sn / 60)}:${String(sn % 60).padStart(2, '0')}
 let sonKlip;
 
 function oynat(k) {
+  $('bekle').hidden = true;
+  if (k.file) {
+    $('video').src = k.file;
+    $('video').hidden = false;
+    $('video').play().catch(() => {}); // tarayıcı izin vermezse oynat düğmesi görünür
+    return;
+  }
   const p = new URLSearchParams({ start: k.start_s, end: k.end_s, autoplay: 1, rel: 0, playsinline: 1 });
   // Aynı adres yeniden atanınca da baştan yüklensin diye iframe önce boşaltılır.
   $('oynatici').src = 'about:blank';
   $('oynatici').src = `https://www.youtube.com/embed/${k.video_id}?${p}`;
   $('oynatici').hidden = false;
-  $('bekle').hidden = true;
 }
 
 function bekle(acik) {
@@ -121,6 +128,8 @@ function bekle(acik) {
   if (!acik) return;
   $('oynatici').hidden = true;
   $('oynatici').src = 'about:blank';
+  $('video').pause();
+  $('video').hidden = true;
   $('bekle').hidden = false;
   $('bekle').classList.add('ariyor');
   $('durum').textContent = 'Uygun parçayı arıyorum';
@@ -144,14 +153,14 @@ async function sor(soru) {
   await enAz;
 
   const k = sonKlip = clips.find((x) => x.clip_id === c.clip_id);
-  $('parca').style.left = `${100 * k.start_s / k.video_s}%`;
-  $('parca').style.width = `${100 * (k.end_s - k.start_s) / k.video_s}%`;
-  $('aralik').textContent = `${saat(k.video_s)} uzunluğundaki videonun ${saat(k.start_s)} ile ${saat(k.end_s)} arası (${k.end_s - k.start_s} saniye)`;
+  $('parca').style.left = `${k.file ? 0 : 100 * k.start_s / k.video_s}%`;
+  $('parca').style.width = `${k.file ? 100 : 100 * (k.end_s - k.start_s) / k.video_s}%`;
+  $('aralik').textContent = k.file ? `Remotion ile hazırladığımız ${k.file_s} saniyelik animasyon` : `${saat(k.video_s)} uzunluğundaki videonun ${saat(k.start_s)} ile ${saat(k.end_s)} arası (${k.end_s - k.start_s} saniye)`;
   $('baslik').textContent = k.title;
   $('neden').textContent = c.reason;
   $('katman').textContent = KATMAN[c.layer];
   $('gecikme').textContent = `${c.latency_ms} ms`;
-  $('kaynak').textContent = `${k.channel}, YouTube`;
+  $('kaynak').textContent = k.file ? `Kendi animasyonumuz (bilgi: ${k.channel}, YouTube)` : `${k.channel}, YouTube`;
   $('kaynak').href = `${k.source_url}&t=${k.start_s}s`;
   $('sonuc').hidden = false;
   bekle(false);

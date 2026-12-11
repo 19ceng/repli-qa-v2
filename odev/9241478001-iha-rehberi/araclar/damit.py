@@ -74,6 +74,9 @@ K = [
  ("PID_AYARI","FBiEllbRIVk",212,261,"Drone titriyor: PID ayarı nasıl yapılır?","pid, titreme, sarsıntı, ayar, betaflight, inav","pid;titriyor;titreme;sarsinti"),
 ]
 
+# Remotion ile ürettiğimiz klipler: YouTube parçası yerine bunlar oynar (dosya, süre sn)
+BIZIM = {"STALL": ("klipler/stall.mp4", 25)}
+
 def altyazi(v):
     p = ALTYAZI / f"{v}.json"
     if not p.exists():
@@ -97,6 +100,8 @@ for cid, v, bas, bit, baslik, etiket, anahtar in K:
         "video_id": v, "channel": kanal, "start_s": bas, "end_s": bit, "video_s": sure,
         "transcript": metin(v, bas, bit), "tags": etiket.split(", "), "keywords": [a for a in anahtar.split(";") if a],
     })
+    if cid in BIZIM:
+        klipler[-1]["file"], klipler[-1]["file_s"] = BIZIM[cid]
 (KOK.parent / "catalog.json").write_text(
     json.dumps({"fallback_id": "FALLBACK_01", "clips": klipler}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
 print(len(klipler), "klip yazıldı")
