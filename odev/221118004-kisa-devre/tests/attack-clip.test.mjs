@@ -54,9 +54,9 @@ test('attack_clip: kimlik, saldırı türü, video ve 10–60 sn aralık', () =>
 
   assert.equal(a.clip_id, 'S01');
   assert.equal(a.kind, 'saldiri');
-  assert.equal(a.video_id, 'rr7bPmGTQUk');
-  assert.equal(a.start_s, 12);
-  assert.equal(a.end_s, 31);
+  assert.equal(a.video_id, 'TwIvUbOhcKE');
+  assert.equal(a.start_s, 48);
+  assert.equal(a.end_s, 62);
   const dur = a.end_s - a.start_s;
   assert.ok(dur >= 10 && dur <= 60, `süre ${dur} sn`);
 });
@@ -68,7 +68,7 @@ test('attack_clip: başlık, kaynak, kanal, transkript dolu ve etiketler dizi', 
   assert.equal(typeof a.title, 'string');
   assert.ok(a.title.trim().length > 0, 'title boş');
   assert.equal(typeof a.source_url, 'string');
-  assert.ok(a.source_url.includes('rr7bPmGTQUk'), 'source_url video kimliğini içermeli');
+  assert.ok(a.source_url.includes('TwIvUbOhcKE'), 'source_url video kimliğini içermeli');
   assert.equal(a.channel, 'ElectroBOOM');
   assert.equal(typeof a.transcript, 'string');
   assert.ok(a.transcript.trim().length > 0, 'transcript boş');

@@ -33,4 +33,4 @@ U02	bqIVwa9VFDM	78	120	uyari	G01	Elektrik çarpınca vücuda ne olur?	Uyarı: el
 G01	xDQi1I04mXc	14	58	guvenlik		Elektrik çarpan birine nasıl yardım ederim?	Güvenlik: elektrik çarpan birine yardım	ilk yardım,çarpılan kişi,güç kesme,yardım	altyazi
 F01	vn4J8RcMGrM	0	27	fallback		Bu soruya uyan klip yok; temelden başlayalım.	Elektriğe en baştan giriş	genel,giriş,elektrik nedir	altyazi
 W01	RiwYvr7X0Yg	23	73	bekleme			Bekleme: dev Tesla bobini tam güçte	tesla bobini,yüksek gerilim,ark,bekleme	goruntu
-S01	rr7bPmGTQUk	12	31	saldiri			Saldırı: ters bağlanan kondansatör patlar	kondansatör,ters bağlama,patlama,saldırı	goruntu
+S01	TwIvUbOhcKE	48	62	saldiri			Bunu yapmam: hiçbir şey buna değmez	yapmam,ret,tehlike,saldırı	goruntu
