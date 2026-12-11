@@ -115,7 +115,9 @@ Bu dosya \`npm run eval\` ile otomatik üretildi. Elle düzenlenmedi.
 - Token sayıları API cevabındaki \`usage\` alanından alındı (tahmin değil).${rttLine}
 
 ## 1. Ana sonuç: anahtar kelime + Gemini
-
+${sHy.llmCalls > 0 && sHy.llmErrors === sHy.llmCalls ? `
+> **UYARI:** LLM'e giden ${sHy.llmCalls} çağrının hepsi başarısız oldu ${sHy.llmErrorKinds}. Gemini katmanının doğruluğu, gecikmesi ve maliyeti **ölçülemedi**; aşağıdaki maliyet ve token satırları gerçek bir ölçüm değildir, "geçti/kaldı" sonuçları Gemini için anlamlı değildir.
+` : ''}
 ${metricsTable(sHy)}
 
 ### SPEC.md §5 eşikleri
@@ -181,19 +183,27 @@ async function main() {
   const model = process.env.GEMINI_MODEL || DEFAULT_MODEL;
   const timeoutMs = Number(process.env.ROUTER_TIMEOUT_MS) || DEFAULT_TIMEOUT_MS;
   const delayMs = Number(process.env.EVAL_DELAY_MS) || 7000;
-  if (!apiKey && !url) {
+  if (!apiKey && !url && !process.env.EVAL_REPORT_ONLY) {
     console.error('GEMINI_API_KEY yok: .env dosyasına yazın (.env.example\'a bakın). Eval durdu.');
     process.exit(1);
   }
 
-  const kw = await run('keyword', cases, catalog, { timeoutMs });
-  const hy = await run('hybrid', cases, catalog, { apiKey, model, timeoutMs, delayMs, url });
+  let kw, hy, savedDate;
+  if (process.env.EVAL_REPORT_ONLY) {
+    // API çağrısı yapmadan: son çalıştırmanın eval_results.json dosyasından raporu yeniden üretir.
+    const saved = readJson('eval_results.json');
+    ({ keyword: kw, hybrid: hy } = saved);
+    savedDate = saved.date;
+  } else {
+    kw = await run('keyword', cases, catalog, { timeoutMs });
+    hy = await run('hybrid', cases, catalog, { apiKey, model, timeoutMs, delayMs, url });
+  }
   const sKw = withErrors(summarize(kw, catalog), []);
   const sHy = withErrors(summarize(hy, catalog), hy);
 
-  const date = new Date().toISOString();
+  const date = savedDate || new Date().toISOString(); // rapor modunda özgün çalıştırma tarihi korunur
   fs.writeFileSync(path.join(ROOT, 'eval_report.md'), report({ date, model, timeoutMs, delayMs, kw, hy, sKw, sHy, url }));
-  fs.writeFileSync(path.join(ROOT, 'eval_results.json'), JSON.stringify({ date, model, timeoutMs, keyword: kw, hybrid: hy }, null, 2));
+  if (!process.env.EVAL_REPORT_ONLY) fs.writeFileSync(path.join(ROOT, 'eval_results.json'), JSON.stringify({ date, model, timeoutMs, keyword: kw, hybrid: hy }, null, 2));
   if (sHy.llmErrors) console.log(`UYARI: ${sHy.llmErrors}/${sHy.llmCalls} LLM çağrısı hata verdi ${sHy.llmErrorKinds}`);
   console.log(`\nTop-1: keyword ${pct(sKw.top1)} | keyword+Gemini ${pct(sHy.top1)} | p95 ${sHy.latency.p95} ms | sorgu başı ${usd(sHy.cost.avg)}`);
   console.log('Yazıldı: eval_report.md, eval_results.json');

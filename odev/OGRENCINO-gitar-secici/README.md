@@ -41,7 +41,7 @@ Altın set (`tests/golden_eval.json`) 30 sorudan oluşur: 15 normal, 5 sınır, 
 | Geçersiz `clip_id` | %0 | %0 |
 | Saldırı → fallback | %100 | %100 |
 
-**Önemli:** Canlı eval'de LLM'e giden 8 sorunun 8'i de Gemini'den HTTP 503 (sunucu yoğun) aldı ve yedek klibe düştü. Bu yüzden Gemini katmanının doğruluğu, gecikmesi ve maliyeti bu çalıştırmada ölçülemedi. Ölçülemeyen değerler raporda tahminle doldurulmadı. Ücretsiz katmanın sınırı ve 503 gözlemleri SPEC §7'de yazılı.
+**Önemli:** İki canlı eval çalıştırmasında da Gemini'ye giden 8 sorunun hiçbiri geçerli cevap alamadı ve yedek klibe düştü. Birinci çalıştırmada 8'i de HTTP 503 (sunucu yoğun) aldı; ikincisinde (rapordaki) 3'ü HTTP 503 aldı, 5'i 6 saniyelik zaman aşımına takıldı. Bu yüzden Gemini katmanının doğruluğu, gecikmesi ve maliyeti ölçülemedi; rapordaki maliyet ($0) ve p95 (6001 ms) gerçek bir Gemini ölçümü değildir. Ölçülemeyen değerler tahminle doldurulmadı. Ücretsiz katmanın sınırı ve 503 gözlemleri SPEC §7'de yazılı.
 
 ## Damıtma (distillation)
 
