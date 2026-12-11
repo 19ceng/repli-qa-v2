@@ -2,10 +2,6 @@
 .env
 .env.*
 !.env.example
-
-# Python
-__pycache__/
-*.py[cod]
-
-# Local eval artefacts
+node_modules/
+.vercel/
 eval_results*.json
