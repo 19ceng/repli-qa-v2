@@ -2,6 +2,8 @@
 
 YZM301 Ödev 9 kapsamında geliştirilen bu proje, serbest metin veya açıklama üreten bir sohbet botu **değildir**. Kullanıcının yapay zeka kavramlarına dair sorularını deterministik ön filtre ve yapılandırılmış Gemini 2.5 Flash yönlendiricisi üzerinden yalnızca `catalog.json` içindeki önceden küratörlüğü yapılmış 10–60 saniyelik YouTube video kesitlerine yönlendiren bir **Karar Motorudur (Decision Engine)**.
 
+**Canlı uygulama:** https://ai-kavramlari.vercel.app (Vercel; Gemini anahtarı yalnızca sunucu tarafındaki `api/decide.ts` fonksiyonunda ortam değişkeni olarak durur). Canlıda dolaylı bir soru LLM katmanında yaklaşık 1 sn içinde karara bağlanıyor; `eval_report.md`deki yüksek p95, ölçümün yapıldığı yerel ağın yavaşlığından kaynaklanıyor.
+
 ## Kurulum ve Çalıştırma (3 Komut)
 
 ```bash
