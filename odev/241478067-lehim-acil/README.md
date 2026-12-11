@@ -8,7 +8,6 @@ videoların 10–60 saniyelik `start–end` aralıklarıdır. Video indirilmez v
 oynatıcısı `?start=…&end=…` ile kullanılır, orijinal bağlantı katalogdadır. Sözleşme: [SPEC.md](SPEC.md).
 
 - **Canlı demo:** https://repli-qa-lehim.vercel.app (`/api/decide?q=lehim%20pompası%20çekmiyor` → `POMPA_02`)
-- **Demo video:** _yükleme sonrası eklenecek (75 sn kayıt: normal, varyant, injection, alan dışı)_
 
 ## Kurulum (3 komut)
 
