@@ -87,7 +87,7 @@ Arayüzde her cevabın altında kaynak linki, **Neden bu klip?**, karar katmanı
 | Boş girdi ve saldırı LLM'e gitmeden fallback'e düşer; **üretim yasağı** (cevapta katalog dışı içerik alanı yok) | `69dbeaf` | `38f5e05` |
 | LLM istemi yalnız soru + id/title/tags; enum şeması; token/maliyet | `2c2984e` | `5d7cf76` |
 | Golden eval'de bulunan güvenlik açığı (A04: "silmenin") | `bf81149` | `aa7ec01` |
-| Damıtma aracı: altyazıdan aralık metni, kelime zaman damgası | `a172340` | (bu commit) |
+| Damıtma aracı: altyazıdan aralık metni, kelime zaman damgası | `a172340` | `3481ae3` |
 
 **Regresyon:** `hooks/pre-commit`, her commit'ten önce **tüm** test takımını çalıştırır ve kırmızıysa commit'i durdurur. Kurulum (repo kökünde bir kez): `git config core.hooksPath odev/241478074-soguk-koridor/hooks`. Tek istisna TDD'nin kırmızı aşaması: mesajı `test(red):` ile başlayan dört commit bilinçli olarak `--no-verify` ile atıldı; diğer her commit yeşil takımla atıldı.
 
