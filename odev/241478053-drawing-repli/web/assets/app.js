@@ -260,13 +260,31 @@ function updateCounter() {
 
 question.addEventListener("input", updateCounter);
 form.addEventListener("submit", search);
-for (const example of document.querySelectorAll(".chips button")) {
-  example.addEventListener("click", () => {
-    question.value = example.textContent.trim();
-    updateCounter();
-    form.requestSubmit();
-  });
+async function loadExamples() {
+  const list = byId("example-list");
+  const message = byId("examples-status");
+  try {
+    const questions = await jsonResponse("/api/examples");
+    for (const text of questions) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = text;
+      button.addEventListener("click", () => {
+        question.value = text;
+        updateCounter();
+        question.focus({ preventScroll: true });
+        byId("examples").open = false;
+        form.requestSubmit();
+      });
+      list.append(button);
+    }
+    byId("examples-summary").textContent = "Örnek sorular (" + questions.length + ")";
+    message.hidden = true;
+  } catch {
+    message.textContent = "Örnek sorular yüklenemedi. Sayfayı yenileyerek tekrar dene.";
+  }
 }
+void loadExamples();
 playToggle.addEventListener("click", () => {
   if (!active?.player) return;
   if (active.finished) startSegment(active);

@@ -37,14 +37,11 @@
             <button class="primary" type="submit">Klibi bul <span aria-hidden="true">↗</span></button>
           </div>
         </form>
-        <div class="examples" aria-label="Örnek sorular">
-          <p>Bir örnek seç</p>
-          <div class="chips">
-            <button type="button">Göz kapağını nasıl çizerim?</button>
-            <button type="button">Tek kaçış noktalı perspektif</button>
-            <button type="button">Çapraz tarama nasıl yapılır?</button>
-          </div>
-        </div>
+        <details class="examples" id="examples">
+          <summary id="examples-summary">Örnek sorular</summary>
+          <div id="example-list" class="chips"></div>
+          <p id="examples-status" role="status">Örnek sorular yükleniyor…</p>
+        </details>
       </div>
       <section id="result-panel" class="result-panel" aria-labelledby="result-title">
         <div class="result-heading"><h2 id="result-title">Seçilen klip</h2><span>YouTube</span></div>

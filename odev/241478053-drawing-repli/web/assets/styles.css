@@ -37,8 +37,11 @@ textarea::placeholder { color: #74675a; }
 .primary { display: flex; align-items: center; gap: 21px; min-height: 43px; padding: 8px 15px; border: 1px solid transparent; border-radius: 8px; background: var(--rust); color: white; font-weight: 690; }
 .primary:hover { background: var(--dark-rust); }
 .examples { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 13px; }
-.examples p { margin: 0 0 9px; font-size: .78rem; color: var(--muted); font-weight: 680; }
+.examples summary { cursor: pointer; font-size: .86rem; font-weight: 720; }
+.examples p { margin: 10px 0 0; font-size: .78rem; color: var(--muted); font-weight: 680; }
 .chips, .playback-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.chips { display: grid; max-height: 300px; overflow-y: auto; padding: 4px; margin: 8px -4px 0; }
+.chips:empty { display: none; }
 .chips button, .playback-actions button { padding: 6px 10px; min-height: 34px; border: 1px solid var(--line); border-radius: 6px; background: #fcf7ee; color: #4b3b2e; font-size: .78rem; text-align: left; }
 .chips button:hover, .playback-actions button:not(:disabled):hover { color: var(--dark-rust); border-color: var(--rust); background: #faeee5; }
 .result-panel { padding: 19px; scroll-margin-top: 12px; }

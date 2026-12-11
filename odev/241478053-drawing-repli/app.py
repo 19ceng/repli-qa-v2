@@ -1,5 +1,6 @@
 """FastAPI endpoints for the drawing desk and catalog-only playback."""
 
+import json
 import os
 from pathlib import Path
 
@@ -12,6 +13,7 @@ from src.gemini_decision import GeminiDecision
 from src.router import Decision, Router
 
 WEB_ROOT = Path(__file__).with_name("web")
+GOLDEN_SET = Path(__file__).with_name("tests") / "golden_eval.json"
 PAGE_HEADERS = {
     "Content-Security-Policy": (
         "default-src 'self'; script-src 'self' https://www.youtube.com https://s.ytimg.com; "
@@ -41,6 +43,11 @@ def create_app(router: Router | None = None):
     @application.post("/api/route", response_model=Decision)
     async def route(payload: RouteQuery):
         return await router.route(payload.query)
+
+    @application.get("/api/examples", response_model=list[str])
+    def get_examples():
+        entries = json.loads(GOLDEN_SET.read_text(encoding="utf-8"))
+        return [entry["question"] for entry in entries]
 
     @application.get("/api/catalog")
     def get_catalog():

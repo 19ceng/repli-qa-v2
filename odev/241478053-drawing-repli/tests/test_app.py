@@ -4,7 +4,7 @@ from unittest.mock import AsyncMock
 import pytest
 from fastapi.testclient import TestClient
 
-from app import create_app
+from app import GOLDEN_SET, create_app
 from src.router import FALLBACK_ID, ModelReply, Router
 
 
@@ -29,6 +29,15 @@ def test_http_playback_metadata_comes_from_catalog(payload, selected):
     assert len(client.get("/api/catalog").json()) == 21
 
 
+def test_examples_returns_all_golden_questions_without_evaluation_metadata():
+    client = TestClient(create_app(Router()))
+    response = client.get("/api/examples")
+    expected = json.loads(GOLDEN_SET.read_text(encoding="utf-8"))
+
+    assert response.status_code == 200
+    assert response.json() == [entry["question"] for entry in expected]
+
+
 @pytest.mark.parametrize("body", [{}, {"query": 5}, {"query": "göz", "answer": "fake"}])
 def test_http_rejects_invalid_request_schema(body):
     client = TestClient(create_app(Router()))
@@ -45,7 +54,7 @@ def test_drawing_desk_defaults_to_no_provider_and_keeps_keys_server_side(monkeyp
     assert client.get("/").status_code == 200
     assert "frame-src https://www.youtube.com" in client.get("/").headers["Content-Security-Policy"]
     assert client.get("/assets/graphite-study.webp").headers["content-type"] == "image/webp"
-    urls = ("/", "/assets/app.js", "/assets/styles.css", "/api/catalog", "/openapi.json")
+    urls = ("/", "/assets/app.js", "/assets/styles.css", "/api/catalog", "/api/examples", "/openapi.json")
     for path in urls:
         assert marker not in client.get(path).text
     assert client.get("/.env").status_code == client.get("/assets/.env").status_code == 404

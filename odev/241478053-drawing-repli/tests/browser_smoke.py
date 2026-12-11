@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import gettempdir
 
 from dotenv import dotenv_values
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 PLAYER_STUB = """
 window.__players = [];
@@ -67,7 +67,10 @@ def check_browser(browser, base, screenshots):
     if screenshots:
         page.screenshot(path=str(screenshots / "drawing-repli-desktop.png"), full_page=True)
 
-    page.get_by_role("button", name="Göz kapağını nasıl çizerim?").click()
+    page.locator("#examples-summary").click()
+    questions = page.request.get(base + "/api/examples").json()
+    expect(page.locator("#example-list button")).to_have_text(questions)
+    page.get_by_role("button", name="Göz kapağını ve irisi hangi sırayla çizmeliyim?").click()
     expect_title(page, "Göz çizimi")
     assert page.locator("#layer").inner_text() == "keyword"
     page.wait_for_function("() => window.__players[0]?.loads.length === 1")
@@ -114,7 +117,8 @@ def check_browser(browser, base, screenshots):
     if screenshots:
         mobile.screenshot(path=str(screenshots / "drawing-repli-mobile.png"), full_page=True)
 
-    mobile.get_by_role("button", name="Göz kapağını nasıl çizerim?").click()
+    mobile.locator("#examples-summary").click()
+    mobile.get_by_role("button", name="Göz kapağını ve irisi hangi sırayla çizmeliyim?").click()
     expect_title(mobile, "Göz çizimi")
     mobile.wait_for_function("() => window.scrollY > 0")
 
@@ -122,7 +126,7 @@ def check_browser(browser, base, screenshots):
     local_env = dotenv_values(env_path) if env_path.exists() else {}
     secrets = [value for name in ("GEMINI_API_KEY", "OPENROUTER_API_KEY")
                if (value := os.environ.get(name) or local_env.get(name))]
-    for path in ("/", "/assets/styles.css", "/assets/app.js", "/api/catalog", "/openapi.json"):
+    for path in ("/", "/assets/styles.css", "/assets/app.js", "/api/catalog", "/api/examples", "/openapi.json"):
         response = page.request.get(base + path)
         if any(secret.encode() in response.body() for secret in secrets):
             raise RuntimeError("Server credential exposed in a browser resource")
