@@ -16,7 +16,7 @@ from pathlib import Path
 import rules
 import llm
 
-CATALOG_PATH = Path(__file__).with_name("catalog.json")
+CATALOG_PATH = Path(__file__).resolve().parent.parent / "catalog.json"   # klasör kökünde (Ödev 9 dosya listesi)
 CATALOG = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
 CLIPS = CATALOG["clips"]
 BY_ID = {c["clip_id"]: c for c in CLIPS}

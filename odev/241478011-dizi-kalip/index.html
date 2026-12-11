@@ -234,7 +234,7 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 // ---------- Başlangıç ----------
-fetch("src/catalog.json").then(r => r.json()).then(data => {
+fetch("catalog.json").then(r => r.json()).then(data => {
   data.clips.forEach(c => catalog[c.clip_id] = c);
 });
 STARTERS.forEach(([label, items], gi) => { items.forEach(t => shown.add(t)); suggest(label, items, gi * 80); });

@@ -20,7 +20,7 @@ import http_api  # noqa: E402
 
 STATIC = {"/": ("index.html", "text/html; charset=utf-8"),
           "/index.html": ("index.html", "text/html; charset=utf-8"),
-          "/src/catalog.json": ("src/catalog.json", "application/json; charset=utf-8")}
+          "/catalog.json": ("catalog.json", "application/json; charset=utf-8")}
 
 
 class Dev(BaseHTTPRequestHandler):

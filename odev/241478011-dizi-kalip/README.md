@@ -47,7 +47,7 @@ mesaj ─► guard ─► kurallar ─► LLM (Groq Qwen3 → yedek Gemini) ─�
 
 | Dosya | Sorumluluk |
 |---|---|
-| `src/catalog.json` | 26 klip + 2 fallback: `source_url`, `start_s`/`end_s`, `title`, `transcript`, `tags`, kalıp, anlam, yanlış çeviri, tetikleyiciler, quiz |
+| `catalog.json` | 26 klip + 2 fallback: `source_url`, `start_s`/`end_s`, `title`, `transcript`, `tags`, kalıp, anlam, yanlış çeviri, tetikleyiciler, quiz |
 | `src/rules.py` | Normalizasyon (Türkçe karakter → ASCII), guard, kelime başı sınırlı tetikleyici puanlama |
 | `src/llm.py` | Groq / Gemini / OpenRouter çağrısı (OpenAI uyumlu), yedek model; model metin yazmaz, sadece katalogdan kimlik seçer |
 | `src/router.py` | Katmanları birleştirir, süre sınırı, doğrulayıcı, önbellek |

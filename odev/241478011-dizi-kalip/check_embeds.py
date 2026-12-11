@@ -11,7 +11,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-clips = json.loads((Path(__file__).parent / "src" / "catalog.json").read_text(encoding="utf-8"))["clips"]
+clips = json.loads((Path(__file__).parent / "catalog.json").read_text(encoding="utf-8"))["clips"]
 bad = 0
 for c in clips:
     url = "https://www.youtube.com/oembed?format=json&url=" + urllib.parse.quote(c["source_url"], safe="")
