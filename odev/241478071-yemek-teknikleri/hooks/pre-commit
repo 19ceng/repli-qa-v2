@@ -1,0 +1,5 @@
+#!/bin/sh
+# Regresyon kapısı: test takımı kırmızıysa commit atılmaz.
+# Kurulum (tek sefer, repo kökünden): git config core.hooksPath odev/241478071-yemek-teknikleri/hooks
+cd "$(git rev-parse --show-toplevel)/odev/241478071-yemek-teknikleri" || exit 1
+npm test --silent || { echo "pre-commit: testler KIRMIZI, commit iptal."; exit 1; }

@@ -1,0 +1,15 @@
+{
+  "name": "yemek-teknikleri-qa",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "eval": "node scripts/eval.js",
+    "eval:llm": "node scripts/eval.js --llm",
+    "check:catalog": "node scripts/check_catalog.js",
+    "check:catalog:strict": "node scripts/check_catalog.js --strict",
+    "dev": "node scripts/dev_server.js"
+  }
+}
