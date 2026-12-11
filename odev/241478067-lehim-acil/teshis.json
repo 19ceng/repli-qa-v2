@@ -2,128 +2,426 @@
   "version": 1,
   "verify_clip": "SUREKLILIK_01",
   "phases": [
-    {"id": "alet", "label": "1 · Alet ve uç"},
-    {"id": "hazirlik", "label": "2 · Yüzey hazırlığı"},
-    {"id": "sokme", "label": "3 · Sökme"},
-    {"id": "onarim", "label": "4 · Lehim onarımı"},
-    {"id": "kontrol", "label": "5 · Parça yönü kontrolü"},
-    {"id": "temizlik", "label": "6 · Kalıntı temizliği"},
-    {"id": "dogrulama", "label": "7 · Doğrulama"}
+    {
+      "id": "alet",
+      "label": "1 · Alet ve uç",
+      "hands_on_s": 60
+    },
+    {
+      "id": "hazirlik",
+      "label": "2 · Yüzey hazırlığı",
+      "hands_on_s": 45
+    },
+    {
+      "id": "sokme",
+      "label": "3 · Sökme",
+      "hands_on_s": 90
+    },
+    {
+      "id": "onarim",
+      "label": "4 · Lehim onarımı",
+      "hands_on_s": 60
+    },
+    {
+      "id": "kontrol",
+      "label": "5 · Parça yönü kontrolü",
+      "hands_on_s": 30
+    },
+    {
+      "id": "temizlik",
+      "label": "6 · Kalıntı temizliği",
+      "hands_on_s": 45
+    },
+    {
+      "id": "dogrulama",
+      "label": "7 · Doğrulama",
+      "hands_on_s": 60
+    }
   ],
   "clip_phase": {
-    "UC_KARARMA_01": "alet", "UC_TEMIZLIK_01": "alet", "UC_OKSIT_01": "alet",
-    "UC_KORUMA_01": "alet", "SICAKLIK_01": "alet", "LEHIM_TELI_01": "alet",
+    "UC_KARARMA_01": "alet",
+    "UC_TEMIZLIK_01": "alet",
+    "UC_OKSIT_01": "alet",
+    "UC_KORUMA_01": "alet",
+    "SICAKLIK_01": "alet",
+    "LEHIM_TELI_01": "alet",
     "STAND_SUNGER_01": "alet",
-    "TEMIZ_YUZEY_01": "hazirlik", "PASTA_01": "hazirlik",
-    "POMPA_02": "sokme", "POMPA_01": "sokme", "SOKME_01": "sokme",
-    "SOGUK_LEHIM_01": "onarim", "SOGUK_LEHIM_02": "onarim", "SMD_KOPRU_01": "onarim",
-    "KOPRU_01": "onarim", "FITIL_01": "onarim", "IYI_LEHIM_01": "onarim", "PED_01": "onarim",
-    "LED_YON_01": "kontrol", "KONDANSATOR_YON_01": "kontrol",
-    "FLUX_TEMIZLIK_01": "temizlik", "FLUX_ASIT_01": "temizlik",
+    "TEMIZ_YUZEY_01": "hazirlik",
+    "PASTA_01": "hazirlik",
+    "POMPA_02": "sokme",
+    "POMPA_01": "sokme",
+    "SOKME_01": "sokme",
+    "SOGUK_LEHIM_01": "onarim",
+    "SOGUK_LEHIM_02": "onarim",
+    "SMD_KOPRU_01": "onarim",
+    "KOPRU_01": "onarim",
+    "FITIL_01": "onarim",
+    "IYI_LEHIM_01": "onarim",
+    "PED_01": "onarim",
+    "LED_YON_01": "kontrol",
+    "KONDANSATOR_YON_01": "kontrol",
+    "FLUX_TEMIZLIK_01": "temizlik",
+    "FLUX_ASIT_01": "temizlik",
     "SUREKLILIK_01": "dogrulama"
   },
   "context": {
-    "kart": {"values": ["delikli", "smd"], "default": "delikli", "labels": {"delikli": "Delikli (THT) kart", "smd": "SMD kart"}},
-    "havya": {"values": ["ayarli", "ayarsiz"], "default": "ayarsiz", "labels": {"ayarli": "Sıcaklık ayarlı istasyon", "ayarsiz": "Ayarsız kalem havya"}}
+    "kart": {
+      "values": [
+        "delikli",
+        "smd"
+      ],
+      "default": "delikli",
+      "labels": {
+        "delikli": "Delikli (THT) kart",
+        "smd": "SMD kart"
+      }
+    },
+    "havya": {
+      "values": [
+        "ayarli",
+        "ayarsiz"
+      ],
+      "default": "ayarsiz",
+      "labels": {
+        "ayarli": "Sıcaklık ayarlı istasyon",
+        "ayarsiz": "Ayarsız kalem havya"
+      }
+    }
   },
   "symptoms": [
     {
-      "id": "uc_kararmis", "priority": 10, "label": "Havya ucu kapkara, parlamıyor",
-      "keywords": ["kapkara", "karardi", "kararmis", "simsiyah", "siyah uc", "uc kara"],
+      "id": "uc_kararmis",
+      "priority": 10,
+      "label": "Havya ucu kapkara, parlamıyor",
+      "keywords": [
+        "kapkara",
+        "karardi",
+        "kararmis",
+        "simsiyah",
+        "siyah uc",
+        "uc kara"
+      ],
       "actions": [
-        {"clip": "UC_KARARMA_01", "why": "Kararmış uç ısıyı iletmez; önce uç kurtarılır."},
-        {"clip": "UC_TEMIZLIK_01", "why": "Ucu kazımak kaplamayı bozar; bunu yapmamak gerekir."}
-      ]
+        {
+          "clip": "UC_KARARMA_01",
+          "why": "Kararmış uç ısıyı iletmez; önce uç kurtarılır."
+        },
+        {
+          "clip": "UC_TEMIZLIK_01",
+          "why": "Ucu kazımak kaplamayı bozar; bunu yapmamak gerekir."
+        }
+      ],
+      "risk": 1,
+      "defect": "tip_black",
+      "group": "Havya ve uç"
     },
     {
-      "id": "uc_tutmuyor", "priority": 11, "label": "Uç lehimi tutmuyor, lehim kayıp gidiyor",
-      "keywords": ["uc tutmuyor", "lehim tutmuyor", "ucu tutmuyor", "uca yapismiyor", "kayip gidiyor", "oksit"],
+      "id": "uc_tutmuyor",
+      "priority": 11,
+      "label": "Uç lehimi tutmuyor, lehim kayıp gidiyor",
+      "keywords": [
+        "uc tutmuyor",
+        "lehim tutmuyor",
+        "ucu tutmuyor",
+        "uca yapismiyor",
+        "kayip gidiyor",
+        "oksit"
+      ],
       "actions": [
-        {"clip": "UC_OKSIT_01", "why": "Oksitli uç lehimi itmektedir; pirinç tel ile temizlenir."},
-        {"clip": "UC_KORUMA_01", "why": "Kapatmadan önce uca lehim bırakmak oksidi önler."}
-      ]
+        {
+          "clip": "UC_OKSIT_01",
+          "why": "Oksitli uç lehimi itmektedir; pirinç tel ile temizlenir."
+        },
+        {
+          "clip": "UC_KORUMA_01",
+          "why": "Kapatmadan önce uca lehim bırakmak oksidi önler."
+        }
+      ],
+      "risk": 1,
+      "defect": "tip_dewet",
+      "group": "Havya ve uç"
     },
     {
-      "id": "gec_eriyor", "priority": 12, "label": "Lehim geç eriyor ya da hiç erimiyor",
-      "keywords": ["erimiyor", "gec eriyor", "isitmiyor", "isinmiyor", "yavas eriyor"],
+      "id": "gec_eriyor",
+      "priority": 12,
+      "label": "Lehim geç eriyor ya da hiç erimiyor",
+      "keywords": [
+        "erimiyor",
+        "gec eriyor",
+        "isitmiyor",
+        "isinmiyor",
+        "yavas eriyor"
+      ],
       "actions": [
-        {"clip": "SICAKLIK_01", "why": "Sıcaklık veya uç boyu yetersiz olabilir.", "when": {"havya": "ayarli"}},
-        {"clip": "STAND_SUNGER_01", "why": "Çok ıslak sünger ucu soğutur.", "when": {"havya": "ayarsiz"}},
-        {"clip": "LEHIM_TELI_01", "why": "Yanlış alaşım veya kalın tel geç erir."}
-      ]
+        {
+          "clip": "SICAKLIK_01",
+          "why": "Sıcaklık veya uç boyu yetersiz olabilir.",
+          "when": {
+            "havya": "ayarli"
+          }
+        },
+        {
+          "clip": "STAND_SUNGER_01",
+          "why": "Çok ıslak sünger ucu soğutur.",
+          "when": {
+            "havya": "ayarsiz"
+          }
+        },
+        {
+          "clip": "LEHIM_TELI_01",
+          "why": "Yanlış alaşım veya kalın tel geç erir."
+        }
+      ],
+      "risk": 2,
+      "defect": "tip_cold",
+      "group": "Havya ve uç"
     },
     {
-      "id": "top_olmus", "priority": 20, "label": "Lehim yüzeye yayılmıyor, top oluyor",
-      "keywords": ["top oluyor", "top oldu", "boncuk", "yayilmiyor", "yapismiyor", "tutunmuyor"],
+      "id": "top_olmus",
+      "priority": 20,
+      "label": "Lehim yüzeye yayılmıyor, top oluyor",
+      "keywords": [
+        "top oluyor",
+        "top oldu",
+        "boncuk",
+        "yayilmiyor",
+        "yapismiyor",
+        "tutunmuyor"
+      ],
       "actions": [
-        {"clip": "TEMIZ_YUZEY_01", "why": "Kirli ya da oksitli yüzey lehimi tutmaz."},
-        {"clip": "PASTA_01", "why": "Flux oksidi çözer, lehimin akmasını sağlar."}
-      ]
+        {
+          "clip": "TEMIZ_YUZEY_01",
+          "why": "Kirli ya da oksitli yüzey lehimi tutmaz."
+        },
+        {
+          "clip": "PASTA_01",
+          "why": "Flux oksidi çözer, lehimin akmasını sağlar."
+        }
+      ],
+      "risk": 3,
+      "defect": "ball",
+      "group": "Lehim eklemi"
     },
     {
-      "id": "mat_gri", "priority": 30, "label": "Lehim mat, gri, çatlak görünüyor",
-      "keywords": ["mat", "gri", "catlak", "soguk lehim", "parlak degil", "puruzlu"],
+      "id": "mat_gri",
+      "priority": 30,
+      "label": "Lehim mat, gri, çatlak görünüyor",
+      "keywords": [
+        "mat",
+        "gri",
+        "catlak",
+        "soguk lehim",
+        "parlak degil",
+        "puruzlu"
+      ],
       "actions": [
-        {"clip": "SICAKLIK_01", "why": "Soğuk lehimin en sık nedeni düşük sıcaklıktır.", "when": {"havya": "ayarli"}},
-        {"clip": "SOGUK_LEHIM_01", "why": "Önce soğuk lehim olduğu doğrulanır."},
-        {"clip": "SOGUK_LEHIM_02", "why": "Pasta ve taze lehimle yeniden eritilir."}
-      ]
+        {
+          "clip": "SICAKLIK_01",
+          "why": "Soğuk lehimin en sık nedeni düşük sıcaklıktır.",
+          "when": {
+            "havya": "ayarli"
+          }
+        },
+        {
+          "clip": "SOGUK_LEHIM_01",
+          "why": "Önce soğuk lehim olduğu doğrulanır."
+        },
+        {
+          "clip": "SOGUK_LEHIM_02",
+          "why": "Pasta ve taze lehimle yeniden eritilir."
+        }
+      ],
+      "risk": 3,
+      "defect": "dull_crack",
+      "group": "Lehim eklemi"
     },
     {
-      "id": "kopru", "priority": 31, "label": "İki bacak birbirine lehimlendi (köprü)",
-      "keywords": ["kopru", "birbirine", "kisa devre", "bacaklar yapisti", "iki bacak", "birlesti"],
+      "id": "kopru",
+      "priority": 31,
+      "label": "İki bacak birbirine lehimlendi (köprü)",
+      "keywords": [
+        "kopru",
+        "birbirine",
+        "kisa devre",
+        "bacaklar yapisti",
+        "iki bacak",
+        "birlesti"
+      ],
       "actions": [
-        {"clip": "SMD_KOPRU_01", "why": "SMD köprüsü fitil ve pasta ile alınır.", "when": {"kart": "smd"}},
-        {"clip": "KOPRU_01", "why": "Delikli kartta köprü ısıtılıp ayrılır.", "when": {"kart": "delikli"}},
-        {"clip": "FITIL_01", "why": "Fazla lehim fitille çekilir.", "when": {"kart": "delikli"}}
-      ]
+        {
+          "clip": "SMD_KOPRU_01",
+          "why": "SMD köprüsü fitil ve pasta ile alınır.",
+          "when": {
+            "kart": "smd"
+          }
+        },
+        {
+          "clip": "KOPRU_01",
+          "why": "Delikli kartta köprü ısıtılıp ayrılır.",
+          "when": {
+            "kart": "delikli"
+          }
+        },
+        {
+          "clip": "FITIL_01",
+          "why": "Fazla lehim fitille çekilir.",
+          "when": {
+            "kart": "delikli"
+          }
+        }
+      ],
+      "risk": 4,
+      "defect": "bridge",
+      "group": "Lehim eklemi"
     },
     {
-      "id": "cok_lehim", "priority": 32, "label": "Çok fazla lehim var, damla gibi",
-      "keywords": ["cok lehim", "fazla lehim", "damla", "lehim yigini", "kocaman"],
+      "id": "cok_lehim",
+      "priority": 32,
+      "label": "Çok fazla lehim var, damla gibi",
+      "keywords": [
+        "cok lehim",
+        "fazla lehim",
+        "damla",
+        "lehim yigini",
+        "kocaman"
+      ],
       "actions": [
-        {"clip": "FITIL_01", "why": "Fazla lehim fitille alınır."},
-        {"clip": "IYI_LEHIM_01", "why": "Doğru miktar: az ama yeterli, volkan şekli."}
-      ]
+        {
+          "clip": "FITIL_01",
+          "why": "Fazla lehim fitille alınır."
+        },
+        {
+          "clip": "IYI_LEHIM_01",
+          "why": "Doğru miktar: az ama yeterli, volkan şekli."
+        }
+      ],
+      "risk": 2,
+      "defect": "blob",
+      "group": "Lehim eklemi"
     },
     {
-      "id": "ped_kalkti", "priority": 33, "label": "Bakır ped kalktı ya da koptu",
-      "keywords": ["ped", "pad", "kalkti", "koptu", "yol kalkti", "bakir kalkti"],
+      "id": "ped_kalkti",
+      "priority": 33,
+      "label": "Bakır ped kalktı ya da koptu",
+      "keywords": [
+        "ped",
+        "pad",
+        "kalkti",
+        "koptu",
+        "yol kalkti",
+        "bakir kalkti"
+      ],
       "actions": [
-        {"clip": "SICAKLIK_01", "why": "Ped aşırı ısıdan kalkar; sıcaklık düşürülür.", "when": {"havya": "ayarli"}},
-        {"clip": "PED_01", "why": "Ped kalkmasının nedeni ve önlemi."}
-      ]
+        {
+          "clip": "SICAKLIK_01",
+          "why": "Ped aşırı ısıdan kalkar; sıcaklık düşürülür.",
+          "when": {
+            "havya": "ayarli"
+          }
+        },
+        {
+          "clip": "PED_01",
+          "why": "Ped kalkmasının nedeni ve önlemi."
+        }
+      ],
+      "risk": 5,
+      "defect": "pad_lift",
+      "group": "Lehim eklemi"
     },
     {
-      "id": "sokulmuyor", "priority": 40, "label": "Parça sökülmüyor",
-      "keywords": ["sokulmuyor", "sokemiyorum", "cikmiyor", "sokme", "inatci"],
+      "id": "sokulmuyor",
+      "priority": 40,
+      "label": "Parça sökülmüyor",
+      "keywords": [
+        "sokulmuyor",
+        "sokemiyorum",
+        "cikmiyor",
+        "sokme",
+        "inatci"
+      ],
       "actions": [
-        {"clip": "POMPA_01", "why": "Lehim pompası ile delikler boşaltılır."},
-        {"clip": "SOKME_01", "why": "Çok bacaklı parçada lehim ekleyip birlikte ısıtılır."}
-      ]
+        {
+          "clip": "POMPA_01",
+          "why": "Lehim pompası ile delikler boşaltılır."
+        },
+        {
+          "clip": "SOKME_01",
+          "why": "Çok bacaklı parçada lehim ekleyip birlikte ısıtılır."
+        }
+      ],
+      "risk": 2,
+      "defect": "stuck",
+      "group": "Sökme"
     },
     {
-      "id": "pompa_cekmiyor", "priority": 41, "label": "Lehim pompası çekmiyor",
-      "keywords": ["pompa cekmiyor", "pompa", "emmiyor", "cekmiyor"],
+      "id": "pompa_cekmiyor",
+      "priority": 41,
+      "label": "Lehim pompası çekmiyor",
+      "keywords": [
+        "pompa cekmiyor",
+        "pompa",
+        "emmiyor",
+        "cekmiyor"
+      ],
       "actions": [
-        {"clip": "POMPA_02", "why": "Pompa ucu temizlenir, doğru açıyla tutulur."}
-      ]
+        {
+          "clip": "POMPA_02",
+          "why": "Pompa ucu temizlenir, doğru açıyla tutulur."
+        }
+      ],
+      "risk": 1,
+      "defect": "pump",
+      "group": "Sökme"
     },
     {
-      "id": "calismiyor", "priority": 50, "label": "Lehim bitti ama devre çalışmıyor",
-      "keywords": ["calismiyor", "yanmiyor", "tepki yok", "devre olmadi", "led yanmiyor"],
+      "id": "calismiyor",
+      "priority": 50,
+      "label": "Lehim bitti ama devre çalışmıyor",
+      "keywords": [
+        "calismiyor",
+        "yanmiyor",
+        "tepki yok",
+        "devre olmadi",
+        "led yanmiyor"
+      ],
       "actions": [
-        {"clip": "LED_YON_01", "why": "Ters takılan LED yanmaz."},
-        {"clip": "KONDANSATOR_YON_01", "why": "Ters elektrolitik kondansatör devreyi bozar."}
-      ]
+        {
+          "clip": "LED_YON_01",
+          "why": "Ters takılan LED yanmaz."
+        },
+        {
+          "clip": "KONDANSATOR_YON_01",
+          "why": "Ters elektrolitik kondansatör devreyi bozar."
+        }
+      ],
+      "risk": 4,
+      "defect": "polarity",
+      "group": "Sonuç ve temizlik"
     },
     {
-      "id": "kalinti", "priority": 60, "label": "Kartta yapışkan, kahverengi kalıntı var",
-      "keywords": ["kalinti", "yapiskan", "kahverengi", "kir", "lekeler"],
+      "id": "kalinti",
+      "priority": 60,
+      "label": "Kartta yapışkan, kahverengi kalıntı var",
+      "keywords": [
+        "kalinti",
+        "yapiskan",
+        "kahverengi",
+        "kir",
+        "lekeler"
+      ],
       "actions": [
-        {"clip": "FLUX_TEMIZLIK_01", "why": "Flux kalıntısı izopropil alkolle silinir."},
-        {"clip": "FLUX_ASIT_01", "why": "Asitli tesisat flux'ı kullanıldıysa kartı aşındırır."}
-      ]
+        {
+          "clip": "FLUX_TEMIZLIK_01",
+          "why": "Flux kalıntısı izopropil alkolle silinir."
+        },
+        {
+          "clip": "FLUX_ASIT_01",
+          "why": "Asitli tesisat flux'ı kullanıldıysa kartı aşındırır."
+        }
+      ],
+      "risk": 2,
+      "defect": "residue",
+      "group": "Sonuç ve temizlik"
     }
   ]
 }

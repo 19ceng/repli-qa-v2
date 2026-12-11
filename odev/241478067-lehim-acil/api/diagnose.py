@@ -16,7 +16,7 @@ from diagnose import TESHIS, diagnose, map_text  # noqa: E402
 
 MAX_SYMPTOMS = 30
 META = {
-    "symptoms": [{"id": s["id"], "label": s["label"]} for s in TESHIS["symptoms"]],
+    "symptoms": [{k: s[k] for k in ("id", "label", "group", "risk", "defect")} for s in TESHIS["symptoms"]],
     "context": {k: {"values": v["values"], "default": v["default"], "labels": v["labels"]}
                 for k, v in TESHIS["context"].items()},
     "phases": TESHIS["phases"],
