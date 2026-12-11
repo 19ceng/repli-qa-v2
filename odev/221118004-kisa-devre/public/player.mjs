@@ -39,7 +39,9 @@ export function formatLatency(ms) {
  * Everything played comes from the catalog; the decision only contributes ids and metadata.
  */
 export function viewModel(decision, catalog) {
-  const byId = new Map(catalog.clips.map((c) => [c.clip_id, c]));
+  // The attack clip is not browsable, but the router may answer with it.
+  const answerable = catalog.attack_clip ? [...catalog.clips, catalog.attack_clip] : catalog.clips;
+  const byId = new Map(answerable.map((c) => [c.clip_id, c]));
   const clip = byId.get(decision.clip_id) ?? byId.get(catalog.fallback_clip_id);
   const next = decision.next_clip_id ? byId.get(decision.next_clip_id) ?? null : null;
   return {
