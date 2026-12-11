@@ -1,38 +1,51 @@
-// Browser side: ask /api/decide, show the radar while it decides, then play the chosen
+// Browser side: ask /api/decide, show the waiting loop while it decides, then play the chosen
 // catalog clip at exactly [start_s, end_s]. The browser never holds an API key.
 const $ = (id) => document.getElementById(id);
-const MIN_WAIT_MS = 900; // keep the waiting loop visible long enough to read
+const MIN_WAIT_MS = 1100; // keep the waiting loop visible long enough to be seen
 const CLIENT_TIMEOUT_MS = 6000;
+const IDLE_TEXT = 'Bir durum yazdığında burada, seçilen klip oynayacak.';
 
 let catalog = null;
+
+const escapeHtml = (s) =>
+  String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
+const fmt = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
 async function loadCatalog() {
   try {
     catalog = await (await fetch('catalog.json')).json();
-    $('cat-count').textContent = catalog.clips.length - 1;
-    $('pill-count').textContent = catalog.clips.length - 1;
+    const n = catalog.clips.length - 1;
+    $('cat-count').textContent = n;
+    $('cat-count-top').textContent = n;
     $('cat-list').innerHTML = catalog.clips
-      .map((c) => `<li><code>${c.clip_id}</code>${escapeHtml(c.title)} <small>· ${escapeHtml(c.channel || '')} · ${c.end_s - c.start_s} sn</small></li>`)
+      .map((c) => `<li data-id="${c.clip_id}"><span class="t">${escapeHtml(c.title)}</span>`
+        + `<span class="d">${c.end_s - c.start_s} sn</span>`
+        + `<span class="m">${c.clip_id} · ${escapeHtml(c.channel || '')}</span></li>`)
       .join('');
   } catch {
     $('cat-count').textContent = '?';
   }
 }
 
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
-}
-
-// Light up the decision pipeline: which layer decided, which ones the question passed through.
+// Mark the decision path in the "Nasıl karar verir" column.
 const GUARD_REASON = /^(Boş|Girdi \d+|Prompt injection|Kötüye kullanım)/;
+const LAYER_LABEL = {
+  guard: 'I → IV · ön katman reddetti',
+  keyword: 'II · anahtar kelime',
+  llm: 'III · Gemini seçti',
+  fallback: 'IV · güvenli klip',
+};
+function decisionPath(r) {
+  if (!r) return { active: [], passed: [], label: '' };
+  if (r.layer === 'keyword') return { active: ['keyword'], passed: ['guard'], label: LAYER_LABEL.keyword };
+  if (r.layer === 'llm') return { active: ['llm'], passed: ['guard', 'keyword'], label: LAYER_LABEL.llm };
+  if (GUARD_REASON.test(r.reason || '')) return { active: ['guard', 'fallback'], passed: [], label: LAYER_LABEL.guard };
+  return { active: ['fallback'], passed: ['guard', 'keyword', 'llm'], label: LAYER_LABEL.fallback };
+}
 function showPipeline(r) {
-  let active = [];
-  let passed = [];
-  if (r && r.layer === 'keyword') { passed = ['guard']; active = ['keyword']; }
-  else if (r && r.layer === 'llm') { passed = ['guard', 'keyword']; active = ['llm']; }
-  else if (r && GUARD_REASON.test(r.reason || '')) { active = ['guard', 'fallback']; }
-  else if (r) { passed = ['guard', 'keyword', 'llm']; active = ['fallback']; }
-  for (const li of document.querySelectorAll('#pipeline li')) {
+  const { active, passed } = decisionPath(r);
+  $('pipeline').classList.toggle('decided', !!r);
+  for (const li of $('pipeline').children) {
     li.classList.toggle('active', active.includes(li.dataset.step));
     li.classList.toggle('passed', passed.includes(li.dataset.step));
   }
@@ -46,6 +59,8 @@ function setWaiting(on, text) {
   $('player').innerHTML = '';
   $('radar-text').textContent = text;
   $('go').disabled = on;
+  $('result').classList.add('hidden');
+  $('idle-cap').classList.remove('hidden');
 }
 
 // If the API itself is unreachable, the client still plays the catalog's fallback clip.
@@ -68,46 +83,48 @@ async function decide(q) {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return await res.json();
   } catch (e) {
-    return clientFallback(`Sunucuya ulaşılamadı (${e.name === 'AbortError' ? 'zaman aşımı' : e.message}), güvenli klip`, Math.round(performance.now() - t0));
+    const why = e.name === 'AbortError' ? 'zaman aşımı' : e.message;
+    return clientFallback(`Sunucuya ulaşılamadı (${why}), güvenli klip`, Math.round(performance.now() - t0));
   } finally {
     clearTimeout(timer);
   }
 }
 
-function videoId(url) {
-  return new URL(url).searchParams.get('v');
-}
+const videoId = (url) => new URL(url).searchParams.get('v');
 
 function play(r) {
   const c = r.clip;
-  const src = `https://www.youtube.com/embed/${videoId(c.source_url)}?start=${c.start_s}&end=${c.end_s}&autoplay=1&rel=0&playsinline=1&hl=tr&cc_lang_pref=tr`;
+  const src = `https://www.youtube.com/embed/${videoId(c.source_url)}?start=${c.start_s}&end=${c.end_s}`
+    + '&autoplay=1&rel=0&playsinline=1&hl=tr&cc_lang_pref=tr';
   $('radar').classList.add('hidden');
   $('player').innerHTML = `<iframe src="${src}" title="${escapeHtml(c.title)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
   $('player').classList.remove('hidden');
 
+  $('r-id').textContent = c.clip_id;
+  $('r-layer').textContent = decisionPath(r).label;
   $('r-title').textContent = c.title;
-  const badge = $('r-layer');
-  badge.className = `badge ${r.layer}`;
-  badge.textContent = r.layer;
+  $('r-reason').textContent = r.reason || '';
   $('r-latency').textContent = `${r.latency_ms} ms`;
   $('r-conf').textContent = Number(r.confidence ?? 0).toFixed(2);
-  const cost = r.usage?.cost_usd ?? 0;
-  $('r-cost').textContent = `$${cost.toFixed(6)}`;
-  $('r-reason').textContent = r.reason || '';
-  $('r-src').href = `${c.source_url}&t=${c.start_s}s`;
+  $('r-cost').textContent = `$${(r.usage?.cost_usd ?? 0).toFixed(6)}`;
+  $('r-range').textContent = `${fmt(c.start_s)}–${fmt(c.end_s)}`;
   $('r-channel').textContent = c.channel || 'YouTube';
   $('r-srctitle').textContent = c.source_title || c.source_url;
-  $('r-range').textContent = `${fmt(c.start_s)}–${fmt(c.end_s)} · ${c.end_s - c.start_s} sn`;
-  showPipeline(r);
+  $('r-src').href = `${c.source_url}&t=${c.start_s}s`;
   $('r-transcript').textContent = c.transcript;
-  $('result').classList.remove('hidden');
+  showPipeline(r);
+  for (const li of $('cat-list').children) li.classList.toggle('current', li.dataset.id === c.clip_id);
+
+  $('idle-cap').classList.add('hidden');
+  const cap = $('result');
+  cap.classList.remove('hidden');
+  cap.style.animation = 'none';
+  void cap.offsetWidth; // restart the settle animation
+  cap.style.animation = '';
 }
 
-const fmt = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-
 async function ask(q) {
-  $('result').classList.add('hidden');
-  setWaiting(true, 'Radar taranıyor… katalogdaki klipler arasından seçim yapılıyor');
+  setWaiting(true, 'Katalog taranıyor…');
   const started = performance.now();
   const r = await decide(q);
   const left = MIN_WAIT_MS - (performance.now() - started);
@@ -133,5 +150,5 @@ $('chips').addEventListener('click', (e) => {
   $('q').value = q;
   ask(q);
 });
-
+$('radar-text').textContent = IDLE_TEXT;
 loadCatalog();
