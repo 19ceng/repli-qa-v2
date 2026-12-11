@@ -1,0 +1,10 @@
+{
+  "name": "iha-rehberi",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "eval": "node tests/eval.js",
+    "dev": "node araclar/sunucu.js"
+  }
+}
