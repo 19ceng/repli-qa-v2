@@ -7,8 +7,8 @@ Lehim masasındaki sorunu tek cümleyle yazın. Sistem bir cevap **üretmez**: 3
 videoların 10–60 saniyelik `start–end` aralıklarıdır. Video indirilmez ve yeniden yüklenmez; YouTube embed
 oynatıcısı `?start=…&end=…` ile kullanılır, orijinal bağlantı katalogdadır. Sözleşme: [SPEC.md](SPEC.md).
 
-- **Canlı demo:** _Vercel bağlantısı buraya_
-- **Demo video:** _bağlantı buraya_
+- **Canlı demo:** https://repli-qa-lehim.vercel.app (`/api/decide?q=lehim%20pompası%20çekmiyor` → `POMPA_02`)
+- **Demo video:** _yükleme sonrası eklenecek (75 sn kayıt: normal, varyant, injection, alan dışı)_
 
 ## Kurulum (3 komut)
 
