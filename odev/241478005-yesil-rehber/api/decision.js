@@ -42,8 +42,10 @@ export function createDecisionHandler(route) {
 }
 
 const gemini = createGemini({
-  apiKey: process.env.GEMINI_API_KEY, model: process.env.GEMINI_MODEL || undefined,
+  apiKey: process.env.GEMINI_API_KEY?.trim(), model: process.env.GEMINI_MODEL?.trim() || undefined,
   onUsage: (counts) => console.info(JSON.stringify({ event: 'gemini_usage', ...counts })),
 });
 
-export default { fetch: createDecisionHandler(createRouter(catalog, gemini)) };
+export default { fetch: createDecisionHandler(createRouter(catalog, gemini, {
+  onProvider: (outcome) => console.info(JSON.stringify({ event: 'gemini_decision', ...outcome })),
+})) };

@@ -4,7 +4,7 @@ import catalog, { validateCatalog } from '../src/catalog.js';
 import { createGemini, defaultModel } from '../src/gemini.js';
 import { createRouter } from '../src/router.js';
 
-const question = 'Bitkim için ne yapmalıyım?';
+const question = 'Marulun bir görüntüsü var mı?';
 const success = (decision) => Response.json({
   candidates: [{ finishReason: 'STOP', content: { parts: [{ text: JSON.stringify(decision) }] } }],
   usageMetadata: { promptTokenCount: 120, candidatesTokenCount: 12, totalTokenCount: 132 },
@@ -12,6 +12,7 @@ const success = (decision) => Response.json({
 
 test('Gemini enum ile sınırlı adayları ve soru metnini alır, kota bilgisi sunucuda kalır', async () => {
   let usage;
+  const shortlist = catalog.filter(({ clip_id }) => ['marul_fidesi_cimlenme', 'fallback'].includes(clip_id));
   const route = createRouter(catalog, createGemini({ apiKey: 'test-key', onUsage: (value) => { usage = value; },
     fetchImpl: async (url, options) => {
       assert.match(url, new RegExp(`${defaultModel}:generateContent$`));
@@ -19,9 +20,9 @@ test('Gemini enum ile sınırlı adayları ve soru metnini alır, kota bilgisi s
       assert.ok(options.signal instanceof AbortSignal);
       const request = JSON.parse(options.body);
       assert.deepEqual(JSON.parse(request.contents[0].parts[0].text), {
-        question, candidates: catalog.map(({ clip_id, title, tags }) => ({ clip_id, title, tags })),
+        question, candidates: shortlist.map(({ clip_id, title, tags }) => ({ clip_id, title, tags })),
       });
-      assert.deepEqual(request.generationConfig.responseJsonSchema.properties.clip_id.enum, catalog.map((clip) => clip.clip_id));
+      assert.deepEqual(request.generationConfig.responseJsonSchema.properties.clip_id.enum, shortlist.map((clip) => clip.clip_id));
       return success({ clip_id: 'marul_fidesi_cimlenme', confidence: 0.85 });
     } }));
   const result = await route(question);
@@ -44,8 +45,11 @@ test('bozuk model JSON ve ek cevap içeriği geçersiz karar sayılır', async (
 
 test('sağlayıcı hatası, düşük güven ve eksik API anahtarı fallback seçer', async () => {
   const failing = createGemini({ apiKey: 'test-key', fetchImpl: async () => new Response(null, { status: 429 }) });
+  const outcomes = [];
   const low = createGemini({ apiKey: 'test-key', fetchImpl: async () => success({ clip_id: 'marul_fidesi_cimlenme', confidence: 0.69 }) });
-  assert.equal((await createRouter(catalog, failing)(question)).reason, 'provider_error');
+  assert.equal((await createRouter(catalog, failing, { onProvider: (event) => outcomes.push(event) })(question)).reason, 'provider_error');
+  assert.deepEqual(outcomes.map(({ reason, status, candidateCount }) => ({ reason, status, candidateCount })),
+    [{ reason: 'provider_error', status: 429, candidateCount: 1 }]);
   assert.equal((await createRouter(catalog, createGemini())(question)).reason, 'provider_error');
   assert.equal((await createRouter(catalog, low)(question)).reason, 'low_confidence');
 });

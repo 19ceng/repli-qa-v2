@@ -108,7 +108,7 @@ const price = pricing[model];
 const date = new Intl.DateTimeFormat('tr-TR', { dateStyle: 'long', timeZone: 'Europe/Istanbul' }).format(new Date());
 const lines = [
   '# Yeşil Rehber · Golden eval ve bonus karşılaştırması', '',
-  `Ölçüm ${date} tarihinde aynı ${sb.n} soruyla yerel Node.js sürecinde yapıldı. A aynı deterministik katmanı kullanır ve eşleşme yoksa fallback verir. B üretim yönlendiricisinin 2 saniyelik bütçesiyle gerçek Gemini API'ye başvurur. HTTP ve video oynatma bu zaman ölçümüne dahil değildir. p95 en yakın sıra yöntemiyle hesaplandı.`, '',
+  `Ölçüm ${date} tarihinde sabit ${sb.n} soruyla yerel Node.js sürecinde yapıldı. A deterministik katmanı kullanır. B, katalogda aday kalırsa 2 saniyelik bütçeyle gerçek Gemini API'ye başvurabilir. Bu koşuda ${sb.attempts} sağlayıcı çağrısı yapıldı. HTTP ve video oynatma bu zaman ölçümüne dahil değildir. p95 en yakın sıra yöntemiyle hesaplandı.`, '',
   `Model ${model}. Doğrulama tarihi ${price.verified}. Standart ücret milyon giriş tokenı başına $${price.input.toFixed(2)}, çıktı ve düşünme tokenı başına $${price.output.toFixed(2)}. Ücretsiz kota içinde kalan kullanım tarifeye göre $0,00. Hesabın fatura ekstresi ve kalan kotası bu yanıtlar üzerinden okunamadı. [Google resmî fiyatlandırma](${price.url})`, '',
   '| Ölçüt | A · Anahtar kelime | B · İki katman |', '| --- | ---: | ---: |',
   ...[
@@ -133,6 +133,7 @@ const lines = [
   '## Hata analizi ve bonus', '',
   `B'nin düzelttiği örnekler ${label(improvement)}. B'nin gerilettiği örnekler ${label(regressions)}. Güçlü etiket eşleşmesinde iki sistem aynı kararı verir ve sağlayıcıya çağrı yapmaz. Belirsiz veya farklı sözcüklerle ifade edilen sorularda model yarar sağlayabilir. Bu yol ağ gecikmesi ve token tüketimi getirir.`, '',
   '### B yanlışları', '',
+  ...(sb.correct === sb.n ? ['Tüm beklenen klip kimlikleri eşleşti.'] : []),
   ...b.filter((row) => row.decision.clip_id !== row.expected_clip_id).map((row) =>
     `- ${row.id} · ${escape(row.question)} Beklenen ${row.expected_clip_id}, seçilen ${row.decision.clip_id}. ${notes[row.decision.reason] ?? row.decision.reason}`), '',
   `Sağlayıcı HTTP hataları ${b.filter((row) => row.http).map((row) => `${row.id} HTTP ${row.http}`).join(', ') || 'yok'}. Zaman aşımı ${label(b.filter((row) => row.decision.reason === 'timeout'))}.`, '',

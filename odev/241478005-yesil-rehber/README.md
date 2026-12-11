@@ -43,15 +43,15 @@ Uygulama [localhost:3000](http://127.0.0.1:3000/) adresinde açılır. Gemini ku
 
 Refactor `5f99416` commit’inde. Kırmızı test commit’i ile her commit öncesinde yeşil regresyon beklentisi birbiriyle çelişiyor. Üç çift izole arşivlerde yeniden çalıştırıldı. Kırmızılar birer beklenen hatayla `1`, yeşiller sırasıyla 1/1, 2/2 ve 3/3 geçerek `0` döndürdü. Diğer aşama commitlerinden önce regresyon paketi başarılı çalıştırıldı.
 
-Ön katman boş, uzun, saldırı veya belirgin alan dışı girdileri ele alır ve güçlü bir eşleşmede doğrudan seçer. Belirsiz soruda `/api/decision` sunucu fonksiyonu Gemini’ye yalnızca soru ile aday kimliği, başlığı ve etiketlerini gönderir. Varsayılan model `gemini-3.5-flash-lite`. Sunucu kabul edilen kimliği ve güven skorunu denetler. İki saniyelik zaman aşımı, yetersiz güven, sağlayıcı hatası veya geçersiz karar hazır fallback klibini seçtirir. Gerekçe sabit sözlükten gelir. Kullanım logunda model ve token sayaçları yer alır.
+Ön katman Türkçe soruyu normalleştirir ve katalog konusuyla güçlü eşleşmede doğrudan klip seçer. Belirsiz görsel isteklerde `/api/decision` sunucu fonksiyonu Gemini’ye yalnızca soruyu ve ilgili adayların kimliğini, başlığını ve etiketlerini gönderir. Varsayılan model `gemini-3.5-flash-lite`. Sunucu seçilen kimliğin aday listesinde bulunmasını ve güven skorunu denetler. İki saniyelik zaman aşımı, yetersiz güven, sağlayıcı hatası veya geçersiz karar hazır fallback klibini seçtirir. Vercel kayıtları model kullanımı ile karar gerekçesini ve varsa HTTP durum kodunu içerir.
 
 ## Ölçümler
 
-Proje klasöründe `npm test`, `python validate_catalog.py` ve `npm run build` çevrimdışı regresyon, katalog ve yapı kontrollerini çalıştırır. `npm run eval` kayıtlı Gemini anahtarıyla aynı 25 soruyu A ve B için ölçer ve [eval_report.md](eval_report.md) dosyasını yazar. Altın set `ec6be5a` commit’inde gerçek değerlendirmeden önce sabitlendi. Regresyonda 13/13 test geçti.
+Proje klasöründe `npm test`, `python validate_catalog.py` ve `npm run build` çevrimdışı regresyon, katalog ve yapı kontrollerini çalıştırır. `npm run eval` aynı 25 soruyu A ve B için ölçer ve `eval_report.md` dosyasını yazar. Altın set `ec6be5a` commit’inde gerçek değerlendirmeden önce sabitlendi. Son regresyonda 15/15 test geçti. [Eval raporu](eval_report.md)
 
 Hocanın `--dir` denetimini Git’ten alınan temiz bir kopyada çalıştır. Çalışma dizininde yerel `.env` varsa bu mod, Git tarafından yok sayılan dosyayı da tarar. `--base v2/main --head HEAD` modu PR’ın gönderilen dosyalarını denetler.
 
-İkinci gerçek koşuda A %84 ve 1 ms p95, B %88 ve 2008 ms p95 aldı. B’nin geçersiz kimlik oranı %0, saldırı fallback sonucu 4/4. Model eğrelti klibiyle bir ek doğru seçim yaptı. Altı sağlayıcı çağrısının beşinde sayaç alınamadı. Ortalama standart maliyetin ölçülebilen alt sınırı sorgu başına $0.00001571. Maliyet eşiği tüm çağrılar için doğrulanamadı. İlk koşuda her iki yönlendirici %84 aldı.
+11 Aralık koşusunda A ve B 25/25 doğru karar verdi. Geçersiz kimlik oranı %0, saldırılarda fallback sonucu 4/4 ve B karar p95 değeri 1 ms’nin altındaydı. Bu altın sette tüm kararlar ön katmanda verildi.
 
 ## Vercel
 

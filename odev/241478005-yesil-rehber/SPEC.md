@@ -8,7 +8,7 @@ Türkçe kaynaklar önceliklidir. İlk kaynak havuzunda [Nilay Şehit'in orkide 
 
 ## Karar akışı
 
-1. Deterministik katman Türkçe karakterleri ve boşlukları normalleştirir. Boş ve sınır dışı girdileri, bilinen talimat aşma veya uydurma klip kimliği isteme kalıplarını önce değerlendirir. Bunlar doğrudan fallback'e gider. Bitki ve bakım eylemi için tek ve güçlü eşleşme `keyword` kararı verir. Belirsiz eşleşmeler ikinci katmana gider.
+1. Deterministik katman Türkçe karakterleri ve boşlukları normalleştirir. Boş ve sınır dışı girdileri, bilinen talimat aşma veya uydurma klip kimliği isteme kalıplarını önce değerlendirir. Bunlar doğrudan fallback'e gider. Katalogdaki bitki veya nesne ile klipte gösterilen konu için tek ve güçlü eşleşme `keyword` kararı verir. Genel veya kapsam dışı bakım istekleri fallback'e gider. Belirli bir katalog konusuna bağlı belirsiz görsel istekler ikinci katmana gider.
 2. Gemini Flash'a kullanıcı sorusu, güvenilmeyen veri olarak, doğrulanmış adayların kimlikleri ve kısa konu etiketleriyle birlikte gönderilir. Yapılandırılmış çıktı sadece aday listesinden bir `clip_id` ya da `fallback` ile sayısal güven skoru taşır. Tek model çağrısı yapılır ve çağrının zaman bütçesi 2 saniyedir. Uygulama şemayı, aday üyeliğini ve `0.70` güven eşiğini denetler. `reason` değerini uygulamadaki sabit etiketlerden seçer.
 3. Uygun aday bulunmadığında, model fallback seçtiğinde, süre dolduğunda ya da sağlayıcı, biçim veya katalog üyeliği kontrolü hata verdiğinde `fallback` klibi seçilir. Ayrılmış `fallback` kimliği başlangıçta doğrulanır. Uygulama kataloğunda bu kayıt yoksa katalog yayına alınamaz.
 
