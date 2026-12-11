@@ -1,10 +1,12 @@
 // Decision engine (JEV System One): pick ONE clip from the catalog, never generate an answer.
 // Layers: deterministic pre-layer -> keyword layer -> light LLM selector -> safe fallback.
 import { guard } from './prelayer.js';
+import { keywordDecision } from './keyword.js';
 
 const DEFAULT_TIMEOUT_MS = 2000;
 
-export function createEngine({ catalog, selector = null, timeoutMs = DEFAULT_TIMEOUT_MS } = {}) {
+// mode: 'jev' (keyword + LLM, default) or 'keyword' (keyword only, for the router comparison).
+export function createEngine({ catalog, selector = null, timeoutMs = DEFAULT_TIMEOUT_MS, mode = 'jev' } = {}) {
   const clips = catalog.clips;
   const byId = new Map(clips.map((c) => [c.clip_id, c]));
   const fallbackId = catalog.fallback_clip_id || 'FALLBACK_01';
@@ -52,7 +54,13 @@ export function createEngine({ catalog, selector = null, timeoutMs = DEFAULT_TIM
     const t0 = performance.now();
     const blocked = guard(query);
     if (blocked) return toFallback(t0, blocked.reason, 1);
-    return askLlm(t0, String(query).trim());
+    const q = String(query).trim();
+
+    const kw = keywordDecision(q, clips, { strict: mode !== 'keyword' });
+    if (kw) return respond(t0, kw.clip_id, { layer: 'keyword', reason: kw.reason, confidence: kw.confidence });
+    if (mode === 'keyword') return toFallback(t0, 'Anahtar kelime eşleşmesi yok', 0.5);
+
+    return askLlm(t0, q);
   }
 
   return { decide, options };
