@@ -70,7 +70,12 @@ arama kotası doldu). Altyazı satırının zaman damgasından 6 sn önce başla
 kullanıldığı sahne elle seçildi (ör. "it's on me" için "hesabı ben ödüyorum" anlamındaki 90210 parti sahnesi;
 "benim suçum" anlamındakiler elendi). Resmi klip kanalları (Movieclips, The CW, Lifetime) tercih edildi.
 28 klibin hepsi elle seçildi ve YouTube oEmbed ile gömülebilir oldukları kontrol edildi (ilk seçimde 2 video
-düştü: biri silinmiş, biri gömmeye kapalı; değiştirildi). Aynı kontrol artık tek komut: `python check_embeds.py`. `transcript` alanı
+düştü: biri silinmiş, biri gömmeye kapalı; değiştirildi). Aynı kontrol artık tek komut: `python check_embeds.py`.
+**Zamanlama doğrulaması:** Her klip YouTube oynatıcısında sessiz, 2x hızda ve altyazı açıkken `start_s`'ten
+`end_s`'e oynatıldı ve kalıbın altyazıda göründüğü saniye kaydedildi. 24 klipte kalıp aralığın içinde görüldü
+(ör. "a lot on my mind" 214,8 sn / aralık 206–222). `im-full` klibinde kalıp 15,6. saniyede, yani tam sınırda
+çıktı; aralık 6–22'ye kaydırıldı. 3 klipte (`bless-you`, `depend-on`, `whats-up`) altyazı yok ya da bozuk
+geldiği için otomatik doğrulanamadı; bunların aralığı Filmot'un altyazı zaman damgasına dayanıyor. `transcript` alanı
 otomatik altyazıdan kısaltılmış repliktir. Video indirilmez, saklanmaz; oynatma YouTube gömme
 oynatıcısıyla `start`/`end` parametreleriyle yapılır.
 
