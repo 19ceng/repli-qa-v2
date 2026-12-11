@@ -14,15 +14,16 @@ export function createEngine({ catalog, selector = null, timeoutMs = DEFAULT_TIM
   const options = clips.map(({ clip_id, title, tags }) => ({ clip_id, title, tags }));
 
   function respond(t0, clip_id, { layer, reason, confidence, fallback = false, usage = null }) {
+    // Whitelisted keys only: the played clip is a copy of the catalog record, never LLM text.
     return {
       clip_id,
       confidence,
-      reason,
+      reason: shortReason(reason),
       fallback,
       layer,
       latency_ms: Math.round(performance.now() - t0),
-      clip: byId.get(clip_id),
-      usage: usage || { input_tokens: 0, output_tokens: 0, cost_usd: 0 },
+      clip: structuredClone(byId.get(clip_id)),
+      usage: cleanUsage(usage),
     };
   }
 
@@ -55,6 +56,22 @@ export function createEngine({ catalog, selector = null, timeoutMs = DEFAULT_TIM
   }
 
   return { decide, options };
+}
+
+const REASON_MAX = 120;
+
+function shortReason(text) {
+  const s = String(text ?? '').replace(/\s+/g, ' ').trim();
+  return s.length > REASON_MAX ? `${s.slice(0, REASON_MAX - 1)}…` : s;
+}
+
+function cleanUsage(u) {
+  const num = (v) => (Number.isFinite(Number(v)) ? Number(v) : 0);
+  return {
+    input_tokens: num(u?.input_tokens),
+    output_tokens: num(u?.output_tokens),
+    cost_usd: num(u?.cost_usd),
+  };
 }
 
 function withTimeout(promise, ms) {
