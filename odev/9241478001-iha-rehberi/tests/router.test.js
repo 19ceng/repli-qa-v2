@@ -50,6 +50,12 @@ for (const [soru, beklenen] of [
   });
 }
 
+for (const soru of ["İHA'nın parçaları neler?", "İHA'nın içinde ne var?"]) {
+  test(`söküm videosu: ${soru}`, { todo: true }, async () => {
+    const c = await karar(soru, { katalog, secici: yasakLLM });
+    assert.equal(c.clip_id, 'IHA_PARCALARI');
+  });
+}
 test('iki klibe birden uyan soruda anahtar kelime katmanı karar vermez', async () => {
   const c = await karar('flap mı rudder mı önemli', { katalog, secici: sahteLLM({ clip_id: 'RUDDER', confidence: 0.6 }) });
   assert.equal(c.layer, 'llm');
