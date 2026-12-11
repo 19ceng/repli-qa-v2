@@ -1,5 +1,6 @@
 """v2 karar katmanı TDD testleri: python -m unittest discover -s tests"""
 
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -45,6 +46,39 @@ class EmptyInputTests(unittest.TestCase):
                 r = decide(query, selector=pick)
                 self.assertEqual((r["clip_id"], r["layer"]), (FALLBACK, "fallback"))
                 self.assertEqual(pick.calls, [], "LLM boş girdide çağrılmamalı")
+
+
+
+RESPONSE_KEYS = {"clip_id", "youtube_id", "start_s", "end_s", "title", "source_url",
+                 "layer", "reason", "latency_ms", "tokens", "cost_usd"}
+CLIP_FIELDS = ("youtube_id", "start_s", "end_s", "title", "source_url")
+
+
+class ProductionBanTests(unittest.TestCase):
+    def check(self, r):
+        self.assertEqual(set(r), RESPONSE_KEYS)
+        clip = CATALOG[r["clip_id"]]
+        for field in CLIP_FIELDS:
+            self.assertEqual(r[field], clip[field], field)
+        self.assertIn(r["layer"], {"keyword", "llm", "fallback"})
+
+    def test_llm_cannot_inject_content(self):
+        def chatty(query, catalog):
+            return {"clip_id": "POMPA_01", "answer": "Havyayı 450 dereceye aç.", "title": "Uydurma başlık",
+                    "start_s": 0, "end_s": 999, "reason": "Ben ürettim", "text": "serbest metin"}
+
+        r = decide(UNSURE, selector=chatty)
+        self.check(r)
+        self.assertEqual(r["clip_id"], "POMPA_01")
+        self.assertNotIn("Ben ürettim", r["reason"])
+        for leaked in ("Havyayı 450", "Uydurma", "serbest metin"):
+            self.assertNotIn(leaked, json.dumps(r, ensure_ascii=False))
+
+    def test_every_path_obeys_contract(self):
+        for query, pick in ((UNSURE, selector("SMD_01")), (UNSURE, selector("YOK_99")), ("", None),
+                            ("pompa lehimi çekmiyor", None), ("x" * 500, None)):
+            with self.subTest(query=query[:20]):
+                self.check(decide(query, selector=pick))
 
 
 if __name__ == "__main__":
