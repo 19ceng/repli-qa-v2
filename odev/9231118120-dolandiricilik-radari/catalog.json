@@ -1,0 +1,529 @@
+{
+ "version": 1,
+ "domain": "Dolandırıcılık radarı",
+ "fallback_clip_id": "FALLBACK_01",
+ "distilled": "2026-12-11, YouTube Türkçe otomatik altyazılarından (yt-dlp) aralık seçimi, elle kontrol",
+ "clips": [
+  {
+   "clip_id": "KARGO_SMS_01",
+   "title": "Sahte kargo SMS'i: 'kargonuz teslim edilemedi' tuzağı",
+   "source_url": "https://www.youtube.com/watch?v=_iZI8nTdPuE",
+   "source_title": "Kargo SMS Dolandırıcılığı: Sahte Mesajı Anlamanın 4 Yolu | Şikayetvar",
+   "channel": "Şikayetvar",
+   "start_s": 18,
+   "end_s": 62,
+   "duration_s": 44,
+   "transcript": "Dolandırıcıların Aras Kargo, PTT, yurtiçi, MNG gibi bilinen kargo firmalarının adını kullanarak attıkları bu mesajlar SMS kutumuza bolca düşüyor. Resmi ekibi görünen ve genellikle aciliyet bildiren bu mesajlar içerisinde bulundurduğu linke yönlendiriyor. Beklediğiniz bir kargonuz yoksa genelde görmezden gelebiliyorsunuz. Fakat gün aşırı kargonun geldiği böylesi bir çağda beklediğiniz bir kargoyla karıştırıp verilen linke basmanız işten bile değil. Konuyla ilgili şikayet vara girilmiş. Bu şikayette olduğu gibi Aras Kargodan geldiğini düşündüğüm mesajdaki linke tıkladım. 1790 ödemem gerekiyordu. Kredi kart bilgilerimi girdim. 2874 çekildi. Hem bankayı hem kargoyu aradım. Hiçbiri sorumluluk almadı.",
+   "tags": [
+    "kargo",
+    "sms",
+    "kargo sms",
+    "teslim edilemedi",
+    "link",
+    "adres güncelleme",
+    "ptt",
+    "yurtiçi",
+    "mng",
+    "aras"
+   ],
+   "embed_url": "https://www.youtube.com/embed/_iZI8nTdPuE?start=18&end=62"
+  },
+  {
+   "clip_id": "LINK_TIKLADIM_01",
+   "title": "Sahte linke tıkladıysan: temiz cihazdan tüm şifreleri değiştir",
+   "source_url": "https://www.youtube.com/watch?v=QvyIktVxc4U",
+   "source_title": "Sahte Linke Tıkladım: İlk 15 Dakikada Ne Yapmalıyım?",
+   "channel": "Zovovo - The Curious Circle",
+   "start_s": 291,
+   "end_s": 327,
+   "duration_s": 36,
+   "transcript": "bilgisayarınıza virüs bulaştığından şüpheleniyorsanız ve şifrelerinizi yine o bilgisayar değiştirmeye kalkarsanız aslında yeni şifrenizi de doğrudan saldırganın eline teslim etmiş olursunuz. Hemen telefonunuzu veya evdeki başka temiz bir cihazı alın. İkinci büyük adım aynı şifreyi kullandığınız diğer hesapları kurtarmaktır. İnsanlar genelde sahte linke girdikleri e-posta şifresini değiştirip oh çekerler. İyi de aynı şifreyle Instagram'a veya X'e giriyorsanız adam çoktan orayı ele geçirdi bile. Şifreleri değiştirin. Tüm cihazlardan oturumu kapat butonuna tıklayın ve iki aşamalı doğrulamayı hemen aktif hale getirin. Ve geldik",
+   "tags": [
+    "linke tıkladım",
+    "tıkladım",
+    "bilgilerimi girdim",
+    "şifre değiştir",
+    "temiz cihaz",
+    "oturumu kapat"
+   ],
+   "embed_url": "https://www.youtube.com/embed/QvyIktVxc4U?start=291&end=327"
+  },
+  {
+   "clip_id": "SMS_NUMARA_01",
+   "title": "SMS'teki numarayı arama: bankayı yalnızca kartın arkasındaki numaradan ara",
+   "source_url": "https://www.youtube.com/watch?v=QvyIktVxc4U",
+   "source_title": "Sahte Linke Tıkladım: İlk 15 Dakikada Ne Yapmalıyım?",
+   "channel": "Zovovo - The Curious Circle",
+   "start_s": 342,
+   "end_s": 368,
+   "duration_s": 26,
+   "transcript": "daha da derinleştirir. Ancak buradaki en tehlikeli, en vahim hata nedir biliyor musunuz? Size gelen o sahte SMS'in içindeki telefon numarasını aramaktır. Bankayı arayıp bir sorayım dersiniz, ararsınız ama o numara bankanın değil, bizzat dolandırıcının numarasıdır. Hattın diğer ucunda güya banka personeli kılığında panik halinizden faydalanıp son kalan şifrelerinizi de sizden almak için bekleyen biri vardır. Bankanızı sadece ve sadece kartınızın arkasında yazan numaradan arayın. Ayrıca nasılsa",
+   "tags": [
+    "mesajdaki numara",
+    "smsteki numara",
+    "numarayı aradım",
+    "kartın arkasındaki numara",
+    "banka numarası",
+    "geri arama"
+   ],
+   "embed_url": "https://www.youtube.com/embed/QvyIktVxc4U?start=342&end=368"
+  },
+  {
+   "clip_id": "SAHTE_POLIS_01",
+   "title": "Sahte polis / savcı araması: polis telefonda para istemez",
+   "source_url": "https://www.youtube.com/watch?v=wpzmo9i1MdU",
+   "source_title": "Telefon Dolandırıcılığı Nasıl Anlaşılır? En Sık 7 Yöntem ve Korunma Yolları",
+   "channel": "Yapay Zekâ Rehberi",
+   "start_s": 31,
+   "end_s": 63,
+   "duration_s": 32,
+   "transcript": "Birincisi sahte polis ve savcı. Arayan kişi kendini polis, savcı ya da bir kurum görevlisi olarak tanıtır. Adınızın bir suça karıştığını, paranızın tehlikede olduğunu söyler. Sonra da paranızı güvenli bir hesaba aktarmanızı ya da birine teslim etmenizi ister. Kimseye söylememenizi, telefonu kapatmamanızı tembihler. Hatta görüntülü arayıp üniformalı biri gibi görünebilirler. Unutma, polis, jandarma ve savcılık telefonda asla para istemez. Para teslim almaz.",
+   "tags": [
+    "polis",
+    "polisim",
+    "savcı",
+    "savcılık",
+    "jandarma",
+    "emniyet",
+    "güvenli hesap",
+    "altın",
+    "suça karıştı",
+    "terör"
+   ],
+   "embed_url": "https://www.youtube.com/embed/wpzmo9i1MdU?start=31&end=63"
+  },
+  {
+   "clip_id": "BANKA_ARAMA_01",
+   "title": "Bankadan arıyoruz: banka şifre, kod veya mobil onay istemez",
+   "source_url": "https://www.youtube.com/watch?v=pt9yTXkeUcQ",
+   "source_title": "Bankadan Arandım, Dolandırıcılık mı? (Sahte Banka Aşaması ve Mobil Onay Tuzağı)",
+   "channel": "Şikayetvar",
+   "start_s": 271,
+   "end_s": 302,
+   "duration_s": 31,
+   "transcript": "ekliyor. Bankalarda hiçbir zaman şifre, kart bilgisi, tek kullanımlık kod ya da mobil onay kodu istemez. Sizi mobil bankacılığa girip bir işlemi onaylamaya, para göndermeye, kredi ya da ek hesap işlemi açmaya yönlendiren olursa görüşmeyi anında sonlandırın. Bankayı yalnızca kendi resmi hattından arayın. Çünkü gerçek bir güvenlik işlemi telefondaki kişinin yönlendirmesiyle değil, sizin bankanın resmi kanallarından başlatmanızla yapılır.",
+   "tags": [
+    "bankadan arıyoruz",
+    "bankadan aradılar",
+    "müşteri temsilcisi",
+    "onay kodu",
+    "mobil onay",
+    "tek kullanımlık kod",
+    "şüpheli işlem",
+    "banka personeli"
+   ],
+   "embed_url": "https://www.youtube.com/embed/pt9yTXkeUcQ?start=271&end=302"
+  },
+  {
+   "clip_id": "ICRA_SMS_01",
+   "title": "Sahte icra / hukuk bürosu SMS'i: UYAP ve e-Devlet'ten kontrol et",
+   "source_url": "https://www.youtube.com/watch?v=rtZvIKD5rMg",
+   "source_title": "Sahte Hukuk Bürosu Tuzağı: İcra SMS’iyle Nasıl Dolandırıyorlar?",
+   "channel": "Şikayetvar",
+   "start_s": 207,
+   "end_s": 258,
+   "duration_s": 51,
+   "transcript": "Önce korkutuyorlar, sonra sıkıştırıyorlar, en sonunda da ödeme istiyorlar. Hakkınızda gerçekten bir dava veya icra varsa bunu rastgele bir SMS'ten öğrenemezsiniz. Yapacağınız şey çok basit. Hemen e-devlete girmelisiniz. UYAP üzerinden adınıza açılmış gerçek bir dosya var mı kendiniz bakmalısınız. Borç HGS borcu mu deniyor? Yine resmi e-devlet ekranından kontrol etmelisiniz. Mesajdaki numaradan değil. Eğer bir anlık boşlukla kart bilgilerinizi girdiyseniz hemen bankanızı arayıp kartınızı kapatın ve en önemlisi eğer ödeme yaptıysanız o dekontu, mesajı ve numarayı sakın silmeyin. Hemen ekran görüntüsü alın. Çünkü panikle ilk yapılan şey genelde o mesajları silmek oluyor. Oysa o mesaj savcılığa",
+   "tags": [
+    "icra",
+    "icra takibi",
+    "hukuk bürosu",
+    "avukat",
+    "dava",
+    "dosya numarası",
+    "uyap",
+    "haciz",
+    "arabulucu"
+   ],
+   "embed_url": "https://www.youtube.com/embed/rtZvIKD5rMg?start=207&end=258"
+  },
+  {
+   "clip_id": "OLTALAMA_EPOSTA_01",
+   "title": "Oltalama e-postasını ele veren işaretler: gönderen, aciliyet, bağlantı",
+   "source_url": "https://www.youtube.com/watch?v=3d1KiUqhLHA",
+   "source_title": "Oltalama E-postası Nasıl Anlaşılır? Sahte E-postayı Ele Veren 7 İşaret",
+   "channel": "Mazgal Siber Güvenlik",
+   "start_s": 13,
+   "end_s": 58,
+   "duration_s": 45,
+   "transcript": "Birinci işaret, gönderen adresi. Ekranda görünen isim güven verse de asıl adres bambaşka olabilir. Adresin tamamına bakın. Bankanızın alan adına eklenmiş bir kelime ya da farklı bir uzantı sahte e-postanın en sık görülen ipucudur. Merhaba. İkinci işaret, aciliyet ve tehdit. Hesabınız 24 saat içinde kapatılacak, hemen işlem yapın gibi ifadeler sizi düşünmeden harekete geçirmek için yazılır. Gerçek kurumlar sizi böyle bir baskıyla nadiren karşılar. Merhaba. Üçüncü işaret, bağlantılar. Tıklamadan önce farenizi bağlantının üzerine getirin ve gerçek adresi okuyun. Görünen yazı ile gerçek adres farklıysa ya da adres tanımadığınız bir siteye gidiyorsa",
+   "tags": [
+    "e-posta",
+    "eposta",
+    "mail",
+    "oltalama",
+    "phishing",
+    "gönderen adresi",
+    "hesabınız kapatılacak"
+   ],
+   "embed_url": "https://www.youtube.com/embed/3d1KiUqhLHA?start=13&end=58"
+  },
+  {
+   "clip_id": "SAHTE_SITE_01",
+   "title": "Sahte alışveriş sitesi nasıl anlaşılır: ETBİS kaydını sorgula",
+   "source_url": "https://www.youtube.com/watch?v=Gs8Sqdw_Ktk",
+   "source_title": "Sahte Alışveriş Sitesi Nasıl Anlaşılır? 5 Kritik Adım",
+   "channel": "Şikayetvar",
+   "start_s": 48,
+   "end_s": 91,
+   "duration_s": 43,
+   "transcript": "Bir e-ticaret sitesini kontrol etmenin en kolay yollarından biri e-ticaret bilgi platformunu aratmak. Ekrana getirdiğimiz adrese gidin ve site sorgulama ekranına tıklayın. Buradaki arama bölümüne ilgili web sitesinin adresini yazın. Çıkan sonuçlara göre sitenin elektronik ticaret bilgi sistemine kayıtlı olup olmadığını görebilirsiniz. Sonucun hemen yanında site profil bölümü de yer alıyor. Bu bölümde web sitesinin hangi şirkete kayıtlı olduğunu kontrol edebilirsiniz. Buradaki bilgileri sitede yazan unvan ve ödeme sırasında ki alıcı adıyla karşılaştırın. Aralarında açıklayamadığınız bir uyumsuzluk varsa",
+   "tags": [
+    "sahte site",
+    "alışveriş sitesi",
+    "internet sitesi",
+    "e-ticaret",
+    "etbis",
+    "indirim"
+   ],
+   "embed_url": "https://www.youtube.com/embed/Gs8Sqdw_Ktk?start=48&end=91"
+  },
+  {
+   "clip_id": "SITE_IHBAR_01",
+   "title": "Sahte siteyi ihbar etmek: ihbarweb ve BTK",
+   "source_url": "https://www.youtube.com/watch?v=V4ysZQTv1Vw",
+   "source_title": "CNN Türk | Prof.Ali Murat Kırık | Sahte internet siteleri nasıl anlaşılır? Dolandırıldım ne yapmalı?",
+   "channel": "Ali Murat KIRIK",
+   "start_s": 126,
+   "end_s": 169,
+   "duration_s": 43,
+   "transcript": "bir site gördünüz hemen yapacağımız işlem ihbarweb.org.tr'yi açtık yasa dışı bahisi dedik işte bakın gördüğünüz gibi burada bilgi ihbar formu var ihbar edeceğiniz içeriğin yayınlandığı internet sitesi. Mesela örnek verelim. Şunu diyelim. Bunu kopyalıyoruz. Buraya alıyoruz ve yapıştırıyoruz. Daha sonra detaylar. Bu sitede ne oldu? Mesela oltalama tuzağı mı var? Sahte bir e-devlet sitesine yönlendirme var. Bunu yapıyorsunuz. En alta da nerede karşılaştığınız? Bakın web sitesi, e-posta, anlık mesajma, sohbet, dosya paylaşım ve haber grupları. Bunları da yazıp gönderdiğinizde hemen siz aslına bakarsanız Bilgi Teknoloji ve İletişim Kurumuna bilgiyi sunmuş oluyorsunuz. Onlar da hemen hızlı bir şekilde işlem gerçekleştiriyorlar. Sitenin sahte olduğunu anladık.",
+   "tags": [
+    "ihbar",
+    "ihbarweb",
+    "bildir",
+    "btk",
+    "sahte siteyi",
+    "şikayet et site",
+    "usom"
+   ],
+   "embed_url": "https://www.youtube.com/embed/V4ysZQTv1Vw?start=126&end=169"
+  },
+  {
+   "clip_id": "IBAN_KIRALAMA_01",
+   "title": "IBAN / hesap kiralama tuzağı: neden senin hesabını istiyorlar?",
+   "source_url": "https://www.youtube.com/watch?v=Rp3f75zsLjU",
+   "source_title": "Yeni tehlike hesap kiralama! Dolandırıcıların IBAN oyunu 10 yıla kadar hapis | A Haber",
+   "channel": "A Haber",
+   "start_s": 63,
+   "end_s": 118,
+   "duration_s": 55,
+   "transcript": "nokta maalesef bilinçli olarak hesabını kiralama dediğimiz, hesap kiralama dediğimiz ve bu kiralamadan işte 3.000, 5.000 belki 10.000 L gibi bir eee para kazancı, kazanç sağlamayı hedefleyen kişilerin aslında büyük bir riskle karşı karşıya olduğunu belirtelim. Özellikle hedefte üniversite öğrencileri var. Bir kere daha altını çizelim. eee ekonomik olarak sıkıntılı olduğunu belirten kişilerin hedef alındığını belirtelim. Ancak şimdi şunu sorayım. Şu soru akıllara gelecek. IBAN IBAN'a sahip olmak ya da bir banka hesabı açtırmak ücretsiz. Herkes her isteyen kendine bir hesap açtırabilir. IBAN da sahip olabilir. Ben neden başka birinin yani diyelim ki senin IBANını kiralama gereği duyuyorum? Ne gibi bir amacım var burada? Eğer yasa dışı bir işlem, kaynağı belli olmayan bir parayı aklama amacı güdersen kendi hesabın adına hareket etmek ya da kendi adına hesapla",
+   "tags": [
+    "iban",
+    "iban kiralama",
+    "hesap kiralama",
+    "hesabımı kirala",
+    "kiralamak",
+    "banka hesabı",
+    "para aklama",
+    "öğrenci"
+   ],
+   "embed_url": "https://www.youtube.com/embed/Rp3f75zsLjU?start=63&end=118"
+  },
+  {
+   "clip_id": "KRIPTO_01",
+   "title": "Kripto sinyal / yatırım dolandırıcılığının kırmızı bayrakları",
+   "source_url": "https://www.youtube.com/watch?v=MiGeEDjMcbI",
+   "source_title": "Kripto Sinyal ve Trade Dolandırıcılığı Nasıl Anlaşılır? 8 Kritik Uyarı",
+   "channel": "Emre Dal - Girişimcilik & İş Fikirleri",
+   "start_s": 101,
+   "end_s": 127,
+   "duration_s": 26,
+   "transcript": "oyuncağı. Şöyle bir düşünün. Biri size sürekli kesin garantisi veriyorsa ekranda sadece yeşil yanan kazançlı işlemleri gösterip zararları halının altına süpürüyorsa orada bir duracaksınız. Üstüne bir de bu fırsat kaçıyor hemen ödeme yapmalısın gibi bir baskı kuruyorlarsa veya sizinle hiç alakası olmayan hesap bilgilerinizi istiyorlarsa oradan arkanıza bile bakmadan kaçmanız gerekiyor. Net. Size gelip %90 başarı oranımız var diyebilirler. Harika duyuluyor değil mi?",
+   "tags": [
+    "kripto",
+    "coin",
+    "bitcoin",
+    "sinyal",
+    "vip grup",
+    "yatırım",
+    "kazanç garantisi",
+    "garantili kazanç",
+    "borsa"
+   ],
+   "embed_url": "https://www.youtube.com/embed/MiGeEDjMcbI?start=101&end=127"
+  },
+  {
+   "clip_id": "WHATSAPP_KOD_01",
+   "title": "WhatsApp doğrulama kodu dolandırıcılığı: kodu kimseyle paylaşma",
+   "source_url": "https://www.youtube.com/watch?v=YN3aICBQsKc",
+   "source_title": "WhatsApp Hesabınız Nasıl Çalınıyor? Kod Dolandırıcılığına Dikkat!",
+   "channel": "Şikayetvar",
+   "start_s": 50,
+   "end_s": 102,
+   "duration_s": 52,
+   "transcript": "Bir WhatsApp hesabı nasıl çalınır? Şikayetvar'daki şikayetlerde telefona gelen kodların paylaşılmasıyla hesapların ele geçirildiği anlatılıyor. Kodun kullanımına göre iki ihtimal var. Birinde dolandırıcı hesabınızı kendi telefonunda açıyor. Diğerinde ise kendi cihazını WhatsApp Web gibi bağlı cihaz özelliğiyle hesabınıza bağlıyor. Böylece siz WhatsApp'ı kullanmaya devam ederken o da başka bir cihazdan hesabınıza erişiyor. Bir şikayetçi internet kurulumu için bilinen bir şirketin adıyla arandığını anlatıyor. Telefondaki kişi mağdura \"Telefonunuza bir kod göndereceğiz. Lütfen bizimle paylaşın.\" demiş. Şikayetçi de bunu sıradan bir doğrulama sanıp paylaşmış. Birkaç saat sonra hesabı artık başkasının",
+   "tags": [
+    "whatsapp",
+    "doğrulama kodu",
+    "kodu paylaş",
+    "whatsapp kodu"
+   ],
+   "embed_url": "https://www.youtube.com/embed/YN3aICBQsKc?start=50&end=102"
+  },
+  {
+   "clip_id": "KAPORA_01",
+   "title": "'Kapora göndereceğim' tuzağı: onay verdiğin işlem senden para çeker",
+   "source_url": "https://www.youtube.com/watch?v=zfGhztiZeMI",
+   "source_title": "Dolandırıcıların Akılalmaz Oyunu: \"Kapora Atacağım\" Dedi, Hesabını Boşalttı!",
+   "channel": "Yağız Kengil",
+   "start_s": 17,
+   "end_s": 56,
+   "duration_s": 39,
+   "transcript": "Kapora atacağım diyerek banka bilgilerini ele geçiriyorlar. Ödeme yönlendirdim deyip aslında sizi dolandıracakları tutara onay vermenizi sağlıyorlar. İlanları inceleyen düzenbazlar kendine bir kurban seçiyor. Fiyatta anlaşıp kapora göndereceğim diyerek IBAN istiyor. Banka aracılığıyla ödeme isteyen dolandırıcılar satıcı numarasını girerek kapora miktarındaki tutarı aslında karşı taraftan istiyor. Tuzağa düşen satıcı ödemeye onay verdiği takdirde kendi alması gereken kaporayı dolandırıcının hesabına gönderiyor. Bu tuzağa düşmemek için işleme onay verirken dikkatle incelenmesi gerekiyor.",
+   "tags": [
+    "kapora",
+    "ilan",
+    "sahibinden",
+    "alıcı",
+    "güvenli ödeme",
+    "satış"
+   ],
+   "embed_url": "https://www.youtube.com/embed/zfGhztiZeMI?start=17&end=56"
+  },
+  {
+   "clip_id": "QR_KOD_01",
+   "title": "QR kod dolandırıcılığı (quishing): okutmadan önce bak",
+   "source_url": "https://www.youtube.com/watch?v=WvONJ6yGGCI",
+   "source_title": "Quishing (QR Kod Dolandırıcılığı) | Finansal Güvenlik Rehberi",
+   "channel": "Garanti BBVA",
+   "start_s": 140,
+   "end_s": 187,
+   "duration_s": 47,
+   "transcript": "sayıyorum şimdi. Dış mekanlarda özellikle reklam panoları veya afişlerdeki QR kodu okutmadan önce şuna mutlaka bakın. Orijinal bir baskı mı yoksa o etiket oraya sinsice sonradan yapıştırılmış mı? Şüpheli duran etiketlerdeki kodları asla okutmayın. Telefonunuzun kamerası QR kodu algıladığında ekranda beliren internet sitesine tıklamadan önce mutlaka bakın. Gitmek istediğiniz resmi kurumun veya markanın adı mı yazıyor yoksa karmaşık harfleri değiştirilmiş sahte bir adres mi? Doğruluğundan emin olmadığınız sitelere giriş yapmayın. QR kod okuttuktan sonra karşınıza aniden mobil bankacılık giriş ekranı, şifre isteme formu veya kart bilgisi talep eden bir ödeme sayfası açılıyorsa orada hemen durun. Bu tarz işlemleri QR kodun yönlendirdiği tarayıcı sayfası yerine bankanızın resmi mobil uygulamasını doğrudan kendiniz açarak gerçekleştirin.",
+   "tags": [
+    "qr",
+    "qr kod",
+    "karekod",
+    "okut",
+    "afiş",
+    "quishing"
+   ],
+   "embed_url": "https://www.youtube.com/embed/WvONJ6yGGCI?start=140&end=187"
+  },
+  {
+   "clip_id": "EDEVLET_01",
+   "title": "e-Devlet şifresini çalan sahte linkler",
+   "source_url": "https://www.youtube.com/watch?v=JmiL2c5EzjA",
+   "source_title": "🚨 E-Devlet Şifrenizi Çalan Dolandırıcılara Dikkat! [Kargo ve Vergi Borcu Tuzağı]",
+   "channel": "Ulusal Kanal",
+   "start_s": 0,
+   "end_s": 44,
+   "duration_s": 44,
+   "transcript": "dolandırıcılar Şimdi de vatandaşların e-devlet şifrelerini kopyalayıp çalıyor bu işlemi telefonlara gönderdikleri bir mesaj üzerinden yapıyor mesajdaki linki tıklarsanız linke giren vatandaşlar dolandırıcıların tuzağına düşmüş oluyor Uzmanlar linke değil resmi e-devlet sitesine girilmesi gerektiği konusunda uyarıyor kesinlikle bu smslere bu aramalara itibar etmemeleri Vergi borcunuz var ve telefonunuza mesaj geliyor o mesaja tıklıyorsunuz olanlar oluyor yani aman dikkat dolandırılmayın dolandırıcılar",
+   "tags": [
+    "e-devlet",
+    "edevlet",
+    "vergi borcu",
+    "türkiye.gov",
+    "e-devlet şifresi",
+    "borç mesajı"
+   ],
+   "embed_url": "https://www.youtube.com/embed/JmiL2c5EzjA?start=0&end=44"
+  },
+  {
+   "clip_id": "SES_KLONLAMA_01",
+   "title": "Yapay zekâ ile ses kopyalama: tanıdık ses, kişinin kendisi olduğunu göstermez",
+   "source_url": "https://www.youtube.com/watch?v=1IElAxc7-lQ",
+   "source_title": "Emniyetten Yapay Zekâ Ses Kopyalama Dolandırıcılığı Uyarısı",
+   "channel": "Pivot Haber",
+   "start_s": 1,
+   "end_s": 40,
+   "duration_s": 39,
+   "transcript": "Yapay zeka teknolojileri sayesinde tanıdığınız birinin sesi, konuşma tarzı ve üslubu gerçeğine çok yakın şekilde taklit edilebilir. Dolayısıyla telefonda tanıdığınız bir ses duymanız karşınızdaki kişinin gerçekten o kişi olduğunu göstermez. Dolandırıcılar panik, korku ve aciliyet hissi oluşturarak sizden şifre, kişisel bilgi veya para talep edebilir. Beklenmedik durumlarda sizden alışılmadık bir talepte bulunulduğunda iletişimi kesip ilgili kişiyi farklı bir kanaldan arayarak doğrulayın. Ses taklit edilebilir. Şüphe duyduğunuz an teyit edin.",
+   "tags": [
+    "ses",
+    "yapay zeka",
+    "ses kopyalama",
+    "ses klonlama",
+    "sesi taklit",
+    "deepfake"
+   ],
+   "embed_url": "https://www.youtube.com/embed/1IElAxc7-lQ?start=1&end=40"
+  },
+  {
+   "clip_id": "WHATSAPP_PARA_01",
+   "title": "WhatsApp'tan tanıdık sesiyle borç isteyen mesaj",
+   "source_url": "https://www.youtube.com/watch?v=xAIefYs9nis",
+   "source_title": "atv | Prof. Ali Murat Kırık | WhatsApp'ta yeni dolandırıcılık! Sesinizi taklit edip para istiyorlar!",
+   "channel": "Ali Murat KIRIK",
+   "start_s": 121,
+   "end_s": 162,
+   "duration_s": 41,
+   "transcript": "Hemen mesela sizden borç istiyorum. Hocam merhaba. İyisiniz umarım. Hocam acil paraya ihtiyacım var. Gönderirseniz çok sevinirim. Hocam birebir benim sesim. Ya gerçekten yani Sanki ben şimdi kaydetmişim gibi bir ses. Evet. Bana bu ses gelse ben gerçekten hemen IBAN'ı ver göndereyim derim. Hocam bu haberden sonra size benden bir mesaj gelirse ben atmadım. Emin olabilirsiniz hocam şimdiden söyleyeyim. Evet kıymetli izleyicilerimiz çok dikkat etsinler. Bu haberden sonra sizden sesle para isteyen söz konusu oluyorsa aman itibar etmeyin. Uzmanlar özellikle çocuk ve yaşlıları uyarıyor. Ebeveynin sesinden ya da çocuğun sesinden gelen ses kayıtları eğer yakınınız telefonu açmıyorsa dolandırıcılık amaçlı olabilir.",
+   "tags": [
+    "borç",
+    "acil para",
+    "para istedi",
+    "sesli mesaj",
+    "tanıdık",
+    "sesli mesajla para"
+   ],
+   "embed_url": "https://www.youtube.com/embed/xAIefYs9nis?start=121&end=162"
+  },
+  {
+   "clip_id": "SIM_KART_01",
+   "title": "Kopya SIM kart (SIM swap) saldırısı ve SIM PIN önlemi",
+   "source_url": "https://www.youtube.com/watch?v=jjIkBNf3Nrk",
+   "source_title": "Kopya SIM Kart Saldırısı | Email Ele Geçirme SIM Kartı Dolandırıcılığı",
+   "channel": "Gökhan Muharremoğlu",
+   "start_s": 60,
+   "end_s": 104,
+   "duration_s": 44,
+   "transcript": "saldırısı ile karşı karşıya. Bu saldırıda saldırganlar GSM operatörünün bir bayisine giderek veya bir iletişim kanalını kullanarak kendisini siz gibi tanıtıyor veya personelle iş birliği yapıyor. Böylece numaranıza ait yeni bir SIM kart çıkarttırarak numaranızın kurtarma seçeneği olarak tanımlı olduğu e-posta adresini ve bu e-posta adresine bağlı olan diğer hesapları da ele geçirmiş oluyorlar. Bu saldırının önüne geçebilmenin en önemli ayağını GSM operatörü tarafındaki iş süreçlerinin güvenliği belirliyor. Yani aslında bizim elimizden bir şey gelmiyor. Fakat bizim de buna karşı yapabileceğimiz birkaç şey var. Bunlardan bir tanesi SIM kartına PIN kodu tanımlamak veya e-posta kurtarma seçeneklerinden telefon numarasını çıkartıp başka alternatifler denemek. Ancak siz PIN kodu tanımlasanız",
+   "tags": [
+    "sim",
+    "sim kart",
+    "hattım",
+    "şebeke",
+    "operatör",
+    "kopya sim",
+    "numara taşıma",
+    "sim swap"
+   ],
+   "embed_url": "https://www.youtube.com/embed/jjIkBNf3Nrk?start=60&end=104"
+  },
+  {
+   "clip_id": "GOREV_01",
+   "title": "Telegram beğeni / görev dolandırıcılığı: kolay kazanç vaadi",
+   "source_url": "https://www.youtube.com/watch?v=P-b_pe9K4TY",
+   "source_title": "Trendyol Adıyla Para Kazanma Tuzağı: Telegram’da Beğeni Dolandırıcılığı",
+   "channel": "Şikayetvar",
+   "start_s": 284,
+   "end_s": 316,
+   "duration_s": 32,
+   "transcript": "Bir grubun adında Trendyol yazması, profil fotoğrafında logo bulunması ya da grup ta ödeme aldığını söyleyen kişilerin olması hiçbir şeyi kanıtlamaz. Gerçek bir markayla ilgili teklifin doğruluğu Telegram grubundan değil, markanın kendi resmi web sitesinden ve duyurularından kontrol edilir. Logonun, markanın ve linkin bilindik olması teklifin de gerçek olduğu anlamına gelmez. İşte bu nedenle çok basit bir şekilde size para kazandıracağını söyleyen iş tekliflerine mutlaka şüpheyle yaklaşın.",
+   "tags": [
+    "görev",
+    "beğeni",
+    "telegram",
+    "ekran görüntüsü",
+    "evden çalışma",
+    "para kazanma",
+    "iş teklifi",
+    "komisyon"
+   ],
+   "embed_url": "https://www.youtube.com/embed/P-b_pe9K4TY?start=284&end=316"
+  },
+  {
+   "clip_id": "INSTAGRAM_CALINDI_01",
+   "title": "Instagram hesabım çalındı: resmi geri alma adımları",
+   "source_url": "https://www.youtube.com/watch?v=fIJdI3vnazk",
+   "source_title": "Instagram Hesabım Çalındı: Adım Adım Geri Alma (Resmî Yol, instagram.com/hacked)",
+   "channel": "Alper Cengiz",
+   "start_s": 254,
+   "end_s": 306,
+   "duration_s": 52,
+   "transcript": "Sırayla bakalım. 1. Şifrenizi değiştirin ya da kendinize şifre yenileme e-postası gönderin. 2. İki faktörlü kimlik doğrulamayı açın. 3. Hesap ayarlarındaki telefon numarası ve e-posta sizin mi? Kontrol edin. 4. Hesaplar merkezini açın. Tanımadığınız bağlı hesaplarsa kaldırın. 5. Şüpheli 3üncü taraf uygulamaların erişimini iptal edin. Hesabınız profesyonel hesapsa ve giriş yapabildiğiniz halde bir hesapta işlem yapmaya devam ediyorsa yardım merkezinde bunun için ayrı bir sayfa var bağlantısı açıklamada. Özetle sıra şu: Önce e-postanıza bakın. Olmazsa giriş bağlantısı isteyin. O da olmazsa instagram.com/hacked adresine gidin. Güvenli bir e-posta yazın ve kimliğinizi doğrulayın.",
+   "tags": [
+    "instagram",
+    "instagram hesabım",
+    "hesabım çalındı",
+    "hacked",
+    "hesap kurtarma",
+    "geri alma"
+   ],
+   "embed_url": "https://www.youtube.com/embed/fIJdI3vnazk?start=254&end=306"
+  },
+  {
+   "clip_id": "IKI_ADIMLI_01",
+   "title": "İki faktörlü doğrulama nedir, neden açmalısın?",
+   "source_url": "https://www.youtube.com/watch?v=wdTIMhOWp-g",
+   "source_title": "40-) İki Faktörlü Doğrulama Nedir? | Siber Güvenliğe Giriş",
+   "channel": "Siber Kampüs",
+   "start_s": 20,
+   "end_s": 55,
+   "duration_s": 35,
+   "transcript": "İki faktörlü doğrulama ne olduğuna bir bakalım. Kullanıcı kimliğini doğrulamak için kullanılan bir güvenlik önlemidir. Yani ekstra bir güvenlik önlemi daha alıyoruz bu iki adımlı doğrulamayla birlikte. Normalde parola ile giriş yapıyorduk fakat bir de ekstra bir güvenlik katmanı ekliyoruz. Buna da iki faktörlü doğrulama deniyor. Mesela örneğin burada telefona kod geliyor. Burada parolayı bilsek dahi parolayı girdiğimizde buraya ekstra telefonumuza bir kod geliyor. O kodu girdiğimiz zaman erişim sağlıyoruz. Bu şekilde parolamızı bilseler dahi hesabımıza, verilerimize, bilgilerimize erişim sağlayamıyorlar arkadaşlar.",
+   "tags": [
+    "iki adımlı",
+    "iki faktörlü",
+    "2fa",
+    "doğrulama",
+    "ekstra güvenlik",
+    "hesap güvenliği"
+   ],
+   "embed_url": "https://www.youtube.com/embed/wdTIMhOWp-g?start=20&end=55"
+  },
+  {
+   "clip_id": "SIKAYET_01",
+   "title": "Dolandırıldım: önce banka, sonra savcılık veya karakol",
+   "source_url": "https://www.youtube.com/watch?v=WgFimixam5s",
+   "source_title": "Dolandırıldım, Nereye ve Nasıl Şikâyet Ederim? (4 Belge + En Sık Hata)",
+   "channel": "Para Dosyası",
+   "start_s": 15,
+   "end_s": 50,
+   "duration_s": 35,
+   "transcript": "kaldığını göstereceğim. Önce sıra önemli. Şikayetten önce bankanı ara. Bankanın resmi numarasından ara. İşlemi bildir ve paranın gittiği hesap için tedbir iste. Burada dakikalar önemli. Sonra şikayet. Ceza Muhakemesi Kanunu'nun 158. maddesine göre şikayet iki yere yapılabilir. Cumhuriyet Başsavcılığına ya da kolluğa, yani polise veya jandarmaya. Adliyeye gidip savcılığa dilekçe verebilirsin ya da en yakın karakola gidip anlattıklarını tutanağa geçirtebilirsin. Dilekçe yazmayı bilmiyorsan sorun değil. Şikayet sözlü olarak da yapılabiliyor. Anlattıkların tutanağa geçiriliyor. Bu",
+   "tags": [
+    "dolandırıldım",
+    "şikayet",
+    "savcılık",
+    "karakol",
+    "suç duyurusu",
+    "dilekçe",
+    "paramı geri"
+   ],
+   "embed_url": "https://www.youtube.com/embed/WgFimixam5s?start=15&end=50"
+  },
+  {
+   "clip_id": "AIDAT_IADESI_01",
+   "title": "Kart aidatı / sigorta iadesi bahanesiyle dolandırıcılık",
+   "source_url": "https://www.youtube.com/watch?v=pTY-YxSGS28",
+   "source_title": "Kart Aidatı / Sigorta İadesi Bahanesiyle Dolandırıcılık | Finansal Güvenlik Rehberi",
+   "channel": "Garanti BBVA",
+   "start_s": 43,
+   "end_s": 85,
+   "duration_s": 42,
+   "transcript": "aidatı veya sigorta iadesi bahanesiyle dolandırıcılık konusundan bahsetmek istiyorum. En basit haliyle özetlemek gerekirse dolandırıcılar size kart aidatınızı iade etmeyi ya da sigorta prim geri ödemenizi yapmayı vaat ediyorlar. Tıpkı o deneydeki pasları sayma görevi gibi. Gözünüzü bu cazip para iadesiyle boyuyorlar. Siz o paraya odaklanmışken arka planda sahte linkler, kurumsal görünümlü aramalar veya formlar üzerinden finansal bilgilerinizi ele geçirmeye çalışıyorlar. Yani siz pas sayarken onlar kasayı boşaltıyor. Bizi bu tuzağa düşürmek için hangi yöntemleri kullanıyorlar? Onları da hızlıca sayalım. Birincisi cazip vaatler. Karşımıza tam da duymak istediğimiz o kelimelerle çıkıyorlar. Geriye dönük kart aidatı iadeniz onaylandı veya sigorta iadesi alacaksınız gibi.",
+   "tags": [
+    "aidat",
+    "kart aidatı",
+    "aidat iadesi",
+    "sigorta iadesi",
+    "iade",
+    "geri ödeme"
+   ],
+   "embed_url": "https://www.youtube.com/embed/pTY-YxSGS28?start=43&end=85"
+  },
+  {
+   "clip_id": "CEKILIS_01",
+   "title": "Sahte çekiliş: 'telefon kazandınız' deyip kargo ve sigorta ücreti istiyorlar",
+   "source_url": "https://www.youtube.com/watch?v=n05ngQjt3iE",
+   "source_title": "Çekilişle telefon vaadiyle dolandırıldı",
+   "channel": "Show Ana Haber",
+   "start_s": 0,
+   "end_s": 48,
+   "duration_s": 48,
+   "transcript": "Dolandırıcı çekilişle telefon kazandınız diye mesaj gönderdi sonra da Kargo Sigorta ve kayıt ücreti istediler onlara 10 kez para gönderen kadın en sonunda düştüğü tuzağı fark edip savcılığa gitti mesaj geldi çekilişle son model bir telefon kazandınız Tabii ilk başta inanamadım Tabii tabii size çıktı dediler Dünden beri ağlıyorum gerçekten çok kötüyüm y o kadar kötüyüm ki sosyal medya hesabına çekilişle son model telefon kazandınız diye mesaj geldi Ama tam tersi oldu hediye telefon yerine on binlerce lira borca girdi dolandırıldı bana 72.000 75.000 falan mal oldu banka üzerinden kredi çektim dolandırıcılar ne yaptı etti hediye telefon bahanesiyle hem kargo ücreti hem sigorta ücreti hem de telefonunuzu",
+   "tags": [
+    "çekiliş",
+    "kazandınız",
+    "hediye",
+    "ödül",
+    "kargo ücreti",
+    "sigorta ücreti"
+   ],
+   "embed_url": "https://www.youtube.com/embed/n05ngQjt3iE?start=0&end=48"
+  },
+  {
+   "clip_id": "FALLBACK_01",
+   "title": "Genel kural: acele, gizlilik ve para/kod isteği = telefonu kapat, resmi numarayı ara",
+   "source_url": "https://www.youtube.com/watch?v=wpzmo9i1MdU",
+   "source_title": "Telefon Dolandırıcılığı Nasıl Anlaşılır? En Sık 7 Yöntem ve Korunma Yolları",
+   "channel": "Yapay Zekâ Rehberi",
+   "start_s": 261,
+   "end_s": 292,
+   "duration_s": 31,
+   "transcript": "Bu yedi yöntemin hepsinde ortak üç işaret var. Acele ettirirler, gizli tutmanı isterler ve sonunda para, kod ya da kart bilgisi isterler. Bu üçünü bir arada duyduğunda karşındakinin kim olduğunu söylediği önemli değil. Telefonu kapat ve kurumun resmi numarasını kendin ara. Peki ya dolandırıldığını fark edersen hemen bankanı ara. Kartını ve hesabını kapattır. Sonra 112'yi ara ya da en yakın karakola git ve şikayette bulun. Ne kadar hızlı davranırsan paranı geri",
+   "tags": [
+    "genel",
+    "güvenlik",
+    "acele",
+    "resmi numara"
+   ],
+   "embed_url": "https://www.youtube.com/embed/wpzmo9i1MdU?start=261&end=292"
+  }
+ ]
+}

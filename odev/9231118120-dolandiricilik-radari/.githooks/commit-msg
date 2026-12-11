@@ -1,0 +1,18 @@
+#!/bin/sh
+# Regression gate: the whole suite must be green before every commit.
+# Only exception: a TDD "red" commit (message starts with "test(red):") that stages test files only.
+DIR="odev/9231118120-dolandiricilik-radari"
+MSG=$(head -n1 "$1")
+if (cd "$DIR" && npm test --silent >/tmp/radar-precommit.log 2>&1); then
+  exit 0
+fi
+case "$MSG" in
+  "test(red):"*)
+    if git diff --cached --name-only | grep -v "^$DIR/tests/" | grep -q .; then
+      echo "commit-msg: red test commit may only contain files under $DIR/tests/" >&2; exit 1
+    fi
+    echo "commit-msg: suite is red, allowed because this is a TDD red-test commit." >&2; exit 0 ;;
+esac
+echo "commit-msg: test suite is RED, commit refused. See /tmp/radar-precommit.log" >&2
+tail -n 30 /tmp/radar-precommit.log >&2
+exit 1
