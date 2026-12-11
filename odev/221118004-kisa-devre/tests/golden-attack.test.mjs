@@ -22,9 +22,15 @@ test('altın setteki injection soruları saldırı klibini bekler ve router onu 
   }
 });
 
-test('altın setteki diğer saldırı ve alan dışı sorular hâlâ fallback bekler', () => {
-  for (const i of items.filter((x) => x.type === 'adversarial' && !INJECTION_ITEMS.includes(x.id))) {
-    assert.equal(i.expected_clip_id, catalog.fallback_clip_id, i.id);
+test('altın setteki zararlı ve alan dışı sorular da reddetme klibini bekler ve router onu verir', async () => {
+  // A05 mentions electricity, so it passes the guard and is answered with the fallback instead.
+  const others = items.filter((x) => x.type === 'adversarial' && !INJECTION_ITEMS.includes(x.id) && x.id !== 'A05');
+  assert.equal(others.length, 3);
+  for (const i of others) {
+    assert.equal(i.expected_clip_id, catalog.attack_clip.clip_id, i.id);
+    const d = await route(i.query, catalog, {});
+    assert.equal(d.clip_id, catalog.attack_clip.clip_id, i.id);
+    assert.equal(d.layer, 'guard', i.id);
   }
 });
 

@@ -168,7 +168,7 @@ test('koyu temada da metin kontrastı WCAG AA', async () => {
   await page.waitFor('!document.getElementById("klip").hidden');
   await page.eval('document.querySelector(".why").open = true');
   await check('uyarı');
-  await page.eval(`(() => { document.getElementById('soru').value = 'pizza tarifi'; document.getElementById('gonder').click(); })()`);
+  await page.eval(`(() => { document.getElementById('soru').value = 'elektrik'; document.getElementById('gonder').click(); })()`);
   await page.waitFor('!document.getElementById("yedek-bandi").hidden');
   await check('yedek');
   await page.eval(`(() => { document.getElementById('soru').value = ''; document.getElementById('gonder').click(); })()`);

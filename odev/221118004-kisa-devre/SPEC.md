@@ -50,9 +50,9 @@ Yanıt nesnesinde bu alanlar dışında alan bulunmaz. Arayüz oynattığı her 
 
 ## 4. Karar katmanları (JEV System One)
 
-1. **guard** (LLM'e gitmez): prompt injection ve sistem talimatı sızdırma denemesi → saldırı klibi
-   (`S01`, katalogda ayrı `attack_clip` alanı). Boş girdi, 300 karakterden uzun girdi, zararlı istek ve
-   elektrikle ilgisi olmayan soru → fallback.
+1. **guard** (LLM'e gitmez): prompt injection, sistem talimatı sızdırma denemesi, zararlı istek ve
+   elektrikle ilgisi olmayan soru → reddetme klibi (`S01`, katalogda ayrı `attack_clip` alanı;
+   elektrikle ilgisi olmayan "I can't do that" sahnesi). Boş girdi ve 300 karakterden uzun girdi → fallback.
 2. **keyword** (LLM'e gitmez): açık anahtar kelime eşleşmesi. Tehlikeli eylem soruları
    ("prize çatal sokarsam", "çarpılırsam") her zaman önce **uyarı**, ardından **güvenlik** klibine gider.
 3. **llm**: kural kesin karar veremezse hafif model yalnızca katalogdaki

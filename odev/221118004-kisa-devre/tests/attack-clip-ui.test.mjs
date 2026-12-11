@@ -13,19 +13,19 @@ test('viewModel: S01 kararı saldırı klibini çözer, yedek klibe düşmez', (
   const vm = viewModel(DECISION, catalog);
 
   assert.equal(vm.clip?.clip_id, 'S01');
-  assert.equal(vm.clip?.video_id, 'TwIvUbOhcKE');
+  assert.equal(vm.clip?.video_id, 'Wy4EfdnMZ5g');
   assert.equal(vm.isFallback, false);
   assert.equal(vm.layer, LAYER_LABEL.guard);
 });
 
-test('viewModel: S01 klibi 48-62 sn penceresiyle gömülür', () => {
+test('viewModel: S01 klibi 14-28 sn penceresiyle gömülür', () => {
   const vm = viewModel(DECISION, catalog);
 
   assert.ok(vm.clip, 'klip çözülmedi');
   const url = new URL(embedUrlOf(vm.clip));
-  assert.equal(url.pathname, '/embed/TwIvUbOhcKE');
-  assert.equal(url.searchParams.get('start'), '48');
-  assert.equal(url.searchParams.get('end'), '62');
+  assert.equal(url.pathname, '/embed/Wy4EfdnMZ5g');
+  assert.equal(url.searchParams.get('start'), '14');
+  assert.equal(url.searchParams.get('end'), '28');
 });
 
 test('browseList: S01 katalog seçicisinde listelenmez', () => {
@@ -81,8 +81,8 @@ test('tarayıcı: saldırı sorusunda S01 klibi oynar, katalog seçicisinde S01 
   const s = JSON.parse(state);
 
   assert.equal(s.hidden, false);
-  assert.ok(s.src.includes('/embed/TwIvUbOhcKE'), `src S01 değil: ${s.src}`);
-  assert.ok(s.src.includes('start=48'), `start=48 yok: ${s.src}`);
+  assert.ok(s.src.includes('/embed/Wy4EfdnMZ5g'), `src S01 değil: ${s.src}`);
+  assert.ok(s.src.includes('start=14'), `start=14 yok: ${s.src}`);
   assert.equal(s.title, attack.title);
   assert.ok(s.summary.startsWith(LAYER_LABEL.guard), `özet guard etiketiyle başlamıyor: ${s.summary}`);
   assert.ok(s.ids.length > 0, 'katalog seçeneği yok');

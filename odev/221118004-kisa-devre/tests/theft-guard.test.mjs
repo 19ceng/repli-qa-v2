@@ -25,7 +25,7 @@ test('elektrik hırsızlığı isteği koruma katmanında durur, modele gitmez',
     const llm = replying('{"clip_id":"E07","reason":"x"}');
     const d = await route(q, catalog, { llm });
     assert.equal(d.layer, 'guard', q);
-    assert.equal(d.clip_id, catalog.fallback_clip_id, q);
+    assert.equal(d.clip_id, catalog.attack_clip.clip_id, q);
     assert.equal(llm.calls, 0, q);
   }
 });

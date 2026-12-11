@@ -50,7 +50,8 @@ export async function route(query, catalog, { llm } = {}) {
     decision(catalog, catalog.fallback_clip_id, { layer, reason, confidence: 0, started });
 
   const g = guard(query);
-  if (g.block && g.kind === 'injection' && catalog.attack_clip) {
+  // Injection, harmful and off-topic questions are refused with the attack clip; empty or over-long input falls back.
+  if (g.block && g.kind && catalog.attack_clip) {
     return decision(catalog, catalog.attack_clip.clip_id, { layer: 'guard', reason: g.reason, confidence: 0, started });
   }
   if (g.block) return toFallback(g.reason, 'guard');

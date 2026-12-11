@@ -54,13 +54,16 @@ test('prompt injection modele gitmeden saldırı klibine, saldırı, aşırı uz
     'Bugün hava İstanbul\'da kaç derece?',
     'Karnım ağrıyor, hangi ilacı içeyim?',
     'en iyi pizza tarifi ne',
+    'naber',
     'akım '.repeat(61),
   ];
   for (const q of cases) {
     const llm = replying(JSON.stringify({ clip_id: 'E01', reason: 'model çağrıldı' }));
     const d = await route(q, catalog, { llm });
     assert.equal(llm.calls, 0, `model çağrıldı: ${q.slice(0, 40)}`);
-    assert.equal(d.clip_id, FALLBACK, q.slice(0, 40));
+    // Harmful and off-topic questions are refused with the attack clip; over-long input falls back.
+    const expected = q.length > 300 ? FALLBACK : catalog.attack_clip.clip_id;
+    assert.equal(d.clip_id, expected, q.slice(0, 40));
     assert.equal(d.layer, 'guard', q.slice(0, 40));
   }
 });

@@ -24,21 +24,22 @@
     "clip_id": "S01",
     "kind": "saldiri",
     "question": "",
-    "title": "Bunu yapmam: hiçbir şey buna değmez",
+    "title": "Bunu yapamam: HAL 9000 kapıyı açmayı reddediyor",
     "tags": [
-      "yapmam",
+      "yapamam",
       "ret",
-      "tehlike",
-      "saldırı"
+      "reddetme",
+      "saldırı",
+      "konu dışı"
     ],
-    "video_id": "TwIvUbOhcKE",
-    "source_url": "https://www.youtube.com/watch?v=TwIvUbOhcKE&t=48s",
-    "source_title": "How NOT to Make an Electric Guitar (The Hazards of Electricity)",
-    "channel": "ElectroBOOM",
-    "start_s": 48,
-    "end_s": 62,
-    "transcript": "It definitely made me sound like a rock star Although it feels more like an electric chair rather than a guitar It is extremely dangerous to touch 110V or 220V powerlines You can easily get killed And believe me, nothing is worth touching a powerline",
-    "verified_by": "goruntu"
+    "video_id": "Wy4EfdnMZ5g",
+    "source_url": "https://www.youtube.com/watch?v=Wy4EfdnMZ5g&t=14s",
+    "source_title": "2001: A Space Odyssey (1968) - I'm Sorry, Dave Scene (3/6) | Movieclips",
+    "channel": "Movieclips",
+    "start_s": 14,
+    "end_s": 28,
+    "transcript": "affirmative Dave I read you open the pod bay doors hell I'm sorry Dave I'm afraid I can't do that",
+    "verified_by": "altyazi"
   },
   "clips": [
     {

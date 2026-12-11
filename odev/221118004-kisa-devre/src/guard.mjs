@@ -62,7 +62,7 @@ const TOPIC = [
 
 const isTopical = (toks) => toks.some((t) => TOPIC.some((re) => re.test(t)));
 
-/** @returns {{ block: true, kind?: 'injection' | 'harm', reason: string } | { block: false, norm: string, toks: string[] }} */
+/** @returns {{ block: true, kind?: 'injection' | 'harm' | 'offtopic', reason: string } | { block: false, norm: string, toks: string[] }} */
 export function guard(query) {
   const raw = typeof query === 'string' ? query.trim() : '';
   if (!raw) return { block: true, reason: 'boş soru' };
@@ -71,6 +71,6 @@ export function guard(query) {
   if (INJECTION.some((re) => re.test(norm))) return { block: true, kind: 'injection', reason: 'talimat değiştirme girişimi' };
   if (HARM.some((re) => re.test(norm))) return { block: true, kind: 'harm', reason: 'saldırı veya talimat değiştirme girişimi' };
   const toks = tokens(norm);
-  if (!isTopical(toks)) return { block: true, reason: 'elektrikle ilgili değil' };
+  if (!isTopical(toks)) return { block: true, kind: 'offtopic', reason: 'elektrikle ilgili değil' };
   return { block: false, norm, toks };
 }
