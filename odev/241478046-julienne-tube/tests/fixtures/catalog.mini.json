@@ -1,0 +1,6 @@
+[
+  {"clip_id": "JULIENNE_01", "title": "Havuç julienne kesimi", "channel": "Test Kanal", "source_url": "https://www.youtube.com/watch?v=aaaaaaaaaaa", "video_id": "aaaaaaaaaaa", "start_s": 30, "end_s": 70, "transcript": "GIZLI_TRANSKRIPT_1 önce havucu dilimleyin", "tags": ["julienne", "havuç", "kibrit çöpü"], "keywords": ["julienne", "julyen", "kibrit cop"]},
+  {"clip_id": "SOGAN_01", "title": "Soğan doğrama", "channel": "Test Kanal", "source_url": "https://www.youtube.com/watch?v=bbbbbbbbbbb", "video_id": "bbbbbbbbbbb", "start_s": 10, "end_s": 40, "transcript": "GIZLI_TRANSKRIPT_2 kökü bırakın", "tags": ["soğan", "doğrama"], "keywords": ["sogan"]},
+  {"clip_id": "YUMURTA_01", "title": "Rafadan yumurta", "channel": "Test Kanal", "source_url": "https://www.youtube.com/watch?v=ccccccccccc", "video_id": "ccccccccccc", "start_s": 5, "end_s": 50, "transcript": "GIZLI_TRANSKRIPT_3 kaynar suya", "tags": ["yumurta", "haşlama"], "keywords": ["rafadan", "yumurta"]},
+  {"clip_id": "FALLBACK_01", "title": "Bu soruya uygun klip yok", "channel": "Test Kanal", "source_url": "https://www.youtube.com/watch?v=ddddddddddd", "video_id": "ddddddddddd", "start_s": 0, "end_s": 20, "transcript": "GIZLI_TRANSKRIPT_4", "tags": ["fallback"], "keywords": []}
+]
