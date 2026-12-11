@@ -1,56 +1,107 @@
-# Lehim Acil Servisi · `241478067-lehim-acil`
+# Lehim Acil v2 · "Üretme, Seç!" · `241478067-lehim-acil`
 
-**Mehmet Enes Karaviranlı · 241478067** · YZM301 · Yol B (özgün klip seti)
+**Mehmet Enes Karaviranlı · 241478067** · YZM301 · Ödev 9
 
-Lehim masasındaki sorunu tek cümleyle yazın; sistem sesli bir bekleme döngüsü oynatırken karar verir ve
-14 özgün klipten en uygununu (ya da güvenli fallback klibini) açar. Ayrıntılar: [SPEC.md](SPEC.md).
+Lehim masasındaki sorunu tek cümleyle yazın. Sistem bir cevap **üretmez**: 30 klipten oluşan katalogdan
+(+1 fallback) en uygun YouTube klibini **seçer** ve klip `start_s` saniyesinden oynamaya başlar. Klipler, uzun
+videoların 10–60 saniyelik `start–end` aralıklarıdır. Video indirilmez ve yeniden yüklenmez; YouTube embed
+oynatıcısı `?start=…&end=…` ile kullanılır, orijinal bağlantı katalogdadır. Sözleşme: [SPEC.md](SPEC.md).
 
-## Kurulum (3 Komut)
+- **Canlı demo:** _Vercel bağlantısı buraya_
+- **Demo video:** _bağlantı buraya_
+
+## Kurulum (3 komut)
+
 Python 3.10+ yeterlidir, ek paket gerekmez. Bu klasörün içinde:
+
 ```bash
+cp .env.example .env              # LLM katmanı için anahtarı .env'e yazın (isteğe bağlı)
 python -m unittest discover -s tests
-python src/eval.py
-python src/server.py
+python src/server.py              # http://localhost:8000
 ```
-Sonra tarayıcıda `http://localhost:8000`.
 
-LLM katmanı isteğe bağlıdır: `.env.example` dosyasını `.env` olarak kopyalayıp `OPENROUTER_API_KEY` ve
-`LLM_MODEL` girin (veya `LLM_PROVIDER=ollama`).
+`.env` dosyası yoksa sistem guard ve anahtar kelime katmanlarıyla çalışır; LLM gerektiren sorular fallback
+klibine düşer. Ölçüm için: `python src/eval.py`, rapor [eval_report.md](eval_report.md) dosyasına yazılır.
 
-## Demo Video
-- Demo video (83 sn): [demo.mp4](demo.mp4)
-- Video, çalışan uygulamadan kodlama ajanının betiğiyle ekransız Chrome'da otomatik kaydedildi. Anlatıcı sesi
-  sentetiktir (Microsoft Edge TTS); klip sesleri oynayan kliplerin kendi ses izlerinden eklendi. Açılış kartı,
-  alt yazı şeridi, anlatım sırasındaki duraklatma ve vurgular kayıt betiğine aittir. Sonuç kartındaki sayılar
-  kayıt sırasında çalıştırılan test ve eval komutlarının çıktısından alınmıştır.
+**Vercel:** projeyi içe aktarın, *Root Directory* olarak `odev/241478067-lehim-acil` seçin, *Environment
+Variables* bölümüne `GEMINI_API_KEY` ekleyin (diğer değişkenler için bkz. `.env.example`). `api/decide.py` bir
+serverless fonksiyondur. Anahtar yalnızca sunucuda okunur; tarayıcıya giden yanıtta hiçbir anahtar alanı yoktur.
 
-## Mimari
-`guard` (boş / uzun / injection / zarar) → `kural` (ağırlıklı ifade eşleşmesi) → `hafif LLM` (2 sn, opsiyonel)
-→ `güvenli fallback`. Kategori her zaman katalogdan gelir; katalog dışı `clip_id` dönemez.
+## Karar katmanı
+
+```
+soru ─▶ 1. guard (deterministik) ─▶ 2. güçlü anahtar kelime ─▶ 3. LLM seçici ─▶ 4. zayıf anahtar kelime ─▶ FALLBACK_01
+         boş / <3 karakter / >400 karakter   skor ≥ 2, fark ≥ 1     yalnız clip_id    tek lider, skor ≥ 1
+         HTML-script / injection / zarar     (LLM çağrılmaz)        (enum şeması)
+```
+
+- **Aşama 1** tamamen kural tabanlıdır ve LLM çağırmaz. Saldırı, boş ve aşırı uzun girdiler burada fallback'e düşer.
+- **Aşama 2** hafif bir LLM'dir: Gemini `gemini-flash-lite-latest` ve karşılaştırma için OpenRouter Qwen 2.5 72B.
+  - Prompt yalnızca soru + `clip_id | başlık | etiketler` satırlarını taşır. Transkript ve URL gönderilmez.
+  - Çıktı enum ile kısıtlanır: Gemini'de `responseMimeType: text/x.enum`, OpenRouter'da `json_schema` + `strict`.
+  - Dönen id yine de katalogla doğrulanır.
+- **Güvenli fallback:** API hatası, zaman aşımı (`LLM_TIMEOUT_S`, varsayılan 2 sn), geçersiz `clip_id` ya da
+  anahtar yoksa `FALLBACK_01` döner. Gerekçe alanında hatanın türü yazar.
+- **Üretim yasağı:** yanıt nesnesi yalnızca katalog alanlarından kurulur. `reason`, `layer`, `latency_ms`,
+  `tokens` ve `cost_usd` dışında serbest metin yoktur (test 3).
 
 | Dosya | Sorumluluk |
 |---|---|
-| `src/router.py` | Hibrit yönlendirici |
-| `src/llm.py` | OpenRouter / Ollama istemcisi, kesin zaman aşımı |
-| `src/server.py`, `web/index.html` | Arayüz ve `/api/route` |
-| `web/catalog.json`, `web/klipler/` | 14 klip + fallback + bekleme döngüsü |
-| `tools/build_clips.py` | Klip üretimi (edge-tts + Pillow + ffmpeg) |
-| `tests/`, `src/eval.py` | Birim testleri, altın ve holdout setleri, eval koşucusu |
+| `catalog.json` | 30 klip + `FALLBACK_01` (YouTube id, start/end, başlık, transkript, etiketler, kaynak) |
+| `src/decision.py` | guard, anahtar kelime skorları, `decide()` |
+| `src/llm_select.py` | Gemini / OpenRouter seçicileri, kesin süre sınırı, token ve maliyet |
+| `api/decide.py` | Vercel serverless fonksiyonu (`GET ?q=` / `POST {"query"}`) |
+| `src/server.py`, `index.html` | yerel sunucu ve arayüz (bekleme döngüsü, embed, kaynak, "Neden bu klip?", katman, gecikme) |
+| `tests/`, `src/eval.py` | TDD testleri, 45 soruluk golden set, eval koşucusu |
 
-Ölçüm sonuçları ve dürüst hata analizi: [eval_report.md](eval_report.md).
+## Damıtma (distillation)
 
-Klipler bu proje için üretildi: metinler özgün, seslendirme sentetik (Microsoft Edge TTS), görseller kodla
-çizildi. Klipler genel eğitim amaçlıdır.
+LLM'i **soru anında** cevap üretmek için kullanmıyoruz; LLM'in "bilgisini" önceden katalog hâline getirdik.
+Uzun lehim videolarının otomatik altyazıları offline indirildi (yalnızca metin). Her videodan tek bir soruyu
+tek başına cevaplayan 10–60 saniyelik aralıklar seçildi ve her aralığa başlık, kısa transkript ve kullanıcı
+dilinde etiketler yazıldı. Bu hazırlıkta LLM yardımı kullanıldı, sonra her aralık elle kontrol edildi. Soru
+anında geriye kalan iş bir **sınıflandırmadır**:
+
+- Ucuz deterministik katman sorguların çoğunu sıfır maliyetle karşılar.
+- Yalnızca belirsiz kalanlar küçük bir modele "bu 31 etiketten hangisi?" diye sorulur.
+- Modelin çıktısı tek bir enum değeridir, uydurma yapamaz.
+
+Golden setteki yanlış seçimler katalog etiketlerine ve guard listelerine geri beslenir. Bu da katalogun
+damıtılmış bilgisini sürekli iyileştirir.
+
+## Regresyon yöntemi (pre-commit hook)
+
+Repo kökünden bir kez kurulur:
+
+```bash
+cp odev/241478067-lehim-acil/tools/pre-commit .git/hooks/pre-commit
+```
+
+- Hook her commit'ten önce `python -m unittest discover -s tests` komutunu çalıştırır. Suite kırmızıysa
+  commit engellenir.
+- Tek istisna, yalnızca `tests/` altındaki dosyaları içeren TDD "kırmızı test" commit'idir. Böylece geçmişte
+  her davranış için önce kırmızı test, sonra yeşil kod commit'i görünür (`git log --oneline`).
+- Golden set değişiklikleri de bir test dosyası değişikliğidir. Her biri PR açıklamasında listelenir.
 
 ## AI Ajan Beyanı
-- **Kullanılan araç:** Claude Code. SPEC, kod, klip metinleri, test setleri ve bu README ajanla üretildi.
-- **Ajanı nerede kullandım:** alan seçimi sonrası router, arayüz, klip üretim betiği, testler ve eval koşucusu.
-- **Doğrulamada bulunan ajan hataları** (ajanın kendi tarayıcı testi ve holdout koşusu ile):
-  1. Arayüz 1.541 ms'lik karar süresini Türkçede "bin beş yüz" gibi okunacak biçimde gösteriyordu; yerel
-     biçime çevrildi.
-  2. "Uçtan uca" değeri yalnızca API çağrısını ölçüyor, klip açılışını içermiyordu; ölçüm klip oynamaya
-     başladığı ana taşındı.
-  3. Altın sette %100 alan kural katmanı holdout'ta %50'de kaldı; sonuç gizlenmeden raporlandı.
-- **Benim rolüm:** alanı seçtim, ajanı yönlendirdim, ilk demo videoyu beğenmeyip yeniden yaptırdım. Yukarıdaki hataları ajan kendi doğrulamasında
-  bulup düzeltti; benim ayrıca yakalayıp düzelttiğim bir kod hatası bu teslimde yoktur.
-- **Bilinen sınır:** altın set %100 görünse de ayrık sette doğruluk belirgin biçimde düşüktür (bkz. rapor).
+
+- **Araç ve kapsam:** Claude Code (Opus 5.5) ile SPEC, karar katmanı, LLM seçicileri, serverless fonksiyon,
+  arayüz, testler, golden set, eval koşucusu ve bu README yazıldı. Klip aralıkları, altyazılardan ajanla
+  önerildi ve katalogda doğrulandı. Alanı, LLM sağlayıcılarını ve "yalnızca altyazı indir" kuralını ben seçtim.
+- **Ajanın yakaladığı hata 1 (ad gölgeleme):** seçici modülü önce `src/selectors.py` olarak planlanmıştı. Bu
+  ad, `http.server`'ın kullandığı standart `selectors` modülünü gölgeleyip sunucuyu kırıyordu.
+  - Modül `llm_select.py` olarak yeniden adlandırıldı.
+  - `git mv`, düzeltilmemiş importu iki commit boyunca taşıdı (aa9c863, cb6b0cf). Hook çalışma ağacını test
+    ettiği için bunu yakalamadı; düzeltme 78f0f7f'tedir.
+- **Ajanın yakaladığı hata 2 (etiket skorlaması):**
+  - "lehim pompası çekmiyor" sorusu, uç değişimi anlatan `POMPA_02` yerine genel `POMPA_01`'e gidiyordu.
+    Genel etiket ("lehim pompası") ile sorun etiketi aynı skoru alıyordu.
+  - "pas" etiketi "pasta" kelimesine önek olarak eşleşiyordu.
+  - Bu yüzden ≤3 harfli etiket kelimeleri artık tam eşleşme ister ve POMPA_01 etiketleri daraltıldı.
+- **Ajanın yakaladığı hata 3 (bozuk veri):** altyazıdan türetilen bir etiket bozuk karakterle
+  (`re�ine`) kataloğa girmişti. Normalizasyon testi sırasında bulunup silindi.
+- **Bilinen sınır:** anahtar kelime katmanı golden sette tek başına %80 Top-1 alıyor.
+  - Hataların çoğu, genel "iyi lehim" klibinin özel sorun klipleriyle berabere kalması ve yazım varyantlarıdır
+    ("çekmiyo", "sökemiyorum").
+  - Bunları çözmek LLM katmanının işi. Etiketleri golden sete göre ezberletmedik; ayrıntılar
+    [eval_report.md](eval_report.md) dosyasında.
