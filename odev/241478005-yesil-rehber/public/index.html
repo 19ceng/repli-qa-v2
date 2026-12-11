@@ -12,7 +12,7 @@
 <body>
   <header class="site-header">
     <a class="brand" href="/" aria-label="Yeşil Rehber ana sayfa"><span class="leaf" aria-hidden="true"></span>Yeşil Rehber</a>
-    <a class="header-link" href="#examples">Örnek sorular <span aria-hidden="true">↘</span></a>
+    <a class="header-link" href="#examples">Konuları keşfet <span aria-hidden="true">↘</span></a>
   </header>
   <main>
     <section class="hero" aria-labelledby="headline">
@@ -31,12 +31,13 @@
     </section>
 
     <section id="examples" class="examples" aria-labelledby="examples-heading">
-      <h2 id="examples-heading">Örnek sorular</h2>
-      <div class="example-list">
-        <button type="button" data-question="Marul nasıl filizlenir?">Marul nasıl filizlenir?</button>
-        <button type="button" data-question="Frenk soğanı nasıl dikilir?">Frenk soğanı nasıl dikilir?</button>
-        <button type="button" data-question="Yetiştirme kabına toprak karışımı ve kompost nasıl eklenir?">Toprak ve kompost nasıl eklenir?</button>
+      <div class="examples-header">
+        <h2 id="examples-heading">Keşfedebileceğin Konular</h2>
+        <p id="example-count"></p>
       </div>
+      <div id="example-filters" class="example-filters" role="group" aria-label="Konu kategorileri"></div>
+      <div id="example-list" class="example-list"></div>
+      <button id="expand-examples" class="expand-examples" type="button" aria-controls="example-list" aria-expanded="false"></button>
     </section>
 
     <section id="waiting" class="waiting" role="status" hidden>

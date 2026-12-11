@@ -1,4 +1,5 @@
 import { selectClip } from './catalog-selection.js';
+import { categories, examples } from './examples.js';
 import { mountPlayer } from './player.js';
 
 const byId = (id) => document.getElementById(id);
@@ -11,6 +12,9 @@ const requestError = byId('request-error');
 const playbackError = byId('playback-error');
 const clipTitle = byId('clip-title');
 const source = byId('source');
+const filters = byId('example-filters');
+const exampleList = byId('example-list');
+const expandExamples = byId('expand-examples');
 const locale = new Intl.NumberFormat('tr-TR');
 const reasons = new Map(Object.entries({
   keyword_match: 'Sorudaki bakım terimleri bu kliple eşleşti.',
@@ -37,12 +41,59 @@ async function loadLibrary() {
   return library;
 }
 
-for (const example of document.querySelectorAll('[data-question]')) {
-  example.addEventListener('click', () => {
-    question.value = example.dataset.question;
-    question.focus();
-  });
+const previewCount = 4;
+let category = 'all';
+let expanded = false;
+byId('example-count').textContent = `Katalogda ${examples.length} bitki bakım videosu`;
+
+function renderExamples() {
+  const all = category === 'all';
+  const visible = all
+    ? (expanded ? examples : examples.slice(0, previewCount))
+    : examples.filter((item) => item.category === category);
+  exampleList.replaceChildren(...visible.map(({ question: text }) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.question = text;
+    button.textContent = text;
+    return button;
+  }));
+  for (const button of filters.children) {
+    button.setAttribute('aria-pressed', String(button.dataset.category === category));
+  }
+  expandExamples.hidden = !all;
+  expandExamples.textContent = expanded ? 'Daha az soru göster' : `${examples.length} sorunun tümünü göster`;
+  expandExamples.setAttribute('aria-expanded', String(expanded));
 }
+
+for (const [id, label] of Object.entries({ all: 'Tümü', ...categories })) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.dataset.category = id;
+  button.textContent = label;
+  button.setAttribute('aria-controls', exampleList.id);
+  button.addEventListener('click', () => {
+    category = id;
+    expanded = id === 'all';
+    renderExamples();
+  });
+  filters.append(button);
+}
+
+expandExamples.addEventListener('click', () => {
+  expanded = !expanded;
+  renderExamples();
+});
+
+exampleList.addEventListener('click', (event) => {
+  const example = event.target.closest('[data-question]');
+  if (!example || busy) return;
+  question.value = example.dataset.question;
+  form.requestSubmit();
+  waiting.scrollIntoView({ block: 'nearest' });
+});
+
+renderExamples();
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
@@ -85,7 +136,6 @@ form.addEventListener('submit', async (event) => {
       playbackError.textContent = 'Video oynatılamadı. Orijinal kaynak bağlantısını açabilir veya tekrar deneyebilirsiniz.';
       playbackError.hidden = false;
     });
-    clipTitle.focus();
   } catch {
     resultPanel.hidden = true;
     requestError.textContent = 'Katalog veya karar hizmeti yüklenemedi. Lütfen tekrar deneyin.';
@@ -95,5 +145,11 @@ form.addEventListener('submit', async (event) => {
     submit.disabled = false;
     waiting.hidden = true;
     form.removeAttribute('aria-busy');
+    if (!resultPanel.hidden) {
+      resultPanel.scrollIntoView({ block: 'start' });
+      clipTitle.focus({ preventScroll: true });
+    } else {
+      requestError.scrollIntoView({ block: 'nearest' });
+    }
   }
 });

@@ -45,11 +45,29 @@ textarea::placeholder { color: #626b5f; }
 .botanical { position: relative; background: #55694b; min-height: 240px; }
 .botanical img { position: absolute; width: 100%; height: 100%; inset: 0; object-fit: cover; object-position: center 47%; }
 
-.examples { margin-top: 26px; padding: 22px 26px; display: flex; align-items: center; gap: 18px 26px; flex-wrap: wrap; background: var(--sage); border-radius: 14px; }
-.examples h2 { font-size: 1.34rem; }
-.example-list { display: flex; flex-wrap: wrap; gap: 8px; }
-.example-list button { border-radius: 20px; min-height: 40px; padding: .4rem .8rem; border: 1px solid #a6b7a1; background: #edf2e8; color: var(--deep); font-size: .86rem; }
-.example-list button:hover { background: white; }
+.examples { margin-top: 26px; padding: 24px 26px; display: grid; gap: 14px; background: var(--sage); border-radius: 14px; }
+.examples-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .25rem 1rem; }
+.examples h2 { font-size: clamp(1.35rem, 2.6vw, 1.85rem); }
+.examples-header p { margin: 0; color: var(--muted); font-size: .875rem; }
+.example-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.example-filters button {
+  min-height: 44px; padding: .4rem .8rem; border: 1px solid #a6b7a1; border-radius: 22px;
+  background: #edf2e8; color: var(--deep); font-size: .85rem;
+}
+.example-filters button:hover { background: var(--white); }
+.example-filters button[aria-pressed="true"] { border-color: var(--deep); background: var(--deep); color: white; }
+.example-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.example-list button {
+  display: flex; align-items: center; justify-content: space-between; gap: .65rem;
+  min-height: 48px; padding: .65rem .85rem; border: 1px solid #a6b7a1; border-radius: 9px;
+  background: var(--white); color: var(--deep); font-size: .9rem; line-height: 1.4; text-align: left;
+}
+.example-list button::after { content: "↗" / ""; color: var(--muted); }
+.example-list button:hover { background: white; border-color: var(--deep); }
+.expand-examples {
+  justify-self: start; min-height: 44px; padding: .3rem 0; border: 0; background: transparent;
+  color: var(--deep); font-size: .875rem; font-weight: 650; text-decoration: underline; text-underline-offset: .2em;
+}
 
 .waiting, .result { margin-top: 25px; border: 1px solid var(--line); border-radius: 16px; background: var(--white); padding: 23px; }
 .waiting { display: flex; align-items: center; gap: 1rem; }
@@ -79,5 +97,8 @@ dd { margin: .2rem 0 0; color: var(--muted); }
   .botanical { min-height: clamp(150px, 44vw, 245px); }
   .examples { margin-top: 17px; padding: 16px; gap: 12px; }
   .result { grid-template-columns: 1fr; padding: 15px; }
+}
+@media (max-width: 520px) {
+  .example-list { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .sprout i { animation: none; } }

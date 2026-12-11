@@ -1,20 +1,21 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { readFile } from 'node:fs/promises';
 import { createDecisionHandler } from '../api/decision.js';
 import decision from '../api/decision.js';
 import catalog from '../src/catalog.js';
 import { createRouter } from '../src/router.js';
 import { topics } from '../src/topics.js';
 import credits from '../public/credits.json' with { type: 'json' };
+import { categories, examples } from '../public/examples.js';
 
-test('üç arayüz örneği, UTF-8 JSON üzerinden canlıda kullanılan işleyicide doğru klipleri seçer', async () => {
-  const html = await readFile(new URL('../public/index.html', import.meta.url), 'utf8');
-  const questions = [...html.matchAll(/data-question="([^"]+)"/g)].map((match) => match[1]);
-  const expected = ['marul_fidesi_cimlenme', 'frenk_sogani_fidesi_dikimi', 'yetistirme_kabi_toprak_kompost'];
-  assert.equal(questions.length, expected.length);
-  assert.ok(catalog.find(({ clip_id }) => clip_id === 'fallback').transcript.includes(questions[0]));
-  for (const [index, question] of questions.entries()) {
+test('her bakım klibinin kategorili bir örneği var ve UTF-8 JSON isteği doğru klibi seçer', async () => {
+  const expected = catalog.filter(({ clip_id }) => clip_id !== 'fallback').map(({ clip_id }) => clip_id);
+  assert.deepEqual(examples.map(({ clip_id }) => clip_id).sort(), expected.sort());
+  assert.equal(new Set(examples.map(({ question }) => question)).size, examples.length);
+  assert.deepEqual([...new Set(examples.map(({ category }) => category))].sort(), Object.keys(categories).sort());
+  const fallback = catalog.find(({ clip_id }) => clip_id === 'fallback');
+  assert.ok(examples.some(({ question }) => fallback.transcript.includes(question)));
+  for (const { clip_id, question } of examples) {
     const response = await decision.fetch(new Request('http://localhost/api/decision', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -22,8 +23,8 @@ test('üç arayüz örneği, UTF-8 JSON üzerinden canlıda kullanılan işleyic
     }));
     assert.equal(response.status, 200);
     const result = await response.json();
-    assert.equal(result.clip_id, expected[index]);
-    assert.equal(result.layer, 'keyword');
+    assert.equal(result.clip_id, clip_id, question);
+    assert.equal(result.layer, 'keyword', question);
   }
 });
 
