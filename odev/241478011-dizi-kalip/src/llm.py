@@ -28,16 +28,15 @@ class LLMRateLimited(LLMError):
 
 
 def build_prompt(clips: list[dict]) -> str:
-    lines = []
-    for c in clips:
-        trap = f' | yanlış çeviri: "{c["literal_trap"]}"' if c.get("literal_trap") else ""
-        lines.append(f'- {c["clip_id"]} | "{c["phrase_en"]}" | {c["meaning_tr"]}{trap}')
+    """Modele YALNIZCA clip_id + title + tags gider (Ödev 9 kuralı).
+    Transkript, quiz, kaynak linki modele gönderilmez: model seçer, içerik görmez."""
+    lines = [f'- {c["clip_id"]} | {c["title"]} | {", ".join(c.get("tags", []))}' for c in clips]
     catalog = "\n".join(lines)
     return f"""Sen bir İngilizce kalıp yönlendiricisisin. Türk bir öğrenci İngilizce söylemek
 istediği şeyi Türkçe ya da bozuk İngilizceyle yazar. Görevin, aşağıdaki KAPALI listeden
-anlamı en uygun kalıbın kimliğini SEÇMEK. Asla yeni metin, çeviri ya da kimlik uydurma.
+anlamı en uygun klibin kimliğini SEÇMEK. Asla yeni metin, çeviri ya da kimlik uydurma.
 
-KATALOG (kimlik | kalıp | anlam):
+KATALOG (clip_id | başlık | etiketler):
 {catalog}
 
 KURALLAR:
@@ -50,6 +49,45 @@ KURALLAR:
 
 Yalnızca şu JSON'u döndür, başka hiçbir şey yazma:
 {{"clip_id": "...", "confidence": 0.0-1.0, "reason": "kısa Türkçe gerekçe", "alternatives": []}}"""
+
+
+def response_schema(clips: list[dict]) -> dict:
+    """Yapılandırılmış çıktı: clip_id yalnızca katalog kimliklerinden biri olabilir (enum)."""
+    ids = [c["clip_id"] for c in clips]
+    return {
+        "type": "json_schema",
+        "json_schema": {
+            "name": "clip_choice",
+            "strict": True,
+            "schema": {
+                "type": "object",
+                "properties": {
+                    "clip_id": {"type": "string", "enum": ids},
+                    "confidence": {"type": "number"},
+                    "reason": {"type": "string"},
+                    "alternatives": {"type": "array", "items": {"type": "string", "enum": ids}},
+                },
+                "required": ["clip_id", "confidence", "reason", "alternatives"],
+                "additionalProperties": False,
+            },
+        },
+    }
+
+
+def build_body(spec: str, user_text: str, clips: list[dict]) -> dict:
+    provider, name = split_model(spec)
+    body = {
+        "model": name,
+        "temperature": 0,
+        "max_tokens": 150,
+        "messages": build_messages(name, build_prompt(clips), user_text),
+        "response_format": response_schema(clips),
+    }
+    if provider == "groq" and "qwen3" in name:
+        # Groq'ta Qwen3'ün düşünme metnini cevaptan ayır; sadece son cevap (JSON) gelsin
+        body["reasoning_format"] = "hidden"
+        body["max_tokens"] = 400
+    return body
 
 
 def parse_json(text: str) -> dict:
@@ -161,16 +199,30 @@ def _call(spec: str, user_text: str, clips: list[dict], timeout_s: float) -> dic
     if not api_key:
         raise LLMError(f"{key_var} tanımlı değil")
 
-    body = {
-        "model": name,
-        "temperature": 0,
-        "max_tokens": 150,
-        "messages": build_messages(name, build_prompt(clips), user_text),
-    }
-    if provider == "groq" and "qwen3" in name:
-        # Groq'ta Qwen3'ün düşünme metnini cevaptan ayır; sadece son cevap (JSON) gelsin
-        body["reasoning_format"] = "hidden"
-        body["max_tokens"] = 400
+    body = build_body(spec, user_text, clips)
+    t0 = time.monotonic()
+    try:
+        payload = _post(url, api_key, body, timeout_s, provider)
+    except LLMSchemaUnsupported:
+        # Bazı modeller json_schema desteklemiyor: JSON moduna düş. Enum'u yine
+        # validator (router) uygular: katalog dışı kimlik asla oynatılmaz.
+        body["response_format"] = {"type": "json_object"}
+        payload = _post(url, api_key, body, max(0.3, timeout_s - (time.monotonic() - t0)), provider)
+    try:
+        content = payload["choices"][0]["message"]["content"]
+    except (KeyError, IndexError, TypeError) as e:
+        raise LLMError(f"Beklenmeyen API cevabı: {str(payload)[:200]}") from e
+    out = parse_json(content)
+    out["_model"] = spec
+    out["_usage"] = payload.get("usage") or {}
+    return out
+
+
+class LLMSchemaUnsupported(LLMError):
+    """Model/sağlayıcı json_schema yanıt biçimini desteklemiyor (HTTP 400)."""
+
+
+def _post(url: str, api_key: str, body: dict, timeout_s: float, provider: str) -> dict:
     req = urllib.request.Request(
         url,
         data=json.dumps(body).encode("utf-8"),
@@ -187,6 +239,9 @@ def _call(spec: str, user_text: str, clips: list[dict], timeout_s: float) -> dic
         raise LLMTimeout("Model zaman aşımı") from e
     except urllib.error.HTTPError as e:
         detail = " ".join(e.read().decode("utf-8", "ignore").split())[:160]
+        if e.code == 400 and body.get("response_format", {}).get("type") == "json_schema" \
+                and re.search(r"response_format|json_schema|schema", detail, re.I):
+            raise LLMSchemaUnsupported(detail) from e
         if e.code in (429, 503):
             label = "hız sınırı" if e.code == 429 else "model aşırı yüklü"
             raise LLMRateLimited(f"HTTP {e.code} ({provider}): {label}") from e
@@ -196,11 +251,4 @@ def _call(spec: str, user_text: str, clips: list[dict], timeout_s: float) -> dic
             raise LLMTimeout("Model zaman aşımı") from e
         raise LLMError(f"Ağ hatası: {e}") from e
 
-    try:
-        content = payload["choices"][0]["message"]["content"]
-    except (KeyError, IndexError, TypeError) as e:
-        raise LLMError(f"Beklenmeyen API cevabı: {str(payload)[:200]}") from e
-    out = parse_json(content)
-    out["_model"] = spec
-    out["_usage"] = payload.get("usage") or {}
-    return out
+    return payload

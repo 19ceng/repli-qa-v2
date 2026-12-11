@@ -13,10 +13,34 @@
       "phrase_en": "I have a lot on my mind",
       "meaning_tr": "Kafam çok dolu / Aklımda çok şey var",
       "literal_trap": "My head is very full",
-      "triggers": ["kafam dolu", "kafam cok dolu", "aklim dolu", "kafam karisik", "my head is full", "my head is very full", "on my mind"],
+      "triggers": [
+        "kafam dolu",
+        "kafam cok dolu",
+        "aklim dolu",
+        "kafam karisik",
+        "my head is full",
+        "my head is very full",
+        "on my mind"
+      ],
       "video": null,
-      "quiz": {"sentence": "I have a lot ___ my mind.", "options": ["on", "in", "at"], "answer": "on",
-               "explain": "\"In my mind\" aklımda/hayalimde demektir. Kafanı meşgul eden şeyler için \"on my mind\" kullanılır."}
+      "quiz": {
+        "sentence": "I have a lot ___ my mind.",
+        "options": [
+          "on",
+          "in",
+          "at"
+        ],
+        "answer": "on",
+        "explain": "\"In my mind\" aklımda/hayalimde demektir. Kafanı meşgul eden şeyler için \"on my mind\" kullanılır."
+      },
+      "title": "I have a lot on my mind — Kafam çok dolu / Aklımda çok şey var",
+      "tags": [
+        "yanlış çeviri: My head is very full",
+        "kafam dolu",
+        "kafam cok dolu",
+        "aklim dolu",
+        "kafam karisik"
+      ]
     },
     {
       "clip_id": "never-mind",
@@ -24,10 +48,33 @@
       "phrase_en": "Never mind",
       "meaning_tr": "Boşver / Önemli değil",
       "literal_trap": "Empty it / Leave empty",
-      "triggers": ["bosver", "bos ver", "onemli degil", "empty it", "never mind", "nevermind"],
+      "triggers": [
+        "bosver",
+        "bos ver",
+        "onemli degil",
+        "empty it",
+        "never mind",
+        "nevermind"
+      ],
       "video": null,
-      "quiz": {"sentence": "Never ___, it's not important.", "options": ["mind", "think", "head"], "answer": "mind",
-               "explain": "\"Boşver\" için kalıp sabittir: \"Never mind\"."}
+      "quiz": {
+        "sentence": "Never ___, it's not important.",
+        "options": [
+          "mind",
+          "think",
+          "head"
+        ],
+        "answer": "mind",
+        "explain": "\"Boşver\" için kalıp sabittir: \"Never mind\"."
+      },
+      "title": "Never mind — Boşver / Önemli değil",
+      "tags": [
+        "yanlış çeviri: Empty it / Leave empty",
+        "bosver",
+        "bos ver",
+        "onemli degil",
+        "empty it"
+      ]
     },
     {
       "clip_id": "take-it-easy",
@@ -35,10 +82,33 @@
       "phrase_en": "Take it easy",
       "meaning_tr": "Kafana takma / Sakin ol / Rahat ol",
       "literal_trap": "Don't take it to your head",
-      "triggers": ["kafana takma", "takma kafana", "sakin ol", "rahat ol", "take it easy", "dont take it to your head"],
+      "triggers": [
+        "kafana takma",
+        "takma kafana",
+        "sakin ol",
+        "rahat ol",
+        "take it easy",
+        "dont take it to your head"
+      ],
       "video": null,
-      "quiz": {"sentence": "Take it ___, everything will be fine.", "options": ["easy", "slow", "light"], "answer": "easy",
-               "explain": "\"Sakin ol, kafana takma\" anlamındaki kalıp \"take it easy\"dir."}
+      "quiz": {
+        "sentence": "Take it ___, everything will be fine.",
+        "options": [
+          "easy",
+          "slow",
+          "light"
+        ],
+        "answer": "easy",
+        "explain": "\"Sakin ol, kafana takma\" anlamındaki kalıp \"take it easy\"dir."
+      },
+      "title": "Take it easy — Kafana takma / Sakin ol / Rahat ol",
+      "tags": [
+        "yanlış çeviri: Don't take it to your head",
+        "kafana takma",
+        "takma kafana",
+        "sakin ol",
+        "rahat ol"
+      ]
     },
     {
       "clip_id": "feeling-down",
@@ -46,10 +116,32 @@
       "phrase_en": "I'm feeling down",
       "meaning_tr": "Moralim bozuk / Keyfim yok / Üzgünüm",
       "literal_trap": "My moral is broken",
-      "triggers": ["moralim bozuk", "morale bozuk", "keyfim yok", "my moral is broken", "feeling down"],
+      "triggers": [
+        "moralim bozuk",
+        "morale bozuk",
+        "keyfim yok",
+        "my moral is broken",
+        "feeling down"
+      ],
       "video": null,
-      "quiz": {"sentence": "I'm feeling ___ today, I need a break.", "options": ["down", "low moral", "broken"], "answer": "down",
-               "explain": "İngilizcede \"moral\" ahlak demektir. Moral bozukluğu için \"feeling down\" denir."}
+      "quiz": {
+        "sentence": "I'm feeling ___ today, I need a break.",
+        "options": [
+          "down",
+          "low moral",
+          "broken"
+        ],
+        "answer": "down",
+        "explain": "İngilizcede \"moral\" ahlak demektir. Moral bozukluğu için \"feeling down\" denir."
+      },
+      "title": "I'm feeling down — Moralim bozuk / Keyfim yok / Üzgünüm",
+      "tags": [
+        "yanlış çeviri: My moral is broken",
+        "moralim bozuk",
+        "morale bozuk",
+        "keyfim yok",
+        "my moral is broken"
+      ]
     },
     {
       "clip_id": "up-to-you",
@@ -57,10 +149,31 @@
       "phrase_en": "It's up to you",
       "meaning_tr": "Sen bilirsin / Karar senin",
       "literal_trap": "You know",
-      "triggers": ["sen bilirsin", "karar senin", "sana kalmis", "up to you"],
+      "triggers": [
+        "sen bilirsin",
+        "karar senin",
+        "sana kalmis",
+        "up to you"
+      ],
       "video": null,
-      "quiz": {"sentence": "Pizza or burger? It's ___ to you.", "options": ["up", "on", "for"], "answer": "up",
-               "explain": "\"Sen bilirsin\" kelime kelime \"you know\" olmaz; doğrusu \"it's up to you\"."}
+      "quiz": {
+        "sentence": "Pizza or burger? It's ___ to you.",
+        "options": [
+          "up",
+          "on",
+          "for"
+        ],
+        "answer": "up",
+        "explain": "\"Sen bilirsin\" kelime kelime \"you know\" olmaz; doğrusu \"it's up to you\"."
+      },
+      "title": "It's up to you — Sen bilirsin / Karar senin",
+      "tags": [
+        "yanlış çeviri: You know",
+        "sen bilirsin",
+        "karar senin",
+        "sana kalmis",
+        "up to you"
+      ]
     },
     {
       "clip_id": "cant-help-it",
@@ -68,10 +181,32 @@
       "phrase_en": "I can't help it",
       "meaning_tr": "Elimde değil / Kendimi tutamıyorum",
       "literal_trap": "It's not in my hand",
-      "triggers": ["elimde degil", "kendimi tutamiyorum", "not in my hand", "cant help it", "can not help it"],
+      "triggers": [
+        "elimde degil",
+        "kendimi tutamiyorum",
+        "not in my hand",
+        "cant help it",
+        "can not help it"
+      ],
       "video": null,
-      "quiz": {"sentence": "Sorry, I can't ___ it. It's so funny!", "options": ["help", "hold", "stop"], "answer": "help",
-               "explain": "\"Elimde değil\" için kalıp \"I can't help it\"."}
+      "quiz": {
+        "sentence": "Sorry, I can't ___ it. It's so funny!",
+        "options": [
+          "help",
+          "hold",
+          "stop"
+        ],
+        "answer": "help",
+        "explain": "\"Elimde değil\" için kalıp \"I can't help it\"."
+      },
+      "title": "I can't help it — Elimde değil / Kendimi tutamıyorum",
+      "tags": [
+        "yanlış çeviri: It's not in my hand",
+        "elimde degil",
+        "kendimi tutamiyorum",
+        "not in my hand",
+        "cant help it"
+      ]
     },
     {
       "clip_id": "piece-of-cake",
@@ -79,10 +214,32 @@
       "phrase_en": "It's a piece of cake",
       "meaning_tr": "Çocuk oyuncağı / Çok kolay",
       "literal_trap": "It's a child's toy",
-      "triggers": ["cocuk oyuncagi", "cok kolay", "childs toy", "child toy", "piece of cake"],
+      "triggers": [
+        "cocuk oyuncagi",
+        "cok kolay",
+        "childs toy",
+        "child toy",
+        "piece of cake"
+      ],
       "video": null,
-      "quiz": {"sentence": "The exam was a piece of ___.", "options": ["cake", "bread", "toy"], "answer": "cake",
-               "explain": "\"Çocuk oyuncağı\"nın İngilizce karşılığı pastadan gelir: \"a piece of cake\"."}
+      "quiz": {
+        "sentence": "The exam was a piece of ___.",
+        "options": [
+          "cake",
+          "bread",
+          "toy"
+        ],
+        "answer": "cake",
+        "explain": "\"Çocuk oyuncağı\"nın İngilizce karşılığı pastadan gelir: \"a piece of cake\"."
+      },
+      "title": "It's a piece of cake — Çocuk oyuncağı / Çok kolay",
+      "tags": [
+        "yanlış çeviri: It's a child's toy",
+        "cocuk oyuncagi",
+        "cok kolay",
+        "childs toy",
+        "child toy"
+      ]
     },
     {
       "clip_id": "its-on-me",
@@ -90,10 +247,33 @@
       "phrase_en": "It's on me",
       "meaning_tr": "Hesap benden / Ben ısmarlıyorum",
       "literal_trap": "The bill is from me",
-      "triggers": ["hesap benden", "benden olsun", "ben ismarliyorum", "ben oderim", "bill is from me", "its on me"],
+      "triggers": [
+        "hesap benden",
+        "benden olsun",
+        "ben ismarliyorum",
+        "ben oderim",
+        "bill is from me",
+        "its on me"
+      ],
       "video": null,
-      "quiz": {"sentence": "Put your wallet away, it's ___ me.", "options": ["on", "from", "by"], "answer": "on",
-               "explain": "\"Hesap benden\" için \"from me\" değil \"it's on me\" denir."}
+      "quiz": {
+        "sentence": "Put your wallet away, it's ___ me.",
+        "options": [
+          "on",
+          "from",
+          "by"
+        ],
+        "answer": "on",
+        "explain": "\"Hesap benden\" için \"from me\" değil \"it's on me\" denir."
+      },
+      "title": "It's on me — Hesap benden / Ben ısmarlıyorum",
+      "tags": [
+        "yanlış çeviri: The bill is from me",
+        "hesap benden",
+        "benden olsun",
+        "ben ismarliyorum",
+        "ben oderim"
+      ]
     },
     {
       "clip_id": "get-well-soon",
@@ -101,10 +281,31 @@
       "phrase_en": "Get well soon",
       "meaning_tr": "Geçmiş olsun (hastalık için)",
       "literal_trap": "Past be",
-      "triggers": ["gecmis olsun", "acil sifalar", "past be", "get well soon"],
+      "triggers": [
+        "gecmis olsun",
+        "acil sifalar",
+        "past be",
+        "get well soon"
+      ],
       "video": null,
-      "quiz": {"sentence": "You have the flu? Get ___ soon!", "options": ["well", "good", "past"], "answer": "well",
-               "explain": "Hastalık için \"geçmiş olsun\" = \"get well soon\". Kötü bir olay için ise \"sorry to hear that\" denir."}
+      "quiz": {
+        "sentence": "You have the flu? Get ___ soon!",
+        "options": [
+          "well",
+          "good",
+          "past"
+        ],
+        "answer": "well",
+        "explain": "Hastalık için \"geçmiş olsun\" = \"get well soon\". Kötü bir olay için ise \"sorry to hear that\" denir."
+      },
+      "title": "Get well soon — Geçmiş olsun (hastalık için)",
+      "tags": [
+        "yanlış çeviri: Past be",
+        "gecmis olsun",
+        "acil sifalar",
+        "past be",
+        "get well soon"
+      ]
     },
     {
       "clip_id": "enjoy-your-meal",
@@ -112,10 +313,31 @@
       "phrase_en": "Enjoy your meal",
       "meaning_tr": "Afiyet olsun",
       "literal_trap": "Health be / Let it be appetite",
-      "triggers": ["afiyet olsun", "afiyetle", "enjoy your meal", "bon appetit"],
+      "triggers": [
+        "afiyet olsun",
+        "afiyetle",
+        "enjoy your meal",
+        "bon appetit"
+      ],
       "video": null,
-      "quiz": {"sentence": "Here's your pizza. Enjoy your ___!", "options": ["meal", "health", "eat"], "answer": "meal",
-               "explain": "\"Afiyet olsun\"un birebir karşılığı yoktur; en yaygını \"enjoy your meal\"."}
+      "quiz": {
+        "sentence": "Here's your pizza. Enjoy your ___!",
+        "options": [
+          "meal",
+          "health",
+          "eat"
+        ],
+        "answer": "meal",
+        "explain": "\"Afiyet olsun\"un birebir karşılığı yoktur; en yaygını \"enjoy your meal\"."
+      },
+      "title": "Enjoy your meal — Afiyet olsun",
+      "tags": [
+        "yanlış çeviri: Health be / Let it be appetite",
+        "afiyet olsun",
+        "afiyetle",
+        "enjoy your meal",
+        "bon appetit"
+      ]
     },
     {
       "clip_id": "im-starving",
@@ -123,10 +345,31 @@
       "phrase_en": "I'm starving",
       "meaning_tr": "Kurt gibi açım / Açlıktan ölüyorum",
       "literal_trap": "I am hungry like a wolf",
-      "triggers": ["kurt gibi acim", "acliktan oluyorum", "hungry like a wolf", "starving"],
+      "triggers": [
+        "kurt gibi acim",
+        "acliktan oluyorum",
+        "hungry like a wolf",
+        "starving"
+      ],
       "video": null,
-      "quiz": {"sentence": "Let's eat, I'm ___!", "options": ["starving", "wolfing", "hungering"], "answer": "starving",
-               "explain": "Çok aç olmak için en doğal ifade \"I'm starving\"."}
+      "quiz": {
+        "sentence": "Let's eat, I'm ___!",
+        "options": [
+          "starving",
+          "wolfing",
+          "hungering"
+        ],
+        "answer": "starving",
+        "explain": "Çok aç olmak için en doğal ifade \"I'm starving\"."
+      },
+      "title": "I'm starving — Kurt gibi açım / Açlıktan ölüyorum",
+      "tags": [
+        "yanlış çeviri: I am hungry like a wolf",
+        "kurt gibi acim",
+        "acliktan oluyorum",
+        "hungry like a wolf",
+        "starving"
+      ]
     },
     {
       "clip_id": "depend-on",
@@ -134,10 +377,31 @@
       "phrase_en": "It depends on…",
       "meaning_tr": "…e bağlı",
       "literal_trap": "It depends of…",
-      "triggers": ["depend", "depends", "bagli", "duruma gore"],
+      "triggers": [
+        "depend",
+        "depends",
+        "bagli",
+        "duruma gore"
+      ],
       "video": null,
-      "quiz": {"sentence": "It depends ___ the weather.", "options": ["on", "of", "from"], "answer": "on",
-               "explain": "\"Depend\" her zaman \"on\" ile kullanılır."}
+      "quiz": {
+        "sentence": "It depends ___ the weather.",
+        "options": [
+          "on",
+          "of",
+          "from"
+        ],
+        "answer": "on",
+        "explain": "\"Depend\" her zaman \"on\" ile kullanılır."
+      },
+      "title": "It depends on… — …e bağlı",
+      "tags": [
+        "yanlış çeviri: It depends of…",
+        "depend",
+        "depends",
+        "bagli",
+        "duruma gore"
+      ]
     },
     {
       "clip_id": "good-at",
@@ -145,10 +409,32 @@
       "phrase_en": "I'm good at…",
       "meaning_tr": "…de iyiyim / …de başarılıyım",
       "literal_trap": "I'm good in…",
-      "triggers": ["good at", "good in", "konusunda iyiyim", "iyiyim de", "basariliyim"],
+      "triggers": [
+        "good at",
+        "good in",
+        "konusunda iyiyim",
+        "iyiyim de",
+        "basariliyim"
+      ],
       "video": null,
-      "quiz": {"sentence": "She is really good ___ math.", "options": ["at", "in", "on"], "answer": "at",
-               "explain": "Bir işte/derste iyi olmak \"good at\" ile söylenir."}
+      "quiz": {
+        "sentence": "She is really good ___ math.",
+        "options": [
+          "at",
+          "in",
+          "on"
+        ],
+        "answer": "at",
+        "explain": "Bir işte/derste iyi olmak \"good at\" ile söylenir."
+      },
+      "title": "I'm good at… — …de iyiyim / …de başarılıyım",
+      "tags": [
+        "yanlış çeviri: I'm good in…",
+        "good at",
+        "good in",
+        "konusunda iyiyim",
+        "iyiyim de"
+      ]
     },
     {
       "clip_id": "whats-up",
@@ -156,10 +442,35 @@
       "phrase_en": "Hey, what's up?",
       "meaning_tr": "Selam, naber?",
       "literal_trap": "How are you going?",
-      "triggers": ["selam", "merhaba", "naber", "nasilsin", "hello", "hi", "hey", "whats up"],
+      "triggers": [
+        "selam",
+        "merhaba",
+        "naber",
+        "nasilsin",
+        "hello",
+        "hi",
+        "hey",
+        "whats up"
+      ],
       "video": null,
-      "quiz": {"sentence": "Hey, what's ___?", "options": ["up", "on", "new up"], "answer": "up",
-               "explain": "Samimi selamlaşma: \"What's up?\""}
+      "quiz": {
+        "sentence": "Hey, what's ___?",
+        "options": [
+          "up",
+          "on",
+          "new up"
+        ],
+        "answer": "up",
+        "explain": "Samimi selamlaşma: \"What's up?\""
+      },
+      "title": "Hey, what's up? — Selam, naber?",
+      "tags": [
+        "yanlış çeviri: How are you going?",
+        "selam",
+        "merhaba",
+        "naber",
+        "nasilsin"
+      ]
     },
     {
       "clip_id": "dont-mention-it",
@@ -167,10 +478,35 @@
       "phrase_en": "Don't mention it",
       "meaning_tr": "Rica ederim / Lafı mı olur",
       "literal_trap": "I request",
-      "triggers": ["rica ederim", "tesekkurler", "tesekkur ederim", "sagol", "sag ol", "thanks", "thank you", "dont mention it"],
+      "triggers": [
+        "rica ederim",
+        "tesekkurler",
+        "tesekkur ederim",
+        "sagol",
+        "sag ol",
+        "thanks",
+        "thank you",
+        "dont mention it"
+      ],
       "video": null,
-      "quiz": {"sentence": "Thanks for the help! — Don't ___ it.", "options": ["mention", "say", "request"], "answer": "mention",
-               "explain": "\"Rica ederim\" kelime kelime \"I request\" değildir; \"don't mention it\" ya da \"you're welcome\" denir."}
+      "quiz": {
+        "sentence": "Thanks for the help! — Don't ___ it.",
+        "options": [
+          "mention",
+          "say",
+          "request"
+        ],
+        "answer": "mention",
+        "explain": "\"Rica ederim\" kelime kelime \"I request\" değildir; \"don't mention it\" ya da \"you're welcome\" denir."
+      },
+      "title": "Don't mention it — Rica ederim / Lafı mı olur",
+      "tags": [
+        "yanlış çeviri: I request",
+        "rica ederim",
+        "tesekkurler",
+        "tesekkur ederim",
+        "sagol"
+      ]
     },
     {
       "clip_id": "come-again",
@@ -178,10 +514,32 @@
       "phrase_en": "Come again?",
       "meaning_tr": "Efendim? / Anlamadım, tekrar eder misin?",
       "literal_trap": "I didn't understand",
-      "triggers": ["anlamadim", "efendim", "tekrar eder misin", "ne dedin", "come again"],
+      "triggers": [
+        "anlamadim",
+        "efendim",
+        "tekrar eder misin",
+        "ne dedin",
+        "come again"
+      ],
       "video": null,
-      "quiz": {"sentence": "Come ___? I didn't hear you.", "options": ["again", "back", "once"], "answer": "again",
-               "explain": "Duyamadığında ya da şaşırdığında: \"Come again?\""}
+      "quiz": {
+        "sentence": "Come ___? I didn't hear you.",
+        "options": [
+          "again",
+          "back",
+          "once"
+        ],
+        "answer": "again",
+        "explain": "Duyamadığında ya da şaşırdığında: \"Come again?\""
+      },
+      "title": "Come again? — Efendim? / Anlamadım, tekrar eder misin?",
+      "tags": [
+        "yanlış çeviri: I didn't understand",
+        "anlamadim",
+        "efendim",
+        "tekrar eder misin",
+        "ne dedin"
+      ]
     },
     {
       "clip_id": "fallback-konu-disi",
@@ -191,7 +549,11 @@
       "literal_trap": null,
       "triggers": [],
       "video": null,
-      "quiz": null
+      "quiz": null,
+      "title": "Sorry, I only know English phrases. — Bu konuda yardımcı olamam; ben dizilerden İngilizce kalıp öğretirim.",
+      "tags": [
+        "konu dışı"
+      ]
     },
     {
       "clip_id": "fallback-guvenlik",
@@ -201,7 +563,11 @@
       "literal_trap": null,
       "triggers": [],
       "video": null,
-      "quiz": null
+      "quiz": null,
+      "title": "Nice try! — Bu isteği işleyemem. Bir İngilizce kalıp sormaya ne dersin?",
+      "tags": [
+        "saldırı/talimat değiştirme"
+      ]
     }
   ]
 }
