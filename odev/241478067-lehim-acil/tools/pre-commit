@@ -1,0 +1,18 @@
+#!/bin/sh
+# Regresyon kapısı: commit öncesi tüm test paketi koşar.
+# Kurulum (repo kökünden): cp odev/241478067-lehim-acil/tools/pre-commit .git/hooks/pre-commit
+# TDD istisnası: yalnızca tests/ altındaki dosyaları içeren bir commit "kırmızı test" commit'idir;
+# başarısızlık raporlanır ama commit engellenmez. Kod içeren her commit için suite yeşil olmalıdır.
+DIR=odev/241478067-lehim-acil
+STAGED=$(git diff --cached --name-only -- "$DIR")
+[ -z "$STAGED" ] && exit 0
+if (cd "$DIR" && python -m unittest discover -s tests -q); then
+  echo "pre-commit: test paketi yeşil."
+  exit 0
+fi
+if [ -z "$(echo "$STAGED" | grep -v "^$DIR/tests/")" ]; then
+  echo "pre-commit: KIRMIZI test commit'i (yalnız tests/ değişti) - TDD adımı olarak izin verildi."
+  exit 0
+fi
+echo "pre-commit: test paketi kırmızı, commit engellendi." >&2
+exit 1
