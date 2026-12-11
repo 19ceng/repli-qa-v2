@@ -19,7 +19,7 @@ YouTube içeriği indirilmez; **gömme oynatıcı** `start`/`end` parametreleriy
 
 ## 3. Katalog sözleşmesi (`catalog.json`)
 
-İçerik klibi alanları: `clip_id`, `category`, `title`, `source_url`, `video_id`, `start_s`, `end_s` (süre **10–60 sn**), `tags`, `keywords` (ağırlıklı), `transcript`, `verified`.
+İçerik klibi alanları: `clip_id`, `category`, `title`, `source_url`, `video_id`, `start_s`, `end_s` (süre **10–60 sn**), `tags`, `keywords` (ağırlıklı), `transcript`, `transcript_kind` (`altyazi` = YouTube'daki gerçek altyazının aralığa düşen kısmı · `ozet` = Türkçe özet), `verified`. Altyazıya geçen klipte Türkçe özet `summary_tr` alanında kalır.
 Fallback kartları (`SYS_*`): video değil, katalogda **önceden yazılmış** sabit kart metni. En az 20 içerik klibi + 1 fallback.
 
 ## 4. JSON çıktı sözleşmesi

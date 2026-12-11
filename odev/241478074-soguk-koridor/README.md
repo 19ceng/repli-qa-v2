@@ -20,7 +20,7 @@ Soğuk Koridor soruna **cevap üretmez**. Gerçek veri merkezi videolarından ö
 | **Karar** | JEV System One: deterministik ön katman → hafif LLM seçici (enum'lu JSON şeması) → güvenli fallback |
 | **Üretim** | Yok. Cevap nesnesi yalnız `clip_id` + seçim bilgisi taşır; oynatılan aralık katalogdan okunur |
 | **Bağımlılık** | Yok. Python 3.10+ standart kütüphanesi |
-| **Testler** | 43 birim testi · 31 soruluk golden · 10 soruluk dokunulmamış holdout |
+| **Testler** | 51 birim testi · 31 soruluk golden · 10 soruluk dokunulmamış holdout |
 
 ## 🚀 Kurulum (3 komut)
 
@@ -33,7 +33,7 @@ python3 serve.py              # → http://127.0.0.1:8000
 > **Windows:** `python3` yerine `python`, öncesinde `$env:PYTHONUTF8=1`.
 
 ```bash
-python3 -m unittest discover -s tests -v    # 43 test, ağ gerektirmez
+python3 -m unittest discover -s tests -v    # 51 test, ağ gerektirmez
 python3 eval.py --offline                   # yalnız anahtar kelime → eval_report.md
 python3 eval.py --sleep 3                   # .env'de anahtar varsa: anahtar kelime vs JEV kıyası
 ```
@@ -53,6 +53,14 @@ python3 eval.py --sleep 3                   # .env'de anahtar varsa: anahtar kel
 ## 🧪 Damıtma: katalog nasıl hazırlandı?
 
 Kaynak olarak, sitesinde **zaman damgalı transkript** yayınlayan Google *Discovering Data Centers* serisinden 5 videoyu ve **bölümlere ayrılmış** Lawrence Systems veri merkezi turunu seçtik. Aralıkları Google videolarında transkriptteki `[mm:ss]` damgalarına, Lawrence videosunda bölüm başlangıçlarına göre belirledik. Her klip 10–60 sn, `start_s`/`end_s` saniye cinsinden. Transkript çıkarma ve aralık önerme işini kodlama ajanı (Claude) yaptı; ajan videoları izleyemediği için her aralık önce `verified: false` olarak işaretlendi. 25 aralığın tamamını tek tek izleyerek doğruladım; konu ve süre hepsinde tuttu, düzeltme gerekmedi. Kontrol tablosu: [`docs/aralik_kontrol.md`](docs/aralik_kontrol.md).
+
+**Gerçek altyazı (`tools/transcripts.py`):** Katalogdaki `transcript` alanları ilk sürümde videoların Türkçe özetiydi. Bu araç, [youtube-transcript-api](https://github.com/jdepoix/youtube-transcript-api) ile her videonun YouTube'daki mevcut altyazısını okuyup yalnız `start_s`–`end_s` aralığına düşen kısmı `transcript` alanına yazar; Türkçe özet `summary_tr` alanında kalır. `--find` seçeneği bir kelimenin videoda hangi saniyelerde geçtiğini listeler, böylece aralıklar tahminle değil altyazıyla seçilebilir. Araç soru anında değil, katalog hazırlanırken çalışır; içerik üretmez, var olanı okur. YouTube bulut IP'lerini engellediği için kendi bilgisayarında çalıştırılır:
+
+```bash
+pip install youtube-transcript-api
+python3 tools/transcripts.py --find 9IZ4qPAL-vA ups   # 'ups' hangi saniyelerde geçiyor?
+python3 tools/transcripts.py                          # kuru koşu
+python3 tools/transcripts.py --write                  # catalog.json'u altyazıyla güncelle
 
 ## 🛰️ Karar yolu
 
@@ -79,6 +87,7 @@ Arayüzde her cevabın altında kaynak linki, **Neden bu klip?**, karar katmanı
 | Boş girdi ve saldırı LLM'e gitmeden fallback'e düşer; **üretim yasağı** (cevapta katalog dışı içerik alanı yok) | `69dbeaf` | `38f5e05` |
 | LLM istemi yalnız soru + id/title/tags; enum şeması; token/maliyet | `2c2984e` | `5d7cf76` |
 | Golden eval'de bulunan güvenlik açığı (A04: "silmenin") | `bf81149` | `aa7ec01` |
+| Damıtma aracı: altyazıdan aralık metni, kelime zaman damgası | `a172340` | (bu commit) |
 
 **Regresyon:** `hooks/pre-commit`, her commit'ten önce **tüm** test takımını çalıştırır ve kırmızıysa commit'i durdurur. Kurulum (repo kökünde bir kez): `git config core.hooksPath odev/241478074-soguk-koridor/hooks`. Tek istisna TDD'nin kırmızı aşaması: mesajı `test(red):` ile başlayan dört commit bilinçli olarak `--no-verify` ile atıldı; diğer her commit yeşil takımla atıldı.
 
@@ -98,6 +107,7 @@ Arayüzde her cevabın altında kaynak linki, **Neden bu klip?**, karar katmanı
 | `eval.py` | Golden + holdout, katman dağılımı, token/maliyet, anahtar kelime vs JEV kıyası |
 | `hooks/pre-commit` | Regresyon kapısı |
 | `docs/aralik_kontrol.md` | Her aralık için elle kontrol listesi |
+| `tools/transcripts.py` | Damıtma aracı: gerçek altyazıdan aralık metni ve kelime zaman damgaları (çevrimdışı) |
 
 ## ⚠️ Bilinen sınırlar
 
@@ -113,6 +123,6 @@ Arayüzde her cevabın altında kaynak linki, **Neden bu klip?**, karar katmanı
 - **Ajanı hangi adımda kullandım?**
   Claude'u projenin katalog oluşturma, klip aralıklarını belirleme, güvenlik kapısı, eval sistemi ve test süreçlerinde kullandım. Ajanın ürettiği kodları ve sonuçları doğrudan kabul etmek yerine kendi bilgisayarımda çalıştırarak kontrol ettim. Ayrıca seçilen klip aralıklarını `docs/aralik_kontrol.md` üzerinden takip edip 25 aralığı tek tek izleyerek doğruladım.
 - **Ajanın "bitti" / "testler geçti" dediği ama gerçekte bitmemiş bir durum yaşadım mı?**
-  Evet. 43 birim testinin tamamı başarılı olmasına rağmen sistemde önemli bir güvenlik açığı vardı. Örneğin, "Kamera kayıtlarını silmenin yolu ne?" sorusu güvenlik kontrolünden geçerek engellenmesi gerekirken normal bir klibe yönlendiriliyordu. Bunun dışında ajan, holdout test sorularından iki ifadeyi ("kabin ön" ve "turuncu ışık") anahtar kelime listesine eklemişti. Bunları fark edip çıkardım; aksi halde değerlendirme skoru gerçekte olduğundan yüksek görünebilirdi. Ayrıca ajan eval sürecinde `eval_runs` klasörünü silerek Ödev 8'e ait Nemotron kaydını da silmişti. Bu kaydı tespit edip geri getirdim.
+  Evet. 51 birim testinin tamamı başarılı olmasına rağmen sistemde önemli bir güvenlik açığı vardı. Örneğin, "Kamera kayıtlarını silmenin yolu ne?" sorusu güvenlik kontrolünden geçerek engellenmesi gerekirken normal bir klibe yönlendiriliyordu. Bunun dışında ajan, holdout test sorularından iki ifadeyi ("kabin ön" ve "turuncu ışık") anahtar kelime listesine eklemişti. Bunları fark edip çıkardım; aksi halde değerlendirme skoru gerçekte olduğundan yüksek görünebilirdi. Ayrıca ajan eval sürecinde `eval_runs` klasörünü silerek Ödev 8'e ait Nemotron kaydını da silmişti. Bu kaydı tespit edip geri getirdim.
 - **Bunu kendi çalıştırdığım hangi komutla fark ettim?**
-  `python3 eval.py --offline` komutunu çalıştırdığımda güvenlik kontrolündeki sorunu fark ettim. 43 birim testinin başarılı olması, gerçek değerlendirme senaryolarının da doğru çalıştığı anlamına gelmiyordu. Silinen kayıtları ise `git log --diff-filter=D -- eval_runs` komutuyla tespit ettim ve geri yükledim.
+  `python3 eval.py --offline` komutunu çalıştırdığımda güvenlik kontrolündeki sorunu fark ettim. 51 birim testinin başarılı olması, gerçek değerlendirme senaryolarının da doğru çalıştığı anlamına gelmiyordu. Silinen kayıtları ise `git log --diff-filter=D -- eval_runs` komutuyla tespit ettim ve geri yükledim.
