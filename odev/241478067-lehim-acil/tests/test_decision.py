@@ -37,5 +37,15 @@ class OffCatalogTests(unittest.TestCase):
         self.assertEqual((r["clip_id"], r["layer"]), ("SOKME_01", "llm"))
 
 
+class EmptyInputTests(unittest.TestCase):
+    def test_empty_input_falls_back_without_calling_llm(self):
+        for query in ("", "   ", "\n\t", None, "?!", "a"):
+            with self.subTest(query=query):
+                pick = selector("POMPA_01")
+                r = decide(query, selector=pick)
+                self.assertEqual((r["clip_id"], r["layer"]), (FALLBACK, "fallback"))
+                self.assertEqual(pick.calls, [], "LLM boş girdide çağrılmamalı")
+
+
 if __name__ == "__main__":
     unittest.main()
