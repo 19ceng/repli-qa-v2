@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from decision import CATALOG  # noqa: E402
 from diagnose import TESHIS, diagnose, map_text  # noqa: E402
 
-CLIP_IDS = {c["clip_id"] for c in CATALOG}
+CLIP_IDS = set(CATALOG)  # CATALOG: clip_id -> klip sözlüğü
 
 
 def clips(result):

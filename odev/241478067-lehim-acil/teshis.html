@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lehim Teşhis Ağacı · belirtiden onarım planına</title>
+<style>
+  :root{--bg:#14110f;--panel:#1d1916;--line:#3a312a;--ink:#f2e9df;--mute:#a8998a;--tin:#c9ccd1;--amber:#ffb23e;--hot:#ff6a2b;--ok:#7fd18b}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 500px at 80% -10%,#2b1d12 0,transparent 60%),var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif;min-height:100vh}
+  main{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+  header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  h1{font:800 32px/1.1 "Bahnschrift","Segoe UI",sans-serif;letter-spacing:.5px;margin:0}
+  h1 span{color:var(--amber)}
+  .tag{font:600 12px/1 monospace;color:var(--bg);background:var(--amber);padding:5px 8px;border-radius:3px;text-transform:uppercase}
+  nav{margin-left:auto;font-size:14px}
+  a{color:var(--amber)}
+  p.lead{color:var(--mute);margin:8px 0 22px;max-width:760px}
+  .grid{display:grid;grid-template-columns:330px 1fr;gap:20px;align-items:start}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+  h2{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+  h2+*{margin-top:0}
+  .sym{display:flex;gap:10px;align-items:flex-start;padding:7px 8px;border-radius:5px;cursor:pointer;font-size:15px}
+  .sym:hover{background:#2a231d}
+  .sym input{accent-color:var(--amber);width:17px;height:17px;margin-top:3px;flex:none}
+  .sym.from-text{outline:1px dashed var(--amber)}
+  fieldset{border:0;padding:0;margin:16px 0 0}
+  legend{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+  .seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .seg label{flex:1;text-align:center;padding:8px 6px;font-size:13px;cursor:pointer;color:var(--mute)}
+  .seg input{position:absolute;opacity:0;pointer-events:none}
+  .seg label:has(input:checked){background:var(--amber);color:#1a1209;font-weight:700}
+  .seg label:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:-2px}
+  .free{display:flex;gap:8px;margin-top:16px}
+  .free input{flex:1;min-width:0;background:#15120f;border:1px solid var(--line);color:var(--ink);font:inherit;font-size:14px;padding:10px 12px;border-radius:6px;outline:none}
+  .free input:focus{border-color:var(--amber)}
+  button{background:var(--amber);color:#1a1209;border:0;font:700 14px/1 inherit;padding:10px 14px;border-radius:6px;cursor:pointer}
+  button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600}
+  button.ghost:hover{border-color:var(--amber)}
+  #textNote{color:var(--mute);font-size:13px;min-height:1.5em;margin:6px 0 0}
+  #diagram{min-height:340px;display:flex;align-items:center;justify-content:center;overflow:auto;padding:8px}
+  #diagram svg{max-width:100%;height:auto}
+  .empty{color:var(--mute);text-align:center}
+  .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+  .fp{margin-left:auto;font:12px monospace;color:var(--mute)}
+  .fp b{color:var(--ok)}
+  details.src{margin-top:12px}
+  details.src summary{cursor:pointer;color:var(--amber);font-weight:600;font-size:14px}
+  pre{background:#0f0d0b;border:1px solid var(--line);border-radius:6px;padding:12px;font-size:12px;overflow:auto;max-height:320px;margin:8px 0 0}
+  #steps{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+  .step{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:8px;padding:12px 16px}
+  .step.verify{border-left-color:var(--ok)}
+  .step-head{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+  .num{font:800 20px/1 "Bahnschrift",sans-serif;color:var(--amber);min-width:26px}
+  .step.verify .num{color:var(--ok)}
+  .step h3{margin:0;font-size:16px;flex:1}
+  .phase{font:600 11px/1 monospace;color:var(--mute);text-transform:uppercase;border:1px solid var(--line);padding:4px 6px;border-radius:3px}
+  .why{color:var(--mute);margin:4px 0 0 38px;font-size:14px}
+  .from{margin:4px 0 0 38px;font-size:12px;color:var(--mute)}
+  .play{margin:8px 0 0 38px}
+  .frame{position:relative;aspect-ratio:16/9;background:#000;margin:10px 0 0 38px;border-radius:6px;overflow:hidden;max-width:640px}
+  .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  footer{margin-top:34px;color:var(--mute);font-size:13px}
+  @media (max-width:860px){.grid{grid-template-columns:1fr}.why,.from,.play,.frame{margin-left:0}}
+  @media print{body{background:#fff;color:#000}.panel:first-child,.tools,.play,nav,details.src{display:none}.grid{display:block}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Lehim <span>Teşhis</span> Ağacı</h1><span class="tag">ödev 10 · deterministik</span>
+    <nav><a href="/">← Lehim Acil (tek soru, tek klip)</a></nav>
+  </header>
+  <p class="lead">Lehimde ne görüyorsan işaretle. Onarım planı <b>programla üretilir</b>, akış şemasını <b>Mermaid</b> çizer. Önce alet, sonra yüzey, onarım ve en sonda doğrulama gelir. Aynı belirtiler her zaman aynı şemayı verir; parmak izi bunu gösterir. Her adımın altında, tam o saniyeden başlayan gerçek bir video klibi var.</p>
+
+  <div class="grid">
+    <section class="panel" aria-label="Belirtiler">
+      <h2>Belirtiler</h2>
+      <div id="symList"></div>
+      <fieldset id="ctx"></fieldset>
+      <div class="free">
+        <input id="q" maxlength="300" autocomplete="off" placeholder="ya da yaz: bacaklar birbirine yapıştı" aria-label="Serbest metinle belirti bul">
+        <button id="mapBtn" class="ghost" type="button">İşaretle</button>
+      </div>
+      <p id="textNote" aria-live="polite"></p>
+      <div class="tools"><button id="clear" class="ghost" type="button">Temizle</button></div>
+    </section>
+
+    <section class="panel" aria-label="Onarım akışı">
+      <h2>Onarım akışı</h2>
+      <div id="diagram"><p class="empty">Soldan en az bir belirti işaretle.</p></div>
+      <div class="tools">
+        <button id="copyLink" class="ghost" type="button">Bağlantıyı kopyala</button>
+        <button id="dlSvg" class="ghost" type="button">SVG indir</button>
+        <button id="dlMmd" class="ghost" type="button">.mmd indir</button>
+        <button id="print" class="ghost" type="button">Yazdır</button>
+        <span class="fp" id="fp" title="Mermaid metninin SHA-256 özeti: aynı seçim, aynı parmak izi"></span>
+      </div>
+      <details class="src"><summary>Üretilen Mermaid kaynağı</summary><pre id="src"></pre></details>
+    </section>
+  </div>
+
+  <ol id="steps" aria-label="Adımlar"></ol>
+
+  <footer>Şema metni sunucuda <code>src/diagnose.py</code> tarafından, yalnızca <code>teshis.json</code> ve klip kataloğundaki sabit metinlerden üretilir. Yazdığın serbest metin şemaya girmez; sadece belirti işaretlemek için kullanılır. LLM yok, rastgelelik yok. Videolar YouTube'dan gömülü oynar.</footer>
+</main>
+
+<script type="module">
+import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs";
+
+mermaid.initialize({
+  startOnLoad: false,
+  securityLevel: "strict",
+  theme: "base",
+  flowchart: { htmlLabels: true, curve: "basis" },
+  themeVariables: {
+    darkMode: true, fontFamily: "Segoe UI, system-ui, sans-serif", fontSize: "14px",
+    background: "#1d1916", primaryColor: "#2a231d", primaryTextColor: "#f2e9df",
+    primaryBorderColor: "#ffb23e", lineColor: "#a8998a", secondaryColor: "#241e19",
+    tertiaryColor: "#1d1916", clusterBkg: "#18140f", clusterBorder: "#3a312a", titleColor: "#ffb23e",
+    edgeLabelBackground: "#1d1916"
+  }
+});
+
+const $ = (id) => document.getElementById(id);
+let meta, last = null, seq = 0;
+
+function el(tag, props = {}, ...kids) {
+  const n = Object.assign(document.createElement(tag), props);
+  n.append(...kids);
+  return n;
+}
+
+function readHash() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  return { s: (p.get("s") || "").split(",").filter(Boolean), kart: p.get("kart"), havya: p.get("havya") };
+}
+
+function state() {
+  const s = [...document.querySelectorAll("#symList input:checked")].map((i) => i.value);
+  const ctx = {};
+  for (const k of Object.keys(meta.context)) ctx[k] = document.querySelector(`input[name="${k}"]:checked`).value;
+  return { s, ...ctx };
+}
+
+function build() {
+  const h = readHash();
+  for (const sym of meta.symptoms) {
+    const box = el("input", { type: "checkbox", value: sym.id, checked: h.s.includes(sym.id) });
+    $("symList").append(el("label", { className: "sym" }, box, el("span", { textContent: sym.label })));
+  }
+  for (const [key, c] of Object.entries(meta.context)) {
+    const chosen = c.values.includes(h[key]) ? h[key] : c.default;
+    const seg = el("div", { className: "seg" });
+    for (const v of c.values) {
+      seg.append(el("label", {}, el("input", { type: "radio", name: key, value: v, checked: v === chosen }), c.labels[v]));
+    }
+    $("ctx").append(el("legend", { textContent: key === "kart" ? "Kart" : "Havya" }), seg);
+  }
+  document.querySelector(".panel").addEventListener("change", update);
+}
+
+async function sha(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].slice(0, 6).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function update() {
+  const st = state();
+  const hash = new URLSearchParams({ s: st.s.join(","), kart: st.kart, havya: st.havya }).toString();
+  history.replaceState(null, "", "#" + hash);
+  const my = ++seq;
+  const r = await fetch("/api/diagnose?" + hash).then((x) => x.json());
+  if (my !== seq) return;  // daha yeni bir istek var
+  last = r;
+  $("src").textContent = r.mermaid;
+  $("fp").replaceChildren("parmak izi ", el("b", { textContent: await sha(r.mermaid) }));
+  if (!r.steps.length) {
+    $("diagram").replaceChildren(el("p", { className: "empty", textContent: "Soldan en az bir belirti işaretle." }));
+  } else {
+    const { svg } = await mermaid.render("g" + my, r.mermaid);
+    if (my !== seq) return;
+    $("diagram").innerHTML = svg;  // Mermaid strict modda temizlenmiş SVG; etiketler yalnızca güvenilir veriden
+  }
+  renderSteps(r.steps);
+}
+
+function renderSteps(steps) {
+  const labelOf = Object.fromEntries(meta.symptoms.map((s) => [s.id, s.label]));
+  $("steps").replaceChildren(...steps.map((s) => {
+    const li = el("li", { className: "step" + (s.phase === "dogrulama" ? " verify" : "") });
+    li.append(
+      el("div", { className: "step-head" },
+        el("span", { className: "num", textContent: s.n }),
+        el("h3", { textContent: s.title }),
+        el("span", { className: "phase", textContent: s.phase_label })),
+      el("p", { className: "why", textContent: s.why }));
+    if (s.symptoms.length) li.append(el("p", { className: "from", textContent: "Belirti: " + s.symptoms.map((x) => labelOf[x]).join(" · ") }));
+    const btn = el("button", { className: "ghost play", type: "button", textContent: `▶ Klibi oynat (${s.end_s - s.start_s} sn)` });
+    btn.addEventListener("click", () => {
+      const f = el("div", { className: "frame" }, el("iframe", {
+        src: `https://www.youtube.com/embed/${encodeURIComponent(s.youtube_id)}?start=${s.start_s}&end=${s.end_s}&autoplay=1&rel=0`,
+        title: s.title, allow: "autoplay; encrypted-media; picture-in-picture", allowFullscreen: true
+      }));
+      btn.replaceWith(f);
+    });
+    li.append(btn);
+    return li;
+  }));
+}
+
+function download(name, type, text) {
+  const a = el("a", { href: URL.createObjectURL(new Blob([text], { type })), download: name });
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+$("dlMmd").onclick = () => last && download("lehim-teshis.mmd", "text/plain", last.mermaid);
+$("dlSvg").onclick = () => {
+  const svg = $("diagram").querySelector("svg");
+  if (svg) download("lehim-teshis.svg", "image/svg+xml", new XMLSerializer().serializeToString(svg));
+};
+$("print").onclick = () => window.print();
+$("copyLink").onclick = async () => {
+  await navigator.clipboard.writeText(location.href);
+  $("copyLink").textContent = "Kopyalandı ✓";
+  setTimeout(() => ($("copyLink").textContent = "Bağlantıyı kopyala"), 1500);
+};
+$("clear").onclick = () => {
+  document.querySelectorAll("#symList input").forEach((i) => (i.checked = false));
+  document.querySelectorAll(".sym").forEach((l) => l.classList.remove("from-text"));
+  $("textNote").textContent = "";
+  update();
+};
+
+async function mapText() {
+  const q = $("q").value.trim();
+  if (!q) return;
+  const r = await fetch("/api/diagnose?q=" + encodeURIComponent(q)).then((x) => x.json());
+  document.querySelectorAll(".sym").forEach((l) => l.classList.remove("from-text"));
+  for (const id of r.from_text) {
+    const box = document.querySelector(`#symList input[value="${CSS.escape(id)}"]`);
+    box.checked = true;
+    box.parentElement.classList.add("from-text");
+  }
+  $("textNote").textContent = r.from_text.length
+    ? `Metinden ${r.from_text.length} belirti işaretlendi (kesikli çerçeve).`
+    : "Metinde tanıdık bir belirti bulunamadı; listeden seç.";
+  update();
+}
+$("mapBtn").onclick = mapText;
+$("q").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); mapText(); } });
+
+meta = await fetch("/api/diagnose?meta=1").then((x) => x.json());
+build();
+update();
+</script>
+</body>
+</html>

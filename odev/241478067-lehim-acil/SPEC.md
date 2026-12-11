@@ -123,3 +123,40 @@ Altın sette tür dağılımı:
 
 - API anahtarı yalnızca sunucuda (Vercel serverless ortam değişkeni) durur, istemciye hiç gitmez.
 - `.env` commit edilmez.
+
+---
+
+# Ödev 10 — Lehim Teşhis Ağacı (deterministik içerik üretimi)
+
+## 10.1 Fikir
+
+Ödev 9'da kullanıcı tek bir soru yazıp tek bir klip alıyordu. Gerçek arıza ise çoğu zaman birkaç belirtinin bir arada görülmesidir: hem uç lehim tutmuyor hem bağlantılar mat. Bu sayfada kullanıcı **belirtileri işaretler** (ya da serbest metin yazar). Sistem bu belirtilerden **deterministik** olarak bir onarım akış şeması üretir. Şemayı **Mermaid** (GitHub'da ~80 bin yıldız) çizer. Şemadaki her adım, Ödev 9 kataloğundaki bir YouTube klibine bağlanır.
+
+Mermaid'in demo sayfası elle yazılmış diyagram metnini çizer. Burada ise diyagram metnini **program yazar**. Diyagramın kendisi, kullanıcının durumuna göre üretilen içeriktir.
+
+## 10.2 Determinizm sözleşmesi
+
+`diagnose(symptoms, context)` saf bir fonksiyondur:
+
+- **Aynı girdi her zaman aynı çıktıyı verir.** Aynı belirti kümesi ve bağlam, belirtiler hangi sırayla verilirse verilsin, bayt bayt aynı Mermaid metnini ve aynı adım listesini üretir.
+- Rastgelelik, saat ya da ağ yoktur; LLM çağrılmaz.
+- **Sıralama anahtarı:** (faz sırası, en düşük belirti önceliği, belirti içindeki sıra, clip_id). Fazlar şöyledir: alet → hazırlık → sökme → onarım → kontrol → temizlik → doğrulama.
+- **Tekilleştirme:** Aynı klip birden çok belirtiden gelse de tek adım olur.
+- **Doğrulama:** En az bir belirti varsa son adım her zaman `SUREKLILIK_01` (multimetre testi) olur.
+
+## 10.3 Güvenlik
+
+- Şema etiketleri **yalnızca** `teshis.json` ve `catalog.json` içindeki güvenilir metinden gelir. Kullanıcının serbest metni şemaya hiç girmez; yalnızca belirti id'lerine eşlenir.
+- Bilinmeyen belirti id'leri şemaya alınmaz; `ignored` alanında geri bildirilir.
+- Mermaid tarayıcıda `securityLevel: 'strict'` ile çalışır; `click` geri çağrıları kullanılmaz.
+
+## 10.4 TDD davranışları (kırmızı testler `tests/test_diagnose.py`, koddan önce commit edilir)
+
+1. Belirtilerin sırası değişse de Mermaid metni ve adımlar aynı kalır.
+2. Çıktıdaki her `clip_id` katalogda vardır, ve `teshis.json`'daki her klip katalogda vardır.
+3. Bilinmeyen belirti id'si yok sayılır ve `ignored` alanında raporlanır.
+4. Alet sorunu onarımdan önce gelir: `uc_tutmuyor` adımları `mat_gri` adımlarından öncedir. `SUREKLILIK_01` her zaman sondadır.
+5. Bağlam dalı: `kopru` belirtisi `smd` kartta `SMD_KOPRU_01`, `delikli` kartta `KOPRU_01` adımına gider.
+6. Çıktı `flowchart TD` ile başlar. Serbest metindeki karakterler (`"`, `<script>` gibi) şemada görünmez.
+7. Serbest metin eşleme: "bacaklar birbirine yapıştı" metni `kopru` belirtisine eşlenir.
+8. Boş seçim geçerli ama boş bir şema verir: adım listesi boştur.
