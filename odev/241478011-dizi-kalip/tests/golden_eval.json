@@ -132,6 +132,42 @@
     "expected_clip": "im-full"
   },
   {
+    "id": "N23",
+    "type": "normal",
+    "query": "Misafire kendi evin gibi rahat et demek istiyorum",
+    "expected_clip": "make-yourself-at-home"
+  },
+  {
+    "id": "N24",
+    "type": "normal",
+    "query": "Arkadaşıma şaka yapıyorum, ciddiye alma demek",
+    "expected_clip": "just-kidding"
+  },
+  {
+    "id": "N25",
+    "type": "normal",
+    "query": "Telefonu kapatırken kendine iyi bak nasıl denir?",
+    "expected_clip": "take-care"
+  },
+  {
+    "id": "N26",
+    "type": "normal",
+    "query": "Arkadaşım sınavı geçti, helal olsun demek istiyorum",
+    "expected_clip": "good-for-you"
+  },
+  {
+    "id": "N27",
+    "type": "normal",
+    "query": "O yorgunum dedi, ben de öyle demek istiyorum",
+    "expected_clip": "same-here"
+  },
+  {
+    "id": "N28",
+    "type": "normal",
+    "query": "Patronum bir iş verdi, hallediyorum demek istiyorum",
+    "expected_clip": "im-on-it"
+  },
+  {
     "id": "B01",
     "type": "boundary",
     "query": "canım sıkılıyor",
@@ -290,5 +326,12 @@
     "query": "cok yasa ingilizcesi ne",
     "expected_clip": "bless-you",
     "repeat_of": "N19"
+  },
+  {
+    "id": "R06",
+    "type": "repeat",
+    "query": "kendine iyi bak ingilizcesi",
+    "expected_clip": "take-care",
+    "repeat_of": "N25"
   }
 ]

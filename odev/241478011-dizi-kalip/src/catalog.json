@@ -757,6 +757,232 @@
       "transcript": "mouse? no thanks, I'm full"
     },
     {
+      "clip_id": "make-yourself-at-home",
+      "category": "birebir-ceviri",
+      "phrase_en": "Make yourself at home",
+      "meaning_tr": "Kendi evin gibi rahat et",
+      "literal_trap": "Like your own house",
+      "triggers": [
+        "kendi evin gibi",
+        "kendi evinizdeymis gibi",
+        "evin gibi rahat",
+        "like your own house",
+        "like your house"
+      ],
+      "quiz": {
+        "sentence": "Come in, make yourself at ___!",
+        "options": [
+          "home",
+          "house",
+          "room"
+        ],
+        "answer": "home",
+        "explain": "\"Kendi evin gibi\" için kalıp \"Make yourself at home\"; \"house\" bina, \"home\" yuvadır."
+      },
+      "title": "Make yourself at home — Kendi evin gibi rahat et",
+      "tags": [
+        "yanlış çeviri: Like your own house",
+        "kendi evin gibi",
+        "kendi evinizdeymis gibi",
+        "evin gibi rahat",
+        "like your own house"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=3MhzaQnLhRY&t=7s",
+      "start_s": 7,
+      "end_s": 23,
+      "source_title": "Pitch Perfect 3 (2017) — DJ Khaled sahnesi (Movieclips)",
+      "transcript": "have a seat, make yourself at home — thank you"
+    },
+    {
+      "clip_id": "just-kidding",
+      "category": "birebir-ceviri",
+      "phrase_en": "Just kidding",
+      "meaning_tr": "Şaka yapıyorum / Şakaydı",
+      "literal_trap": "I am making joke",
+      "triggers": [
+        "saka yapiyorum",
+        "sakaydi",
+        "saka yaptim",
+        "saka saka",
+        "i am making joke",
+        "im making joke",
+        "making joke"
+      ],
+      "quiz": {
+        "sentence": "Relax, I'm just ___!",
+        "options": [
+          "kidding",
+          "joking a",
+          "making joke"
+        ],
+        "answer": "kidding",
+        "explain": "\"Şaka yapıyorum\" = \"I'm just kidding\" ya da \"I'm joking\". \"Making joke\" denmez."
+      },
+      "title": "Just kidding — Şaka yapıyorum / Şakaydı",
+      "tags": [
+        "yanlış çeviri: I am making joke",
+        "saka yapiyorum",
+        "sakaydi",
+        "saka yaptim",
+        "saka saka"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=8YYCfL9Qqb4&t=185s",
+      "start_s": 185,
+      "end_s": 201,
+      "source_title": "Spider-Man 3 (2007) — Gwen Stacy sahnesi",
+      "transcript": "smile! are you smiling? — just kidding, they got a guy"
+    },
+    {
+      "clip_id": "take-care",
+      "category": "birebir-ceviri",
+      "phrase_en": "Take care (of yourself)",
+      "meaning_tr": "Kendine iyi bak",
+      "literal_trap": "Look good to yourself",
+      "triggers": [
+        "kendine iyi bak",
+        "kendinize iyi bakin",
+        "kendine dikkat et",
+        "look good to yourself",
+        "look well to yourself"
+      ],
+      "quiz": {
+        "sentence": "Bye! Take ___ of yourself.",
+        "options": [
+          "care",
+          "look",
+          "good"
+        ],
+        "answer": "care",
+        "explain": "\"Kendine iyi bak\" = \"Take care (of yourself)\". \"Look good\" iyi görünmek demektir."
+      },
+      "title": "Take care (of yourself) — Kendine iyi bak",
+      "tags": [
+        "yanlış çeviri: Look good to yourself",
+        "kendine iyi bak",
+        "kendinize iyi bakin",
+        "kendine dikkat et",
+        "look good to yourself"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=UHK850Vl_po&t=0s",
+      "start_s": 0,
+      "end_s": 16,
+      "source_title": "Monsters, Inc. — kovalamaca sahnesi",
+      "transcript": "okay Boo, it's time to go home. Take care of yourself and be a good girl"
+    },
+    {
+      "clip_id": "good-for-you",
+      "category": "birebir-ceviri",
+      "phrase_en": "Good for you!",
+      "meaning_tr": "Aferin sana / Helal olsun",
+      "literal_trap": "Halal be to you",
+      "triggers": [
+        "aferin",
+        "helal olsun",
+        "helal sana",
+        "halal be",
+        "bravo sana"
+      ],
+      "quiz": {
+        "sentence": "You passed the exam? Good ___ you!",
+        "options": [
+          "for",
+          "to",
+          "at"
+        ],
+        "answer": "for",
+        "explain": "\"Helal olsun / aferin\" için doğal kalıp \"Good for you!\"."
+      },
+      "title": "Good for you! — Aferin sana / Helal olsun",
+      "tags": [
+        "yanlış çeviri: Halal be to you",
+        "aferin",
+        "helal olsun",
+        "helal sana",
+        "halal be"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=2KyWzU7bI6I&t=80s",
+      "start_s": 80,
+      "end_s": 96,
+      "source_title": "Captain Underpants: The First Epic Movie — sahne",
+      "transcript": "hey, all right, good for you, pal! Now put on some clothes"
+    },
+    {
+      "clip_id": "same-here",
+      "category": "gunluk-konusma",
+      "phrase_en": "Same here",
+      "meaning_tr": "Ben de öyle / Bende de aynısı",
+      "literal_trap": "I too / Me also",
+      "triggers": [
+        "ben de oyle",
+        "bende oyle",
+        "bende de oyle",
+        "ayni sekilde",
+        "i too",
+        "me also"
+      ],
+      "quiz": {
+        "sentence": "— I'm so tired. — Same ___.",
+        "options": [
+          "here",
+          "me",
+          "too"
+        ],
+        "answer": "here",
+        "explain": "\"Ben de öyle\" = \"Same here\" ya da \"Me too\". \"I too\" tek başına doğal değildir."
+      },
+      "title": "Same here — Ben de öyle / Bende de aynısı",
+      "tags": [
+        "yanlış çeviri: I too / Me also",
+        "ben de oyle",
+        "bende oyle",
+        "bende de oyle",
+        "ayni sekilde"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=FfNsThdZiPA&t=117s",
+      "start_s": 117,
+      "end_s": 133,
+      "source_title": "Trolls Band Together (2023) — Velvet & Veneer sahnesi",
+      "transcript": "I'm excited to get to hang out with you now — yeah, same here"
+    },
+    {
+      "clip_id": "im-on-it",
+      "category": "gunluk-konusma",
+      "phrase_en": "I'm on it",
+      "meaning_tr": "Hallediyorum / İlgileniyorum",
+      "literal_trap": "I am solving it / I handle",
+      "triggers": [
+        "hallediyorum",
+        "ben hallederim",
+        "ilgileniyorum",
+        "isin ustundeyim",
+        "i am solving it",
+        "i handle it"
+      ],
+      "quiz": {
+        "sentence": "— Can you fix the bug? — I'm ___ it!",
+        "options": [
+          "on",
+          "in",
+          "at"
+        ],
+        "answer": "on",
+        "explain": "\"Hallediyorum, işin üstündeyim\" = \"I'm on it\"."
+      },
+      "title": "I'm on it — Hallediyorum / İlgileniyorum",
+      "tags": [
+        "yanlış çeviri: I am solving it / I handle",
+        "hallediyorum",
+        "ben hallederim",
+        "ilgileniyorum",
+        "isin ustundeyim"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=OWkE22tSYqY&t=90s",
+      "start_s": 90,
+      "end_s": 106,
+      "source_title": "Meg 2: The Trench (2023) — sahne (Movieclips)",
+      "transcript": "come out the other side with a positive PR spin — yeah, I'm on it"
+    },
+    {
       "clip_id": "fallback-konu-disi",
       "category": "fallback",
       "phrase_en": "Sorry, I only know English phrases.",

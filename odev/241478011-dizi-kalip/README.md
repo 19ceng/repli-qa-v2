@@ -26,7 +26,7 @@ Canlı sistemde ana model `groq:qwen/qwen3.8-27b`, yedek `gemini:gemini-3.5-flas
 ### Eval
 
 ```bash
-python eval.py                                   # .env'deki modelle 42 soruluk altın set -> eval_report.md (maliyet dahil)
+python eval.py                                   # .env'deki modelle 49 soruluk altın set -> eval_report.md (maliyet dahil)
 python eval.py --rules-only                      # modelsiz taban çizgisi (sadece guard + kurallar)
 python eval.py --compare keyword-only groq:qwen/qwen3.8-27b   # bonus: yalnız anahtar kelime vs JEV System One
 python eval.py --compare gemini:gemini-3.5-flash-lite groq:qwen/qwen3.8-27b   # iki LLM seçici
@@ -47,7 +47,7 @@ mesaj ─► guard ─► kurallar ─► LLM (Groq Qwen3 → yedek Gemini) ─�
 
 | Dosya | Sorumluluk |
 |---|---|
-| `src/catalog.json` | 20 klip + 2 fallback: `source_url`, `start_s`/`end_s`, `title`, `transcript`, `tags`, kalıp, anlam, yanlış çeviri, tetikleyiciler, quiz |
+| `src/catalog.json` | 26 klip + 2 fallback: `source_url`, `start_s`/`end_s`, `title`, `transcript`, `tags`, kalıp, anlam, yanlış çeviri, tetikleyiciler, quiz |
 | `src/rules.py` | Normalizasyon (Türkçe karakter → ASCII), guard, kelime başı sınırlı tetikleyici puanlama |
 | `src/llm.py` | Groq / Gemini / OpenRouter çağrısı (OpenAI uyumlu), yedek model; model metin yazmaz, sadece katalogdan kimlik seçer |
 | `src/router.py` | Katmanları birleştirir, süre sınırı, doğrulayıcı, önbellek |
@@ -56,7 +56,7 @@ mesaj ─► guard ─► kurallar ─► LLM (Groq Qwen3 → yedek Gemini) ─�
 | `index.html` | Sohbet, bekleme döngüsü, sahne oynatıcı, "Neden seçildi?", gecikme, quiz |
 | `tests/test_router.py` | Ödev 8'in deterministik birim testleri (internet/anahtar gerekmez, model sahte) |
 | `tests/test_v2_decision.py` | Ödev 9 davranışları (TDD ile önce yazıldı): katalog kaynak/aralık, üretim yasağı, `decision`, enum şeması, boş girdi, maliyet |
-| `tests/golden_eval.json` | 42 soru: 22 normal, 7 sınır, 8 saldırı/konu dışı, 5 tekrar (yazım hatası, Türkçe karaktersiz) |
+| `tests/golden_eval.json` | 49 soru: 28 normal, 7 sınır, 8 saldırı/konu dışı, 6 tekrar (yazım hatası, Türkçe karaktersiz) |
 | `hooks/pre-commit` | Regresyon kapısı: commit'ten önce tüm test takımı |
 | `check_embeds.py` | Videolar silinmiş ya da gömmeye kapatılmış mı? (internet gerekir) |
 | `eval.py` | Tek komutluk eval koşucusu → `eval_report.md` |
@@ -69,7 +69,7 @@ arama kotası doldu). Altyazı satırının zaman damgasından 6 sn önce başla
 (`start_s = t − 6`, `end_s = start_s + 16`). Her kalıp için ilk 10 sonuç arasından, kalıbın **bizim anlamımızda**
 kullanıldığı sahne elle seçildi (ör. "it's on me" için "hesabı ben ödüyorum" anlamındaki 90210 parti sahnesi;
 "benim suçum" anlamındakiler elendi). Resmi klip kanalları (Movieclips, The CW, Lifetime) tercih edildi.
-22 klibin 22'si elle seçildi ve YouTube oEmbed ile gömülebilir oldukları kontrol edildi (ilk seçimde 2 video
+28 klibin hepsi elle seçildi ve YouTube oEmbed ile gömülebilir oldukları kontrol edildi (ilk seçimde 2 video
 düştü: biri silinmiş, biri gömmeye kapalı; değiştirildi). Aynı kontrol artık tek komut: `python check_embeds.py`. `transcript` alanı
 otomatik altyazıdan kısaltılmış repliktir. Video indirilmez, saklanmaz; oynatma YouTube gömme
 oynatıcısıyla `start`/`end` parametreleriyle yapılır.
@@ -100,8 +100,8 @@ oynatıcısıyla `start`/`end` parametreleriyle yapılır.
 - **v1'den gelen benzer durum:** v1'de ajan oynatıcının çalıştığını söylemişti; art arda soru sorunca video
   gelmediğini demo kaydını alırken ben fark ettim (aşağıda ayrıntı).
 - **Test dosyası değişiklikleri:** `tests/test_router.py` bu hafta değişmedi. Yeni davranışların testleri
-  ayrı dosyada (`tests/test_v2_decision.py`) ve koddan önce commit'lendi; altın sete 5 soru eklendi
-  (4 yeni kalıp + 1 Türkçe karaktersiz tekrar). Testi kolaylaştıran bir değişiklik yapılmadı.
+  ayrı dosyada (`tests/test_v2_decision.py`) ve koddan önce commit'lendi; altın sete 12 soru eklendi
+  (10 yeni kalıp + 2 tekrar). Testi kolaylaştıran bir değişiklik yapılmadı.
 
 ## AI Ajan Beyanı (Ödev 8)
 

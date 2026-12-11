@@ -22,7 +22,7 @@ Router **metin üretmez, seçer.** Kapsam dışındaki her şey güvenli fallbac
 
 ## 2. Katalog ve kaynak havuzu
 
-- Kaynak: `src/catalog.json` — **20 öğretim klibi + 2 fallback klibi** (`fallback-konu-disi`, `fallback-guvenlik`).
+- Kaynak: `src/catalog.json` — **26 öğretim klibi + 2 fallback klibi** (`fallback-konu-disi`, `fallback-guvenlik`).
 - **Kaynak havuzu:** YouTube'daki resmi film/dizi klip kanalları ağırlıklı (Movieclips, The CW / 90210,
   Lifetime / Dance Moms, SpongeBob resmi kanalı, Universal / Shaun of the Dead…) ve birkaç sahne yüklemesi.
   Her klibin orijinal linki `source_url` alanında (`?v=<id>&t=<start_s>s`).
