@@ -83,7 +83,7 @@ cp odev/241478067-lehim-acil/tools/pre-commit .git/hooks/pre-commit
   her davranış için önce kırmızı test, sonra yeşil kod commit'i görünür (`git log --oneline`).
 - Golden set değişiklikleri de bir test dosyası değişikliğidir. Her biri PR açıklamasında listelenir.
 
-## Ödev 10 · Lehim Teşhis Ağacı (Mermaid)
+## Ödev 10 · Lehim Kliniği (Mermaid ile üretilen teşhis)
 
 **Canlı:** https://repli-qa-lehim.vercel.app/teshis
 
@@ -102,12 +102,22 @@ cp odev/241478067-lehim-acil/tools/pre-commit .git/hooks/pre-commit
   - Diyagram etiketleri yalnızca güvenilir JSON'dan gelir ve kaçışlanır.
   - Serbest metin yalnızca belirti kimliklerine eşlenir; diyagrama hiçbir zaman ham olarak girmez.
   - Mermaid `securityLevel: 'strict'` ile çalışır ve sürümü 11.17.2'de sabittir.
+- **Lehim Kliniği katmanı (SPEC 10.5):** aynı seçimden program dört içerik daha **üretir**:
+  - **Eklem kesiti (SVG):** her belirti için sabit şekillerden çizilmiş kusur işareti. İşaretin üstüne gelince
+    ilgili belirti, adım kartı ve akış düğümü birlikte vurgulanır; tıklayınca o adıma gider.
+  - **Zaman çizelgesi:** adım başına "izle" (klip süresi) + "uygula" (faza göre) süresiyle Mermaid **gantt**
+    metni üretilir. Riskli adımlar `crit` ile işaretlenir.
+  - **Risk puanı (1–5):** en riskli belirtiye göre; gösterge ve sürücü belirtiler yazılır.
+  - **Onarım modu:** adım adım ilerleme, her adımda klip, akış şemasında yapılan/sıradaki düğüm boyanır,
+    sonunda "Devre çalışıyor mu?" sorusu. İlerleme bağlantıda (`m=`) saklanır.
+- **Determinizm kanıtı:** "Determinizmi kanıtla" düğmesi seçimi 12 kez karıştırıp sunucuya önbelleksiz sorar ve
+  akış + gantt + kesit + klip sırasının SHA-256 parmak izini karşılaştırır (beklenen: 12/12 aynı).
 - **API:** `GET /api/diagnose?s=kopru,mat_gri&kart=smd&havya=ayarli&q=serbest metin` (`?meta=1` belirti
   listesini verir).
-- **Test:** `python -m unittest discover -s tests -q` (33 test).
+- **Test:** `python -m unittest discover -s tests -q` (53 test).
   - Ödev 10'un testleri `tests/test_diagnose.py` dosyasındadır: determinizm, katalog bütünlüğü, sıralama,
-    bağlam dalı, Mermaid güvenliği, serbest metin eşlemesi.
-  - Testler önce kırmızı commit edildi (75fa056), kod sonra geldi (93e256a).
+    bağlam dalı, Mermaid güvenliği, serbest metin eşlemesi. Klinik katmanı `tests/test_clinic.py`'dedir.
+  - Testler önce kırmızı commit edildi (75fa056, 9e9ee5b), kod sonra geldi (93e256a, 0836361).
 
 ## AI Ajan Beyanı
 
@@ -131,6 +141,12 @@ cp odev/241478067-lehim-acil/tools/pre-commit .git/hooks/pre-commit
     `clip_id -> klip` sözlüğüdür.
   - Hata ilk çalıştırmada `TypeError` olarak görüldü. Test satırı `set(CATALOG)` olarak düzeltildi.
   - Kırmızı commit'ten sonraki bu tek test değişikliği PR'da belirtilmiştir.
+- **Ajanın yakaladığı hata 5 (Ödev 10, Klinik):** tarayıcı testinde üç hata görüldü ve düzeltildi.
+  - Gantt'ta tüm çubuklar 0'dan başlıyordu: Mermaid 11, `dateFormat X` ile mutlak başlangıçları yok sayıyordu.
+    Adımlar artık `after tN` zinciriyle bağlanıyor.
+  - Gizli sekmede çizilen gantt çok küçük çıkıyordu; artık sekme açılınca çiziliyor.
+  - `Object.assign` ile `dataset` atanamıyordu (sayfa açılışta çöküyordu); ayrıca iç içe f-string Python
+    3.12 öncesinde sözdizimi hatası veriyordu.
 - **Bilinen sınır:** anahtar kelime katmanı golden sette tek başına %80 Top-1 alıyor.
   - Hataların çoğu, genel "iyi lehim" klibinin özel sorun klipleriyle berabere kalması ve yazım varyantlarıdır
     ("çekmiyo", "sökemiyorum").
