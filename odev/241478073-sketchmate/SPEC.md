@@ -53,7 +53,7 @@ OpenRouter isteği düşünmeyi kapatır (`reasoning: {enabled: false}`, `max_to
 > - prompt injection → `400`
 > - OpenRouter günlük ücretsiz kotası dolu → `429 {"error":"quota"}`; istemci kural kararına düştü
 >
-> Ödev 8 sürümünde canlıda başarılı bir LLM seçimi (`200`) gözlenmedi. Ödev 9 sürümü yerelde gerçek anahtarla denendi (2026-12-10: belirsiz soruda `layer: "llm"`, 1102 ms).
+> Ödev 8 sürümünde canlıda başarılı bir LLM seçimi (`200`) gözlenmedi. Ödev 9 sürümünde canlıda gözlendi (2026-12-11): `POST` → `200 {"clip_id":"MIM_02","confidence":0.9,"model":"nvidia/nemotron-3.5-super-vl:free"}`, aynı istek tekrarında `"cached": true`.
 
 **Ücretsiz LLM kotası:** OpenRouter'ın ücretsiz modelleri zaman zaman `429` döndürebilir. Bunun iki nedeni olabilir:
 - tek bir modelin sağlayıcı tarafındaki geçici sınırı: bu durumda listedeki sıradaki model denenir;
