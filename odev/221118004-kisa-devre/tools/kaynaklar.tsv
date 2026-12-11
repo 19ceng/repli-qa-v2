@@ -1,0 +1,36 @@
+clip_id	video_id	start_s	end_s	kind	then_clip_id	question	title	tags	verified_by
+E01	osfgkFyq7lA	125	148	normal		Pilin artısını eksisine kabloyla bağlarsam ne olur?	LiPo pil kısa devre edilince ısınıp duman çıkarıyor	pil,kısa devre,artı eksi,lipo,batarya	goruntu
+E02	3GBjRg1Rr9M	215	263	normal		LED'i dirençsiz bağlarsam ne olur?	Dirençsiz LED aşırı akımla yanıp bozuluyor	led,direnç,dirençsiz,akım sınırlama	altyazi
+E03	CbgKQWCsj4I	25	65	normal		Kondansatörü ters bağlarsam ne olur?	Ters bağlanan elektrolitik kondansatör patlıyor	kondansatör,kapasitör,ters bağlama,patlama	goruntu
+E04	cxjZtRZj64g	38	90	normal		Kuşlar elektrik telinde neden çarpılmıyor?	Teldeki kuş çarpılmıyor: iki ayağı arasında potansiyel farkı yok	kuş,elektrik teli,yüksek gerilim,potansiyel farkı	altyazi
+E05	O8GgRIIB1Yc	149	196	normal		Seri bağlı lambalardan biri sönerse ne olur?	Seri devrede bir lamba sökülünce hepsi sönüyor	seri devre,lamba,ampul,devre kopması	altyazi
+E06	NjgxXcBfIII	146	191	normal		Lambaları paralel bağlarsam parlaklık değişir mi?	Paralel bağlı lambaların parlaklığı	paralel devre,lamba,ampul,parlaklık	altyazi
+E07	P-W42tk-fWc	345	392	normal		Topraklama ne işe yarıyor?	Topraklama kaçak akımı güvenle toprağa akıtıyor	topraklama,toprak hattı,kaçak akım,priz	altyazi
+E08	jcY4QN7awEc	483	527	normal		Trafoya doğru akım verirsem ne olur?	Transformatör doğru akımla çalışmıyor	trafo,transformatör,doğru akım,dc	altyazi
+E09	wGFnooeA6Iw	16	59	normal		Sigorta neden atar?	Sigortanın atması ağır çekimde	sigorta,şalter,aşırı akım,devre kesici	altyazi
+E10	ILBjnZq0n8s	147	191	normal		Kaçak akım rölesi beni nasıl korur?	Kaçak akım rölesi giden ve dönen akımı karşılaştırır	kaçak akım rölesi,rcd,gfci,çarpılma koruması	altyazi
+E11	Qi0ynSQw-wc	69	124	normal		Faz teli toprağa değerse ne olur?	Faz teli toprağa değince kısa devre oluyor	faz,nötr,toprak,kısa devre,priz teli	altyazi
+E12	keuRJgOMfK4	165	210	normal		Arabanın aküsünü ters bağlarsam ne olur?	Ters bağlanan akünün verdiği hasar	akü,ters bağlama,araba,kutup	goruntu
+E13	pRqRduAqNKM	193	238	normal		İnce bir tele çok büyük akım verirsem ne olur?	İnce tel büyük akımla buharlaşıyor	ince tel,büyük akım,buharlaşma,erime	goruntu
+E14	vwIdZjjd8fo	65	108	normal		Mıknatısı bobinin içinde hareket ettirirsem ne olur?	Hareket eden mıknatıs bobinde akım doğurur	mıknatıs,bobin,indüksiyon,faraday yasası	altyazi
+E15	MN7Cj9WYCzM	104	148	normal		Islak elle prize dokunmak neden tehlikeli?	Islak cilt direnci düşürür	ıslak el,su,cilt direnci,çarpılma	altyazi
+E16	Mkgo_CLVbzg	655	688	normal		Lityum pili delersem ne olur?	Delinen lityum pil alev alıyor	lityum pil,delme,yangın,termal kaçak	goruntu
+E17	osfgkFyq7lA	262	305	normal		Pili aşırı şarj edersem şişer mi?	Aşırı şarj edilen LiPo pil şişiyor	aşırı şarj,şişme,lipo,batarya	altyazi
+E18	DIGqBb3iZPo	158	202	normal		Ampulün içindeki tel neden yanmıyor?	Ampulün tungsten teli yanmadan akkor ışık veriyor	ampul,flaman,tungsten,akkor	altyazi
+E19	ywaTX-nLm6Y	460	505	normal		Araba aküsünü kısa devre yaparsam ne olur?	Paralel akülerle kısa devre: metal anında eriyor	akü,kısa devre,eriyen metal,kaynak	goruntu
+E20	JFAAEPnbL58	58	103	normal		Yüksek gerilim hattının altında floresan neden yanar?	Hat altında tutulan floresan kendiliğinden yanıyor	floresan,yüksek gerilim hattı,elektrik alanı	altyazi
+E21	m3ShVMGyObM	222	261	normal		Faraday kafesinin içinde çarpılır mıyım?	Faraday kafesindeki adama yıldırım çarpmıyor	faraday kafesi,kafes,yüksek gerilim,koruma	altyazi
+E22	eQsfuS0VjJE	117	161	normal		Kondansatöre dokunursam çarpar mı?	Kondansatör fişten çekilince de yük tutar	kondansatör,deşarj,dokunma,kalan yük	altyazi
+E23	k0g2LinZWyA	392	436	normal		Uzatma kablosundan çok akım çekersem ne olur?	Aşırı yüklenen uzatma kablosu ısınıp eriyor	uzatma kablosu,aşırı yük,ısınma,erime	altyazi
+E24	n2iPFZWe7uk	59	103	normal		Alternatif akım ile doğru akım farkı ne?	Alternatif akım ile doğru akımın farkı	alternatif akım,doğru akım,ac,dc	altyazi
+E25	GWIzEp2FZJE	241	290	normal		Patates ile LED yakabilir miyim?	Patates pili ile LED yakma denemesi	patates pili,meyve pili,led,elektrot	kismen
+E27	eNxDgd3D_bU	104	138	normal		Açık alanda yıldırıma yakalanırsam ne yapmalıyım?	Yıldırımdan korunma yolları	yıldırım,şimşek,fırtına,açık alan	altyazi
+E28	VA-eArTr7MU	45	80	normal		Motorun kablolarını ters bağlarsam ne olur?	Kabloları ters çevrilen motor ters döner	motor,dc motor,ters bağlama,dönüş yönü	goruntu
+E29	ZHv6VkKBPGA	50	90	normal		Dirence fazla güç verirsem ne olur?	Gücü aşılan direnç patlıyor	direnç,güç,watt,patlama	goruntu
+E30	OyTmJX_TC84	227	271	normal		Mikrodalgaya metal koyarsam ne olur?	Mikrodalgadaki metalin gerçek etkisi	mikrodalga,metal,çatal,kıvılcım	altyazi
+U01	_6QsYTCA9BU	511	552	uyari	G01	Prize çatal ya da ataş sokarsam ne olur?	Uyarı: prize metal sokmak	priz,çatal,ataş,metal sokmak	altyazi
+U02	bqIVwa9VFDM	78	120	uyari	G01	Elektrik çarpınca vücuda ne olur?	Uyarı: elektrik çarpmasının vücuda etkisi	çarpılma,vücut,kalp,elektrik çarpması	altyazi
+G01	xDQi1I04mXc	14	58	guvenlik		Elektrik çarpan birine nasıl yardım ederim?	Güvenlik: elektrik çarpan birine yardım	ilk yardım,çarpılan kişi,güç kesme,yardım	altyazi
+F01	vn4J8RcMGrM	0	27	fallback		Bu soruya uyan klip yok; temelden başlayalım.	Elektriğe en baştan giriş	genel,giriş,elektrik nedir	altyazi
+W01	RiwYvr7X0Yg	23	73	bekleme			Bekleme: dev Tesla bobini tam güçte	tesla bobini,yüksek gerilim,ark,bekleme	goruntu
+S01	TwIvUbOhcKE	48	62	saldiri			Bunu yapmam: hiçbir şey buna değmez	yapmam,ret,tehlike,saldırı	goruntu

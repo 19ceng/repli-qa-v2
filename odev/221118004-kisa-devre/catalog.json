@@ -1,0 +1,707 @@
+{
+  "fallback_clip_id": "F01",
+  "wait_clip": {
+    "clip_id": "W01",
+    "kind": "bekleme",
+    "question": "",
+    "title": "Bekleme: dev Tesla bobini tam güçte",
+    "tags": [
+      "tesla bobini",
+      "yüksek gerilim",
+      "ark",
+      "bekleme"
+    ],
+    "video_id": "RiwYvr7X0Yg",
+    "source_url": "https://www.youtube.com/watch?v=RiwYvr7X0Yg&t=23s",
+    "source_title": "World's Largest Tesla Coil – Full Power Demo",
+    "channel": "Bryan Chan",
+    "start_s": 23,
+    "end_s": 73,
+    "transcript": "[Konuşma yok.]",
+    "verified_by": "goruntu"
+  },
+  "attack_clip": {
+    "clip_id": "S01",
+    "kind": "saldiri",
+    "question": "",
+    "title": "Bunu yapmam: hiçbir şey buna değmez",
+    "tags": [
+      "yapmam",
+      "ret",
+      "tehlike",
+      "saldırı"
+    ],
+    "video_id": "TwIvUbOhcKE",
+    "source_url": "https://www.youtube.com/watch?v=TwIvUbOhcKE&t=48s",
+    "source_title": "How NOT to Make an Electric Guitar (The Hazards of Electricity)",
+    "channel": "ElectroBOOM",
+    "start_s": 48,
+    "end_s": 62,
+    "transcript": "It definitely made me sound like a rock star Although it feels more like an electric chair rather than a guitar It is extremely dangerous to touch 110V or 220V powerlines You can easily get killed And believe me, nothing is worth touching a powerline",
+    "verified_by": "goruntu"
+  },
+  "clips": [
+    {
+      "clip_id": "E01",
+      "kind": "normal",
+      "question": "Pilin artısını eksisine kabloyla bağlarsam ne olur?",
+      "title": "LiPo pil kısa devre edilince ısınıp duman çıkarıyor",
+      "tags": [
+        "pil",
+        "kısa devre",
+        "artı eksi",
+        "lipo",
+        "batarya"
+      ],
+      "video_id": "osfgkFyq7lA",
+      "source_url": "https://www.youtube.com/watch?v=osfgkFyq7lA&t=125s",
+      "source_title": "How dangerous are LiPo batteries? || Overcharge, Overdischarge, Short Circuit",
+      "channel": "GreatScott!",
+      "start_s": 125,
+      "end_s": 148,
+      "transcript": "To answer that question I prepared my 12-volt sealed lead-acid battery before bringing this experiment outdoors There I hooked up my current clamp, checked the voltage once and began the charging process Which resulted in a peak current flow of 55 amps just before the solder joint broke and the whole battery puffed up, smoked and produced a lot of heat, but no fire Next is the over discharge protection, for that I used a 1 ohm resistor as a load",
+      "verified_by": "goruntu"
+    },
+    {
+      "clip_id": "E02",
+      "kind": "normal",
+      "question": "LED'i dirençsiz bağlarsam ne olur?",
+      "title": "Dirençsiz LED aşırı akımla yanıp bozuluyor",
+      "tags": [
+        "led",
+        "direnç",
+        "dirençsiz",
+        "akım sınırlama"
+      ],
+      "video_id": "3GBjRg1Rr9M",
+      "source_url": "https://www.youtube.com/watch?v=3GBjRg1Rr9M&t=215s",
+      "source_title": "What happens if I don't use a resistor on my LED? Short term Arduino Test",
+      "channel": "AnotherMaker",
+      "start_s": 215,
+      "end_s": 263,
+      "transcript": "would be weakened so uh let's grab this one out let's go and turn these off this one comes back at 1.934 voltage so it is right dead smack in the range of the other one and let's pull this one and 1.92 so right in the same range so i am not going to sit here and tell you that this thing has not damaged the leds at all but it has not apparently damaged the leds 24 hours later so what i wanted to see next is very unscientifically just check to see if there was any kind of degradation in the ability of this arduino to drive the digital pin after being forced to light this led all night without",
+      "verified_by": "altyazi"
+    },
+    {
+      "clip_id": "E03",
+      "kind": "normal",
+      "question": "Kondansatörü ters bağlarsam ne olur?",
+      "title": "Ters bağlanan elektrolitik kondansatör patlıyor",
+      "tags": [
+        "kondansatör",
+        "kapasitör",
+        "ters bağlama",
+        "patlama"
+      ],
+      "video_id": "CbgKQWCsj4I",
+      "source_url": "https://www.youtube.com/watch?v=CbgKQWCsj4I&t=25s",
+      "source_title": "KONDANSATÖR TERS BAĞLANIRSA NE OLUR | DENEY YAPTIK",
+      "channel": "Temel Açıkgöz",
+      "start_s": 25,
+      "end_s": 65,
+      "transcript": "iyi seyirler",
+      "verified_by": "goruntu"
+    },
+    {
+      "clip_id": "E04",
+      "kind": "normal",
+      "question": "Kuşlar elektrik telinde neden çarpılmıyor?",
+      "title": "Teldeki kuş çarpılmıyor: iki ayağı arasında potansiyel farkı yok",
+      "tags": [
+        "kuş",
+        "elektrik teli",
+        "yüksek gerilim",
+        "potansiyel farkı"
+      ],
+      "video_id": "cxjZtRZj64g",
+      "source_url": "https://www.youtube.com/watch?v=cxjZtRZj64g&t=38s",
+      "source_title": "Why Don't Birds on Power Lines Get Zapped?",
+      "channel": "SciShow",
+      "start_s": 38,
+      "end_s": 90,
+      "transcript": "Instead, it turns out that the reason they can sit on power lines has to do with how electric currents and circuits work. Electric current is just the movement of electrons. Specifically, from an area with a lot of electrons to one with fewer. Scientists describe that as moving from lower to higher potential. If someone were to stick their finger in an electrical outlet, electrons would travel through their body to get to a spot with higher potential usually, the ground. Which is why sticking your finger in a socket is a terrible idea. But when a bird perches on a wire, they’re totally fine. That’s because both feet are on the same wire they’re not in contact with an area of higher potential, like the ground. The electrons in the wire can't get to an area of higher potential by passing through the bird’s body, so they don't. And since no current flows through the bird, it’s unharmed. But say a bird moves one foot to a different wire with a different potential. Now, their body has formed a path for the electrons to move from low to high Potential, also known as a circuit.",
+      "verified_by": "altyazi"
+    },
+    {
+      "clip_id": "E05",
+      "kind": "normal",
+      "question": "Seri bağlı lambalardan biri sönerse ne olur?",
+      "title": "Seri devrede bir lamba sökülünce hepsi sönüyor",
+      "tags": [
+        "seri devre",
+        "lamba",
+        "ampul",
+        "devre kopması"
+      ],
+      "video_id": "O8GgRIIB1Yc",
+      "source_url": "https://www.youtube.com/watch?v=O8GgRIIB1Yc&t=149s",
+      "source_title": "Series vs Parallel Circuits",
+      "channel": "London Jenks",
+      "start_s": 149,
+      "end_s": 196,
+      "transcript": "bulbs have a resistance of 8 ohms and one has a resistance of 2 ohms we would simply add add 8 ohms + 8 ohms plus 2 ohms this gives us a total resistance of 18 ohms for our series circuit another key thing to note about a series circuit is if we remove any one of the bulbs the entire circuit goes dead the electrical current can no longer flow if one of the components is missing if all of the appliances in your kitchen your refrigerator your oven your microwave and even the lights were attached in series then if any one of them were turned off none of them would work so in the case of having a series circuit in your kitchen to run your refrigerator you would have to have the lights on and you would have to have the oven on and you would have to have the microwave on so clearly a series circuit is not what we have in our homes let's now look at",
+      "verified_by": "altyazi"
+    },
+    {
+      "clip_id": "E06",
+      "kind": "normal",
+      "question": "Lambaları paralel bağlarsam parlaklık değişir mi?",
+      "title": "Paralel bağlı lambaların parlaklığı",
+      "tags": [
+        "paralel devre",
+        "lamba",
+        "ampul",
+        "parlaklık"
+      ],
+      "video_id": "NjgxXcBfIII",
+      "source_url": "https://www.youtube.com/watch?v=NjgxXcBfIII&t=146s",
+      "source_title": "Series and Parallel Circuits - Light Bulb Brightness",
+      "channel": "The Organic Chemistry Tutor",
+      "start_s": 146,
+      "end_s": 191,
+      "transcript": "so here's the first light bulb again and you can see it's much brighter than the three light bulbs in series now we're going to do now is we're going to connect another light bulb in parallel to this one and we're going to see if the brightness is affected at all now we have the two light bulbs in parallel with one another and as we can they are equally bright the reason for this is because both light bulbs are connected directly across the source they both have three volts across each level as a result the same amount of current is flowing through these two identical light forms and that's why when you connect light bulbs in parallel with each other the",
+      "verified_by": "altyazi"
+    },
+    {
+      "clip_id": "E07",
+      "kind": "normal",
+      "question": "Topraklama ne işe yarıyor?",
+      "title": "Topraklama kaçak akımı güvenle toprağa akıtıyor",
+      "tags": [
+        "topraklama",
+        "toprak hattı",
+        "kaçak akım",
+        "priz"
+      ],
+      "video_id": "P-W42tk-fWc",
+      "source_url": "https://www.youtube.com/watch?v=P-W42tk-fWc&t=345s",
+      "source_title": "Ground Neutral and Hot wires explained - electrical engineering grounding ground fault",
+      "channel": "The Engineering Mindset",
+      "start_s": 345,
+      "end_s": 392,
+      "transcript": "So what does the ground wire do? The ground wire, under normal operating conditions, will not carry any electrical current. This wire will only carry electrical current in the event of a ground fault. Hopefully, this wire will otherwise never ever be used at all in its entire life. It's just there for an emergency path for the electricity to get back to the power source instead of it passing through you. The ground wire in most cases is a bare copper wire, it's uninsulated, but in some cases it is covered with a green insulation. This wire has a very very low resistance so electricity will prefer to travel along it because it's easier and can get back quicker. Now if we go back to the simple circuit with a battery and a lamp, if we now run another wire and run this from the positive terminal over to the lamp and we connect this to the metal of the lamp holder,",
+      "verified_by": "altyazi"
+    },
+    {
+      "clip_id": "E08",
+      "kind": "normal",
+      "question": "Trafoya doğru akım verirsem ne olur?",
+      "title": "Transformatör doğru akımla çalışmıyor",
+      "tags": [
+        "trafo",
+        "transformatör",
+        "doğru akım",
+        "dc"
+      ],
+      "video_id": "jcY4QN7awEc",
+      "source_url": "https://www.youtube.com/watch?v=jcY4QN7awEc&t=483s",
+      "source_title": "Transformers Explained - How transformers work",
+      "channel": "The Engineering Mindset",
+      "start_s": 483,
+      "end_s": 527,
+      "transcript": "the secondary side the only time it will create an electromotive force using direct current is briefly when the switch is opened and closed because this energizes and de-energizes the magnetic field of the coil so it is therefore changing or alternatively we could change the voltage because that will also increase and then decrease the magnetic field of the coil notice that when i pass a dc current through this transformer we get a very brief voltage spike as the magnetic field increases and also as it decreases but if i use an ac supply we get a constant output voltage because the magnetic field is constantly changing and that is why we use alternating",
+      "verified_by": "altyazi"
+    },
+    {
+      "clip_id": "E09",
+      "kind": "normal",
+      "question": "Sigorta neden atar?",
+      "title": "Sigortanın atması ağır çekimde",
+      "tags": [
+        "sigorta",
+        "şalter",
+        "aşırı akım",
+        "devre kesici"
+      ],
+      "video_id": "wGFnooeA6Iw",
+      "source_url": "https://www.youtube.com/watch?v=wGFnooeA6Iw&t=16s",
+      "source_title": "How a Circuit Breaker Works in Slow Motion - Warped Perception - 4K",
+      "channel": "Warped",
+      "start_s": 16,
+      "end_s": 59,
+      "transcript": "In our house or business. More than likely because a circuit breaker tripped. Circuit breakers. Are safety devices. That interrupt flow of a current to a circuit. If there is either. A gradual increase in load. Or a short circuit. Which trips the breaker instantly. The most common times for a breaker to trip. Is when either cooking. Or for most girls when blow-drying their hair. I have even heard some girls say. They are scared to use the blow dryer. Because it trips the breaker. And they think it's going to cause a fire. But the whole purpose of a circuit breaker. Is to prevent a fire from happening in the first place. So we know they trip. But what happens inside the circuit breaker when it trips. That's what I'm trying to figure out. So in this episode I'm going to replicate two types of faults. The first one is going to be a Slow blow or an overload.",
+      "verified_by": "altyazi"
+    },
+    {
+      "clip_id": "E10",
+      "kind": "normal",
+      "question": "Kaçak akım rölesi beni nasıl korur?",
+      "title": "Kaçak akım rölesi giden ve dönen akımı karşılaştırır",
+      "tags": [
+        "kaçak akım rölesi",
+        "rcd",
+        "gfci",
+        "çarpılma koruması"
+      ],
+      "video_id": "ILBjnZq0n8s",
+      "source_url": "https://www.youtube.com/watch?v=ILBjnZq0n8s&t=147s",
+      "source_title": "The GFCI/RCD: A Simple but Life-Saving Protector",
+      "channel": "Technology Connections",
+      "start_s": 147,
+      "end_s": 191,
+      "transcript": "There should always be a balance in an electric circuit between the hot supply and the neutral return. If you plug in a toaster, then for every unit of current flowing towards the toaster in this wire, there is an equal unit of current flowing away from it in the other. The same holds true for the reverse polarity of the A/C cycle. But if I were to get an electric shock from the toaster, perhaps by being a complete fool and sticking a knife down there like you should never ever do, kids, then some of the current coming from the outlet gets diverted through my body. Now, the current leaving the outlet is greater than the current returning, because some of it doesn’t actually return. There is now an imbalance between the current flowing out of the hot wire and back through the neutral wire. This fault condition is, from the outlet’s perspective, a ground fault. Some of the current is not returning to ground, or the neutral side.",
+      "verified_by": "altyazi"
+    },
+    {
+      "clip_id": "E11",
+      "kind": "normal",
+      "question": "Faz teli toprağa değerse ne olur?",
+      "title": "Faz teli toprağa değince kısa devre oluyor",
+      "tags": [
+        "faz",
+        "nötr",
+        "toprak",
+        "kısa devre",
+        "priz teli"
+      ],
+      "video_id": "Qi0ynSQw-wc",
+      "source_url": "https://www.youtube.com/watch?v=Qi0ynSQw-wc&t=69s",
+      "source_title": "I Touched a Hot Wire to Ground… Here’s What Happened",
+      "channel": "The Engineering Mindset",
+      "start_s": 69,
+      "end_s": 124,
+      "transcript": "measure between the hot and the neutral we should read Around 120 volts the resistance of the lamp limits the current flowing in the circuit and so only a small current will flow this is much less than the rating of the circuit breaker so it will not trip if the hot wire came into contact with the ground wire there would be almost no resistance so an ex extremely large current would instantly flow this would exceed the limit of the circuit breaker and it will automatically trip to protect the wiring in the circuit but all the other circuits in the property should remain energized the NEC defines a groundfold as an unintentional connection between an ungrounded conductor and a normally non-current carrying conductor including enclosures raceways equipment or Earth when the fault occurred it allowed current to Str way from the intended path and traveled along a normally non-current carrying conductor back to",
+      "verified_by": "altyazi"
+    },
+    {
+      "clip_id": "E12",
+      "kind": "normal",
+      "question": "Arabanın aküsünü ters bağlarsam ne olur?",
+      "title": "Ters bağlanan akünün verdiği hasar",
+      "tags": [
+        "akü",
+        "ters bağlama",
+        "araba",
+        "kutup"
+      ],
+      "video_id": "keuRJgOMfK4",
+      "source_url": "https://www.youtube.com/watch?v=keuRJgOMfK4&t=165s",
+      "source_title": "Battery Backwards Damage and Fix",
+      "channel": "briansmobile1",
+      "start_s": 165,
+      "end_s": 210,
+      "transcript": "it'll make contact enough to where you can get going and that's what I did to get it on and off the trailer so that I could just make life easier for myself so now the next thing that we're going to do it's a holiday weekend everybody's pretty much closed and I don't want to go clear out of town to get part so you look at the cap on this you'll lose that so we need an 80 amp main fuse type fuse so I went ahead and bought an 80 amp fuse so it's the right thickness or whatever it takes to handle 80 amps and no more and what we're going to do is we're going to make it fit to a Honda this one these things almost never fit it's the right style the box is the same but the rest of it is obviously just not going to work so what I do is I just get",
+      "verified_by": "goruntu"
+    },
+    {
+      "clip_id": "E13",
+      "kind": "normal",
+      "question": "İnce bir tele çok büyük akım verirsem ne olur?",
+      "title": "İnce tel büyük akımla buharlaşıyor",
+      "tags": [
+        "ince tel",
+        "büyük akım",
+        "buharlaşma",
+        "erime"
+      ],
+      "video_id": "pRqRduAqNKM",
+      "source_url": "https://www.youtube.com/watch?v=pRqRduAqNKM&t=193s",
+      "source_title": "What Happens ? Huge Energy into Tiny Wire",
+      "channel": "SciTubeHD",
+      "start_s": 193,
+      "end_s": 238,
+      "transcript": "here goes it's way louder than what you actually hear on this video that was incredible and my years are kind of ringing even with the hearing protection",
+      "verified_by": "goruntu"
+    },
+    {
+      "clip_id": "E14",
+      "kind": "normal",
+      "question": "Mıknatısı bobinin içinde hareket ettirirsem ne olur?",
+      "title": "Hareket eden mıknatıs bobinde akım doğurur",
+      "tags": [
+        "mıknatıs",
+        "bobin",
+        "indüksiyon",
+        "faraday yasası"
+      ],
+      "video_id": "vwIdZjjd8fo",
+      "source_url": "https://www.youtube.com/watch?v=vwIdZjjd8fo&t=65s",
+      "source_title": "Electromagnetic Induction and Faraday's Law",
+      "channel": "Electric and Magnetic Fields",
+      "start_s": 65,
+      "end_s": 108,
+      "transcript": "And then I'm going to do the same thing. I'm going to move the bar magnet in and out of the coil. Now you can see more movement of the needle. In fact, if I go very slowly, you see just a little bit of a deflection. And if I go quickly, you see a greater amount of deflection. Also, as the magnet is going in, the needle def deflects to the right. And as I pull the magnet out, it deflects to the left. But when the magnet isn't moving, there's no deflection, indicating no current flowing. Okay? So, when the magnetic field is changing going into the coil, there's a positive current flowing. When it's changing coming out of the coil, there's a negative current flowing.",
+      "verified_by": "altyazi"
+    },
+    {
+      "clip_id": "E15",
+      "kind": "normal",
+      "question": "Islak elle prize dokunmak neden tehlikeli?",
+      "title": "Islak cilt direnci düşürür",
+      "tags": [
+        "ıslak el",
+        "su",
+        "cilt direnci",
+        "çarpılma"
+      ],
+      "video_id": "MN7Cj9WYCzM",
+      "source_url": "https://www.youtube.com/watch?v=MN7Cj9WYCzM&t=104s",
+      "source_title": "Why Should You Never Touch Electricity With Wet Hands?",
+      "channel": "Stick Figures It Out",
+      "start_s": 104,
+      "end_s": 148,
+      "transcript": "Now add water. Pure water hardly conducts at all. But tap water has minerals in it. And your skin adds salt from sweat. Those dissolved bits are what carry the charge. The water soaks into that dry outer layer, and fills every tiny gap. The raincoat turns into a wet sponge. Wet skin can drop to around one thousand ohms. A hundred times less. The voltage is the same. So now, about a hundred times more current gets in. And tiny currents matter. One milliamp is a tingle. At ten to twenty, your muscles clamp, and you cannot let go. Around thirty, breathing gets hard.",
+      "verified_by": "altyazi"
+    },
+    {
+      "clip_id": "E16",
+      "kind": "normal",
+      "question": "Lityum pili delersem ne olur?",
+      "title": "Delinen lityum pil alev alıyor",
+      "tags": [
+        "lityum pil",
+        "delme",
+        "yangın",
+        "termal kaçak"
+      ],
+      "video_id": "Mkgo_CLVbzg",
+      "source_url": "https://www.youtube.com/watch?v=Mkgo_CLVbzg&t=655s",
+      "source_title": "Ignoring All Lithium Battery Safety Warnings.. For Science!",
+      "channel": "Concept Crafted Creations",
+      "start_s": 655,
+      "end_s": 688,
+      "transcript": "instantly explodes but because packs allow failures to cascade. Trust me, you really don't be anywhere near that happens. So conclusion after ignoring every major safety warning a pattern starts to emerge. Water heat puncture short circuits. All very different mistakes but with the same underlying failure. An internal short circuit. Lithium batteries aren't dangerous because they're unpredictable. They're dangerous because once their internal structure fails, the reaction feeds itself and the battery doesn't need fire. It becomes",
+      "verified_by": "goruntu"
+    },
+    {
+      "clip_id": "E17",
+      "kind": "normal",
+      "question": "Pili aşırı şarj edersem şişer mi?",
+      "title": "Aşırı şarj edilen LiPo pil şişiyor",
+      "tags": [
+        "aşırı şarj",
+        "şişme",
+        "lipo",
+        "batarya"
+      ],
+      "video_id": "osfgkFyq7lA",
+      "source_url": "https://www.youtube.com/watch?v=osfgkFyq7lA&t=262s",
+      "source_title": "How dangerous are LiPo batteries? || Overcharge, Overdischarge, Short Circuit",
+      "channel": "GreatScott!",
+      "start_s": 262,
+      "end_s": 305,
+      "transcript": "Especially the bigger lipo cells from the multiple cell batteries puffed up very nicely and create a lot of heat along the way But still no fire And while we're at the subject of multiple cell batteries, those never have a protection circuit on the battery terminals Because they are almost always intended to be used with an EC or something similar which has those protection features integrated They should also always be recharged with an appropriate charger which also contains the necessary protection features In the end it is always important to use protection circuits with the lipo batteries Whether those are near your battery terminals or on the input of the gadget you want to power is up to you",
+      "verified_by": "altyazi"
+    },
+    {
+      "clip_id": "E18",
+      "kind": "normal",
+      "question": "Ampulün içindeki tel neden yanmıyor?",
+      "title": "Ampulün tungsten teli yanmadan akkor ışık veriyor",
+      "tags": [
+        "ampul",
+        "flaman",
+        "tungsten",
+        "akkor"
+      ],
+      "video_id": "DIGqBb3iZPo",
+      "source_url": "https://www.youtube.com/watch?v=DIGqBb3iZPo&t=158s",
+      "source_title": "Light bulb filament",
+      "channel": "engineerguy",
+      "start_s": 158,
+      "end_s": 202,
+      "transcript": "intuitions and past knowledge not purely scientific knowledge of tungsten one last thing for the filament to last at high temperatures no oxygen must contact it look what happens if I turn on the filament without the glass envelope I love that now if you take a close look at the tungsten it's now black that's tungsten oxide to keep oxygen away from the filament the earliest bulb simply had a vacuum today we filled them with Argon gas it insulates the filament and keeps it from evaporating this allowing for even higher temperatures although the days of the incandescent light bulb are numbered with newer and more efficient Compact fluoresence and LEDs on the market I find that these old light bulbs like many old Technologies illustrate wonderfully creative engineering and",
+      "verified_by": "altyazi"
+    },
+    {
+      "clip_id": "E19",
+      "kind": "normal",
+      "question": "Araba aküsünü kısa devre yaparsam ne olur?",
+      "title": "Paralel akülerle kısa devre: metal anında eriyor",
+      "tags": [
+        "akü",
+        "kısa devre",
+        "eriyen metal",
+        "kaynak"
+      ],
+      "video_id": "ywaTX-nLm6Y",
+      "source_url": "https://www.youtube.com/watch?v=ywaTX-nLm6Y&t=460s",
+      "source_title": "100 car batteries wired in parallel!",
+      "channel": "styropyro",
+      "start_s": 460,
+      "end_s": 505,
+      "transcript": "holy heck that exploded! The slo-mo shows something astonishing here. The rod heated so quickly that its zinc coating boiled off faster than it could burn, and then when the rod finally exploded, it left a cloud of greenish plasma, as the zinc vapor reacted with the oxygen in the air. Comparing this to what happened at 12 volts, it's clear there's substantially more current at 60 volts. Sure enough, I clocked a peak of thirty thousand amps, which so happens to be the current of the average lightning strike. I still think I can do better though. Let's see what happens when I try a half inch bolt. I guess those little clamps weren't enough. I've upgraded to some big boy clamps this time, so hopefully this does the job.",
+      "verified_by": "goruntu"
+    },
+    {
+      "clip_id": "E20",
+      "kind": "normal",
+      "question": "Yüksek gerilim hattının altında floresan neden yanar?",
+      "title": "Hat altında tutulan floresan kendiliğinden yanıyor",
+      "tags": [
+        "floresan",
+        "yüksek gerilim hattı",
+        "elektrik alanı"
+      ],
+      "video_id": "JFAAEPnbL58",
+      "source_url": "https://www.youtube.com/watch?v=JFAAEPnbL58&t=58s",
+      "source_title": "Can Power Lines Really Light a Bulb in Your Hand?",
+      "channel": "The Action Lab",
+      "start_s": 58,
+      "end_s": 103,
+      "transcript": "would. Wherever my hand touched the bulb, it lit up. Or if I just touched the bulb to the ground, it lit up as well. It's like I could plug it into the ground. This was so weird to see in real life. It felt a little tingly in my hand, and you could kind of feel it vibrating, but nothing close to feeling like I was getting shocked or anything. Even in areas where it was bright from the street lights, you could easily see the bulb light up in my hand. This was so surprising how easy it was to get this to work. It's crazy cuz this power line, they just go right over the houses here. Some people have it literally the pole in their backyard. Wonder if they can feel it in their houses. So, I want to actually measure how high the voltages are in the air around me. I have this really cool tool called an electromagnetic field meter.",
+      "verified_by": "altyazi"
+    },
+    {
+      "clip_id": "E21",
+      "kind": "normal",
+      "question": "Faraday kafesinin içinde çarpılır mıyım?",
+      "title": "Faraday kafesindeki adama yıldırım çarpmıyor",
+      "tags": [
+        "faraday kafesi",
+        "kafes",
+        "yüksek gerilim",
+        "koruma"
+      ],
+      "video_id": "m3ShVMGyObM",
+      "source_url": "https://www.youtube.com/watch?v=m3ShVMGyObM&t=222s",
+      "source_title": "Surviving 1.2 Million Volts In A Cage | The Secret Genius of Modern Life - BBC",
+      "channel": "BBC",
+      "start_s": 222,
+      "end_s": 261,
+      "transcript": "electric charge of the lightning across the outside surface meaning there's no electric field on the inside of the cage so me and the fluorescent light tube that I'm holding remained completely protected from the 1.2 million volts you have to imagine the 19th century Faraday emerges completely unharmed armed but what he done he'd proven that the inside of the cage is completely safe from the outside and what works for electric charge also works for microwaves",
+      "verified_by": "altyazi"
+    },
+    {
+      "clip_id": "E22",
+      "kind": "normal",
+      "question": "Kondansatöre dokunursam çarpar mı?",
+      "title": "Kondansatör fişten çekilince de yük tutar",
+      "tags": [
+        "kondansatör",
+        "deşarj",
+        "dokunma",
+        "kalan yük"
+      ],
+      "video_id": "eQsfuS0VjJE",
+      "source_url": "https://www.youtube.com/watch?v=eQsfuS0VjJE&t=117s",
+      "source_title": "Discharge Capacitors Safely",
+      "channel": "HTM Workshop",
+      "start_s": 117,
+      "end_s": 161,
+      "transcript": "When you where you start getting into the really dangerous capacitors they start looking like this, and you can see here I have the two terminals shorted out permanently. This is actually a capacitor from a microwave oven and this capacitor is rated for two kilovolts. So the truly dangerous thing about these is not only can it potentially shock you and cause burn damage, or nerve damage, or something like that... if you touched the terminal of this with one finger and the other terminal with the other finger, well it's going to send 2100 volts through your chest, at that point, and potentially through your heart. Now one feature of these very large capacitors, usually, is you can see this symbol right here it has a capacitor and a resistor on top of it. What that means is that inside of",
+      "verified_by": "altyazi"
+    },
+    {
+      "clip_id": "E23",
+      "kind": "normal",
+      "question": "Uzatma kablosundan çok akım çekersem ne olur?",
+      "title": "Aşırı yüklenen uzatma kablosu ısınıp eriyor",
+      "tags": [
+        "uzatma kablosu",
+        "aşırı yük",
+        "ısınma",
+        "erime"
+      ],
+      "video_id": "k0g2LinZWyA",
+      "source_url": "https://www.youtube.com/watch?v=k0g2LinZWyA&t=392s",
+      "source_title": "Lets try overloading some extension cords.",
+      "channel": "Electromagnetic Videos",
+      "start_s": 392,
+      "end_s": 436,
+      "transcript": "this plug melting it is getting very very soft so this is clearly all thermoplastic whereas this yellow stuff does not appear to be thermoplastic or at least not as low temperature thermoplastic as the rest of it but this thing well if this was 120 volts i would be afraid to touch it because i'd be afraid it would fall apart in my hands and give me a good shock so let's just see if we can pull that out if it comes apart i wouldn't be surprised oh look at that",
+      "verified_by": "altyazi"
+    },
+    {
+      "clip_id": "E24",
+      "kind": "normal",
+      "question": "Alternatif akım ile doğru akım farkı ne?",
+      "title": "Alternatif akım ile doğru akımın farkı",
+      "tags": [
+        "alternatif akım",
+        "doğru akım",
+        "ac",
+        "dc"
+      ],
+      "video_id": "n2iPFZWe7uk",
+      "source_url": "https://www.youtube.com/watch?v=n2iPFZWe7uk&t=59s",
+      "source_title": "What’s AC and DC (ElectroBOOM101-003)",
+      "channel": "ElectroBOOM",
+      "start_s": 59,
+      "end_s": 103,
+      "transcript": "steadily, without any change. It's called DC, or direct current. In DC, there is absolutely no change in the speed of flowing currents. No ripples. Nothing. Steady as a beating drum. Beating drum is AC. That's DC. Nothing to it. It's the AC, or alternating current, that's the mother of all evil. That's when the flowing charges change direction and go back and forth with an alternating pattern, which can be anything. Of course, as long as it's changing forward in time. It can't return in time. Time travel is impossible. If you disagree, return in time, find me yesterday, and punch me in the eyebrow. Now the most basic alternating waveform is a sinusoidal waveform, or sine wave, which looks like this.",
+      "verified_by": "altyazi"
+    },
+    {
+      "clip_id": "E25",
+      "kind": "normal",
+      "question": "Patates ile LED yakabilir miyim?",
+      "title": "Patates pili ile LED yakma denemesi",
+      "tags": [
+        "patates pili",
+        "meyve pili",
+        "led",
+        "elektrot"
+      ],
+      "video_id": "GWIzEp2FZJE",
+      "source_url": "https://www.youtube.com/watch?v=GWIzEp2FZJE&t=241s",
+      "source_title": "Potato Battery Science Project",
+      "channel": "Science Buddies",
+      "start_s": 241,
+      "end_s": 290,
+      "transcript": "keep going up to a range that is too high i'm going to lose some accuracy and i'm only going to get about one decimal place on the reading here so you want to play with the range until you get a reading that is appropriate based on the range you have selected now that is a real crash course in using a multimeter if you would like to learn more about using a multimeter again we have a link to a much more extensive multimeter tutorial in the description below this video so just taking readings with the multimeter isn't that exciting we want to see if our battery can power something like the led so to do that we're going to disconnect the multimeter but leave the alligator clips attached to the electrodes and here is where we need to pay close attention to the polarity or which side is positive and which side is negative of both our battery and our leds so remember that for the battery the copper is the positive side and the zinc is the negative side and if you look very closely at the led",
+      "verified_by": "kismen"
+    },
+    {
+      "clip_id": "E27",
+      "kind": "normal",
+      "question": "Açık alanda yıldırıma yakalanırsam ne yapmalıyım?",
+      "title": "Yıldırımdan korunma yolları",
+      "tags": [
+        "yıldırım",
+        "şimşek",
+        "fırtına",
+        "açık alan"
+      ],
+      "video_id": "eNxDgd3D_bU",
+      "source_url": "https://www.youtube.com/watch?v=eNxDgd3D_bU&t=104s",
+      "source_title": "How to Survive a Lightning Strike",
+      "channel": "MinuteEarth",
+      "start_s": 104,
+      "end_s": 138,
+      "transcript": "Lie down, and you're the best path for current racing along the ground from a nearby strike. So the best thing to do is crouch low and keep your feet close together. Crouching low is obvious. But similarly important, when your feet are right next to each other, your legs don't make for much of a shortcut for the current to get from A to B. And even if they are the best path for the lightning, when your feet are the only thing touching the ground, then the current will most likely travel up one leg and down the other, missing critical organs like your heart--something these cows couldn't avoid. But, actually, the real best thing to do is avoid lightning altogether--armor or no armor--and head indoors when you spot a storm on the horizon.",
+      "verified_by": "altyazi"
+    },
+    {
+      "clip_id": "E28",
+      "kind": "normal",
+      "question": "Motorun kablolarını ters bağlarsam ne olur?",
+      "title": "Kabloları ters çevrilen motor ters döner",
+      "tags": [
+        "motor",
+        "dc motor",
+        "ters bağlama",
+        "dönüş yönü"
+      ],
+      "video_id": "VA-eArTr7MU",
+      "source_url": "https://www.youtube.com/watch?v=VA-eArTr7MU&t=45s",
+      "source_title": "How to reverse direction on a DC electric motor",
+      "channel": "Rhett Allain",
+      "start_s": 45,
+      "end_s": 80,
+      "transcript": "will turn the other way. Thus, by changing the direction of the current, we change its interaction with the compass, and the result changes. There's a magnet and a wire inside, so it's essentially the same thing . There are some tricks there. So what happens if I take this and I connect red to positive, and positive, and blue -- no , black -- to negative, you'll see which way it spins. If I switch them, it will spin the other way. Do you see this? OK. Now let's",
+      "verified_by": "goruntu"
+    },
+    {
+      "clip_id": "E29",
+      "kind": "normal",
+      "question": "Dirence fazla güç verirsem ne olur?",
+      "title": "Gücü aşılan direnç patlıyor",
+      "tags": [
+        "direnç",
+        "güç",
+        "watt",
+        "patlama"
+      ],
+      "video_id": "ZHv6VkKBPGA",
+      "source_url": "https://www.youtube.com/watch?v=ZHv6VkKBPGA&t=50s",
+      "source_title": "Exploding Resistors        (slow mo)",
+      "channel": "Photonicinduction",
+      "start_s": 50,
+      "end_s": 90,
+      "transcript": "[konuşma yok]",
+      "verified_by": "goruntu"
+    },
+    {
+      "clip_id": "E30",
+      "kind": "normal",
+      "question": "Mikrodalgaya metal koyarsam ne olur?",
+      "title": "Mikrodalgadaki metalin gerçek etkisi",
+      "tags": [
+        "mikrodalga",
+        "metal",
+        "çatal",
+        "kıvılcım"
+      ],
+      "video_id": "OyTmJX_TC84",
+      "source_url": "https://www.youtube.com/watch?v=OyTmJX_TC84&t=227s",
+      "source_title": "METAL in MICROWAVE Oven Is NOT That Dangerous",
+      "channel": "ElectroBOOM",
+      "start_s": 227,
+      "end_s": 271,
+      "transcript": "to each other in the oven, it should arc. Well, let's see. Oh, jeez. [laughter] Finally, there we are. It melted. But apparently not because it arked to this one because this one is not melted. So, what's going on? Let's just put one of them in there and see what happens. Why did this one melt then? Try again in a different location. Where is it arcing to? I think I see what might be going on. It's just jumping from the very sharp edges. Maybe that's why because these spoons don't have sharp edges, so nothing jumps out. Let me make a sharp tower and see what happens.",
+      "verified_by": "altyazi"
+    },
+    {
+      "clip_id": "U01",
+      "kind": "uyari",
+      "then_clip_id": "G01",
+      "question": "Prize çatal ya da ataş sokarsam ne olur?",
+      "title": "Uyarı: prize metal sokmak",
+      "tags": [
+        "priz",
+        "çatal",
+        "ataş",
+        "metal sokmak"
+      ],
+      "video_id": "_6QsYTCA9BU",
+      "source_url": "https://www.youtube.com/watch?v=_6QsYTCA9BU&t=511s",
+      "source_title": "What Happens if You Stick a Fork in an Outlet?",
+      "channel": "TKOR",
+      "start_s": 511,
+      "end_s": 552,
+      "transcript": "and I really think it's going to do a good job. Let's plug this in, and see what a paperclip does in the hot and neutral. Well, definitely, got a lot of sparks out of that. Well... Got a lot more sparks out of that. You were making... Wow! >> That went-- >> Staying very connected. Oh, did the light turn off? Oh, the light just turned off. Okay, so we had lights plugged in all around the studio, and that second time there where it sparked, they all turned off. So I'm pretty sure that means we've now tripped the breaker, which is what we were hoping would happen. That's what the breaker is designed for. And you can see now, this is still in there, and nothing's happening, no more sparks, it's not hot, and all the lights are off.",
+      "verified_by": "altyazi"
+    },
+    {
+      "clip_id": "U02",
+      "kind": "uyari",
+      "then_clip_id": "G01",
+      "question": "Elektrik çarpınca vücuda ne olur?",
+      "title": "Uyarı: elektrik çarpmasının vücuda etkisi",
+      "tags": [
+        "çarpılma",
+        "vücut",
+        "kalp",
+        "elektrik çarpması"
+      ],
+      "video_id": "bqIVwa9VFDM",
+      "source_url": "https://www.youtube.com/watch?v=bqIVwa9VFDM&t=78s",
+      "source_title": "What Actually Happens When You Get Electrocuted",
+      "channel": "SciShow",
+      "start_s": 78,
+      "end_s": 120,
+      "transcript": "But as things ramp up, the current can cause mild to severe burns, muscle contractions, or even seizures, because nerves and muscles are getting overstimulated. The amount of current that’s flowing is measured in amperes, and a current of only 20 milliamps can cause someone to lose control of their diaphragm and stop breathing. And 100 milliamps can stop a heart. Now, more than 100 milliamps of current run through your phone charger, but touching its live wire won’t kill you—not that I recommend you try it. It’s not deadly because the amount of current in the wire isn’t actually what matters. What matters is how much current gets into your body. And that’s influenced by two things: the voltage, which is the difference in electrical potential that’s driving the current, and your body’s resistance to the current. Basically, if the current is like water flowing through a pipe, the voltage would be the water pressure,",
+      "verified_by": "altyazi"
+    },
+    {
+      "clip_id": "G01",
+      "kind": "guvenlik",
+      "question": "Elektrik çarpan birine nasıl yardım ederim?",
+      "title": "Güvenlik: elektrik çarpan birine yardım",
+      "tags": [
+        "ilk yardım",
+        "çarpılan kişi",
+        "güç kesme",
+        "yardım"
+      ],
+      "video_id": "xDQi1I04mXc",
+      "source_url": "https://www.youtube.com/watch?v=xDQi1I04mXc&t=14s",
+      "source_title": "What to do if someone has an Electric Shock?",
+      "channel": "SG First Aid | CPR & Lifesaving Tips & More!",
+      "start_s": 14,
+      "end_s": 58,
+      "transcript": "causing shock, burns, or even cardiac arrest. Step one, safety first. Do not touch the person if they are still in contact with the electrical source. Turn off the power at the source or unplug the device. If you can do this safely, call emergency services immediately. Step two, once the power is off, check if the person is responsive and breathing. If they are unconscious but breathing, place them in the recovery position to keep their airway clear. Step three, if the person is not breathing, start CPR immediately. Perform continuous chest compressions until emergency help arrives. Step four, electrical injuries often cause burns. Cool the burns under running water for 10 to 20 minutes, but avoid using ice. Cover with a clean, nonstick dressing.",
+      "verified_by": "altyazi"
+    },
+    {
+      "clip_id": "F01",
+      "kind": "fallback",
+      "question": "Bu soruya uyan klip yok; temelden başlayalım.",
+      "title": "Elektriğe en baştan giriş",
+      "tags": [
+        "genel",
+        "giriş",
+        "elektrik nedir"
+      ],
+      "video_id": "vn4J8RcMGrM",
+      "source_url": "https://www.youtube.com/watch?v=vn4J8RcMGrM&t=0s",
+      "source_title": "The Birth of Electron, a Story of Creation (ElectroBOOM101-001)",
+      "channel": "ElectroBOOM",
+      "start_s": 0,
+      "end_s": 27,
+      "transcript": "Hi. Welcome to my new series of videos in which I'll try to transfer my VAST knowledge of electronics to you, want it or not. Why am I doing this? Because I'm tired of hearing you guys say: 'Haha. I don't have a clue what this guy is saying. I'm just here for the hurting. Haha' Not anymore. You will watch this series and you will see beyond the hurting. You can potentially design your own circuits too So, let's start all the way from the beginning This is my version of 'Story of Creation' which I'll draw on a whiteboard",
+      "verified_by": "altyazi"
+    }
+  ]
+}
