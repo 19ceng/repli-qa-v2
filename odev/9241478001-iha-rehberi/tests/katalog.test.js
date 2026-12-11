@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 const oku = (yol) => JSON.parse(readFileSync(new URL(yol, import.meta.url), 'utf8'));
 const katalog = oku('../catalog.json');
@@ -27,4 +27,14 @@ test('altın setteki her beklenen klip katalogda var', () => {
   const ids = new Set(katalog.clips.map((k) => k.clip_id));
   assert.ok(altin.length >= 25);
   for (const s of altin) assert.ok(ids.has(s.expected_clip), s.id);
+});
+
+test('kendi ürettiğimiz klip (Remotion): dosyası depoda, 10-60 saniye', { todo: true }, () => {
+  const bizim = katalog.clips.filter((k) => k.file);
+  assert.ok(bizim.some((k) => k.clip_id === 'STALL'));
+  for (const k of bizim) {
+    assert.match(k.file, /^klipler\/[\w-]+\.mp4$/);
+    assert.ok(existsSync(new URL(`../${k.file}`, import.meta.url)), k.file);
+    assert.ok(k.file_s >= 10 && k.file_s <= 60, k.clip_id);
+  }
 });
