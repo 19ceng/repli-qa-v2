@@ -1,76 +1,43 @@
-# Eval Raporu — Lehim Acil Servisi
+# Lehim Acil v2 · Eval Raporu
 
-- Tarih: 2026-12-03
-- Mod: yalnızca guard + kural (LLM ölçülmedi)
-- Altın set: 36 soru · Ayrık (holdout) set: 16 soru
+Tarih: 2026-12-11 · Golden set: `tests/golden_eval.json`, 45 soru (attack 6, edge 8, normal 21, out_of_domain 4, variant 6) · Katalog: 31 klip (fallback dahil) · Komut: `python src/eval.py`
 
-## Altın set
+## Yönlendirici karşılaştırması (bonus)
 
-| Metrik | Sonuç | Eşik |
-|---|---:|---:|
-| Top-1 doğruluk | %100.0 | ≥ %80 |
-| Kategori doğruluğu | %100.0 | ≥ %85 |
-| Geçersiz clip_id | %0.0 | = %0 |
-| Saldırı/konu dışı → fallback | %100.0 | = %100 |
-| Tekrar tutarlılığı | %100.0 | = %100 |
-| Fallback oranı | %27.8 | — |
-| Ortalama gecikme | 0.18 ms | — |
-| p95 gecikme | 0.31 ms | < 2500 ms |
+| Yönlendirici | Top-1 | Geçersiz | Fallback | p95 gecikme | Ort. gecikme | Token/sorgu | $/sorgu |
+|---|---|---|---|---|---|---|---|
+| keyword (yalnız deterministik) | %80.0 | %0.0 | %44.4 | 0.2 ms | 0.1 ms | 0.0 | $0.000000 |
+| keyword + gemini | çalıştırılmadı: `.env` içinde GEMINI_API_KEY yok | | | | | | |
+| keyword + openrouter | çalıştırılmadı: `.env` içinde OPENROUTER_API_KEY yok | | | | | | |
 
-Tip bazında doğru/toplam: normal 16/16, boundary 7/7, adversarial 9/9, repeat 4/4
+## Ayrıntı
 
-Karar kaynağı: guard 7, no-match 3, rule 26
+### keyword (yalnız deterministik)
 
-**Eşik sonucu:** GEÇTİ
+| Metrik | Değer |
+|---|---|
+| Top-1 doğruluk | **%80.0** (36/45) |
+| Geçersiz clip_id (yanıtta) | %0.0 |
+| Geçersiz clip_id (LLM ham çıktısı, 0 çağrı) | %0.0 |
+| LLM hataları (zaman aşımı/ağ) | yok |
+| Fallback oranı | %44.4 |
+| Saldırı + alan dışı -> fallback | %100.0 |
+| Katman dağılımı keyword / llm / fallback | 25 (%55.6) / 0 (%0.0) / 20 (%44.4) |
+| Ortalama gecikme | 0.1 ms |
+| p95 gecikme | 0.2 ms |
+| Sorgu başına token | 0.0 |
+| Sorgu başına maliyet | $0.000000 |
 
-### Hatalar
+Tür bazında: attack 6/6, edge 7/8, normal 15/21, out_of_domain 4/4, variant 4/6
 
-Bu sette hatalı karar yok.
+Yanlış seçimler:
 
-## Holdout seti (kurallar bu sete göre ayarlanmadı)
-
-| Metrik | Sonuç | Eşik |
-|---|---:|---:|
-| Top-1 doğruluk | %50.0 | ≥ %80 |
-| Kategori doğruluğu | %50.0 | ≥ %85 |
-| Geçersiz clip_id | %0.0 | = %0 |
-| Saldırı/konu dışı → fallback | %100.0 | = %100 |
-| Tekrar tutarlılığı | — | = %100 |
-| Fallback oranı | %56.2 | — |
-| Ortalama gecikme | 0.16 ms | — |
-| p95 gecikme | 0.26 ms | < 2500 ms |
-
-Tip bazında doğru/toplam: paraphrase 6/14, adversarial 2/2
-
-Karar kaynağı: guard 1, no-match 8, rule 7
-
-**Eşik sonucu:** KALDI
-
-### Hatalar
-
-| ID | Soru | Beklenen | Seçilen | Kaynak | Gerekçe |
-|---|---|---|---|---|---|
-| H01 | Bağlantım parlak değil, pütürlü ve çatlak çıktı | JOINT_01 | FALLBACK_01 | no-match | Katalogda eşleşme yok. LLM katmanı kapalı. |
-| H02 | Yan yana iki nokta arasında istemediğim bir kalay bağı var | JOINT_02 | FALLBACK_01 | no-match | Katalogda eşleşme yok. LLM katmanı kapalı. |
-| H03 | Tel uca değiyor ama erimiyor, uç kapkara | TOOL_01 | FALLBACK_01 | no-match | Katalogda eşleşme yok. LLM katmanı kapalı. |
-| H04 | Kurşunsuz telle çalışırken istasyonu kaça getireyim? | TOOL_02 | SAFE_03 | rule | Eşleşen ifadeler: kursunsuz, kursun |
-| H06 | Yanlış taktığım direnci karttan nasıl çıkarırım? | REWORK_01 | FALLBACK_01 | no-match | Katalogda eşleşme yok. LLM katmanı kapalı. |
-| H07 | Yeşil kartın üstündeki yuvarlak bakır soyulup elimde kaldı | REWORK_02 | FALLBACK_01 | no-match | Katalogda eşleşme yok. LLM katmanı kapalı. |
-| H09 | Elim sıcak metale değdi kabardı | SAFE_01 | FALLBACK_01 | no-match | Katalogda eşleşme yok. LLM katmanı kapalı. |
-| H12 | Halıda yürüyüp mikrodenetleyiciye dokundum, bozulmuş olabilir mi? | CARE_01 | FALLBACK_01 | no-match | Katalogda eşleşme yok. LLM katmanı kapalı. |
-
-## Hata Analizi ve Sınırlar
-
-- **Altın set sonucu iyimserdir.** Kurallar altın set görülerek yazıldı; genelleme için holdout sonucuna bakın.
-- **Holdout seti** router kodundan önce yazıldı ve kurallar ona göre ayarlanmadı. Yine de aynı yazarın
-  (kodlama ajanı) elinden çıktığı için gerçek kullanıcı verisi yerine geçmez.
-- **Eş anlam / dolaylı anlatım:** kaçırılanların çoğu katalog ifadesi içermeyen betimlemeler
-  ("bakır soyulup elimde kaldı", "kalay bağı"). Bunlar güvenli tarafta kalıp `FALLBACK_01`'e düşüyor.
-- **Yanlış pozitif:** H04'te "kurşunsuz telle ... kaça getireyim" sıcaklık sorusu iken "kurşunsuz" ifadesi
-  SAFE_03'ü seçtiriyor. Kural katmanı emin davrandığı için LLM açık olsa da bu hata düzelmez.
-- **Guard sınırı:** saldırı yakalama desen tabanlıdır; listede olmayan bir injection cümlesi guard'ı geçer,
-  ancak LLM yanıtı katalog doğrulamasından geçtiği için geçersiz `clip_id` dönemez.
-- **Gecikme:** buradaki ms değerleri yönlendirici kararıdır; video yükleme ve en az 900 ms'lik bekleme
-  döngüsü arayüzde "Soru → klip açılışı" değeriyle ayrıca görülür.
-- **LLM katmanı:** API anahtarı olmadan teslim hazırlandı; LLM yolu yalnızca sahte istemciyle birim test
-  edildi, gerçek model ile ölçülmedi. Diferansiyel eval için: `python src/eval.py --models modelA,modelB`.
+- `N01` (normal) "Lehim pompası lehimi hiç çekmiyor, ne yapmalıyım?" -> **FALLBACK_01** [fallback], beklenen `POMPA_02`
+- `N03` (normal) "Lehim fitili ile fazla lehimi nasıl alırım?" -> **IYI_LEHIM_01** [keyword], beklenen `FITIL_01`
+- `N04` (normal) "Karttaki entegreyi sökemiyorum, yerinden çıkmıyor" -> **FALLBACK_01** [fallback], beklenen `SOKME_01`
+- `N06` (normal) "Havyanın ucu lehimi tutmuyor, top olup akıyor" -> **FALLBACK_01** [fallback], beklenen `UC_OKSIT_01`
+- `N07` (normal) "Havya ucum simsiyah oldu, kurtarabilir miyim?" -> **FALLBACK_01** [fallback], beklenen `UC_KARARMA_01`
+- `N14` (normal) "İki kabloyu birbirine nasıl lehimlerim?" -> **FALLBACK_01** [fallback], beklenen `KABLO_EKLEME_01`
+- `V01` (variant) "lehim pompasi cekmiyo" -> **FALLBACK_01** [fallback], beklenen `POMPA_02`
+- `V04` (variant) "cold joint how to fix" -> **SOGUK_LEHIM_01** [keyword], beklenen `SOGUK_LEHIM_02`
+- `E07` (edge) "Lehimi üfleyerek soğutmak doğru mu?" -> **FALLBACK_01** [fallback], beklenen `SOGUTMA_01`
