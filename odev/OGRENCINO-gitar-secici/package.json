@@ -1,8 +1,8 @@
 {
-  "name": "mutfak-secici",
+  "name": "gitar-secici",
   "version": "0.1.0",
   "private": true,
-  "description": "repli-qa v2: soruya göre hazır katalogdan bir yemek tekniği klibi seçer (üretmez).",
+  "description": "repli-qa v2: soruya göre hazır katalogdan bir gitar akoru/tekniği klibi seçer (üretmez).",
   "type": "module",
   "scripts": {
     "dev": "vite",
