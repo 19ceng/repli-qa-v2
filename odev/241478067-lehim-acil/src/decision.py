@@ -28,8 +28,15 @@ def guard(query: str, norm: str):
 
 
 def _result(clip_id, layer, reason, started, tokens=0, cost=0.0):
+    """Üretim yasağı: klip alanları yalnızca katalogdan kopyalanır, dışarıdan içerik eklenmez."""
+    clip = CATALOG[clip_id]
     return {
         "clip_id": clip_id,
+        "youtube_id": clip["youtube_id"],
+        "start_s": clip["start_s"],
+        "end_s": clip["end_s"],
+        "title": clip["title"],
+        "source_url": clip["source_url"],
         "layer": layer,
         "reason": reason,
         "latency_ms": round((time.perf_counter() - started) * 1000, 2),
@@ -51,7 +58,7 @@ def decide(query, selector=None):
             clip_id = answer["clip_id"]
             if not isinstance(clip_id, str) or clip_id not in CATALOG:
                 raise ValueError("katalog dışı clip_id")
-            return _result(clip_id, "llm", "LLM seçimi.", started)
+            return _result(clip_id, "llm", "LLM seçimi: katalogda '" + CATALOG[clip_id]["title"] + "'.", started)
         except Exception:
             pass
     return _result(FALLBACK, "fallback", "Güvenli fallback.", started)
