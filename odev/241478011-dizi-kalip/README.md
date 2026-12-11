@@ -9,7 +9,7 @@ pekiştirirsin. **Soru anında hiçbir şey üretilmez:** her cevap `catalog.jso
 (Ödev 9: "Decision, not generate").
 
 - **Canlı demo:** https://repli-qa-241478011-dizi-kalip.vercel.app
-- **Demo video v2 (60–90 sn):** _eklenecek_ · v1 videosu: https://youtu.be/3qMTsqom9Pk
+- **Demo video v2 (73 sn):** https://youtu.be/KQqM8Rr9_as · v1 videosu: https://youtu.be/3qMTsqom9Pk
 - **Sözleşme ve kabul eşikleri:** [`SPEC.md`](SPEC.md) · **Ölçüm:** [`eval_report.md`](eval_report.md) (Top-1 %89,8 · saldırı fallback %100 · $0,000143/sorgu) · **Bonus kıyas:** [`eval_compare.md`](eval_compare.md) (yalnız anahtar kelime %71,4 vs JEV System One %93,9)
 
 ## Kurulum (3 komut)
