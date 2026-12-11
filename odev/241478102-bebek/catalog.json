@@ -46,18 +46,6 @@
     "audio_url": "./media/S001.wav"
   },
   {
-    "clip_id": "S141",
-    "source_url": "https://www.nhs.uk/conditions/amniocentesis/",
-    "start_s": 0,
-    "end_s": 10.34,
-    "title": "Amniyosentez önerildiyse riskleri ve alternatifleri kim açıklayabilir?",
-    "transcript": "Amniyosentezi öneren kadın doğum uzmanından veya işlemi yapacak ekipten, testin hangi soruya yanıt vereceğini, olası risklerini ve hangi seçeneklerin bulunduğunu açıklamasını isteyebilirsiniz. Genetik danışmanlık gerekip gerekmediğini de sorabilirsiniz.",
-    "tags": [
-      "amniyosentezin riskleri ve alternatifleri"
-    ],
-    "audio_url": "./media/S141.wav"
-  },
-  {
     "clip_id": "S155",
     "source_url": "https://www.sogc.org/common/Uploaded%20files/ACSC/ACSC2024/gui441CPG2309E.pdf",
     "start_s": 0,
@@ -118,18 +106,6 @@
     "audio_url": "./media/S281.wav"
   },
   {
-    "clip_id": "S279",
-    "source_url": "https://www.nhs.uk/mental-health/conditions/postnatal-depression/",
-    "start_s": 0,
-    "end_s": 12.14,
-    "title": "İlk günlerde sık ağlamak ile doğum sonrası depresyon arasındaki fark nasıl değerlendirilir?",
-    "transcript": "Doğumdan sonraki ilk günlerde ağlama ve duygu değişimleri görülebilir ve çoğunlukla iki hafta içinde hafifler. Belirtiler uzuyorsa, ağırlaşıyorsa veya günlük işlevinizi etkiliyorsa aile hekiminizle ya da bir ruh sağlığı uzmanıyla görüşün.",
-    "tags": [
-      "lohusa hüznü ile doğum sonrası depresyon farkı"
-    ],
-    "audio_url": "./media/S279.wav"
-  },
-  {
     "clip_id": "S307",
     "source_url": "https://enabiz.gov.tr/document/User_Manual.pdf",
     "start_s": 0,
@@ -152,18 +128,6 @@
       "Doğumla ilgili istenmeyen anılar tekrar ediyorsa nereden destek alabilirim"
     ],
     "audio_url": "./media/S282.wav"
-  },
-  {
-    "clip_id": "S348",
-    "source_url": "https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx",
-    "start_s": 0,
-    "end_s": 12.42,
-    "title": "Prematüre bebeğin düzeltilmiş yaşını nasıl öğrenirim?",
-    "transcript": "Doğum haftasını ve doğum tarihini taburculuk belgesinden öğrenin. Düzeltilmiş yaş, takvim yaşından bebeğin 40 haftadan kaç hafta erken doğduğunun çıkarılmasıyla bulunur. İlk gelişim kontrolünde hesabı çocuk hekiminizle doğrulayın.",
-    "tags": [
-      "Prematüre bebeğin düzeltilmiş yaşını nasıl öğrenirim"
-    ],
-    "audio_url": "./media/S348.wav"
   },
   {
     "clip_id": "S398",
@@ -190,40 +154,6 @@
     "audio_url": "./media/S361.wav"
   },
   {
-    "clip_id": "S369",
-    "source_url": "https://www.nhs.uk/baby/health/when-to-get-urgent-medical-help-for-babies-and-children-under-5/",
-    "start_s": 0,
-    "end_s": 11.9,
-    "title": "Ağlarken sesi eskisinden çok farklıysa bunu nasıl değerlendirtirim?",
-    "transcript": "Ağlama sesinin ne zaman değiştiğini ve normale göre nasıl duyulduğunu çocuk hekiminize anlatın. Bebek teselli edilemiyorsa, belirgin solunum güçlüğü yaşıyorsa veya güçlükle uyanıyorsa acil değerlendirme isteyin.",
-    "tags": [
-      "Ağlarken sesi eskisinden çok farklıysa bunu nasıl değerlendirtirim"
-    ],
-    "audio_url": "./media/S369.wav"
-  },
-  {
-    "clip_id": "S420",
-    "source_url": "https://www.nice.org.uk/guidance/CG84/chapter/recommendations",
-    "start_s": 0,
-    "end_s": 14.26,
-    "title": "Tekrarlayan kusma ile ishal olduğunda hangi ayrıntıları kaydetmeliyim?",
-    "transcript": "Sağlık ekibine ne zaman başladığını, son 24 saatte kaç kez kustuğunu ve ishal olduğunu, sıvı alımını ve idrar veya ıslak bez sayısını bildirin. Dışkıda kan, yeşil kusma veya belirgin halsizlik varsa gecikmeden değerlendirme isteyin.",
-    "tags": [],
-    "audio_url": "./media/S420.wav"
-  },
-  {
-    "clip_id": "S415",
-    "source_url": "https://www.justonenorfolk.nhs.uk/healthy-lifestyles/infant-feeding/weaning-moving-on/weaning-your-vegetarian-or-vegan-baby/",
-    "start_s": 0,
-    "end_s": 12.1,
-    "title": "Ailede vejetaryen besleniyoruz, bebek için diyetisyen desteğini nasıl buluruz?",
-    "transcript": "Çocuk hekiminizden çocuk beslenmesinde deneyimli diyetisyen önerisi veya yönlendirmesi isteyin. Ailede tüketilmeyen besinleri ve bebeğin mevcut beslenmesini paylaşarak demir ve B12 gibi besin ögelerini birlikte planlayın.",
-    "tags": [
-      "Ailede vejetaryen besleniyoruz, bebek için diyetisyen desteğini nasıl buluruz"
-    ],
-    "audio_url": "./media/S415.wav"
-  },
-  {
     "clip_id": "S473",
     "source_url": "https://www.cdc.gov/school-health-conditions/media/pdfs/20_316712-A_FA_guide_508tag.pdf",
     "start_s": 0,
@@ -232,18 +162,6 @@
     "transcript": "Alerjenin adını ve çocuğa sunulmaması gereken yiyecekleri açıkça söyleyin. İçeriği belli olmayan yiyeceği paylaşmadan önce etiketi ve hazırlanma koşullarını kontrol edin. Varsa yazılı alerji planını bakım verenlere verin.",
     "tags": [],
     "audio_url": "./media/S473.wav"
-  },
-  {
-    "clip_id": "S407",
-    "source_url": "https://www.nhs.uk/best-start-in-life/baby/weaning/safe-weaning/choking-and-gagging-on-food/",
-    "start_s": 0,
-    "end_s": 12.82,
-    "title": "Öğürme ile boğulma arasındaki farkı güvenilir şekilde nereden öğrenebilirim?",
-    "transcript": "NHS’nin bebekte öğürme ve boğulma anlatımını inceleyebilir ve bebek ilk yardım eğitiminde belirtileri uygulamalı öğrenebilirsiniz. Öğürme çoğu zaman seslidir. Boğulmada bebek ses çıkaramayabilir veya nefes alamayabilir.",
-    "tags": [
-      "Öğürme ile boğulma arasındaki farkı güvenilir şekilde nereden öğrenebilirim"
-    ],
-    "audio_url": "./media/S407.wav"
   },
   {
     "clip_id": "S519",
@@ -284,5 +202,46 @@
     "transcript": "Belirli dokular sürekli reddediliyorsa çocuk doktoruna danışın. Kabul ettiği dokuları, öğün süresini ve öksürme ya da öğürme olup olmadığını anlatın. Gerekirse beslenme ve yutma değerlendirmesi yapılabilir.",
     "tags": [],
     "audio_url": "./media/S536.wav"
+  },
+  {
+    "clip_id": "S141",
+    "source_url": "https://www.nhs.uk/tests-and-treatments/amniocentesis/",
+    "title": "Amniyosentez önerildiyse riskleri ve alternatifleri kim açıklayabilir?",
+    "transcript": "Amniyosentez önerildiyse, testi öneren doktor veya ebe ile görüşün. Testin neden önerildiğini, olası yararlarını ve risklerini, başka hangi seçeneklerin değerlendirilebileceğini sorun. Sonucun ne anlama geleceğini ve karar için ne kadar süreniz olduğunu da görüşmede netleştirebilirsiniz.",
+    "tags": [
+      "amniyosentez danışmanlığı",
+      "amniyosentez seçenekleri"
+    ],
+    "start_s": 0,
+    "end_s": 22.775,
+    "audio_url": "./media/S141.wav"
+  },
+  {
+    "clip_id": "S149",
+    "source_url": "https://sapancadh.saglik.gov.tr/TR-783369/hasta-ve-hasta-yakinlarina-yonelik-bilgilendirme.html",
+    "title": "Kontrollerde tercüman veya refakatçi isteyebilir miyim?",
+    "transcript": "Kontrolden önce hastanenin hasta kabul birimine ulaşın. Hangi dilde veya işaret dilinde desteğe ihtiyaç duyduğunuzu söyleyin. Bir yakınınızın görüşmeye katılmasını da istiyorsanız, muayene için geçerli refakatçi uygulamasını aynı birimden teyit edin.",
+    "tags": [
+      "muayenede tercüman",
+      "dil desteği",
+      "refakatçi"
+    ],
+    "start_s": 0,
+    "end_s": 19.449,
+    "audio_url": "./media/S149.wav"
+  },
+  {
+    "clip_id": "S415",
+    "source_url": "https://www.royalberkshire.nhs.uk/media/yjqemk5o/complementary-feeding-weaning-your-baby_nov24.pdf#page=5",
+    "title": "Ailede vejetaryen besleniyoruz, bebek için diyetisyen desteğini nasıl buluruz?",
+    "transcript": "Bebeğiniz için vejetaryen beslenmeyi planlarken çocuk doktorunuzla görüşün ve çocuk beslenmesi alanında çalışan bir diyetisyene yönlendirme isteyin. Görüşmeye bebeğin yaşını ve şu anda tükettiği besinleri not alarak gidebilirsiniz. Bu kayıt kişiye özel beslenme planı vermez.",
+    "tags": [
+      "vejetaryen bebek",
+      "bebek beslenmesi",
+      "çocuk diyetisyeni"
+    ],
+    "start_s": 0,
+    "end_s": 21.203,
+    "audio_url": "./media/S415.wav"
   }
 ]

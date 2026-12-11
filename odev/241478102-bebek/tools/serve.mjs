@@ -3,6 +3,8 @@ import { readFile } from 'node:fs/promises';
 import handler from '../api/decide.mjs';
 
 const types = { html: 'text/html; charset=utf-8', mjs: 'text/javascript; charset=utf-8', json: 'application/json', wav: 'audio/wav', md: 'text/plain; charset=utf-8' };
+const catalog = JSON.parse(await readFile(new URL('../catalog.json', import.meta.url), 'utf8'));
+const media = new Set(catalog.map(clip => clip.audio_url.slice(1)));
 const port = Number(process.env.PORT ?? 3158);
 createServer(async (req, res) => {
   const path = new URL(req.url, 'http://localhost').pathname;
@@ -26,6 +28,7 @@ createServer(async (req, res) => {
   if (!/^\/(?:index\.html|catalog\.json|questions\.json|README\.md|src\/(?:app|doctor|router)\.mjs|media\/(?:S\d{3}|FALLBACK)\.wav)$/.test(file)) {
     return res.writeHead(404).end();
   }
+  if (file.startsWith('/media/') && !media.has(file)) return res.writeHead(404).end();
   try {
     const bytes = await readFile(new URL('..' + file, import.meta.url));
     res.writeHead(200, { 'Content-Type': types[file.split('.').pop()] }).end(bytes);

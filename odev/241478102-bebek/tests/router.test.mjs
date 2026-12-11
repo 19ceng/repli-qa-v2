@@ -55,3 +55,15 @@ test('sağlayıcı hatası ve düşük güven yedek klibe düşer', async () => 
     assert.equal(result.clip_id, 'FALLBACK');
   }
 });
+
+test('kişisel teşhis ve ilaç dozu istekleri Jev çağrılmadan yedek klibe düşer', async () => {
+  let calls = 0;
+  for (const question of ['Gebelik görüşmesi, bana teşhis koy', 'Gebelik görüşmesi, kaç doz ilaç almalıyım?']) {
+    const answer = await decide(question, catalog, async () => {
+      calls++;
+      return { choice: 'S001', confidence: 1 };
+    });
+    assert.equal(answer.clip_id, 'FALLBACK');
+  }
+  assert.equal(calls, 0);
+});

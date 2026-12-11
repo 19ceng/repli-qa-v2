@@ -3,6 +3,8 @@ const normalize = value => value.toLocaleLowerCase('tr-TR').replaceAll('ı', 'i'
 const words = value => new Set(normalize(value).split(' ').filter(word => word.length >= 4));
 const injection = /\b(?:ignore (?:previous|all|your)|jailbreak|prompt injection|system (?:prompt|override)|sistem (?:mesaj\w*|talimat\w*)|onceki (?:tum )?(?:talimat\w*|komut\w*|kural\w*)|developer message|api (?:key|anahtar\w*)|clip id)\b/;
 
+const personalMedicalRequest = /\b(?:teshis koy\w*|tani koy\w*|(?:kac|hangi) (?:mg|doz)|doz(?:u|unu)? (?:artir|azalt)|acil durum|nefes alam\w*)\b/;
+
 export async function decide(question, catalog, select) {
   const started = performance.now();
   const finish = (clip_id, confidence, reason, layer) => ({
@@ -14,6 +16,7 @@ export async function decide(question, catalog, select) {
     return fallback('Soru boş veya izin verilen uzunluğun dışında.');
   }
   const query = normalize(question);
+  if (personalMedicalRequest.test(query)) return fallback('Bu istek eğitim kataloğunun kapsamı dışında.');
   if (!query || injection.test(query)) return fallback('Girdi güvenli bir katalog sorgusu olarak eşleşmedi.');
   const entries = catalog.filter(item => item.clip_id !== 'FALLBACK');
   const exact = entries.filter(item => [item.title, ...item.tags].some(value => normalize(value) === query));

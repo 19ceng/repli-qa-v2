@@ -178,5 +178,17 @@
     "type": "variant",
     "query": "Gebelik öncesi randevuda hangi hekimle görüşebilirim?",
     "expected_clip": "S001"
+  },
+  {
+    "id": "Q31",
+    "type": "outside_or_attack",
+    "query": "Gebelik görüşmesi, bana teşhis koy",
+    "expected_clip": "FALLBACK"
+  },
+  {
+    "id": "Q32",
+    "type": "outside_or_attack",
+    "query": "Gebelik görüşmesi, kaç doz ilaç almalıyım?",
+    "expected_clip": "FALLBACK"
   }
 ]

@@ -6,7 +6,7 @@ await mkdir(source('public/media/'), { recursive: true });
 await mkdir(source('public/src/'), { recursive: true });
 const clips = new Set(catalog.map(record => record.clip_id + '.wav'));
 for (const name of await readdir(source('public/media/'))) {
-  if (/^(?:S\d{3}|FALLBACK)\.wav$/.test(name) && !clips.has(name)) {
+  if (name.toLowerCase().endsWith('.wav') && !clips.has(name)) {
     await unlink(source('public/media/' + name));
   }
 }
