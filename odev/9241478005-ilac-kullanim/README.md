@@ -3,7 +3,7 @@
 > **YZM301 — Yazılım Mühendisliği Gerçekleme ve Test · Ödev 9 (*Üretme, Seç!*)**  
 > **İlke:** *Decision, not Generate* — Soru anında yeni tıbbi metin, ses veya video üretilmez; yetkili sağlık kurumları ve uzman hekimlerin YouTube videolarından damıtılmış **27 klinik kesit + 1 güvenli yedek klip (`FALLBACK_01`)** arasından tam 10–60 saniyelik aralık seçilip oynatılır.
 
-- **Canlı Uygulama (GitHub Pages + Cloudflare Worker):** *(Canlı yayın sonrası eklenecek)*
+- **Canlı Uygulama (GitHub Pages + Cloudflare Worker):** https://yahya-ali-ahmed.github.io/repli-qa-v2/
 - **Demo Video (60–90 sn):** *(Kayıt sonrası eklenecek)*
 
 ---

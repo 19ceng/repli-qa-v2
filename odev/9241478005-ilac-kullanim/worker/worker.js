@@ -1,5 +1,5 @@
-import catalog from "../catalog.json" with { type: "json" };
-import { routeQuery, createGeminiSelector } from "../src/router.js";
+import catalog from "../catalog.json";
+import { routeQuery, createGeminiSelector, createOpenRouterSelector } from "../src/router.js";
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -17,6 +17,33 @@ function jsonResponse(data, status = 200) {
   });
 }
 
+function resolveSelector(env) {
+  const timeoutMs = Number(env.ROUTER_TIMEOUT_MS || 2500);
+  if (env.GEMINI_API_KEY) {
+    return {
+      provider: "gemini",
+      model: env.GEMINI_MODEL || "gemini-2.5-flash-lite",
+      fn: createGeminiSelector({
+        apiKey: env.GEMINI_API_KEY,
+        model: env.GEMINI_MODEL || "gemini-2.5-flash-lite",
+        timeoutMs,
+      }),
+    };
+  }
+  if (env.OPENROUTER_API_KEY) {
+    return {
+      provider: "openrouter",
+      model: env.OPENROUTER_MODEL || "qwen/qwen-2.5-7b-instruct:free",
+      fn: createOpenRouterSelector({
+        apiKey: env.OPENROUTER_API_KEY,
+        model: env.OPENROUTER_MODEL || "qwen/qwen-2.5-7b-instruct:free",
+        timeoutMs,
+      }),
+    };
+  }
+  return { provider: null, model: null, fn: null };
+}
+
 export default {
   async fetch(request, env) {
     if (request.method === "OPTIONS") {
@@ -24,13 +51,15 @@ export default {
     }
 
     const url = new URL(request.url);
+    const selector = resolveSelector(env);
 
     if (url.pathname === "/api/health" || url.pathname === "/health") {
       return jsonResponse({
         ok: true,
         clips: catalog.length,
-        llm_configured: Boolean(env.GEMINI_API_KEY),
-        model: env.GEMINI_MODEL || "gemini-2.5-flash-lite",
+        llm_configured: Boolean(selector.fn),
+        provider: selector.provider,
+        model: selector.model,
       });
     }
 
@@ -43,19 +72,9 @@ export default {
         query = "";
       }
 
-      const timeoutMs = Number(env.ROUTER_TIMEOUT_MS || 2500);
-      const model = env.GEMINI_MODEL || "gemini-2.5-flash-lite";
-      const llmSelector = env.GEMINI_API_KEY
-        ? createGeminiSelector({
-            apiKey: env.GEMINI_API_KEY,
-            model,
-            timeoutMs,
-          })
-        : null;
-
       const decision = await routeQuery(query, catalog, {
         mode: "hybrid",
-        llmSelector,
+        llmSelector: selector.fn,
       });
 
       return jsonResponse(decision, 200);

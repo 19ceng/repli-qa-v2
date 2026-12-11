@@ -2,7 +2,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { routeQuery, createGeminiSelector, validateClipId } from "./router.js";
+import {
+  routeQuery,
+  createGeminiSelector,
+  createOpenRouterSelector,
+  validateClipId,
+} from "./router.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, "..");
@@ -30,7 +35,11 @@ const GOLDEN = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, "tests", "golden_e
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || "";
 const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash-lite";
+const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY || "";
+const OPENROUTER_MODEL = process.env.OPENROUTER_MODEL || "qwen/qwen-2.5-7b-instruct:free";
 const ROUTER_TIMEOUT_MS = Number(process.env.ROUTER_TIMEOUT_MS || 5000);
+const ACTIVE_PROVIDER = GEMINI_API_KEY ? "gemini" : OPENROUTER_API_KEY ? "openrouter" : null;
+const ACTIVE_MODEL = GEMINI_API_KEY ? GEMINI_MODEL : OPENROUTER_API_KEY ? OPENROUTER_MODEL : null;
 
 // Resmi Gemini 2.5 Flash-Lite liste fiyatı ($ / 1M token); ücretsiz katmanda faturalanan tutar $0'dır
 const PRICE_PER_1M_INPUT_USD = 0.10;
@@ -52,14 +61,23 @@ async function runMode(modeName, routerMode, useLlm) {
   for (const item of GOLDEN) {
     let callUsage = null;
     const llmSelector = useLlm
-      ? createGeminiSelector({
-          apiKey: GEMINI_API_KEY,
-          model: GEMINI_MODEL,
-          timeoutMs: ROUTER_TIMEOUT_MS,
-          onUsage: (u) => {
-            callUsage = u;
-          },
-        })
+      ? ACTIVE_PROVIDER === "gemini"
+        ? createGeminiSelector({
+            apiKey: GEMINI_API_KEY,
+            model: GEMINI_MODEL,
+            timeoutMs: ROUTER_TIMEOUT_MS,
+            onUsage: (u) => {
+              callUsage = u;
+            },
+          })
+        : createOpenRouterSelector({
+            apiKey: OPENROUTER_API_KEY,
+            model: OPENROUTER_MODEL,
+            timeoutMs: ROUTER_TIMEOUT_MS,
+            onUsage: (u) => {
+              callUsage = u;
+            },
+          })
       : null;
 
     const decision = await routeQuery(item.query, CATALOG, {
@@ -155,7 +173,7 @@ function renderReport(runs, primaryRun) {
     "",
     `- **Tarih:** ${dateStr}`,
     `- **Altın Test Seti:** ${GOLDEN.length} soru (\`tests/golden_eval.json\` — 14 normal, 6 boundary, 6 adversarial, 4 variant)`,
-    `- **Ana Yönlendirici:** \`${primaryRun.modeName}\`${GEMINI_API_KEY ? ` (Model: \`${GEMINI_MODEL}\`)` : " *(GEMINI_API_KEY tanımlı değil — yalnızca Aşama 1 ölçüldü)*"}`,
+    `- **Ana Yönlendirici:** \`${primaryRun.modeName}\`${ACTIVE_MODEL ? ` (Model: \`${ACTIVE_MODEL}\`)` : " *(GEMINI_API_KEY / OPENROUTER_API_KEY tanımlı değil — yalnızca Aşama 1 ölçüldü)*"}`,
     "",
     "## 1. Ana Yönlendirici Metrikleri ve SPEC Eşik Karşılaştırması",
     "",
@@ -220,17 +238,17 @@ async function main() {
 
   let primaryRun = kwRun;
 
-  if (GEMINI_API_KEY) {
-    console.log(`[eval] 2/3 jev-hybrid (${GEMINI_MODEL}) çalıştırılıyor...`);
+  if (ACTIVE_PROVIDER) {
+    console.log(`[eval] 2/3 jev-hybrid (${ACTIVE_MODEL}) çalıştırılıyor...`);
     const hybridRun = await runMode("jev-hybrid", "hybrid", true);
     runs.push(hybridRun);
     primaryRun = hybridRun;
 
-    console.log(`[eval] 3/3 gemini-only (${GEMINI_MODEL}) çalıştırılıyor...`);
-    const llmRun = await runMode("gemini-only", "llm-only", true);
+    console.log(`[eval] 3/3 llm-only (${ACTIVE_MODEL}) çalıştırılıyor...`);
+    const llmRun = await runMode(`${ACTIVE_PROVIDER}-only`, "llm-only", true);
     runs.push(llmRun);
   } else {
-    console.log("[eval] UYARI: GEMINI_API_KEY bulunamadı; yalnızca keyword-only raporu üretildi.");
+    console.log("[eval] UYARI: GEMINI_API_KEY / OPENROUTER_API_KEY bulunamadı; yalnızca keyword-only raporu üretildi.");
   }
 
   const report = renderReport(runs, primaryRun);

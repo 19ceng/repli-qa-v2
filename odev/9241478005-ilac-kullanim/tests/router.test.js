@@ -3,7 +3,12 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { routeQuery, buildLlmPrompt } from "../src/router.js";
+import {
+  routeQuery,
+  buildLlmPrompt,
+  createGeminiSelector,
+  createOpenRouterSelector,
+} from "../src/router.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const CATALOG = JSON.parse(
@@ -115,4 +120,77 @@ test("TDD-5: LLM zaman aşımı veya API hatasında sistem çökmeden FALLBACK_0
   assert.ok(prompt.includes("inhaler kullanımı"));
   assert.equal(prompt.includes("https://www.youtube.com"), false);
   assert.equal(prompt.includes(CATALOG[0].transcript.slice(0, 40)), false);
+});
+
+test("Aşama 1 çok-terimli eşleşme ve Gemini/OpenRouter yapılandırılmış enum şeması doğrulaması", async () => {
+  // 1) Çok-terimli (bitişik olmayan) normal sorgular LLM çağrılmadan Aşama 1'de çözülmeli
+  let llmCalls = 0;
+  const spy = async () => {
+    llmCalls += 1;
+    return { clip_id: "FALLBACK_01", confidence: 0.5, reason: "spy" };
+  };
+  const r1 = await routeQuery("İnsülin kalemine iğne ucu nasıl takılır ve hava nasıl alınır?", CATALOG, { llmSelector: spy });
+  const r2 = await routeQuery("İki farklı göz damlası arasında kaç dakika beklenir?", CATALOG, { llmSelector: spy });
+  assert.equal(r1.clip_id, "INSULIN_HAZIRLIK_01");
+  assert.equal(r1.layer, "keyword");
+  assert.equal(r2.clip_id, "GOZ_DAMLASI_ARALIK_01");
+  assert.equal(r2.layer, "keyword");
+  assert.equal(llmCalls, 0);
+
+  // 2) Gemini seçicisi responseSchema içinde yalnızca katalog enum değerlerini göndermeli ve token kullanımını raporlamalı
+  let capturedGeminiBody = null;
+  let capturedUsage = null;
+  const gemini = createGeminiSelector({
+    apiKey: "test-key",
+    model: "gemini-2.5-flash-lite",
+    onUsage: (u) => { capturedUsage = u; },
+    fetchImpl: async (_url, opts) => {
+      capturedGeminiBody = JSON.parse(opts.body);
+      return {
+        ok: true,
+        json: async () => ({
+          usageMetadata: { promptTokenCount: 410, candidatesTokenCount: 24, totalTokenCount: 434 },
+          candidates: [
+            {
+              content: {
+                parts: [{ text: JSON.stringify({ clip_id: "GLUKOMETRE_01", confidence: 0.91, reason: "Kan şekeri ölçüm klibi seçildi." }) }],
+              },
+            },
+          ],
+        }),
+      };
+    },
+  });
+  const gRes = await routeQuery("ilk kan damlasını silmeli miyim", CATALOG, { mode: "llm-only", llmSelector: gemini });
+  assert.equal(gRes.clip_id, "GLUKOMETRE_01");
+  assert.equal(gRes.layer, "llm");
+  assert.equal(capturedGeminiBody.generationConfig.responseMimeType, "application/json");
+  assert.deepEqual(
+    capturedGeminiBody.generationConfig.responseSchema.properties.clip_id.enum,
+    CATALOG.map((c) => c.clip_id)
+  );
+  assert.equal(capturedUsage.totalTokens, 434);
+
+  // 3) OpenRouter seçicisi json_schema strict enum ile çalışmalı
+  let capturedOrBody = null;
+  const openRouter = createOpenRouterSelector({
+    apiKey: "test-or-key",
+    fetchImpl: async (_url, opts) => {
+      capturedOrBody = JSON.parse(opts.body);
+      return {
+        ok: true,
+        json: async () => ({
+          usage: { prompt_tokens: 420, completion_tokens: 22, total_tokens: 442 },
+          choices: [
+            { message: { content: JSON.stringify({ clip_id: "DEMIR_ILACI_01", confidence: 0.89, reason: "Demir ilacı kullanım zamanı." }) } },
+          ],
+        }),
+      };
+    },
+  });
+  const orRes = await routeQuery("kansızlık hapını kahvaltıdan önce mi içeyim", CATALOG, { mode: "llm-only", llmSelector: openRouter });
+  assert.equal(orRes.clip_id, "DEMIR_ILACI_01");
+  assert.equal(orRes.layer, "llm");
+  assert.equal(capturedOrBody.response_format.type, "json_schema");
+  assert.equal(capturedOrBody.response_format.json_schema.strict, true);
 });

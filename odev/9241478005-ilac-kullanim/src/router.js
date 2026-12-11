@@ -98,6 +98,7 @@ const KEYWORD_RULES = [
   {
     clip_id: "INSULIN_HAZIRLIK_01",
     phrases: ["insulin igne ucu", "insulin hava alma", "kalem hava alma", "2 unite hava", "priming"],
+    allOf: [["insulin", "igne ucu"], ["insulin", "hava"]],
     keywords: ["priming"],
     label: "İnsülin kalemi hazırlık ve hava alma",
   },
@@ -134,6 +135,7 @@ const KEYWORD_RULES = [
   {
     clip_id: "GOZ_DAMLASI_ARALIK_01",
     phrases: ["iki goz damlasi", "goz damlasi arasi kac dakika", "goz yasi kanali basi", "birden fazla goz damlasi", "ust uste goz damlasi"],
+    allOf: [["goz damlasi", "dakika"], ["goz damlasi", "iki"]],
     keywords: [],
     label: "İki göz damlası arası bekleme",
   },
@@ -311,6 +313,14 @@ export function matchKeywordLayer(query, catalog) {
         matched.push(phrase);
       }
     }
+    if (Array.isArray(rule.allOf)) {
+      for (const group of rule.allOf) {
+        if (group.every((term) => norm.includes(term))) {
+          score += 5;
+          matched.push(group.join("+"));
+        }
+      }
+    }
     for (const kw of rule.keywords) {
       if (tokens.has(kw)) {
         score += 3;
@@ -419,6 +429,78 @@ export function createGeminiSelector({
       const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
       if (!text) {
         throw new Error("Gemini boş yanıt döndürdü.");
+      }
+      return JSON.parse(text);
+    } finally {
+      clearTimeout(timer);
+    }
+  };
+}
+
+export function createOpenRouterSelector({
+  apiKey,
+  model = "qwen/qwen-2.5-7b-instruct:free",
+  timeoutMs = 3000,
+  fetchImpl = globalThis.fetch,
+  onUsage = null,
+}) {
+  return async function selectWithOpenRouter(query, catalog) {
+    if (!apiKey) {
+      throw new Error("OPENROUTER_API_KEY tanımlı değil.");
+    }
+    const validIds = catalog.map((c) => c.clip_id);
+    const prompt = buildLlmPrompt(query, catalog);
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+    try {
+      const response = await fetchImpl("https://openrouter.ai/api/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${apiKey}`,
+        },
+        signal: controller.signal,
+        body: JSON.stringify({
+          model,
+          temperature: 0,
+          max_tokens: 120,
+          messages: [{ role: "user", content: prompt }],
+          response_format: {
+            type: "json_schema",
+            json_schema: {
+              name: "clip_decision",
+              strict: true,
+              schema: {
+                type: "object",
+                properties: {
+                  clip_id: { type: "string", enum: validIds },
+                  confidence: { type: "number" },
+                  reason: { type: "string" },
+                },
+                required: ["clip_id", "confidence", "reason"],
+                additionalProperties: false,
+              },
+            },
+          },
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`OpenRouter HTTP ${response.status}`);
+      }
+      const data = await response.json();
+      if (typeof onUsage === "function" && data.usage) {
+        onUsage({
+          promptTokens: data.usage.prompt_tokens || 0,
+          outputTokens: data.usage.completion_tokens || 0,
+          totalTokens: data.usage.total_tokens || 0,
+          model,
+        });
+      }
+      const text = data?.choices?.[0]?.message?.content;
+      if (!text) {
+        throw new Error("OpenRouter boş yanıt döndürdü.");
       }
       return JSON.parse(text);
     } finally {

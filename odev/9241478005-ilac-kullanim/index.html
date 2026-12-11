@@ -718,6 +718,13 @@
               ev.target.playVideo();
               startMonitoring();
             },
+            onError: () => {
+              showWaitLoop(
+                false,
+                "Gömülü oynatıcı bu ortamda başlatılamadı",
+                "Sağ paneldeki orijinal YouTube zaman damgalı bağlantıdan ilgili kesiti doğrudan açabilirsiniz."
+              );
+            },
           },
         });
       }

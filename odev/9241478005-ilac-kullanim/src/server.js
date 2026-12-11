@@ -2,7 +2,7 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { routeQuery, createGeminiSelector } from "./router.js";
+import { routeQuery, createGeminiSelector, createOpenRouterSelector } from "./router.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, "..");
@@ -31,6 +31,8 @@ const CATALOG = JSON.parse(
 const PORT = Number(process.env.PORT || 3000);
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || "";
 const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash-lite";
+const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY || "";
+const OPENROUTER_MODEL = process.env.OPENROUTER_MODEL || "qwen/qwen-2.5-7b-instruct:free";
 const ROUTER_TIMEOUT_MS = Number(process.env.ROUTER_TIMEOUT_MS || 2500);
 
 const MIME = {
@@ -51,13 +53,20 @@ function sendJson(res, status, payload) {
   res.end(JSON.stringify(payload));
 }
 
+const ACTIVE_MODEL = GEMINI_API_KEY ? GEMINI_MODEL : OPENROUTER_API_KEY ? OPENROUTER_MODEL : null;
 const llmSelector = GEMINI_API_KEY
   ? createGeminiSelector({
       apiKey: GEMINI_API_KEY,
       model: GEMINI_MODEL,
       timeoutMs: ROUTER_TIMEOUT_MS,
     })
-  : null;
+  : OPENROUTER_API_KEY
+    ? createOpenRouterSelector({
+        apiKey: OPENROUTER_API_KEY,
+        model: OPENROUTER_MODEL,
+        timeoutMs: ROUTER_TIMEOUT_MS,
+      })
+    : null;
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url || "/", `http://${req.headers.host || "localhost"}`);
@@ -71,7 +80,7 @@ const server = http.createServer(async (req, res) => {
       ok: true,
       clips: CATALOG.length,
       llm_configured: Boolean(llmSelector),
-      model: llmSelector ? GEMINI_MODEL : null,
+      model: ACTIVE_MODEL,
     });
   }
 
@@ -117,7 +126,7 @@ const server = http.createServer(async (req, res) => {
 server.listen(PORT, () => {
   console.log(
     `[ilac-kullanim] Sunucu hazır: http://localhost:${PORT} (LLM: ${
-      llmSelector ? GEMINI_MODEL : "kapalı - yalnızca Aşama 1"
+      ACTIVE_MODEL || "kapalı - yalnızca Aşama 1"
     })`
   );
 });
