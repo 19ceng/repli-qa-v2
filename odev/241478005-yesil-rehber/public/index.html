@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5eb">
+  <meta name="description" content="Bitki bakım soruna uygun kısa videoyu keşfet.">
+  <title>Yeşil Rehber</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Yeşil Rehber ana sayfa"><span class="leaf" aria-hidden="true"></span>Yeşil Rehber</a>
+    <a class="header-link" href="#examples">Konuları keşfet <span aria-hidden="true">↘</span></a>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <div class="hero-copy">
+        <h1 id="headline">Bitkilerini tanı,<br><em>doğru bakımı keşfet.</em></h1>
+        <p class="intro">Sorunu yaz, bakımına uygun kısa videoyu bul.</p>
+        <form id="question-form">
+          <label for="question">Bitki bakım sorunuz</label>
+          <textarea id="question" name="question" rows="2" maxlength="500" placeholder="Örneğin marul çimlenmesi nasıl görünür?"></textarea>
+          <button class="primary" type="submit">İlgili videoyu bul <span aria-hidden="true">↗</span></button>
+        </form>
+      </div>
+      <div class="botanical" aria-hidden="true">
+        <img src="/monstera.jpg" alt="" width="1024" height="1536" fetchpriority="high">
+      </div>
+    </section>
+
+    <section id="examples" class="examples" aria-labelledby="examples-heading">
+      <div class="examples-header">
+        <h2 id="examples-heading">Keşfedebileceğin Konular</h2>
+        <p id="example-count"></p>
+      </div>
+      <div id="example-filters" class="example-filters" role="group" aria-label="Konu kategorileri"></div>
+      <div id="example-list" class="example-list"></div>
+      <button id="expand-examples" class="expand-examples" type="button" aria-controls="example-list" aria-expanded="false"></button>
+    </section>
+
+    <section id="waiting" class="waiting" role="status" hidden>
+      <span class="sprout" aria-hidden="true"><i></i><i></i><i></i></span>
+      Katalogda uygun video aranıyor…
+    </section>
+    <p id="request-error" class="error" role="alert" hidden></p>
+
+    <section id="result" class="result" aria-labelledby="clip-title" hidden>
+      <div>
+        <div id="player" class="player"></div>
+        <p id="playback-error" class="error" role="alert" hidden></p>
+      </div>
+      <div class="result-copy">
+        <h2 id="clip-title" tabindex="-1"></h2>
+        <a id="source" class="source" target="_blank" rel="noopener noreferrer">Orijinal kaynak <span aria-hidden="true">↗</span></a>
+        <p id="credit" class="credit" hidden><span id="credit-author"></span> <a id="credit-license" target="_blank" rel="noopener noreferrer"></a></p>
+        <dl>
+          <div><dt>Neden bu klip?</dt><dd id="reason"></dd></div>
+          <div><dt>Karar katmanı</dt><dd id="layer"></dd></div>
+          <div><dt>Gecikme</dt><dd id="latency"></dd></div>
+          <div><dt>Fallback</dt><dd id="fallback"></dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <span>Yeşil Rehber · YZM301</span>
+  </footer>
+</body>
+</html>
