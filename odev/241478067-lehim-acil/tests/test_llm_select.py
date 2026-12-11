@@ -8,7 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 from decision import CATALOG  # noqa: E402
-from selectors import build_prompt, gemini_body, openrouter_body  # noqa: E402
+from llm_select import build_prompt, gemini_body, openrouter_body  # noqa: E402
 
 QUERY = "havyanın ucu parlamıyor"
 

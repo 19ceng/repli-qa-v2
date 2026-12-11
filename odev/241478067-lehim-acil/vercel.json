@@ -1,0 +1,8 @@
+{
+  "functions": {
+    "api/decide.py": {
+      "includeFiles": "{src/**,catalog.json}",
+      "maxDuration": 10
+    }
+  }
+}
