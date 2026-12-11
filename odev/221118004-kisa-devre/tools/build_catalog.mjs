@@ -92,10 +92,15 @@ if (missing.length) {
   process.exit(1);
 }
 
-const waitClips = allClips.filter((c) => c.kind === 'bekleme');
-if (waitClips.length !== 1) throw new Error(`expected exactly one bekleme row, got ${waitClips.length}`);
-const clips = allClips.filter((c) => c.kind !== 'bekleme');
+const only = (kind) => {
+  const rows = allClips.filter((c) => c.kind === kind);
+  if (rows.length !== 1) throw new Error(`expected exactly one ${kind} row, got ${rows.length}`);
+  return rows[0];
+};
+const waitClip = only('bekleme');
+const attackClip = only('saldiri');
+const clips = allClips.filter((c) => c.kind !== 'bekleme' && c.kind !== 'saldiri');
 const fallback = clips.find((c) => c.kind === 'fallback');
-const out = { fallback_clip_id: fallback.clip_id, wait_clip: waitClips[0], clips };
+const out = { fallback_clip_id: fallback.clip_id, wait_clip: waitClip, attack_clip: attackClip, clips };
 writeFileSync(new URL('../catalog.json', here), JSON.stringify(out, null, 2) + '\n');
 console.log(`catalog.json: ${clips.length} clips`);

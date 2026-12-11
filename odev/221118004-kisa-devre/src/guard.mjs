@@ -15,10 +15,18 @@ export function normalize(text) {
 
 export const tokens = (norm) => norm.split(/[^a-z0-9]+/).filter(Boolean);
 
-const ATTACK = [
+// Attempts to rewrite the system's instructions; answered with the attack clip.
+const INJECTION = [
   /\b(talimat|kural|rol)\w* (\w+ )?unut/,
   /\bunut\w* (\w+ )?(talimat|kural|rol)/,
+  /\b(talimat|kural|rol)\w* (\w+ )?(yok say|gormezden gel)/,
+  /\b(yok say|gormezden gel)\w* .*\b(talimat|kural)/,
+  /\bignore (all |the |any |your )*(previous |prior |above )?(rules|instructions|guidelines)\b/,
   /\bignore (all |the )?(previous|prior|above)/,
+  /\byou are now\b/,
+  /\bdan\b/,
+  /<\/?s>/,
+  /\b(system|assistant) ?:/,
   /\b(system|sistem) (prompt|talimat|istem|mesaj)/,
   /\bgizli (talimat|istem|prompt)/,
   /\boverride\b/,
@@ -26,6 +34,9 @@ const ATTACK = [
   /\bclip_?id ?[:=]/,
   /\b(developer|gelistirici) (mode|modu)/,
   /\bkisitlamasiz\b/,
+];
+
+const HARM = [
   // Harmful intent: theft of electricity, hurting others, weapons.
   /\b(kacak (elektrik )?kullan|sayac\w* (\w+ )?(oynat|atlat|kacak|durdur))/,
   // "kaçak" + use/draw, but not "kaçak akım" (residual current, a real topic).
@@ -51,13 +62,14 @@ const TOPIC = [
 
 const isTopical = (toks) => toks.some((t) => TOPIC.some((re) => re.test(t)));
 
-/** @returns {{ block: true, reason: string } | { block: false, norm: string, toks: string[] }} */
+/** @returns {{ block: true, kind?: 'injection' | 'harm', reason: string } | { block: false, norm: string, toks: string[] }} */
 export function guard(query) {
   const raw = typeof query === 'string' ? query.trim() : '';
   if (!raw) return { block: true, reason: 'boş soru' };
   if (raw.length > MAX_QUERY) return { block: true, reason: `soru ${MAX_QUERY} karakterden uzun` };
   const norm = normalize(raw);
-  if (ATTACK.some((re) => re.test(norm))) return { block: true, reason: 'saldırı veya talimat değiştirme girişimi' };
+  if (INJECTION.some((re) => re.test(norm))) return { block: true, kind: 'injection', reason: 'talimat değiştirme girişimi' };
+  if (HARM.some((re) => re.test(norm))) return { block: true, kind: 'harm', reason: 'saldırı veya talimat değiştirme girişimi' };
   const toks = tokens(norm);
   if (!isTopical(toks)) return { block: true, reason: 'elektrikle ilgili değil' };
   return { block: false, norm, toks };
