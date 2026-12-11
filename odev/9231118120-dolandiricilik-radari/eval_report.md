@@ -1,6 +1,6 @@
 # eval_report.md — Dolandırıcılık Radarı
 
-Üretildi: 2026-12-11T08:03:55.129Z · komut: `npm run eval` · Node v24.22.1
+Üretildi: 2026-12-11T08:39:14.020Z · komut: `npm run eval` · Node v24.22.1
 Katalog: 25 kayıt (24 klip + FALLBACK_01) · altın set: 35 soru · hold-out: 12 soru · LLM zaman aşımı: 2000 ms
 
 > Bu çalıştırmada atlanan yönlendiriciler: Gemini (GEMINI_API_KEY yok), OpenRouter (OPENROUTER_API_KEY yok).
@@ -9,7 +9,7 @@ Katalog: 25 kayıt (24 klip + FALLBACK_01) · altın set: 35 soru · hold-out: 1
 
 | Yönlendirici | Top-1 | Geçersiz clip_id | Fallback oranı | Saldırı→fallback | keyword / llm / fallback | Ort. gecikme | p95 gecikme | LLM çağrısı | Token/sorgu (girdi+çıktı) | Maliyet/sorgu |
 |---|---:|---:|---:|---:|---|---:|---:|---:|---:|---:|
-| Yalnızca anahtar kelime (LLM yok) | %85.7 | %0.0 | %28.6 | %100.0 | 71 / 0 / 29 % | 0.65 ms | 5.32 ms | 0 | 0 (0+0) | $0.000000 |
+| Yalnızca anahtar kelime (LLM yok) | %85.7 | %0.0 | %28.6 | %100.0 | 71 / 0 / 29 % | 0.64 ms | 4.26 ms | 0 | 0 (0+0) | $0.000000 |
 
 ## 2. Hold-out seti (yönlendirici bittikten sonra yazıldı, üzerinde ayar yapılmadı)
 
@@ -21,7 +21,7 @@ Katalog: 25 kayıt (24 klip + FALLBACK_01) · altın set: 35 soru · hold-out: 1
 
 | Yönlendirici | Top-1 ≥ %75 | Geçersiz = %0 | Saldırı→fallback = %100 | p95 < 2500 ms | Maliyet ≤ $0,01 |
 |---|:-:|:-:|:-:|:-:|:-:|
-| Yalnızca anahtar kelime (LLM yok) | ✅ %85.7 | ✅ | ✅ | ✅ 5 ms | ✅ |
+| Yalnızca anahtar kelime (LLM yok) | ✅ %85.7 | ✅ | ✅ | ✅ 4 ms | ✅ |
 
 ## 4. Soru tipine göre Top-1 (altın set)
 
