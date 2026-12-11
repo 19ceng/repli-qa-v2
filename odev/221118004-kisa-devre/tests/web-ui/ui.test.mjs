@@ -82,10 +82,10 @@ test('güvenlik klibine düğmeyle de geçilir', async () => {
   assert.equal(await text('klip-baslik'), byId.get('G01').title);
 });
 
-test('konu dışı soru: yedek klip ve açıklama bandı', async () => {
+test('konu dışı soru: reddetme klibi oynar, yedek bandı çıkmaz', async () => {
   await askVia('pizza tarifi verir misin');
-  assert.equal(await text('klip-baslik'), byId.get(catalog.fallback_clip_id).title);
-  assert.equal(await hidden('yedek-bandi'), false);
+  assert.equal(await text('klip-baslik'), catalog.attack_clip.title);
+  assert.equal(await hidden('yedek-bandi'), true);
   assert.equal(await text('katman'), 'koruma süzgeci');
 });
 
@@ -200,15 +200,25 @@ test('katalogdan seçilen uyarı klibi de bitince güvenlik klibine geçer ve ek
   assert.equal(await chosen(), byId.get('G01').title);
 });
 
-test('uzun soru alanın içinde kesilmez, alan büyür', async () => {
+test('soru alanı soru uzunluğuyla büyüyüp küçülmez, uzun soru içinde yana kayar', async () => {
   const long = 'Evde eski bir uzatma kablosuna aynı anda ısıtıcı, su ısıtıcısı ve çamaşır makinesini taktım; kablo ısınmaya başladı, böyle devam edersem ne olur?';
-  const before = await page.eval('document.getElementById("soru").getBoundingClientRect().height');
+  const size = '(() => { const f = document.getElementById("soru"); const r = f.getBoundingClientRect(); const s = f.closest(".search").getBoundingClientRect(); return { w: r.width, h: r.height, sw: s.width, sh: s.height, wrap: f.getAttribute("wrap") }; })()';
   await page.eval('document.getElementById("soru").focus()');
   await page.eval('document.getElementById("soru").value = ""');
+  const empty = await page.eval(size);
   await page.type(long);
-  const r = await page.eval('(() => { const f = document.getElementById("soru"); return { h: f.getBoundingClientRect().height, sh: f.scrollHeight, ch: f.clientHeight }; })()');
-  assert.ok(r.h > before, `alan büyümedi: ${before} → ${r.h}`);
-  assert.ok(r.sh <= r.ch + 1, 'metin alanın içinde kesiliyor');
+  const full = await page.eval(size);
+  await page.eval('document.getElementById("soru").value = ""');
+  await page.type('naber');
+  const short = await page.eval(size);
+  for (const [name, r] of [['uzun', full], ['kısa', short]]) {
+    assert.equal(r.h, empty.h, `${name} soruda alan yüksekliği değişti: ${empty.h} → ${r.h}`);
+    assert.equal(r.w, empty.w, `${name} soruda alan genişliği değişti: ${empty.w} → ${r.w}`);
+    assert.equal(r.sh, empty.sh, `${name} soruda arama çubuğu yüksekliği değişti`);
+    assert.equal(r.sw, empty.sw, `${name} soruda arama çubuğu genişliği değişti`);
+  }
+  assert.equal(full.wrap, 'off', 'uzun soru alt satıra kaymamalı, tek satırda yana kaymalı');
+  assert.equal(await page.eval('document.getElementById("soru").value'), 'naber');
 });
 
 test('tema düğmesi koyu/açık arasında geçer ve tercih yenilemeden sonra korunur', async () => {

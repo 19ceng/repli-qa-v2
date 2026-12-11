@@ -88,13 +88,13 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 400 1rem/1.6 
 
 h1 { margin: 0; font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.1; }
 
-/* Question field: grows with the question instead of cutting it off. */
+/* Question field: one fixed line like a search bar; a long question scrolls sideways inside it. */
 .ask { margin-top: 20px; }
 .search { display: flex; align-items: flex-end; gap: 8px; padding: 5px 5px 5px 16px; border: 1px solid var(--line); border-radius: 28px; background: var(--surface); box-shadow: var(--shadow); }
 .search:focus-within { box-shadow: 0 0 0 1.5px var(--text-3), var(--shadow); }
 .search:has([aria-invalid="true"]) { border-color: var(--bad); }
 .search-ic { flex: none; align-self: flex-start; margin-top: 13px; color: var(--text-3); }
-.search textarea { flex: 1; min-width: 0; min-height: 46px; max-height: 9rem; padding: 11px 0; border: 0; resize: none; overflow-y: auto; background: transparent; color: var(--text); font: inherit; font-size: 1rem; line-height: 1.5; field-sizing: content; }
+.search textarea { flex: 1; min-width: 0; height: 46px; padding: 11px 0; border: 0; resize: none; overflow: hidden; white-space: pre; background: transparent; color: var(--text); font: inherit; font-size: 1rem; line-height: 1.5; }
 .search textarea:focus, .search textarea:focus-visible { outline: 0; }
 .search textarea::placeholder { color: var(--text-3); }
 

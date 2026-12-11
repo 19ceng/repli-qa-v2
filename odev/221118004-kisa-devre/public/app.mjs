@@ -143,13 +143,6 @@ function validate(value) {
   return !message;
 }
 
-// The question field grows with long questions instead of hiding them.
-function autosize() {
-  const field = $('soru');
-  field.style.height = 'auto';
-  field.style.height = `${field.scrollHeight}px`;
-}
-
 /* ---------- Catalog dropdown (ARIA listbox with aria-activedescendant) ---------- */
 
 const options = () => [...$('katalog').querySelectorAll('[role="option"]')];
@@ -281,7 +274,6 @@ function bind() {
       $('ask').requestSubmit();
     }
   });
-  $('soru').addEventListener('input', autosize);
   $('soru').addEventListener('blur', () => {
     if ($('soru').getAttribute('aria-invalid') === 'true') validate($('soru').value.trim());
   });
@@ -295,7 +287,6 @@ function bind() {
     b.textContent = q;
     b.addEventListener('click', () => {
       $('soru').value = q;
-      autosize();
       validate(q);
       if (catalog) ask(q);
     });
