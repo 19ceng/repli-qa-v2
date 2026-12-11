@@ -3,7 +3,7 @@
 const $ = (id) => document.getElementById(id);
 const MIN_WAIT_MS = 1100; // keep the waiting loop visible long enough to be seen
 const CLIENT_TIMEOUT_MS = 6000;
-const IDLE_TEXT = 'Bir durum yazdığında burada, seçilen klip oynayacak.';
+const IDLE_TEXT = 'Sorunu yaz; seçilen klip burada, tam ilgili saniyeden oynar.';
 
 let catalog = null;
 
@@ -18,9 +18,8 @@ async function loadCatalog() {
     $('cat-count').textContent = n;
     $('cat-count-top').textContent = n;
     $('cat-list').innerHTML = catalog.clips
-      .map((c) => `<li data-id="${c.clip_id}"><span class="t">${escapeHtml(c.title)}</span>`
-        + `<span class="d">${c.end_s - c.start_s} sn</span>`
-        + `<span class="m">${c.clip_id} · ${escapeHtml(c.channel || '')}</span></li>`)
+      .map((c) => `<li data-id="${c.clip_id}" title="${c.clip_id} · ${escapeHtml(c.channel || '')}">`
+        + `<span>${escapeHtml(c.title)}</span><span class="m">${c.end_s - c.start_s} sn</span></li>`)
       .join('');
   } catch {
     $('cat-count').textContent = '?';
@@ -30,7 +29,7 @@ async function loadCatalog() {
 // Mark the decision path in the "Nasıl karar verir" column.
 const GUARD_REASON = /^(Boş|Girdi \d+|Prompt injection|Kötüye kullanım)/;
 const LAYER_LABEL = {
-  guard: 'I → IV · ön katman reddetti',
+  guard: 'I · ön katman reddetti',
   keyword: 'II · anahtar kelime',
   llm: 'III · Gemini seçti',
   fallback: 'IV · güvenli klip',
