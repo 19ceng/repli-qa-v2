@@ -83,6 +83,32 @@ cp odev/241478067-lehim-acil/tools/pre-commit .git/hooks/pre-commit
   her davranış için önce kırmızı test, sonra yeşil kod commit'i görünür (`git log --oneline`).
 - Golden set değişiklikleri de bir test dosyası değişikliğidir. Her biri PR açıklamasında listelenir.
 
+## Ödev 10 · Lehim Teşhis Ağacı (Mermaid)
+
+**Canlı:** https://repli-qa-lehim.vercel.app/teshis
+
+- **Fikir:** Gerçek bir lehim hatasında genelde birden çok belirti aynı anda görülür. Kullanıcı belirtileri
+  işaretler, kart tipini (delikli/SMD) ve havya tipini (ayarlı/ayarsız) seçer. Sayfa bunlardan sıralı bir
+  onarım planı üretir ve **Mermaid** (~80k★) ile akış şeması olarak çizer. Her adım, Ödev 9 kataloğundaki
+  gerçek bir video klibine bağlıdır: "▶ Klibi oynat" butonu YouTube'u tam o saniyeden açar.
+- **Neden demo değil:** Mermaid'e elle diyagram yazılmıyor. Diyagram metni, `teshis.json` kural tablosundan
+  `src/diagnose.py` ile **programla** üretiliyor.
+- **Determinizm sözleşmesi (SPEC 10.2):**
+  - Adımlar şu sırayla dizilir: aşama → belirti önceliği → belirti içindeki sıra → clip_id.
+  - Aynı klip bir kez yazılır. Son adım her zaman süreklilik testidir.
+  - Belirtiler hangi sırayla seçilirse seçilsin çıktı byte byte aynıdır.
+  - Sayfa, Mermaid metninin SHA-256 parmak izini gösterir. Aynı seçim her zaman aynı izi verir.
+- **Güvenlik:**
+  - Diyagram etiketleri yalnızca güvenilir JSON'dan gelir ve kaçışlanır.
+  - Serbest metin yalnızca belirti kimliklerine eşlenir; diyagrama hiçbir zaman ham olarak girmez.
+  - Mermaid `securityLevel: 'strict'` ile çalışır ve sürümü 11.17.2'de sabittir.
+- **API:** `GET /api/diagnose?s=kopru,mat_gri&kart=smd&havya=ayarli&q=serbest metin` (`?meta=1` belirti
+  listesini verir).
+- **Test:** `python -m unittest discover -s tests -q` (33 test).
+  - Ödev 10'un testleri `tests/test_diagnose.py` dosyasındadır: determinizm, katalog bütünlüğü, sıralama,
+    bağlam dalı, Mermaid güvenliği, serbest metin eşlemesi.
+  - Testler önce kırmızı commit edildi (75fa056), kod sonra geldi (93e256a).
+
 ## AI Ajan Beyanı
 
 - **Araç ve kapsam:** Claude Code (Opus 5.5) ile SPEC, karar katmanı, LLM seçicileri, serverless fonksiyon,
@@ -100,6 +126,11 @@ cp odev/241478067-lehim-acil/tools/pre-commit .git/hooks/pre-commit
   - Bu yüzden ≤3 harfli etiket kelimeleri artık tam eşleşme ister ve POMPA_01 etiketleri daraltıldı.
 - **Ajanın yakaladığı hata 3 (bozuk veri):** altyazıdan türetilen bir etiket bozuk karakterle
   (`re�ine`) kataloğa girmişti. Normalizasyon testi sırasında bulunup silindi.
+- **Ajanın yakaladığı hata 4 (Ödev 10, yanlış veri yapısı varsayımı):**
+  - Kırmızı testlerde `CATALOG` bir liste sanılmıştı (`{c["clip_id"] for c in CATALOG}`). Oysa `CATALOG`,
+    `clip_id -> klip` sözlüğüdür.
+  - Hata ilk çalıştırmada `TypeError` olarak görüldü. Test satırı `set(CATALOG)` olarak düzeltildi.
+  - Kırmızı commit'ten sonraki bu tek test değişikliği PR'da belirtilmiştir.
 - **Bilinen sınır:** anahtar kelime katmanı golden sette tek başına %80 Top-1 alıyor.
   - Hataların çoğu, genel "iyi lehim" klibinin özel sorun klipleriyle berabere kalması ve yazım varyantlarıdır
     ("çekmiyo", "sökemiyorum").
