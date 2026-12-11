@@ -10,8 +10,9 @@ async function loadCatalog() {
   try {
     catalog = await (await fetch('catalog.json')).json();
     $('cat-count').textContent = catalog.clips.length - 1;
+    $('pill-count').textContent = catalog.clips.length - 1;
     $('cat-list').innerHTML = catalog.clips
-      .map((c) => `<li><code>${c.clip_id}</code> ${escapeHtml(c.title)} (${c.end_s - c.start_s} sn)</li>`)
+      .map((c) => `<li><code>${c.clip_id}</code>${escapeHtml(c.title)} <small>· ${escapeHtml(c.channel || '')} · ${c.end_s - c.start_s} sn</small></li>`)
       .join('');
   } catch {
     $('cat-count').textContent = '?';
@@ -22,7 +23,23 @@ function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
 }
 
+// Light up the decision pipeline: which layer decided, which ones the question passed through.
+const GUARD_REASON = /^(Boş|Girdi \d+|Prompt injection|Kötüye kullanım)/;
+function showPipeline(r) {
+  let active = [];
+  let passed = [];
+  if (r && r.layer === 'keyword') { passed = ['guard']; active = ['keyword']; }
+  else if (r && r.layer === 'llm') { passed = ['guard', 'keyword']; active = ['llm']; }
+  else if (r && GUARD_REASON.test(r.reason || '')) { active = ['guard', 'fallback']; }
+  else if (r) { passed = ['guard', 'keyword', 'llm']; active = ['fallback']; }
+  for (const li of document.querySelectorAll('#pipeline li')) {
+    li.classList.toggle('active', active.includes(li.dataset.step));
+    li.classList.toggle('passed', passed.includes(li.dataset.step));
+  }
+}
+
 function setWaiting(on, text) {
+  showPipeline(null);
   $('radar').classList.toggle('busy', on);
   $('radar').classList.remove('hidden');
   $('player').classList.add('hidden');
@@ -71,16 +88,17 @@ function play(r) {
   $('r-title').textContent = c.title;
   const badge = $('r-layer');
   badge.className = `badge ${r.layer}`;
-  badge.textContent = `katman: ${r.layer}`;
-  $('r-latency').textContent = `karar: ${r.latency_ms} ms`;
-  $('r-conf').textContent = `güven: ${Number(r.confidence ?? 0).toFixed(2)}`;
+  badge.textContent = r.layer;
+  $('r-latency').textContent = `${r.latency_ms} ms`;
+  $('r-conf').textContent = Number(r.confidence ?? 0).toFixed(2);
   const cost = r.usage?.cost_usd ?? 0;
-  $('r-cost').textContent = `maliyet: $${cost.toFixed(6)}`;
+  $('r-cost').textContent = `$${cost.toFixed(6)}`;
   $('r-reason').textContent = r.reason || '';
-  const link = `${c.source_url}&t=${c.start_s}s`;
-  $('r-src').href = link;
-  $('r-src').textContent = `${c.channel || 'YouTube'}: ${c.source_title || c.source_url}`;
-  $('r-range').textContent = `${fmt(c.start_s)}–${fmt(c.end_s)} (${c.end_s - c.start_s} sn)`;
+  $('r-src').href = `${c.source_url}&t=${c.start_s}s`;
+  $('r-channel').textContent = c.channel || 'YouTube';
+  $('r-srctitle').textContent = c.source_title || c.source_url;
+  $('r-range').textContent = `${fmt(c.start_s)}–${fmt(c.end_s)} · ${c.end_s - c.start_s} sn`;
+  showPipeline(r);
   $('r-transcript').textContent = c.transcript;
   $('result').classList.remove('hidden');
 }
