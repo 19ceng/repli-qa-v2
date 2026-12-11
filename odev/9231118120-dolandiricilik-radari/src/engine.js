@@ -1,5 +1,6 @@
 // Decision engine (JEV System One): pick ONE clip from the catalog, never generate an answer.
 // Layers: deterministic pre-layer -> keyword layer -> light LLM selector -> safe fallback.
+import { guard } from './prelayer.js';
 
 const DEFAULT_TIMEOUT_MS = 2000;
 
@@ -48,7 +49,9 @@ export function createEngine({ catalog, selector = null, timeoutMs = DEFAULT_TIM
 
   async function decide(query) {
     const t0 = performance.now();
-    return askLlm(t0, query);
+    const blocked = guard(query);
+    if (blocked) return toFallback(t0, blocked.reason, 1);
+    return askLlm(t0, String(query).trim());
   }
 
   return { decide, options };
