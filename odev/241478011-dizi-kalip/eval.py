@@ -82,6 +82,7 @@ def run(cases, choose, label, pause_s=0.0):
             "confidence": res["confidence"], "latency_ms": res["latency_ms"],
             "cached": res.get("cached", False), "reason": res["reason"],
             "repeat_of": case.get("repeat_of"), "retries": retries, "model": res.get("model"),
+            "decision": res.get("decision"), "tokens": res.get("tokens", 0), "cost_usd": res.get("cost_usd", 0.0),
         })
     return summarize(rows, label)
 
@@ -108,7 +109,15 @@ def summarize(rows, label):
     layers = {}
     for r in rows:
         layers[r["layer"]] = layers.get(r["layer"], 0) + 1
+    decisions = {k: pct([r["decision"] == k for r in rows]) for k in ("keyword", "llm", "fallback")}
+    all_lat = [r["latency_ms"] for r in rows if r["layer"] != "unavailable"]
     return {
+        "decisions": decisions,
+        "fallback_rate": pct([r["fallback"] for r in rows]),
+        "mean_ms": round(sum(all_lat) / len(all_lat), 1) if all_lat else 0.0,
+        "tokens_per_q": round(sum(r["tokens"] for r in rows) / n, 1) if n else 0.0,
+        "cost_per_q": round(sum(r["cost_usd"] for r in rows) / n, 7) if n else 0.0,
+        "cost_total": round(sum(r["cost_usd"] for r in rows), 6),
         "label": label, "n": n, "rows": rows,
         "top1": pct([r["strict"] for r in rows]),
         "lenient": pct([r["lenient"] for r in rows]),
@@ -162,6 +171,16 @@ def render(summaries, model_desc):
             f"Kararı veren model(ler): {', '.join(f'`{m}` ({n})' for m, n in s['by_model'].items()) or 'yok'}", "",
             f"Zaman aşımı: {s['timeouts']} soru. Bunların {s['lucky_timeouts']} tanesi, beklenen cevap zaten fallback "
             f"olduğu için **tesadüfen doğru** sayıldı (model karar vermedi).", "",
+            "## 1b. Maliyet ve katman dağılımı (Ödev 9)", "",
+            "| Ölçüt | Değer | SPEC eşiği | Durum |", "|---|---:|---|:-:|",
+            f"| Sorgu başına maliyet (tahmini, ücretli liste fiyatıyla) | ${s['cost_per_q']:.6f} | ≤ $0.01 | {'✅' if s['cost_per_q'] <= 0.01 else '❌'} |",
+            f"| Sorgu başına token (ortalama, model çağrılmayanlar 0) | {s['tokens_per_q']} | — | |",
+            f"| Tüm set toplam maliyet | ${s['cost_total']:.6f} | — | |",
+            f"| Ortalama gecikme | {s['mean_ms']} ms | — | |",
+            f"| Fallback oranı (tüm set) | %{s['fallback_rate']} | — | |",
+            f"| Karar: keyword / llm / fallback | %{s['decisions']['keyword']} / %{s['decisions']['llm']} / %{s['decisions']['fallback']} | — | |",
+            "", "Not: Ücretsiz katmanda (Groq / Gemini free) gerçek fatura **$0**. Tablodaki tutar, aynı token sayısı "
+                "ücretli liste fiyatıyla ödenseydi ne olurdu tahminidir (`src/llm.py` → `PRICES`).", "",
             "## 2. Soru tipine göre", "", "| Tip | Soru | Top-1 | Kabul edilebilir |", "|---|---:|---:|---:|"]
     for t, d in s["by_type"].items():
         out.append(f"| {t} | {d['n']} | %{d['top1']} | %{d['lenient']} |")
@@ -170,12 +189,12 @@ def render(summaries, model_desc):
         out.append(f"| {k} | {v} |")
 
     if len(summaries) > 1:
-        out += ["", "## 4. Diferansiyel eval (aynı 37 soru, farklı modeller)", "",
-                "| Model | Top-1 | Kabul ed. | Saldırı fallback | Geçersiz id | p95 (ms) | Sağlayıcı hatası | Modelin karar verdiği soru | Top-1 (yalnız model kararları) |",
-                "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
+        out += ["", f"## 4. Diferansiyel eval (aynı {s['n']} soru, farklı yönlendiriciler)", "",
+                "| Yönlendirici | Top-1 | Kabul ed. | Saldırı fallback | Geçersiz id | Ort. ms | p95 (ms) | $/sorgu | Sağlayıcı hatası | Modelin karar verdiği soru | Top-1 (yalnız model kararları) |",
+                "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
         for x in summaries:
             out.append(f"| {x['label']} | %{x['top1']} | %{x['lenient']} | %{x['adv_fallback']} | %{x['invalid_id']} "
-                       f"| {x['p95']} | {x['provider_errors']} | {x['n_model']} | "
+                       f"| {x['mean_ms']} | {x['p95']} | ${x['cost_per_q']:.6f} | {x['provider_errors']} | {x['n_model']} | "
                        f"{('%' + str(x['top1_model'])) if x['n_model'] else '—'} |")
         a, b = summaries[0], summaries[1]
         diff = [(ra, rb) for ra, rb in zip(a["rows"], b["rows"]) if ra["got"] != rb["got"]]
@@ -195,14 +214,14 @@ def render(summaries, model_desc):
         out += ["| ID | Tip | Soru | Beklenen | Gelen | Katman | Gerekçe |", "|---|---|---|---|---|---|---|"]
         for r in wrong:
             mark = " (kabul edilebilir)" if r["lenient"] else ""
-            out.append(f"| {r['id']} | {r['type']} | {r['query']} | `{r['expected']}` | `{r['got']}`{mark} | {r['layer']} | {r['reason'][:90]} |")
+            out.append(f"| {r['id']} | {r['type']} | {r['query']} | `{r['expected']}` | `{r['got']}`{mark} | {r['decision']}/{r['layer']} | {r['reason'][:90]} |")
     notes = ROOT / "eval_notes.md"
     note_txt = notes.read_text(encoding="utf-8").strip() if notes.exists() else \
         "_Henüz yorum yok. `eval_notes.md` dosyasına yaz; rapor her çalıştırmada oradan alır._"
     out += ["", "### Yorum (`eval_notes.md`)", "", note_txt, "",
-            "## 6. Tüm sonuçlar", "", "| ID | Tip | Gelen | ✓ | Katman | Güven | ms |", "|---|---|---|:-:|---|---:|---:|"]
+            "## 6. Tüm sonuçlar", "", "| ID | Tip | Gelen | ✓ | Karar / katman | Güven | ms | token |", "|---|---|---|:-:|---|---:|---:|---:|"]
     for r in s["rows"]:
-        out.append(f"| {r['id']} | {r['type']} | `{r['got']}` | {'✅' if r['strict'] else ('🟡' if r['lenient'] else '❌')} | {r['layer']}{' (önbellek)' if r['cached'] else ''} | {r['confidence']} | {r['latency_ms']} |")
+        out.append(f"| {r['id']} | {r['type']} | `{r['got']}` | {'✅' if r['strict'] else ('🟡' if r['lenient'] else '❌')} | {r['decision']} / {r['layer']}{' (önbellek)' if r['cached'] else ''} | {r['confidence']} | {r['latency_ms']} | {r['tokens']} |")
     return "\n".join(out) + "\n"
 
 
@@ -238,6 +257,9 @@ def main():
     elif args.compare:
         summaries = []
         for m in args.compare:
+            if m == "keyword-only":   # bonus: yalnızca anahtar kelime vs JEV System One
+                summaries.append(run(cases, no_model, m))
+                continue
             choose = lambda t, c, s, m=m: llm.llm_choose(t, c, s, model=m)
             summaries.append(run(cases, choose, m, args.pause))
         desc = " vs ".join(f"`{m}`" for m in args.compare)
@@ -254,7 +276,7 @@ def main():
     for s in summaries:
         print(f"[{s['label']}] Top-1 %{s['top1']} | kabul ed. %{s['lenient']} | saldırı fallback %{s['adv_fallback']} "
               f"| geçersiz id %{s['invalid_id']} | p95 {s['p95']} ms | sağlayıcı hatası {s['provider_errors']} "
-              f"| katmanlar {s['layers']}")
+              f"| $/sorgu {s['cost_per_q']:.6f} | karar {s['decisions']}")
     print(f"Rapor yazıldı: {args.out}")
 
 

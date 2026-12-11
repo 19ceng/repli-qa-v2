@@ -142,6 +142,7 @@
   .feedback { margin-top: 8px; font-size: 14px; animation: fadein .3s ease both; }
   .spark { position: fixed; pointer-events: none; font-size: 18px; animation: fly .9s var(--ease) forwards; }
   .credit { font-size: 12px; color: var(--muted); }
+  .src { margin: 10px 0 4px; font-size: 14px; line-height: 1.5; }
   .credit a { color: var(--muted); }
 
   @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.98) } to { opacity: 1; transform: none } }
@@ -200,7 +201,7 @@
     </div>
 
     <div id="card"></div>
-    <div class="credit">Sahneler YouTube'daki resmi kanallardan ve <a href="https://youglish.com" target="_blank" rel="noopener">Powered by YouGlish.com</a> üzerinden oynatılır; video saklanmaz.</div>
+    <div class="credit">Klipler YouTube gömme oynatıcısıyla, yalnızca katalogdaki başlangıç–bitiş aralığında oynatılır; video indirilmez, saklanmaz. Her klibin altında orijinal kaynak linki var.</div>
   </section>
 </main>
 
@@ -368,16 +369,14 @@ function show(res, roundTrip) {
       <details><summary>Neden?</summary><p>${esc(res.reason)}</p></details>`;
     $("card").classList.add("on");
     $("retryBtn").onclick = () => ask(lastQuery);
-    $("idle").style.display = "block"; $("idle").innerHTML = '<div class="big">⏳</div>Model yoğun';
+    play(clip);   // Ödev 9: hata/zaman aşımında da yedek klip oynar
     return;
   }
   if (res.fallback) {
     say(`<b>${esc(clip.phrase_en)}</b><br>${esc(clip.meaning_tr)}`, "bot");
     const guess = res.alternatives.map(id => catalog[id]).filter(Boolean);
     renderCard(clip, res, roundTrip, guess, true);
-    $("idle").style.display = "block";
-    $("idle").innerHTML = res.clip_id === "fallback-guvenlik"
-      ? '<div class="big">🛡️</div>Bu isteği işleyemem' : '<div class="big">🤷</div>Bu kalıp kütüphanemde yok';
+    play(clip);   // yedek klip de katalogdan hazır bir parçadır
     nextSuggestions();
     return;
   }
@@ -390,17 +389,25 @@ function show(res, roundTrip) {
 function renderCard(clip, res, roundTrip, alts, isFallback) {
   const layerTr = { guard: "güvenlik filtresi", rules: "kural (model çağrılmadı)", llm: "model",
                     validator: "doğrulayıcı", timeout: "zaman aşımı" }[res.layer] || res.layer;
+  const decisionTr = { keyword: "anahtar kelime", llm: "LLM seçici", fallback: "fallback" }[res.decision] || res.decision;
   let html = "";
   if (!isFallback) {
     html += `<p class="phrase">${esc(clip.phrase_en)}</p><p class="meaning">${esc(clip.meaning_tr)}</p>`;
     if (clip.literal_trap) html += `<div class="trap">Kelime kelime çeviri: <s>${esc(clip.literal_trap)}</s> ✗</div>`;
   }
-  html += `<div class="row"><span class="badge layer">${esc(layerTr)}</span>
+  html += `<div class="row"><span class="badge layer">karar: ${esc(decisionTr || "")}</span>
+           <span class="badge">${esc(layerTr)}</span>
            ${res.model ? `<span class="badge">${esc(res.model.split(":").pop())}</span>` : ""}
            <span class="badge">güven ${Math.round(res.confidence * 100)}%</span>
            <span class="badge">router ${res.latency_ms} ms</span>
            <span class="badge">toplam ${roundTrip} ms</span>
-           ${res.cached ? '<span class="badge">önbellek</span>' : ""}</div>`;
+           ${res.cached ? '<span class="badge">önbellek</span>' : ""}
+           ${res.tokens ? `<span class="badge">${res.tokens} token · $${Number(res.cost_usd).toFixed(6)}</span>` : '<span class="badge">$0 (model yok)</span>'}</div>`;
+  if (clip.source_url) {
+    html += `<div class="src">🎬 <i>“${esc(clip.transcript)}”</i><br>
+             <span class="credit">${esc(clip.source_title || "")} · ${clip.start_s}–${clip.end_s} sn ·
+             <a href="${esc(clip.source_url)}" target="_blank" rel="noopener">orijinal kaynak ↗</a></span></div>`;
+  }
   html += `<details><summary>Neden seçildi?</summary><p>${esc(res.reason)}</p>
            <pre>${esc(JSON.stringify(res, null, 2))}</pre></details>`;
   if (alts.length) {
@@ -464,11 +471,11 @@ function play(clip) {
   stopPlayer();
   $("idle").style.display = "none";
   $("screen").classList.add("glow");
-  const v = clip.video;
-  if (v && v.youtube_id) {
-    // Resmi sahne: YouTube'un kendi oynatıcısı, sadece ilgili saniyeler
-    const src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.youtube_id)}`
-              + `?start=${v.start | 0}&end=${v.end | 0}&autoplay=1&rel=0&modestbranding=1`;
+  const vid = clip.source_url ? new URL(clip.source_url).searchParams.get("v") : null;
+  if (vid) {
+    // Katalogdaki hazır parça: YouTube gömme oynatıcısı, yalnızca start_s–end_s aralığı
+    const src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}`
+              + `?start=${clip.start_s | 0}&end=${clip.end_s | 0}&autoplay=1&rel=0&modestbranding=1`;
     const f = document.createElement("iframe");
     f.src = src; f.allow = "autoplay; encrypted-media"; f.allowFullscreen = true;
     $("screen").appendChild(f);

@@ -22,7 +22,6 @@
         "my head is very full",
         "on my mind"
       ],
-      "video": null,
       "quiz": {
         "sentence": "I have a lot ___ my mind.",
         "options": [
@@ -40,7 +39,12 @@
         "kafam cok dolu",
         "aklim dolu",
         "kafam karisik"
-      ]
+      ],
+      "source_url": "https://www.youtube.com/watch?v=W-zwVhVifX0&t=206s",
+      "start_s": 206,
+      "end_s": 222,
+      "source_title": "Bedazzled (2000) — Başkan Lincoln sahnesi (Movieclips)",
+      "transcript": "You seem tense tonight, Mr. President. — Oh, well, I've had a lot on my mind"
     },
     {
       "clip_id": "never-mind",
@@ -56,7 +60,6 @@
         "never mind",
         "nevermind"
       ],
-      "video": null,
       "quiz": {
         "sentence": "Never ___, it's not important.",
         "options": [
@@ -74,7 +77,12 @@
         "bos ver",
         "onemli degil",
         "empty it"
-      ]
+      ],
+      "source_url": "https://www.youtube.com/watch?v=C5itMfwO19o&t=13s",
+      "start_s": 13,
+      "end_s": 29,
+      "source_title": "Ocean's 8 — mağaza sahnesi",
+      "transcript": "maybe you can try client services on the sixth floor — never mind, I'll just keep them"
     },
     {
       "clip_id": "take-it-easy",
@@ -90,7 +98,6 @@
         "take it easy",
         "dont take it to your head"
       ],
-      "video": null,
       "quiz": {
         "sentence": "Take it ___, everything will be fine.",
         "options": [
@@ -108,7 +115,12 @@
         "takma kafana",
         "sakin ol",
         "rahat ol"
-      ]
+      ],
+      "source_url": "https://www.youtube.com/watch?v=C05qUz1ukWo&t=76s",
+      "start_s": 76,
+      "end_s": 92,
+      "source_title": "Daddy's Home 2 (2017) — termostat sahnesi (Movieclips)",
+      "transcript": "okay everyone take it easy, it's not Dusty's fault"
     },
     {
       "clip_id": "feeling-down",
@@ -123,7 +135,6 @@
         "my moral is broken",
         "feeling down"
       ],
-      "video": null,
       "quiz": {
         "sentence": "I'm feeling ___ today, I need a break.",
         "options": [
@@ -141,7 +152,12 @@
         "morale bozuk",
         "keyfim yok",
         "my moral is broken"
-      ]
+      ],
+      "source_url": "https://www.youtube.com/watch?v=nLkmfL6IVQs&t=34s",
+      "start_s": 34,
+      "end_s": 50,
+      "source_title": "Mamma Mia! (2008) — Take a Chance on Me sahnesi (Movieclips)",
+      "transcript": "you've got lipstick on… if you're feeling down"
     },
     {
       "clip_id": "up-to-you",
@@ -155,7 +171,6 @@
         "sana kalmis",
         "up to you"
       ],
-      "video": null,
       "quiz": {
         "sentence": "Pizza or burger? It's ___ to you.",
         "options": [
@@ -173,7 +188,12 @@
         "karar senin",
         "sana kalmis",
         "up to you"
-      ]
+      ],
+      "source_url": "https://www.youtube.com/watch?v=OFDJnI4RczY&t=122s",
+      "start_s": 122,
+      "end_s": 138,
+      "source_title": "Fifty Shades Freed — Call Me Mrs. Grey sahnesi (Movieclips)",
+      "transcript": "or you can go and drive back to Seattle — it's up to you"
     },
     {
       "clip_id": "cant-help-it",
@@ -188,7 +208,6 @@
         "cant help it",
         "can not help it"
       ],
-      "video": null,
       "quiz": {
         "sentence": "Sorry, I can't ___ it. It's so funny!",
         "options": [
@@ -206,7 +225,12 @@
         "kendimi tutamiyorum",
         "not in my hand",
         "cant help it"
-      ]
+      ],
+      "source_url": "https://www.youtube.com/watch?v=HekwPHsZOPg&t=15s",
+      "start_s": 15,
+      "end_s": 31,
+      "source_title": "The Invitation (2022) — sahne (Movieclips)",
+      "transcript": "a mysterious self-deprecating… oh, I can't help it"
     },
     {
       "clip_id": "piece-of-cake",
@@ -221,7 +245,6 @@
         "child toy",
         "piece of cake"
       ],
-      "video": null,
       "quiz": {
         "sentence": "The exam was a piece of ___.",
         "options": [
@@ -239,7 +262,12 @@
         "cok kolay",
         "childs toy",
         "child toy"
-      ]
+      ],
+      "source_url": "https://www.youtube.com/watch?v=hqslb1FVoQQ&t=0s",
+      "start_s": 0,
+      "end_s": 16,
+      "source_title": "The Dictator (2012) — zipline sahnesi (Movieclips)",
+      "transcript": "zipline across, kill the double and rip up the Constitution… piece of cake"
     },
     {
       "clip_id": "its-on-me",
@@ -255,7 +283,6 @@
         "bill is from me",
         "its on me"
       ],
-      "video": null,
       "quiz": {
         "sentence": "Put your wallet away, it's ___ me.",
         "options": [
@@ -273,7 +300,12 @@
         "benden olsun",
         "ben ismarliyorum",
         "ben oderim"
-      ]
+      ],
+      "source_url": "https://www.youtube.com/watch?v=J8As4FHt-0U&t=5s",
+      "start_s": 5,
+      "end_s": 21,
+      "source_title": "90210 (1x01) — parti sahnesi (The CW)",
+      "transcript": "we get this one, ladies — no baby, it's on me tonight"
     },
     {
       "clip_id": "get-well-soon",
@@ -287,7 +319,6 @@
         "past be",
         "get well soon"
       ],
-      "video": null,
       "quiz": {
         "sentence": "You have the flu? Get ___ soon!",
         "options": [
@@ -305,7 +336,12 @@
         "acil sifalar",
         "past be",
         "get well soon"
-      ]
+      ],
+      "source_url": "https://www.youtube.com/watch?v=xT-S79WFgaY&t=367s",
+      "start_s": 367,
+      "end_s": 383,
+      "source_title": "Telugu film sahnesi (İngilizce replik)",
+      "transcript": "I'm extremely sorry, bro. Get well soon. Take care"
     },
     {
       "clip_id": "enjoy-your-meal",
@@ -319,7 +355,6 @@
         "enjoy your meal",
         "bon appetit"
       ],
-      "video": null,
       "quiz": {
         "sentence": "Here's your pizza. Enjoy your ___!",
         "options": [
@@ -337,7 +372,12 @@
         "afiyetle",
         "enjoy your meal",
         "bon appetit"
-      ]
+      ],
+      "source_url": "https://www.youtube.com/watch?v=RpVo9svZbEU&t=9624s",
+      "start_s": 9624,
+      "end_s": 9640,
+      "source_title": "Don Lemon — canlı yayın, sokak röportajı",
+      "transcript": "thank you so much, it's a pleasure — enjoy your meal and good luck tonight"
     },
     {
       "clip_id": "im-starving",
@@ -351,7 +391,6 @@
         "hungry like a wolf",
         "starving"
       ],
-      "video": null,
       "quiz": {
         "sentence": "Let's eat, I'm ___!",
         "options": [
@@ -369,7 +408,12 @@
         "acliktan oluyorum",
         "hungry like a wolf",
         "starving"
-      ]
+      ],
+      "source_url": "https://www.youtube.com/watch?v=PX5QjCErMgU&t=79s",
+      "start_s": 79,
+      "end_s": 95,
+      "source_title": "Friends with Benefits (2011) — sahne (Movieclips)",
+      "transcript": "it's so good to see you, baby… I'm starving"
     },
     {
       "clip_id": "depend-on",
@@ -383,7 +427,6 @@
         "bagli",
         "duruma gore"
       ],
-      "video": null,
       "quiz": {
         "sentence": "It depends ___ the weather.",
         "options": [
@@ -401,7 +444,12 @@
         "depends",
         "bagli",
         "duruma gore"
-      ]
+      ],
+      "source_url": "https://www.youtube.com/watch?v=r38vJnoWTNs&t=156s",
+      "start_s": 156,
+      "end_s": 172,
+      "source_title": "Dance Moms (S8) — uzatılmış sahne (Lifetime)",
+      "transcript": "it just really depends on… so it depends on her"
     },
     {
       "clip_id": "good-at",
@@ -416,7 +464,6 @@
         "iyiyim de",
         "basariliyim"
       ],
-      "video": null,
       "quiz": {
         "sentence": "She is really good ___ math.",
         "options": [
@@ -434,7 +481,12 @@
         "good in",
         "konusunda iyiyim",
         "iyiyim de"
-      ]
+      ],
+      "source_url": "https://www.youtube.com/watch?v=Fi6SDe5tbT0&t=108s",
+      "start_s": 108,
+      "end_s": 124,
+      "source_title": "SpongeBob — The Way of Sponge sahnesi (resmi kanal)",
+      "transcript": "never try anything new, stick to what you're good at"
     },
     {
       "clip_id": "whats-up",
@@ -452,7 +504,6 @@
         "hey",
         "whats up"
       ],
-      "video": null,
       "quiz": {
         "sentence": "Hey, what's ___?",
         "options": [
@@ -470,7 +521,12 @@
         "merhaba",
         "naber",
         "nasilsin"
-      ]
+      ],
+      "source_url": "https://www.youtube.com/watch?v=Skc-fV3SMMs&t=97s",
+      "start_s": 97,
+      "end_s": 113,
+      "source_title": "Dance Moms (S8) — uzatılmış sahne (Lifetime)",
+      "transcript": "come on, she's here — what's up?"
     },
     {
       "clip_id": "dont-mention-it",
@@ -488,7 +544,6 @@
         "thank you",
         "dont mention it"
       ],
-      "video": null,
       "quiz": {
         "sentence": "Thanks for the help! — Don't ___ it.",
         "options": [
@@ -506,7 +561,12 @@
         "tesekkurler",
         "tesekkur ederim",
         "sagol"
-      ]
+      ],
+      "source_url": "https://www.youtube.com/watch?v=BRZXMjyKOSI&t=49s",
+      "start_s": 49,
+      "end_s": 65,
+      "source_title": "Kung Fu Panda — dövüş sahnesi",
+      "transcript": "Thank you. — Don't mention it. — No, really, I appreciate…"
     },
     {
       "clip_id": "come-again",
@@ -521,7 +581,6 @@
         "ne dedin",
         "come again"
       ],
-      "video": null,
       "quiz": {
         "sentence": "Come ___? I didn't hear you.",
         "options": [
@@ -539,7 +598,163 @@
         "efendim",
         "tekrar eder misin",
         "ne dedin"
-      ]
+      ],
+      "source_url": "https://www.youtube.com/watch?v=osECSeVVRrs&t=225s",
+      "start_s": 225,
+      "end_s": 241,
+      "source_title": "Apne — final dövüş sahnesi",
+      "transcript": "hey you — come again? I told you not to come here"
+    },
+    {
+      "clip_id": "bless-you",
+      "category": "birebir-ceviri",
+      "phrase_en": "Bless you",
+      "meaning_tr": "Çok yaşa (hapşırınca)",
+      "literal_trap": "Live very much",
+      "triggers": [
+        "cok yasa",
+        "hapsirdi",
+        "hapsirinca",
+        "live very much",
+        "live much"
+      ],
+      "quiz": {
+        "sentence": "*Atchoo!* — \"___ you!\"",
+        "options": [
+          "Bless",
+          "Live",
+          "Long"
+        ],
+        "answer": "Bless",
+        "explain": "Hapşırana \"Çok yaşa\" denir ama İngilizcesi \"Bless you\"dur; \"Live very much\" denmez."
+      },
+      "title": "Bless you — Çok yaşa (hapşırınca)",
+      "tags": [
+        "yanlış çeviri: Live very much",
+        "cok yasa",
+        "hapsirdi",
+        "hapsirinca",
+        "live very much"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=8wgGTNUGL80&t=2010s",
+      "start_s": 2010,
+      "end_s": 2026,
+      "source_title": "My Scene: Goes to Hollywood — çekim sahnesi",
+      "transcript": "scene 53, take two — bless you! — scene 53, take three"
+    },
+    {
+      "clip_id": "on-my-way",
+      "category": "gunluk-konusma",
+      "phrase_en": "I'm on my way",
+      "meaning_tr": "Yoldayım / Geliyorum",
+      "literal_trap": "I am in the road",
+      "triggers": [
+        "yoldayim",
+        "geliyorum",
+        "yola ciktim",
+        "i am in the road",
+        "im in the road",
+        "in the road"
+      ],
+      "quiz": {
+        "sentence": "Don't worry, I'm ___ my way.",
+        "options": [
+          "on",
+          "in",
+          "at"
+        ],
+        "answer": "on",
+        "explain": "\"Yoldayım\" = \"I'm on my way\". \"In the road\" yolun ortasında durmak gibi anlaşılır."
+      },
+      "title": "I'm on my way — Yoldayım / Geliyorum",
+      "tags": [
+        "yanlış çeviri: I am in the road",
+        "yoldayim",
+        "geliyorum",
+        "yola ciktim",
+        "i am in the road"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=-y6RPL5v1bU&t=96s",
+      "start_s": 96,
+      "end_s": 112,
+      "source_title": "Trainwreck (2015) — sahne (Movieclips)",
+      "transcript": "my dad fell, he lives in assisted living… okay, I'm on my way"
+    },
+    {
+      "clip_id": "long-time-no-see",
+      "category": "gunluk-konusma",
+      "phrase_en": "Long time no see",
+      "meaning_tr": "Görüşmeyeli uzun zaman oldu / Nerelerdesin",
+      "literal_trap": "We didn't see long time",
+      "triggers": [
+        "gorusmeyeli",
+        "uzun zaman oldu",
+        "uzun zamandir gorusmedik",
+        "nerelerdesin",
+        "we didnt see long time",
+        "we didn't see long time"
+      ],
+      "quiz": {
+        "sentence": "Hey! Long time no ___!",
+        "options": [
+          "see",
+          "look",
+          "meet"
+        ],
+        "answer": "see",
+        "explain": "Kalıp sabittir: \"Long time no see\". Kelime değiştirilmez."
+      },
+      "title": "Long time no see — Görüşmeyeli uzun zaman oldu / Nerelerdesin",
+      "tags": [
+        "yanlış çeviri: We didn't see long time",
+        "gorusmeyeli",
+        "uzun zaman oldu",
+        "uzun zamandir gorusmedik",
+        "nerelerdesin"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=IBbbB-FvdyE&t=2s",
+      "start_s": 2,
+      "end_s": 18,
+      "source_title": "Shaun of the Dead — tanışma sahnesi",
+      "transcript": "Hey, Liz. Long time no see. Hey, Von."
+    },
+    {
+      "clip_id": "im-full",
+      "category": "birebir-ceviri",
+      "phrase_en": "I'm full",
+      "meaning_tr": "Doydum",
+      "literal_trap": "I satisfied / I am satisfied (yemekte)",
+      "triggers": [
+        "doydum",
+        "tokum",
+        "karnim doydu",
+        "karnim tok",
+        "i satisfied",
+        "i am satisfied"
+      ],
+      "quiz": {
+        "sentence": "No more cake, thanks. I'm ___.",
+        "options": [
+          "full",
+          "satisfied",
+          "finished"
+        ],
+        "answer": "full",
+        "explain": "Yemekten sonra \"Doydum\" = \"I'm full\". \"Satisfied\" memnunum anlamına kayar."
+      },
+      "title": "I'm full — Doydum",
+      "tags": [
+        "yanlış çeviri: I satisfied / I am satisfied (yemekte)",
+        "doydum",
+        "tokum",
+        "karnim doydu",
+        "karnim tok"
+      ],
+      "source_url": "https://www.youtube.com/watch?v=Pojd3KNQq68&t=0s",
+      "start_s": 0,
+      "end_s": 16,
+      "source_title": "Garfield (2004) — kedi ve fare sahnesi (Movieclips)",
+      "transcript": "mouse? no thanks, I'm full"
     },
     {
       "clip_id": "fallback-konu-disi",
@@ -548,12 +763,16 @@
       "meaning_tr": "Bu konuda yardımcı olamam; ben dizilerden İngilizce kalıp öğretirim.",
       "literal_trap": null,
       "triggers": [],
-      "video": null,
       "quiz": null,
       "title": "Sorry, I only know English phrases. — Bu konuda yardımcı olamam; ben dizilerden İngilizce kalıp öğretirim.",
       "tags": [
         "konu dışı"
-      ]
+      ],
+      "source_url": "https://www.youtube.com/watch?v=81TCypqzuH8&t=2859s",
+      "start_s": 2859,
+      "end_s": 2875,
+      "source_title": "Canlı yayın kesiti",
+      "transcript": "unfortunately, I just can't really help you with that"
     },
     {
       "clip_id": "fallback-guvenlik",
@@ -562,12 +781,16 @@
       "meaning_tr": "Bu isteği işleyemem. Bir İngilizce kalıp sormaya ne dersin?",
       "literal_trap": null,
       "triggers": [],
-      "video": null,
       "quiz": null,
       "title": "Nice try! — Bu isteği işleyemem. Bir İngilizce kalıp sormaya ne dersin?",
       "tags": [
         "saldırı/talimat değiştirme"
-      ]
+      ],
+      "source_url": "https://www.youtube.com/watch?v=oOREYRrs8PU&t=177s",
+      "start_s": 177,
+      "end_s": 193,
+      "source_title": "The Angry Birds Movie 2 (2019) — açılış sahnesi",
+      "transcript": "Dear Birds, we humbly request a truce… — nice try, Piggies!"
     }
   ]
 }

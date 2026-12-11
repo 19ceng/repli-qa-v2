@@ -24,3 +24,5 @@ Aynı set, farklı modeller ve farklı saatler: değişkenliği görmek için.
 | 2026-12-03 19:26 | --compare | `groq:qwen/qwen3.8-27b` | %91.9 | %100.0 | %0.0 | 2258.2 | 1 | 0 | qwen/qwen3.8-27b×16 |
 | 2026-12-03 19:31 | varsayılan | `groq:qwen/qwen3.8-27b` | %89.2 | %100.0 | %0.0 | 2504.2 | 3 | 0 | gemini-3.5-flash-lite×1, qwen/qwen3.8-27b×14 |
 | 2026-12-04 02:07 | varsayılan | `groq:qwen/qwen3.8-27b` | %91.9 | %100.0 | %0.0 | 2087.5 | 1 | 0 | gemini-3.5-flash-lite×2, qwen/qwen3.8-27b×14 |
+| 2026-12-11 21:34 | --rules-only | `rules-only` | %67.6 | %100.0 | %0.0 | 5.7 | 0 | 19 | — |
+| 2026-12-11 21:34 | --rules-only | `rules-only` | %69.0 | %100.0 | %0.0 | 0.9 | 0 | 20 | — |
