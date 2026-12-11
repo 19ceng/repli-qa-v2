@@ -18,7 +18,8 @@ test('her klip 10-60 saniye, kaynak linki ve altyazısı dolu', () => {
     const sure = k.end_s - k.start_s;
     assert.ok(sure >= 10 && sure <= 60, `${k.clip_id}: ${sure} sn`);
     assert.ok(k.end_s <= k.video_s, k.clip_id);
-    assert.match(k.source_url, /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/);
+    // Kendi ürettiğimiz klibin YouTube videosu yoktur, kaynağı bu PR'dır.
+    assert.match(k.source_url, k.video_id ? /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/ : /^https:\/\/github\.com\/19ceng\/repli-qa-v2\/pull\/43$/);
     assert.ok(k.title && k.transcript && k.tags.length, k.clip_id);
   }
 });
@@ -31,7 +32,7 @@ test('altın setteki her beklenen klip katalogda var', () => {
 
 test('kendi ürettiğimiz klip (Remotion): dosyası depoda, 10-60 saniye', () => {
   const bizim = katalog.clips.filter((k) => k.file);
-  assert.ok(bizim.some((k) => k.clip_id === 'STALL'));
+  for (const id of ['STALL', 'IHA_PARCALARI']) assert.ok(bizim.some((k) => k.clip_id === id), id);
   for (const k of bizim) {
     assert.match(k.file, /^klipler\/[\w-]+\.mp4$/);
     assert.ok(existsSync(new URL(`../${k.file}`, import.meta.url)), k.file);

@@ -65,7 +65,7 @@ K = [
  ("PIL_C_DEGERI","f8En2PA9CPM",398,457,"Pildeki C değeri ne demek?","lipo, c değeri, anlık akım, deşarj, mah, pil şişmesi","c degeri;30c;pil sis;lipo sis;batarya sis"),
  ("LIPO_SARJ","91MhgdJt5vs",687,737,"LiPo pil kaç amperde şarj edilir?","lipo şarj, amper, 4.2 volt, mah, şarj aleti","lipo sarj;pil sarj;batarya sarj;sarj amper"),
  ("FPV_NEDIR","FHuQ1O4s_vA",32,73,"FPV drone nedir, normal drone'dan farkı ne?","fpv, acro, manuel mod, gözlük, kameralı drone farkı","fpv nedir;fpv fark;acro;akro"),
- ("DRONE_PARCALARI","FHuQ1O4s_vA",90,149,"Drone'un içinde hangi parçalar var?","parçalar, gövde, motor, uçuş kontrolcüsü, esc, alıcı","drone parca;parcalari neler;ucus kontrol"),
+ ("DRONE_PARCALARI","FHuQ1O4s_vA",90,149,"Drone'un içinde hangi parçalar var?","parçalar, gövde, motor, uçuş kontrolcüsü, esc, alıcı","drone parca;dronun parca;ucus kontrol"),
  ("GORUNTU_SISTEMI","FHuQ1O4s_vA",158,201,"Analog mu dijital mi? FPV görüntü sistemi","analog, dji o4, walksnail, hdzero, gözlük, video verici","analog;goruntu sistem;walksnail;hdzero"),
  ("KUMANDA_SECIMI","FHuQ1O4s_vA",201,257,"İlk kumandayı nasıl seçerim?","kumanda seçimi, radiomaster, edgetx, hall sensör, mod 2","kumanda sec;kumanda al;hangi kumanda;radiomaster"),
  ("SIMULATOR","FHuQ1O4s_vA",258,309,"Önce simülatörde mi çalışmalıyım?","simülatör, liftoff, velocidrone, pratik, başlangıç","simulator;liftoff;velocidrone"),
@@ -102,6 +102,18 @@ for cid, v, bas, bit, baslik, etiket, anahtar in K:
     })
     if cid in BIZIM:
         klipler[-1]["file"], klipler[-1]["file_s"] = BIZIM[cid]
+klipler.append({
+    "clip_id": "IHA_PARCALARI", "title": "İHA'nın içinde hangi parçalar var? (parça parça söküm)",
+    "source_url": "https://github.com/19ceng/repli-qa-v2/pull/43", "video_id": "", "channel": "Kendi animasyonumuz",
+    "start_s": 0, "end_s": 59, "video_s": 59,
+    "transcript": "Kamera gimbali: İHA'nın gözü. Antenler: yerle konuşur. Üst kapak: elektroniği korur. Uçuş kontrol kartı: İHA'nın beyni. "
+                  "LiPo batarya: bütün sistemi besler. ESC: motorun hızını ayarlar. Motor ve itici pervane: İHA'yı ileri götürür. "
+                  "Kanatlar: kaldırma kuvvetini üretir. Kanatçık servosu: İHA'yı sağa sola yatırır. V kuyruk: yukarı aşağı ve sağa sola yönlendirir. "
+                  "Gövde: bütün parçaları bir arada tutar.",
+    "tags": ["sabit kanatlı iha", "söküm", "bileşenler", "iç yapı"],
+    "keywords": ["iha parca", "iha icinde", "ucak parca", "ucagin parca", "ifixit", "iha sok"],
+    "file": "klipler/iha-parcalari.mp4", "file_s": 59,
+})
 (KOK.parent / "catalog.json").write_text(
     json.dumps({"fallback_id": "FALLBACK_01", "clips": klipler}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
 print(len(klipler), "klip yazıldı")

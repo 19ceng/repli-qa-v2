@@ -51,7 +51,7 @@ for (const [soru, beklenen] of [
 }
 
 for (const soru of ["İHA'nın parçaları neler?", "İHA'nın içinde ne var?"]) {
-  test(`söküm videosu: ${soru}`, { todo: true }, async () => {
+  test(`söküm videosu: ${soru}`, async () => {
     const c = await karar(soru, { katalog, secici: yasakLLM });
     assert.equal(c.clip_id, 'IHA_PARCALARI');
   });

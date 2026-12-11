@@ -2,7 +2,7 @@
 
 **Canlı:** https://iha-rehberi.vercel.app · **Demo video:** https://iha-rehberi.vercel.app/demo.mp4
 
-Drone ve İHA sorularına cevap **üretmez**; 49 kayıtlık katalogdan doğru YouTube parçasını **seçer** ve tam aralığında oynatır.
+Drone ve İHA sorularına cevap **üretmez**; 50 kayıtlık katalogdan doğru video parçasını **seçer** ve tam aralığında oynatır.
 
 - Sözleşme ve eşikler: [SPEC.md](SPEC.md)
 - Ölçüm sonuçları: [eval_report.md](eval_report.md)
@@ -26,13 +26,22 @@ Gemini'den yalnızca `clip_id` ve `confidence` istenir. Ekrandaki "Neden bu klip
 ## Ölçümde ne gördük?
 Tutmayan tek eşik p95 gecikme. Neden, Gemini'nin ücretsiz katmanı: düşük hızda bile isteklerin yaklaşık üçte birini 6 saniye kadar bekletti. İlk sürümde (4 sn sınır, tek model) bu sorular yedeğe düşüyordu ve Top-1 %87-93 arasında oynuyordu. Sınır 7 saniyeye çıkarılıp ikinci model eklenince Top-1 %100 oldu; son iki ölçümde p95 4,8 ve 2,7 sn çıktı. Yani doğruluk için hızdan verildi.
 
-## Katalog nasıl damıtıldı?
-Konu başına Türkçe videolar `yt-dlp` ile arandı, altyazıları `youtube-transcript-api` ile zaman damgalı olarak indirildi. Altyazılar baştan sona okunup tek bir soruya cevap veren 10-60 saniyelik bölümler seçildi; başlangıç ve bitiş, cümlelerin altyazıdaki saniyelerine oturtuldu. Seçimler `araclar/damit.py` içindedir, betik bunlardan `catalog.json` üretir. 49 kaydın 4'ü (STALL, ELEVATOR, PUSULA_KALIBRASYON, FALLBACK_01) sitede oynatılarak kontrol edildi; kalan 45'in sınırı yalnızca altyazıya dayanır. Altyazıların çoğu YouTube'un otomatik altyazısı olduğu için `transcript` alanlarında yazım hataları vardır; bu alan seçimde kullanılmaz.
+Ölçüm 49 kayıtlık katalogla yapıldı; `IHA_PARCALARI` klibi sonradan eklendi.
 
-## Kendi klibimiz (Remotion)
-"Stall nedir?" sorusunda YouTube yerine `klipler/stall.mp4` oynar: 25 saniyelik, Remotion ile kodlanmış animasyon. Önceden üretildi, soru anında bir şey üretilmez. Havanın hareketi Joukowski kanadı çevresindeki akıştan hesaplanır; kopma girdapları ve kaldırma eğrisi temsilîdir. Kaynağı `remotion/` klasöründe:
+## Katalog nasıl damıtıldı?
+Konu başına Türkçe videolar `yt-dlp` ile arandı, altyazıları `youtube-transcript-api` ile zaman damgalı olarak indirildi. Altyazılar baştan sona okunup tek bir soruya cevap veren 10-60 saniyelik bölümler seçildi; başlangıç ve bitiş, cümlelerin altyazıdaki saniyelerine oturtuldu. Seçimler `araclar/damit.py` içindedir, betik bunlardan `catalog.json` üretir. YouTube kaynaklı 49 kaydın 4'ü (STALL, ELEVATOR, PUSULA_KALIBRASYON, FALLBACK_01) sitede oynatılarak kontrol edildi; kalan 45'in sınırı yalnızca altyazıya dayanır. Altyazıların çoğu YouTube'un otomatik altyazısı olduğu için `transcript` alanlarında yazım hataları vardır; bu alan seçimde kullanılmaz.
+
+## Kendi kliplerimiz (Remotion)
+İki soruda YouTube yerine Remotion ile kodlanmış kendi videomuz oynar. İkisi de önceden üretildi, soru anında bir şey üretilmez.
+
+| Soru | Video | İçerik |
+|---|---|---|
+| "İHA'nın parçaları neler?" | `klipler/iha-parcalari.mp4` (59 sn) | iFixit tarzı söküm: 3B İHA'nın 11 parçası tek tek ayrılır ve anlatılır |
+| "Stall nedir?" | `klipler/stall.mp4` (25 sn) | Kanat çevresindeki hava akışı; kopma girdapları ve kaldırma eğrisi temsilîdir |
+
+3B model gerçek bir İHA'nın ölçülü çizimi değil, temsilîdir. Kaynak kod `remotion/` klasöründe:
 ```bash
-cd remotion && npm install && npm run uret
+cd remotion && npm install && npm run uret:parcalar
 ```
 
 ## Regresyon: her commit'ten önce yeşil test

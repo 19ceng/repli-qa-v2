@@ -78,7 +78,7 @@
       <span id="durum" role="status">Sorunu bekliyorum</span>
     </div>
     <iframe id="oynatici" title="Seçilen video parçası" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen hidden></iframe>
-    <video id="video" title="Seçilen animasyon" controls playsinline hidden></video>
+    <video id="video" title="Seçilen animasyon" controls muted playsinline hidden></video>
   </div>
 
   <section id="sonuc" hidden>
@@ -97,13 +97,13 @@
   </section>
   </div>
 
-  <p class="not">Parçalar YouTube'daki özgün videolardan, kendi kanallarından oynar; stall animasyonunu Remotion ile biz hazırladık. Uçuş kuralları değişebilir; uçmadan önce SHGM'nin güncel duyurularına bak.</p>
+  <p class="not">Parçalar YouTube'daki özgün videolardan, kendi kanallarından oynar; stall ve İHA söküm animasyonlarını Remotion ile biz hazırladık. Uçuş kuralları değişebilir; uçmadan önce SHGM'nin güncel duyurularına bak.</p>
 </main>
 
 <script>
 const $ = (id) => document.getElementById(id);
 const KATMAN = { keyword: 'Anahtar kelime eşleşmesi (keyword)', llm: 'Gemini seçimi (llm)', fallback: 'Yedek klip (fallback)' };
-const ORNEK = ['Stall nedir?', 'Sinyal koparsa ne olur?', 'Nerede uçabilirim?', 'Pilin üstündeki 4S ne?'];
+const ORNEK = ['İHA\'nın parçaları neler?', 'Stall nedir?', 'Sinyal koparsa ne olur?', 'Nerede uçabilirim?', 'Pilin üstündeki 4S ne?'];
 const katalog = fetch('catalog.json').then((y) => y.json());
 const saat = (sn) => `${Math.floor(sn / 60)}:${String(sn % 60).padStart(2, '0')}`;
 let sonKlip;
@@ -160,8 +160,8 @@ async function sor(soru) {
   $('neden').textContent = c.reason;
   $('katman').textContent = KATMAN[c.layer];
   $('gecikme').textContent = `${c.latency_ms} ms`;
-  $('kaynak').textContent = k.file ? `Kendi animasyonumuz (bilgi: ${k.channel}, YouTube)` : `${k.channel}, YouTube`;
-  $('kaynak').href = `${k.source_url}&t=${k.start_s}s`;
+  $('kaynak').textContent = !k.video_id ? k.channel : k.file ? `Kendi animasyonumuz (bilgi: ${k.channel}, YouTube)` : `${k.channel}, YouTube`;
+  $('kaynak').href = k.video_id ? `${k.source_url}&t=${k.start_s}s` : k.source_url;
   $('sonuc').hidden = false;
   bekle(false);
   oynat(k);

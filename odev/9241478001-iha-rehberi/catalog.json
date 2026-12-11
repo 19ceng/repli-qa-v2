@@ -958,7 +958,7 @@
    ],
    "keywords": [
     "drone parca",
-    "parcalari neler",
+    "dronun parca",
     "ucus kontrol"
    ]
   },
@@ -1104,6 +1104,33 @@
     "titreme",
     "sarsinti"
    ]
+  },
+  {
+   "clip_id": "IHA_PARCALARI",
+   "title": "İHA'nın içinde hangi parçalar var? (parça parça söküm)",
+   "source_url": "https://github.com/19ceng/repli-qa-v2/pull/43",
+   "video_id": "",
+   "channel": "Kendi animasyonumuz",
+   "start_s": 0,
+   "end_s": 59,
+   "video_s": 59,
+   "transcript": "Kamera gimbali: İHA'nın gözü. Antenler: yerle konuşur. Üst kapak: elektroniği korur. Uçuş kontrol kartı: İHA'nın beyni. LiPo batarya: bütün sistemi besler. ESC: motorun hızını ayarlar. Motor ve itici pervane: İHA'yı ileri götürür. Kanatlar: kaldırma kuvvetini üretir. Kanatçık servosu: İHA'yı sağa sola yatırır. V kuyruk: yukarı aşağı ve sağa sola yönlendirir. Gövde: bütün parçaları bir arada tutar.",
+   "tags": [
+    "sabit kanatlı iha",
+    "söküm",
+    "bileşenler",
+    "iç yapı"
+   ],
+   "keywords": [
+    "iha parca",
+    "iha icinde",
+    "ucak parca",
+    "ucagin parca",
+    "ifixit",
+    "iha sok"
+   ],
+   "file": "klipler/iha-parcalari.mp4",
+   "file_s": 59
   }
  ]
 }
