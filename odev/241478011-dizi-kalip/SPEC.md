@@ -1,6 +1,10 @@
 # SPEC.md — Dizi Kalıp (`dizi-kalip`)
 
 > Bu belge kod yazılmadan **önce** yazıldı. Router, testler ve eval bu sözleşmeye göre yazılır.
+>
+> **v2 (Ödev 9, 11 Aralık 2026):** "Üretme, seç" kuralına göre güncellendi. v2 eşikleri (§5) ve `decision`,
+> `tokens`, `cost_usd` alanları, v2 kodundan **önce** bu dosyaya ve `tests/test_v2_decision.py`'ye yazıldı
+> (git geçmişinde önce kırmızı test commit'i, sonra kod commit'leri).
 
 ## 1. Sıra Dışı Eğitsel Alan
 
@@ -9,21 +13,24 @@
 Kalıbı aramazlar, çünkü var olduğunu bilmezler.
 
 **Çözüm:** Kullanıcı söylemek istediğini **Türkçe** ya da **kendi bozuk İngilizcesiyle** yazar.
-Router kapalı katalogdan doğru kalıbı seçer ve kalıbın **gerçekten söylendiği kısa bir sahneyi** oynatır:
-elle seçilmiş bir dizi sahnesi (Friends, The Office…) varsa o, yoksa YouGlish'in bulduğu gerçek bir konuşma
-videosundan yalnızca kalıbın geçtiği cümle (cümle bitince video durur). Ardından kısa bir boşluk
-doldurma sorusuyla kalıp pekiştirilir.
+Router kapalı katalogdan doğru klibi seçer ve kalıbın **gerçekten söylendiği 16 saniyelik dizi/film
+sahnesini** YouTube gömme oynatıcısıyla, katalogdaki `start_s`–`end_s` aralığında oynatır. Ardından
+önceden yazılmış kısa bir boşluk doldurma sorusuyla kalıp pekiştirilir. Soru anında hiçbir metin, ses
+ya da video üretilmez: cevap = katalogdaki hazır bir parça.
 
 Router **metin üretmez, seçer.** Kapsam dışındaki her şey güvenli fallback klibine gider.
 
-## 2. Katalog
+## 2. Katalog ve kaynak havuzu
 
-- Kaynak: `src/catalog.json` — 16 öğretim kalıbı + 2 fallback (`fallback-konu-disi`, `fallback-guvenlik`).
-- Kategoriler: `birebir-ceviri` (11), `edat` (2), `gunluk-konusma` (3), `fallback` (2).
-- Her kalıbın video alanı ya resmi YouTube sahnesidir (`youtube_id`, `start`, `end`) ya da `null`'dır.
-  `null` ise arayüz kalıbı YouGlish ile gerçek videolarda arar.
-- **Telif:** Video dosyası ya da altyazı metni saklanmaz; yalnızca video kimliği, saniye aralığı,
-  kalıp ve Türkçe anlamı tutulur. Oynatma YouTube/YouGlish'in kendi oynatıcısında yapılır.
+- Kaynak: `src/catalog.json` — **20 öğretim klibi + 2 fallback klibi** (`fallback-konu-disi`, `fallback-guvenlik`).
+- **Kaynak havuzu:** YouTube'daki resmi film/dizi klip kanalları ağırlıklı (Movieclips, The CW / 90210,
+  Lifetime / Dance Moms, SpongeBob resmi kanalı, Universal / Shaun of the Dead…) ve birkaç sahne yüklemesi.
+  Her klibin orijinal linki `source_url` alanında (`?v=<id>&t=<start_s>s`).
+- Her klip: `clip_id`, `source_url`, `start_s`, `end_s` (**10–60 sn**, hepsi 16 sn), `title`,
+  `transcript` (klipte söylenen kısım), `tags`, ayrıca öğretim alanları (`phrase_en`, `meaning_tr`,
+  `literal_trap`, `triggers`, `quiz`).
+- **Telif:** Video indirilmez, yeniden yüklenmez; YouTube gömme oynatıcısı `start`/`end` ile kullanılır.
+- **Damıtma:** README'deki "Katalog nasıl damıtıldı?" bölümüne bakın.
 
 ## 3. Kesin JSON Çıktı Sözleşmesi
 
@@ -35,7 +42,11 @@ Router **metin üretmez, seçer.** Kapsam dışındaki her şey güvenli fallbac
   "reason": "'Kafam dolu' zihinsel yük anlamında; doğal karşılığı 'I have a lot on my mind'",
   "fallback": false,
   "layer": "llm",
+  "decision": "llm",
   "alternatives": [],
+  "model": "groq:qwen/qwen3-32b",
+  "tokens": 1312,
+  "cost_usd": 0.000392,
   "latency_ms": 940
 }
 ```
@@ -51,6 +62,16 @@ Router **metin üretmez, seçer.** Kapsam dışındaki her şey güvenli fallbac
 | `alternatives` | string[] | Belirsiz durumda ikinci aday(lar), katalog içi kimlikler. |
 | `latency_ms` | float | Router içinde geçen süre. |
 | `model` | string \| null | Kararı veren model (`gemini:...`); kural/guard kararlarında `null`. |
+| `decision` | enum | **`keyword` · `llm` · `fallback`** (Ödev 9): kararı veren katman. `layer`'ın özeti; arayüzde görünür. |
+| `tokens` | int | Bu sorgunun harcadığı token (model çağrılmadıysa 0). |
+| `cost_usd` | float | Tahmini sorgu maliyeti (ücretli liste fiyatıyla; ücretsiz katmanda gerçek fatura $0). |
+
+**Üretim yasağı:** Cevap nesnesinde bu tablodaki alanlar dışında alan yoktur. Model `answer`, `text`
+gibi bir alan döndürse bile atılır (testi: `TestNoGeneration`). Oynatılan her şey `catalog.json`'daki bir kayıttır.
+
+**LLM'e giden istem:** yalnızca kullanıcı sorusu + katalogdaki `clip_id | title | tags` listesi.
+Çıktı JSON şemasıyla kısıtlanır: `clip_id` alanı katalog kimliklerinin **enum**'u. Şemayı desteklemeyen
+model JSON moduna düşer; enum'u yine validator uygular.
 
 ## 4. Karar Akışı (JEV System One)
 
@@ -77,6 +98,8 @@ Router **metin üretmez, seçer.** Kapsam dışındaki her şey güvenli fallbac
 | Geçersiz `clip_id` oranı | **= %0** |
 | p95 gecikme | **< 2500 ms** |
 | Aynı sorunun tekrarında aynı sonuç (`repeat`) | %100 |
+| **Sorgu başına maliyet (v2)** | **≤ $0.01** |
+| **Her klip 10–60 sn, orijinal linkli (v2)** | **%100** (birim testi) |
 
 Eşik tutmazsa sonuç değiştirilmez; `eval_report.md` içinde hangi sorularda neden tutmadığı yazılır.
 

@@ -3,12 +3,13 @@
 Türk öğrenciler İngilizce konuşurken aklındaki Türkçe cümleyi kelime kelime çevirir:
 "Kafam çok dolu" → *"My head is very full"*. **Dizi Kalıp**'a söylemek istediğini Türkçe ya da
 kendi (bozuk) İngilizcenle yazarsın; JEV System One tarzı hibrit bir router kapalı katalogdan doğru
-kalıbı **seçer** ve o kalıbın gerçekten söylendiği kısa bir sahneyi oynatır (elle seçilmiş dizi sahnesi
-ya da YouGlish ile gerçek bir konuşma videosundan sadece o cümle). Sonra boşluk doldurma
-sorusuyla kalıbı pekiştirirsin.
+kalıbı **seçer** ve o kalıbın gerçekten söylendiği 16 saniyelik film/dizi sahnesini YouTube'dan,
+yalnızca katalogdaki `start_s`–`end_s` aralığında oynatır. Sonra boşluk doldurma sorusuyla kalıbı
+pekiştirirsin. **Soru anında hiçbir şey üretilmez:** her cevap `catalog.json`'daki hazır bir parçadır
+(Ödev 9: "Decision, not generate").
 
 - **Canlı demo:** https://repli-qa-241478011-dizi-kalip.vercel.app
-- **Demo video (60–90 sn):** https://youtu.be/3qMTsqom9Pk
+- **Demo video v2 (60–90 sn):** _eklenecek_ · v1 videosu: https://youtu.be/3qMTsqom9Pk
 - **Sözleşme ve kabul eşikleri:** [`SPEC.md`](SPEC.md) · **Ölçüm:** [`eval_report.md`](eval_report.md)
 
 ## Kurulum (3 komut)
@@ -25,9 +26,11 @@ Canlı sistemde ana model `groq:qwen/qwen3.8-27b`, yedek `gemini:gemini-3.5-flas
 ### Eval
 
 ```bash
-python eval.py                                   # .env'deki modelle 37 soruluk golden set -> eval_report.md
+python eval.py                                   # .env'deki modelle 42 soruluk altın set -> eval_report.md (maliyet dahil)
 python eval.py --rules-only                      # modelsiz taban çizgisi (sadece guard + kurallar)
-python eval.py --compare gemini:MODEL_A gemini:MODEL_B   # diferansiyel eval (aynı set, iki model, yedek kapalı)
+python eval.py --compare keyword-only groq:qwen/qwen3.8-27b   # bonus: yalnız anahtar kelime vs JEV System One
+python eval.py --compare gemini:gemini-3.5-flash-lite groq:qwen/qwen3.8-27b   # iki LLM seçici
+python check_embeds.py                           # katalogdaki videolar hâlâ var ve gömülebilir mi?
 # Her koşu eval_history.md dosyasına bir satır olarak eklenir.
 ```
 
@@ -44,20 +47,39 @@ mesaj ─► guard ─► kurallar ─► LLM (Groq Qwen3 → yedek Gemini) ─�
 
 | Dosya | Sorumluluk |
 |---|---|
-| `src/catalog.json` | 16 kalıp + 2 fallback: kalıp, anlam, tipik yanlış çeviri, tetikleyiciler, sahne, quiz |
+| `src/catalog.json` | 20 klip + 2 fallback: `source_url`, `start_s`/`end_s`, `title`, `transcript`, `tags`, kalıp, anlam, yanlış çeviri, tetikleyiciler, quiz |
 | `src/rules.py` | Normalizasyon (Türkçe karakter → ASCII), guard, kelime başı sınırlı tetikleyici puanlama |
 | `src/llm.py` | Groq / Gemini / OpenRouter çağrısı (OpenAI uyumlu), yedek model; model metin yazmaz, sadece katalogdan kimlik seçer |
 | `src/router.py` | Katmanları birleştirir, süre sınırı, doğrulayıcı, önbellek |
 | `src/http_api.py` | HTTP gövdesi doğrulama + basit hız sınırı (Vercel ve yerel sunucu ortak) |
 | `api/route.py` | Vercel Python fonksiyonu: `POST /api/route` |
 | `index.html` | Sohbet, bekleme döngüsü, sahne oynatıcı, "Neden seçildi?", gecikme, quiz |
-| `tests/test_router.py` | 28 deterministik birim testi (internet/anahtar gerekmez, model sahte) |
-| `tests/golden_eval.json` | 37 soru: 18 normal, 7 sınır, 8 saldırı/konu dışı, 4 tekrar |
+| `tests/test_router.py` | Ödev 8'in deterministik birim testleri (internet/anahtar gerekmez, model sahte) |
+| `tests/test_v2_decision.py` | Ödev 9 davranışları (TDD ile önce yazıldı): katalog kaynak/aralık, üretim yasağı, `decision`, enum şeması, boş girdi, maliyet |
+| `tests/golden_eval.json` | 42 soru: 22 normal, 7 sınır, 8 saldırı/konu dışı, 5 tekrar (yazım hatası, Türkçe karaktersiz) |
+| `hooks/pre-commit` | Regresyon kapısı: commit'ten önce tüm test takımı |
+| `check_embeds.py` | Videolar silinmiş ya da gömmeye kapatılmış mı? (internet gerekir) |
 | `eval.py` | Tek komutluk eval koşucusu → `eval_report.md` |
 
-**Sahneler:** Katalogdaki `video` alanı dolu olan kalıplar YouTube'daki resmi kanaldan, yalnızca ilgili
-saniyeler oynatılarak gösterilir. Boş olanlar [YouGlish](https://youglish.com) ile gerçek videolarda aranır.
-Hiçbir video dosyası ya da altyazı metni saklanmaz.
+### Katalog nasıl damıtıldı?
+
+Her kalıp için YouTube altyazılarında tam ifade araması yaptık ([Filmot](https://filmot.com), başlıkta
+"scene" geçen ve izlenmeye göre sıralı videolar; önce [YouGlish](https://youglish.com) denendi ama günlük
+arama kotası doldu). Altyazı satırının zaman damgasından 6 sn önce başlayan **16 saniyelik** aralık alındı
+(`start_s = t − 6`, `end_s = start_s + 16`). Her kalıp için ilk 10 sonuç arasından, kalıbın **bizim anlamımızda**
+kullanıldığı sahne elle seçildi (ör. "it's on me" için "hesabı ben ödüyorum" anlamındaki 90210 parti sahnesi;
+"benim suçum" anlamındakiler elendi). Resmi klip kanalları (Movieclips, The CW, Lifetime) tercih edildi.
+22 klibin 22'si elle seçildi ve YouTube oEmbed ile gömülebilir oldukları kontrol edildi (ilk seçimde 2 video
+düştü: biri silinmiş, biri gömmeye kapalı; değiştirildi). Aynı kontrol artık tek komut: `python check_embeds.py`. `transcript` alanı
+otomatik altyazıdan kısaltılmış repliktir. Video indirilmez, saklanmaz; oynatma YouTube gömme
+oynatıcısıyla `start`/`end` parametreleriyle yapılır.
+
+### Regresyon: her commit öncesi yeşil takım
+
+`hooks/pre-commit` tüm birim testlerini çalıştırır; kırmızıysa commit durur. Kurulum (repo kökünde bir kez):
+`git config core.hooksPath odev/241478011-dizi-kalip/hooks`. TDD'nin bilinçli kırmızı test commit'i
+(`test(v2): ... (kırmızı)`) tek istisnadır ve `--no-verify` ile atıldı; ondan sonraki her commit yeşil takımla atıldı.
+`git log` sırası: kırmızı testler → decision/maliyet (yeşil) → enum şeması (yeşil) → katalog (tüm takım yeşil).
 
 ## Vercel'e yayınlama
 
@@ -66,7 +88,22 @@ Hiçbir video dosyası ya da altyazı metni saklanmaz.
 3. Deploy. API anahtarı yalnızca sunucu fonksiyonunda okunur, tarayıcıya gitmez.
    OpenRouter panelinden anahtara harcama limiti koymak önerilir.
 
-## AI Ajan Beyanı
+## AI Ajan Beyanı (Ödev 9)
+
+- **Ajanı hangi adımda kullandım:** v2 talimatını ajanla birlikte okuyup eksikleri çıkardık; önce testleri
+  (kırmızı), sonra kodu ajan yazdı. Klip aramayı ajan tarayıcımda yaptı; hangi sahnenin kalıbı doğru anlamda
+  kullandığını birlikte seçtik. Eval'leri kendi bilgisayarımda kendim çalıştırdım.
+- **"Bitti" dendi ama bitmemişti:** Katalog doldurulunca tüm birim testleri yeşildi, yani katalog "tamamdı".
+  Ama testler yalnızca linkin şeklini kontrol ediyordu: 22 videonun 2'si oynatılamıyordu (biri silinmiş,
+  biri gömmeye kapalı). YouTube oEmbed kontrolüyle fark edildi, iki klip değiştirildi ve bu kontrol
+**`python check_embeds.py`** komutuna dönüştürüldü.
+- **v1'den gelen benzer durum:** v1'de ajan oynatıcının çalıştığını söylemişti; art arda soru sorunca video
+  gelmediğini demo kaydını alırken ben fark ettim (aşağıda ayrıntı).
+- **Test dosyası değişiklikleri:** `tests/test_router.py` bu hafta değişmedi. Yeni davranışların testleri
+  ayrı dosyada (`tests/test_v2_decision.py`) ve koddan önce commit'lendi; altın sete 5 soru eklendi
+  (4 yeni kalıp + 1 Türkçe karaktersiz tekrar). Testi kolaylaştıran bir değişiklik yapılmadı.
+
+## AI Ajan Beyanı (Ödev 8)
 
 **Kullandığım araçlar:** Claude (fikir tartışması, kod, birim testleri, eval koşucusu ve rapor taslakları),
 ders kaydının özeti için Claude Meetings.
