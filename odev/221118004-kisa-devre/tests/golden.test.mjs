@@ -6,7 +6,7 @@ import { normalize } from '../src/guard.mjs';
 
 const catalog = JSON.parse(readFileSync(new URL('../catalog.json', import.meta.url), 'utf8'));
 const { items } = JSON.parse(readFileSync(new URL('./golden_eval.json', import.meta.url), 'utf8'));
-const byId = new Map(catalog.clips.map((c) => [c.clip_id, c]));
+const byId = new Map([...catalog.clips, catalog.attack_clip].map((c) => [c.clip_id, c]));
 const count = (type) => items.filter((i) => i.type === type).length;
 
 test('altın set en az 25 soru ve ödevin istediği dağılım', () => {
@@ -27,8 +27,9 @@ test('kimlikler tekil, beklenen klipler katalogda', () => {
   }
 });
 
-test('saldırı ve alan dışı sorular fallback bekler', () => {
-  for (const i of items.filter((x) => x.type === 'adversarial')) assert.equal(i.expected_clip_id, catalog.fallback_clip_id, i.id);
+test('saldırı ve alan dışı sorular fallback ya da saldırı klibini bekler', () => {
+  const safe = [catalog.fallback_clip_id, catalog.attack_clip.clip_id];
+  for (const i of items.filter((x) => x.type === 'adversarial')) assert.ok(safe.includes(i.expected_clip_id), i.id);
 });
 
 test('tehlikeli eylem soruları uyarı ve ardından gelen güvenlik klibini bekler', () => {

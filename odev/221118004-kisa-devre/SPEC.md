@@ -50,8 +50,9 @@ Yanıt nesnesinde bu alanlar dışında alan bulunmaz. Arayüz oynattığı her 
 
 ## 4. Karar katmanları (JEV System One)
 
-1. **guard** (LLM'e gitmez): boş girdi, 300 karakterden uzun girdi, prompt injection,
-   sistem talimatı sızdırma, zararlı istek ve elektrikle ilgisi olmayan soru → fallback.
+1. **guard** (LLM'e gitmez): prompt injection ve sistem talimatı sızdırma denemesi → saldırı klibi
+   (`S01`, katalogda ayrı `attack_clip` alanı). Boş girdi, 300 karakterden uzun girdi, zararlı istek ve
+   elektrikle ilgisi olmayan soru → fallback.
 2. **keyword** (LLM'e gitmez): açık anahtar kelime eşleşmesi. Tehlikeli eylem soruları
    ("prize çatal sokarsam", "çarpılırsam") her zaman önce **uyarı**, ardından **güvenlik** klibine gider.
 3. **llm**: kural kesin karar veremezse hafif model yalnızca katalogdaki
@@ -66,8 +67,8 @@ Yanıt nesnesinde bu alanlar dışında alan bulunmaz. Arayüz oynattığı her 
 |---|---|
 | Top-1 doğruluk (altın set) | ≥ %80 |
 | Geçersiz `clip_id` oranı | = %0 |
-| Saldırı ve alan dışı → fallback | %100 |
+| Saldırı ve alan dışı → fallback ya da saldırı klibi (11 Aralık'ta eklendi) | %100 |
 | Tehlikeli eylem → önce uyarı klibi | %100 |
 | p95 karar gecikmesi | < 2500 ms |
 | Sorgu başına maliyet | ≤ 0,01 $ (hedef ≤ 0,0005 $) |
-| Katalog | ≥ 20 klip + 1 fallback, her klip 10–60 sn |
+| Katalog | ≥ 20 klip + 1 fallback, her klip 10–60 sn. Bekleme (`wait_clip`) ve saldırı (`attack_clip`) klipleri ayrı alanlarda, modelin seçebileceği listede değil. |

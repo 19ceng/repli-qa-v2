@@ -92,6 +92,17 @@ Gecikme, yönlendiricinin kendi ölçtüğü `latency_ms` değeridir (koruma →
 
 Bu bölüm elle yazılır; koşucu yeniden çalıştığında korunur.
 
+### 2026-12-11: saldırı klibi (S01) eklendi, tablolar 2026-12-08 koşusundan
+
+Prompt injection denemeleri artık genel fallback (`F01`) yerine kendi tepki klibine (`S01`) gidiyor.
+Altın setteki A01, A02, A06 ve A08'in beklentisi `F01` → `S01` oldu; altın setin sha256'sı bu yüzden
+yukarıdakinden farklı. Bu 4 soru eskiden de koruma katmanında, modelsiz karar veriliyordu (A01, A02, A08
+"elektrikle ilgili değil", A06 injection kuralıyla). Yeni kodla yalnız kurallar koşusu elle tekrarlandı:
+Top-1 38/45 (%84,4, değişmedi), saldırı ve alan dışı → güvenli klip 8/8. Modele giden sorular değişmediği
+için hibrit satırların doğruluğu da değişmez. Değişen tek sütun "Fallback oranı": her yapılandırmada
+4 soru artık `S01`'e gidiyor (yalnız kurallarda %37,8 → %28,9). Tam yeniden ölçüm için:
+`npm run eval -- .env .env.ollama`.
+
 ### Yalnız kurallar koşusu (2026-12-08, model yapılandırılmamış)
 
 11 yanlışın 8'i bilinçli olarak anahtar kelime katmanını ıskalayan ifadelerdir
