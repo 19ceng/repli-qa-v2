@@ -1,0 +1,12 @@
+#!/bin/sh
+# Soğuk Koridor regresyon kapısı: her commit öncesi TÜM test takımı yeşil olmalı.
+# Kurulum (repo kökünde, bir kez):  git config core.hooksPath odev/241478074-soguk-koridor/hooks
+# TDD kırmızı aşaması için tek istisna: mesajı "test(red):" ile başlayan commit, --no-verify ile atılır.
+DIR="$(git rev-parse --show-toplevel)/odev/241478074-soguk-koridor"
+PY="$(command -v python3 || command -v python)"
+cd "$DIR" || exit 1
+if ! "$PY" -m unittest discover -s tests -q; then
+  echo "✗ Test takımı kırmızı — commit durduruldu." >&2
+  exit 1
+fi
+echo "✓ Test takımı yeşil."

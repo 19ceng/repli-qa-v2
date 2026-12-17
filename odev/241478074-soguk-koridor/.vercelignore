@@ -1,0 +1,6 @@
+.env
+tests/
+eval_runs/
+hooks/
+docs/
+tools/
