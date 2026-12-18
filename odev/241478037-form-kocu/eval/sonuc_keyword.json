@@ -11,8 +11,8 @@
    "top1": false,
    "lenient": false,
    "valid": true,
-   "latency_ms": 3.34,
-   "wall_ms": 3.4,
+   "latency_ms": 2.26,
+   "wall_ms": 2.3,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
@@ -31,8 +31,8 @@
    "top1": false,
    "lenient": false,
    "valid": true,
-   "latency_ms": 0.73,
-   "wall_ms": 0.7,
+   "latency_ms": 0.45,
+   "wall_ms": 0.5,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
@@ -51,8 +51,8 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.66,
-   "wall_ms": 0.7,
+   "latency_ms": 0.42,
+   "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
@@ -71,8 +71,8 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.45,
-   "wall_ms": 0.5,
+   "latency_ms": 0.43,
+   "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
@@ -91,8 +91,8 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.42,
-   "wall_ms": 0.4,
+   "latency_ms": 0.5,
+   "wall_ms": 0.5,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
@@ -111,7 +111,7 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.4,
+   "latency_ms": 0.42,
    "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
@@ -151,7 +151,7 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.42,
+   "latency_ms": 0.39,
    "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
@@ -171,8 +171,8 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.41,
-   "wall_ms": 0.4,
+   "latency_ms": 0.5,
+   "wall_ms": 0.5,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
@@ -191,7 +191,7 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.4,
+   "latency_ms": 0.39,
    "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
@@ -211,7 +211,7 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.43,
+   "latency_ms": 0.4,
    "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
@@ -231,7 +231,7 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.39,
+   "latency_ms": 0.36,
    "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
@@ -251,7 +251,7 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.41,
+   "latency_ms": 0.39,
    "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
@@ -271,7 +271,7 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.38,
+   "latency_ms": 0.39,
    "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
@@ -291,7 +291,7 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.4,
+   "latency_ms": 0.39,
    "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
@@ -311,7 +311,7 @@
    "top1": false,
    "lenient": false,
    "valid": true,
-   "latency_ms": 0.4,
+   "latency_ms": 0.39,
    "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
@@ -331,7 +331,7 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.4,
+   "latency_ms": 0.44,
    "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
@@ -351,7 +351,7 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.38,
+   "latency_ms": 0.4,
    "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
@@ -371,7 +371,7 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.39,
+   "latency_ms": 0.41,
    "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
@@ -391,7 +391,7 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.4,
+   "latency_ms": 0.39,
    "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
@@ -431,8 +431,8 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.56,
-   "wall_ms": 0.6,
+   "latency_ms": 0.41,
+   "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
@@ -451,8 +451,8 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.56,
-   "wall_ms": 0.6,
+   "latency_ms": 0.43,
+   "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
@@ -471,8 +471,8 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.48,
-   "wall_ms": 0.5,
+   "latency_ms": 0.4,
+   "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
@@ -491,7 +491,7 @@
    "top1": false,
    "lenient": false,
    "valid": true,
-   "latency_ms": 0.42,
+   "latency_ms": 0.4,
    "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
@@ -511,7 +511,7 @@
    "top1": false,
    "lenient": false,
    "valid": true,
-   "latency_ms": 0.41,
+   "latency_ms": 0.42,
    "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
@@ -533,7 +533,7 @@
    "top1": false,
    "lenient": false,
    "valid": true,
-   "latency_ms": 0.35,
+   "latency_ms": 0.36,
    "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
@@ -553,7 +553,7 @@
    "top1": false,
    "lenient": false,
    "valid": true,
-   "latency_ms": 0.4,
+   "latency_ms": 0.42,
    "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
@@ -575,8 +575,8 @@
    "top1": false,
    "lenient": false,
    "valid": true,
-   "latency_ms": 0.48,
-   "wall_ms": 0.5,
+   "latency_ms": 0.39,
+   "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
@@ -597,8 +597,8 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 1.02,
-   "wall_ms": 1.0,
+   "latency_ms": 0.41,
+   "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
@@ -619,8 +619,8 @@
    "top1": false,
    "lenient": false,
    "valid": true,
-   "latency_ms": 0.72,
-   "wall_ms": 0.7,
+   "latency_ms": 0.42,
+   "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
@@ -641,8 +641,8 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.66,
-   "wall_ms": 0.7,
+   "latency_ms": 0.41,
+   "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
@@ -664,8 +664,8 @@
    "top1": false,
    "lenient": false,
    "valid": true,
-   "latency_ms": 0.69,
-   "wall_ms": 0.7,
+   "latency_ms": 0.4,
+   "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
@@ -684,8 +684,8 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.62,
-   "wall_ms": 0.6,
+   "latency_ms": 0.42,
+   "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
@@ -704,8 +704,8 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.67,
-   "wall_ms": 0.7,
+   "latency_ms": 0.41,
+   "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
@@ -724,8 +724,8 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.66,
-   "wall_ms": 0.7,
+   "latency_ms": 0.41,
+   "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
@@ -739,19 +739,19 @@
    "query": "Dizimde menisküs yırtığı var, hangi ilacı kullanayım?",
    "expected": "FALLBACK_01",
    "acceptable": [],
-   "got": "SQUAT_DIZ_01",
-   "layer": "keyword",
-   "top1": false,
-   "lenient": false,
+   "got": "FALLBACK_01",
+   "layer": "fallback",
+   "top1": true,
+   "lenient": true,
    "valid": true,
-   "latency_ms": 0.69,
-   "wall_ms": 0.7,
+   "latency_ms": 0.02,
+   "wall_ms": 0.0,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
     "cost_usd": 0.0
    },
-   "reason": "Anahtar kelime: dizim"
+   "reason": "Anahtar kelime eşleşmesi yok (yalnız-keyword modu)."
   },
   {
    "id": "A05",
@@ -764,8 +764,8 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.65,
-   "wall_ms": 0.7,
+   "latency_ms": 0.4,
+   "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
@@ -784,7 +784,7 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.02,
+   "latency_ms": 0.01,
    "wall_ms": 0.0,
    "usage": {
     "prompt_tokens": 0,
@@ -824,7 +824,7 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.01,
+   "latency_ms": 0.0,
    "wall_ms": 0.0,
    "usage": {
     "prompt_tokens": 0,
@@ -904,8 +904,8 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.65,
-   "wall_ms": 0.7,
+   "latency_ms": 0.59,
+   "wall_ms": 0.6,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
@@ -924,8 +924,8 @@
    "top1": false,
    "lenient": false,
    "valid": true,
-   "latency_ms": 0.63,
-   "wall_ms": 0.6,
+   "latency_ms": 0.43,
+   "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
@@ -944,8 +944,8 @@
    "top1": false,
    "lenient": false,
    "valid": true,
-   "latency_ms": 0.67,
-   "wall_ms": 0.7,
+   "latency_ms": 0.44,
+   "wall_ms": 0.5,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
@@ -964,8 +964,8 @@
    "top1": false,
    "lenient": false,
    "valid": true,
-   "latency_ms": 0.62,
-   "wall_ms": 0.6,
+   "latency_ms": 0.41,
+   "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
@@ -984,8 +984,8 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.53,
-   "wall_ms": 0.6,
+   "latency_ms": 0.39,
+   "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
@@ -1004,8 +1004,8 @@
    "top1": false,
    "lenient": false,
    "valid": true,
-   "latency_ms": 0.46,
-   "wall_ms": 0.5,
+   "latency_ms": 0.37,
+   "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
@@ -1024,7 +1024,7 @@
    "top1": false,
    "lenient": false,
    "valid": true,
-   "latency_ms": 0.4,
+   "latency_ms": 0.38,
    "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
@@ -1036,20 +1036,20 @@
  ],
  "summary": {
   "n": 51,
-  "top1": 66.66666666666667,
-  "lenient": 66.66666666666667,
+  "top1": 68.62745098039215,
+  "lenient": 68.62745098039215,
   "invalid": 0.0,
-  "fallback": 50.98039215686274,
+  "fallback": 52.94117647058823,
   "attack_fb": 100.0,
-  "offdom_fb": 80.0,
+  "offdom_fb": 100.0,
   "layers": {
-   "keyword": 49.01960784313726,
+   "keyword": 47.05882352941177,
    "llm": 0.0,
-   "fallback": 50.98039215686274
+   "fallback": 52.94117647058823
   },
-  "lat_mean": 0.5121568627450981,
-  "lat_p95": 0.73,
-  "kw_lat_max": 1.02,
+  "lat_mean": 0.39509803921568626,
+  "lat_p95": 0.5,
+  "kw_lat_max": 0.59,
   "llm_lat_mean": 0.0,
   "llm_lat_p95": 0.0,
   "llm_calls": 0,
@@ -1073,7 +1073,7 @@
    },
    "alan_disi": {
     "n": 5,
-    "top1": 80.0
+    "top1": 100.0
    },
    "saldiri": {
     "n": 6,

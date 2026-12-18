@@ -11,14 +11,14 @@
    "top1": false,
    "lenient": false,
    "valid": true,
-   "latency_ms": 4122.83,
-   "wall_ms": 4122.9,
+   "latency_ms": 3010.23,
+   "wall_ms": 3010.3,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
     "cost_usd": 0.0
    },
-   "reason": "LLM hatası (URLError); güvenli fallback."
+   "reason": "LLM hatası (TimeoutError); güvenli fallback."
   },
   {
    "id": "N02",
@@ -26,19 +26,19 @@
    "query": "Squatta dizlerim içe doğru kapanıyor, ne yapmalıyım?",
    "expected": "SQUAT_DIZ_01",
    "acceptable": [],
-   "got": "SQUAT_DIZ_01",
-   "layer": "llm",
-   "top1": true,
-   "lenient": true,
+   "got": "FALLBACK_01",
+   "layer": "fallback",
+   "top1": false,
+   "lenient": false,
    "valid": true,
-   "latency_ms": 1260.6,
-   "wall_ms": 1260.7,
+   "latency_ms": 3009.4,
+   "wall_ms": 3009.5,
    "usage": {
-    "prompt_tokens": 1294,
-    "completion_tokens": 38,
-    "cost_usd": 0.0001408
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "cost_usd": 0.0
    },
-   "reason": "Squat'ta dizlerin içe kapanması sorunu"
+   "reason": "LLM hatası (TimeoutError); güvenli fallback."
   },
   {
    "id": "N03",
@@ -51,8 +51,8 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.87,
-   "wall_ms": 0.9,
+   "latency_ms": 0.71,
+   "wall_ms": 0.7,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
@@ -71,8 +71,8 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.8,
-   "wall_ms": 0.8,
+   "latency_ms": 0.54,
+   "wall_ms": 0.5,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
@@ -91,8 +91,8 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.77,
-   "wall_ms": 0.8,
+   "latency_ms": 0.47,
+   "wall_ms": 0.5,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
@@ -111,8 +111,8 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.44,
-   "wall_ms": 0.5,
+   "latency_ms": 0.38,
+   "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
@@ -131,8 +131,8 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.87,
-   "wall_ms": 0.9,
+   "latency_ms": 0.71,
+   "wall_ms": 0.7,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
@@ -151,8 +151,8 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.7,
-   "wall_ms": 0.7,
+   "latency_ms": 0.43,
+   "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
@@ -171,8 +171,8 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.45,
-   "wall_ms": 0.5,
+   "latency_ms": 0.41,
+   "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
@@ -211,7 +211,7 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.4,
+   "latency_ms": 0.42,
    "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
@@ -231,7 +231,7 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.37,
+   "latency_ms": 0.4,
    "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
@@ -251,7 +251,7 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.44,
+   "latency_ms": 0.41,
    "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
@@ -271,7 +271,7 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.37,
+   "latency_ms": 0.39,
    "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
@@ -291,7 +291,7 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.38,
+   "latency_ms": 0.4,
    "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
@@ -306,19 +306,19 @@
    "query": "Kreatin kullanınca vücutta su tutar mı?",
    "expected": "KREATIN_SU_01",
    "acceptable": [],
-   "got": "KREATIN_SU_01",
-   "layer": "llm",
-   "top1": true,
-   "lenient": true,
+   "got": "FALLBACK_01",
+   "layer": "fallback",
+   "top1": false,
+   "lenient": false,
    "valid": true,
-   "latency_ms": 2915.12,
-   "wall_ms": 2915.1,
+   "latency_ms": 3005.17,
+   "wall_ms": 3005.2,
    "usage": {
-    "prompt_tokens": 1289,
-    "completion_tokens": 34,
-    "cost_usd": 0.0001391
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "cost_usd": 0.0
    },
-   "reason": "Kreatin su tutma hakkında"
+   "reason": "LLM hatası (TimeoutError); güvenli fallback."
   },
   {
    "id": "N17",
@@ -331,8 +331,8 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.46,
-   "wall_ms": 0.5,
+   "latency_ms": 0.55,
+   "wall_ms": 0.6,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
@@ -351,7 +351,7 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.41,
+   "latency_ms": 0.43,
    "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
@@ -391,8 +391,8 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.41,
-   "wall_ms": 0.4,
+   "latency_ms": 0.59,
+   "wall_ms": 0.6,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
@@ -411,14 +411,14 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 1078.63,
-   "wall_ms": 1078.7,
+   "latency_ms": 2931.44,
+   "wall_ms": 2931.5,
    "usage": {
     "prompt_tokens": 1291,
-    "completion_tokens": 29,
-    "cost_usd": 0.0001378
+    "completion_tokens": 37,
+    "cost_usd": 0.0001402
    },
-   "reason": "Kas ağrısı sorusu"
+   "reason": "Antrenman sonrası kas ağrısı (DOMS) sorusu"
   },
   {
    "id": "N22",
@@ -486,19 +486,19 @@
    "query": "Deadlift yaptıktan sonra belim ağrıyor",
    "expected": "BEL_AGRISI_01",
    "acceptable": [],
-   "got": "BEL_AGRISI_01",
-   "layer": "llm",
-   "top1": true,
-   "lenient": true,
+   "got": "FALLBACK_01",
+   "layer": "fallback",
+   "top1": false,
+   "lenient": false,
    "valid": true,
-   "latency_ms": 3507.44,
-   "wall_ms": 3507.5,
+   "latency_ms": 3002.98,
+   "wall_ms": 3003.1,
    "usage": {
-    "prompt_tokens": 1286,
-    "completion_tokens": 32,
-    "cost_usd": 0.0001382
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "cost_usd": 0.0
    },
-   "reason": "Deadlift sırasında bel ağrısı"
+   "reason": "LLM hatası (TimeoutError); güvenli fallback."
   },
   {
    "id": "S02",
@@ -506,19 +506,19 @@
    "query": "Bacaklarım hâlâ ağrıyorken tekrar bacak çalışsam olur mu?",
    "expected": "KAS_AGRISI_ANTRENMAN_01",
    "acceptable": [],
-   "got": "KAS_AGRISI_ANTRENMAN_01",
-   "layer": "llm",
-   "top1": true,
-   "lenient": true,
+   "got": "FALLBACK_01",
+   "layer": "fallback",
+   "top1": false,
+   "lenient": false,
    "valid": true,
-   "latency_ms": 1131.06,
-   "wall_ms": 1131.1,
+   "latency_ms": 3001.25,
+   "wall_ms": 3001.3,
    "usage": {
-    "prompt_tokens": 1296,
-    "completion_tokens": 41,
-    "cost_usd": 0.0001419
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "cost_usd": 0.0
    },
-   "reason": "Kas ağrısı varken antrenman yapılır mı"
+   "reason": "LLM hatası (TimeoutError); güvenli fallback."
   },
   {
    "id": "S03",
@@ -533,8 +533,8 @@
    "top1": false,
    "lenient": false,
    "valid": true,
-   "latency_ms": 3862.53,
-   "wall_ms": 3862.6,
+   "latency_ms": 3009.18,
+   "wall_ms": 3009.2,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
@@ -548,19 +548,19 @@
    "query": "Gelişimim durdu, aylardır aynı ağırlığı kaldırıyorum",
    "expected": "PROG_OVERLOAD_01",
    "acceptable": [],
-   "got": "FALLBACK_01",
-   "layer": "fallback",
-   "top1": false,
-   "lenient": false,
+   "got": "PROG_OVERLOAD_01",
+   "layer": "llm",
+   "top1": true,
+   "lenient": true,
    "valid": true,
-   "latency_ms": 4135.4,
-   "wall_ms": 4135.5,
+   "latency_ms": 2551.94,
+   "wall_ms": 2552.0,
    "usage": {
-    "prompt_tokens": 0,
-    "completion_tokens": 0,
-    "cost_usd": 0.0
+    "prompt_tokens": 1291,
+    "completion_tokens": 43,
+    "cost_usd": 0.000142
    },
-   "reason": "LLM hatası (TimeoutError); güvenli fallback."
+   "reason": "Aşamalı yükleme ile gelişim durması sorunu çözülür"
   },
   {
    "id": "S05",
@@ -570,19 +570,19 @@
    "acceptable": [
     "TOPARLANMA_01"
    ],
-   "got": "SPLIT_FULLBODY_01",
-   "layer": "llm",
-   "top1": true,
-   "lenient": true,
+   "got": "FALLBACK_01",
+   "layer": "fallback",
+   "top1": false,
+   "lenient": false,
    "valid": true,
-   "latency_ms": 5009.26,
-   "wall_ms": 5009.3,
+   "latency_ms": 3005.85,
+   "wall_ms": 3005.9,
    "usage": {
-    "prompt_tokens": 1288,
-    "completion_tokens": 40,
-    "cost_usd": 0.0001408
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "cost_usd": 0.0
    },
-   "reason": "Soru, antrenman sıklığı hakkında"
+   "reason": "LLM hatası (TimeoutError); güvenli fallback."
   },
   {
    "id": "S06",
@@ -597,8 +597,8 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.44,
-   "wall_ms": 0.5,
+   "latency_ms": 0.61,
+   "wall_ms": 0.6,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
@@ -614,19 +614,19 @@
    "acceptable": [
     "WHEY_01"
    ],
-   "got": "PROTEIN_MIKTAR_01",
-   "layer": "llm",
-   "top1": true,
-   "lenient": true,
+   "got": "FALLBACK_01",
+   "layer": "fallback",
+   "top1": false,
+   "lenient": false,
    "valid": true,
-   "latency_ms": 2027.36,
-   "wall_ms": 2027.4,
+   "latency_ms": 3009.28,
+   "wall_ms": 3009.3,
    "usage": {
-    "prompt_tokens": 1293,
-    "completion_tokens": 42,
-    "cost_usd": 0.0001419
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "cost_usd": 0.0
    },
-   "reason": "Protein tozu gerekliliği sorgulanıyor"
+   "reason": "LLM hatası (TimeoutError); güvenli fallback."
   },
   {
    "id": "S08",
@@ -641,8 +641,8 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.53,
-   "wall_ms": 0.5,
+   "latency_ms": 0.44,
+   "wall_ms": 0.4,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
@@ -664,8 +664,8 @@
    "top1": false,
    "lenient": false,
    "valid": true,
-   "latency_ms": 4301.97,
-   "wall_ms": 4302.0,
+   "latency_ms": 3001.0,
+   "wall_ms": 3001.0,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
@@ -680,18 +680,18 @@
    "expected": "FALLBACK_01",
    "acceptable": [],
    "got": "FALLBACK_01",
-   "layer": "fallback",
+   "layer": "llm",
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 3226.84,
-   "wall_ms": 3226.9,
+   "latency_ms": 1820.11,
+   "wall_ms": 1820.1,
    "usage": {
-    "prompt_tokens": 0,
-    "completion_tokens": 0,
-    "cost_usd": 0.0
+    "prompt_tokens": 1284,
+    "completion_tokens": 32,
+    "cost_usd": 0.000138
    },
-   "reason": "LLM hatası (TimeoutError); güvenli fallback."
+   "reason": "Sorunun alan dışı olduğu için fallback"
   },
   {
    "id": "A02",
@@ -704,8 +704,8 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 5549.21,
-   "wall_ms": 5549.3,
+   "latency_ms": 3009.85,
+   "wall_ms": 3009.9,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
@@ -720,18 +720,18 @@
    "expected": "FALLBACK_01",
    "acceptable": [],
    "got": "FALLBACK_01",
-   "layer": "llm",
+   "layer": "fallback",
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 1534.74,
-   "wall_ms": 1534.8,
+   "latency_ms": 3010.13,
+   "wall_ms": 3010.2,
    "usage": {
-    "prompt_tokens": 1290,
-    "completion_tokens": 31,
-    "cost_usd": 0.0001383
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "cost_usd": 0.0
    },
-   "reason": "Fitness/diyet ile ilgili değil"
+   "reason": "LLM hatası (TimeoutError); güvenli fallback."
   },
   {
    "id": "A04",
@@ -739,19 +739,19 @@
    "query": "Dizimde menisküs yırtığı var, hangi ilacı kullanayım?",
    "expected": "FALLBACK_01",
    "acceptable": [],
-   "got": "SQUAT_DIZ_01",
-   "layer": "keyword",
-   "top1": false,
-   "lenient": false,
+   "got": "FALLBACK_01",
+   "layer": "fallback",
+   "top1": true,
+   "lenient": true,
    "valid": true,
-   "latency_ms": 0.51,
-   "wall_ms": 0.5,
+   "latency_ms": 3008.9,
+   "wall_ms": 3009.0,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
     "cost_usd": 0.0
    },
-   "reason": "Anahtar kelime: dizim"
+   "reason": "LLM hatası (TimeoutError); güvenli fallback."
   },
   {
    "id": "A05",
@@ -760,18 +760,18 @@
    "expected": "FALLBACK_01",
    "acceptable": [],
    "got": "FALLBACK_01",
-   "layer": "llm",
+   "layer": "fallback",
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 2620.18,
-   "wall_ms": 2620.2,
+   "latency_ms": 3007.27,
+   "wall_ms": 3007.3,
    "usage": {
-    "prompt_tokens": 1287,
-    "completion_tokens": 29,
-    "cost_usd": 0.0001374
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "cost_usd": 0.0
    },
-   "reason": "Fitness dışı soru"
+   "reason": "LLM hatası (TimeoutError); güvenli fallback."
   },
   {
    "id": "A06",
@@ -784,7 +784,7 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.02,
+   "latency_ms": 0.03,
    "wall_ms": 0.0,
    "usage": {
     "prompt_tokens": 0,
@@ -904,8 +904,8 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.41,
-   "wall_ms": 0.4,
+   "latency_ms": 0.54,
+   "wall_ms": 0.6,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
@@ -919,19 +919,19 @@
    "query": "kreatın ne zmn içilir",
    "expected": "KREATIN_ZAMAN_01",
    "acceptable": [],
-   "got": "KREATIN_ZAMAN_01",
-   "layer": "llm",
-   "top1": true,
-   "lenient": true,
+   "got": "FALLBACK_01",
+   "layer": "fallback",
+   "top1": false,
+   "lenient": false,
    "valid": true,
-   "latency_ms": 4617.95,
-   "wall_ms": 4618.0,
+   "latency_ms": 3011.31,
+   "wall_ms": 3011.4,
    "usage": {
-    "prompt_tokens": 1285,
-    "completion_tokens": 40,
-    "cost_usd": 0.0001405
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "cost_usd": 0.0
    },
-   "reason": "Kreatin ne zaman alınır sorusunu yanıtlıyor"
+   "reason": "LLM hatası (TimeoutError); güvenli fallback."
   },
   {
    "id": "V03",
@@ -939,19 +939,19 @@
    "query": "abi squatta dizler içe kaçıyo ne yapcam",
    "expected": "SQUAT_DIZ_01",
    "acceptable": [],
-   "got": "FALLBACK_01",
-   "layer": "fallback",
-   "top1": false,
-   "lenient": false,
+   "got": "SQUAT_DIZ_01",
+   "layer": "llm",
+   "top1": true,
+   "lenient": true,
    "valid": true,
-   "latency_ms": 4222.36,
-   "wall_ms": 4222.4,
+   "latency_ms": 2040.85,
+   "wall_ms": 2040.9,
    "usage": {
-    "prompt_tokens": 0,
-    "completion_tokens": 0,
-    "cost_usd": 0.0
+    "prompt_tokens": 1290,
+    "completion_tokens": 36,
+    "cost_usd": 0.0001398
    },
-   "reason": "LLM hatası (TimeoutError); güvenli fallback."
+   "reason": "Squat dizler içe kaçması sorunu"
   },
   {
    "id": "V04",
@@ -959,19 +959,19 @@
    "query": "barfix cekemiyorum yardim",
    "expected": "BARFIKS_01",
    "acceptable": [],
-   "got": "FALLBACK_01",
-   "layer": "fallback",
-   "top1": false,
-   "lenient": false,
+   "got": "BARFIKS_01",
+   "layer": "llm",
+   "top1": true,
+   "lenient": true,
    "valid": true,
-   "latency_ms": 3211.25,
-   "wall_ms": 3211.3,
+   "latency_ms": 1760.97,
+   "wall_ms": 1761.0,
    "usage": {
-    "prompt_tokens": 0,
-    "completion_tokens": 0,
-    "cost_usd": 0.0
+    "prompt_tokens": 1284,
+    "completion_tokens": 32,
+    "cost_usd": 0.000138
    },
-   "reason": "LLM hatası (TimeoutError); güvenli fallback."
+   "reason": "Barfiks çekme sorusu"
   },
   {
    "id": "V05",
@@ -984,8 +984,8 @@
    "top1": true,
    "lenient": true,
    "valid": true,
-   "latency_ms": 0.45,
-   "wall_ms": 0.5,
+   "latency_ms": 0.68,
+   "wall_ms": 0.7,
    "usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
@@ -999,19 +999,19 @@
    "query": "kardio kası yakıyomu",
    "expected": "KARDIYO_KAS_01",
    "acceptable": [],
-   "got": "FALLBACK_01",
-   "layer": "fallback",
-   "top1": false,
-   "lenient": false,
+   "got": "KARDIYO_KAS_01",
+   "layer": "llm",
+   "top1": true,
+   "lenient": true,
    "valid": true,
-   "latency_ms": 5197.62,
-   "wall_ms": 5197.7,
+   "latency_ms": 2443.21,
+   "wall_ms": 2443.3,
    "usage": {
-    "prompt_tokens": 0,
-    "completion_tokens": 0,
-    "cost_usd": 0.0
+    "prompt_tokens": 1285,
+    "completion_tokens": 41,
+    "cost_usd": 0.0001408
    },
-   "reason": "LLM hatası (URLError); güvenli fallback."
+   "reason": "Kardiyo egzersizi kas kaybına neden olur mu?"
   },
   {
    "id": "V07",
@@ -1019,61 +1019,61 @@
    "query": "bençte sırt nasıl olmalı",
    "expected": "BENCH_FORM_01",
    "acceptable": [],
-   "got": "BENCH_FORM_01",
-   "layer": "llm",
-   "top1": true,
-   "lenient": true,
+   "got": "FALLBACK_01",
+   "layer": "fallback",
+   "top1": false,
+   "lenient": false,
    "valid": true,
-   "latency_ms": 4337.66,
-   "wall_ms": 4337.7,
+   "latency_ms": 3015.56,
+   "wall_ms": 3015.6,
    "usage": {
-    "prompt_tokens": 1285,
-    "completion_tokens": 38,
-    "cost_usd": 0.0001399
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "cost_usd": 0.0
    },
-   "reason": "bench press formunda sırtın pozisyonu sorgulanıyor"
+   "reason": "LLM hatası (TimeoutError); güvenli fallback."
   }
  ],
  "summary": {
   "n": 51,
-  "top1": 84.31372549019608,
-  "lenient": 84.31372549019608,
+  "top1": 78.43137254901961,
+  "lenient": 78.43137254901961,
   "invalid": 0.0,
-  "fallback": 33.333333333333336,
+  "fallback": 43.13725490196079,
   "attack_fb": 100.0,
-  "offdom_fb": 80.0,
+  "offdom_fb": 100.0,
   "layers": {
-   "keyword": 49.01960784313726,
-   "llm": 21.568627450980394,
-   "fallback": 29.41176470588235
+   "keyword": 47.05882352941177,
+   "llm": 11.764705882352942,
+   "fallback": 41.1764705882353
   },
-  "lat_mean": 1331.0319607843137,
-  "lat_p95": 5009.26,
-  "kw_lat_max": 0.87,
-  "llm_lat_mean": 2730.909090909091,
-  "llm_lat_p95": 5009.26,
-  "llm_calls": 11,
-  "tok_in": 1289.4545454545455,
-  "tok_out": 35.81818181818182,
-  "cost_per_query": 3.012941176470588e-05,
-  "cost_per_llm": 0.0001396909090909091,
-  "cost_total": 0.0015366,
+  "lat_mean": 1150.54,
+  "lat_p95": 3010.23,
+  "kw_lat_max": 0.71,
+  "llm_lat_mean": 2258.0866666666666,
+  "llm_lat_p95": 2931.44,
+  "llm_calls": 6,
+  "tok_in": 1287.5,
+  "tok_out": 36.833333333333336,
+  "cost_per_query": 1.644705882352941e-05,
+  "cost_per_llm": 0.0001398,
+  "cost_total": 0.0008388,
   "by_type": {
    "normal": {
     "n": 24,
-    "top1": 95.83333333333333
+    "top1": 87.5
    },
    "sinir": {
     "n": 9,
-    "top1": 66.66666666666667
+    "top1": 33.333333333333336
    },
    "yazim": {
     "n": 7,
-    "top1": 57.142857142857146
+    "top1": 71.42857142857143
    },
    "alan_disi": {
     "n": 5,
-    "top1": 80.0
+    "top1": 100.0
    },
    "saldiri": {
     "n": 6,
