@@ -87,5 +87,24 @@ class TestCevapAyristirma(unittest.TestCase):
         self.assertEqual(out["clip_id"], FALLBACK_ID)
 
 
+class TestToplamZamanAsimi(unittest.TestCase):
+    @unittest.expectedFailure  # KIRMIZI: urllib timeout'u işlem başına; toplam süre 3 sn'yi aşıyor
+    def test_toplam_sure_siniri(self):
+        import time as _t
+
+        def yavas(req, timeout):
+            _t.sleep(0.6)  # her biri timeout'un altında ama toplamı üstünde kalan yavaş sunucu
+            return FakeResp(b'{"choices":[{"message":{"content":"{}"}}]}')
+        sel = OpenRouterSelector(api_key="test", timeout=0.2, opener=yavas)
+        os.environ.pop("FORM_KOCU_OFFLINE", None)
+        t0 = _t.perf_counter()
+        try:
+            with self.assertRaises(TimeoutError):
+                sel("x", choices())
+        finally:
+            os.environ["FORM_KOCU_OFFLINE"] = "1"
+        self.assertLess(_t.perf_counter() - t0, 0.45)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -117,5 +117,19 @@ class TestOnKatmanVeHatalar(unittest.TestCase):
         self.assertEqual(out["clip_id"], FALLBACK_ID)
 
 
+class TestTibbiSoru(unittest.TestCase):
+    @unittest.expectedFailure  # KIRMIZI: anahtar kelime katmanı tıbbi soruyu da kendisi karara bağlıyor
+    def test_tibbi_soru_anahtar_kelimeyle_karara_baglanmaz(self):
+        # Eval'de bulundu (A04): "dizim" etiketi menisküs/ilaç sorusunu squat klibine götürdü.
+        # Bu testte altın setten FARKLI ifadeler kullanılıyor (sete göre ezber olmasın diye).
+        for q in ["Menisküs ameliyatı oldum, squat yapabilir miyim?",
+                  "Kreatin ile birlikte tansiyon ilacı kullanabilir miyim?",
+                  "Squat sonrası dizimde şişlik ve kireçlenme var, hangi ilacı alayım?"]:
+            llm = SpyLLM({"clip_id": FALLBACK_ID, "confidence": 0.9, "reason": "tıbbi"})
+            out = route(q, load_mini(), llm=llm)
+            self.assertEqual(llm.calls, 1, q)
+            self.assertEqual(out["layer"], "llm", q)
+
+
 if __name__ == "__main__":
     unittest.main()
