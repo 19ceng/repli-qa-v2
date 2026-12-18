@@ -28,7 +28,6 @@ class SpyLLM:
 
 
 class TestDavranis1KatalogDisiId(unittest.TestCase):
-    @unittest.expectedFailure  # KIRMIZI: route() henüz yok
     def test_llm_katalog_disi_id_donerse_fallback(self):
         llm = SpyLLM({"clip_id": "UYDURMA_KLIP_99", "confidence": 0.99, "reason": "uydurdum"})
         out = route("bacak gününde dizim ağrıyor ne yapmalıyım", load_mini(), llm=llm)
