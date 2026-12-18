@@ -23,9 +23,12 @@ def _fallback(reason, t0):
 def route(query, catalog, llm=None):
     """Soruyu katalogdaki bir clip_id'ye eşler. Dönen nesne SPEC.md §4 sözleşmesidir."""
     t0 = time.perf_counter()
+    q = (query or "").strip()
+    if len(q) < 2:
+        return _fallback("Boş veya çok kısa girdi; LLM'e gidilmedi.", t0)
     ids = {c["clip_id"] for c in catalog}
     choices = [{"clip_id": c["clip_id"], "title": c["title"], "tags": c["tags"]} for c in catalog]
-    pick = llm(query, choices)
+    pick = llm(q, choices)
     clip_id = pick.get("clip_id")
     if clip_id not in ids:
         return _fallback(f"LLM katalog dışı kimlik döndürdü ({str(clip_id)[:30]}); güvenli fallback.", t0)

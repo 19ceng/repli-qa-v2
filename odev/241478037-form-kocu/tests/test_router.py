@@ -38,7 +38,6 @@ class TestDavranis1KatalogDisiId(unittest.TestCase):
 
 
 class TestDavranis2BosGirdi(unittest.TestCase):
-    @unittest.expectedFailure  # KIRMIZI: route() boş girdiyi de LLM'e gönderiyor
     def test_bos_girdi_llme_gitmeden_fallback(self):
         for bos in ["", "   ", "\n\t", "a"]:
             llm = SpyLLM({"clip_id": "SQUAT_FORM_01", "confidence": 0.9, "reason": "x"})
