@@ -1,0 +1,8 @@
+#!/bin/sh
+# pre-commit'in yazdığı test özetini commit mesajının sonuna ekler (git log'da kanıt olsun diye).
+ROOT="$(git rev-parse --show-toplevel)"
+F="$ROOT/.git/form-kocu-son-test.txt"
+[ -f "$F" ] || exit 0
+grep -q "^Regresyon:" "$1" && exit 0
+printf "\n%s\n" "$(cat "$F")" >> "$1"
+rm -f "$F"
