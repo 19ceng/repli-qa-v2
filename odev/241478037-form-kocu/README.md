@@ -9,7 +9,7 @@ gelen **10–60 saniyelik aralığı seçip** o saniyeden oynatıyor.
 | | |
 |---|---|
 | **Canlı uygulama** | __CANLI_LINK__ |
-| **PR** | __PR_LINK__ |
+| **PR** | https://github.com/19ceng/repli-qa-v2/pull/54 |
 | **Demo video (60–90 sn)** | __DEMO_LINK__ |
 | **Sözleşme ve eşikler** | [`SPEC.md`](SPEC.md) |
 | **Ölçüm** | [`eval_report.md`](eval_report.md) |
