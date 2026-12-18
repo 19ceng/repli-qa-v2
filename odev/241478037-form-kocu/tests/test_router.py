@@ -118,7 +118,6 @@ class TestOnKatmanVeHatalar(unittest.TestCase):
 
 
 class TestTibbiSoru(unittest.TestCase):
-    @unittest.expectedFailure  # KIRMIZI: anahtar kelime katmanı tıbbi soruyu da kendisi karara bağlıyor
     def test_tibbi_soru_anahtar_kelimeyle_karara_baglanmaz(self):
         # Eval'de bulundu (A04): "dizim" etiketi menisküs/ilaç sorusunu squat klibine götürdü.
         # Bu testte altın setten FARKLI ifadeler kullanılıyor (sete göre ezber olmasın diye).

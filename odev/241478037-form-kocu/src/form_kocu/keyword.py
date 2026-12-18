@@ -12,6 +12,15 @@ GENEL = {"bacak", "sirt", "gogus", "omuz", "kol", "form", "agri", "beslenme", "p
          "bel", "sakatlik", "diz", "kanat", "hacim", "ne zaman", "sivi", "kas buyumesi"}
 
 
+# Tıbbi soru (ilaç, teşhis, yaralanma): anahtar kelime katmanı karar VERMEZ, LLM'e bırakır;
+# LLM sistem istemi bu soruları FALLBACK_01'e ("doktora/fizyoterapiste danış") yönlendirir.
+# Eval'de bulundu: "dizimde menisküs yırtığı var, hangi ilacı..." -> "dizim" -> squat klibi.
+TIBBI = re.compile(
+    r"\b(ilac\w*|doz\w*|menisk\w*|ameliyat\w*|yirtig\w*|yirtik\w*|kirec\w*|fitik\w*|tansiyon\w*"
+    r"|sislik\w*|kirik\w*|kirild\w*|teshis\w*|hastalig\w*|hastalik\w*|recete\w*|agri kesici\w*|tendon\w*)"
+)
+
+
 def _pattern(tag):
     t = normalize(tag)
     if not t:
@@ -34,6 +43,8 @@ def compile_index(catalog):
 def match(query, catalog, index=None):
     """Tek açık kazanan varsa {clip_id, confidence, reason}, yoksa None."""
     q = normalize(query)
+    if TIBBI.search(q):
+        return None
     scores = []
     for clip_id, pats in index or compile_index(catalog):
         hit = [tag for tag, p in pats if p.search(q)]

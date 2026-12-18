@@ -88,7 +88,6 @@ class TestCevapAyristirma(unittest.TestCase):
 
 
 class TestToplamZamanAsimi(unittest.TestCase):
-    @unittest.expectedFailure  # KIRMIZI: urllib timeout'u işlem başına; toplam süre 3 sn'yi aşıyor
     def test_toplam_sure_siniri(self):
         import time as _t
 

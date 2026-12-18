@@ -4,6 +4,7 @@
 kısıtlanır; clip_id alanı katalog kimliklerinden oluşan bir enum'dur. Ağ hatası, zaman aşımı
 ve bozuk JSON istisna olarak yükselir; router bunları yakalayıp FALLBACK_01 oynatır.
 """
+import concurrent.futures
 import json
 import os
 import time
@@ -11,6 +12,7 @@ import urllib.request
 from pathlib import Path
 
 API_URL = "https://openrouter.ai/api/v1/chat/completions"
+_POOL = concurrent.futures.ThreadPoolExecutor(max_workers=8)
 DEFAULT_MODEL = "google/gemini-3.1-flash-lite"
 # Düşünme (reasoning) modu olan modeller; diğerlerine bu parametre gönderilmez (yoksa sağlayıcı bulunamıyor).
 REASONING_PREFIXES = ("qwen/qwen3", "google/gemini-3")
@@ -107,7 +109,18 @@ class OpenRouterSelector:
             "X-Title": "form-kocu",
         })
         t0 = time.perf_counter()
-        with self.opener(req, timeout=self.timeout) as resp:
-            body = json.loads(resp.read().decode("utf-8"))
-        self.last_ms = (time.perf_counter() - t0) * 1000
+
+        def _call():
+            with self.opener(req, timeout=self.timeout) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+
+        # urllib'in timeout'u bağlantı/okuma işlemi başınadır; SPEC'teki 3 sn TOPLAM süredir.
+        fut = _POOL.submit(_call)
+        try:
+            body = fut.result(timeout=self.timeout)
+        except concurrent.futures.TimeoutError as exc:
+            fut.cancel()
+            raise TimeoutError(f"LLM {self.timeout:.1f} sn içinde cevap vermedi") from exc
+        finally:
+            self.last_ms = (time.perf_counter() - t0) * 1000
         return parse_response(body)
