@@ -131,6 +131,9 @@ tutmadı, canlıda tuttu; iki sonucu da raporda bıraktım.
 - Canlı ölçüm tek koşu, 51 soru; LLM çıktısı `temperature 0` olsa da sağlayıcı tarafında küçük
   farklar olabilir.
 - Arayüzdeki tıbbi uyarı ve fallback notu sabit metindir; soru anında üretilmez.
+- Headless veya otomasyonla açılan Chrome/Edge'de YouTube bazı videoları (fallback klibinin
+  videosu dahil) tampona alıp hiç oynatmıyor; normal açılmış tarayıcıda oynuyor. Demo bu yüzden
+  görünür Chrome'a CDP ile bağlanarak kaydedildi (`DEMO_CDP`, `tools/demo_kayit.py`).
 
 ## AI ajan beyanı
 
@@ -151,6 +154,10 @@ tutmadı, canlıda tuttu; iki sonucu da raporda bıraktım.
   kullanayım?" sorusu "dizim" etiketiyle squat klibine gidiyordu. "3 sn zaman aşımı" ise
   urllib'de işlem başına olduğu için çağrılar 4–5 sn sürüyordu. İkisi için önce kırmızı test
   yazıldı, sonra düzeltildi. İlk koşunun ham sonuçları `eval/ilk_kosu/` altında.
+- **Demo kaydı hatayı gösterdi:** İlk demo kaydında sınır sorusunun kartı "Kas ağrısı" derken
+  oynatıcıda ~9 sn önceki protein videosu oynuyordu; bekleme sırasında gizlenen eski klip sesli
+  oynamaya da devam ediyordu. Kare kare bakınca fark edildi; yeni soruda oynatıcı artık
+  boşaltılıyor (`app.js`, `startWait`).
 - **Test dosyalarında yapılan değişiklikler:** PR açıklamasında listelendi. Hiçbir testin
   beklentisi gevşetilmedi; yalnızca kırmızı commit'lerdeki `expectedFailure` işaretleri yeşil
   commit'lerde kaldırıldı ve yeni testler eklendi.
