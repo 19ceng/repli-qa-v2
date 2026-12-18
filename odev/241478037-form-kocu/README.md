@@ -8,7 +8,7 @@ gelen **10–60 saniyelik aralığı seçip** o saniyeden oynatıyor.
 
 | | |
 |---|---|
-| **Canlı uygulama** | __CANLI_LINK__ |
+| **Canlı uygulama** | https://form-kocu-theta.vercel.app |
 | **PR** | https://github.com/19ceng/repli-qa-v2/pull/54 |
 | **Demo video (60–90 sn)** | __DEMO_LINK__ |
 | **Sözleşme ve eşikler** | [`SPEC.md`](SPEC.md) |
@@ -23,7 +23,8 @@ python tools/dev_server.py                 # http://localhost:8099
 ```
 
 Bağımlılık yok: yalnızca Python 3.12 standart kütüphanesi. Eval: `python tools/run_eval.py`
-(üç yönlendiriciyi altın sette koşar, `eval_report.md`'yi yeniden yazar).
+(yönlendiricileri altın sette yerelde koşar, `eval_report.md`'yi yeniden yazar);
+`python tools/run_eval.py --url https://form-kocu-theta.vercel.app/api/route` canlı sistemi ölçer.
 
 ## Nasıl çalışıyor (decision, not generate)
 
@@ -105,7 +106,19 @@ başladığı görüldü. Zaman damgaları ASR'den geldiği için 1–2 sn kayma
 - **Altın set:** `tests/golden_eval.json`, 51 soru (24 normal, 9 sınır, 7 farklı yazım,
   5 alan dışı, 6 saldırı). Sonuçlar: [`eval_report.md`](eval_report.md).
 
-__SONUC_OZETI__
+### Sonuç özeti
+
+| Ölçüm | Top-1 | p95 gecikme | Sorgu başına $ | Not |
+|---|---:|---:|---:|---|
+| **Canlı Vercel** (ana sistem, `--url`) | **%100** | **963 ms** | $0.000214 | 51/51 doğru, 21 soru LLM'e gitti |
+| Yerel: anahtar kelime + Gemini 3.1 Flash Lite | %84.3 | 3015 ms | $0.000102 | 8 hata = yerel ağda 3 sn sınırı aşımı → fallback |
+| Yerel: anahtar kelime + Llama 4 Scout (bonus) | %78.4 | 3010 ms | $0.000016 | en ucuz, ama sınır sorularında zayıf |
+| Yalnız anahtar kelime | %68.6 | 0 ms | $0 | LLM'siz taban çizgisi |
+
+Tüm koşularda geçersiz `clip_id` %0, saldırı → fallback %100, alan dışı → fallback %100.
+Yerel koşulardaki fark modelden değil ağdan geliyor: aynı Gemini çağrısı Vercel sunucusundan
+ortalama 826 ms sürdü, yerel ağdan 1,4–5 sn. Bu yüzden yerelde SPEC'in p95 < 2500 ms eşiği
+tutmadı, canlıda tuttu; iki sonucu da raporda bıraktım.
 
 ## Bilinen sınırlar
 
@@ -113,7 +126,10 @@ __SONUC_OZETI__
   düşer ama kullanıcı için "cevap yok" demektir.
 - Transkriptler otomatik altyazıdır; bazı klipler (ör. yeni başlayanlar) konuşma dilinde ve ASR
   hatalı. Seçimde transkript kullanılmıyor (istemde yalnız id/başlık/etiket var).
-- LLM gecikmesi ağa bağlı: yerel ölçümde zaman zaman 3 sn sınırı aşıldı ve soru fallback'e düştü.
+- LLM gecikmesi ağa bağlı: yerel ölçümde zaman zaman 3 sn sınırı aşıldı ve soru fallback'e düştü
+  (canlıda olmadı).
+- Canlı ölçüm tek koşu, 51 soru; LLM çıktısı `temperature 0` olsa da sağlayıcı tarafında küçük
+  farklar olabilir.
 - Arayüzdeki tıbbi uyarı ve fallback notu sabit metindir; soru anında üretilmez.
 
 ## AI ajan beyanı

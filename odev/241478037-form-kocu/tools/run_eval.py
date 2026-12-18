@@ -131,7 +131,8 @@ def report(results, catalog, golden, path):
              + ", ".join(f"{t} {v['n']}" for t, v in s["by_type"].items()) + "  ")
     L.append(f"- **Katalog:** {len(catalog) - 1} klip + `FALLBACK_01`, süreler {min(durs)}–{max(durs)} sn (10–60 kuralı: %100)  ")
     L.append(f"- **Ana sistem:** {LABEL[main]}  ")
-    L.append("- **Komut:** `python tools/run_eval.py` (tek komut; ham sonuçlar `eval/*.json`)\n")
+    cmd = "python tools/run_eval.py --url https://form-kocu-theta.vercel.app/api/route" if main == "canli" else "python tools/run_eval.py"
+    L.append(f"- **Komut:** `{cmd}` (tek komut; ham sonuçlar `eval/*.json`, kıyas satırları önceki yerel koşulardan)\n")
 
     L.append("## 1. Ana sistem ve SPEC eşikleri\n")
     L.append("| Ölçüt | Sonuç | SPEC eşiği | |")
