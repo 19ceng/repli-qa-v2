@@ -1,0 +1,8 @@
+[
+  {"clip_id": "SQUAT_FORM_01", "source_url": "https://www.youtube.com/watch?v=AAAAAAAAAAA", "start_s": 30, "end_s": 70,
+   "title": "Squat'ta diz ve kalça", "transcript": "Dizlerini ayak parmaklarının yönünde tut.", "tags": ["squat", "diz", "bacak"]},
+  {"clip_id": "KREATIN_01", "source_url": "https://www.youtube.com/watch?v=BBBBBBBBBBB", "start_s": 100, "end_s": 140,
+   "title": "Kreatin nasıl kullanılır", "transcript": "Günde 3-5 gram yeterli.", "tags": ["kreatin", "takviye"]},
+  {"clip_id": "FALLBACK_01", "source_url": "https://www.youtube.com/watch?v=CCCCCCCCCCC", "start_s": 0, "end_s": 15,
+   "title": "Bu soruya uygun klip yok", "transcript": "Emin değilsen bir uzmana danış.", "tags": ["fallback"]}
+]

@@ -1,0 +1,21 @@
+#!/bin/sh
+# Form Koçu regresyon kapısı: her commit'ten önce BÜTÜN birim test takımı koşar.
+# Takım kırmızıysa commit iptal edilir. Kurulum: git config core.hooksPath odev/241478037-form-kocu/.githooks
+DIR="odev/241478037-form-kocu"
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT/$DIR" || exit 1
+PY=python; command -v python >/dev/null 2>&1 || PY=python3
+OUT="$ROOT/.git/form-kocu-son-test.txt"
+if ls tests/test_*.py >/dev/null 2>&1; then
+  if ! FORM_KOCU_OFFLINE=1 $PY -m unittest discover -s tests -t . >"$OUT.log" 2>&1; then
+    cat "$OUT.log"
+    echo "pre-commit: test takımı KIRMIZI, commit iptal edildi."
+    exit 1
+  fi
+  SUMMARY=$(grep -E "^Ran [0-9]+ test" "$OUT.log")
+  EXTRA=$(tail -n 1 "$OUT.log")
+  echo "Regresyon: $SUMMARY, $EXTRA (pre-commit)" > "$OUT"
+else
+  echo "Regresyon: henüz test yok (pre-commit)" > "$OUT"
+fi
+cat "$OUT"
