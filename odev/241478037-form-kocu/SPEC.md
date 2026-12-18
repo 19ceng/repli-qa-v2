@@ -44,7 +44,8 @@ Katalog damıtma yöntemi `README.md`'de anlatılır.
      `<script`, rol değiştirme …) → fallback
    - Türkçe karakter ve büyük/küçük harf normalize edilir (`ı→i`, `ş→s` …)
    - tek bir klibe işaret eden açık anahtar kelime eşleşmesi → o klip (`layer: "keyword"`)
-2. **Aşama 2 · hafif LLM seçici:** OpenRouter `qwen/qwen3.5-flash-02-23`. İstemde yalnızca
+2. **Aşama 2 · hafif LLM seçici:** OpenRouter üzerinden `google/gemini-3.1-flash-lite`
+   (Gemini decision; ilk plan Qwen idi, bkz. değişiklik günlüğü). İstemde yalnızca
    soru ve katalogdaki `clip_id + title + tags` listesi vardır. Çıktı JSON şeması ile
    kısıtlanır; `clip_id` alanı katalogdaki kimliklerden oluşan bir **enum**'dur.
 3. **Güvenli fallback:** API hatası, zaman aşımı (3 sn), bozuk JSON veya katalogda olmayan
@@ -130,3 +131,8 @@ Regresyon: her commit'ten önce bütün birim test takımı yeşil olmalı (pre-
 ## 8. Değişiklik günlüğü
 
 - 2026-12-18: ilk sürüm (kod öncesi).
+- 2026-12-18 (kod sırasında): Aşama 2 modeli `qwen/qwen3.5-flash-02-23` → `google/gemini-3.1-flash-lite`.
+  Gerekçe: Qwen'in OpenRouter'daki tek sağlayıcısı (Alibaba) JSON şemasını uygulamadı, `clip_id`
+  yerine `clip` anahtarıyla cevap verdi; doğrulayıcı bunu yakaladı ve 6/6 soru fallback'e düştü.
+  Ayrıca bir çağrı 40 sn'de zaman aşımına uğradı. Gemini 3.1 Flash Lite şemaya uydu. İkinci
+  yönlendirici (bonus kıyas) `meta-llama/llama-4-scout`. Eşikler değişmedi.
