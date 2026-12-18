@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+.githooks
+tests
+tools
+eval
+demo
+*.md
+__pycache__
