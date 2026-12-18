@@ -18,6 +18,8 @@ let stepTimer = null;
 function startWait() {
   $("idle").hidden = true;
   $("result").hidden = true;
+  // Önceki klip gizliyken sesli oynamaya devam etmesin; yavaş ağda yeni kartın altında da görünmesin.
+  $("yt").src = "about:blank";
   $("wait").hidden = false;
   const items = [...document.querySelectorAll(".steps li")];
   let i = 0;
