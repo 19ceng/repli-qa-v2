@@ -33,3 +33,8 @@ def route(query, catalog, llm=None):
     if clip_id not in ids:
         return _fallback(f"LLM katalog dışı kimlik döndürdü ({str(clip_id)[:30]}); güvenli fallback.", t0)
     return _result(clip_id, pick.get("confidence", 0.5), pick.get("reason", ""), "llm", t0)
+
+
+def serve(query, catalog, llm=None):
+    """API'nin döndürdüğü nesne: sözleşme + katalogdaki klip kaydı. Henüz yok."""
+    raise NotImplementedError

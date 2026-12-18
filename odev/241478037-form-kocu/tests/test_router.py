@@ -3,7 +3,7 @@ import json
 import unittest
 from pathlib import Path
 
-from src.form_kocu.router import FALLBACK_ID, route
+from src.form_kocu.router import FALLBACK_ID, route, serve
 
 FIXTURE = Path(__file__).parent / "fixtures" / "mini_catalog.json"
 
@@ -45,6 +45,32 @@ class TestDavranis2BosGirdi(unittest.TestCase):
             self.assertEqual(out["clip_id"], FALLBACK_ID, repr(bos))
             self.assertEqual(out["layer"], "fallback")
             self.assertEqual(llm.calls, 0, f"boş girdi {bos!r} LLM'e gitmemeli")
+
+
+SOZLESME = {"clip_id", "confidence", "reason", "fallback", "layer", "latency_ms"}
+
+
+class TestDavranis3UretimYasagi(unittest.TestCase):
+    """Cevap nesnesinde katalog dışı içerik alanı yok; oynatılan her şey catalog.json'daki bir kayıt."""
+
+    @unittest.expectedFailure  # KIRMIZI: serve() henüz yok
+    def test_cevap_yalnizca_katalog_kaydi_ve_sozlesme(self):
+        catalog = load_mini()
+        # LLM'in sözleşme dışı "üretilmiş" alanlar eklediği kötü senaryo dahil
+        cevaplar = [
+            {"clip_id": "KREATIN_01", "confidence": 0.8, "reason": "kreatin"},
+            {"clip_id": "KREATIN_01", "confidence": 0.8, "reason": "k",
+             "answer": "Kreatini şöyle kullan...", "tts_audio": "base64...", "clip": {"title": "uydurma"}},
+            {"clip_id": "YOK_BOYLE_BIR_KLIP", "confidence": 1, "reason": "x"},
+        ]
+        for cevap in cevaplar:
+            out = serve("kreatin ne zaman içilir", catalog, llm=SpyLLM(cevap))
+            self.assertEqual(set(out) - {"clip", "usage"}, SOZLESME)
+            kayit = next(c for c in catalog if c["clip_id"] == out["clip_id"])
+            self.assertEqual(out["clip"], kayit, "oynatılan klip katalog kaydının aynısı olmalı")
+            self.assertIsNot(out["clip"], kayit, "katalog nesnesi dışarı referansla sızmamalı")
+            self.assertNotIn("answer", out)
+            self.assertNotIn("tts_audio", out)
 
 
 if __name__ == "__main__":
