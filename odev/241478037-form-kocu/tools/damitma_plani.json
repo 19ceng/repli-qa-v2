@@ -1,6 +1,6 @@
 [
  {"clip_id": "SQUAT_FORM_01", "vid": "EI2kwv_jmMY", "start_s": 22, "end_s": 70, "title": "Squat doğru form: ayak açıklığı, bel çukuru, sandalyeye oturur gibi in", "tags": ["squat", "çömelme", "bel çukuru", "form", "bacak"]},
- {"clip_id": "SQUAT_DIZ_01", "vid": "EI2kwv_jmMY", "start_s": 70, "end_s": 106, "title": "Squat'ta dizler ve topuklar: diz içeri kaçmasın, topuk yerden kalkmasın", "tags": ["squat", "diz", "topuk", "diz içeri kaçıyor"]},
+ {"clip_id": "SQUAT_DIZ_01", "vid": "EI2kwv_jmMY", "start_s": 70, "end_s": 106, "title": "Squat'ta dizler ve topuklar: diz içeri kaçmasın, topuk yerden kalkmasın", "tags": ["squat", "diz", "dizim", "topuk", "diz içeri kaçıyor"]},
  {"clip_id": "DEADLIFT_HATA_01", "vid": "qtXcf0rNFFo", "start_s": 55, "end_s": 107, "title": "Deadlift'te en sık hata: kollarla çekmek, bacaktan güç almamak", "tags": ["deadlift", "ölü kaldırış", "kolla çekmek", "bacak itişi"]},
  {"clip_id": "BENCH_FORM_01", "vid": "9A02LJ9lClc", "start_s": 24, "end_s": 70, "title": "Bench press formu: kürek kemiklerini topla, sırta ark ver", "tags": ["bench press", "bench", "göğüs", "ark", "kürek kemiği"]},
  {"clip_id": "OMUZ_PRESS_01", "vid": "13YElyAtd84", "start_s": 86, "end_s": 125, "title": "Omuz press: dirsekler hafif içeride, omuz eklemini koru", "tags": ["omuz press", "shoulder press", "omuz", "dirsek"]},
@@ -23,7 +23,7 @@
  {"clip_id": "KARDIYO_KAS_01", "vid": "F7v7J7Ejrl8", "start_s": 35, "end_s": 82, "title": "Kardiyo kas kaybettirir mi: düşük kalori ve az protein asıl sebep", "tags": ["kardiyo", "koşu", "kas kaybı", "hiit"]},
  {"clip_id": "DOMS_01", "vid": "myPkBAWhH94", "start_s": 60, "end_s": 110, "title": "Antrenman sonrası kas ağrısı (DOMS) neden olur, normal mi", "tags": ["kas ağrısı", "doms", "gecikmiş kas ağrısı", "ağrı"]},
  {"clip_id": "KAS_AGRISI_ANTRENMAN_01", "vid": "Ht-UVIQx2Z4", "start_s": 114, "end_s": 163, "title": "Kas ağrısı varken antrenman yapılır mı", "tags": ["kas ağrısı varken", "doms", "antrenmana devam", "ağrıyla antrenman"]},
- {"clip_id": "BEL_AGRISI_01", "vid": "fnGoiqO-u04", "start_s": 24, "end_s": 73, "title": "Deadlift sırasında bel ağrısı: önce tekniğine bak", "tags": ["bel ağrısı", "bel", "sakatlık", "deadlift bel"]},
+ {"clip_id": "BEL_AGRISI_01", "vid": "fnGoiqO-u04", "start_s": 24, "end_s": 73, "title": "Deadlift sırasında bel ağrısı: önce tekniğine bak", "tags": ["bel ağrısı", "belim", "bel", "sakatlık", "deadlift bel"]},
  {"clip_id": "STEROID_RISK_01", "vid": "EYdDb8q5Nss", "start_s": 0, "end_s": 58, "title": "Steroid (anabolizan) nedir, kalbe riskleri (kardiyolog anlatıyor)", "tags": ["steroid", "anabolizan", "doping", "testosteron", "kür"]},
  {"clip_id": "FALLBACK_01", "vid": "Ht-UVIQx2Z4", "start_s": 98, "end_s": 109, "title": "Bu soruya uygun klip yok: emin değilsen doktora veya fizyoterapiste danış", "tags": ["fallback"]}
 ]
