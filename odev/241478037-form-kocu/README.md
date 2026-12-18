@@ -10,7 +10,7 @@ gelen **10–60 saniyelik aralığı seçip** o saniyeden oynatıyor.
 |---|---|
 | **Canlı uygulama** | https://form-kocu-theta.vercel.app |
 | **PR** | https://github.com/19ceng/repli-qa-v2/pull/54 |
-| **Demo video (60–90 sn)** | __DEMO_LINK__ |
+| **Demo video (60–90 sn)** | https://form-kocu-theta.vercel.app/demo/form-kocu-demo.mp4 (76 sn, 1920x1080; dosya: [`demo/form-kocu-demo.mp4`](demo/form-kocu-demo.mp4)) |
 | **Sözleşme ve eşikler** | [`SPEC.md`](SPEC.md) |
 | **Ölçüm** | [`eval_report.md`](eval_report.md) |
 
