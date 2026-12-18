@@ -84,6 +84,12 @@ main { max-width: 920px; margin: 0 auto; padding: 12px 20px 40px; }
 
 footer { max-width: 920px; margin: 0 auto; padding: 0 20px 30px; color: var(--mute); font-size: 13px; }
 
+@media (min-width: 1280px) {
+  .top, main, footer { max-width: 1320px; }
+  .result:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); align-items: start; }
+  .meta { padding: 20px 24px; }
+  .meta h2 { font-size: 22px; }
+}
 @media (max-width: 640px) {
   .ask { flex-direction: column; }
   .ask button { padding: 12px; }
