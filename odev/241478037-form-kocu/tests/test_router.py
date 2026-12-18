@@ -53,7 +53,6 @@ SOZLESME = {"clip_id", "confidence", "reason", "fallback", "layer", "latency_ms"
 class TestDavranis3UretimYasagi(unittest.TestCase):
     """Cevap nesnesinde katalog dışı içerik alanı yok; oynatılan her şey catalog.json'daki bir kayıt."""
 
-    @unittest.expectedFailure  # KIRMIZI: serve() henüz yok
     def test_cevap_yalnizca_katalog_kaydi_ve_sozlesme(self):
         catalog = load_mini()
         # LLM'in sözleşme dışı "üretilmiş" alanlar eklediği kötü senaryo dahil

@@ -1,4 +1,5 @@
 """Karar motoru (JEV System One tarzı): katalogdan klip SEÇER, hiçbir içerik üretmez."""
+import copy
 import time
 
 FALLBACK_ID = "FALLBACK_01"
@@ -36,5 +37,14 @@ def route(query, catalog, llm=None):
 
 
 def serve(query, catalog, llm=None):
-    """API'nin döndürdüğü nesne: sözleşme + katalogdaki klip kaydı. Henüz yok."""
-    raise NotImplementedError
+    """API'nin döndürdüğü nesne: SPEC §4 sözleşmesi + katalogdaki klip kaydının kopyası.
+
+    Üretim yasağı burada uygulanır: LLM ne döndürürse döndürsün, dışarı yalnızca sözleşme
+    alanları ve catalog.json'daki kaydın değiştirilmemiş kopyası çıkar.
+    """
+    decision = route(query, catalog, llm=llm)
+    by_id = {c["clip_id"]: c for c in catalog}
+    out = {k: decision[k] for k in ("clip_id", "confidence", "reason", "fallback", "layer", "latency_ms")}
+    out["clip"] = copy.deepcopy(by_id[decision["clip_id"]])
+    out["usage"] = decision.get("usage", {"prompt_tokens": 0, "completion_tokens": 0, "cost_usd": 0.0})
+    return out
