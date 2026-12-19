@@ -1,0 +1,25 @@
+#!/usr/bin/env sh
+# YZM301 regresyon kancası: her normal commit öncesi tüm birim testleri yeşil olmalıdır.
+# Yalnızca TDD kırmızı test adımını belgeleyen "test(red):" commit mesajlarına istisna tanınır.
+
+COMMIT_MSG_FILE="$1"
+FIRST_LINE=$(head -n 1 "$COMMIT_MSG_FILE")
+
+case "$FIRST_LINE" in
+  "test(red):"*)
+    echo "[commit-msg] TDD kirmizi test adimi tespit edildi; test basarisizligi bekleniyor."
+    exit 0
+    ;;
+esac
+
+SUBDIR="odev/9241478005-ilac-kullanim"
+if ls "$SUBDIR"/tests/*.test.js >/dev/null 2>&1; then
+  echo "[commit-msg] Regresyon testi calistiriliyor..."
+  node --test "$SUBDIR"/tests/*.test.js
+  STATUS=$?
+  if [ "$STATUS" -ne 0 ]; then
+    echo "[commit-msg] HATA: Birim testleri gecmedi. Commit iptal edildi."
+    exit 1
+  fi
+fi
+exit 0

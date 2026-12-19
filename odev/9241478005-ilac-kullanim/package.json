@@ -1,0 +1,12 @@
+{
+  "name": "ilac-kullanim-repli-qa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "YZM301 Odev 9 - Dogru Ilac ve Medikal Cihaz Kullanimi (Decision, not Generate)",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "eval": "node src/eval.js",
+    "serve": "node src/server.js"
+  }
+}
