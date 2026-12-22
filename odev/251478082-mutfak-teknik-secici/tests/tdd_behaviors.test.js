@@ -15,3 +15,13 @@ test('Davranış 1: LLM katalog dışı clip_id döndürürse güvenli fallback 
   assert.equal(r.layer, 'fallback');
   assert.equal(r.clip_id, catalog.fallback_clip_id);
 });
+
+test('Davranış 2: boş girdi LLM\'e gitmeden fallback\'e düşer', async () => {
+  for (const q of ['', '   ', '?!', '\n\t']) {
+    const llm = spyLlm({ clip_id: 'JULIENNE_01', confidence: 0.9 });
+    const r = await decide(q, { catalog, llm });
+    assert.equal(llm.calls.length, 0, `LLM çağrılmamalı: ${JSON.stringify(q)}`);
+    assert.equal(r.fallback, true);
+    assert.equal(r.layer, 'fallback');
+  }
+});
