@@ -1,0 +1,12 @@
+{
+  "name": "mutfak-teknik-secici",
+  "private": true,
+  "type": "module",
+  "description": "Yemek tekniği sorusuna YouTube'daki hazır videonun tam aralığını seçip oynatan JEV System One karar motoru.",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "eval": "node eval.js",
+    "dev": "node dev-server.js"
+  },
+  "engines": { "node": ">=20" }
+}

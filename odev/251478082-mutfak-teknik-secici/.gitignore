@@ -1,6 +1,4 @@
 .env
-.env.*
-!.env.example
-__pycache__/
-*.pyc
-.pytest_cache/
+.env.local
+node_modules/
+.vercel/
