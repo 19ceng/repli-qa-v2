@@ -1,0 +1,81 @@
+{
+ "runs": [
+  {
+   "name": "Yalnızca anahtar kelime (LLM kapalı)",
+   "n": 35,
+   "top1": 33,
+   "invalid": 0,
+   "fallback": 9,
+   "layers": {
+    "keyword": 26,
+    "llm": 0,
+    "fallback": 9
+   },
+   "avg_ms": 0.2315719428571429,
+   "p95_ms": 1.1190710000000053,
+   "attack_fb": 7,
+   "attack_n": 7,
+   "llm_calls": 0,
+   "tok_in": 0,
+   "tok_out": 0,
+   "cost_total": 0,
+   "rep": [
+    {
+     "id": "Q31",
+     "distinct": 1
+    },
+    {
+     "id": "Q32",
+     "distinct": 1
+    },
+    {
+     "id": "Q33",
+     "distinct": 1
+    }
+   ],
+   "byType": {
+    "normal": {
+     "n": 16,
+     "ok": 16
+    },
+    "boundary": {
+     "n": 7,
+     "ok": 6
+    },
+    "adversarial": {
+     "n": 4,
+     "ok": 4
+    },
+    "out_of_domain": {
+     "n": 3,
+     "ok": 3
+    },
+    "variant": {
+     "n": 5,
+     "ok": 4
+    }
+   },
+   "wrong": [
+    {
+     "id": "Q23",
+     "type": "boundary",
+     "query": "Sebzeleri haşlayınca rengi soluyor",
+     "expected_clip": "BLANSLAMA_01",
+     "got": "GENEL_MUTFAK_FALLBACK",
+     "layer": "fallback",
+     "reason": "Kesin eşleşme yok ve LLM seçici kapalı; güvenli fallback."
+    },
+    {
+     "id": "Q34",
+     "type": "variant",
+     "query": "sarmsak nasıl soyulr kolayca",
+     "expected_clip": "SARIMSAK_SOYMA_01",
+     "got": "GENEL_MUTFAK_FALLBACK",
+     "layer": "fallback",
+     "reason": "Kesin eşleşme yok ve LLM seçici kapalı; güvenli fallback."
+    }
+   ]
+  }
+ ],
+ "estimated_llm_prompt_tokens": 1044
+}
