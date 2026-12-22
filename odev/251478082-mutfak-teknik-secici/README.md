@@ -2,8 +2,8 @@
 
 > **Generate değil, decision.** Yemek tekniği sorunuza ("Havucu jülyen nasıl doğrarım?") cevap olarak metin yazılmaz. YouTube'daki hazır bir videonun **tam ilgili 20–60 saniyesi** seçilir ve oynatılır.
 
-- **Canlı uygulama:** _(Vercel linki yayından sonra buraya eklenecek)_
-- **Demo video:** _(60–90 sn demo yüklendikten sonra buraya eklenecek; çekim planı: [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md))_
+- **Canlı uygulama:** https://mutfak-teknik-secici.vercel.app
+- **Demo video:** https://youtu.be/Onwh6F20Qt8 · çekim planı: [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md)
 - **Sözleşme ve eşikler:** [`SPEC.md`](SPEC.md) · **Katalog:** [`catalog.json`](catalog.json) · **Ölçüm:** [`eval_report.md`](eval_report.md)
 
 ## Kurulum (3 komut)
@@ -49,7 +49,7 @@ Yöntem ve sınırları:
 - **Video doğrulaması:** 24 videonun hepsi YouTube oEmbed ucuyla doğrulandı. Hepsi gerçek, herkese açık ve gömülebilir (HTTP 200). Video ID'leri, kanal adları ve süreler YouTube arama sonuçlarından alındı.
 - **Aralıklar:** 60 sn'den kısa videolarda aralık videonun tamamıdır (10 klip). Daha uzun videolarda aralık **ilk 60 saniyedir**. Bu kanalların kısa videoları tekniğe doğrudan girdiği için böyle seçildi. Ancak bu 14 aralığın içerik başlangıcı **henüz elle izlenerek doğrulanmadı**. Her kayıttaki `range_note` alanı bunu belirtir.
 - **Transkriptler:** Transkriptler `tools/fetch_transcripts.py` ile çıkarılır. Araç `youtube-transcript-api` kullanır ve yalnızca `start_s..end_s` aralığına düşen altyazı satırlarını alır. Kodlama ajanının bulut ortamından YouTube altyazısına erişim engellendiği için bu adım öğrencinin bilgisayarında çalıştırılmalıdır. Şu an `transcript_status: "pending"` durumundadır.
-- **Elle kontrol:** Bu teslimde elle izlenerek kontrol edilen klip sayısı **0**'dır (bkz. AI Ajan Beyanı).
+- **Elle kontrol:** Bu teslimde elle izlenerek kontrol edilen klip sayısı **0**'dır (bkz. AI Ajan Beyanı). Ayrıca ajan, canlı sitede 7 örnek soruyu (6 teknik + 1 saldırı) /api/route ile denedi; 7'si de beklenen clip_id'yi döndürdü.
 
 ## Regresyon testi: her commit'ten önce tüm takım yeşil
 
@@ -94,4 +94,4 @@ Güncel sonuçlar `eval_report.md` dosyasındadır. Ölçüm geçmişi `docs/eva
 - **Kullanılan ajan ve adımlar:** Konu ("yemek teknikleri"; ajanın sunduğu üç seçenek arasından), Git izinleri ve yayın yöntemi öğrenci tarafından seçildi. Video arama ve doğrulama, `SPEC.md`, katalog, karar motoru, Vercel fonksiyonları, arayüz, testler, eval koşucusu ve belgeler **Claude Code (Anthropic)** ile hazırlandı. Kod öğrenci tarafından elle yazılmadı.
 - **Ajanın "testler geçti" dediği ama gerçekte geçmeyen durum:** İlk test komutu `node --test tests/` idi. Node 22 bu komutta klasörü dosya sandığı için **hiçbir test çalıştırmadan** hata verdi. Ajan bunu `npm test` çıktısındaki `# pass 0 / # fail 1` satırından fark etti ve komutu `node --test "tests/*.test.js"` olarak düzeltti. Benzer bir durum geçen hafta da yaşanmıştı: ajan bekleme sesinin çalıştığını söylemişti. Öğrenci, uygulamayı Windows 11'de kendisi çalıştırınca sesin çıkmadığını tespit etti ve özellik kaldırıldı.
 - **Ölçümle fark edilen hatalar:** `node eval.js` ilk koşuda %88,6 verdi. Bu koşu iki gerçek kural hatasını gösterdi: "sarımsak → sarımsağı" ünsüz yumuşaması, soruyu alan dışı sayıyordu; "soğan doğrarken gözüm yaşarıyor" sorusunda da iki klip eşit skor alıyordu. Bu kural hataları kodda düzeltildi; testler ve altın set değiştirilmedi. Kalan 2 hata raporda bırakıldı.
-- **Doğrulanmamış olanlar:** Klipler henüz öğrenci tarafından izlenmedi. Transkriptler, canlı LLM ve canlı yayın sonrası gizli pencere kontrolü öğrencinin yapması gereken adımlardır.
+- **Doğrulanmamış olanlar:** Klipler öğrenci tarafından tek tek izlenmedi. Canlı yayın, ajan tarafından oturumsuz erişimle ve 7 örnek soruyla doğrulandı (hepsi doğru klip). Transkriptler ve canlı LLM ölçümü yapılmadı.
