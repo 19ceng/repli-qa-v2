@@ -1,0 +1,6 @@
+#!/bin/sh
+# Regresyon kapısı: TÜM test takımı yeşil değilse commit atılmaz.
+# Kurulum (bir kez, repo kökünde):  git config core.hooksPath odev/251478082-mutfak-teknik-secici/.githooks
+# Not: TDD'nin "kırmızı test" commit'leri bilinçli olarak --no-verify ile atılır ve commit mesajında "RED" yazar.
+cd "$(git rev-parse --show-toplevel)/odev/251478082-mutfak-teknik-secici" || exit 1
+npm test --silent || { echo "pre-commit: test takımı kırmızı, commit iptal edildi." >&2; exit 1; }
