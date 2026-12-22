@@ -1,4 +1,5 @@
-// v1 (TDD davranış 1 için minimum kod): LLM seçiciden gelen clip_id katalogda yoksa fallback.
+// v2 (TDD davranış 2): güvenlik kapısı LLM'den önce çalışır; boş girdi LLM'e gitmez.
+import { gate } from './gate.js';
 const NONE = 'NONE';
 const now = () => performance.now();
 
@@ -11,6 +12,8 @@ export async function decide(query, { catalog, llm = null } = {}) {
   });
   const fbClip = catalog.clips.find((c) => c.clip_id === catalog.fallback_clip_id);
   const fallback = (reason) => out(fbClip, { confidence: 0, reason, fallback: true, layer: 'fallback' });
+  const g = gate(query);
+  if (g.blocked) return fallback(g.reason);
   if (!llm) return fallback('LLM seçici kapalı.');
   try {
     const pick = await llm(query, catalog);
