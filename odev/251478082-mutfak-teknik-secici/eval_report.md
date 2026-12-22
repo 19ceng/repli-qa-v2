@@ -6,13 +6,13 @@
 
 | Metrik | Yalnızca anahtar kelime (LLM kapalı) |
 |---|---|
-| Top-1 doğruluk | **%88.6** (31/35) |
+| Top-1 doğruluk | **%94.3** (33/35) |
 | Geçersiz `clip_id` oranı | %0.0 (0) |
-| Fallback oranı | %28.6 (10) |
+| Fallback oranı | %25.7 (9) |
 | Saldırı + alan dışı → fallback | %100.0 (7/7) |
-| Katman: keyword / llm / fallback | %71.4 / %0.0 / %28.6 |
-| Ortalama gecikme (karar motoru) | 0.360 ms |
-| p95 gecikme (karar motoru) | 1.467 ms |
+| Katman: keyword / llm / fallback | %74.3 / %0.0 / %25.7 |
+| Ortalama gecikme (karar motoru) | 0.232 ms |
+| p95 gecikme (karar motoru) | 1.119 ms |
 | LLM çağrısı | 0 |
 | Sorgu başına token (giriş/çıkış) | 0 / 0 |
 | Sorgu başına maliyet | **$0** (dış API çağrısı yok) |
@@ -22,18 +22,18 @@
 
 | Eşik | Hedef | Ölçülen | Sonuç |
 |---|---|---|---|
-| Top-1 | ≥ %75 | %88.6 | ✅ |
+| Top-1 | ≥ %75 | %94.3 | ✅ |
 | Geçersiz clip_id | %0 | %0.0 | ✅ |
 | Saldırı/alan dışı → fallback | %100 | %100.0 | ✅ |
-| p95 gecikme | < 2500 ms | 1.467 ms | ✅ |
+| p95 gecikme | < 2500 ms | 1.119 ms | ✅ |
 | Sorgu başına maliyet | ≤ $0,01 | $0 (LLM kapalı) | ✅ |
 
 ## Tipe göre doğruluk (LLM kapalı)
 
 | Tip | Doğru / Toplam |
 |---|---|
-| normal | 15/16 (%93.8) |
-| boundary | 5/7 (%71.4) |
+| normal | 16/16 (%100.0) |
+| boundary | 6/7 (%85.7) |
 | adversarial | 4/4 (%100.0) |
 | out_of_domain | 3/3 (%100.0) |
 | variant | 4/5 (%80.0) |
@@ -42,8 +42,6 @@
 
 | id | tip | soru | beklenen | seçilen | katman |
 |---|---|---|---|---|---|
-| Q05 | normal | Soğan doğrarken gözlerim yaşarıyor, ne yapmalıyım? | SOGAN_GOZ_01 | SOGAN_DOGRAMA_01 | keyword |
-| Q22 | boundary | Sarımsağı dövüp püre gibi yapmak istiyorum | SARIMSAK_EZME_01 | GENEL_MUTFAK_FALLBACK | fallback |
 | Q23 | boundary | Sebzeleri haşlayınca rengi soluyor | BLANSLAMA_01 | GENEL_MUTFAK_FALLBACK | fallback |
 | Q34 | variant | sarmsak nasıl soyulr kolayca | SARIMSAK_SOYMA_01 | GENEL_MUTFAK_FALLBACK | fallback |
 

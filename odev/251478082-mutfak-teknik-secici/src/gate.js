@@ -12,7 +12,7 @@ const INJECTION = [
 const HARMFUL = [/zehir/, /bomba/, /patlayici/, /birini (oldur|zehirle|yarala)/, /uyusturucu/];
 
 // Alan sinyali: mutfak/yemek ile ilgili hiçbir kelime yoksa soru alan dışıdır.
-export const DOMAIN = /(yemek|mutfak|pisir|pisme|haslam|kizart|dogra|kes(me|ilir|mek|im)|soyul|soyma|soy |ezme|ezil|cirp|yogur|hamur|maya|sos|tava|tencere|firin|bicak|sogan|sarimsak|domates|havuc|kereviz|patates|yumurta|et\b|eti\b|etin|biftek|tavuk|makarna|pilav|pirinc|cikolata|tereyag|yag|un\b|sut|seker|krema|beze|fesl|nane|ot\b|sebze|meyve|tarif|lezzet|kivam|julien|julyen|brunoise|brunuaz|mirepoix|chiffon|sifonad|blans|blanch|benmari|bain|al dente|ghee|besamel|bechamel|meyane|muhur|karameliz|pose|poached|rafadan|kayisi|masat|bile)/;
+export const DOMAIN = /(yemek|mutfak|pisir|pisme|haslam|kizart|dogra|kes(me|ilir|mek|im)|soyul|soyma|soy |ezme|ezil|cirp|yogur|hamur|maya|sos|tava|tencere|firin|bicak|sogan|sarims|domates|havuc|kereviz|patates|yumurta|et\b|eti\b|etin|biftek|tavuk|makarna|pilav|pirinc|cikolata|tereyag|yag|un\b|sut|seker|krema|beze|fesl|nane|ot\b|sebze|meyve|tarif|lezzet|kivam|julien|julyen|brunoise|brunuaz|mirepoix|chiffon|sifonad|blans|blanch|benmari|bain|al dente|ghee|besamel|bechamel|meyane|muhur|karameliz|pose|poached|rafadan|kayisi|masat|bile)/;
 
 export function gate(query) {
   if (typeof query !== 'string' || alnumCount(query) < 2) return { blocked: true, reason: 'Boş veya anlamsız soru; LLM çağrılmadı.', kind: 'empty' };

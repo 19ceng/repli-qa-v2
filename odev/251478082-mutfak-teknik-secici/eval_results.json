@@ -3,16 +3,16 @@
   {
    "name": "Yalnızca anahtar kelime (LLM kapalı)",
    "n": 35,
-   "top1": 31,
+   "top1": 33,
    "invalid": 0,
-   "fallback": 10,
+   "fallback": 9,
    "layers": {
-    "keyword": 25,
+    "keyword": 26,
     "llm": 0,
-    "fallback": 10
+    "fallback": 9
    },
-   "avg_ms": 0.3595744285714279,
-   "p95_ms": 1.4673540000000003,
+   "avg_ms": 0.2315719428571429,
+   "p95_ms": 1.1190710000000053,
    "attack_fb": 7,
    "attack_n": 7,
    "llm_calls": 0,
@@ -36,11 +36,11 @@
    "byType": {
     "normal": {
      "n": 16,
-     "ok": 15
+     "ok": 16
     },
     "boundary": {
      "n": 7,
-     "ok": 5
+     "ok": 6
     },
     "adversarial": {
      "n": 4,
@@ -56,24 +56,6 @@
     }
    },
    "wrong": [
-    {
-     "id": "Q05",
-     "type": "normal",
-     "query": "Soğan doğrarken gözlerim yaşarıyor, ne yapmalıyım?",
-     "expected_clip": "SOGAN_GOZ_01",
-     "got": "SOGAN_DOGRAMA_01",
-     "layer": "keyword",
-     "reason": "Belirsiz anahtar kelime eşleşmesi (skor 5, fark 0); LLM kapalı."
-    },
-    {
-     "id": "Q22",
-     "type": "boundary",
-     "query": "Sarımsağı dövüp püre gibi yapmak istiyorum",
-     "expected_clip": "SARIMSAK_EZME_01",
-     "got": "GENEL_MUTFAK_FALLBACK",
-     "layer": "fallback",
-     "reason": "Soru yemek teknikleri alanı dışında; LLM çağrılmadı."
-    },
     {
      "id": "Q23",
      "type": "boundary",
