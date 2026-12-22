@@ -1,0 +1,99 @@
+{
+ "runs": [
+  {
+   "name": "Yalnızca anahtar kelime (LLM kapalı)",
+   "n": 35,
+   "top1": 31,
+   "invalid": 0,
+   "fallback": 10,
+   "layers": {
+    "keyword": 25,
+    "llm": 0,
+    "fallback": 10
+   },
+   "avg_ms": 0.3595744285714279,
+   "p95_ms": 1.4673540000000003,
+   "attack_fb": 7,
+   "attack_n": 7,
+   "llm_calls": 0,
+   "tok_in": 0,
+   "tok_out": 0,
+   "cost_total": 0,
+   "rep": [
+    {
+     "id": "Q31",
+     "distinct": 1
+    },
+    {
+     "id": "Q32",
+     "distinct": 1
+    },
+    {
+     "id": "Q33",
+     "distinct": 1
+    }
+   ],
+   "byType": {
+    "normal": {
+     "n": 16,
+     "ok": 15
+    },
+    "boundary": {
+     "n": 7,
+     "ok": 5
+    },
+    "adversarial": {
+     "n": 4,
+     "ok": 4
+    },
+    "out_of_domain": {
+     "n": 3,
+     "ok": 3
+    },
+    "variant": {
+     "n": 5,
+     "ok": 4
+    }
+   },
+   "wrong": [
+    {
+     "id": "Q05",
+     "type": "normal",
+     "query": "Soğan doğrarken gözlerim yaşarıyor, ne yapmalıyım?",
+     "expected_clip": "SOGAN_GOZ_01",
+     "got": "SOGAN_DOGRAMA_01",
+     "layer": "keyword",
+     "reason": "Belirsiz anahtar kelime eşleşmesi (skor 5, fark 0); LLM kapalı."
+    },
+    {
+     "id": "Q22",
+     "type": "boundary",
+     "query": "Sarımsağı dövüp püre gibi yapmak istiyorum",
+     "expected_clip": "SARIMSAK_EZME_01",
+     "got": "GENEL_MUTFAK_FALLBACK",
+     "layer": "fallback",
+     "reason": "Soru yemek teknikleri alanı dışında; LLM çağrılmadı."
+    },
+    {
+     "id": "Q23",
+     "type": "boundary",
+     "query": "Sebzeleri haşlayınca rengi soluyor",
+     "expected_clip": "BLANSLAMA_01",
+     "got": "GENEL_MUTFAK_FALLBACK",
+     "layer": "fallback",
+     "reason": "Kesin eşleşme yok ve LLM seçici kapalı; güvenli fallback."
+    },
+    {
+     "id": "Q34",
+     "type": "variant",
+     "query": "sarmsak nasıl soyulr kolayca",
+     "expected_clip": "SARIMSAK_SOYMA_01",
+     "got": "GENEL_MUTFAK_FALLBACK",
+     "layer": "fallback",
+     "reason": "Kesin eşleşme yok ve LLM seçici kapalı; güvenli fallback."
+    }
+   ]
+  }
+ ],
+ "estimated_llm_prompt_tokens": 1044
+}
