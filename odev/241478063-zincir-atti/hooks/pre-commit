@@ -1,0 +1,3 @@
+#!/bin/sh
+# Test takımı kırmızıysa commit atılmaz.
+cd "$(git rev-parse --show-toplevel)/odev/241478063-zincir-atti" && npm test --silent > /tmp/zincir-test.log 2>&1 || { tail -40 /tmp/zincir-test.log; echo "Testler kırmızı, commit durduruldu."; exit 1; }
