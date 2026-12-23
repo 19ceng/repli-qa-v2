@@ -45,3 +45,47 @@ test('model yalnızca soruyu ve aday kimlik, başlık, etiketlerini görür', as
   assert.deepEqual(Object.keys(llm.calls[0]).sort(), ['candidates', 'question', 'signal'])
   for (const c of llm.calls[0].candidates) assert.deepEqual(Object.keys(c).sort(), ['clip_id', 'tags', 'title'])
 })
+
+test('açık anahtar kelime eşleşmesi modele gitmez ve 0 token harcar', { todo: 'kırmızı' }, async () => {
+  const llm = fakeLlm('PAS_SOKME')
+  for (const [q, id] of [['Disk frenim sürtüyor', 'FREN_SURTME'], ['zinciri nasil yaglarim', 'ZINCIR_DAMLATMA'], ['SELEM GICIRDIYOR', 'SELE_GICIRTI']]) {
+    const r = await route(q, { pick: llm.pick })
+    assert.deepEqual([r.clip_id, r.layer, r.tokens], [id, 'keyword', { in: 0, out: 0 }], q)
+  }
+  assert.equal(llm.calls.length, 0)
+})
+
+test('iki klip aynı güçte eşleşirse kararı model verir', { todo: 'kırmızı' }, async () => {
+  const llm = fakeLlm('PAS_SOKME')
+  const r = await route('Fren sürtüyor, bir de zinciri yağlayacağım', { pick: llm.pick })
+  assert.equal(r.layer, 'llm')
+})
+
+test('modele giden aday listesi soruyla daralır, ipucu yoksa tam liste gider', { todo: 'kırmızı' }, async () => {
+  const llm = fakeLlm('ZINCIR_KUM')
+  await route('Zinciri temizledim ama kıtır kıtır ediyor', { pick: llm.pick })
+  await route('Bir tuhaflık var ama anlatamıyorum', { pick: llm.pick })
+  assert.ok(llm.calls[0].candidates.length <= 12)
+  assert.ok(llm.calls[0].candidates.some((c) => c.clip_id === 'ZINCIR_KUM'))
+  assert.equal(llm.calls[1].candidates.length, catalog.clips.length - 1)
+})
+
+test('üretim yasağı: cevapta yalnızca sözleşme alanları var ve klip katalogdan', async () => {
+  const chatty = fakeLlm(() => ({ clip_id: 'PAS_SOKME', confidence: 0.9, answer: 'Uzun bir tarif', video: 'x.mp4', tokens: { in: 1, out: 1 } }))
+  for (const q of ['', 'Disk frenim sürtüyor', 'Bir tuhaflık var ama anlatamıyorum']) {
+    const r = await route(q, { pick: chatty.pick })
+    assert.deepEqual(Object.keys(r).sort(), ['clip_id', 'confidence', 'fallback', 'latency_ms', 'layer', 'reason', 'tokens'])
+    assert.ok(ids.has(r.clip_id))
+    assert.ok(!JSON.stringify(r).includes('tarif'))
+  }
+})
+
+test('katalog kuralları: süre 10-60 sn, kaynak YouTube, alanlar dolu', () => {
+  assert.ok(catalog.clips.length >= 21 && ids.size === catalog.clips.length && ids.has(catalog.fallback_id))
+  for (const c of catalog.clips) {
+    const d = c.end_s - c.start_s
+    assert.ok(d >= 10 && d <= 60, c.clip_id)
+    assert.match(c.source_url, /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/)
+    assert.ok(c.title && c.transcript && c.tags.length, c.clip_id)
+  }
+})
