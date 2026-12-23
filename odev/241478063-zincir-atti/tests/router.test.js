@@ -24,3 +24,24 @@ test('boş, çok uzun ve saldırı girdisi modele gitmeden yedek klibe düşer',
   }
   assert.equal(llm.calls.length, 0)
 })
+
+test('model katalog dışı kimlik, hata ya da zaman aşımı verirse yedek klip oynar', { todo: 'kırmızı' }, async () => {
+  const q = 'Bisiklet garip davranıyor, ne yapsam bilemedim'
+  const slow = () => new Promise(() => {})
+  const cases = [fakeLlm('UYDURMA_KLIP').pick, fakeLlm(() => { throw new Error('503') }).pick, fakeLlm(() => null).pick, slow]
+  for (const pick of cases) {
+    const r = await route(q, { pick, timeoutMs: 30 })
+    assert.equal(r.clip_id, catalog.fallback_id)
+    assert.equal(r.layer, 'fallback')
+  }
+  const ok = await route(q, { pick: fakeLlm('PAS_SOKME').pick })
+  assert.deepEqual([ok.clip_id, ok.layer, ok.fallback], ['PAS_SOKME', 'llm', false])
+})
+
+test('model yalnızca soruyu ve aday kimlik, başlık, etiketlerini görür', { todo: 'kırmızı' }, async () => {
+  const llm = fakeLlm('PAS_SOKME')
+  await route('Bisiklet garip davranıyor, ne yapsam bilemedim', { pick: llm.pick })
+  assert.equal(llm.calls.length, 1)
+  assert.deepEqual(Object.keys(llm.calls[0]).sort(), ['candidates', 'question', 'signal'])
+  for (const c of llm.calls[0].candidates) assert.deepEqual(Object.keys(c).sort(), ['clip_id', 'tags', 'title'])
+})
