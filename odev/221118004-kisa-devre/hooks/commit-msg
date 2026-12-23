@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Runs the full suite before every commit touching this folder.
+# A red suite is accepted only for a TDD red step: message starts with
+# "Add failing test" and every staged file in this folder is under tests/.
+set -uo pipefail
+DIR=odev/221118004-kisa-devre
+root=$(git rev-parse --show-toplevel)
+staged=$(git diff --cached --name-only -- "$DIR")
+[ -z "$staged" ] && exit 0
+
+if (cd "$root/$DIR" && npm test --silent >/tmp/kisa-devre-test.log 2>&1); then
+  exit 0
+fi
+
+msg=$(head -1 "$1")
+non_test=$(printf '%s\n' "$staged" | grep -v "^$DIR/tests/" || true)
+if [[ "$msg" == "Add failing test"* && -z "$non_test" ]]; then
+  echo "commit-msg: red suite accepted as TDD red step"
+  exit 0
+fi
+
+grep -E "^not ok|^✖" /tmp/kisa-devre-test.log | head -20
+echo "commit-msg: test suite is red; commit refused (log: /tmp/kisa-devre-test.log)" >&2
+exit 1
