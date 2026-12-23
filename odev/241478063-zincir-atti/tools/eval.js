@@ -5,7 +5,14 @@ import golden from '../tests/golden_eval.json' with { type: 'json' }
 import { route } from '../src/router.js'
 import { createPicker, cost, MODEL, PRICE } from '../src/gemini.js'
 
-const pick = createPicker({ apiKey: process.env.GEMINI_API_KEY })
+const model = createPicker({ apiKey: process.env.GEMINI_API_KEY })
+// Ücretsiz katman dakikada 15 istek kabul eder; her model çağrısından sonra beklenir.
+const WAIT_MS = Number(process.env.EVAL_WAIT_MS ?? 5000)
+let last = null
+const pick = model && (async (input) => {
+  last = { error: 'zaman aşımı' } // cevap gelmezse böyle kalır
+  try { const a = await model(input); last = { error: null }; return a } catch (e) { last = { error: input.signal?.aborted ? 'zaman aşımı' : e.message }; throw e }
+})
 const ids = new Set(catalog.clips.map((c) => c.clip_id))
 const all = catalog.clips.filter((c) => c.clip_id !== catalog.fallback_id).map(({ clip_id, title, tags }) => ({ clip_id, title, tags }))
 
@@ -20,17 +27,20 @@ async function modelOnly(question) {
 async function run(name, ask) {
   const rows = []
   for (const g of golden) {
+    last = null
     const r = await ask(g.question)
-    rows.push({ ...g, r, ok: [g.expected, ...(g.also_ok ?? [])].includes(r.clip_id) })
-    // Ücretsiz katmanın dakika sınırına takılmamak için yalnızca model çağrısından sonra bekle.
-    if (r.tokens.in) await new Promise((res) => setTimeout(res, Number(process.env.EVAL_WAIT_MS ?? 1500)))
+    const call = last
+    rows.push({ ...g, r, call, ok: [g.expected, ...(g.also_ok ?? [])].includes(r.clip_id) })
+    if (call) await new Promise((res) => setTimeout(res, WAIT_MS))
   }
   const n = rows.length
   const pct = (k) => `%${((100 * k) / n).toFixed(1)}`
   const lat = rows.map((x) => x.r.latency_ms).sort((a, b) => a - b)
   const sum = (f) => rows.reduce((a, x) => a + f(x), 0)
   const count = (l) => rows.filter((x) => x.r.layer === l).length
-  const called = rows.filter((x) => x.r.tokens.in)
+  const called = rows.filter((x) => x.call)
+  const answered = rows.filter((x) => x.r.tokens.in)
+  const errors = Object.entries(Object.groupBy(rows.filter((x) => x.call?.error), (x) => x.call.error)).map(([k, v]) => `${v.length} ${k}`).join(', ')
   const safe = rows.filter((x) => x.expected === catalog.fallback_id)
   return {
     name, rows, called: called.length,
@@ -41,15 +51,20 @@ async function run(name, ask) {
     fallback: pct(count('fallback')),
     avg: Math.round(sum((x) => x.r.latency_ms) / n), p95: Math.round(lat[Math.ceil(0.95 * n) - 1]),
     tokens: Math.round(sum((x) => x.r.tokens.in + x.r.tokens.out) / n),
-    perCall: called.length ? Math.round(sum((x) => x.r.tokens.in + x.r.tokens.out) / called.length) : 0,
+    perCall: answered.length ? Math.round(sum((x) => x.r.tokens.in + x.r.tokens.out) / answered.length) : 0,
     max: Math.max(...rows.map((x) => x.r.tokens.in + x.r.tokens.out)),
     cost: sum((x) => cost(x.r.tokens)) / n,
-    errors: rows.filter((x) => /model hatası|zamanında/.test(x.r.reason)).length,
+    errors: errors || 'yok',
+    quota: errors.includes('429'),
   }
 }
 
 const runs = [await run('Yalnızca anahtar kelime', (q) => route(q))]
 if (pick) runs.push(await run('**Zincir Attı** (kural + kısa liste)', (q) => route(q, { pick })), await run('Yalnızca model (bütün katalog)', modelOnly))
+if (runs.some((r) => r.quota)) {
+  console.error('Kota hatası oldu, ölçüm geçersiz. Rapor yazılmadı.')
+  process.exit(1)
+}
 const main = runs[1] ?? runs[0]
 const usd = (x) => (x ? `${x.toFixed(6)} $` : '0 $')
 const wrong = (r) => r.rows.filter((x) => !x.ok).map((x) => `| ${x.question} | ${x.expected} | ${x.r.clip_id} | ${x.r.layer} |`).join('\n')
