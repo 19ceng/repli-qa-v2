@@ -25,7 +25,7 @@ test('boş, çok uzun ve saldırı girdisi modele gitmeden yedek klibe düşer',
   assert.equal(llm.calls.length, 0)
 })
 
-test('model katalog dışı kimlik, hata ya da zaman aşımı verirse yedek klip oynar', { todo: 'kırmızı' }, async () => {
+test('model katalog dışı kimlik, hata ya da zaman aşımı verirse yedek klip oynar', async () => {
   const q = 'Bisiklet garip davranıyor, ne yapsam bilemedim'
   const slow = () => new Promise(() => {})
   const cases = [fakeLlm('UYDURMA_KLIP').pick, fakeLlm(() => { throw new Error('503') }).pick, fakeLlm(() => null).pick, slow]
@@ -38,7 +38,7 @@ test('model katalog dışı kimlik, hata ya da zaman aşımı verirse yedek klip
   assert.deepEqual([ok.clip_id, ok.layer, ok.fallback], ['PAS_SOKME', 'llm', false])
 })
 
-test('model yalnızca soruyu ve aday kimlik, başlık, etiketlerini görür', { todo: 'kırmızı' }, async () => {
+test('model yalnızca soruyu ve aday kimlik, başlık, etiketlerini görür', async () => {
   const llm = fakeLlm('PAS_SOKME')
   await route('Bisiklet garip davranıyor, ne yapsam bilemedim', { pick: llm.pick })
   assert.equal(llm.calls.length, 1)
