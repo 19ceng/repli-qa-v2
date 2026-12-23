@@ -46,7 +46,7 @@ test('model yalnızca soruyu ve aday kimlik, başlık, etiketlerini görür', as
   for (const c of llm.calls[0].candidates) assert.deepEqual(Object.keys(c).sort(), ['clip_id', 'tags', 'title'])
 })
 
-test('açık anahtar kelime eşleşmesi modele gitmez ve 0 token harcar', { todo: 'kırmızı' }, async () => {
+test('açık anahtar kelime eşleşmesi modele gitmez ve 0 token harcar', async () => {
   const llm = fakeLlm('PAS_SOKME')
   for (const [q, id] of [['Disk frenim sürtüyor', 'FREN_SURTME'], ['zinciri nasil yaglarim', 'ZINCIR_DAMLATMA'], ['SELEM GICIRDIYOR', 'SELE_GICIRTI']]) {
     const r = await route(q, { pick: llm.pick })
@@ -55,13 +55,13 @@ test('açık anahtar kelime eşleşmesi modele gitmez ve 0 token harcar', { todo
   assert.equal(llm.calls.length, 0)
 })
 
-test('iki klip aynı güçte eşleşirse kararı model verir', { todo: 'kırmızı' }, async () => {
-  const llm = fakeLlm('PAS_SOKME')
+test('iki klip aynı güçte eşleşirse kararı model verir', async () => {
+  const llm = fakeLlm(({ candidates }) => ({ clip_id: candidates[0].clip_id, confidence: 0.6, tokens: { in: 1, out: 1 } }))
   const r = await route('Fren sürtüyor, bir de zinciri yağlayacağım', { pick: llm.pick })
   assert.equal(r.layer, 'llm')
 })
 
-test('modele giden aday listesi soruyla daralır, ipucu yoksa tam liste gider', { todo: 'kırmızı' }, async () => {
+test('modele giden aday listesi soruyla daralır, ipucu yoksa tam liste gider', async () => {
   const llm = fakeLlm('ZINCIR_KUM')
   await route('Zinciri temizledim ama kıtır kıtır ediyor', { pick: llm.pick })
   await route('Bir tuhaflık var ama anlatamıyorum', { pick: llm.pick })
