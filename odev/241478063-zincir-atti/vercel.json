@@ -1,0 +1,1 @@
+{ "framework": null, "functions": { "api/ask.js": { "maxDuration": 10 } } }

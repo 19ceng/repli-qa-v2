@@ -62,7 +62,11 @@ export async function route(question, { pick, timeoutMs = 2200 } = {}) {
   if (ATTACK.some((r) => r.test(normalize(question)))) return fallback('soru yerine talimat içeriyor')
 
   const hit = byKeyword(normalize(question).split(' '))
-  if (hit) return result(hit.id, 'keyword', 0.9, `eşleşen: ${hit.parts.join(' + ')}`, t0)
+  if (hit) {
+    const own = question.split(/[^\p{L}\p{N}]+/u) // gerekçede kullanıcının kendi kelimeleri görünsün
+    const seen = hit.parts.map((p) => own.find((w) => normalize(w).startsWith(p)) ?? p)
+    return result(hit.id, 'keyword', 0.9, `eşleşen: ${seen.join(' + ')}`, t0)
+  }
   if (!pick) return fallback('eşleşen kural yok, model kapalı')
 
   const candidates = shortlist(question)

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zincir Attı</title>
+<meta name="description" content="Bisiklet derdini yaz, onu anlatan kısa video kesiti oynasın.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='11' fill='none' stroke='%23161616' stroke-width='6' stroke-dasharray='4 2.9'/><circle cx='16' cy='16' r='7' fill='none' stroke='%23161616' stroke-width='3'/></svg>">
+<link rel="stylesheet" href="style.css">
+<main>
+  <header>
+    <h1>Zincir Attı</h1>
+    <p>Bisikletinin derdini yaz, onu anlatan video kesiti oynasın.</p>
+  </header>
+  <form id="form">
+    <label for="q">Bisikletin nesi var?</label>
+    <div class="ask">
+      <input id="q" maxlength="300" autocomplete="off" enterkeyhint="search" placeholder="Disk frenim sürtüyor">
+      <button>Klibi bul</button>
+    </div>
+    <div class="examples" id="examples">
+      <button type="button">Zinciri sökmeden nasıl yağlarım?</button>
+      <button type="button">Lastiğim patladı, yamayı nasıl yaparım?</button>
+      <button type="button">Zinciri temizledim ama hâlâ kıtır kıtır ediyor</button>
+    </div>
+  </form>
+  <section id="out" aria-live="polite">
+    <div class="screen" id="screen">
+      <svg id="ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="teeth" cx="100" cy="100" r="80"/><circle class="body" cx="100" cy="100" r="66"/><path d="M100 100V40M100 100l57 18.5M100 100l35 48.5M100 100l-35 48.5M100 100l-57 18.5"/><circle class="hub" cx="100" cy="100" r="14"/></svg>
+      <p id="wait"></p>
+    </div>
+    <div id="info" hidden>
+      <div class="head"><h2 id="title"></h2><button type="button" id="again">Baştan oynat</button></div>
+      <p id="why"></p>
+      <dl>
+        <div><dt>Karar</dt><dd id="layer"></dd></div>
+        <div><dt>Gecikme</dt><dd id="ms"></dd></div>
+        <div><dt>Token</dt><dd id="tokens"></dd></div>
+        <div><dt>Kesit</dt><dd id="range"></dd></div>
+      </dl>
+      <p class="source">Kaynak: <a id="source" target="_blank" rel="noopener"></a></p>
+    </div>
+  </section>
+  <footer id="total">Cevap yazılmaz, hazır 36 kesitten biri seçilir.</footer>
+</main>
+<script type="module" src="app.js"></script>
