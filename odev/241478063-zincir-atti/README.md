@@ -2,7 +2,7 @@
 
 Bisikletinin derdini yaz, onu anlatan 10–60 saniyelik video kesiti oynasın. Sistem cevap **üretmez**, hazır 36 kesitten birini **seçer**.
 
-- **Canlı link:** yayınlanınca eklenecek
+- **Canlı link:** https://zincir-atti.vercel.app
 - **Demo video:** çekilince eklenecek
 - Sözleşme ve eşikler: [SPEC.md](SPEC.md) · Ölçüm: [eval_report.md](eval_report.md)
 
