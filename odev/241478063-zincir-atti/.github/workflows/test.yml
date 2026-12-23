@@ -1,0 +1,20 @@
+# zincir-atti reposunda çalışır; ödev reposunda alt klasörde kaldığı için tetiklenmez.
+name: Test
+on: [push]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm test
+  canli:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tools/canli.js https://zincir-atti.vercel.app
