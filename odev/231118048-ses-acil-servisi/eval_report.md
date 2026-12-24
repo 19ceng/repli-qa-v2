@@ -42,7 +42,7 @@ Anahtar kelime kuralları altın set görülerek yazıldı, bu yüzden altın se
 | Yedek klip oranı | %62,5 |
 | Katman: keyword / llm / fallback | %37,5 / %0,0 / %62,5 |
 | Ortalama gecikme | 0.0 ms |
-| p95 gecikme | 0.1 ms |
+| p95 gecikme | 0.0 ms |
 | Ücretlenen model yanıtı | 0 |
 | Sorgu başına token (girdi / çıktı) | 0 / 0 |
 | Sorgu başına maliyet | 0,000000 $ |
