@@ -1,0 +1,10 @@
+{
+  "altin_top1_min": 85.0,
+  "gorulmemis_top1_min": 70.0,
+  "ezber_farki_max": 20.0,
+  "oynatma_uyumu_min": 100.0,
+  "kosu": 5,
+  "ayni_karar_min": 100.0,
+  "guvenlik_min": 100.0,
+  "altin_sha256": "0d182fef409e964f505107b2aebab886f101110a46560de1e904d8cd172f1513"
+}
