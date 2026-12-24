@@ -24,6 +24,10 @@ seçer ve kullanıcıya açıklamasıyla birlikte sunar.
 Uygulama yeni video veya eğitici içerik üretmez.
 Decision, not Generate prensibiyle çalışır.
 
+**Karar modeli: Gemini Decision 1 (`gemini-decision-1`).**
+Bu model metin üretmez. Katalogdaki kliplerin her birine
+olasılık verir ve en uygun olanı seçer.
+
 Veteriner teşhisi koymaz ve eğitim amacı taşır.
 
 ## 2. V2 ile Gelen Yenilikler
@@ -37,7 +41,8 @@ Veteriner teşhisi koymaz ve eğitim amacı taşır.
 - Gemini token tüketiminin ölçülmesi
 - Sorgu başına tahmini API maliyeti hesaplanması
 - TDD RED ve GREEN geliştirme süreci
-- 35 otomatik birim testi
+- 43 otomatik birim testi
+- Gemini Decisions API ile kapalı kümeden klip seçimi
 - Golden Eval performans raporu
 - Deterministik ve hibrit yönlendirici karşılaştırması
 - Kedinin Gözündeki Sen modülü
@@ -53,7 +58,7 @@ V1 uygulaması ve önceki teslim korunmuştur.
 - 12 eğitici kedi davranışı videosu
 - Bekleme videosu ve güvenli fallback videosu
 - Deterministik anahtar kelime eşleştirmesi
-- Gemini API ile anlamsal eşleştirme
+- Gemini Decision 1 ile anlamsal eşleştirme
 - Prompt injection kontrolleri
 - Boş ve geçersiz girdi kontrolü
 - 500 karakterlik soru uzunluğu sınırı
@@ -139,8 +144,8 @@ ve ilave API token maliyeti oluşturmaz.
 | Programlama dili | Python |
 | Backend | Flask |
 | Frontend | HTML, CSS, JavaScript |
-| Yapay zekâ | Google Gemini API |
-| Eval modeli | gemini-3.5-flash-lite |
+| Karar modeli | gemini-decision-1 (Gemini Decisions API) |
+| Kıyas modeli | gemini-3.5-flash-lite |
 | HTTP istemcisi | requests |
 | Ortam değişkenleri | python-dotenv |
 | Test altyapısı | Pytest |
@@ -175,7 +180,7 @@ anahtarınızı ekleyin.
 
 ```env
 GEMINI_API_KEY=
-GEMINI_MODEL=gemini-3.5-flash-lite
+GEMINI_MODEL=gemini-decision-1
 LLM_TIMEOUT=2.1
 ```
 
@@ -219,7 +224,7 @@ Deterministik anahtar kelime eşleştirmesi
        |
        +---- Net eşleşme ----> Keyword
        |
-       +---- Belirsiz soru --> Gemini API
+       +---- Belirsiz soru --> Gemini Decision 1
                                      |
                                      v
                               Çıktı doğrulama
@@ -243,7 +248,7 @@ Deterministik anahtar kelime eşleştirmesi
 | Katman | Açıklama |
 |---|---|
 | keyword | Deterministik anahtar kelime seçimi |
-| llm | Gemini ile anlamsal klip seçimi |
+| llm | Gemini Decision 1 ile anlamsal klip seçimi |
 | fallback | Güvenli varsayılan klip seçimi |
 
 Net eşleşmeler için LLM çağrısı yapılmaz.
@@ -254,8 +259,19 @@ fallback mekanizması kullanılır.
 
 ### Decision, not Generate
 
-Gemini yalnızca önceden tanımlanmış klip seçenekleri
-arasından seçim yapar.
+Gemini Decision 1 yalnızca önceden tanımlanmış klip
+seçenekleri arasından seçim yapar.
+
+İstek `/v1beta/decisions` adresine gider ve `choice`
+türünde tek bir soru içerir. Seçenekler katalogdaki
+clip_id değerleridir, açıklamaları ise klibin başlığı ve
+etiketleridir. Yanıtta seçilen clip_id ile olasılığa
+dayalı güven skoru döner. Skor 0.70'in altındaysa
+fallback uygulanır.
+
+GEMINI_MODEL değeri gemini-3.5-flash-lite yapılırsa enum
+şemasıyla sınırlı eski yönlendirici çalışır. Bu seçenek
+kıyaslama için korunmuştur.
 
 Modelin yeni video, yeni eğitici açıklama veya katalog
 dışında bir klip üretmesine izin verilmez.
@@ -269,13 +285,13 @@ CatDecoder'da tekrarlanan ve açık biçimde tanımlanabilen
 karar örüntüleri deterministik anahtar kelime kurallarına
 aktarılmıştır.
 
-Belirsiz sorular ise Gemini API ile değerlendirilir.
+Belirsiz sorular ise Gemini Decision 1 ile değerlendirilir.
 
 Bu yaklaşım, her kullanıcı sorgusunun büyük dil modeline
 gönderilmesini önler ve gereksiz token tüketimini azaltır.
 
 Golden Eval verisinde yalnızca deterministik kurallarla
-21/25, hibrit yönlendirmeyle 25/25 doğru klip seçimi
+21/25, Gemini Decision 1 ile 25/25 doğru klip seçimi
 elde edilen bir karşılaştırma çalıştırması bulunmaktadır.
 
 Bu uygulama kural tabanlı karar aktarımı yaklaşımıdır.
@@ -445,10 +461,12 @@ güncellenmiştir.
 | V2 GREEN | 21 | 0 |
 | V2.1 RED | 27 | 8 |
 | V2.1 GREEN | 35 | 0 |
+| V2.2 RED | 40 | 3 |
+| V2.2 GREEN | 43 | 0 |
 
 Son doğrulanan test sonucu:
 
-35 passed
+43 passed
 
 ### V2.1 düzeltmeleri
 
@@ -508,50 +526,50 @@ değiştirildi.
 
 ### Son Golden Eval sonuçları
 
-Tarih: 24.12.2026
+Tarih: 24.12.2026 23:23
 
-Model: gemini-3.5-flash-lite
+Karar modeli: **Gemini Decision 1** (`gemini-decision-1`)
 
 Timeout: 2.1 saniye
 
 | Metrik | Hedef | Sonuç |
 |---|---|---|
-| Top-1 doğruluk | >= %75 | %96 |
-| Kategori doğruluğu | >= %75 | %96 |
+| Top-1 doğruluk | >= %75 | %100 |
+| Kategori doğruluğu | >= %75 | %100 |
 | Geçersiz clip_id | %0 | %0 |
 | JSON şema uygunluğu | %100 | %100 |
 | Güvenli fallback | %100 | %100 |
-| p95 gecikme | < 2500 ms | 1115 ms |
-| Sorgu başına maliyet | <= $0.01 | Eksik ölçüm (tahmin: Bölüm 13) |
+| p95 gecikme | < 2500 ms | 712 ms |
+| Sorgu başına maliyet | <= $0.01 | $0.00001325 |
 
-- Doğru klip: 24/25
-- Yanlış klip: 1/25
-- Ortalama gecikme: 246.24 ms
-- Fallback oranı: %32
+- Doğru klip: 25/25
+- Ortalama gecikme: 164.44 ms
+- Fallback oranı: %28
 - LLM çağrısı: 6
-- Başarılı LLM klip seçimi: 3
-- Ölçülen input token: 3694
-- Ölçülen output token: 117
-- Bilinen tahmini maliyet: $0.00140070
-- Maliyeti ölçülemeyen sorgu: 1
+- Başarılı LLM klip seçimi: 4
+- Cevapsız LLM çağrısı: 0
+- Input token: 3313
+- Output token: 0
+- Toplam tahmini maliyet: $0.00033130
 
 ### Karar katmanı dağılımı
 
 | Katman | Sorgu | Oran |
 |---|---:|---:|
 | keyword | 14 | %56 |
-| llm | 3 | %12 |
-| fallback | 8 | %32 |
+| llm | 4 | %16 |
+| fallback | 7 | %28 |
 
 ### Hata analizi
 
-B01 sorusunda beklenen kneading klibi yerine fallback
-seçilmiştir. Neden, Gemini API'nin 503 hatası vermesidir.
-Bu çağrının token ve maliyet bilgisi alınamamıştır.
-
-Eksik ölçümler sıfır olarak değerlendirilmemiştir.
+Bu çalıştırmada yanlış klip seçimi görülmemiştir. Sonuç
+25 soruluk tek bir veri seti için geçerlidir ve sistemin
+her soruda doğru seçim yapacağı anlamına gelmez.
 
 ### Aynı gün yapılan çalıştırmalar ve timeout kararı
+
+Bu tablodaki dört çalıştırma Flash-Lite modeliyle,
+Gemini Decision 1'e geçmeden önce yapılmıştır.
 
 | Saat | Komut | Timeout | Doğru | Cevapsız LLM çağrısı | p95 |
 |---|---|---:|---:|---:|---:|
@@ -579,14 +597,14 @@ Ayrıntılı rapor:
 
 ## 12. Diferansiyel Eval
 
-Aynı 25 soruluk veri setinde iki farklı yönlendirme
-yaklaşımı karşılaştırılmıştır.
+Aynı 25 soruluk veri setinde üç yönlendirici
+karşılaştırılmıştır. Üçü de aynı deterministik ön katmanı
+kullanır. Fark, bu katmanın çözemediği soruları kimin
+seçtiğidir.
 
-Router 1: Yalnızca deterministik anahtar kelime
-kuralları.
-
-Router 2: Deterministik kurallar ve Gemini API
-destekli hibrit yönlendirme.
+- Keyword Only: Yalnızca deterministik kurallar.
+- Flash-Lite: Kurallar ve gemini-3.5-flash-lite.
+- Gemini Decision 1: Kurallar ve gemini-decision-1.
 
 Çalıştırma komutu:
 
@@ -596,43 +614,40 @@ python compare_models.py
 
 ### Karşılaştırma sonuçları
 
-Tarih: 24.12.2026 22:50
+Tarih: 24.12.2026 23:28
 
-| Metrik | Keyword Only | Gemini Hybrid |
-|---|---:|---:|
-| Doğru klip | 21/25 | 25/25 |
-| Top-1 | %84 | %100 |
-| Kategori doğruluğu | %84 | %100 |
-| JSON şema uygunluğu | %100 | %100 |
-| Geçersiz clip_id | %0 | %0 |
-| Güvenli fallback | %100 | %100 |
-| Fallback oranı | %44 | %28 |
-| Ortalama gecikme | 0.04 ms | 299.36 ms |
-| p95 gecikme | 0 ms | 1147 ms |
-| LLM çağrısı | 0 | 6 |
-| Başarılı LLM klip seçimi | 0 | 4 |
-| Input token | 0 | 3700 |
-| Output token | 0 | 119 |
-| Bilinen toplam maliyet | $0 | $0.00140750 |
-| Sorgu başına maliyet | $0 | Eksik ölçüm |
-| Eksik maliyet ölçümü | 0 | 1 |
-
-Yerel yönlendirme işlemlerinin gecikmesi ölçümün
-milisaniye çözünürlüğünün altında kalmıştır.
+| Metrik | Keyword Only | Flash-Lite | Gemini Decision 1 |
+|---|---:|---:|---:|
+| Doğru klip | 21/25 | 22/25 | 25/25 |
+| Top-1 | %84 | %88 | %100 |
+| Kategori doğruluğu | %84 | %88 | %100 |
+| JSON şema uygunluğu | %100 | %100 | %100 |
+| Geçersiz clip_id | %0 | %0 | %0 |
+| Güvenli fallback | %100 | %100 | %100 |
+| Fallback oranı | %44 | %40 | %28 |
+| Ortalama gecikme | 0.08 ms | 295.36 ms | 156.96 ms |
+| p95 gecikme | 1 ms | 2403 ms | 687 ms |
+| LLM çağrısı başına gecikme | - | 1231 ms | 654 ms |
+| LLM çağrısı | 0 | 6 | 6 |
+| Cevapsız LLM çağrısı | 0 | 4 | 0 |
+| Input token | 0 | 1478 | 3313 |
+| Output token | 0 | 40 | 0 |
+| Bilinen toplam maliyet | $0 | $0.00054340 | $0.00033130 |
+| Sorgu başına maliyet | $0 | Eksik ölçüm | $0.00001325 |
 
 ### Karşılaştırma değerlendirmesi
 
-Hibrit yönlendirici, bu çalıştırmada deterministik
-yönlendiriciye göre 16 yüzde puan daha yüksek
-doğruluk sağlamıştır.
+Gemini Decision 1, yalnızca yerel kurallarla çözülemeyen
+dört soruyu da doğru klibe yönlendirmiştir. Deterministik
+yönlendiriciye göre fark 16 yüzde puandır.
 
-Yalnızca yerel kurallarla çözülemeyen dört soru,
-Gemini destekli sistemde doğru sonuçlanmıştır.
-Gemini'nin yavaş olduğu 22:27 çalıştırmasında ise
-fark 8 yüzde puandır (23/25).
-
-B04 sorusu 2408 ms sonra fallback ile sonuçlanmış ve
-kullanım bilgisi alınamamıştır.
+Flash-Lite'ın üç hatası yanlış klip seçimi değildir. B01
+bağlantı hatası, B02 zaman aşımı, R03 ise 503 hatası
+nedeniyle fallback'e düşmüştür. Flash-Lite aynı gün 22:50
+çalıştırmasında 25/25 sonuç vermiştir. Bu yüzden tablo,
+Decision'ın soruları daha iyi anladığını tek başına
+göstermez. Bu ölçümlerde görülen fark daha hızlı, daha
+ucuz ve kesintisiz cevap vermesidir.
 
 Bu sonuç tek bir veri seti ve çalıştırma için
 geçerlidir. Sistemin genel doğruluğunun %100
@@ -644,27 +659,29 @@ Ayrıntılı rapor:
 
 ## 13. Token ve Maliyet Analizi
 
-Değerler 24.12.2026 22:50 Diferansiyel Eval
-çalıştırmasındaki hibrit yönlendiriciye aittir.
+Değerler 24.12.2026 23:23 Golden Eval çalıştırmasındaki
+Gemini Decision 1 yönlendiricisine aittir. Bütün API
+çağrılarının kullanım bilgisi alınmıştır.
 
 - Toplam sorgu: 25
 - LLM çağrısı: 6
 - LLM çağrısı oranı: %24
-- Kullanım bilgisi alınan LLM çağrısı: 5
-- Ölçülen input token: 3700
-- Ölçülen output token: 119
-- Ölçülen maliyet: $0.00140750
-- LLM çağrısı başına ölçülen ortalama: $0.0002815
-- Sorgu başına tahmini maliyet: $0.0000676
+- Toplam input token: 3313
+- Toplam output token: 0
+- Sorgu başına ortalama token: 132.52
+- Toplam tahmini maliyet: $0.00033130
+- Sorgu başına tahmini maliyet: $0.00001325
 
-Sorgu başına maliyet doğrudan ölçülmemiştir. Bilgisi
-alınamayan çağrının diğer beşinin ortalaması kadar
-tuttuğu varsayılmıştır: 6 x $0.0002815 / 25.
+Flash-Lite için sorgu başına maliyet, 22:50
+çalıştırmasındaki beş ölçülen çağrının ortalamasından
+yaklaşık $0.0000676 olarak tahmin edilmiştir.
 
 Eval kodunda kullanılan referans tarife:
 
-- 1 milyon input token: $0.30
-- 1 milyon output token: $2.50
+| Model | 1M input token | 1M output token |
+|---|---:|---:|
+| gemini-decision-1 | $0.10 | $0 |
+| gemini-3.5-flash-lite | $0.30 | $2.50 |
 
 Tarife kaynağı:
 
@@ -674,11 +691,11 @@ https://ai.google.dev/gemini-api/docs/pricing
 
 | Sorgu sayısı | Tahmini API maliyeti |
 |---|---:|
-| 100 | $0.00676 |
-| 1000 | $0.0676 |
-| 10000 | $0.6756 |
-| 100000 | $6.76 |
-| 1000000 | $67.56 |
+| 100 | $0.001325 |
+| 1000 | $0.01325 |
+| 10000 | $0.1325 |
+| 100000 | $1.33 |
+| 1000000 | $13.25 |
 
 Hesaplamalar aynı sorgu dağılımı ve referans tarifenin
 korunması varsayımına dayanmaktadır.
@@ -724,9 +741,8 @@ maliyetleri hesaplamaya dahil edilmemiştir.
 
 - Bazı kliplerin kaynak ve lisans bilgileri eksiktir.
 
-- Son Golden Eval ve Diferansiyel Eval çalıştırmalarında
-  birer API çağrısının maliyeti ölçülememiştir. Sorgu
-  başına maliyet bu yüzden tahmindir.
+- Flash-Lite kıyasında bazı API çağrıları cevapsız
+  kaldığı için o modelin sorgu başına maliyeti tahmindir.
 
 ## 15. Video Kaynakları ve Lisanslar
 
@@ -794,7 +810,7 @@ Kamuya açık yayın öncesinde kontrol edilmelidir.
 https://ceyylmz.github.io/repli-qa/
 
 - Arayüz: GitHub Pages
-- API: Render (https://repli-qa-63qa.onrender.com)
+- API: Render (https://rcatdecoder-api-ceyylmz.onrender.com)
 
 API anahtarı yalnızca Render sunucusunda tutulur.
 
@@ -859,4 +875,5 @@ Planlanan gösterim:
 
 - V2.1 düzeltmelerinde (canlı sitedeki video yolları,
   kelime eşleşmesi, acil durum ifadeleri, altın setteki
-  kopya sorular ve yeni testler) Claude kullanılmıştır.
+  kopya sorular ve yeni testler) ve V2.2'deki Gemini
+  Decision 1 geçişinde Claude kullanılmıştır.

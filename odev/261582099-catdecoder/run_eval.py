@@ -7,7 +7,7 @@ from collections import Counter
 from pathlib import Path
 from datetime import datetime
 
-from router import route, CATALOG
+from router import route, CATALOG, DEFAULT_MODEL
 
 BASE_DIR = Path(__file__).resolve().parent
 GOLDEN_PATH = BASE_DIR / "tests" / "golden_eval.json"
@@ -16,6 +16,7 @@ REPORT_PATH = BASE_DIR / "eval_report.md"
 PRICE_SOURCE = "https://ai.google.dev/gemini-api/docs/pricing"
 
 PRICES = {
+    "gemini-decision-1": (0.10, 0.0),
     "gemini-3.5-flash-lite": (0.30, 2.50)
 }
 
@@ -286,10 +287,7 @@ def write_report(results, summary):
         else "Yalnızca deterministik kurallar"
     )
 
-    model = os.getenv(
-        "GEMINI_MODEL",
-        "gemini-2.5-flash-lite"
-    )
+    model = os.getenv("GEMINI_MODEL") or DEFAULT_MODEL
 
     report = [
         "# CatDecoder V2 - Golden Eval Raporu",
@@ -399,7 +397,7 @@ def write_report(results, summary):
         f"- Bilinen maliyet toplamı: {cost_text(s['known_cost'])}",
         f"- Sorgu başına maliyet: {cost_text(s['average_cost'])}",
         f"- Fiyat kaynağı: {PRICE_SOURCE}",
-        "- Referans tarife: 11.12.2026",
+        "- Referans tarife: 24.12.2026",
         "- Ücretli API tarifesi üzerinden tahmini maliyettir.",
         "- Eksik kullanım bilgileri sıfır kabul edilmez.",
         "",
@@ -500,6 +498,8 @@ def write_report(results, summary):
         "- V2 GREEN aşaması: 21 başarılı.",
         "- V2.1 RED aşaması: 27 başarılı, 8 başarısız.",
         "- V2.1 GREEN aşaması: 35 başarılı.",
+        "- V2.2 RED aşaması: 40 başarılı, 3 başarısız.",
+        "- V2.2 GREEN aşaması: 43 başarılı.",
         "- Testler ayrı Git commitleri ile kaydedilir.",
         "- Komut: python -m pytest tests/ -v",
         "",

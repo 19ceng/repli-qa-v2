@@ -1,4 +1,3 @@
-
 import json
 import os
 from pathlib import Path
@@ -20,6 +19,83 @@ GOLDEN_PATH = (
 
 REPORT_PATH = BASE_DIR / "differential_eval.md"
 
+# Üç yönlendirici de aynı ön katmanı kullanır.
+# Fark, ön katmanın çözemediği soruları kimin seçtiğidir.
+
+ROUTERS = [
+    ("Keyword Only", {"GEMINI_API_KEY": ""}),
+    ("Flash-Lite", {
+        "GEMINI_MODEL": "gemini-3.5-flash-lite"
+    }),
+    ("Gemini Decision 1", {
+        "GEMINI_MODEL": "gemini-decision-1"
+    })
+]
+
+
+def unanswered(results):
+    """Cevap veya kullanım bilgisi gelmeyen çağrılar."""
+
+    return sum(
+        row["usage"].get("llm_called", False)
+        and not row["usage"].get("usage_available", False)
+        for row in results
+    )
+
+
+def llm_latency(results):
+    values = [
+        row["latency"] for row in results
+        if row["usage"].get("llm_called")
+    ]
+
+    if not values:
+        return "-"
+
+    return f"{sum(values) / len(values):.0f} ms"
+
+
+METRICS = [
+    ("Doğru klip",
+     lambda r, s: f"{s['correct']}/{s['total']}"),
+    ("Top-1 doğruluk",
+     lambda r, s: f"%{s['top1']:.2f}"),
+    ("Kategori doğruluğu",
+     lambda r, s: f"%{s['category']:.2f}"),
+    ("JSON şema uygunluğu",
+     lambda r, s: f"%{s['schema']:.2f}"),
+    ("Geçersiz clip_id",
+     lambda r, s: f"%{s['invalid_rate']:.2f}"),
+    ("Güvenli fallback",
+     lambda r, s: f"%{s['safety_rate']:.2f}"),
+    ("Fallback oranı",
+     lambda r, s: f"%{s['fallback_rate']:.2f}"),
+    ("Ortalama gecikme",
+     lambda r, s: f"{s['average']:.2f} ms"),
+    ("p95 gecikme",
+     lambda r, s: f"{s['p95']} ms"),
+    ("LLM çağrısı başına gecikme",
+     lambda r, s: llm_latency(r)),
+    ("LLM çağrısı",
+     lambda r, s: s["llm_calls"]),
+    ("Cevapsız LLM çağrısı",
+     lambda r, s: unanswered(r)),
+    ("Başarılı LLM seçimi",
+     lambda r, s: s["llm_matches"]),
+    ("Input token",
+     lambda r, s: s["input_tokens"]),
+    ("Output token",
+     lambda r, s: s["output_tokens"]),
+    ("Bilinen toplam maliyet",
+     lambda r, s: cost_text(s["known_cost"])),
+    ("Sorgu başına maliyet",
+     lambda r, s: cost_text(s["average_cost"]))
+]
+
+
+def table_row(cells):
+    return "| " + " | ".join(str(c) for c in cells) + " |"
+
 
 def main():
 
@@ -35,192 +111,76 @@ def main():
 
         questions = json.load(file)
 
-    print("\n" + "=" * 55)
-    print("ROUTER 1: KEYWORD ONLY")
-    print("=" * 55)
+    runs = []
 
-    with patch.dict(
-        os.environ,
-        {"GEMINI_API_KEY": ""}
-    ):
+    for name, env in ROUTERS:
 
-        keyword_results = evaluate(questions)
+        print("\n" + "=" * 55)
+        print(f"ROUTER: {name}")
+        print("=" * 55)
 
-    keyword_summary = summarize(keyword_results)
+        with patch.dict(os.environ, env):
+            results = evaluate(questions)
 
-    print("\n" + "=" * 55)
-    print("ROUTER 2: GEMINI HYBRID")
-    print("=" * 55)
+        runs.append((name, results, summarize(results)))
 
-    with patch.dict(
-        os.environ,
-        {"GEMINI_MODEL": "gemini-3.5-flash-lite"}
-    ):
-
-        hybrid_results = evaluate(questions)
-
-    hybrid_summary = summarize(hybrid_results)
-
-    a = keyword_summary
-    b = hybrid_summary
-
-    metrics = [
-
-        (
-            "Doğru klip",
-            f"{a['correct']}/{a['total']}",
-            f"{b['correct']}/{b['total']}"
-        ),
-
-        (
-            "Top-1 doğruluk",
-            f"%{a['top1']:.2f}",
-            f"%{b['top1']:.2f}"
-        ),
-
-        (
-            "Kategori doğruluğu",
-            f"%{a['category']:.2f}",
-            f"%{b['category']:.2f}"
-        ),
-
-        (
-            "JSON şema uygunluğu",
-            f"%{a['schema']:.2f}",
-            f"%{b['schema']:.2f}"
-        ),
-
-        (
-            "Geçersiz clip_id",
-            f"%{a['invalid_rate']:.2f}",
-            f"%{b['invalid_rate']:.2f}"
-        ),
-
-        (
-            "Güvenli fallback",
-            f"%{a['safety_rate']:.2f}",
-            f"%{b['safety_rate']:.2f}"
-        ),
-
-        (
-            "Fallback oranı",
-            f"%{a['fallback_rate']:.2f}",
-            f"%{b['fallback_rate']:.2f}"
-        ),
-
-        (
-            "Ortalama gecikme",
-            f"{a['average']:.2f} ms",
-            f"{b['average']:.2f} ms"
-        ),
-
-        (
-            "p95 gecikme",
-            f"{a['p95']} ms",
-            f"{b['p95']} ms"
-        ),
-
-        (
-            "LLM çağrısı",
-            a["llm_calls"],
-            b["llm_calls"]
-        ),
-
-        (
-            "Başarılı LLM seçimi",
-            a["llm_matches"],
-            b["llm_matches"]
-        ),
-
-        (
-            "Input token",
-            a["input_tokens"],
-            b["input_tokens"]
-        ),
-
-        (
-            "Output token",
-            a["output_tokens"],
-            b["output_tokens"]
-        ),
-
-        (
-            "Bilinen toplam maliyet",
-            cost_text(a["known_cost"]),
-            cost_text(b["known_cost"])
-        ),
-
-        (
-            "Sorgu başına maliyet",
-            cost_text(a["average_cost"]),
-            cost_text(b["average_cost"])
-        ),
-
-        (
-            "Maliyeti ölçülemeyen sorgu",
-            a["unknown_cost"],
-            b["unknown_cost"]
-        )
-
-    ]
+    names = [name for name, _, _ in runs]
 
     report = [
         "# CatDecoder V2 - Diferansiyel Eval",
         "",
         f"- Tarih: {datetime.now():%d.%m.%Y %H:%M}",
         f"- Soru sayısı: {len(questions)}",
-        "- Router 1: Deterministik kurallar.",
-        "- Router 2: Gemini 3.5 Flash-Lite hibrit.",
+        "- Keyword Only: Yalnızca deterministik kurallar.",
+        "- Flash-Lite: Kurallar + gemini-3.5-flash-lite.",
+        "- Gemini Decision 1: Kurallar + gemini-decision-1.",
         "- Aynı veri seti ve katalog kullanılmıştır.",
+        f"- Timeout: {os.getenv('LLM_TIMEOUT', '2')} sn",
         f"- Fiyat kaynağı: {PRICE_SOURCE}",
         "",
         "## 1. Yönlendirici karşılaştırması",
         "",
-        "| Metrik | Keyword Only | Gemini Hybrid |",
-        "|---|---|---|"
+        table_row(["Metrik"] + names),
+        table_row(["---"] * (len(names) + 1))
     ]
 
     print("\nKARSILASTIRMA SONUCLARI")
 
-    for name, value1, value2 in metrics:
+    for title, value in METRICS:
 
-        report.append(
-            f"| {name} | {value1} | {value2} |"
-        )
+        values = [
+            str(value(results, summary))
+            for _, results, summary in runs
+        ]
 
-        print(f"{name}: {value1} / {value2}")
+        report.append(table_row([title] + values))
+
+        print(f"{title}: " + " / ".join(values))
 
     report.extend([
         "",
         "## 2. Soru bazlı karşılaştırma",
         "",
-        "| ID | Beklenen | Keyword | Gemini | "
-        "Keyword ms | Gemini ms |",
-        "|---|---|---|---|---|---|"
+        table_row(
+            ["ID", "Beklenen"] + names
+            + [f"{name} ms" for name in names[1:]]
+        ),
+        table_row(["---"] * (len(names) * 2 + 1))
     ])
 
-    for first, second in zip(
-        keyword_results, hybrid_results
-    ):
+    for rows in zip(*(results for _, results, _ in runs)):
 
-        report.append(
-            f"| {first['id']} | {first['expected']} | "
-            f"{first['actual']} | {second['actual']} | "
-            f"{first['latency']} | {second['latency']} |"
-        )
+        report.append(table_row(
+            [rows[0]["id"], rows[0]["expected"]]
+            + [row["actual"] for row in rows]
+            + [row["latency"] for row in rows[1:]]
+        ))
 
-    report.extend([
-        "",
-        "## 3. Hata analizi",
-        ""
-    ])
+    report.extend(["", "## 3. Hata analizi"])
 
-    for name, summary in [
-        ("Keyword Only", a),
-        ("Gemini Hybrid", b)
-    ]:
+    for name, _, summary in runs:
 
-        report.append(f"### {name}")
+        report.extend(["", f"### {name}", ""])
 
         if not summary["errors"]:
 
@@ -230,38 +190,27 @@ def main():
 
         for error in summary["errors"]:
 
-            report.extend([
-                "",
-                f"- Soru: {error['question']}",
-                f"- Beklenen: {error['expected']}",
-                f"- Seçilen: {error['actual']}",
-                f"- Gerekçe: {error['reason']}"
-            ])
-
-    improvement = b["top1"] - a["top1"]
+            report.append(
+                f"- {error['id']}: {error['question']} "
+                f"Beklenen: {error['expected']}. "
+                f"Seçilen: {error['actual']}. "
+                f"Gerekçe: {error['reason']}"
+            )
 
     report.extend([
         "",
-        "## 4. Sonuç",
+        "## 4. Notlar",
         "",
-        f"- Hibrit motor doğruluk farkı: "
-        f"{improvement:+.2f} yüzde puan.",
-        f"- Deterministik ortalama gecikme: "
-        f"{a['average']:.2f} ms.",
-        f"- Hibrit ortalama gecikme: "
-        f"{b['average']:.2f} ms.",
-        f"- Hibrit sorgu maliyeti: "
-        f"{cost_text(b['average_cost'])}.",
         "- Sonuçlar yalnızca bu veri seti için geçerlidir.",
         "- Ağ koşulları ve API hataları sonuçları etkileyebilir.",
+        "- Cevapsız çağrılarda beklenen sonuç fallback ise "
+        "soru doğru sayılır, modelin kararı ölçülmüş olmaz.",
         "- Maliyet ücretli API tarifesi üzerinden tahminidir.",
-        "- Eksik kullanım bilgisi sıfır kabul edilmemiştir.",
-        "- Canlı LLM başarısı, başarılı seçim sayısından "
-        "ayrıca kontrol edilmelidir."
+        "- Eksik kullanım bilgisi sıfır kabul edilmemiştir."
     ])
 
     REPORT_PATH.write_text(
-        "\n".join(report),
+        "\n".join(report) + "\n",
         encoding="utf-8"
     )
 

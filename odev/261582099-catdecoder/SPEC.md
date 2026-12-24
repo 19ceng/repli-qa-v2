@@ -51,11 +51,13 @@ Bu aşamada çözülebilen sorgular LLM'e gönderilmez.
 
 ### 4.2 LLM Karar Katmanı
 
-Gemini yalnızca katalogda bulunan clip_id değerlerinden seçim yapar.
+Karar modeli Gemini Decision 1'dir (gemini-decision-1, Gemini Decisions API).
+
+Model yalnızca katalogda bulunan clip_id değerlerinden seçim yapar.
 
 LLM girdisi kullanıcı sorusu ile katalogdaki clip_id, title ve tags alanlarıyla sınırlandırılır.
 
-Çıktı yapılandırılmış JSON şemasıyla kısıtlanır.
+Çıktı, choice türündeki sorunun seçenekleriyle kısıtlanır. Kıyas modeli Flash-Lite'ta JSON şeması kullanılır.
 
 LLM yeni eğitim içeriği, video, ses veya kullanıcıya sunulan cevap metni üretmez.
 
