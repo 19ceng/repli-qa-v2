@@ -51,3 +51,36 @@ def test_model_install_still_goes_to_manual():
 @pytest.mark.parametrize("q", ["lavabo su boşaltmıyor", "mutfak evyesi su boşaltmıyor", "musluk filtresi tıkandı"])
 def test_other_repairs_unaffected(q):
     assert not router.route(q, CAT)["reason"].startswith("Modele özel")
+
+
+# --- Arçelik RS 3121 robot süpürge: aynı modelin hem kurulumu hem tamiri
+SETUP, MOTOR = "ARCELIK_RS3121_KURULUM_01", "ARCELIK_RS3121_MOTOR_01"
+
+
+@pytest.mark.parametrize("q,clip", [
+    ("Arçelik RS 3121 robot süpürge kurulumu nasıl yapılır?", SETUP),
+    ("arcelik rs3121 nasil kurulur", SETUP),
+    ("RS 3121 robot süpürgemi ilk kullanıma nasıl hazırlarım", SETUP),
+    ("Arçelik RS 3121 robot süpürge motoru arızalı", MOTOR),
+    ("rs 3121 robot supurge cekmiyor", MOTOR),
+])
+def test_same_model_has_setup_and_repair(q, clip, fake_llm):
+    llm = fake_llm(exc=RuntimeError("çağrılmamalı"))
+    d = router.route(q, CAT, llm=llm)
+    assert d["clip_id"] == clip and d["layer"] == "keyword", d
+    assert not llm.calls
+
+
+@pytest.mark.parametrize("q", ["Xiaomi robot süpürge kurulumu", "robot süpürge nasıl kurulur", "Arçelik RS 9034 robot süpürge motoru arızalı"])
+def test_other_robot_vacuums_are_not_shown_rs3121(q):
+    d = router.route(q, CAT)
+    assert d["fallback"] and d["reason"].startswith("Modele özel"), d
+
+
+def test_setup_animation_steps_are_prewritten_in_catalog():
+    """Kurulum animasyonu soru anında üretilmez: adımlar katalogda sabittir ve klip aralığına düşer."""
+    c = next(c for c in CAT["clips"] if c["clip_id"] == SETUP)
+    assert c["animation"] == "rs3121" and len(c["steps"]) >= 4
+    ats = [s["at"] for s in c["steps"]]
+    assert ats == sorted(ats) and all(c["start_s"] <= a < c["end_s"] for a in ats)
+    assert all(s["title"] and s["text"] for s in c["steps"])
