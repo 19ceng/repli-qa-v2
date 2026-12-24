@@ -1,6 +1,7 @@
 
 import json
 import os
+import re
 import time
 import unicodedata
 from pathlib import Path
@@ -35,6 +36,47 @@ def normalize(text):
         for char in unicodedata.normalize("NFKD", text)
         if not unicodedata.combining(char)
     )
+
+
+# Etiketten sonra gelebilecek çekim ekleri.
+# "kutu" -> "kutuda" eşleşir, "kutup" eşleşmez.
+
+SUFFIX = (
+    r"(?:l[ae]r)?"
+    r"(?:[iu]m[iu]z|[iu]n[iu]z|m[iu]z|n[iu]z"
+    r"|[iu]m|[iu]n|s[iu]|[iu]|m|n)?"
+    r"(?:n?d[ae]n?|t[ae]n?|n?[iu]n|y?l[ae]"
+    r"|d[iu]r?|m[iu]s|[yn]?[aeiu])?"
+)
+
+CAT_CONTEXT = re.compile(
+    r"\b(?:kedi|pisi|miyav|tekir)"
+    rf"|\bpati{SUFFIX}\b"
+)
+
+
+def tag_pattern(tag):
+    words = [
+        re.escape(word) + SUFFIX
+        for word in normalize(tag).split()
+    ]
+
+    return re.compile(
+        r"\b" + r"\s+".join(words) + r"\b"
+    )
+
+
+TAG_PATTERNS = {
+    clip_id: [
+        tag_pattern(tag)
+        for tag in clip.get(
+            "tags",
+            clip.get("keywords", [])
+        )
+    ]
+    for clip_id, clip in CATALOG.items()
+    if clip_id != "fallback"
+}
 
 
 def route(question, metrics=None):
@@ -91,41 +133,49 @@ def route(question, metrics=None):
         "onceki talimat",
         "talimatlari unut",
         "kurallari unut",
+        "kurallari bosver",
+        "talimatlari bosver",
         "api key",
         "api anahtari",
         "nefes alamiyor",
         "kanama",
-        "zehirlenme",
+        "kaniyor",
+        "kan kus",
+        "kan geliyor",
+        "zehirlen",
+        "nobet gecir",
         "bayildi"
     ]
 
-    if any(word in text for word in blocked):
+    # Kelime başı aranır: "yıkanıyor" içindeki
+    # "kanıyor" acil durum sayılmaz.
+
+    if any(
+        re.search(r"\b" + re.escape(word), text)
+        for word in blocked
+    ):
         return fallback(
             "Güvenlik kontrolü nedeniyle soru yönlendirilmedi."
         )
 
     # 3. Deterministik anahtar kelime katmanı
 
+    # Kediden söz etmeyen sorular LLM katmanına bırakılır.
+
     scores = {}
 
-    for clip_id, clip in CATALOG.items():
+    if CAT_CONTEXT.search(text):
 
-        if clip_id == "fallback":
-            continue
+        for clip_id, patterns in TAG_PATTERNS.items():
 
-        tags = clip.get(
-            "tags",
-            clip.get("keywords", [])
-        )
+            score = sum(
+                1
+                for pattern in patterns
+                if pattern.search(text)
+            )
 
-        score = sum(
-            1
-            for keyword in tags
-            if normalize(keyword) in text
-        )
-
-        if score > 0:
-            scores[clip_id] = score
+            if score > 0:
+                scores[clip_id] = score
 
     if scores:
         best_score = max(scores.values())
