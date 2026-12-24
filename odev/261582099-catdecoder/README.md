@@ -831,20 +831,15 @@ https://drive.google.com/file/d/188pchq--O505V41wS3d7X9Y_RupsFWxw/view?usp=shari
 
 ### V2 Demo
 
-V2 demo video bağlantısı henüz eklenmemiştir.
+https://youtu.be/JK9Q8IwoT4c
 
-Planlanan gösterim:
-
-- Canlı uygulama bağlantısı
-- Bekleme videosu
-- Normal soru
-- Belirsiz soru
-- Güvenli fallback
-- Karar katmanı
-- Video kaynak bilgileri
-- Token tüketimi
-- Yeni eğlence modülleri
-- Golden Eval ve diferansiyel Eval sonuçları
+- Süre: 78 saniye, sessiz
+- Canlı siteden alınan ekran görüntülerinden
+  kurgulanmıştır, kesintisiz ekran kaydı değildir.
+- Bekleme döngüsünün görünmesi için cevap bilerek
+  geciktirilmiştir.
+- İçerik: canlı link, bekleme döngüsü, normal soru, sınır
+  sorusu, saldırı sorusu, eval_report.md ve üçlü kıyas.
 
 ## 18. AI Ajan Beyanı
 
@@ -877,3 +872,5 @@ Planlanan gösterim:
   kelime eşleşmesi, acil durum ifadeleri, altın setteki
   kopya sorular ve yeni testler) ve V2.2'deki Gemini
   Decision 1 geçişinde Claude kullanılmıştır.
+
+- V2 demo videosu Claude ile kurgulanmıştır.
