@@ -69,7 +69,7 @@ test("anahtar yoksa istemci kurulmaz", async () => {
   assert.equal(typeof ortamdan({ GEMINI_API_KEY: "x" }), "function");
 });
 
-test("OpenRouter'da düşünme kapatılır, Gemini'ye bu alan gönderilmez", { todo: true }, async (t) => {
+test("OpenRouter'da düşünme kapatılır, Gemini'ye bu alan gönderilmez", async (t) => {
   const { ortamdan } = await import("../src/llm.js");
   const govdeler = [];
   t.mock.method(globalThis, "fetch", async (_, o) => {

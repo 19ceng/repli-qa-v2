@@ -5,6 +5,7 @@ const SAGLAYICI = {
   OPENROUTER_API_KEY: {
     url: "https://openrouter.ai/api/v1/chat/completions",
     model: "qwen/qwen3-30b-a3b-instruct-2507",
+    ek: { reasoning: { enabled: false } }, // düşünen modeller 100 token'ı düşünmeye harcayıp boş dönüyor
   },
   GEMINI_API_KEY: {
     url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
@@ -34,7 +35,7 @@ const SEMA = {
   },
 };
 
-export function llmIstemcisi({ url, key, model, timeoutMs = 2000, fiyat = FIYAT[model] }) {
+export function llmIstemcisi({ url, key, model, timeoutMs = 2000, fiyat = FIYAT[model], ek }) {
   return async function sec(query) {
     let yanit;
     try {
@@ -43,6 +44,7 @@ export function llmIstemcisi({ url, key, model, timeoutMs = 2000, fiyat = FIYAT[
         signal: AbortSignal.timeout(timeoutMs), // gövdenin okunmasını da kapsar
         headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
         body: JSON.stringify({
+          ...ek,
           model,
           temperature: 0,
           max_tokens: 100,
@@ -84,6 +86,7 @@ export function ortamdan(env = process.env, model) {
   return llmIstemcisi({
     url: s.url,
     key: env[ad],
+    ek: s.ek,
     model: model ?? (env.LLM_MODEL || s.model),
     timeoutMs: Number(env.LLM_TIMEOUT_MS) || 2000,
   });
