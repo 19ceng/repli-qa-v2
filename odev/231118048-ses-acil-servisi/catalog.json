@@ -1,0 +1,881 @@
+{
+  "note": "transcript: klipte söylenenin kendi cümlelerimizle kısa özeti (telif nedeniyle birebir döküm konmadı). check: tools/aralik_dogrula.py'nin aralıktaki gerçek altyazıda aradığı sözcükler.",
+  "fallback_id": "FALLBACK_01",
+  "clips": [
+    {
+      "clip_id": "POP_FILTRE_01",
+      "source_url": "https://www.youtube.com/watch?v=sQVBCqfGAuI&t=226s",
+      "video_id": "sQVBCqfGAuI",
+      "channel": "Orçun Ayata - Mix Akademisi",
+      "video_title": "Profesyonel Vokal Kayıtları İçin Bu 10 Maddeye Dikkat Edin",
+      "start_s": 226,
+      "end_s": 256,
+      "title": "P ve B patlaması için pop filtre",
+      "transcript": "Üçüncü madde pop filtre: P ve B gibi harfler mikrofonu patlatır, filtresiz kayda girmeyin. Filtre bu hava darbelerini tutar.",
+      "tags": [
+        "pop filtre",
+        "p harfi",
+        "b harfi",
+        "plosive",
+        "patlama",
+        "mikrofon önü"
+      ],
+      "check": [
+        "pop filter",
+        "patla"
+      ]
+    },
+    {
+      "clip_id": "PLOSIVE_TEMIZLE_01",
+      "source_url": "https://www.youtube.com/watch?v=Ft5et5IWTrU&t=43s",
+      "video_id": "Ft5et5IWTrU",
+      "channel": "Yigit Diri - Mix Mastering ve Ableton dersleri",
+      "video_title": "Vokal kaydındaki PLOSIVE (ses patlamaları) nasıl temizlenir?",
+      "start_s": 43,
+      "end_s": 78,
+      "title": "Kayda girmiş P patlamasını sonradan temizleme",
+      "transcript": "Kayıttaki patlama önce dinletilir. Low cut çözebilir ama kalın vokalin gövdesini de götürebilir; alternatif olarak RX'in de-plosive aracı gösterilir.",
+      "tags": [
+        "plosive temizleme",
+        "kayıt sonrası",
+        "low cut",
+        "RX de-plosive",
+        "düzenleme"
+      ],
+      "check": [
+        "low cut",
+        "de-plosive"
+      ]
+    },
+    {
+      "clip_id": "MIK_MESAFE_01",
+      "source_url": "https://www.youtube.com/watch?v=sQVBCqfGAuI&t=272s",
+      "video_id": "sQVBCqfGAuI",
+      "channel": "Orçun Ayata - Mix Akademisi",
+      "video_title": "Profesyonel Vokal Kayıtları İçin Bu 10 Maddeye Dikkat Edin",
+      "start_s": 272,
+      "end_s": 315,
+      "title": "Mikrofona ne kadar uzakta durmalı",
+      "transcript": "Ortalama mesafe bir karıştır. Fısıltıda yaklaşılabilir, ama kayıt boyunca benzer mesafede kalınmalıdır.",
+      "tags": [
+        "mikrofon mesafesi",
+        "uzaklık",
+        "bir karış",
+        "yaklaşmak",
+        "vokal kaydı"
+      ],
+      "check": [
+        "bir karış",
+        "mesafe"
+      ]
+    },
+    {
+      "clip_id": "GAIN_KAYIT_01",
+      "source_url": "https://www.youtube.com/watch?v=sQVBCqfGAuI&t=349s",
+      "video_id": "sQVBCqfGAuI",
+      "channel": "Orçun Ayata - Mix Akademisi",
+      "video_title": "Profesyonel Vokal Kayıtları İçin Bu 10 Maddeye Dikkat Edin",
+      "start_s": 349,
+      "end_s": 367,
+      "title": "Vokal kaydında gain nasıl ayarlanır",
+      "transcript": "Şarkı baştan sona söylendiğinde mikrofon hiç tepe yapmamalı; ama yeterli bilgi toplanması için çok düşük de olmamalı.",
+      "tags": [
+        "gain ayarı",
+        "kayıt seviyesi",
+        "peak yapmamak",
+        "ses kartı kırmızı ışık",
+        "headroom"
+      ],
+      "check": [
+        "patlamaması",
+        "peak"
+      ]
+    },
+    {
+      "clip_id": "PEAK_KURTARMA_01",
+      "source_url": "https://www.youtube.com/watch?v=sQVBCqfGAuI&t=460s",
+      "video_id": "sQVBCqfGAuI",
+      "channel": "Orçun Ayata - Mix Akademisi",
+      "video_title": "Profesyonel Vokal Kayıtları İçin Bu 10 Maddeye Dikkat Edin",
+      "start_s": 460,
+      "end_s": 480,
+      "title": "Tepe yapmış (clip olmuş) kayıt kurtarılır mı",
+      "transcript": "Tepe yapan kayıt geri getirilemez. O bölümü yeniden kaydetmekten başka seçenek yoktur; gain buna göre ayarlanmalıdır.",
+      "tags": [
+        "clipping",
+        "peak",
+        "kırmızıya vurmuş",
+        "bozulmuş kayıt",
+        "kurtarma",
+        "yeniden kayıt"
+      ],
+      "check": [
+        "geri getiremiyorsunuz",
+        "tekrardan kaydetmek"
+      ]
+    },
+    {
+      "clip_id": "KENDINI_DUYMA_01",
+      "source_url": "https://www.youtube.com/watch?v=sQVBCqfGAuI&t=480s",
+      "video_id": "sQVBCqfGAuI",
+      "channel": "Orçun Ayata - Mix Akademisi",
+      "video_title": "Profesyonel Vokal Kayıtları İçin Bu 10 Maddeye Dikkat Edin",
+      "start_s": 480,
+      "end_s": 500,
+      "title": "Kendini duyamayınca gain açma hatası",
+      "transcript": "Yeni başlayanlar kendini duyamayınca gain açar. Doğrusu fader'ı ya da kulaklığı açmak veya diğer her şeyi kısmaktır.",
+      "tags": [
+        "kendimi duyamıyorum",
+        "gain açmak",
+        "kulaklık seviyesi",
+        "fader"
+      ],
+      "check": [
+        "duyamadıkları",
+        "kulaklığın"
+      ]
+    },
+    {
+      "clip_id": "METRONOM_SIZINTI_01",
+      "source_url": "https://www.youtube.com/watch?v=sQVBCqfGAuI&t=561s",
+      "video_id": "sQVBCqfGAuI",
+      "channel": "Orçun Ayata - Mix Akademisi",
+      "video_title": "Profesyonel Vokal Kayıtları İçin Bu 10 Maddeye Dikkat Edin",
+      "start_s": 561,
+      "end_s": 595,
+      "title": "Kulaklıktan metronom sızması",
+      "transcript": "Dışarıyı iyi kesen kulaklık kullanın. Metronom özellikle sessiz bölümlerde mikrofona kaçarsa düzeltmesi çok zordur.",
+      "tags": [
+        "metronom",
+        "sızıntı",
+        "kulaklık izolasyonu",
+        "kapalı kulaklık",
+        "kayda karışan ses"
+      ],
+      "check": [
+        "metronom",
+        "sızıyorsa"
+      ]
+    },
+    {
+      "clip_id": "MIK_ACISI_01",
+      "source_url": "https://www.youtube.com/watch?v=sQVBCqfGAuI&t=661s",
+      "video_id": "sQVBCqfGAuI",
+      "channel": "Orçun Ayata - Mix Akademisi",
+      "video_title": "Profesyonel Vokal Kayıtları İçin Bu 10 Maddeye Dikkat Edin",
+      "start_s": 661,
+      "end_s": 711,
+      "title": "S ve Ç sesleri için mikrofonu açılı tutma",
+      "transcript": "Tam karşıdan söyleyince S ve Ç doğrudan mikrofona gelir, buruna bakan mikrofon genizden ses alır. Mikrofonu hafif açıyla göğse doğru çevirmek ikisini de azaltır.",
+      "tags": [
+        "mikrofon açısı",
+        "off axis",
+        "s harfi",
+        "ç harfi",
+        "sibilans kayıtta",
+        "plugin kullanmadan",
+        "genizden ses"
+      ],
+      "check": [
+        "göğüse",
+        "açılı"
+      ]
+    },
+    {
+      "clip_id": "DEESSER_EQ_01",
+      "source_url": "https://www.youtube.com/watch?v=K2xJ2l1pPpk&t=9s",
+      "video_id": "K2xJ2l1pPpk",
+      "channel": "Oğuzhan Hüseyinoğlu",
+      "video_title": "FL Studio Dersleri 12.7 | De-esser: 'S' sesini yumuşatmak (FL Studio 2026 Türkçe)",
+      "start_s": 9,
+      "end_s": 65,
+      "title": "Keskin S ve Ş seslerini EQ ile yumuşatma",
+      "transcript": "S sesleri çoğunlukla 5-8 kHz arasındadır. 6-7 kHz civarında dar bir bant yaklaşık 4 dB kısılır; sonunda önce ve sonra dinletilir.",
+      "tags": [
+        "de-esser",
+        "sibilans",
+        "s sesi keskin",
+        "ş sesi",
+        "5-8 kHz",
+        "EQ",
+        "ıslık gibi"
+      ],
+      "check": [
+        "de-esser",
+        "kilohertz"
+      ]
+    },
+    {
+      "clip_id": "ODA_YANKISI_01",
+      "source_url": "https://www.youtube.com/watch?v=xmG-0QNZTSY&t=732s",
+      "video_id": "xmG-0QNZTSY",
+      "channel": "Kutay Yavuz TR",
+      "video_title": "Ev Stüdyosu Kurulumu: Ses Yalıtımı, Akustik Düzenleme ve Doğru Yerleşim için İpuçları",
+      "start_s": 732,
+      "end_s": 780,
+      "title": "Yankılı odayı ev eşyasıyla düzeltme",
+      "transcript": "Koltuk ve halı koyun; laminat zemin ve çıplak duvar yankı yapar. Cama kalın perde, 90 derecelik köşeye çapraz kitaplık iyi gelir.",
+      "tags": [
+        "oda yankısı",
+        "akustik",
+        "halı",
+        "perde",
+        "koltuk",
+        "kitaplık",
+        "boş oda",
+        "mağara gibi"
+      ],
+      "check": [
+        "halı",
+        "perde",
+        "kitaplık"
+      ]
+    },
+    {
+      "clip_id": "PANEL_MONTAJ_01",
+      "source_url": "https://www.youtube.com/watch?v=xmG-0QNZTSY&t=838s",
+      "video_id": "xmG-0QNZTSY",
+      "channel": "Kutay Yavuz TR",
+      "video_title": "Ev Stüdyosu Kurulumu: Ses Yalıtımı, Akustik Düzenleme ve Doğru Yerleşim için İpuçları",
+      "start_s": 838,
+      "end_s": 863,
+      "title": "Akustik panel duvara nasıl monte edilir",
+      "transcript": "Panel duvara sıfır yapıştırılmaz. Doğru çalışması için arkasında 1-2 cm boşluk bırakılır.",
+      "tags": [
+        "akustik panel",
+        "montaj",
+        "duvardan boşluk",
+        "panel asma"
+      ],
+      "check": [
+        "panel",
+        "sıfır"
+      ]
+    },
+    {
+      "clip_id": "SUNGER_01",
+      "source_url": "https://www.youtube.com/watch?v=xxCm9fDgq2o&t=211s",
+      "video_id": "xxCm9fDgq2o",
+      "channel": "Robolink",
+      "video_title": "Kendin Yap Akustik Panel - Yankılı Odalara Son!",
+      "start_s": 211,
+      "end_s": 236,
+      "title": "Ucuz yumurta sünger işe yarar mı",
+      "transcript": "İnce ve ucuz süngerler orta ve tiz frekansları sönümler, ama düşük frekanslar yankılanmaya devam eder.",
+      "tags": [
+        "akustik sünger",
+        "yumurta sünger",
+        "piramit sünger",
+        "ucuz çözüm",
+        "bas yankısı"
+      ],
+      "check": [
+        "sünger",
+        "yumurta"
+      ]
+    },
+    {
+      "clip_id": "YALITIM_FARK_01",
+      "source_url": "https://www.youtube.com/watch?v=xxCm9fDgq2o&t=189s",
+      "video_id": "xxCm9fDgq2o",
+      "channel": "Robolink",
+      "video_title": "Kendin Yap Akustik Panel - Yankılı Odalara Son!",
+      "start_s": 189,
+      "end_s": 212,
+      "title": "Ses yalıtımı ile yankı sönümleme farkı",
+      "transcript": "Yalıtım, içerideki sesi dışarıdan ayırmaktır. Odadaki yankıyı azaltmak ise sönümlemedir; ikisi karıştırılır.",
+      "tags": [
+        "ses yalıtımı",
+        "ses izolasyonu",
+        "komşu",
+        "dışarı ses gitmesi",
+        "sönümleme"
+      ],
+      "check": [
+        "yalıtım",
+        "sönümleme"
+      ]
+    },
+    {
+      "clip_id": "ODA_MI_MIKROFON_MU_01",
+      "source_url": "https://www.youtube.com/watch?v=sQVBCqfGAuI&t=115s",
+      "video_id": "sQVBCqfGAuI",
+      "channel": "Orçun Ayata - Mix Akademisi",
+      "video_title": "Profesyonel Vokal Kayıtları İçin Bu 10 Maddeye Dikkat Edin",
+      "start_s": 115,
+      "end_s": 140,
+      "title": "İyi mikrofon mu, iyi oda mı",
+      "transcript": "İyi oda ve kötü mikrofon, kötü oda ve iyi mikrofona tercih edilir. Kötü odanın sonradan tam çözümü yoktur.",
+      "tags": [
+        "bütçe",
+        "öncelik",
+        "mikrofon mu oda mı",
+        "ne almalıyım",
+        "kuru kayıt"
+      ],
+      "check": [
+        "iyi oda",
+        "mikrofon"
+      ]
+    },
+    {
+      "clip_id": "DIP_SES_01",
+      "source_url": "https://www.youtube.com/watch?v=BGvRN0lW0do&t=47s",
+      "video_id": "BGvRN0lW0do",
+      "channel": "SERDAR ATALAY",
+      "video_title": "AUDACİTY DİP SES TEMİZLEME ( Dip ses kaldırma ) Ücretsiz program",
+      "start_s": 47,
+      "end_s": 92,
+      "title": "Audacity'de dip ses temizleme",
+      "transcript": "Yalnızca gürültü olan kısım seçilir, gürültü profili alınır; sonra bütün kayıt seçilip gürültü azaltma uygulanır.",
+      "tags": [
+        "dip ses",
+        "arka plan gürültüsü",
+        "Audacity",
+        "gürültü azaltma",
+        "noise reduction",
+        "hışırtı"
+      ],
+      "check": [
+        "gürültü azaltma",
+        "profilini"
+      ]
+    },
+    {
+      "clip_id": "TOPRAKLAMA_01",
+      "source_url": "https://www.youtube.com/watch?v=5cQ8S9pYcRU&t=18s",
+      "video_id": "5cQ8S9pYcRU",
+      "channel": "ENGİN GÖLPINAR",
+      "video_title": "Topraklama ve dip gürültü",
+      "start_s": 18,
+      "end_s": 53,
+      "title": "Tele dokunup bırakınca gelen çıtırtı",
+      "transcript": "Manyetiğin alanı vücuttaki statik elektrikle birleşince çıtırtı olur. Jaka bağlı topraklama kablosunun vücuda değmesi bunu giderir.",
+      "tags": [
+        "topraklama",
+        "çıtırtı",
+        "statik elektrik",
+        "manyetik",
+        "tel",
+        "bağlama",
+        "gitar"
+      ],
+      "check": [
+        "topraklama",
+        "çıtırtı"
+      ]
+    },
+    {
+      "clip_id": "DIP_UGULTU_01",
+      "source_url": "https://www.youtube.com/watch?v=5cQ8S9pYcRU&t=65s",
+      "video_id": "5cQ8S9pYcRU",
+      "channel": "ENGİN GÖLPINAR",
+      "video_title": "Topraklama ve dip gürültü",
+      "start_s": 65,
+      "end_s": 107,
+      "title": "Manyetikli sazda kesilmeyen uğultu",
+      "transcript": "Dip gürültüsü sürekli bir uğultudur ve sazın yapısıyla, manyetik yuvasıyla ilgilidir. Dokununca kesilen topraklama sesinden farklıdır.",
+      "tags": [
+        "sürekli uğultu",
+        "dip gürültü",
+        "bağlama",
+        "elektro saz",
+        "manyetik yuvası"
+      ],
+      "check": [
+        "dip gürültü",
+        "kesilmez"
+      ]
+    },
+    {
+      "clip_id": "GECIKME_BUFFER_01",
+      "source_url": "https://www.youtube.com/watch?v=WZRPdKIsKOg&t=7s",
+      "video_id": "WZRPdKIsKOg",
+      "channel": "Yigit Diri - Mix Mastering ve Ableton dersleri",
+      "video_title": "Kayıt alırken buffer size ayarı kaç olmalı, Ses neden geç geliyor? (Ableton live dersleri)",
+      "start_s": 7,
+      "end_s": 62,
+      "title": "Kayıtta ses geç geliyor: buffer size",
+      "transcript": "Buffer büyüdükçe işlemci rahatlar ama gecikme artar. Kayıtta mümkün olan en düşük, mikste en yüksek değer önerilir.",
+      "tags": [
+        "gecikme",
+        "latency",
+        "buffer size",
+        "ses geç geliyor",
+        "kulaklıktan geç duyma"
+      ],
+      "check": [
+        "buffer",
+        "gecikme"
+      ]
+    },
+    {
+      "clip_id": "PLUGIN_GECIKME_01",
+      "source_url": "https://www.youtube.com/watch?v=WZRPdKIsKOg&t=108s",
+      "video_id": "WZRPdKIsKOg",
+      "channel": "Yigit Diri - Mix Mastering ve Ableton dersleri",
+      "video_title": "Kayıt alırken buffer size ayarı kaç olmalı, Ses neden geç geliyor? (Ableton live dersleri)",
+      "start_s": 108,
+      "end_s": 144,
+      "title": "Gecikmeyi yaratan plugin nasıl bulunur",
+      "transcript": "Buffer dışında pluginler de gecikme yaratır. Örnekte master'daki limiter tek başına yaklaşık 65 ms ekler; Ableton bunu sol altta gösterir.",
+      "tags": [
+        "plugin gecikmesi",
+        "limiter",
+        "oversampling",
+        "master kanalı",
+        "Ableton"
+      ],
+      "check": [
+        "plugin",
+        "limiter"
+      ]
+    },
+    {
+      "clip_id": "CPU_BUFFER_01",
+      "source_url": "https://www.youtube.com/watch?v=sPqPn7c01Ls&t=411s",
+      "video_id": "sPqPn7c01Ls",
+      "channel": "Aranjör Alparslan Öztürk",
+      "video_title": "🎬 Alparslan Öztürk'ün Cubase Rehberi #2 - Örnekleme (Sample Rate), Latency ve ASIO Ayarları",
+      "start_s": 411,
+      "end_s": 441,
+      "title": "Proje takılıyor, işlemci zorlanıyor",
+      "transcript": "Buffer yükseldikçe işlemci rahatlar ve proje akıcılaşır. Çok abartılırsa kayıt sırasında gecikme dayanılmaz olur.",
+      "tags": [
+        "CPU",
+        "takılma",
+        "kasma",
+        "proje ağır",
+        "buffer yükseltme",
+        "kesik kesik çalma"
+      ],
+      "check": [
+        "işlemci",
+        "yüksek"
+      ]
+    },
+    {
+      "clip_id": "FAZ_TERS_01",
+      "source_url": "https://www.youtube.com/watch?v=mwtl-T9SjI0&t=196s",
+      "video_id": "mwtl-T9SjI0",
+      "channel": "Recording Arts (RA)",
+      "video_title": "🎧 Faz (Phase) Nedir? Mixing & Kayıtta Faz Problemleri ve Çözümleri",
+      "start_s": 196,
+      "end_s": 237,
+      "title": "Alt ve üst mikrofonda ters faz",
+      "transcript": "Alt ve üst mikrofonun sinyalleri birbirini, özellikle baslarda, yok eder. Çözüm iki kanaldan birinin fazını ters çevirmektir.",
+      "tags": [
+        "ters faz",
+        "trampet",
+        "snare",
+        "iki mikrofon",
+        "bas kaybı",
+        "faz çevirme",
+        "polarite"
+      ],
+      "check": [
+        "fazını",
+        "ters çevirmemiz"
+      ]
+    },
+    {
+      "clip_id": "FAZ_KAYMA_01",
+      "source_url": "https://www.youtube.com/watch?v=mwtl-T9SjI0&t=243s",
+      "video_id": "mwtl-T9SjI0",
+      "channel": "Recording Arts (RA)",
+      "video_title": "🎧 Faz (Phase) Nedir? Mixing & Kayıtta Faz Problemleri ve Çözümleri",
+      "start_s": 243,
+      "end_s": 292,
+      "title": "Yakın ve uzak mikrofonda faz kayması",
+      "transcript": "Amfiye farklı uzaklıkta iki mikrofon konunca ses birine geç ulaşır. Kaymış sinyal diğeriyle zaman olarak hizalanır.",
+      "tags": [
+        "faz kayması",
+        "gitar amfisi",
+        "iki mikrofon",
+        "mesafe farkı",
+        "zaman hizalama"
+      ],
+      "check": [
+        "amfisi",
+        "uzaklıkta"
+      ]
+    },
+    {
+      "clip_id": "KONDENSER_DINAMIK_01",
+      "source_url": "https://www.youtube.com/watch?v=7HYVmRsNU4A&t=0s",
+      "video_id": "7HYVmRsNU4A",
+      "channel": "Emre Yücelen Şan Dersi",
+      "video_title": "Evde Kayıt İçin Dinamik Mi Conderser Mikrofon Mu ?",
+      "start_s": 0,
+      "end_s": 37,
+      "title": "Evde kayıt için dinamik mi kondenser mi",
+      "transcript": "İkisi de olur. Dinamik doğrudan bağlanır; kondenser için ses kartında +48 V düğmesi gerekir.",
+      "tags": [
+        "dinamik mikrofon",
+        "kondenser mikrofon",
+        "mikrofon seçimi",
+        "48 volt",
+        "ev kaydı"
+      ],
+      "check": [
+        "dinamik",
+        "48 volt"
+      ]
+    },
+    {
+      "clip_id": "PHANTOM_ZARAR_01",
+      "source_url": "https://www.youtube.com/watch?v=pMjulE4yP0E&t=19s",
+      "video_id": "pMjulE4yP0E",
+      "channel": "Sercan Solmaz",
+      "video_title": "Dinamik Mikrofon ile Condenser Mikrofon Aynı Anda Kullanılır mı? Phantom Power (+48) Verilir mi?",
+      "start_s": 19,
+      "end_s": 76,
+      "title": "Phantom power dinamik mikrofona zarar verir mi",
+      "transcript": "Dinamik mikrofona zarar vermez, kondenserle birlikte kullanılabilir. Ribbon gibi hassas stüdyo mikrofonlarında ise önerilmez.",
+      "tags": [
+        "phantom power",
+        "48V",
+        "dinamik mikrofon",
+        "zarar",
+        "ribbon mikrofon"
+      ],
+      "check": [
+        "phantom",
+        "zarar"
+      ]
+    },
+    {
+      "clip_id": "FEEDBACK_NEDEN_01",
+      "source_url": "https://www.youtube.com/watch?v=oHwLVX7XxRE&t=12s",
+      "video_id": "oHwLVX7XxRE",
+      "channel": "Eğitim & İş Dünyası",
+      "video_title": "Feedback nedir, nasıl engellenir?",
+      "start_s": 12,
+      "end_s": 66,
+      "title": "Mikrofon neden öter, ilk ne yapılır",
+      "transcript": "Hoparlörden çıkan ses mikrofona geri girince döngü oluşur. Gain, mikrofonun açısı ve monitöre uzaklığı değiştirilir ya da EQ kullanılır.",
+      "tags": [
+        "feedback",
+        "ötme",
+        "cıyaklama",
+        "monitör",
+        "hoparlör",
+        "sahne",
+        "mikrofon açısı"
+      ],
+      "check": [
+        "feedback",
+        "monitör"
+      ]
+    },
+    {
+      "clip_id": "FEEDBACK_FREKANS_01",
+      "source_url": "https://www.youtube.com/watch?v=vVigvA6qE_M&t=171s",
+      "video_id": "vVigvA6qE_M",
+      "channel": "Maydanoz Müzik TV",
+      "video_title": "FeedBack(Hoparlörde Ötme) Nedir? Nasıl Düzeltilir?",
+      "start_s": 171,
+      "end_s": 222,
+      "title": "Öten frekansı bulup kısma",
+      "transcript": "Kanal yavaşça açılıp ötme başlatılır; öten frekans bulunur ve yalnızca o bant ile komşuları hafifçe kısılır.",
+      "tags": [
+        "feedback",
+        "öten frekans",
+        "equalizer",
+        "ses kontrolü",
+        "ring out",
+        "sahne"
+      ],
+      "check": [
+        "öten frekans",
+        "feedback"
+      ]
+    },
+    {
+      "clip_id": "MIKSER_SIFIR_DB_01",
+      "source_url": "https://www.youtube.com/watch?v=cKITy5g0K-g&t=66s",
+      "video_id": "cKITy5g0K-g",
+      "channel": "Maydanoz Müzik TV",
+      "video_title": "Mikserde Doğru Tonlama Nasıl Yapılır?",
+      "start_s": 66,
+      "end_s": 122,
+      "title": "Mikserde çatlama: 0 dB ve PFL ile gain",
+      "transcript": "0 dB'nin üstünde ses çatlar. Kanalın PFL/solo tuşuna basılıp gain, bağırınca bile 0 dB civarında kalacak şekilde ayarlanır.",
+      "tags": [
+        "mikser",
+        "çatlama",
+        "0 dB",
+        "PFL",
+        "solo",
+        "canlı ses",
+        "hoparlör"
+      ],
+      "check": [
+        "çatlama",
+        "gain"
+      ]
+    },
+    {
+      "clip_id": "V_EQ_01",
+      "source_url": "https://www.youtube.com/watch?v=cKITy5g0K-g&t=201s",
+      "video_id": "cKITy5g0K-g",
+      "channel": "Maydanoz Müzik TV",
+      "video_title": "Mikserde Doğru Tonlama Nasıl Yapılır?",
+      "start_s": 201,
+      "end_s": 242,
+      "title": "Mikserde V şeklinde EQ hatası",
+      "transcript": "Bası ve tizi açıp ortaları kısan V ayarı en sık yapılan hatadır. EQ ezbere değil, duyarak ayarlanır.",
+      "tags": [
+        "V equalizer",
+        "bas tiz açmak",
+        "orta frekans kısmak",
+        "mikser",
+        "tonlama"
+      ],
+      "check": [
+        "equalizer",
+        "hata"
+      ]
+    },
+    {
+      "clip_id": "KABLO_BALANS_01",
+      "source_url": "https://www.youtube.com/watch?v=kGrFfjK05G0&t=329s",
+      "video_id": "kGrFfjK05G0",
+      "channel": "Barış Demirel",
+      "video_title": "Ses Kabloları Rehberi: XLR, Jack, RCA, AUX ve Dönüştürücüler",
+      "start_s": 329,
+      "end_s": 350,
+      "title": "RCA kablo neden gürültü yapar",
+      "transcript": "RCA balanssızdır: mesafe uzadıkça kayıp artar, dip gürültüsü yapma olasılığı XLR'ye göre çok yüksektir.",
+      "tags": [
+        "RCA kablo",
+        "kırmızı beyaz kablo",
+        "balanssız",
+        "XLR",
+        "uzun kablo",
+        "hışırtı"
+      ],
+      "check": [
+        "kablolar",
+        "gürültüsü"
+      ]
+    },
+    {
+      "clip_id": "EQ_KOMP_SIRASI_01",
+      "source_url": "https://www.youtube.com/watch?v=eYIvaE8ISFk&t=180s",
+      "video_id": "eYIvaE8ISFk",
+      "channel": "Yigit Diri - Mix Mastering ve Ableton dersleri",
+      "video_title": "Önce EQ'mu Compressor'mü? | Compressor Nasıl Kullanılır? | Ableton Dersi | Ableton Dersleri",
+      "start_s": 180,
+      "end_s": 205,
+      "title": "Önce EQ mu, kompresör mü",
+      "transcript": "İstenmeyen düşük frekanslar kesilmeden kompresör konursa, kompresör gereksiz yerde çalışır. EQ'yu önce kullanmak daha temiz sonuç verir.",
+      "tags": [
+        "EQ",
+        "kompresör",
+        "sıralama",
+        "low cut",
+        "sinyal zinciri"
+      ],
+      "check": [
+        "kompresör",
+        "ekolayzırı"
+      ]
+    },
+    {
+      "clip_id": "VOKAL_SEVIYE_01",
+      "source_url": "https://www.youtube.com/watch?v=XL5M2h2L8V4&t=136s",
+      "video_id": "XL5M2h2L8V4",
+      "channel": "Orçun Ayata - Mix Akademisi",
+      "video_title": "Vokal Compressor Masterclass: Herhangi bir vokal kaydının compressor'ünü nasıl ayarlayabilirsiniz?",
+      "start_s": 136,
+      "end_s": 166,
+      "title": "Vokalin bir kısık bir yüksek olması",
+      "transcript": "Kompresörden önce vokalin seviyesi elle, otomasyonla ya da bir araçla şarkı boyunca eşitlenir; kısık kalan yerler tek tek açılır.",
+      "tags": [
+        "seviye dengesizliği",
+        "otomasyon",
+        "vokal dinamiği",
+        "kısık kelimeler",
+        "kompresör öncesi"
+      ],
+      "check": [
+        "seviyesini",
+        "kısık"
+      ]
+    },
+    {
+      "clip_id": "IKI_KOMPRESOR_01",
+      "source_url": "https://www.youtube.com/watch?v=XL5M2h2L8V4&t=166s",
+      "video_id": "XL5M2h2L8V4",
+      "channel": "Orçun Ayata - Mix Akademisi",
+      "video_title": "Vokal Compressor Masterclass: Herhangi bir vokal kaydının compressor'ünü nasıl ayarlayabilirsiniz?",
+      "start_s": 166,
+      "end_s": 202,
+      "title": "Vokalde art arda iki kompresör",
+      "transcript": "9-10 dB'yi tek kompresöre yüklemek yerine iki kompresör kullanılır: hızlı olan tepeleri tutar, yavaş olan sıcaklık katar.",
+      "tags": [
+        "seri kompresör",
+        "iki kompresör",
+        "hızlı atak",
+        "yavaş kompresör",
+        "vokal sıkıştırma"
+      ],
+      "check": [
+        "iki farklı",
+        "kompresör"
+      ]
+    },
+    {
+      "clip_id": "SIDECHAIN_01",
+      "source_url": "https://www.youtube.com/watch?v=7S5aBc0zjWE&t=76s",
+      "video_id": "7S5aBc0zjWE",
+      "channel": "Recording Arts (RA)",
+      "video_title": "Sidechain Compression Nedir ve Nasıl Yapılır? Miksiniz Boğuk Duyulmasın!",
+      "start_s": 76,
+      "end_s": 119,
+      "title": "Kick ve bas çakışması: sidechain",
+      "transcript": "Kick ve bas aynı bölgeyi kaplar, EQ bazen yetmez. Sidechain kompresörle kick vurduğu anda bas kısa süreliğine kısılır.",
+      "tags": [
+        "kick",
+        "bas gitar",
+        "sidechain",
+        "frekans çakışması",
+        "low-end"
+      ],
+      "check": [
+        "kick",
+        "sidechain"
+      ]
+    },
+    {
+      "clip_id": "VOKAL_ONE_01",
+      "source_url": "https://www.youtube.com/watch?v=ZLeg6Oem4yg&t=178s",
+      "video_id": "ZLeg6Oem4yg",
+      "channel": "Ali Ozan KARCI",
+      "video_title": "VOKALİ MİXTE ÖNE ÇIKARMAK İÇİN ÜÇ ÖZEL İPUCU",
+      "start_s": 178,
+      "end_s": 234,
+      "title": "Mikste gömülü vokali öne çıkarma",
+      "transcript": "Vokal kanalı kopyalanır, kopyada 8 kHz ve üstü bozulma sınırına kadar açılır ve asıl vokale karıştırılır.",
+      "tags": [
+        "gömülü vokal",
+        "vokal duyulmuyor",
+        "vokali öne çıkarma",
+        "paralel kanal",
+        "8 kHz"
+      ],
+      "check": [
+        "vokalin",
+        "duplicate"
+      ]
+    },
+    {
+      "clip_id": "AUTOTUNE_01",
+      "source_url": "https://www.youtube.com/watch?v=sLWFU6u03Iw&t=190s",
+      "video_id": "sLWFU6u03Iw",
+      "channel": "Ev Stüdyosu",
+      "video_title": "MELODYNE / AUTOTUNE KULLANIMI (Melodyne 5 Nasıl Kullanılır?)",
+      "start_s": 190,
+      "end_s": 223,
+      "title": "Detone vokali Melodyne ile düzeltme",
+      "transcript": "Melodyne'ın otomatik düzeltmesi notaları gama oturtur. Sonuç her zaman sağlıklı olmadığı için elle düzeltme önerilir.",
+      "tags": [
+        "detone",
+        "autotune",
+        "melodyne",
+        "nota düzeltme",
+        "pitch"
+      ],
+      "check": [
+        "autotune",
+        "nota"
+      ]
+    },
+    {
+      "clip_id": "LUFS_NEDIR_01",
+      "source_url": "https://www.youtube.com/watch?v=1HwLh21ZstQ&t=0s",
+      "video_id": "1HwLh21ZstQ",
+      "channel": "SyroBell",
+      "video_title": "LUFS Nedir? LUFS Kaç Olmalı?",
+      "start_s": 0,
+      "end_s": 31,
+      "title": "LUFS nedir",
+      "transcript": "LUFS, şarkının hissedilen ses seviyesini ölçer. Tepe değeri aynı olan iki şarkı farklı yükseklikte hissedilebilir; değer 0'a yaklaştıkça ses artar.",
+      "tags": [
+        "LUFS",
+        "loudness",
+        "hissedilen ses",
+        "mastering",
+        "Spotify"
+      ],
+      "check": [
+        "lufs",
+        "hissedilen"
+      ]
+    },
+    {
+      "clip_id": "LUFS_YUKSELTME_01",
+      "source_url": "https://www.youtube.com/watch?v=1HwLh21ZstQ&t=98s",
+      "video_id": "1HwLh21ZstQ",
+      "channel": "SyroBell",
+      "video_title": "LUFS Nedir? LUFS Kaç Olmalı?",
+      "start_s": 98,
+      "end_s": 123,
+      "title": "Şarkıyı yüksek sesli yapmanın bedeli",
+      "transcript": "LUFS'u artırmak için parça alttan ve üstten sıkıştırılır. Fazlası bozulma getirir; bozmayan en yüksek değerde durulur.",
+      "tags": [
+        "LUFS yükseltme",
+        "loudness",
+        "sıkıştırma",
+        "master kısık",
+        "diğer şarkılardan kısık",
+        "bozulma"
+      ],
+      "check": [
+        "lufs",
+        "sıkıştırma"
+      ]
+    },
+    {
+      "clip_id": "REVERB_AYAR_01",
+      "source_url": "https://www.youtube.com/watch?v=IRB_HaA8a2c&t=155s",
+      "video_id": "IRB_HaA8a2c",
+      "channel": "İlker Uçarer",
+      "video_title": "Reverb Nedir?  (Dry - Wet ve Pre Delay Time ayarları)",
+      "start_s": 155,
+      "end_s": 194,
+      "title": "Reverb'de dry/wet ve pre-delay",
+      "transcript": "İki temel ayar anlatılır: dry/wet, işlenmemiş ve işlenmiş sesin oranıdır; pre-delay uzadıkça mekan daha büyük hissedilir.",
+      "tags": [
+        "reverb",
+        "dry wet",
+        "pre delay",
+        "yankı efekti",
+        "mekan hissi"
+      ],
+      "check": [
+        "iki tane temel",
+        "işlenmemiş"
+      ]
+    },
+    {
+      "clip_id": "FALLBACK_01",
+      "source_url": "https://www.youtube.com/watch?v=sQVBCqfGAuI&t=27s",
+      "video_id": "sQVBCqfGAuI",
+      "channel": "Orçun Ayata - Mix Akademisi",
+      "video_title": "Profesyonel Vokal Kayıtları İçin Bu 10 Maddeye Dikkat Edin",
+      "start_s": 27,
+      "end_s": 50,
+      "title": "Eşleşme yok: önce kaynağı düzelt",
+      "transcript": "Mikste çözülmeye çalışılan sorun çoğu zaman kayıttadır ve pluginler bunu tam düzeltemez. Sesin kaynağı baştan iyi olmalıdır.",
+      "tags": [
+        "yedek klip"
+      ],
+      "check": [
+        "aslında kayıtta",
+        "kaynağının"
+      ]
+    }
+  ]
+}
