@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ses Acil Servisi</title>
+  <meta name="description" content="Ses sorununu yaz, uzun videonun yalnızca ilgili dakikası oynasın.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Ses Acil Servisi</h1>
+      <p>Kayıtta, mikste ya da sahnede duyduğun sorunu yaz. Uzun bir videonun yalnızca o soruya karşılık gelen kısmı oynasın.</p>
+    </header>
+
+    <form id="form">
+      <label for="soru">Ne duyuyorsun?</label>
+      <div class="satir">
+        <input id="soru" name="soru" maxlength="300" autocomplete="off" placeholder="p harfinde mikrofon patlıyor">
+        <button id="gonder">Klibi bul</button>
+      </div>
+      <div id="ornekler" class="ornekler" aria-label="Örnek sorular"></div>
+    </form>
+
+    <section id="sonuc" hidden aria-live="polite">
+      <div class="ekran">
+        <div id="oynatici"></div>
+        <div id="bekleme" class="bekleme">
+          <div class="vu" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <span id="bekleme-metni">Katalogda aranıyor</span>
+        </div>
+      </div>
+      <div id="bilgi" hidden>
+        <p id="yedek-uyari" class="uyari" hidden>Bu soruya karşılık gelen bir klip yok. Yedek klip oynuyor; aşağıdaki listeden konu seçebilirsin.</p>
+        <h2 id="baslik"></h2>
+        <div class="serit" aria-hidden="true"><b id="dilim"></b></div>
+        <p id="aralik" class="aralik"></p>
+        <dl>
+          <dt>Neden bu klip?</dt><dd id="neden"></dd>
+          <dt>Karar katmanı</dt><dd id="katman"></dd>
+          <dt>Karar süresi</dt><dd id="sure"></dd>
+          <dt>Kaynak</dt><dd><a id="kaynak" target="_blank" rel="noopener"></a></dd>
+        </dl>
+        <button id="tekrar" type="button" class="ikincil">Aralığı baştan oynat</button>
+      </div>
+    </section>
+
+    <p id="hata" class="uyari" role="alert" hidden></p>
+
+    <details>
+      <summary>Katalogdaki bütün klipler</summary>
+      <ul id="liste"></ul>
+    </details>
+    <footer>Cevap üretilmez, seçilir. Videolar YouTube'un gömme oynatıcısında açılır; hakları kanallarına aittir.</footer>
+  </main>
+  <script src="app.js" type="module"></script>
+</body>
+</html>

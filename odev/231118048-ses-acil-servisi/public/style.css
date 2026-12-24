@@ -1,0 +1,50 @@
+:root {
+  --zemin: #eef1ee; --kart: #fff; --yazi: #17211d; --soluk: #56645e; --cizgi: #cbd4cf;
+  --vurgu: #a8321f; --vurgu-yazi: #fff; --uyari: #fbe9d2;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --zemin: #131917; --kart: #1c2421; --yazi: #e6ece9; --soluk: #9daca5; --cizgi: #35413c; --vurgu: #f0836c; --vurgu-yazi: #1d0d09; --uyari: #3d2e1a; }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--zemin); color: var(--yazi); font: 17px/1.55 "Segoe UI", system-ui, sans-serif; }
+main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1rem 3rem; }
+h1 { margin: 0; font-size: clamp(2rem, 7vw, 3rem); line-height: 1.1; letter-spacing: -.02em; }
+header p { color: var(--soluk); max-width: 36rem; margin: .75rem 0 2rem; }
+label { font-weight: 600; }
+.satir { display: flex; gap: .5rem; margin-top: .4rem; }
+input { flex: 1; min-width: 0; padding: .75rem .9rem; font: inherit; color: inherit; background: var(--kart); border: 1px solid var(--soluk); border-radius: 6px; }
+button { font: inherit; cursor: pointer; border-radius: 6px; border: 1px solid var(--cizgi); background: var(--kart); color: inherit; }
+#gonder { background: var(--vurgu); border-color: var(--vurgu); color: var(--vurgu-yazi); font-weight: 600; padding: 0 1.2rem; white-space: nowrap; }
+button:disabled { opacity: .6; cursor: progress; }
+:focus-visible { outline: 3px solid var(--vurgu); outline-offset: 2px; }
+.ornekler { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .75rem; }
+.ornekler button { padding: .35rem .7rem; font-size: .9rem; color: var(--soluk); text-align: left; }
+#sonuc { margin-top: 2rem; background: var(--kart); border: 1px solid var(--cizgi); border-radius: 8px; overflow: hidden; }
+.ekran { position: relative; aspect-ratio: 16 / 9; background: #0c100e; }
+.ekran iframe, #oynatici { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.bekleme { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1rem; background: #0c100e; color: #d9e2dd; }
+.vu { display: flex; align-items: flex-end; gap: 5px; height: 64px; }
+.vu i { width: 10px; height: 100%; transform-origin: bottom; background: linear-gradient(#e0533c 0 18%, #e5b04a 18% 40%, #5fb588 40%); animation: vu 1s ease-in-out infinite alternate; }
+.vu i:nth-child(2n) { animation-duration: .7s; } .vu i:nth-child(3n) { animation-duration: .85s; animation-delay: -.4s; } .vu i:nth-child(5n) { animation-duration: .55s; }
+@keyframes vu { from { transform: scaleY(.12); } to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .vu i { animation: none; transform: scaleY(.5); } }
+#bilgi { padding: 1.1rem 1.25rem 1.25rem; }
+h2 { margin: 0 0 .9rem; font-size: 1.35rem; line-height: 1.25; }
+.serit { height: 10px; border-radius: 5px; background: var(--cizgi); position: relative; overflow: hidden; }
+.serit b { position: absolute; top: 0; bottom: 0; min-width: 5px; background: var(--vurgu); }
+.aralik { margin: .4rem 0 1rem; font-size: .9rem; color: var(--soluk); font-variant-numeric: tabular-nums; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1rem; margin: 0 0 1rem; }
+dt { color: var(--soluk); } dd { margin: 0; overflow-wrap: anywhere; }
+a { color: var(--vurgu); }
+.ikincil { padding: .5rem .9rem; }
+.uyari { background: var(--uyari); padding: .7rem .9rem; border-radius: 6px; margin: 0 0 1rem; }
+#hata { margin-top: 1.5rem; }
+details { margin-top: 2rem; }
+summary { cursor: pointer; font-weight: 600; }
+#liste { list-style: none; padding: 0; margin: .5rem 0 0; }
+#liste button { width: 100%; display: flex; justify-content: space-between; gap: 1rem; padding: .5rem .25rem; border: 0; border-bottom: 1px solid var(--cizgi); border-radius: 0; background: none; text-align: left; }
+#liste span { color: var(--soluk); font-size: .9rem; white-space: nowrap; }
+footer { margin-top: 2rem; font-size: .9rem; color: var(--soluk); }
+@media (max-width: 30rem) { .satir { flex-direction: column; } #gonder { padding: .7rem; } dl { grid-template-columns: 1fr; gap: 0; } dd { margin-bottom: .5rem; } }
