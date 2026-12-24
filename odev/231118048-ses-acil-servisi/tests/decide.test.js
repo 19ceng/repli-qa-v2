@@ -14,7 +14,7 @@ const sahte = (yanit) => {
   return f;
 };
 
-test("boş girdi LLM'e gitmeden yedek klibe düşer", { todo: true }, async () => {
+test("boş girdi LLM'e gitmeden yedek klibe düşer", async () => {
   for (const q of ["", "   ", "?!", null, undefined, 42]) {
     const llm = sahte({ clip_id: "POP_FILTRE_01", confidence: 1 });
     const d = await decide(q, { llm });
