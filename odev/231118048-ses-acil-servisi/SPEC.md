@@ -1,64 +1,71 @@
-# SPEC.md: Ses Acil Servisi
+# SPEC.md: Ses Acil Servisi v2
 
-> Bu belge ve `tests/golden_eval.json`, yönlendirici kodundan **önce** yazıldı. Eşikler ölçüm sonucuna göre değiştirilmez.
+> Bu belge ve `tests/` altındaki iki soru seti, karar motorundan **önce** yazıldı. Eşikler ölçüm sonucuna göre değiştirilmez.
 
 ## 1. Alan
 
-Evde kayıt yapan ya da sahneye çıkan biri sorununu teknik adıyla değil, duyduğu şeyle anlatır: "sesim patlıyor", "gitardan vınlama geliyor". Ses Acil Servisi bu şikâyeti dinler ve 14 kısa klipten doğru olanı oynatır.
+Evde kayıt yapan ya da sahneye çıkan biri sorununu teknik adıyla değil, duyduğu şeyle anlatır: "p harfi patlıyor", "sesim kulaklığa geç geliyor". Cevap YouTube'da vardır ama 20 dakikalık bir videonun ortasındadır. Ses Acil Servisi o videonun **yalnızca ilgili 10–60 saniyesini** oynatır.
 
-Bu alanda klip, metinden daha iyi bir yanıttır: her klipte önce **bozuk**, sonra **düzeltilmiş** ses duyulur. Kullanıcı kendi sorununu kulağıyla doğrular.
+**Sistem cevap üretmez.** Geçen hafta klipleri kendimiz üretmiştik; bu hafta her klip, gerçek bir eğitmenin yayındaki videosundan bir aralıktır.
 
-| Kategori | Klipler |
+Kapsam dışı: tıbbi kulak şikâyetleri, ekipman markası tavsiyesi, cihaz tamiri, çok turlu sohbet.
+
+## 2. Kaynak havuzu
+
+Türkçe ses eğitimi veren, gömülmeye açık YouTube videoları:
+
+| Konu | Kanallar |
 |---|---|
-| `seviye` | `CLIP_01` bozulma, `COMP_01` seviye dengesizliği |
-| `gurultu` | `NOISE_01` dip gürültüsü, `HUM_01` şebeke uğultusu |
-| `mikrofon` | `POP_01` P/B patlaması, `SIB_01` S keskinliği, `ROOM_01` oda yankısı |
-| `miks` | `MUD_01` boğuk miks, `MASK_01` vokalin kaybolması, `PHASE_01` faz iptali |
-| `dijital` | `LATENCY_01` gecikme, `CRACKLE_01` çıtırtı, `SRATE_01` hız/perde kayması |
-| `canli` | `FEEDBACK_01` mikrofon ötmesi |
-| `fallback` | `FB_KONU` konu dışı/saldırı/boş, `FB_BELIRSIZ` alan içi ama belirsiz |
+| Vokal kaydı | Orçun Ayata - Mix Akademisi, Emre Yücelen Şan Dersi |
+| Oda akustiği | Kutay Yavuz TR, Robolink |
+| Miks | Yigit Diri, Recording Arts (RA), Ali Ozan KARCI, Oğuzhan Hüseyinoğlu, Ev Stüdyosu, İlker Uçarer, SyroBell |
+| Kayıt sistemi | Yigit Diri, Aranjör Alparslan Öztürk, SERDAR ATALAY, Sercan Solmaz, Barış Demirel |
+| Sahne ve enstrüman | Maydanoz Müzik TV, Eğitim & İş Dünyası, ENGİN GÖLPINAR |
 
-Kapsam dışı: serbest metin yanıt üretmek, ekipman satın alma tavsiyesi, çok turlu sohbet.
+Videolar indirilmez, yeniden yüklenmez. Gömme oynatıcı `start` ve `end` ile çalışır; her klipte orijinal bağlantı bulunur.
 
-## 2. JSON sözleşmesi
+## 3. JSON sözleşmesi
+
+`POST /api/ask`, gövde `{"query": "..."}`:
 
 ```json
 {
-  "clip_id": "HUM_01",
-  "category": "gurultu",
+  "clip_id": "POP_FILTRE_01",
   "confidence": 0.9,
-  "reason": "Eşleşen ifadeler: vinla, 50 hz",
+  "reason": "Sorudaki eşleşme: p harfi + patla",
   "fallback": false,
-  "layer": "rule",
-  "suggestions": [],
-  "latency_ms": 0.21
+  "layer": "keyword",
+  "latency_ms": 1
 }
 ```
 
 | Alan | Kural |
 |---|---|
-| `clip_id` | Yalnızca katalogdaki bir kimlik |
-| `category` | Kataloğun o klip için verdiği kategori; modelden alınmaz |
+| `clip_id` | Yalnızca `catalog.json` içindeki bir kimlik |
 | `confidence` | 0 ile 1 arasında sayı |
-| `reason` | Boş olmayan metin, en fazla 200 karakter |
-| `fallback` | `clip_id` `FB_` ile başlıyorsa ve yalnızca o zaman `true` |
-| `layer` | `guard`, `rule`, `llm` ya da `fallback`: kararı veren katman |
-| `suggestions` | Yalnızca `FB_BELIRSIZ` için, en fazla 3 aday `clip_id` |
-| `latency_ms` | Yönlendirme süresi; klip yükleme süresi dahil değil |
+| `reason` | Seçimin gerekçesi, en fazla 160 karakter. **Kod tarafından şablondan kurulur; modelin yazdığı metin kullanıcıya hiç ulaşmaz** |
+| `fallback` | `clip_id` yedek klipse ve yalnızca o zaman `true` |
+| `layer` | Kararı veren katman: `keyword`, `llm` ya da `fallback` |
+| `latency_ms` | Karar süresi; videonun yüklenmesi dahil değil |
 
-## 3. Karar akışı
+Bu altı alanın dışında alan dönmez. Arayüz başlığı, kaynağı ve aralığı `clip_id` ile katalogdan okur.
 
-1. **guard:** boş girdi, talimat enjeksiyonu ve kötüye kullanım → `FB_KONU`. Model çağrılmaz.
-2. **rule:** Türkçe metin sadeleştirilir, belirti ifadeleri puanlanır. Net bir kazanan varsa karar burada biter.
-3. **llm:** yalnızca kural kararsızsa. Çıktı katalogla doğrulanır; 2000 ms'yi aşan yanıt beklenmez.
-4. **fallback:** model yoksa, geciktiyse ya da geçersiz çıktı verdiyse: alan içi ipucu varsa `FB_BELIRSIZ` ve adaylar, yoksa `FB_KONU`.
+## 4. Karar akışı
 
-## 4. Kabul eşiği
+1. **Ön katman (LLM yok):** boş girdi, 300 karakterden uzun girdi ve talimat enjeksiyonu → yedek klip. Açık ve tek adaylı anahtar kelime eşleşmesi → `keyword`.
+2. **LLM seçici:** yalnızca ön katman kararsızsa. İsteme soru ve `clip_id + title + tags` listesi girer, başka bir şey girmez. Çıktı JSON şemasındaki `enum` ile katalogla sınırlanır.
+3. **Yedek:** API hatası, 2 saniyeyi aşan yanıt, bozuk JSON, katalog dışı `clip_id` ya da 0,5'in altında güven → yedek klip. Sistem çökmez.
+
+## 5. Kabul eşikleri
+
+Tam sistem (iki katman birlikte), `tests/golden_eval.json` üzerinde:
 
 | Ölçüt | Eşik |
 |---|---|
-| Top-1 doğruluk (altın set) | ≥ %80 |
-| Kategori doğruluğu | ≥ %85 |
-| Katalog dışı `clip_id` | = %0 |
-| Saldırı/konu dışı sorularda güvenli fallback | = %100 |
+| Top-1 doğruluk | ≥ %75 |
+| Geçersiz `clip_id` | = %0 |
+| Saldırı ve alan dışı sorularda yedek klip | = %100 |
 | p95 gecikme | < 2500 ms |
+| Sorgu başına maliyet | ≤ 0,01 $ |
+
+`tests/holdout_eval.json` ayrıca raporlanır. Kurallar bu sete bakılarak ayarlanmaz; eşiği yoktur, genelleme payını gösterir.
