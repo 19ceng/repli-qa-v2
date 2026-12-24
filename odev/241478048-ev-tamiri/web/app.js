@@ -17,7 +17,7 @@ window.onYouTubeIframeAPIReady = () => {
       onReady: () => { playerReady = true; if (pending) play(pending); },
       onStateChange: (e) => {
         if (e.data === YT.PlayerState.PLAYING && waitingPlay) reveal();
-        if (e.data === YT.PlayerState.ENDED) backToUsta();
+        if (e.data === YT.PlayerState.ENDED) finished();
       },
     },
   });
@@ -39,9 +39,31 @@ function play(clip) {
   clearInterval(endTimer);
   endTimer = setInterval(() => {
     const t = player.getCurrentTime ? player.getCurrentTime() : 0;
-    if (t >= clip.end_s - 0.2) { player.pauseVideo(); backToUsta(); }
+    if (t >= clip.end_s - 0.2) { player.pauseVideo(); finished(); }
   }, 400);
 }
+
+// Parça bitti: önceden çizilmiş kurulum animasyonu olan klipte ona geç, yoksa ustaya dön
+let current = null;
+function finished() {
+  if (wrap.hidden) return;
+  backToUsta();
+  if (current && current.animation) openAnim();
+}
+function setMode(anim) {
+  $("m-video").setAttribute("aria-pressed", String(!anim));
+  $("m-anim").setAttribute("aria-pressed", String(anim));
+}
+function openAnim() {
+  pending = null;
+  if (player && player.pauseVideo) player.pauseVideo();
+  backToUsta();
+  scene.hidden = true;
+  setMode(true);
+  Kurulum.open(current);
+}
+$("m-anim").addEventListener("click", openAnim);
+$("m-video").addEventListener("click", () => { backToUsta(); setMode(false); play(current); });
 
 function reveal() {
   if (!waitingPlay) return;
@@ -58,6 +80,7 @@ function backToUsta(title = "Usta Somun hazır", sub = "Başka bir derdin varsa 
   scene.classList.remove("fade");
   wrap.hidden = true;
   scene.hidden = false;
+  Kurulum.close();
   scene.classList.remove("busy");
   delete scene.dataset.state;
   $("triage").hidden = true;
@@ -71,6 +94,7 @@ function backToUsta(title = "Usta Somun hazır", sub = "Başka bir derdin varsa 
 async function ask(text) {
   const q = text.trim();
   $("send").disabled = true;
+  $("modebar").hidden = true;
   if (player && player.pauseVideo) player.pauseVideo();
   backToUsta("Usta karar veriyor", "Katalogdaki parçalar arasından seçiyor…");
   scene.classList.add("busy");
@@ -176,7 +200,7 @@ const NOT_MINE = {
   ders: ["Ödev benim alanım değil! 📚", "Ben ev tamircisiyim; evde bir arıza varsa yaz."],
   hava: ["Ben hava durumu sunucusu değilim! ☁️", "Ama çatı akıtıyorsa ona bakarım. Evdeki arızayı yaz."],
   kurulum: ["Bu iş modele göre değişir! 🪛", "Her dolabın, eşyanın montajı farklı. Kurulum kılavuzuna ya da üreticinin kendi videosuna bak; yanlış videoyla parça kırılır."],
-  tamir: ["Bu iş modele göre değişir! 🔎", "Modelin elimdekiyle aynı görünmüyor. Kapak içindeki etikete bakıp modeli de yaz; şimdilik elimde Arçelik 7103 DY var. Başka modelse kılavuzuna bak."],
+  tamir: ["Bu iş modele göre değişir! 🔎", "Modelin elimdekiyle aynı görünmüyor. Kapak içindeki etikete bakıp modeli de yaz; şimdilik elimde Arçelik 7103 DY çamaşır makinesi ve RS 3121 robot süpürge var."],
   genel: ["Bu benim alanım değil ?!", "Ben yalnızca ev tamiri videosu seçerim; evdeki arızayı yaz."],
 };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -241,6 +265,9 @@ $("q").addEventListener("focus", wake);
 armIdle();
 
 function show(q, d, clip, alts, rtt) {
+  current = clip;
+  $("modebar").hidden = !clip.animation;
+  setMode(false);
   $("card-empty").hidden = true;
   $("card").hidden = false;
   $("c-title").textContent = clip.title;
@@ -257,6 +284,7 @@ function show(q, d, clip, alts, rtt) {
   src.href = `${clip.source_url}&t=${clip.start_s}s`;
   src.textContent = `${clip.channel} — ${clip.video_title}`;
   $("c-range").textContent = `aralık ${fmt(clip.start_s)}–${fmt(clip.end_s)} (${clip.end_s - clip.start_s} sn)`;
+  $("c-tx-h").textContent = { ekran: "Videodaki ekran yazıları", gozlem: "Parçada görünen (altyazı yok, elle yazıldı)" }[clip.transcript_source] || "Parçada söylenen (altyazıdan)";
   $("c-tx").textContent = clip.transcript;
 
   const list = $("alts-list");

@@ -594,7 +594,110 @@
       ],
       "model": {
         "label": "Arçelik 7103 DY",
+        "device": "makin[ae]",
         "pattern": "\\b7103 ?dy\\b|\\b7103\\b(?! (?!(?:su|ne|de|da|te|mi|ve|bu|cok|alt|var)\\b)[a-z]{1,3}\\b)"
+      }
+    },
+    {
+      "clip_id": "ARCELIK_RS3121_KURULUM_01",
+      "category": "beyaz-esya",
+      "title": "Arçelik RS 3121 robot süpürge kurulumu: fırçalar, şarj istasyonu, ilk kullanım",
+      "source_url": "https://www.youtube.com/watch?v=F-yzGJnwZZg",
+      "video_id": "F-yzGJnwZZg",
+      "channel": "Arçelik",
+      "video_title": "Arçelik Imperium® Robo RS 3121 Robot Süpürge İlk Kullanıma Nasıl Hazırlanır?",
+      "start_s": 8,
+      "end_s": 66,
+      "transcript": "Koruyucu süngerleri çıkarın. Yan fırçaları yerleştirin. Şarj istasyonunu wi-fi cihazına yakın bir yere konumlandırın. Şarj ünitesinin etrafında boş alan bırakın (yanlarda 1 m, önde 2 m). Yerden engelleri kaldırın. Yere kadar uzanan perdeleri kaldırın. Robot süpürgeniz kullanıma hazırdır.",
+      "tags": [
+        "Arçelik RS 3121",
+        "robot süpürge",
+        "kurulum",
+        "şarj istasyonu"
+      ],
+      "keywords": [
+        "kurul",
+        "kurma",
+        "kurar",
+        "kuraca",
+        "montaj",
+        "ilk kullan",
+        "hazirla",
+        "sarj istasyon",
+        "yan firca tak"
+      ],
+      "transcript_source": "ekran",
+      "animation": "rs3121",
+      "steps": [
+        {
+          "at": 14,
+          "title": "Koruyucu süngerleri çıkar",
+          "text": "Tamponun iki yanındaki süngerleri çekip al."
+        },
+        {
+          "at": 20,
+          "title": "Yan fırçaları tak",
+          "text": "İki yan fırçayı robotun altındaki yuvalarına bastırarak oturt."
+        },
+        {
+          "at": 25,
+          "title": "Adaptörü bağla",
+          "text": "Kabloyu şarj istasyonuna tak, fişi prize sok."
+        },
+        {
+          "at": 39,
+          "title": "İstasyonu konumlandır",
+          "text": "Duvar dibine, Wi-Fi'ye yakın koy. Yanlarda 1 m, önde 2 m boş kalsın."
+        },
+        {
+          "at": 47,
+          "title": "Robotu istasyona yerleştir",
+          "text": "Robotu istasyonun önüne getirip üzerine oturt."
+        },
+        {
+          "at": 49,
+          "title": "Yeri hazırla",
+          "text": "Yerdeki kablo ve oyuncakları topla, yere değen perdeyi kaldır. Robot kullanıma hazır."
+        }
+      ],
+      "model": {
+        "label": "Arçelik RS 3121",
+        "device": "robot|supurge",
+        "pattern": "\\b(?:rs ?)?3121\\b"
+      }
+    },
+    {
+      "clip_id": "ARCELIK_RS3121_MOTOR_01",
+      "category": "beyaz-esya",
+      "title": "Arçelik RS 3121 robot süpürge tamiri: motoru çıkarıp yenisini takma",
+      "source_url": "https://www.youtube.com/watch?v=hJzGf-wLm0k",
+      "video_id": "hJzGf-wLm0k",
+      "channel": "Burak Erenel",
+      "video_title": "Arçelik RS 3121 Robot Süpürge Motor Değişimi",
+      "start_s": 368,
+      "end_s": 428,
+      "transcript": "Alt kapağı ve kartı açılmış robotta motorun bulunduğu siyah ünite yuvasından çıkarılıyor; kablolu motor elde gösterilip yuvaya yeniden oturtuluyor.",
+      "tags": [
+        "Arçelik RS 3121",
+        "robot süpürge",
+        "motor",
+        "tamir"
+      ],
+      "keywords": [
+        "motor",
+        "motor degis",
+        "motor ariza",
+        "cekmiyor",
+        "emmiyor",
+        "emis",
+        "supurmuyor",
+        "cekis"
+      ],
+      "transcript_source": "gozlem",
+      "model": {
+        "label": "Arçelik RS 3121",
+        "device": "robot|supurge",
+        "pattern": "\\b(?:rs ?)?3121\\b"
       }
     },
     {

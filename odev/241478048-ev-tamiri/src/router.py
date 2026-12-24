@@ -104,8 +104,7 @@ INSTALL_REASON = "Modele özel kurulum: her ürünün montajı farklı; video a�
 
 # Modele özel tamir klibi (katalogda "model" alanı olan): yalnızca sorudaki model tutuyorsa oynar.
 # Model yazılmamış ya da başka bir modelse yanlış videoyu açmak yerine modeli/kılavuzu soran sabit yanıt verilir.
-MODEL_DEVICE = re.compile(r"\bmakine|\bmakina")
-MODEL_REASON = "Modele özel tamir: bu iş için katalogda yalnızca {} var; sorudaki model bununla eşleşmedi, video açılmadı."
+MODEL_REASON = "Modele özel tamir/kurulum: bu iş için katalogda yalnızca {} var; sorudaki model bununla eşleşmedi, video açılmadı."
 
 # Bariz konu dışı (LLM'e gitmeden; ücretsiz model 429 verse de doğru yanıt) -> video açılmaz, usta "alanım değil" der
 OFFTOPIC = [(k, re.compile(p)) for k, p in [
@@ -203,6 +202,8 @@ def keyword_scores(norm: str, catalog: dict, other_models: bool = False) -> list
             continue
         hits = [k for k in c.get("keywords", []) if keyword_hit(normalize(k), toks)]
         score = sum(len(normalize(k).split()) for k in hits)
+        if score and c.get("model") and not other_models:
+            score += 1  # model kodunun tutması da bir kanıttır
         if score:
             out.append((c["clip_id"], score, hits))
     out.sort(key=lambda x: -x[1])
@@ -323,10 +324,10 @@ def route(text: str, catalog: dict, llm=None, timeout_ms: int = DEFAULT_TIMEOUT_
             conf = min(0.95, 0.6 + 0.1 * top)
             return _decision(top_id, conf, "Anahtar kelime: " + ", ".join(hits), "keyword", t0, catalog)
 
-    if MODEL_DEVICE.search(norm):
-        miss = keyword_scores(norm, catalog, other_models=True)
-        if miss and miss[0][1] >= KEYWORD_MIN_SCORE:
-            return _model_miss(miss[0][0], "keyword", t0, catalog)
+    by_id = {c["clip_id"]: c for c in catalog["clips"]}
+    for cid, _, _ in keyword_scores(norm, catalog, other_models=True):
+        if re.search(by_id[cid]["model"]["device"], norm):  # aynı tür cihaz, başka (ya da yazılmamış) model
+            return _model_miss(cid, "keyword", t0, catalog)
 
     if llm is None:
         if scores and (len(scores) == 1 or scores[0][1] > scores[1][1]):

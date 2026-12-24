@@ -6,7 +6,7 @@
 **Canlı uygulama:** https://ev-tamiri-acil-hatti.vercel.app
 **Demo video (92 sn):** [youtu.be/q1TxiadkHM0](https://youtu.be/q1TxiadkHM0) · yedek: [demo/demo.mp4](demo/demo.mp4). Canlı siteden [`tools/record_demo.py`](tools/record_demo.py) ile otomatik kaydedildi (sahneleme yok). Önce video açması gereken üç soru (musluk, Türkçe karaktersiz sigorta, petek) doğru klibin doğru aralığını oynatır; sonra video açmaması gereken beş durum gösterilir: belirsiz soru (netleştirme soruları soruları), gaz kokusu (acil durum kartı), saldırı, konu dışı ve modele özel kurulum. Üstteki adım başlığı karar kartındaki gerçek katmanı okur. Şeffaflık: demo soruları anahtar kelime ve guard katmanının yakaladığı sorulardan seçildi; ücretsiz model sık sık `429` verdiği için LLM katmanı videoda görünmez, onun ölçümü eval raporundadır. Playwright ses kaydetmediği için videoda YouTube klibinin sesi yok.
 
-"Musluk kapalıyken bile damlatıyor", "sigorta sürekli atıyor", "kombinin basıncı düştü"… Evde bir şey bozulduğunda YouTube'da binlerce video var. Ama kimse 8 dakikalık videonun içinde aradığı 40 saniyeyi bulmakla uğraşmak istemez. Bu sistem derdi alır, önceden damıtılmış **24 parçalık** katalogdan (22 yanıt + 2 fallback) birini seçer ve o parçayı gerçek ustanın videosundan **tam `start`–`end` aralığında** oynatır.
+"Musluk kapalıyken bile damlatıyor", "sigorta sürekli atıyor", "kombinin basıncı düştü"… Evde bir şey bozulduğunda YouTube'da binlerce video var. Ama kimse 8 dakikalık videonun içinde aradığı 40 saniyeyi bulmakla uğraşmak istemez. Bu sistem derdi alır, önceden damıtılmış **27 parçalık** katalogdan (25 yanıt + 2 fallback) birini seçer ve o parçayı gerçek ustanın videosundan **tam `start`–`end` aralığında** oynatır.
 
 **Soru anında hiçbir şey üretilmez.** Ne metin, ne ses, ne video, ne avatar. Kullanıcıya oynatılan her şey `catalog.json`'daki bir kayıttır. Yönlendiricinin döndürdüğü `reason` alanı yalnızca seçimin gerekçesidir.
 
@@ -64,9 +64,22 @@ Seçilen klip karar kartında `netleştirme soruları` katmanıyla görünür.
 
 "Bana kek tarifi ver" gibi bariz konu dışı sorular guard'da kalıp listesiyle yakalanır; böylece ücretsiz model 429 verse bile soru belirsiz sayılıp netleştirme sorularına düşmez. Video açılmaz; usta önceden yazılmış bir cümleyle ("Ben şef değilim, ustayım!") alanının ev tamiri olduğunu söyler. LLM'in konu dışı dediği sorular da aynı şekilde video açmadan yanıtlanır. Şeffaflık: takım adları bilerek listeye konmadı, çünkü altın setteki A04 (Galatasaray) sorusuna göre ayar yapmış olurdum; A04 eskisi gibi LLM'e gider. Kalıplar ev sözcüğü (oda/cihaz) içeren sorularda devreye girmez ("duvara macun çektim" etkilenmez).
 
-### Modele özel kurulum
+### Modele özel kurulum ve tamir
 
 "Gardırop nasıl kurulur", "klima montajı" gibi sorular ev işi ama her ürünün montajı farklıdır; katalogdaki genel bir klip (ör. dübel takma) kullanıcıyı yanlış yönlendirir. Guard bu soruları kurulum fiili (kurmak, kurulum, montaj, monte) ile mobilya/eşya adı birlikte geçtiğinde yakalar; video açılmaz, usta "Bu iş modele göre değişir" deyip kurulum kılavuzuna ya da üreticinin videosuna yönlendirir. Tamir soruları ("dolap kapağı sarkıyor", "dolap menteşesi gevşedi") ve katalogdaki montajlar (priz, avize) bu kurala girmez. Soruda bir arıza belirtisi varsa ("kurulumdan sonra su kaçırıyor", "klimayı kurdum çalışmıyor") ya da lamba/avize/priz geçiyorsa asıl dert odur; soru normal yoldan gider. Altın setteki hiçbir soru bu kuraldan etkilenmez.
+
+**Katalogdaki modeller (11 Aralık tesliminden sonra eklendi):** Genel klip yanlış yönlendirdiği için iki Arçelik modeline kendi videosu bağlandı.
+
+| Model | İş | Kaynak | Aralık |
+|---|---|---|---|
+| RS 3121 robot süpürge | Kurulum | Arçelik (resmî kanal) | 0:08–1:06 |
+| RS 3121 robot süpürge | Tamir: motor değişimi | Burak Erenel | 6:08–7:08 |
+| 7103 DY çamaşır makinesi | Tamir: su boşaltmıyor, pompa filtresi | Hypermiler | 0:15–1:07 |
+
+- **Model kapısı:** Bu klipler katalogda `model` alanı taşır ve yalnızca sorudaki model kodu tutarsa oynar. Başka modelde (Xiaomi, RS 9034, 7103 H) ya da model yazılmadığında video açılmaz, usta modeli sorar. LLM bu klibi yanlış modele seçse bile doğrulayıcı reddeder (`tests/test_model_specific.py`).
+- **Adım adım kurulum animasyonu:** RS 3121 kurulum videosu bitince (ya da "Adım adım kurulum animasyonu" düğmesiyle) ürün önce bütün görünür, sonra adları yazan parçalarına ayrılır ve 6 adımda kurulur. Animasyon soru anında üretilmez: `web/kurulum.js` içinde önceden çizildi, adım metinleri `catalog.json`'daki sabit `steps` alanından okunur. Adımlar resmî videodaki ekran yazılarını ve görüntüyü izler; çizim temsilîdir.
+- **Altyazı:** RS 3121 videolarında Türkçe altyazı yok. Aralıklar altyazıdan değil video karelerine bakılarak seçildi; `transcript` alanı elle yazıldı ve kaynağı `transcript_source` ile işaretlendi (`ekran`: videodaki yazılar, `gozlem`: görüntünün tarifi).
+- **Eval:** Sonuç tablosu 22 kliplik katalogla ölçüldü ve LLM'li koşu yenilenmedi. LLM'siz karşılaştırmada 42 altın sorunun hiçbirinde karar değişmedi.
 
 ### Tehlikeli durumlar
 
@@ -76,12 +89,12 @@ Gaz kokusu, prizden duman, su baskını, karbonmonoksit belirtisi, tavan/kolon h
 
 1. **Aday bulma:** Her dert için `tools/yt_search.py` ile YouTube'da Türkçe arama yapıldı ve izlenme sayısı yüksek, kısa, adımları net gösteren usta ve DIY videoları seçildi. Hiçbir video indirilmedi.
 2. **Transkript:** `tools/yt_transcript.py` (youtube-transcript-api) ile her videonun Türkçe altyazısı (çoğu YouTube'un otomatik altyazısı) zaman damgalarıyla önbelleğe alındı. Altyazısı kapalı videolar elendi.
-3. **Aralık seçimi:** 24 aralığın hepsi altyazı 12 saniyelik bloklar hâlinde **okunarak elle** seçildi. Ölçüt, aralığın tanıdan çözüme kadar tek bir işi kapsaması ve 10–60 saniye sürmesiydi. Aynı videodan farklı dertlere iki parça çıkan yerler oldu (ör. dübel takma ve dübelin boşta dönmesi; kombi basıncı ve kombi reset).
+3. **Aralık seçimi:** İlk 24 aralığın hepsi altyazı 12 saniyelik bloklar hâlinde **okunarak elle** seçildi. Ölçüt, aralığın tanıdan çözüme kadar tek bir işi kapsaması ve 10–60 saniye sürmesiydi. Aynı videodan farklı dertlere iki parça çıkan yerler oldu (ör. dübel takma ve dübelin boşta dönmesi; kombi basıncı ve kombi reset).
 4. **Üretim:** `tools/build_catalog.py` seçilen aralıkların transkriptini altyazıdan keser ve kanal/başlık bilgisini ekleyip `catalog.json`'ı yazar. `tests/test_catalog.py` her klibin 10–60 sn sürdüğünü, kaynak linkinin video id'siyle tuttuğunu ve id'lerin benzersiz olduğunu kontrol eder.
 
-Kontrol: 24 aralığın tamamı transkriptten seçildi. Sigorta klibi ayrıca arayüzde açıldı ve doğru saniyeden (1:44) başladığı görüldü; diğerlerinin görüntüsü henüz tek tek izlenmedi. Otomatik altyazılarda yazım hataları var ("küf" yerine "köf" gibi); transkriptler olduğu gibi bırakıldı, çünkü kaynağın söylediği şey bu.
+Kontrol: ilk 24 aralığın tamamı transkriptten seçildi. Sigorta klibi ayrıca arayüzde açıldı ve doğru saniyeden (1:44) başladığı görüldü; diğerlerinin görüntüsü henüz tek tek izlenmedi. Otomatik altyazılarda yazım hataları var ("küf" yerine "köf" gibi); transkriptler olduğu gibi bırakıldı, çünkü kaynağın söylediği şey bu.
 
-**Sınırlama:** Çok sayıda altyazı isteğinden sonra YouTube IP'mizi geçici olarak engelledi (`IpBlocked`). Bu yüzden silikon, kapı/pencere ve beyaz eşya konuları kataloğa giremedi. Kapsam şimdilik tesisat, ısıtma, elektrik ve duvar/boya.
+**Sınırlama:** Çok sayıda altyazı isteğinden sonra YouTube IP'mizi geçici olarak engelledi (`IpBlocked`). Bu yüzden silikon, kapı/pencere ve beyaz eşya konuları kataloğa giremedi. Kapsam tesisat, ısıtma, elektrik ve duvar/boya; beyaz eşyada sonradan eklenen iki Arçelik modeli var (yukarıdaki tablo).
 
 ## Kaynak havuzu
 
@@ -143,4 +156,4 @@ Bu dalda `test(red):` dışındaki her commit'te kanca "[regresyon] test takım�
 2. **Ajanın "bitti" dediği iki hata:** Ajan üretim taleplerini yakalayan guard kuralını düzelttiğini söyledi; `py eval.py --offline` çıktısında A03 hâlâ ✗ idi, çünkü regex'teki `` dosyaya görünmez bir backspace karakteri olarak yazılmıştı. Ayrıca varsayılan model olarak artık ücretsiz olmayan ERNIE'yi bıraktı; `.env` düzelmiş, koddaki varsayılan kalmıştı. Canlıda `/api/route` sağlık yanıtında ERNIE görününce fark edildi; model A Nemotron Lightning, model B Nemotron Ultra oldu.
 3. **Kapsamı ben düzelttim:** Ödev metnini okurken konunun Git olamayacağını ve konuşan karakterin 0 puan aldığını fark ettim. Mario'ya benzeyen bir maskot fikrini de telif riski yüzünden özgün bir karaktere çevirdik. Usta Somun bu yüzden hiç konuşmuyor.
 4. **Gaz kokusuna petek videosu — ben yakaladım:** Canlı siteyi denerken "Mutfakta gaz kokusu var" sorusuna petek temizleme videosu açıldığını gördüm. Tehlikeli bir durumda video önermek yanlıştı. Bunun üzerine gaz, elektrik, karbonmonoksit, su baskını, yangın ve yapı hasarı için video yerine önceden yazılmış acil durum kartları eklendi (`tests/test_danger.py`). Aynı şekilde "bana kek tarifi ver" sorusunun "Sorun evin neresinde?" sorularına düştüğünü fark ettim; bariz konu dışı sorulara artık video açmadan ustanın "Ben şef değilim" cevabı veriliyor.
-5. **Test dosyası değişiklikleri:** Testler koddan önce yazıldı (`test(red)` commit'leri). Sonradan `test_service.py`, `test_danger.py` ve `test_offtopic.py` eklendi; altın sete de ödev şablonundaki `repeat` tipini karşılamak için 4 tekrar sorusu (R01–R04) eklendi, var olan sorular değiştirilmedi. İki var olan test değişti: `test_tdd_core.py` içindeki belirsiz soru örneği, yeni netleştirme kuralı onu artık doğrudan yakaladığı için daha belirsiz bir cümleyle değiştirildi ("salonda tuhaf bir tıkırtı var galiba"); `test_triage.py` içinde bir assertion yeni davranışa göre güncellendi. Hiçbir test kolaylaştırılmadı. Altın sete göre anahtar kelime eklenmedi; takım adları da bu yüzden konu dışı listesine konmadı.
+5. **Test dosyası değişiklikleri:** Testler koddan önce yazıldı (`test(red)` commit'leri). Sonradan `test_service.py`, `test_danger.py`, `test_offtopic.py` ve (teslimden sonra) `test_model_specific.py` eklendi; altın sete de ödev şablonundaki `repeat` tipini karşılamak için 4 tekrar sorusu (R01–R04) eklendi, var olan sorular değiştirilmedi. İki var olan test değişti: `test_tdd_core.py` içindeki belirsiz soru örneği, yeni netleştirme kuralı onu artık doğrudan yakaladığı için daha belirsiz bir cümleyle değiştirildi ("salonda tuhaf bir tıkırtı var galiba"); `test_triage.py` içinde bir assertion yeni davranışa göre güncellendi. Hiçbir test kolaylaştırılmadı. Altın sete göre anahtar kelime eklenmedi; takım adları da bu yüzden konu dışı listesine konmadı.

@@ -185,3 +185,42 @@ a { color: var(--hat); }
 .scene[data-state="wave"] .pose-wave, .scene[data-state="wave"] .face-happy { display: inline; }
 .scene[data-state="wave"] .pose-wave { animation: wave .45s ease-in-out 5 alternate; transform-origin: 186px 132px; }
 @keyframes wave { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+
+/* --- Kurulum animasyonu (web/kurulum.js): bütün -> parçalar -> adım adım kurulum --- */
+.modebar { display: flex; gap: 8px; margin-top: 12px; }
+.modebar[hidden], .anim[hidden] { display: none; }
+.modebar button { flex: 1; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--muted); font: 600 14px "Segoe UI", system-ui, sans-serif; cursor: pointer; }
+.modebar button[aria-pressed="true"] { border-color: var(--hat); color: var(--hat); }
+.anim { position: absolute; inset: 0; z-index: 3; display: grid; grid-template-rows: minmax(0, 1fr) auto; background: #d9ccb7; }
+.kr-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.kp { transition: transform .75s cubic-bezier(.3, .8, .3, 1), opacity .45s; }
+.anim.boom .kp { transition: transform .55s cubic-bezier(.15, 1.45, .4, 1), opacity .2s; }
+.anim.shake .kr-svg { animation: krShake .11s linear 5; }
+@keyframes krShake { 25% { transform: translate(-4px, 2px); } 75% { transform: translate(4px, -2px); } }
+.kr-svg text { font-family: "Segoe UI", system-ui, sans-serif; text-anchor: middle; fill: #2b2119; }
+.kr-svg .kl { font-size: 16px; font-weight: 700; opacity: 0; transition: opacity .3s .35s; }
+.kr-svg .kl[text-anchor="start"] { text-anchor: start; }
+.anim.names .kl { opacity: 1; }
+.kr-svg .kr-id { font-size: 11px; fill: #8c8377; }
+.kr-svg .kr-t { font-size: 14px; font-weight: 700; fill: #2f7d4f; }
+.kr-m text { font-size: 17px; font-weight: 700; }
+.kr-led { fill: #7a7067; transition: fill .3s; }
+.anim.led .kr-led:not(.kr-rled), .anim.dok .kr-rled { fill: #3ddc84; }
+.kr-cord { opacity: 0; transition: opacity .3s; }
+.anim.cord .kr-cord { opacity: 1; }
+.anim.spin .kr-brush { animation: krSpin .7s linear infinite; }
+@keyframes krSpin { to { transform: rotate(360deg); } }
+.kp[data-p="perde"] path { transition: transform 1s cubic-bezier(.3, .8, .3, 1); }
+.anim.perde-yukari .kp[data-p="perde"] path { transform: scaleY(.36); }
+.kp.hit { transition: none; animation: krHit .55s ease-out; }
+@keyframes krHit { from { transform: var(--at) scale(.3); opacity: 1; } to { transform: var(--at) scale(1.7); opacity: 0; } }
+.kr-bar { position: relative; display: flex; align-items: center; gap: 14px; padding: 9px 16px; background: #1d1812; }
+.kr-say { flex: 1; min-width: 0; }
+.kr-say b { margin-right: 10px; padding: 2px 9px; border-radius: 6px; background: var(--hat); color: #1c1208; font-size: 14px; white-space: nowrap; }
+.kr-say span { font-size: 17px; font-weight: 700; }
+.kr-say p { margin: 4px 0 0; color: #d6c9b8; font-size: 14px; }
+.kr-ctl { display: flex; gap: 6px; }
+.kr-ctl button { min-width: 36px; height: 36px; padding: 0 11px; border: 1px solid #5a4938; border-radius: 8px; background: transparent; color: var(--text); font: 600 14px "Segoe UI", system-ui, sans-serif; cursor: pointer; }
+.kr-ctl button:disabled { opacity: .35; cursor: default; }
+@media (max-width: 700px) { .kr-bar { padding: 5px 8px; gap: 8px; } .kr-say p { display: none; } .kr-say b { font-size: 11px; padding: 1px 6px; } .kr-say span { display: block; font-size: 13px; line-height: 1.3; } .kr-ctl button { min-width: 30px; height: 30px; padding: 0 8px; font-size: 12px; } .kr-svg .kl { font-size: 18px; } }
+@media (prefers-reduced-motion: reduce) { .anim *, .anim .kp { transition: none !important; animation: none !important; } }

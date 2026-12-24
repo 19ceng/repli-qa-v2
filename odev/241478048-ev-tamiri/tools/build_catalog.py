@@ -36,6 +36,8 @@ VIDEOS = {
     "RuEnSpt3544": ("RS DekoR", "Duvardaki Çatlak Nasıl Tamir Edilir?"),
     "UtlyMYznDWg": ("KanalD", "Boya yaparken rulo fırça nasıl kullanılmalı? | Ebru Ener ile Yeni Gibi"),
     "ADX0H8mRApc": ("Hypermiler", "Arçelik 7103 DY Çamaşır Makinesi Pompa Filtresi Kapağı Nasıl Açılır? Su Tahliyesi Nasıl Yapılır?"),
+    "F-yzGJnwZZg": ("Arçelik", "Arçelik Imperium® Robo RS 3121 Robot Süpürge İlk Kullanıma Nasıl Hazırlanır?"),
+    "hJzGf-wLm0k": ("Burak Erenel", "Arçelik RS 3121 Robot Süpürge Motor Değişimi"),
     "gf547BKQnbE": ("nasil.com", "DUVARDAKİ KÜF NASIL GEÇER? KÜF NEDEN OLUR? NASIL TEMİZLENİR?"),
 }
 
@@ -92,6 +94,12 @@ SEGMENTS = [
     ("ARCELIK_7103DY_POMPA_01", "beyaz-esya", "ADX0H8mRApc", 15, 67, "Arçelik 7103 DY çamaşır makinesi su boşaltmıyor: pompa filtresini açma",
      ["Arçelik 7103 DY", "çamaşır makinesi", "pompa filtresi", "su tahliyesi"],
      ["pompa filtre", "pompa temizl", "pompa kapag", "tahliye filtre", "tahliye pompa", "su bosalt", "su atmiyor", "su tahliye", "alt kapak", "filtre temizl"]),
+    ("ARCELIK_RS3121_KURULUM_01", "beyaz-esya", "F-yzGJnwZZg", 8, 66, "Arçelik RS 3121 robot süpürge kurulumu: fırçalar, şarj istasyonu, ilk kullanım",
+     ["Arçelik RS 3121", "robot süpürge", "kurulum", "şarj istasyonu"],
+     ["kurul", "kurma", "kurar", "kuraca", "montaj", "ilk kullan", "hazirla", "sarj istasyon", "yan firca tak"]),
+    ("ARCELIK_RS3121_MOTOR_01", "beyaz-esya", "hJzGf-wLm0k", 368, 428, "Arçelik RS 3121 robot süpürge tamiri: motoru çıkarıp yenisini takma",
+     ["Arçelik RS 3121", "robot süpürge", "motor", "tamir"],
+     ["motor", "motor degis", "motor ariza", "cekmiyor", "emmiyor", "emis", "supurmuyor", "cekis"]),
     # --- fallback (katalogdaki gerçek parçalar)
     ("FALLBACK_BELIRSIZ", "sistem", "z7-5906HO54", 0, 28, "Önce arızanın şeklini tespit etmek gerekir",
      ["belirsiz"], []),
@@ -105,8 +113,32 @@ SEGMENTS = [
 MODELS = {
     "ARCELIK_7103DY_POMPA_01": {
         "label": "Arçelik 7103 DY",
+        "device": "makin[ae]",
         "pattern": r"\b7103 ?dy\b|\b7103\b(?! (?!(?:su|ne|de|da|te|mi|ve|bu|cok|alt|var)\b)[a-z]{1,3}\b)",
     },
+    "ARCELIK_RS3121_KURULUM_01": {"label": "Arçelik RS 3121", "device": "robot|supurge", "pattern": r"\b(?:rs ?)?3121\b"},
+    "ARCELIK_RS3121_MOTOR_01": {"label": "Arçelik RS 3121", "device": "robot|supurge", "pattern": r"\b(?:rs ?)?3121\b"},
+}
+
+# Türkçe altyazısı olmayan videolar: metin elle yazıldı. "ekran" = videodaki ekran yazıları, "gozlem" = görüntünün tarifi.
+MANUAL_TEXT = {
+    "ARCELIK_RS3121_KURULUM_01": ("ekran", "Koruyucu süngerleri çıkarın. Yan fırçaları yerleştirin. Şarj istasyonunu wi-fi cihazına yakın bir yere "
+                                  "konumlandırın. Şarj ünitesinin etrafında boş alan bırakın (yanlarda 1 m, önde 2 m). Yerden engelleri kaldırın. "
+                                  "Yere kadar uzanan perdeleri kaldırın. Robot süpürgeniz kullanıma hazırdır."),
+    "ARCELIK_RS3121_MOTOR_01": ("gozlem", "Alt kapağı ve kartı açılmış robotta motorun bulunduğu siyah ünite yuvasından çıkarılıyor; "
+                                "kablolu motor elde gösterilip yuvaya yeniden oturtuluyor."),
+}
+
+# Kurulum animasyonunun SABİT adımları (web/kurulum.js çizer). at = aynı adımın videodaki saniyesi.
+ANIMATIONS = {
+    "ARCELIK_RS3121_KURULUM_01": ("rs3121", [
+        {"at": 14, "title": "Koruyucu süngerleri çıkar", "text": "Tamponun iki yanındaki süngerleri çekip al."},
+        {"at": 20, "title": "Yan fırçaları tak", "text": "İki yan fırçayı robotun altındaki yuvalarına bastırarak oturt."},
+        {"at": 25, "title": "Adaptörü bağla", "text": "Kabloyu şarj istasyonuna tak, fişi prize sok."},
+        {"at": 39, "title": "İstasyonu konumlandır", "text": "Duvar dibine, Wi-Fi'ye yakın koy. Yanlarda 1 m, önde 2 m boş kalsın."},
+        {"at": 47, "title": "Robotu istasyona yerleştir", "text": "Robotu istasyonun önüne getirip üzerine oturt."},
+        {"at": 49, "title": "Yeri hazırla", "text": "Yerdeki kablo ve oyuncakları topla, yere değen perdeyi kaldır. Robot kullanıma hazır."},
+    ]),
 }
 
 # Belirsiz sorularda gösterilen SABİT triyaj ağacı (önceden yazıldı; soru anında üretilmez)
@@ -185,7 +217,11 @@ def main():
         clip = {"clip_id": cid, "category": cat, "title": title,
                 "source_url": f"https://www.youtube.com/watch?v={vid}", "video_id": vid,
                 "channel": ch, "video_title": vt, "start_s": s, "end_s": e,
-                "transcript": cut(fetch(vid), s, e), "tags": tags, "keywords": kws}
+                "transcript": MANUAL_TEXT[cid][1] if cid in MANUAL_TEXT else cut(fetch(vid), s, e), "tags": tags, "keywords": kws}
+        if cid in MANUAL_TEXT:
+            clip["transcript_source"] = MANUAL_TEXT[cid][0]
+        if cid in ANIMATIONS:
+            clip["animation"], clip["steps"] = ANIMATIONS[cid]
         if cid in MODELS:
             clip["model"] = MODELS[cid]
         if cid.startswith("FALLBACK_"):
