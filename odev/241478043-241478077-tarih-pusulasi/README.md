@@ -1,13 +1,47 @@
-# Tarih Pusulası · `repli-qa v2` (`241478043-241478077-tarih-pusulasi`)
+# 🧭 Tarih Pusulası
 
-> **Ders:** YZM301 — Yazılım Mühendisliği Gerçekleme ve Test (Ödev 9 · **Üretme, Seç!**)  
-> **Ekip:** Yasemin Artun (`241478043`) · Melike Aydemir (`241478077`)
+> **YZM301 · Ödev 9 — Üretme, Seç!**  
+> **Ekip** Yasemin Artun (`241478043`) · Melike Aydemir (`241478077`)  
+> **Proje klasörü** `odev/241478043-241478077-tarih-pusulasi/`
 
-Bu proje, soru geldiğinde sıfırdan metin/ses/video **üretmeyen**, yalnızca önceden damıtılmış 23 gerçek tarih kesiti (`10–60` sn) arasından en uygun parçayı **seçip** orijinal `start_s–end_s` aralığında oynatan JEV System-1 karar motorudur.
+Tarih Pusulası’nda bir tarih sorusu yazıyorum ve sistem, önceden hazırlanmış arşivden ilgili video kesitini seçiyor. Yanıt anında yeni bir metin, ses veya video üretmiyor. Seçilen kesit özgün kaynağın belirlenmiş zaman aralığında oynatılıyor.
 
----
+| 🌐 Canlı uygulama | 🎬 Demo |
+| --- | --- |
+| [Tarih Pusulası’nı aç](https://tarih-pusulasi-eight.vercel.app/) | [YouTube demosu](https://youtu.be/CsSDv4cxFfk) |
 
-## Kurulum ve Çalıştırma (3 Komut)
+## 🎯 Nasıl çalışıyor?
+
+1. Sorumu yazıyorum ve bekleme döngüsünü görüyorum.
+2. Deterministik katman açık eşleşmeleri değerlendiriyor. Belirsiz sorularda yapılandırılmış Gemini seçicisi devreye girebiliyor.
+3. Yönlendirici katalogdaki bir `clip_id` seçiyor. Geçerli seçim alınamadığında yedek klip kullanılıyor.
+4. Arayüz klibi başlangıç ve bitiş saniyeleriyle oynatıyor. Kaynağı, seçim gerekçesini, katmanı ve gecikmeyi gösteriyor.
+
+```text
+Soru → Deterministik katman → Gerekirse Gemini seçimi
+     → Katalogdan klip / yedek klip → Aralıkta oynatma
+```
+
+## 📚 Katalog ve damıtma
+
+`catalog.json` içinde **22 konu klibi ve 1 yedek klip** bulunuyor. Kaynak havuzunda Fatih Altaylı, Teke Tek Bilim, Atatürk Kaynakçası ve İlber Ortaylı yayınları yer alıyor. Otomatik altyazı denemelerinde 429 hatasıyla karşılaşınca kaynakların bölüm zaman damgaları ve oynatılabilirlik verileri kullanıldı. 45–50 saniyelik aralıklar seçildi; 23 kaydın başlıkları, transkript özetleri ve etiketleri elle kontrol edildi. Kaynak bağlantıları katalogda tutuluyor.
+
+## 📐 Sözleşme ve ölçüm
+
+Sözleşme ve kabul eşikleri için [SPEC.md](SPEC.md), ayrıntılı sonuçlar için [eval_report.md](eval_report.md) dosyasına bakılabilir. Yanıt `clip_id`, `confidence`, `reason`, `fallback`, `layer` ve `latency_ms` alanlarını taşır.
+
+9 Aralık tarihli raporda 28 soruluk setin sonuçları şöyle kaydedildi.
+
+| Yönlendirici | Top-1 | p95 | Ortalama maliyet / sorgu |
+| --- | ---: | ---: | ---: |
+| Anahtar kelime | %85,7 (24/28) | 3,05 ms | 0 USD |
+| Hibrit Gemini | %96,4 (27/28) | 1054,27 ms | 0,000013 USD |
+
+Hibrit koşumda geçersiz kimlik oranı %0, fallback oranı %21,4 olarak raporlandı. Q17 yanlış seçildi. Ölçümlerin kapsamı ve hata analizi raporda yer alıyor.
+
+## 💻 Yerelde çalıştırma
+
+Repo kökünden en fazla üç komutla:
 
 ```bash
 cp odev/241478043-241478077-tarih-pusulasi/.env.example odev/241478043-241478077-tarih-pusulasi/.env
@@ -15,43 +49,19 @@ python odev/241478043-241478077-tarih-pusulasi/eval.py
 python odev/241478043-241478077-tarih-pusulasi/src/server.py
 ```
 
-Yerel tarayıcı adresi: `http://127.0.0.1:8080/`  
-Canlı Vercel dağıtımı için Vercel'de **Root Directory** olarak `odev/241478043-241478077-tarih-pusulasi` seçilir ve `GEMINI_API_KEY` (opsiyonel olarak `GEMINI_MODEL=gemini-3.5-flash-lite`) Vercel *Environment Variables* alanına eklenir. İstemciye hiçbir API anahtarı gömülmez; tüm çağrılar `api/route.py` serverless fonksiyonundan geçer.
+Yerel adres `http://127.0.0.1:8080/`. Gemini kullanmak için `.env` içindeki `GEMINI_API_KEY` değerini doldur. Vercel’de Root Directory olarak proje klasörü seçilir ve ortam değişkeni tanımlanır.
 
----
+## 🧪 Test ve regresyon
 
-## Katalog Damıtma Süreci
+28 soruluk altın set `tests/golden_eval.json` içindedir. Raporda normal, sınır, alan dışı ve farklı yazım örnekleri ayrı değerlendirilir. Tam test takımı her commit öncesinde regresyon kontrolü için çalıştırıldı.
 
-`catalog.json` içindeki **22 konu klibi + 1 yedek klip (toplam 23 kesit)** gerçek YouTube tarih yayınlarından (*Fatih Altaylı*, *Teke Tek Bilim*, *Atatürk Kaynakçası*, *İlber Ortaylı*) damıtılmıştır. Başlangıçta otomatik altyazı çekmek için `youtube-transcript-api` ve `captionTracks` (`fmt=json3`) denendi ancak YouTube'un `timedtext` uç noktası `HTTP 429` hız sınırı döndürdüğü için, her adayın `ytInitialPlayerResponse` meta verisi (`playableInEmbed == true`, `status == OK`, `lengthSeconds`) ve `oEmbed` çıktısı Python ile doğrulandı; açıklamalardaki gerçek bölüm zaman damgalarından (`start_s`) 45–50 saniyelik aralıklar (`end_s = start_s + 50`) çıkarıldı ve 23 klibin tamamının konu başlığı, transkript özeti ve etiketleri elle kontrol edilip oynatılabilirliği doğrulandı.
-
----
-
-## TDD ve Regresyon Testi Yöntemi
-
-Geliştirme **Sommerville 8.2 TDD** sırasıyla yürütüldü (`git log` geçmişinde görülebilir):
-1. Katalog dışı `clip_id` fallback davranışı (önce kırmızı test commit'i, ardından gerçekleme commit'i)
-2. Boş/saldırı/açık anahtar kelime girdilerinin LLM'e gitmeden ön-katmandan çözülmesi (kırmızı test → yeşil gerçekleme)
-3. Üretim yasağı sözleşmesi (`ALLOWED_RESPONSE_KEYS`), `clip_id` enum/şema seçici ve token/maliyet ölçümü (kırmızı test → yeşil gerçekleme)
-
-Her yeni özellik veya refactoring commit'inden önce tam test takımı yerel regresyon kontrolü olarak çalıştırılmıştır:
 ```bash
 pytest -p no:cacheprovider -v odev/241478043-241478077-tarih-pusulasi/tests/test_router.py
 ```
 
----
+## 🤖 AI Ajan Beyanı
 
-## Demo Video & Canlı Yayın
-
-- **Canlı Uygulama (Vercel):** https://tarih-pusulasi-eight.vercel.app *(giriş gerektirmeden gizli pencerede çalışır, `GEMINI_API_KEY` sunucu tarafında korunur)*
-- **60–90 sn Demo Video:** https://youtu.be/CsSDv4cxFfk
-
----
-
-## AI Ajan Beyanı
-
-1. **Kullanılan adımlar:** Antigravity kodlama ajanı `SPEC.md`, YouTube `playableInEmbed` / bölüm tarama betikleri, `catalog.json`, TDD birim testleri, `src/router.py`, `api/route.py`, `index.html` ve `eval.py` bileşenlerinin geliştirilmesinde kullanıldı.
-2. **Yakalanan eksikler / hatalı varsayımlar:**
-   - **Otomatik transkript varsayımı:** Başlangıçta `youtube-transcript-api` ile tüm altyazıların otomatik çekileceği varsayıldı; ancak çalıştırıldığında `ParseError` ve `HTTP 429` hatası alındığı görülünce `ytInitialPlayerResponse` bölüm zaman damgalarına ve elle etiket/özet doğrulamasına geçildi.
-   - **Gemini model adı güncellemesi:** Önceki aşamada varsayılan yazılan `gemini-2.5-flash` modelinin yeni anahtarlarda `404` verdiği gerçek API isteği çalıştırıldığında tespit edildi ve güncel `gemini-3.5-flash-lite` modeline geçildi.
-   - **Testlerin kolaylaştırılmaması:** TDD kırmızı testler gerçekten `ModuleNotFoundError` / `AssertionError` / `ImportError` üretirken commit'lendi; ardından gerçekleme yapılarak tüm testlerin yeşil geçtiği doğrulandı.
-3. **Doğrulamada kullanılan komutlar:** `pytest -p no:cacheprovider -v odev/241478043-241478077-tarih-pusulasi/tests/test_router.py`, `python odev/241478043-241478077-tarih-pusulasi/eval.py` ve `python .github/scripts/evaluate_pr.py --base v2/main --head HEAD`.
+- Antigravity; SPEC, katalog hazırlığı, yönlendirici, arayüz ve testlerin geliştirilmesinde kullanıldı.
+- İlk otomatik transkript denemelerinde hata alındığı için bölüm zaman damgaları ve elle kontrol yöntemi kullanıldı.
+- Önceki model adıyla yapılan istekte 404 görüldü; mevcut model ayarı güncellendi.
+- Doğrulama için `pytest`, `eval.py` ve yerel PR değerlendirme komutları kullanıldı. TDD sırası commit geçmişinde kayıtlıdır.
