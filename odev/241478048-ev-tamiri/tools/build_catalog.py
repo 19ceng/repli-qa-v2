@@ -131,7 +131,7 @@ MANUAL_TEXT = {
 
 # Hazır kurulum animasyonu: MP4 dışarıda yapıldı (credit), adımlar SABİT. at = adımın animasyondaki saniyesi.
 ANIMATIONS = {
-    "ARCELIK_RS3121_KURULUM_01": {"src": "web/rs3121_kurulum.mp4", "credit": "Asra", "duration_s": 44, "steps": [
+    "ARCELIK_RS3121_KURULUM_01": {"src": "web/rs3121_kurulum.mp4", "credit": "Astra (yapay zekâ) ile hazırlandı", "duration_s": 44, "steps": [
         {"at": 9, "title": "Koruyucu süngerleri çıkar", "text": "Tamponun iki yanındaki süngerleri çekip al."},
         {"at": 13, "title": "Yan fırçaları tak", "text": "Robotu ters çevir, iki yan fırçayı yuvalarına bastırarak oturt."},
         {"at": 18, "title": "İstasyona yer aç", "text": "Duvar dibine, Wi-Fi'ye yakın koy. Yanlarda 1 m, önde 2 m boş kalsın."},
