@@ -137,7 +137,10 @@ function showResult(data) {
     // V2: Karar katmanı
 
     document.getElementById("decisionLayer").textContent =
-        layers[data.layer] || "-";
+        data.layer === "llm" &&
+        data.usage?.model === "gemini-decision-1"
+            ? "Gemini Decision 1"
+            : layers[data.layer] || "-";
 
     // V2: Klip zaman aralığı
 
