@@ -337,3 +337,65 @@ def test_v2_llm_layer(monkeypatch):
     assert result["clip_id"] == "kneading"
     assert result["layer"] == "llm"
     assert result["fallback"] is False
+
+
+# V2.1 - Kelime sınırı, kedi bağlamı ve acil durum testleri
+
+@pytest.mark.parametrize("question", [
+    "Kutup ayıları nerede yaşar?",
+    "Kulaklık önerir misin?",
+    "Masaj salonu önerir misin?",
+    "Karton geri dönüşümü nasıl yapılır?"
+])
+def test_v21_unrelated_question_not_keyword(monkeypatch, question):
+    mock_gemini(monkeypatch, {
+        "clip_id": "fallback",
+        "confidence": 0.95
+    })
+
+    result = router.route(question)
+
+    assert result["clip_id"] == "fallback"
+    assert result["layer"] == "fallback"
+
+
+def test_v21_word_part_does_not_match_with_cat(monkeypatch):
+    mock_gemini(monkeypatch, {
+        "clip_id": "fallback",
+        "confidence": 0.95
+    })
+
+    result = router.route("Kedim kutup soğuğunu sever mi?")
+
+    assert result["layer"] == "fallback"
+
+
+@pytest.mark.parametrize("question", [
+    "Kedim zehirlendi, kutuda yatıyor.",
+    "Kedim kan kusuyor ve esniyor.",
+    "Kedim nöbet geçiriyor, kulakları geride."
+])
+def test_v21_emergency_goes_to_fallback(question):
+    result = router.route(question)
+
+    assert result["clip_id"] == "fallback"
+
+
+@pytest.mark.parametrize("question, expected", [
+    ("Kedim kutuda uyuyor", "box_hiding"),
+    ("Kedimin kulakları neden sıcak duruyor", "flattened_ears"),
+    ("kedim neden mirliyor", "purring"),
+    ("Kediler neden mırlıyorlar?", "purring"),
+    ("KEDİM NEDEN ESNİYOR", "yawning")
+])
+def test_v21_suffixed_words_still_match(question, expected):
+    result = router.route(question)
+
+    assert result["clip_id"] == expected
+    assert result["layer"] == "keyword"
+
+
+def test_v21_washing_is_not_bleeding():
+    result = router.route("Kedim yıkanıyor sonra esniyor.")
+
+    assert result["clip_id"] == "yawning"
