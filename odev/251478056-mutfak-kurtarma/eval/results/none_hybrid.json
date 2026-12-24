@@ -121,7 +121,7 @@
     "fallback": false,
     "fallback_reason": null,
     "layer": "keyword",
-    "latency_ms": 0.1
+    "latency_ms": 0
    },
    "usage": {
     "input": 0,
@@ -289,7 +289,7 @@
     "fallback": false,
     "fallback_reason": null,
     "layer": "keyword",
-    "latency_ms": 0.1
+    "latency_ms": 0.2
    },
    "usage": {
     "input": 0,
@@ -373,7 +373,7 @@
     "fallback": false,
     "fallback_reason": null,
     "layer": "keyword",
-    "latency_ms": 0.7
+    "latency_ms": 0.6
    },
    "usage": {
     "input": 0,
@@ -478,7 +478,7 @@
     "fallback": true,
     "fallback_reason": "klip_yok",
     "layer": "fallback",
-    "latency_ms": 0.5
+    "latency_ms": 0.6
    },
    "usage": {
     "input": 0,
@@ -499,7 +499,7 @@
     "fallback": true,
     "fallback_reason": "klip_yok",
     "layer": "fallback",
-    "latency_ms": 0.2
+    "latency_ms": 0.3
    },
    "usage": {
     "input": 0,

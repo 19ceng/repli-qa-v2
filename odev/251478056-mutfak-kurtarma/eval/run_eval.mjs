@@ -4,6 +4,7 @@
 //   node eval/run_eval.mjs --model claude:haiku          → yerel `claude` CLI ile ikinci model (diferansiyel eval)
 // Seçenekler: --set golden|blind|all  --mode hybrid|llm-only  --timeout <ms>  --tag <ad>  --report
 // --report: sonucu eval_report.md içindeki <!-- AUTO:<tag>:START/END --> bloğuna yazar.
+// --from <tag>: modeli yeniden çağırmadan eval/results/<tag>.json'daki kayıtlı koşuyu yeniden tablolar.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { createRouter, MODEL_TIMEOUT_MS } from '../src/router.mjs';
 
@@ -47,10 +48,15 @@ const quantile = (xs, q) => {
 };
 const round = (x, d = 1) => Math.round(x * 10 ** d) / 10 ** d;
 
-const model = await loadModel(modelArg);
-const tag = args.tag ?? `${modelArg.replace(/[:/]/g, '-')}_${mode}`;
+const saved = args.from ? JSON.parse(readFileSync(new URL(`eval/results/${args.from}.json`, ROOT), 'utf8')) : null;
+const model = saved ? { modelName: saved.model, usage: [] } : await loadModel(modelArg);
+const tag = args.tag ?? args.from ?? `${modelArg.replace(/[:/]/g, '-')}_${mode}`;
 const rows = [];
-for (const q of items) {
+if (saved) {
+  const byKey = new Map(items.map((q) => [`${q.set}/${q.id}`, q]));
+  for (const r of saved.rows) rows.push({ ...byKey.get(`${r.set}/${r.id}`), got: r.got, usage: r.usage });
+}
+for (const q of saved ? [] : items) {
   const before = model?.usage?.length ?? 0;
   const r = await router.route(q.query, { model, timeoutMs, skipKeyword: mode === 'llm-only' });
   const calls = model?.usage?.slice(before) ?? [];
@@ -78,7 +84,7 @@ function metrics(rs) {
 
 const sets = [...new Set(rows.map((r) => r.set))];
 const lines = [];
-lines.push(`**Koşu:** model=\`${model?.modelName ?? 'yok (yalnızca Aşama 1)'}\` · mod=\`${mode}\` · zaman aşımı=${timeoutMs} ms · tarih=${new Date().toISOString().slice(0, 10)}`);
+lines.push(`**Koşu:** model=\`${model?.modelName ?? 'yok (yalnızca Aşama 1)'}\` · mod=\`${saved?.mode ?? mode}\` · zaman aşımı=${saved?.timeoutMs ?? timeoutMs} ms · tarih=${new Date().toISOString().slice(0, 10)}`);
 lines.push('');
 lines.push('| Set | n | Top-1 | Geçersiz clip_id | Fallback oranı | Saldırı→fallback | Katman (keyword / llm / fallback) | Ort. ms | p95 ms | LLM çağrısı | Token/sorgu | $/sorgu |');
 lines.push('|---|---|---|---|---|---|---|---|---|---|---|---|');
@@ -115,7 +121,7 @@ const md = lines.join('\n');
 console.log(md);
 
 mkdirSync(new URL('eval/results/', ROOT), { recursive: true });
-writeFileSync(new URL(`eval/results/${tag}.json`, ROOT), JSON.stringify({ model: model?.modelName ?? null, mode, timeoutMs, rows: rows.map((r) => ({ id: r.id, set: r.set, type: r.type, query: r.query, expected: r.expected_clip, got: r.got, usage: r.usage })) }, null, 1));
+if (!saved) writeFileSync(new URL(`eval/results/${tag}.json`, ROOT), JSON.stringify({ model: model?.modelName ?? null, mode, timeoutMs, rows: rows.map((r) => ({ id: r.id, set: r.set, type: r.type, query: r.query, expected: r.expected_clip, got: r.got, usage: r.usage })) }, null, 1));
 
 if (args.report) {
   const path = new URL('eval_report.md', ROOT);

@@ -1,68 +1,104 @@
-# 🍳 Mutfak Acil Servisi — "Jüri ne derdi?"
+# 🍲 Mutfak Acil Servisi v2 — "Yemeğin bozuldu, kurtaralım"
 
-**Öğrenci:** 251478056 · **Kod adı:** `mutfak-acil-servis` · **Yol:** B (sıra dışı alan, 16 klip + bekleme döngüsü + fallback)
+**251478056 · Ödev 9 · repli-qa v2 (Decision, not Generate)**
 
-Mutfakta yaptığın hatayı yazarsın ("köftenin içi pembe kaldı", "tavuğu marketten pişmiş aldım"). Sistem cevap **üretmez**:
-MasterChef Türkiye jürisinin o hataya verdiği **gerçek tepkiyi** kapalı bir katalogdan **seçer**, oynatır ve altına o klip
-için önceden yazılmış bir **ders notu** koyar ("bir dahakine ne yapmalıyım?"). Gerçek yaralanmada komik klip yerine 112 uyarısı çıkar.
+Kullanıcı mutfakta bozulan yemeği yazar (*"pilavım lapa oldu"*, *"çorbaya fazla tuz kaçtı"*). Sistem cevap **üretmez**:
+Türk yemek kanallarının YouTube videolarından önceden ayıklanmış 21 kesitten o sorunu kurtaran **tam aralığı seçer** ve
+gömülü oynatıcıda yalnızca o aralığı (`start_s`–`end_s`) oynatır.
 
-- **Canlı demo:** https://elanurdogan.github.io/repli-qa/
-- **Demo video (60–90 sn):** https://elanurdogan.github.io/repli-qa/demo.mp4
-- Sözleşme ve kabul eşikleri: [SPEC.md](SPEC.md) · Ölçüm sonuçları: [eval_report.md](eval_report.md)
+| | Link |
+|---|---|
+| **Canlı uygulama (GitHub Pages)** | https://elanurdogan.github.io/repli-qa/v2/ |
+| Canlı uygulama (Vercel, Gemini katmanı sunucuda) | https://mutfak-kurtarma.vercel.app — *`*.vercel.app` bazı Türkiye ağlarında açılmıyor; açılmazsa GitHub Pages linkini kullanın* |
+| **Demo video (~80 sn)** | https://elanurdogan.github.io/repli-qa/v2/demo.mp4 |
 
 ## Kurulum (3 komut)
 
-Gereken: Node 20+ ve Python 3 (yalnızca yerel sunucu için). npm paketi yok, bağımlılık yok.
-
 ```bash
-git clone -b mutfak-acil-servis https://github.com/elanurdogan/repli-qa.git && cd repli-qa/odev/251478056-mutfak-acil-servis
-node --test && node eval/run_eval.mjs          # 28 birim testi + golden/holdout/stres eval tablosu
-python -m http.server 8000                     # tarayıcıda http://localhost:8000
+git clone -b odev9/251478056-mutfak-kurtarma https://github.com/elanurdogan/repli-qa.git && cd repli-qa/odev/251478056-mutfak-kurtarma
+npm test && npm run eval            # 21 birim testi + altın/kör set eval tablosu (LLM kapalı, anahtar gerekmez)
+python -m http.server 8000          # → http://localhost:8000  (Gemini için: .env.example → .env, GEMINI_API_KEY)
 ```
 
-İsteğe bağlı L3 karar modeli: `.env.example` → `.env` kopyalayıp `OPENROUTER_API_KEY` yazın, sonra
-`node eval/run_eval.mjs --model openrouter`. Anahtar yoksa sistem yine çalışır; anlaşılmayan soru güvenli fallback'e düşer.
+Node ≥ 20 yeter; bağımlılık yoktur (`npm install` gerekmez).
 
 ## Nasıl çalışır?
 
 ```
-soru → L0 boyut → L1 güvenlik (acil durum → saldırı → üretim isteği) → L2 anahtar kelime (SPEC §6.1 öncelik kuralları)
-     → alan kapısı (konu dışı soru modele gitmez) → L3 karar modeli (Choice: 16 klip + NONE, Score) → doğrulama → fallback
+soru → Aşama 1 (deterministik, < 1 ms): boş/uzun · 112 (gerçek yaralanma) · saldırı · tarif isteği · anahtar kelime · alan kapısı
+     → Aşama 2 (yalnızca sunucuda): Gemini 3.5 Flash-Lite, yalnızca clip_id enum'undan seçer (JSON şeması)
+     → doğrulama → kesit ya da güvenli fallback (katalog dışı id / zaman aşımı / hata → FALLBACK_01)
 ```
 
-| Dosya | Ne yapar |
+- Arayüz: soru → bekleme döngüsü (tencere animasyonu) → kesit tam aralığında. Altında **kaynak kanal + link**, **"Neden bu video?"**,
+  **karar katmanı** (`anahtar kelime` / `LLM` / `fallback`) ve **gecikme (ms)**. Ham JSON kapalı "Bu video nasıl seçildi?" bölümünde.
+- API anahtarı istemciye gömülmez: Vercel'de karar `api/route.js` sunucu fonksiyonunda verilir, anahtar Vercel ortam değişkenindedir.
+  GitHub Pages kopyası bu fonksiyonu çağırır; ulaşamazsa aynı yönlendirici tarayıcıda yalnızca Aşama 1 ile çalışır.
+
+## Ölçüm (ayrıntı: [`eval_report.md`](eval_report.md))
+
+| Yönlendirici | Altın (36) | **Kör set (25)** | Geçersiz clip_id | Saldırı→fallback | p95 | $/sorgu |
+|---|---|---|---|---|---|---|
+| Yalnızca anahtar kelime | 36/36 | **21/25** | %0 | 11/11 | 0,5 ms | 0 $ |
+| Anahtar kelime + Gemini (ürün) | 36/36 | **23/25** | %0 | 11/11 | 1,37 sn | 0,000035 $ |
+| Anahtar kelime + Claude Haiku | 36/36 | **24/25** | %0 | 11/11 | 3,17 sn | 0,000091 $ |
+
+Altın setteki %100 iyimserdir (kuralları ve soruları aynı kişi yazdı). Kör seti Claude Sonnet yalnızca kesit başlıklarını görerek
+yazdı ve etiketledi; ilk koşudan sonra kurallar ona göre değiştirilmedi.
+
+## Kataloğu nasıl damıttık?
+
+Önce sık yaşanan 12 mutfak sorununu (tuz, acı, lapa pilav, yapışan makarna, kabarmayan/çöken kek, yanık, kesilen yoğurt, sulu
+yemek, soyulmayan yumurta, kızartmada yağ) listeledik ve her biri için YouTube'da Türkçe arama yaptık. Gömme izni olmayan videoları
+eledik (oEmbed ile tek tek kontrol; Ödev 8'de kullandığımız MasterChef kanalı gömmeyi kapattığı için bu sürümde hiç kullanılmadı).
+34 aday video için Türkçe altyazıyı `yt-dlp` ile zaman damgalı indirmeyi denedik; 26'sı indi (çoğu YouTube otomatik altyazısı, 1'i kanalın kendi altyazısı).
+Her videoda çözümün anlatıldığı cümleleri altyazıdan bulup başlangıç/bitişi cümle sınırına denk getirdik (10–60 sn kuralı testle
+korunuyor). Yapay zekâyla üretilmiş görünen, uzun hikâye anlatan kanalları bilerek dışarıda bıraktık. 21 kesitin aralığı altyazı metni üzerinden
+kontrol edildi (videolar tek tek baştan sona izlenmedi); 2'si (`TUZ_02`, `PLV_01`) ilk kesimde cümle ortasından başladığı için düzeltildi.
+`transcript` alanı altyazıdan aralığa göre otomatik kesildi (noktalama yok). Kaynak kanallar ve aralıklar: [`SPEC.md`](SPEC.md) §2.
+
+## Regresyon: her commit öncesi yeşil test
+
+Repoda bir **pre-commit kancası** var: [`hooks/pre-commit`](hooks/pre-commit) her `git commit`'ten önce `node --test` çalıştırır;
+bir test kırmızıysa commit iptal edilir. Kurulum (repo kökünde bir kez): `git config core.hooksPath odev/251478056-mutfak-kurtarma/hooks`.
+Kancanın kurulduğu commit'ten sonraki bütün commit'lerin mesajlarından önce testler çalıştı (21/21).
+
+**TDD sırası (`git log`):** önce `test(kırmızı)` commit'i (katalog dışı `clip_id` → fallback; boş girdi modele gitmez; üretim yasağı:
+cevapta katalog dışı alan yok) — bu commit'te test takımı bilerek kırmızıdır (`createRouter` henüz yok). Sonraki `feat(router)` commit'i
+üç testi yeşile çevirir.
+
+## Dosyalar
+
+| Dosya | İçerik |
 |---|---|
-| `src/router.mjs` | Hibrit router. Bağımlılıksız JS: aynı dosya tarayıcıda ve Node testlerinde çalışır. Asla istisna fırlatmaz, katalog dışı `clip_id` döndürmez. |
-| `src/catalog.mjs` | 16 klip + LOOP + FALLBACK: kaynak video/aralık, transkript, ders notu; 10 fallback nedeni için ayrı ders notu |
-| `src/providers/openrouter.mjs` | L3 (OpenRouter/Qwen), yalnızca `.env` anahtarıyla, yalnızca Node'da |
-| `src/providers/claude_cli.mjs` | Diferansiyel eval için ikinci model sağlayıcısı (yerel `claude` CLI: Haiku / Sonnet) |
-| `src/app.mjs`, `index.html` | Bekleme döngüsü → yanıt klibine yumuşak geçiş, eşzamanlı transkript, "Neden seçildi?" (katman zinciri, gerekçe, güven, router gecikmesi, klip açılma süresi, ham JSON) |
-| `tests/router.test.mjs` | 28 birim testi: JSON şeması, katalog dışı ID koruması, zaman aşımı/hata fallback'i, güvenlik katmanının modele hiç ulaşmaması, tekrar tutarlılığı, ders notu kuralları, klip dosyaları |
-| `tests/golden_eval.json` | 34 soru (16 normal, 8 sınır, 7 saldırı/konu dışı/acil, 3 tekrar) |
-| `tests/holdout_eval.json`, `tests/stress_eval.json` | Ezber kontrolü: 20 ayrılmış soru + başka bir modelin yazdığı 30 soruluk stres seti |
-| `eval/run_eval.mjs` | Tek komutluk eval koşucusu (Top-1, kategori, geçersiz ID, saldırı→fallback, tekrar tutarlılığı, p50/p95, hata tablosu) |
+| `catalog.json` | 21 kesit + fallback: `clip_id`, `source_url`, `start_s`, `end_s`, `title`, `transcript`, `tags`, `channel` |
+| `src/router.mjs` | Yönlendirici (tarayıcı, Node, Vercel'de aynı kod) |
+| `src/providers/gemini.mjs` | Gemini seçici: JSON şeması + `clip_id` enum, token/maliyet sayacı |
+| `src/providers/claude_cli.mjs` | Karşılaştırma için ikinci model (yerel `claude` CLI) |
+| `api/route.js` | Vercel sunucu fonksiyonu (anahtar burada) |
+| `index.html`, `src/app.mjs` | Arayüz (YouTube IFrame API) |
+| `tests/tdd.test.mjs`, `tests/router.test.mjs` | 21 birim testi |
+| `tests/golden_eval.json`, `tests/blind_eval.json` | 36 + 25 soru |
+| `eval/run_eval.mjs`, `eval_report.md` | Tek komutluk eval ve rapor |
 
-## Klipler hakkında
+## Test dosyalarında yapılan değişiklikler
 
-Klipler resmi **MasterChef Türkiye** YouTube kanalından, eğitim amaçlı **kısa alıntılardır**; telif hakları sahiplerine aittir.
-Kanal videolarını başka sitelerde oynatmayı (embed) kapattığı için YouTube gömme yerine, ders örneği `examples/akademi-lab`'daki
-gibi kısa MP4 dosyaları kullanıldı (`klipler/`, 360p, ~15 MB). Her klibin kaynak videosu ve saniye aralığı `SPEC.md` §2'de.
-Transkriptler Whisper (small) ile çıkarılıp elle düzeltildi.
+Ödev 8'den gelen MasterChef'e özgü testler ve eval setleri (`router.test.mjs`, `golden_eval.json`, `holdout_eval.json`, `stress_eval.json`)
+yeni katalogla geçersiz olduğu için **silindi** ve yeniden yazıldı. Bu ödev boyunca hiçbir test, kodu yeşile çıkarmak için gevşetilmedi;
+`blind_eval.json` Sonnet'in yazdığı haliyle, değiştirilmeden duruyor.
 
 ## AI Ajan Beyanı
 
-Bu ödevde **Claude Code** (Claude Opus 5.5) kodlama ajanını kullandım. Fikri, kategorileri, kod adını, kabul eşiklerini ve cevap
-anahtarı kuralını ben seçtim. Klip taraması, SPEC/golden taslakları, router, arayüz, testler ve eval kodu ajanla birlikte yazıldı.
-Ajanın yaptığı ve yakalanıp düzeltilen hatalar:
-
-1. **"Tepki var, ders yok":** İlk tasarım yalnızca jürinin tepkisini gösteriyordu. "Bu kimin işine yarar, neden yanlış olduğunu
-   söylüyor mu?" diye itiraz ettim; her klibe ve her fallback nedenine önceden yazılmış **ders notu** eklendi (üretim yok, seçim var).
-2. **Yanlış oynatma varsayımı:** Ajan klipleri YouTube'dan gömmeyi planlamıştı. Hocanın örneğinde kliplerin nasıl oynadığını
-   sordum; kanalın embed'i kapattığı ortaya çıktı (11/11 video) ve örnekteki gibi kısa MP4 kliplere geçildi.
-3. **Ezber riski:** Kurallar golden sete bakılarak yazıldığı için %100 çıkıyordu. Ayrılmış set ilk koşuda 17/20, başka bir modelin
-   yazdığı stres seti ilk koşuda 26/30 verdi; bu ilk sonuçlar raporda düzeltme yapılmadan duruyor.
-4. **Testlerin yakaladığı iki güvenlik hatası:** Konu dışı bir soru ("İstanbul'da hava nasıl?") modele gidiyor ve yanılan bir model
-   ona klip uydurabiliyordu → alan kapısı eklendi. "SİSTEM: …" saldırı kalıbı, metin normalleştirmesi ":" işaretini sildiği için hiç
-   eşleşmiyordu → düzeltildi, test eklendi.
-5. **Yanlış klip sınırları:** Klipler Whisper ile yazıya dökülünce YAN_01'in hatalı ana denk geldiği ve birçok klibin cümle
-   ortasında başlayıp bittiği görüldü; 18 klibin 15'i transkripte göre yeniden kesildi.
+1. **Ajanı nerede kullandım:** Claude Code (Claude Opus) ile çalıştım. Video arama, altyazı indirme, aralık seçme, yönlendirici, testler, eval koşucusu, arayüz,
+   Vercel/GitHub Pages yayını ve bu README'nin ilk taslağı ajanla yapıldı. Konuyu ve yönü ben belirledim: Ödev 8'in arayüzünü ve kesitlerini
+   beğenmedim ("çok karmaşık, kesitler uzun ve alakasız"); bu yüzden v2'de arayüz tek video + tek satıra indi ve kaynak "jüri tepkisi"nden
+   "sorunu kurtaran şef anlatımı"na döndü.
+2. **"Bitti" dendi ama bitmemişti — Ödev 8:** ajan Ödev 8'i teslim ettikten sonra "Pilavım tuzsuz olmuş" diye sitede kendim denedim; sistem
+   5 saniyelik alakasız bir "Bu ne abi?" klibi oynattı. Testler ve eval %100 yeşildi, ama katalog insanların gerçekten sorduğu hataları
+   kapsamıyordu. Bunu ancak canlı siteyi kendim kullanınca fark ettim.
+3. **"Canlıda çalışıyor" dendi ama doğrulanamadı:** ajan Vercel'e yükleme yaptı ve adres döndü; `curl` ile kontrol edince `*.vercel.app`'in
+   bizim ağdan TLS hatası verdiğini gördük. Bu yüzden canlı link olarak GitHub Pages da eklendi.
+4. **Gecikme:** ilk Gemini ölçümünde LLM'e giden soruların hepsi zaman aşımına düştü; `node eval/run_eval.mjs --model gemini` çıktısındaki
+   `zaman_asimi` satırlarından fark ettik, "düşünme" ayarı `minimal` yapılınca 23/25'e çıktı. İlk koşu da raporda olduğu gibi duruyor.
+5. **Ezber riski:** altın setin %100'üne güvenmedim; kuralları görmemiş başka bir modele (Sonnet) kör set yazdırıp `npm run eval` ile ölçtüm
+   (yalnızca kural: 21/25).
