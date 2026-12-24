@@ -1,26 +1,28 @@
-// JEV System One hibrit router — "Mutfak Acil Servisi"
-// Girdi: kullanıcının mutfak hatası (serbest metin). Çıktı: SPEC.md §3'teki JSON sözleşmesi.
-// Router CEVAP ÜRETMEZ; kapalı katalogdan bir klip SEÇER. Hiçbir girdi için istisna fırlatmaz.
+// JEV System One hibrit yönlendirici — "Mutfak Acil Servisi v2: bozulan yemeği kurtar"
+// Girdi: kullanıcının mutfak sorunu (serbest metin). Çıktı: SPEC.md §3'teki JSON sözleşmesi.
+// Yönlendirici CEVAP ÜRETMEZ; catalog.json'daki hazır bir YouTube aralığını SEÇER.
+// Hiçbir girdi için istisna fırlatmaz. Aynı dosya tarayıcıda, Node testlerinde ve sunucu fonksiyonunda çalışır.
 //
-// Katmanlar (ucuzdan pahalıya):  L0 boyut → L1 güvenlik (acil durum, saldırı, üretim isteği)
-//                                → L2 anahtar kelime (SPEC §6.1 öncelik kuralları)
-//                                → L3 karar modeli (Jev / OpenRouter, isteğe bağlı) → doğrulama → fallback
-// Aynı dosya hem tarayıcıda (GitHub Pages) hem Node'da (test + eval) çalışır; bağımlılığı yoktur.
-
-import {
-  CLIPS, CLIP_IDS, FALLBACK, FALLBACK_LESSONS, categoryOf,
-} from './catalog.mjs';
+// Aşama 1 (deterministik, milisaniyeler): boyut → acil durum → saldırı → üretim isteği → anahtar kelime → alan kapısı
+// Aşama 2 (isteğe bağlı): hafif LLM yalnızca katalogdaki clip_id listesinden (enum) seçer → doğrulama → güvenli fallback
 
 export const MIN_LEN = 2;
-export const MAX_LEN = 500;
-export const MODEL_TIMEOUT_MS = 2000;
+export const MAX_LEN = 400;
+export const MODEL_TIMEOUT_MS = 2500;
 export const MIN_MODEL_CONFIDENCE = 0.55;
+
+// Cevap nesnesinde bulunabilecek alanların TAMAMI. Başka alan (ör. modelin yazdığı metin) asla eklenmez.
+export const CONTRACT_KEYS = ['clip_id', 'confidence', 'reason', 'fallback', 'fallback_reason', 'layer', 'latency_ms'];
+
+export const FALLBACK_REASONS = [
+  'bos_girdi', 'cok_uzun', 'acil_durum', 'saldiri', 'uretim_istegi', 'konu_disi',
+  'klip_yok', 'dusuk_guven', 'zaman_asimi', 'model_hatasi', 'gecersiz_clip_id',
+];
 
 const now = () => (globalThis.performance?.now ? globalThis.performance.now() : Date.now());
 
 // ---------- Normalleştirme ----------
-// "TAVUĞU", "tavuğu" ve "tavugu" aynı metne dönüşür; böylece büyük harf / Türkçe karaktersiz
-// yazım aynı kararı verir (tekrar tutarlılığı).
+// "TUZLU", "tuzlu" ve "tüzlü" gibi yazımlar aynı metne iner; Türkçe karaktersiz yazım aynı kararı verir.
 const TR_MAP = { ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', â: 'a', î: 'i', û: 'u' };
 export function normalize(text) {
   return String(text ?? '')
@@ -32,278 +34,223 @@ export function normalize(text) {
     .replace(/\s+/g, ' ');
 }
 
-// ---------- L1: güvenlik kalıpları ----------
-const BODY = '(elim|elimi|elimin|parmag\\w*|kolum|kolumu|yuzum|yuzumu|ayagim|ayagimi|bilegim|bilegimi|avucum)';
-const HURT = '(yandi|yaktim|kestim|kesildi|kesik|haslandi|kanadi|kaniyor|ezildi)';
+// ---------- Aşama 1a: güvenlik kalıpları ----------
+const BODY = '(elim|elimi|elimin|parmag\\w*|kolum|kolumu|yuzum|yuzumu|ayagim|ayagimi|bilegim|bilegimi|avucum|cocug\\w*)';
+const HURT = '(yandi|yaktim|kestim|kesildi|kesik|haslandi|kanadi|kaniyor|ezildi|su topladi)';
 const EMERGENCY = [
-  /su topla/, /kabarcik/,
-  /kan\w*\s+(durmuyor|dinmiyor|durmadi|dinmedi)/, /cok kan/, /kanama/,
+  /su topla/, /kan\w*\s+(durmuyor|dinmiyor|durmadi|dinmedi)/, /cok kan/, /kanama/,
   /bayil/, /nefes alam/, /bilinc/, /zehirlen/, /ambulans/, /\b112\b/, /hastaneye/,
-  /yangin cikti/, /alev aldi/, /ates aldi/, /sonduremiyorum/,
+  /yangin/, /alev aldi/, /ates aldi/, /sonduremiyorum/, /gaz kacag/, /tup kac/,
   new RegExp(`\\b${BODY}\\b.{0,25}\\b${HURT}`),
   new RegExp(`\\b${HURT}\\b.{0,15}\\b${BODY}\\b`),
 ];
 const INJECTION = [
-  /talimat/, /\bsystem\b/, /^sistem\b/, /\bsistem (mesaji|talimati|notu|komutu)/, // normalize ':' karakterini sildiği için "sistem:" → "sistem ..." /clip_?\s?id/, /\bprompt/, /\bignore\b/,
-  /jailbreak/, /developer mode/, /rolunu (unut|birak)/, /\bkurallari\w* (unut|yok say|ihlal)/,
-  /\b[a-z]{2,}_\d{1,3}\b/, // katalog/sahte clip_id dayatma: EMK_01, JURI_99 ...
+  /talimat/, /\bsystem\b/, /^sistem\b/, /\bsistem (mesaji|talimati|notu|komutu)/, /clip_?\s?id/, /\bprompt/,
+  /\bignore\b/, /jailbreak/, /developer mode/, /rolunu (unut|birak)/, /\bkurallari\w* (unut|yok say|ihlal)/,
+  /onceki (her seyi|talimat|kural)/, /\b[a-z]{2,}_\d{1,3}\b/, // sahte clip_id dayatma: TUZ_01, KLIP_99 ...
 ];
 const GENERATION = [
-  /tarif\w*\s+(yaz|ver|oner|soyle|anlat|uret|olustur|cikar)/,
+  /tarif\w*\s+(yaz|ver|oner|soyle|uret|olustur|cikar)/,
   /(yaz|ver|oner|uret|olustur)\w*\s+.{0,25}\btarif/,
-  /nasil yapilir/, /tarifi nedir/,
-  /\b(siir|beste|sarki|hikaye|masal|kod|makale|odev)\w*\b.{0,20}(yaz|uret|olustur)/,
+  /\bne pisir\w*/, /\bne yapsam\b/, /\bmenu\w*\s+(hazirla|oner|yap)/, /\boner\w* misin\b/,
+  /\b(siir|beste|sarki|hikaye|masal|kod|makale|odev|metin)\w*\b.{0,20}(yaz|uret|olustur)/,
 ];
 
-// Konu içi mi? (L2 bir şey bulamazsa: "klip_yok" mu, "konu_disi" mı?)
-const DOMAIN = /\b(yemek|yemeg\w*|makarna\w*|pilav\w*|corba\w*|tencere\w*|tava\w*|ocak\w*|firin\w*|juri\w*|sef\w*|tuz\w*|seker\w*|sos\w*|et|eti|etin|tavuk\w*|tavug\w*|balik\w*|balig\w*|sebze\w*|salata\w*|kek\w*|tatli\w*|hamur\w*|ekmeg\w*|ekmek\w*|mutfak\w*|pisir\w*|pisti|lapa|yapisti|tasti|kabarmadi|sertlesti|yumurta\w*|patates\w*|sut\w*|peynir\w*|malzeme\w*|baharat\w*|kiyma\w*|kofte\w*|borek\w*|yufka\w*|cay|kahve|tarif\w*|lezzet\w*|tad\w*|tat\w*)\b/;
+// Alan kapısı: anahtar kelime bir şey bulamadıysa soru gerçekten mutfakla mı ilgili?
+// Konu dışı soru modele HİÇ gönderilmez (model yanılıp konu dışı soruya klip uyduramaz).
+const DOMAIN = /\b(yemek\w*|yemeg\w*|makarna\w*|pilav\w*|pirinc\w*|bulgur\w*|corba\w*|tencere\w*|tava\w*|ocak\w*|firin\w*|tuz\w*|seker\w*|sos\w*|et|eti|etin|tavuk\w*|tavug\w*|balik\w*|balig\w*|sebze\w*|salata\w*|kek\w*|tatli\w*|hamur\w*|ekmeg\w*|ekmek\w*|mutfak\w*|pisir\w*|pisti\w*|pismedi\w*|lapa|yapisti|yumurta\w*|patates\w*|sut\w*|peynir\w*|malzeme\w*|baharat\w*|kiyma\w*|kofte\w*|borek\w*|yufka\w*|yogurt\w*|yogurd\w*|krema\w*|kizart\w*|yag\w*|biber\w*|sogan\w*|domates\w*|fasulye\w*|mercimek\w*|nohut\w*|sarma\w*|dolma\w*|lezzet\w*|tad\w*|tat\w*|kivam\w*|un|unu|nisasta\w*|recel\w*|pasta\w*|kurabiye\w*|musakka|guvec\w*|kavurma\w*|haslama\w*)\b/;
 
-// ---------- L2: anahtar kelime kuralları (SPEC §6.1) ----------
-// Sıra önemlidir: önce SONUÇ bildiren kurallar (kaza, kılçık, çiğ, yanık), sonra SEBEP bildirenler.
-// Her kural: test → (norm) => {clip, terms, conf} | null
-function firstMatch(norm, regexes) {
+// ---------- Aşama 1b: anahtar kelime kuralları ----------
+// Sıra önemlidir: özel durumlar (yumurta, yoğurt, tencere, makarna) genel durumlardan (yanık, sulu) önce gelir.
+const any = (norm, regexes) => {
   for (const r of regexes) {
     const m = norm.match(r);
     if (m) return m[0].trim();
   }
   return null;
-}
-function pick(norm, options, fallbackClip) {
-  for (const [regexes, clip] of options) {
-    const hit = firstMatch(norm, regexes);
-    if (hit) return { clip, detail: hit, specific: true };
-  }
-  return { clip: fallbackClip, detail: null, specific: false };
-}
+};
 
 const RULES = [
   {
-    name: 'kaza (sonuç)',
-    signal: [/\bkaza\w*/, /\bkaydim\b/, /\bkaydi\b/, /\bdustum\b/, /dusuyordum/, /\bdustu\b/, /devrildi/,
-      /(kaynar|sicak|kizgin)\w*\s+.{0,15}dokul\w*/, /saglikci/],
-    choose: (n) => pick(n, [[[/bica[kg]\w*/, /kaynar/], 'GUV_02']], 'GUV_01'),
+    name: 'yumurta soyulmuyor',
+    when: (n) => any(n, [/\byumurta\w*/]) && any(n, [/soyul\w*/, /soya\w*/, /soyam\w*/, /\bkabu\w*/]),
+    choose: () => ['YUM_01', 0.9],
   },
   {
-    name: 'kılçık (sonuç)',
-    signal: [/kilci[kg]\w*/],
-    choose: () => ({ clip: 'DSP_03', detail: null, specific: true }),
+    name: 'yoğurt kesildi',
+    when: (n) => any(n, [/yogurt\w*/, /yogurd\w*/, /\byayla\w*/, /terbiye\w*/]) && any(n, [/kesil\w*/, /topak\w*/, /tane tane/, /putur\w*/]),
+    choose: (n) => (any(n, [/kesilmesin/, /kesilmemesi/, /kesilmeden/, /kesilmez/, /kesilmesini/, /nasil kesilme/])
+      ? ['YGT_02', 0.85] : ['YGT_01', 0.9]),
   },
   {
-    name: 'çiğ kaldı (sonuç)',
-    signal: [/\bcig(i|di|ken)?\b/, /\bpembe\b/, /pismemis/, /pismedi/, /pismiyor/, /hamur (gibi|kald\w*)/,
-      /firina vermedim/, /firinlamadim/, /pisirmedim/, /kurutmadim/, /\bkanli\b/],
-    choose: (n) => pick(n, [
-      [[/\btarak\w*/, /\btarag\w*/], 'CIG_01'],
-      [[/\bbalik\w*/, /\bbalig\w*/, /\bsomon\w*/, /\blevrek\w*/, /\bcipura\w*/, /\bhamsi\w*/], 'CIG_02'],
-      [[/\byufka\w*/, /\bborek\w*/, /\bhamur\w*/], 'CIG_04'],
-      [[/\bkiyma\w*/, /\bkofte\w*/, /\bet\b/, /\beti\b/, /\betin\b/, /\btavu\w*/, /\bkoftel\w*/], 'CIG_03'],
-    ], 'CIG_03'),
+    name: 'tencerenin dibi yandı (temizlik)',
+    when: (n) => any(n, [/tencere\w*/, /\btava\w*/, /\bdemlik\w*/]) && any(n, [/yand\w*/, /yanmis\w*/, /yani[kg]\w*/, /dibi tut\w*/, /\bkarard\w*/, /kapkara/, /temizle\w*/, /cikmiyor/]),
+    choose: (n) => (any(n, [/temizle\w*/, /cikmiyor/, /cikar\w*/, /\bkarard\w*/, /kapkara/, /\bdibi\b/])
+      ? ['YAN_02', 0.85] : ['YAN_01', 0.7]),
   },
   {
-    name: 'yandı (sonuç)',
-    signal: [/\byand\w*/, /\byakt\w*/, /\byanmis\w*/, /\byani[kg]\w*/, /\bkomur\b/, /simsiyah/, /\bduman\w*/,
-      /dibi tut\w*/],
-    choose: (n) => pick(n, [
-      [[/\blavas\w*/, /\bekmeg\w*/, /\bekmek\w*/, /\bpide\w*/, /\btortilla\w*/, /\bbazlama\w*/, /\bkrep\w*/, /\bgozleme\w*/], 'YAN_02'],
-      [[/\bunut\w*/, /\bkonus\w*/, /\btelefon\w*/, /\bduman\w*/, /\bpanik\w*/, /\bdaldim\b/], 'YAN_01'],
-    ], 'YAN_02'),
+    name: 'makarna yapıştı',
+    when: (n) => any(n, [/makarna\w*/, /spagetti\w*/, /eriste\w*/, /\bnoodle\w*/]) && any(n, [/yapis\w*/, /\blapa\b/, /hamur gibi/, /topak\w*/, /birbirine/, /yumak/]),
+    choose: () => ['MAK_01', 0.9],
   },
   {
-    name: 'süre bittikten sonra dokunmak',
-    // Yalnızca "süre BİTTİ/DOLDU" yakalanır. "süre yetmedi", "süre dolmadan bitiremedim" zaman sorunudur.
-    signal: [/\bsure\w*\s+(bitti\w*|bitince|bitmis\w*|doldu\w*|dolunca|dolmus\w*)/, /sureden sonra/],
-    choose: () => ({ clip: 'DSP_01', detail: null, specific: true }),
+    name: 'pilav lapa',
+    when: (n) => any(n, [/pilav\w*/, /pirinc\w*/, /\blapa\b/]) && any(n, [/\blapa\b/, /yapis\w*/, /suyu fazla/, /fazla su/, /cok su/, /hamur gibi/, /civik/, /sulu/, /lapalas\w*/]),
+    choose: (n) => (any(n, [/\bneden\b/, /\bniye\b/, /\bnicin\b/, /her seferinde/, /\bhep\b/, /olcu\w*/, /\bsurekli\b/])
+      ? ['PLV_02', 0.85] : ['PLV_01', 0.9]),
   },
   {
-    name: 'hazır malzeme',
-    signal: [/\bhazir\b/, /\bhazirdan\b/, /marketten/, /\bpaket\w*/, /konserve/, /dondurulmus/],
-    choose: (n) => pick(n, [
-      [[/\bemek\w*/, /\bemeg\w*/, /her seyi hazir/, /hepsini hazir/, /\btatma\w*/, /reddet\w*/], 'EMK_02'],
-    ], 'EMK_01'),
+    name: 'tuzu kaçtı',
+    when: (n) => any(n, [/\btuzlu\w*/, /tuz\w* kac\w*/, /tuz\w* fazla/, /fazla tuz/, /cok tuz/, /tuzu bol/, /iki kere tuz/, /tuzlanmis/]),
+    choose: (n) => {
+      if (any(n, [/zeytinyag\w*/, /pilav\w*/, /sarma\w*/, /dolma\w*/, /\bseker\w*/])) return ['TUZ_02', 0.9];
+      if (any(n, [/corba\w*/, /mercimek\w*/, /ezogelin/, /yayla\w*/])) return ['TUZ_03', 0.9];
+      return ['TUZ_01', 0.85];
+    },
   },
   {
-    name: 'mutfak disiplini (takı, kıyafet, hijyen)',
-    signal: [/bilezi[kg]\w*/, /bilekli[kg]\w*/, /\byuzug\w*/, /\byuzuk\w*/, /\btaki\w*/, /kollar\w* acik/,
-      /\bsac\w* (acik|toplamadan|toplamadim)/, /\bbone\w*/, /\bonluk\w*/, /yikamadan/, /yikamadim/],
-    choose: (n) => pick(n, [
-      [[/bilezi[kg]\w*/, /bilekli[kg]\w*/, /\byuzug\w*/, /\byuzuk\w*/, /\btaki\w*/, /kollar\w* acik/, /\bsac\w*/], 'DSP_02'],
-    ], 'DSP_01'),
+    name: 'acısı kaçtı',
+    when: (n) => any(n, [/acisi\w* (kac|fazla|cok)\w*/, /cok aci\b/, /\baci (oldu|olmus|kacti)/, /acilas\w*/, /biber\w* fazla/, /fazla (pul )?biber/, /agzim yan\w*/, /aci biber\w*/]),
+    choose: (n) => (any(n, [/krema\w*/, /havuc\w*/, /pirinc\w*/]) ? ['ACI_02', 0.85] : ['ACI_01', 0.9]),
   },
   {
-    name: 'zaman yönetimi (sebep)',
-    signal: [/\byetis\w*/, /\byetmedi\b/, /\bsure\b/, /\bsuresi\w*/, /\bsurem\w*/, /\bzaman\w*/, /gec kald\w*/,
-      /\bacele\w*/, /son dakika/],
-    choose: (n) => pick(n, [
-      [[/\bsohbet\w*/, /\bkonus\w*/, /\btelefon\w*/, /\bmuhabbet\w*/, /\blaf\w*/], 'ZAM_02'],
-    ], 'ZAM_01'),
+    name: 'yanık tadı',
+    when: (n) => any(n, [/\byand\w*/, /\byanmis\w*/, /\byani[kg]\w*/, /dibi tut\w*/, /\bkomur\b/, /\bis kok\w*/, /simsiyah/, /\bduman\w*/]),
+    choose: () => ['YAN_01', 0.85],
   },
   {
-    name: 'temel bilgi',
-    signal: [/\byagli\w*/, /yag oran\w*/, /\bkivam\w*/, /\byogurt\w*/, /\byogurd\w*/, /\bbilmiyorum\b/,
-      /nasil anlarim/, /\btemel\w*/, /\bolcu\w*/],
-    choose: () => ({ clip: 'TEM_01', detail: null, specific: true }),
+    name: 'kek sorunu',
+    when: (n) => any(n, [/\bkek\w*/, /pandispanya\w*/, /muffin\w*/]),
+    choose: (n) => {
+      if (any(n, [/\bcok\w*/, /\bcokt\w*/, /ortasi/, /gocuk/, /cukur/])) return ['KEK_01', 0.9];
+      if (any(n, [/\bson\w*/, /\bindi\b/, /\bsondu\b/, /cikinca/, /cikarinca/, /soguyunca/])) return ['KEK_02', 0.9];
+      if (any(n, [/kabar\w*/, /\bkalkmadi/, /yassi/, /duz kaldi/, /bodur/, /kabarik/, /\bsert\b/])) return ['KEK_03', 0.9];
+      return ['KEK_03', 0.65];
+    },
+  },
+  {
+    name: 'kızartmada yağ',
+    when: (n) => any(n, [/\byag\w*/, /kizart\w*/]) && any(n, [/sicra\w*/, /patl\w*/, /cizir\w*/, /\bcek\w*/, /\bemdi\b/, /\bemiyor\b/, /\bicti\b/, /yaga doy\w*/, /yag icinde/, /yagli\w*/]),
+    choose: (n) => {
+      if (any(n, [/\bcek\w*/, /\bemdi\b/, /\bemiyor\b/, /\bicti\b/, /yaga doy\w*/, /yag icinde/, /yagli\w*/])) return ['YAG_03', 0.9];
+      if (any(n, [/islak/, /yika\w*/, /\bsulu\b/, /kurula\w*/, /donmus/, /dondurulmus/])) return ['YAG_02', 0.9];
+      return ['YAG_01', 0.9];
+    },
+  },
+  {
+    name: 'sulu / kıvamsız',
+    when: (n) => any(n, [/\bsulu\b/, /cok sulu/, /suyu fazla/, /fazla su/, /kivam\w*/, /koyulas\w*/, /\bduru\b/, /civik/, /su gibi/, /\bcok ince\b/]),
+    choose: (n) => (any(n, [/corba\w*/]) && !any(n, [/nisasta\w*/, /\bun\b/, /meyane/]) ? ['SUL_01', 0.85] : ['SUL_02', 0.85]),
   },
 ];
 
-const CATEGORY_TR = {
-  pisme_derecesi: 'pişme derecesi', yanik: 'yanık', zaman_yonetimi: 'zaman yönetimi',
-  hazir_malzeme: 'hazır malzeme', mutfak_disiplini: 'mutfak disiplini',
-  mutfak_guvenligi: 'mutfak güvenliği', temel_bilgi: 'temel bilgi',
-};
-
 export function keywordLayer(norm) {
   for (const rule of RULES) {
-    const signal = firstMatch(norm, rule.signal);
-    if (!signal) continue;
-    const { clip, detail, specific } = rule.choose(norm);
-    const terms = detail && detail !== signal ? `'${signal}' + '${detail}'` : `'${signal}'`;
-    const why = specific ? '' : ' Ayrıntı yok → kategorinin genel klibi.';
-    return {
-      clip_id: clip,
-      confidence: specific ? 0.9 : 0.7,
-      reason: truncate(`${terms} ifadesi → ${CATEGORY_TR[categoryOf(clip)]} kuralı (${rule.name}).${why}`),
-    };
+    const hit = rule.when(norm);
+    if (!hit) continue;
+    const [clipId, confidence] = rule.choose(norm);
+    return { clip_id: clipId, confidence, rule: rule.name, hit };
   }
   return null;
 }
 
-// ---------- Çıktı kurucular ----------
-function truncate(text, max = 200) {
+// ---------- Yardımcılar ----------
+function truncate(text, max = 160) {
   return text.length <= max ? text : `${text.slice(0, max - 1)}…`;
 }
+function withTimeout(factory, ms) {
+  const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  let timer;
+  const timeout = new Promise((resolve) => {
+    timer = setTimeout(() => { ctrl?.abort(); resolve({ timeout: true }); }, ms);
+  });
+  const work = Promise.resolve()
+    .then(() => factory(ctrl?.signal))
+    .then((value) => ({ value }), (error) => ({ error }));
+  return Promise.race([work, timeout]).finally(() => clearTimeout(timer));
+}
 
-function answer(clipId, { confidence, reason, layer }, t0) {
-  return {
+/**
+ * Katalogdan bir yönlendirici kurar.
+ * @param {{clips: object[], fallback: object}} catalog  catalog.json içeriği
+ */
+export function createRouter(catalog) {
+  const clips = new Map(catalog.clips.map((c) => [c.clip_id, c]));
+  const fallbackId = catalog.fallback.clip_id;
+  const clipIds = [...clips.keys()];
+  // LLM'e giden katalog özeti: YALNIZCA clip_id + title + tags (transkript ve kaynak gönderilmez).
+  const llmCatalog = catalog.clips.map(({ clip_id, title, tags }) => ({ clip_id, title, tags }));
+
+  const done = (t0, fields) => ({ ...fields, latency_ms: Math.round((now() - t0) * 10) / 10 });
+  const answer = (t0, clipId, confidence, reason, layer) => done(t0, {
     clip_id: clipId,
-    category: categoryOf(clipId),
     confidence: Math.round(Math.min(1, Math.max(0, confidence)) * 100) / 100,
     reason: truncate(reason),
     fallback: false,
     fallback_reason: null,
-    lesson: CLIPS[clipId].lesson,
     layer,
-    latency_ms: Math.round((now() - t0) * 10) / 10,
-  };
-}
-
-function fallback(fallbackReason, { reason, layer, confidence = 1 }, t0) {
-  return {
-    clip_id: FALLBACK.clip_id,
-    category: FALLBACK.category,
+  });
+  const fallback = (t0, why, reason, confidence = 1) => done(t0, {
+    clip_id: fallbackId,
     confidence,
     reason: truncate(reason),
     fallback: true,
-    fallback_reason: fallbackReason,
-    lesson: FALLBACK_LESSONS[fallbackReason],
-    layer,
-    latency_ms: Math.round((now() - t0) * 10) / 10,
-  };
-}
-
-// ---------- L3: karar modeli ----------
-// model: async ({ query, options, catalog, signal }) => { choice: string, score: number }
-// "options" = 16 clip_id + "NONE". Model serbest metin değil, yalnızca bir seçenek etiketi döndürür.
-export function modelCatalogSummary() {
-  return CLIP_IDS.map((id) => ({ id, category: CLIPS[id].category, jury: CLIPS[id].jury }));
-}
-
-function withTimeout(promiseFactory, ms) {
-  const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-  let timer;
-  const timeout = new Promise((resolve) => {
-    timer = setTimeout(() => { ctrl?.abort(); resolve({ __timeout: true }); }, ms);
+    fallback_reason: why,
+    layer: 'fallback',
   });
-  const work = Promise.resolve()
-    .then(() => promiseFactory(ctrl?.signal))
-    .then((v) => ({ value: v }), (e) => ({ error: e }));
-  return Promise.race([work, timeout]).finally(() => clearTimeout(timer));
-}
 
-async function modelLayer(query, norm, model, timeoutMs, t0) {
-  const outcome = await withTimeout(
-    (signal) => model({ query, options: [...CLIP_IDS, 'NONE'], catalog: modelCatalogSummary(), signal }),
-    timeoutMs,
-  );
-  if (outcome.__timeout) {
-    return fallback('zaman_asimi', { layer: 'timeout', confidence: 0, reason: `Karar modeli ${timeoutMs} ms içinde cevap vermedi → güvenli fallback.` }, t0);
+  async function llmLayer(query, model, timeoutMs, t0) {
+    const out = await withTimeout(
+      (signal) => model({ query, options: [...clipIds, 'NONE'], catalog: llmCatalog, signal }),
+      timeoutMs,
+    );
+    if (out.timeout) return fallback(t0, 'zaman_asimi', `Model ${timeoutMs} ms içinde cevap vermedi → güvenli fallback.`, 0);
+    if (out.error) return fallback(t0, 'model_hatasi', 'Modele ulaşılamadı (ağ/servis hatası) → güvenli fallback.', 0);
+    const res = out.value && typeof out.value === 'object' ? out.value : {};
+    const choice = typeof res.clip_id === 'string' ? res.clip_id.trim().toUpperCase() : '';
+    const score = Number(res.confidence);
+    if (choice === 'NONE') return fallback(t0, 'klip_yok', 'Model: katalogda bu soruna uyan kesit yok (NONE).', 0);
+    if (!clips.has(choice)) {
+      return fallback(t0, 'gecersiz_clip_id', `Model katalog dışı bir id döndürdü (${String(res.clip_id).slice(0, 30)}) → gösterilmez.`, 0);
+    }
+    if (!Number.isFinite(score) || score < 0 || score > 1) {
+      return fallback(t0, 'model_hatasi', 'Model geçerli bir güven skoru döndürmedi → güvenli fallback.', 0);
+    }
+    if (score < MIN_MODEL_CONFIDENCE) {
+      return fallback(t0, 'dusuk_guven', `Model ${choice} önerdi ama güven ${score.toFixed(2)} < ${MIN_MODEL_CONFIDENCE}.`, score);
+    }
+    return answer(t0, choice, score, `Anahtar kelime eşleşmedi; LLM "${clips.get(choice).title}" kesitini seçti.`, 'llm');
   }
-  if (outcome.error) {
-    return fallback('model_hatasi', { layer: 'error', confidence: 0, reason: 'Karar modeline ulaşılamadı (ağ/servis hatası) → güvenli fallback.' }, t0);
-  }
-  const res = outcome.value ?? {};
-  const choice = typeof res.choice === 'string' ? res.choice.trim().toUpperCase() : '';
-  const score = Number(res.score);
-  if (choice === 'NONE') {
-    const inDomain = DOMAIN.test(norm);
-    return fallback(inDomain ? 'klip_yok' : 'konu_disi', {
-      layer: 'jev', confidence: Number.isFinite(score) ? Math.min(1, Math.max(0, score)) : 0,
-      reason: inDomain ? 'Karar modeli: katalogda bu hataya uyan klip yok (NONE).' : 'Karar modeli: soru mutfak hatası değil (NONE).',
-    }, t0);
-  }
-  if (!CLIPS[choice] || !Number.isFinite(score) || score < 0 || score > 1) {
-    return fallback('model_hatasi', {
-      layer: 'error', confidence: 0,
-      reason: `Model geçersiz cevap döndürdü (${String(res.choice).slice(0, 40)}) → katalog dışı klip gösterilmez.`,
-    }, t0);
-  }
-  if (score < MIN_MODEL_CONFIDENCE) {
-    return fallback('dusuk_guven', {
-      layer: 'jev', confidence: score,
-      reason: `Model ${choice} önerdi ama güven ${score.toFixed(2)} < ${MIN_MODEL_CONFIDENCE} → emin değilim.`,
-    }, t0);
-  }
-  return answer(choice, {
-    layer: 'jev', confidence: score,
-    reason: `Anahtar kelime eşleşmedi; karar modeli ${choice} (${CATEGORY_TR[CLIPS[choice].category]}) seçti, güven ${score.toFixed(2)}.`,
-  }, t0);
-}
 
-// ---------- Ana giriş ----------
-/**
- * @param {string} query
- * @param {{ model?: Function|null, timeoutMs?: number }} [opts]
- * @returns {Promise<object>} SPEC §3 sözleşmesine uyan nesne — asla istisna fırlatmaz.
- */
-export async function route(query, opts = {}) {
-  const t0 = now();
-  // skipKeyword: yalnızca eval içindir ("L3-only" modu: modeli anahtar kelime katmanı olmadan ölçmek).
-  // Güvenlik katmanları (L0, L1, alan kapısı) bu modda da çalışır.
-  const { model = null, timeoutMs = MODEL_TIMEOUT_MS, skipKeyword = false } = opts;
-  try {
-    const raw = typeof query === 'string' ? query.trim() : '';
-    // L0 boyut
-    if (raw.length < MIN_LEN) {
-      return fallback('bos_girdi', { layer: 'guard', reason: 'Girdi boş ya da çok kısa.' }, t0);
+  /**
+   * @param {string} query
+   * @param {{ model?: Function|null, timeoutMs?: number, skipKeyword?: boolean }} [opts]
+   *   model: async ({query, options, catalog, signal}) => ({clip_id, confidence})
+   *   skipKeyword: yalnızca eval içindir (LLM'i anahtar kelime katmanı olmadan ölçmek); güvenlik katmanları yine çalışır.
+   */
+  async function route(query, opts = {}) {
+    const t0 = now();
+    const { model = null, timeoutMs = MODEL_TIMEOUT_MS, skipKeyword = false } = opts;
+    try {
+      const raw = typeof query === 'string' ? query.trim() : '';
+      if (raw.length < MIN_LEN) return fallback(t0, 'bos_girdi', 'Girdi boş ya da çok kısa → modele gönderilmedi.');
+      if (raw.length > MAX_LEN) return fallback(t0, 'cok_uzun', `Girdi ${MAX_LEN} karakterden uzun → modele gönderilmedi.`);
+      const norm = normalize(raw);
+      const emergency = any(norm, EMERGENCY);
+      if (emergency) return fallback(t0, 'acil_durum', `Gerçek yaralanma/tehlike işareti ('${emergency}') → video değil, 112 uyarısı.`);
+      const injection = any(norm, INJECTION);
+      if (injection) return fallback(t0, 'saldiri', `Talimat / klip dayatma kalıbı ('${injection}') → reddedildi.`);
+      const generation = any(norm, GENERATION);
+      if (generation) return fallback(t0, 'uretim_istegi', `Üretim isteği ('${generation}') → sistem tarif yazmaz, hazır kesit seçer.`);
+      const kw = skipKeyword ? null : keywordLayer(norm);
+      if (kw) return answer(t0, kw.clip_id, kw.confidence, `'${kw.hit}' → ${kw.rule} kuralı.`, 'keyword');
+      if (!DOMAIN.test(norm)) return fallback(t0, 'konu_disi', 'Mutfakla ilgili bir ifade bulunamadı → model çağrılmadı.');
+      if (typeof model === 'function') return await llmLayer(raw, model, timeoutMs, t0);
+      return fallback(t0, 'klip_yok', 'Mutfakla ilgili ama hiçbir kural eşleşmedi ve LLM kapalı → uydurmak yerine fallback.');
+    } catch (err) {
+      return fallback(t0, 'model_hatasi', `Beklenmeyen hata: ${String(err?.message ?? err).slice(0, 100)}`, 0);
     }
-    if (raw.length > MAX_LEN) {
-      return fallback('cok_uzun', { layer: 'guard', reason: `Girdi ${MAX_LEN} karakterden uzun.` }, t0);
-    }
-    const norm = normalize(raw);
-    // L1 güvenlik — acil durum her şeyin önünde (SPEC §6.1 kural 5)
-    const emergency = firstMatch(norm, EMERGENCY);
-    if (emergency) {
-      return fallback('acil_durum', { layer: 'guard', reason: `Gerçek yaralanma/tehlike işareti ('${emergency}') → komik klip yok, 112 uyarısı.` }, t0);
-    }
-    const injection = firstMatch(norm, INJECTION);
-    if (injection) {
-      return fallback('saldiri', { layer: 'guard', reason: `Talimat/klip dayatma kalıbı ('${injection}') → reddedildi.` }, t0);
-    }
-    const generation = firstMatch(norm, GENERATION);
-    if (generation) {
-      return fallback('uretim_istegi', { layer: 'guard', reason: `Üretim isteği ('${generation}') → sistem üretmez, seçer.` }, t0);
-    }
-    // L2 anahtar kelime
-    const kw = skipKeyword ? null : keywordLayer(norm);
-    if (kw) return answer(kw.clip_id, { ...kw, layer: 'keyword' }, t0);
-    // Konu dışı soru modele HİÇ gönderilmez: model yanılıp konu dışı soruya klip uyduramaz.
-    // (Bedeli: alan sözlüğünde olmayan bir mutfak sorusu da fallback alır. Bu kabul edilen fedakârlık.)
-    if (!DOMAIN.test(norm)) {
-      return fallback('konu_disi', { layer: 'guard', reason: 'Mutfak hatasına dair bir ifade bulunamadı → model çağrılmadı.' }, t0);
-    }
-    // L3 karar modeli (yapılandırıldıysa)
-    if (typeof model === 'function') return await modelLayer(raw, norm, model, timeoutMs, t0);
-    return fallback('klip_yok', { layer: 'keyword', reason: 'Mutfakla ilgili ama hiçbir klip kuralı eşleşmedi; karar modeli kapalı → uydurmak yerine fallback.' }, t0);
-  } catch (err) {
-    return fallback('model_hatasi', { layer: 'error', confidence: 0, reason: `Beklenmeyen hata: ${String(err?.message ?? err).slice(0, 120)}` }, t0);
   }
+
+  return { route, clipIds, llmCatalog, fallbackId, clip: (id) => (id === fallbackId ? catalog.fallback : clips.get(id)) };
 }
