@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -35,6 +36,26 @@ class Handler(SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _mp4(self, path):
+        """Videoda ileri sarma için Range desteği (Vercel bunu kendisi yapar)."""
+        data = (ROOT / "web" / Path(path).name).read_bytes()
+        m = re.match(r"bytes=(\d+)-(\d*)$", self.headers.get("Range") or "")
+        start = int(m[1]) if m else 0
+        end = min(int(m[2]) if m and m[2] else len(data) - 1, len(data) - 1)
+        if start > end:
+            return self.send_error(416)
+        self.send_response(206 if m else 200)
+        self.send_header("Content-Type", "video/mp4")
+        self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Content-Length", str(end - start + 1))
+        if m:
+            self.send_header("Content-Range", f"bytes {start}-{end}/{len(data)}")
+        self.end_headers()
+        try:
+            self.wfile.write(data[start:end + 1])
+        except (ConnectionError, OSError):  # tarayıcı sarınca eski isteği keser
+            pass
+
     def do_GET(self):
         path = self.path.split("?")[0]
         if path == "/api/route":
@@ -44,6 +65,8 @@ class Handler(SimpleHTTPRequestHandler):
                 clip = service.clip_by_id(cid)
                 return self._json(200 if clip else 404, clip or {"error": "katalogda yok"})
             return self._json(200, service.health())
+        if re.fullmatch(r"/web/[\w-]+\.mp4", path) and (ROOT / path[1:]).is_file():
+            return self._mp4(path)
         if path in STATIC or path.startswith(STATIC_PREFIX):  # .env, src/ vb. asla servis edilmez
             return super().do_GET()
         self.send_error(404)

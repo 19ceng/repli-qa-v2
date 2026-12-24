@@ -627,39 +627,43 @@
         "yan firca tak"
       ],
       "transcript_source": "ekran",
-      "animation": "rs3121",
-      "steps": [
-        {
-          "at": 14,
-          "title": "Koruyucu süngerleri çıkar",
-          "text": "Tamponun iki yanındaki süngerleri çekip al."
-        },
-        {
-          "at": 20,
-          "title": "Yan fırçaları tak",
-          "text": "İki yan fırçayı robotun altındaki yuvalarına bastırarak oturt."
-        },
-        {
-          "at": 25,
-          "title": "Adaptörü bağla",
-          "text": "Kabloyu şarj istasyonuna tak, fişi prize sok."
-        },
-        {
-          "at": 39,
-          "title": "İstasyonu konumlandır",
-          "text": "Duvar dibine, Wi-Fi'ye yakın koy. Yanlarda 1 m, önde 2 m boş kalsın."
-        },
-        {
-          "at": 47,
-          "title": "Robotu istasyona yerleştir",
-          "text": "Robotu istasyonun önüne getirip üzerine oturt."
-        },
-        {
-          "at": 49,
-          "title": "Yeri hazırla",
-          "text": "Yerdeki kablo ve oyuncakları topla, yere değen perdeyi kaldır. Robot kullanıma hazır."
-        }
-      ],
+      "animation": {
+        "src": "web/rs3121_kurulum.mp4",
+        "credit": "Asra",
+        "duration_s": 44,
+        "steps": [
+          {
+            "at": 9,
+            "title": "Koruyucu süngerleri çıkar",
+            "text": "Tamponun iki yanındaki süngerleri çekip al."
+          },
+          {
+            "at": 13,
+            "title": "Yan fırçaları tak",
+            "text": "Robotu ters çevir, iki yan fırçayı yuvalarına bastırarak oturt."
+          },
+          {
+            "at": 18,
+            "title": "İstasyona yer aç",
+            "text": "Duvar dibine, Wi-Fi'ye yakın koy. Yanlarda 1 m, önde 2 m boş kalsın."
+          },
+          {
+            "at": 23,
+            "title": "Adaptörü bağla",
+            "text": "Kabloyu şarj istasyonuna tak, fişi prize sok."
+          },
+          {
+            "at": 28,
+            "title": "Robotu istasyona yerleştir",
+            "text": "Robotu istasyonun önüne getirip üzerine oturt."
+          },
+          {
+            "at": 35,
+            "title": "Yeri hazırla",
+            "text": "Yerdeki kablo ve oyuncakları topla, yere değen perdeyi kaldır."
+          }
+        ]
+      },
       "model": {
         "label": "Arçelik RS 3121",
         "device": "robot|supurge",

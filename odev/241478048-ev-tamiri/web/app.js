@@ -43,7 +43,7 @@ function play(clip) {
   }, 400);
 }
 
-// Parça bitti: önceden çizilmiş kurulum animasyonu olan klipte ona geç, yoksa ustaya dön
+// Parça bitti: hazır kurulum animasyonu olan klipte ona geç, yoksa ustaya dön
 let current = null;
 function finished() {
   if (wrap.hidden) return;

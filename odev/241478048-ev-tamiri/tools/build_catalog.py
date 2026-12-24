@@ -129,16 +129,16 @@ MANUAL_TEXT = {
                                 "kablolu motor elde gösterilip yuvaya yeniden oturtuluyor."),
 }
 
-# Kurulum animasyonunun SABİT adımları (web/kurulum.js çizer). at = aynı adımın videodaki saniyesi.
+# Hazır kurulum animasyonu: MP4 dışarıda yapıldı (credit), adımlar SABİT. at = adımın animasyondaki saniyesi.
 ANIMATIONS = {
-    "ARCELIK_RS3121_KURULUM_01": ("rs3121", [
-        {"at": 14, "title": "Koruyucu süngerleri çıkar", "text": "Tamponun iki yanındaki süngerleri çekip al."},
-        {"at": 20, "title": "Yan fırçaları tak", "text": "İki yan fırçayı robotun altındaki yuvalarına bastırarak oturt."},
-        {"at": 25, "title": "Adaptörü bağla", "text": "Kabloyu şarj istasyonuna tak, fişi prize sok."},
-        {"at": 39, "title": "İstasyonu konumlandır", "text": "Duvar dibine, Wi-Fi'ye yakın koy. Yanlarda 1 m, önde 2 m boş kalsın."},
-        {"at": 47, "title": "Robotu istasyona yerleştir", "text": "Robotu istasyonun önüne getirip üzerine oturt."},
-        {"at": 49, "title": "Yeri hazırla", "text": "Yerdeki kablo ve oyuncakları topla, yere değen perdeyi kaldır. Robot kullanıma hazır."},
-    ]),
+    "ARCELIK_RS3121_KURULUM_01": {"src": "web/rs3121_kurulum.mp4", "credit": "Asra", "duration_s": 44, "steps": [
+        {"at": 9, "title": "Koruyucu süngerleri çıkar", "text": "Tamponun iki yanındaki süngerleri çekip al."},
+        {"at": 13, "title": "Yan fırçaları tak", "text": "Robotu ters çevir, iki yan fırçayı yuvalarına bastırarak oturt."},
+        {"at": 18, "title": "İstasyona yer aç", "text": "Duvar dibine, Wi-Fi'ye yakın koy. Yanlarda 1 m, önde 2 m boş kalsın."},
+        {"at": 23, "title": "Adaptörü bağla", "text": "Kabloyu şarj istasyonuna tak, fişi prize sok."},
+        {"at": 28, "title": "Robotu istasyona yerleştir", "text": "Robotu istasyonun önüne getirip üzerine oturt."},
+        {"at": 35, "title": "Yeri hazırla", "text": "Yerdeki kablo ve oyuncakları topla, yere değen perdeyi kaldır."},
+    ]},
 }
 
 # Belirsiz sorularda gösterilen SABİT triyaj ağacı (önceden yazıldı; soru anında üretilmez)
@@ -221,7 +221,7 @@ def main():
         if cid in MANUAL_TEXT:
             clip["transcript_source"] = MANUAL_TEXT[cid][0]
         if cid in ANIMATIONS:
-            clip["animation"], clip["steps"] = ANIMATIONS[cid]
+            clip["animation"] = ANIMATIONS[cid]
         if cid in MODELS:
             clip["model"] = MODELS[cid]
         if cid.startswith("FALLBACK_"):

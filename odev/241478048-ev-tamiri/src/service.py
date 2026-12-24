@@ -11,7 +11,7 @@ from typing import Optional
 import router
 
 PUBLIC_FIELDS = ("clip_id", "category", "title", "source_url", "video_id", "channel", "video_title",
-                 "start_s", "end_s", "transcript", "transcript_source", "tags", "animation", "steps")
+                 "start_s", "end_s", "transcript", "transcript_source", "tags", "animation")
 
 _CATALOG: Optional[dict] = None
 _CLIENT = None
