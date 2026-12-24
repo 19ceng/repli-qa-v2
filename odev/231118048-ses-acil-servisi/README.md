@@ -2,7 +2,7 @@
 
 Kayıtta, mikste ya da sahnede duyduğunuz sorunu yazın; uzun bir YouTube videosunun **yalnızca o soruya karşılık gelen 10–60 saniyesi** oynasın. Sistem cevap üretmez, 38 klipten birini seçer.
 
-- **Canlı uygulama:** _yayınlanınca eklenecek_
+- **Canlı uygulama:** https://ses-acil-servisi.vercel.app
 - **Demo video:** _çekilince eklenecek_
 
 ## Kurulum
