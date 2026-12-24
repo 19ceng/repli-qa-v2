@@ -3,7 +3,7 @@
 Bisikletinin derdini yaz, onu anlatan 10–60 saniyelik video kesiti oynasın. Sistem cevap **üretmez**, hazır 36 kesitten birini **seçer**.
 
 - **Canlı link:** https://zincir-atti.vercel.app
-- **Demo video:** çekilince eklenecek
+- **Demo video:** https://youtube.com/shorts/9jD8X8WBWiw
 - Sözleşme ve eşikler: [SPEC.md](SPEC.md) · Ölçüm: [eval_report.md](eval_report.md)
 
 ## En az token nasıl harcanıyor?
