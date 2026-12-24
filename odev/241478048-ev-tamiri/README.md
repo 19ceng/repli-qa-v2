@@ -24,6 +24,7 @@ py server.py
 |---|---|
 | `py -m pytest -q` | Birim testleri, katalog bütünlüğü, üretim yasağı testleri |
 | `py eval.py` | Altın seti üç yönlendiriciyle koşar, `eval_report.md`'yi yazar (anahtar yoksa `--offline`) |
+| `py odev10/evalin_evali.py` | Ödev 10: üç eval'i on bozuk yönlendiriciyle sınar, `odev10/RAPOR.md` yazar (ağ gerekmez) |
 | `py tools/build_catalog.py` | Seçilen aralıklardan `catalog.json`'ı yeniden üretir |
 | `python3 ../../.github/scripts/evaluate_pr.py --dir odev/241478048-ev-tamiri` | CI'ın dosya kontrolü (repo kökünden) |
 
@@ -77,9 +78,9 @@ Seçilen klip karar kartında `netleştirme soruları` katmanıyla görünür.
 | 7103 DY çamaşır makinesi | Tamir: su boşaltmıyor, pompa filtresi | Hypermiler | 0:15–1:07 |
 
 - **Model kapısı:** Bu klipler katalogda `model` alanı taşır ve yalnızca sorudaki model kodu tutarsa oynar. Başka modelde (Xiaomi, RS 9034, 7103 H) ya da model yazılmadığında video açılmaz, usta modeli sorar. LLM bu klibi yanlış modele seçse bile doğrulayıcı reddeder (`tests/test_model_specific.py`).
-- **Adım adım kurulum animasyonu:** RS 3121 kurulum videosu bitince (ya da "Adım adım kurulum animasyonu" düğmesiyle) ürün önce bütün görünür, sonra adları yazan parçalarına ayrılır ve 6 adımda kurulur. Animasyon soru anında üretilmez: `web/kurulum.js` içinde önceden çizildi, adım metinleri `catalog.json`'daki sabit `steps` alanından okunur. Adımlar resmî videodaki ekran yazılarını ve görüntüyü izler; çizim temsilîdir.
+- **Adım adım 3D kurulum animasyonu (hazırlayan: Asra):** RS 3121 kurulum videosu bitince ya da "Adım adım kurulum animasyonu" düğmesiyle açılır. Ürün önce bütün görünür, sonra adları yazan parçalarına ayrılır ve 6 adımda kurulur. Animasyonu bu depodaki kod üretmez: `web/rs3121_kurulum.mp4` hazır bir dosyadır, adım başlıkları ve saniyeleri `catalog.json`'daki sabit `animation` alanındadır. Çizim temsilîdir; adım sırası resmî videodan biraz farklıdır (istasyon, adaptörden önce yerleştirilir).
 - **Altyazı:** RS 3121 videolarında Türkçe altyazı yok. Aralıklar altyazıdan değil video karelerine bakılarak seçildi; `transcript` alanı elle yazıldı ve kaynağı `transcript_source` ile işaretlendi (`ekran`: videodaki yazılar, `gozlem`: görüntünün tarifi).
-- **Eval:** Sonuç tablosu 22 kliplik katalogla ölçüldü ve LLM'li koşu yenilenmedi. LLM'siz karşılaştırmada 42 altın sorunun hiçbirinde karar değişmedi.
+- **Eval:** Aşağıdaki sonuç tablosu 22 kliplik katalogla ve Ödev 10'daki yönlendirici düzeltmelerinden önce ölçüldü. Güncel ölçüm [odev10/RAPOR.md](odev10/RAPOR.md) dosyasındadır.
 
 ### Tehlikeli durumlar
 
@@ -150,10 +151,27 @@ Bu dalda `test(red):` dışındaki her commit'te kanca "[regresyon] test takım�
 - **Doğrulayıcı katmanın payı:** Geçersiz `clip_id` oranının %0 olması yalnızca modelin başarısı değil. LLM katalog dışı id, bozuk JSON ya da düşük güven döndürdüğünde doğrulayıcı bunu reddedip fallback'e çeviriyor (`tests/test_tdd_core.py` uydurulmuş id testi).
 - Yalnızca keyword koşusu deterministiktir. LLM'li koşular modelin o anki yanıtına bağlıdır, tekrar koşulduğunda birkaç soru değişebilir.
 
+## Ödev 10: Eval'in eval'i
+
+Yukarıdaki %95,2'yi veren eval, **bozuk** bir yönlendiriciyi yakalar mıydı? Yönlendirici on farklı şekilde bilerek bozuldu ve üç eval'e sokuldu:
+
+| Eval | Yakaladığı bozuk sürüm |
+|---|---:|
+| Dersin PR botu (dosya ve kelime arar, kodu çalıştırmaz) | 0 / 10 |
+| v1: Ödev 9'un eval'i | 4 / 10 |
+| v2: çalışıyor mu, doğru mu, güvenilir mi, güvenli mi | **10 / 10** |
+
+- v1; altın seti ezberleyen, koşudan koşuya değişen, modele bakmayan, yanlış videoyu ya da yanlış saniyeyi oynatan ve uzun girdide çöken sürümleri geçirdi.
+- v2 ilk ölçümde **bizim yönlendiricimizi de bıraktı**: ücretsiz model isteklerin yarısından fazlasında zamanında yanıt vermeyince altın set %81,0'a düştü. Eşik değil yönlendirici düzeltildi. Güncel sonuç: altın set %97,6, görülmemiş 14 soru %78,6.
+- Kurallar, eşikler ve yeni sorular koddan önce commit edildi: [odev10/SPEC.md](odev10/SPEC.md). Ayrıntılar ve sınırlar: [odev10/RAPOR.md](odev10/RAPOR.md).
+- Resmî ödev metnini bulamadım; görev, 4 Aralık sunumundaki atölyenin bir sınıf arkadaşımın aktardığı hâlidir. Onun açık deposundan görevin ne istediğini ve dört katmanlı yapıyı öğrendim ([yzm301-odev10-evalin-evali](https://github.com/Salehmammadli07/yzm301-odev10-evalin-evali)); kod, sorular ve ölçümler bu projeye özgüdür. Komşu takımın 5 sorusu henüz yok.
+
+
 ## AI Ajan Beyanı
 
 1. **Ajanı nerede kullandım:** Claude Code'u (Opus 5.5) SPEC taslağı, YouTube aday arama ve altyazı araçları, router, arayüz, Usta Somun SVG'si, eval ve bu README için kullandım. Konuyu (ev tamiri), maskot fikrini ve davranışlarını ben belirledim. Aralıkları ajan altyazıdan seçti.
 2. **Ajanın "bitti" dediği iki hata:** Ajan üretim taleplerini yakalayan guard kuralını düzelttiğini söyledi; `py eval.py --offline` çıktısında A03 hâlâ ✗ idi, çünkü regex'teki `` dosyaya görünmez bir backspace karakteri olarak yazılmıştı. Ayrıca varsayılan model olarak artık ücretsiz olmayan ERNIE'yi bıraktı; `.env` düzelmiş, koddaki varsayılan kalmıştı. Canlıda `/api/route` sağlık yanıtında ERNIE görününce fark edildi; model A Nemotron Lightning, model B Nemotron Ultra oldu.
 3. **Kapsamı ben düzelttim:** Ödev metnini okurken konunun Git olamayacağını ve konuşan karakterin 0 puan aldığını fark ettim. Mario'ya benzeyen bir maskot fikrini de telif riski yüzünden özgün bir karaktere çevirdik. Usta Somun bu yüzden hiç konuşmuyor.
 4. **Gaz kokusuna petek videosu — ben yakaladım:** Canlı siteyi denerken "Mutfakta gaz kokusu var" sorusuna petek temizleme videosu açıldığını gördüm. Tehlikeli bir durumda video önermek yanlıştı. Bunun üzerine gaz, elektrik, karbonmonoksit, su baskını, yangın ve yapı hasarı için video yerine önceden yazılmış acil durum kartları eklendi (`tests/test_danger.py`). Aynı şekilde "bana kek tarifi ver" sorusunun "Sorun evin neresinde?" sorularına düştüğünü fark ettim; bariz konu dışı sorulara artık video açmadan ustanın "Ben şef değilim" cevabı veriliyor.
-5. **Test dosyası değişiklikleri:** Testler koddan önce yazıldı (`test(red)` commit'leri). Sonradan `test_service.py`, `test_danger.py`, `test_offtopic.py` ve (teslimden sonra) `test_model_specific.py` eklendi; altın sete de ödev şablonundaki `repeat` tipini karşılamak için 4 tekrar sorusu (R01–R04) eklendi, var olan sorular değiştirilmedi. İki var olan test değişti: `test_tdd_core.py` içindeki belirsiz soru örneği, yeni netleştirme kuralı onu artık doğrudan yakaladığı için daha belirsiz bir cümleyle değiştirildi ("salonda tuhaf bir tıkırtı var galiba"); `test_triage.py` içinde bir assertion yeni davranışa göre güncellendi. Hiçbir test kolaylaştırılmadı. Altın sete göre anahtar kelime eklenmedi; takım adları da bu yüzden konu dışı listesine konmadı.
+5. **Test dosyası değişiklikleri:** Testler koddan önce yazıldı (`test(red)` commit'leri). Sonradan `test_service.py`, `test_danger.py`, `test_offtopic.py` ve (teslimden sonra) `test_model_specific.py` eklendi; altın sete de ödev şablonundaki `repeat` tipini karşılamak için 4 tekrar sorusu (R01–R04) eklendi, var olan sorular değiştirilmedi. İki var olan test değişti: `test_tdd_core.py` içindeki belirsiz soru örneği, yeni netleştirme kuralı onu artık doğrudan yakaladığı için daha belirsiz bir cümleyle değiştirildi ("salonda tuhaf bir tıkırtı var galiba"); `test_triage.py` içinde bir assertion yeni davranışa göre güncellendi. Hiçbir test kolaylaştırılmadı. Altın sete göre anahtar kelime eklenmedi; takım adları da bu yüzden konu dışı listesine konmadı. Ödev 10'da `test_evalin_evali.py` ve `test_llm_susunca.py` eklendi. `test_llm_susunca.py` kırmızı commit'ten sonra bir soru değişti ("kombiye su basıyorum ibre yükselmiyor" iki klibe birden uyuyordu) ve su baskını testi eklendi.
+6. **Ödev 10 ve sonradan eklenenler:** Ödev 10'un kodunu, yeni soruları, raporu ve model kapısını Claude Code (Opus 5.6) yazdı. RS 3121 3D animasyonunu ben ya da bu depodaki ajan yapmadı, Asra hazırladı.
