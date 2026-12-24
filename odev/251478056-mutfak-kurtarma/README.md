@@ -10,7 +10,7 @@ gömülü oynatıcıda yalnızca o aralığı (`start_s`–`end_s`) oynatır.
 |---|---|
 | **Canlı uygulama (GitHub Pages)** | https://elanurdogan.github.io/repli-qa/v2/ |
 | Canlı uygulama (Vercel, Gemini katmanı sunucuda) | https://mutfak-kurtarma.vercel.app — *`*.vercel.app` bazı Türkiye ağlarında açılmıyor; açılmazsa GitHub Pages linkini kullanın* |
-| **Demo video (~80 sn)** | https://elanurdogan.github.io/repli-qa/v2/demo.mp4 |
+| **Demo video (88 sn, sessiz, 1,55× hızlandırılmış)** | https://elanurdogan.github.io/repli-qa/v2/demo.mp4 |
 
 ## Kurulum (3 komut)
 

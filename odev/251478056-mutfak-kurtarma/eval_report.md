@@ -139,4 +139,5 @@ Sistem iki durumda da çökmedi ve katalog dışı klip göstermedi.
   engelli). Bu yüzden canlı link olarak GitHub Pages kopyası da verildi; Vercel'e ulaşamazsa karar tarayıcıda Aşama 1 ile verilir.
   Vercel fonksiyonu yerelde aynı kodla denendi (Gemini `YAG_03` seçti), ama canlı Vercel adresine bu ağdan erişip doğrulayamadım.
 - **Gemini gecikmesi değişken:** p95 kör sette 2,31 sn, eşiğe (2,5 sn) yakın. Servis yoğunken zaman aşımı → fallback artar.
+- **YouTube reklamları:** gömülü oynatıcıda YouTube bazen kesitten önce reklam gösteriyor (demo videoda görülüyor); bunu kontrol edemiyoruz.
 - **Tek kişi + bir model etiketledi:** kör setin cevap anahtarı Claude Sonnet'in; S20 tartışmalıdır.
