@@ -1,11 +1,20 @@
 import { byId, FALLBACK_ID } from "./catalog.js";
+import { engel } from "./guard.js";
+import { anahtarKelime } from "./keyword.js";
 import { sadelestir } from "./text.js";
 
 const ESIK = 0.5;
 const yedek = (reason) => ({ clip_id: FALLBACK_ID, confidence: 0, reason, fallback: true, layer: "fallback" });
 
 async function sec(query, llm) {
-  if (!sadelestir(query)) return yedek("Soru boş");
+  const sade = sadelestir(query);
+  const neden = engel(query, sade);
+  if (neden) return yedek(neden);
+  const k = anahtarKelime(sade);
+  if (k) {
+    const reason = `Sorudaki eşleşme: ${k.eslesen.join(" + ")}`;
+    return { clip_id: k.clip_id, confidence: 0.9, reason, fallback: false, layer: "keyword" };
+  }
   if (!llm) return yedek("Açık eşleşme yok ve model katmanı kapalı");
   let s;
   try {
