@@ -11,6 +11,10 @@ def configure_test_environment(monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY", "test-key")
     monkeypatch.setenv("LLM_TIMEOUT", "2.0")
 
+    # Eski testler Flash-Lite yanıt biçimini kullanır.
+    # Decision testleri modeli kendisi seçer.
+    monkeypatch.setenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+
     def block_network(*args, **kwargs):
         pytest.fail("Beklenmeyen gerçek API isteği!")
 
@@ -399,3 +403,103 @@ def test_v21_washing_is_not_bleeding():
     result = router.route("Kedim yıkanıyor sonra esniyor.")
 
     assert result["clip_id"] == "yawning"
+
+
+# V2.2 - Gemini Decision 1 testleri
+
+def mock_decision(monkeypatch, answer, calls=None):
+    monkeypatch.setenv("GEMINI_MODEL", "gemini-decision-1")
+
+    class MockResponse:
+
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {
+                "answers": {"clip": answer},
+                "usage": {
+                    "total_tokens": 300,
+                    "total_input_tokens": 300,
+                    "total_output_tokens": 0
+                }
+            }
+
+    def fake_post(url, **kwargs):
+        if calls is not None:
+            calls.append((url, kwargs["json"]))
+        return MockResponse()
+
+    monkeypatch.setattr(router.requests, "post", fake_post)
+
+
+def test_v22_decision_selects_clip(monkeypatch):
+    mock_decision(monkeypatch, {
+        "type": "choice",
+        "choice": "kneading",
+        "confidence": 0.93
+    })
+
+    metrics = {}
+    result = router.route("Bilinmeyen soru", metrics=metrics)
+
+    assert result["clip_id"] == "kneading"
+    assert result["layer"] == "llm"
+    assert result["confidence"] == 0.93
+    assert "Decision" in result["reason"]
+    assert metrics["model"] == "gemini-decision-1"
+    assert metrics["input_tokens"] == 300
+    assert metrics["output_tokens"] == 0
+    assert metrics["usage_available"] is True
+
+
+def test_v22_decision_request_is_closed_set(monkeypatch):
+    calls = []
+
+    mock_decision(monkeypatch, {
+        "type": "choice",
+        "choice": "fallback",
+        "confidence": 0.9
+    }, calls)
+
+    router.route("Bilinmeyen soru")
+
+    url, body = calls[0]
+    question = body["questions"]["clip"]
+
+    assert url.endswith("/v1beta/decisions")
+    assert body["model"] == "gemini-decision-1"
+    assert body["input"] == "Bilinmeyen soru"
+    assert question["type"] == "choice"
+    assert set(question["criteria"]) == set(router.CATALOG)
+
+
+@pytest.mark.parametrize("answer", [
+    {"choice": "nonexistent_clip", "confidence": 0.99},
+    {"choice": "waiting", "confidence": 0.99},
+    {"choice": "kneading", "confidence": 0.30},
+    {"choice": "kneading"},
+    {}
+])
+def test_v22_decision_invalid_answer_fallback(monkeypatch, answer):
+    mock_decision(monkeypatch, answer)
+
+    result = router.route("Bilinmeyen soru")
+
+    assert result["clip_id"] == "fallback"
+    assert result["layer"] == "fallback"
+
+
+def test_v22_decision_is_default_model(monkeypatch):
+    calls = []
+
+    mock_decision(monkeypatch, {
+        "choice": "kneading",
+        "confidence": 0.9
+    }, calls)
+
+    monkeypatch.delenv("GEMINI_MODEL")
+
+    router.route("Bilinmeyen soru")
+
+    assert calls[0][1]["model"] == "gemini-decision-1"
