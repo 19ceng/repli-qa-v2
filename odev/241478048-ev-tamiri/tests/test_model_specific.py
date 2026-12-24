@@ -77,10 +77,12 @@ def test_other_robot_vacuums_are_not_shown_rs3121(q):
     assert d["fallback"] and d["reason"].startswith("Modele özel"), d
 
 
-def test_setup_animation_steps_are_prewritten_in_catalog():
-    """Kurulum animasyonu soru anında üretilmez: adımlar katalogda sabittir ve klip aralığına düşer."""
-    c = next(c for c in CAT["clips"] if c["clip_id"] == SETUP)
-    assert c["animation"] == "rs3121" and len(c["steps"]) >= 4
-    ats = [s["at"] for s in c["steps"]]
-    assert ats == sorted(ats) and all(c["start_s"] <= a < c["end_s"] for a in ats)
-    assert all(s["title"] and s["text"] for s in c["steps"])
+def test_setup_animation_is_a_ready_made_file_with_fixed_steps():
+    """Kurulum animasyonu soru anında üretilmez: hazır MP4 + katalogda sabit adım saniyeleri."""
+    a = next(c for c in CAT["clips"] if c["clip_id"] == SETUP)["animation"]
+    root = Path(__file__).resolve().parent.parent
+    assert (root / a["src"]).read_bytes()[4:8] == b"ftyp"      # gerçekten bir MP4
+    assert a["credit"] and 10 <= a["duration_s"] <= 60
+    ats = [s["at"] for s in a["steps"]]
+    assert len(ats) == 6 and ats == sorted(ats) and 0 < ats[0] and ats[-1] < a["duration_s"]
+    assert all(s["title"] and s["text"] for s in a["steps"])
