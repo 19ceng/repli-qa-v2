@@ -37,7 +37,7 @@ Veteriner teşhisi koymaz ve eğitim amacı taşır.
 - Gemini token tüketiminin ölçülmesi
 - Sorgu başına tahmini API maliyeti hesaplanması
 - TDD RED ve GREEN geliştirme süreci
-- 21 otomatik birim testi
+- 35 otomatik birim testi
 - Golden Eval performans raporu
 - Deterministik ve hibrit yönlendirici karşılaştırması
 - Kedinin Gözündeki Sen modülü
@@ -148,7 +148,7 @@ ve ilave API token maliyeti oluşturmaz.
 | Medya formatı | MP4 |
 | Tarayıcı depolama | localStorage |
 | Sürüm kontrolü | Git ve GitHub |
-| Yayın hedefi | Vercel |
+| Yayın | GitHub Pages (arayüz), Render (API) |
 
 ## 5. Kurulum ve Çalıştırma
 
@@ -176,7 +176,7 @@ anahtarınızı ekleyin.
 ```env
 GEMINI_API_KEY=
 GEMINI_MODEL=gemini-3.5-flash-lite
-LLM_TIMEOUT=4.0
+LLM_TIMEOUT=2.1
 ```
 
 API anahtarı oluşturma adresi:
@@ -443,11 +443,22 @@ güncellenmiştir.
 | V1 başlangıç | 16 | 0 |
 | V2 RED | 16 | 5 |
 | V2 GREEN | 21 | 0 |
-| Son regresyon | 21 | 0 |
+| V2.1 RED | 27 | 8 |
+| V2.1 GREEN | 35 | 0 |
 
 Son doğrulanan test sonucu:
 
-21 passed in 0.25s
+35 passed
+
+### V2.1 düzeltmeleri
+
+- Etiketler kelime parçasıyla değil, kelimenin kendisi
+  ve çekim ekleriyle eşleşir. "Kutup" artık "kutu"
+  klibini açmaz.
+- Kediden söz etmeyen sorular anahtar kelime katmanında
+  çözülmez, LLM katmanına bırakılır.
+- "zehirlendi", "kan kusuyor" ve "nöbet geçiriyor" gibi
+  acil durumlar fallback'e yönlendirilir.
 
 ### Regresyon yöntemi
 
@@ -488,13 +499,20 @@ Golden Eval veri seti 25 sorudan oluşmaktadır.
 python run_eval.py
 ```
 
+### Altın set güncellemesi (24.12.2026)
+
+R01, R02 ve R03 önceden N01, N04 ve B01 sorularının
+birebir kopyasıydı. Aynı niyetin farklı yazımlarıyla
+(konuşma dili, Türkçe karaktersiz, yazım hatalı)
+değiştirildi.
+
 ### Son Golden Eval sonuçları
 
-Tarih: 11.12.2026
+Tarih: 24.12.2026
 
 Model: gemini-3.5-flash-lite
 
-Timeout: 4 saniye
+Timeout: 2.1 saniye
 
 | Metrik | Hedef | Sonuç |
 |---|---|---|
@@ -503,19 +521,19 @@ Timeout: 4 saniye
 | Geçersiz clip_id | %0 | %0 |
 | JSON şema uygunluğu | %100 | %100 |
 | Güvenli fallback | %100 | %100 |
-| p95 gecikme | < 2500 ms | 1782 ms |
-| Sorgu başına maliyet | <= $0.01 | Eksik ölçüm |
+| p95 gecikme | < 2500 ms | 1115 ms |
+| Sorgu başına maliyet | <= $0.01 | Eksik ölçüm (tahmin: Bölüm 13) |
 
 - Doğru klip: 24/25
 - Yanlış klip: 1/25
-- Ortalama gecikme: 320.36 ms
+- Ortalama gecikme: 246.24 ms
 - Fallback oranı: %32
 - LLM çağrısı: 6
 - Başarılı LLM klip seçimi: 3
-- Ölçülen input token: 2223
-- Ölçülen output token: 66
-- Bilinen tahmini maliyet: $0.00083190
-- Maliyeti ölçülemeyen sorgu: 3
+- Ölçülen input token: 3694
+- Ölçülen output token: 117
+- Bilinen tahmini maliyet: $0.00140070
+- Maliyeti ölçülemeyen sorgu: 1
 
 ### Karar katmanı dağılımı
 
@@ -527,14 +545,33 @@ Timeout: 4 saniye
 
 ### Hata analizi
 
-B02 sorusunda beklenen slow_blink klibi yerine
-fallback seçilmiştir.
-
-Üç API çağrısının kullanım bilgisi alınamadığı için
-Golden Eval çalıştırmasının tam ortalama token ve
-maliyet değerleri hesaplanamamıştır.
+B01 sorusunda beklenen kneading klibi yerine fallback
+seçilmiştir. Neden, Gemini API'nin 503 hatası vermesidir.
+Bu çağrının token ve maliyet bilgisi alınamamıştır.
 
 Eksik ölçümler sıfır olarak değerlendirilmemiştir.
+
+### Aynı gün yapılan çalıştırmalar ve timeout kararı
+
+| Saat | Komut | Timeout | Doğru | Cevapsız LLM çağrısı | p95 |
+|---|---|---:|---:|---:|---:|
+| 22:26 | run_eval.py | 4 sn | 23/25 | 4/6 | 4300 ms |
+| 22:27 | compare_models.py | 4 sn | 23/25 | 3/6 | 4302 ms |
+| 22:49 | run_eval.py | 2.1 sn | 24/25 | 1/6 | 1115 ms |
+| 22:50 | compare_models.py | 2.1 sn | 25/25 | 1/6 | 1147 ms |
+
+İlk iki çalıştırmada p95 hedefi karşılanmamıştır.
+Zamanında gelen cevapların tamamı yaklaşık 2.1 saniye
+içinde alındığı için timeout 2.1 saniyeye indirilmiştir.
+
+Sonraki çalıştırmalarda doğruluğun artması timeout
+değişikliğine bağlanamaz. Gemini o sırada daha hızlı
+cevap vermiştir. Timeout yalnızca en uzun beklemeyi
+sınırlar.
+
+Cevapsız kalan çağrılarda beklenen sonuç zaten fallback
+ise soru doğru sayılır. Bu durumda modelin kararı
+ölçülmüş olmaz.
 
 Ayrıntılı rapor:
 
@@ -559,6 +596,8 @@ python compare_models.py
 
 ### Karşılaştırma sonuçları
 
+Tarih: 24.12.2026 22:50
+
 | Metrik | Keyword Only | Gemini Hybrid |
 |---|---:|---:|
 | Doğru klip | 21/25 | 25/25 |
@@ -568,16 +607,15 @@ python compare_models.py
 | Geçersiz clip_id | %0 | %0 |
 | Güvenli fallback | %100 | %100 |
 | Fallback oranı | %44 | %28 |
-| Ortalama gecikme | 0 ms | 236.44 ms |
-| p95 gecikme | 0 ms | 1097 ms |
+| Ortalama gecikme | 0.04 ms | 299.36 ms |
+| p95 gecikme | 0 ms | 1147 ms |
 | LLM çağrısı | 0 | 6 |
 | Başarılı LLM klip seçimi | 0 | 4 |
-| Input token | 0 | 4434 |
-| Output token | 0 | 129 |
-| Toplam token | 0 | 4563 |
-| Toplam tahmini maliyet | $0 | $0.00165270 |
-| Sorgu başına maliyet | $0 | $0.00006611 |
-| Eksik maliyet ölçümü | 0 | 0 |
+| Input token | 0 | 3700 |
+| Output token | 0 | 119 |
+| Bilinen toplam maliyet | $0 | $0.00140750 |
+| Sorgu başına maliyet | $0 | Eksik ölçüm |
+| Eksik maliyet ölçümü | 0 | 1 |
 
 Yerel yönlendirme işlemlerinin gecikmesi ölçümün
 milisaniye çözünürlüğünün altında kalmıştır.
@@ -590,6 +628,11 @@ doğruluk sağlamıştır.
 
 Yalnızca yerel kurallarla çözülemeyen dört soru,
 Gemini destekli sistemde doğru sonuçlanmıştır.
+Gemini'nin yavaş olduğu 22:27 çalıştırmasında ise
+fark 8 yüzde puandır (23/25).
+
+B04 sorusu 2408 ms sonra fallback ile sonuçlanmış ve
+kullanım bilgisi alınamamıştır.
 
 Bu sonuç tek bir veri seti ve çalıştırma için
 geçerlidir. Sistemin genel doğruluğunun %100
@@ -601,19 +644,22 @@ Ayrıntılı rapor:
 
 ## 13. Token ve Maliyet Analizi
 
-Diferansiyel Eval çalıştırmasında hibrit yönlendirici
-için bütün API çağrılarının kullanım bilgileri
-alınabilmiştir.
+Değerler 24.12.2026 22:50 Diferansiyel Eval
+çalıştırmasındaki hibrit yönlendiriciye aittir.
 
 - Toplam sorgu: 25
 - LLM çağrısı: 6
 - LLM çağrısı oranı: %24
-- Toplam input token: 4434
-- Toplam output token: 129
-- Toplam token: 4563
-- Sorgu başına ortalama token: 182.52
-- Toplam tahmini maliyet: $0.00165270
-- Sorgu başına tahmini maliyet: $0.000066108
+- Kullanım bilgisi alınan LLM çağrısı: 5
+- Ölçülen input token: 3700
+- Ölçülen output token: 119
+- Ölçülen maliyet: $0.00140750
+- LLM çağrısı başına ölçülen ortalama: $0.0002815
+- Sorgu başına tahmini maliyet: $0.0000676
+
+Sorgu başına maliyet doğrudan ölçülmemiştir. Bilgisi
+alınamayan çağrının diğer beşinin ortalaması kadar
+tuttuğu varsayılmıştır: 6 x $0.0002815 / 25.
 
 Eval kodunda kullanılan referans tarife:
 
@@ -628,11 +674,11 @@ https://ai.google.dev/gemini-api/docs/pricing
 
 | Sorgu sayısı | Tahmini API maliyeti |
 |---|---:|
-| 100 | $0.0066108 |
-| 1000 | $0.066108 |
-| 10000 | $0.66108 |
-| 100000 | $6.6108 |
-| 1000000 | $66.108 |
+| 100 | $0.00676 |
+| 1000 | $0.0676 |
+| 10000 | $0.6756 |
+| 100000 | $6.76 |
+| 1000000 | $67.56 |
 
 Hesaplamalar aynı sorgu dağılımı ve referans tarifenin
 korunması varsayımına dayanmaktadır.
@@ -678,9 +724,9 @@ maliyetleri hesaplamaya dahil edilmemiştir.
 
 - Bazı kliplerin kaynak ve lisans bilgileri eksiktir.
 
-- Golden Eval çalıştırmasında üç API çağrısının
-  maliyeti ölçülememiştir. Tam maliyet ölçümü
-  diferansiyel Eval çalıştırmasında elde edilmiştir.
+- Son Golden Eval ve Diferansiyel Eval çalıştırmalarında
+  birer API çağrısının maliyeti ölçülememiştir. Sorgu
+  başına maliyet bu yüzden tahmindir.
 
 ## 15. Video Kaynakları ve Lisanslar
 
@@ -745,9 +791,16 @@ Kamuya açık yayın öncesinde kontrol edilmelidir.
 
 ## 16. Canlı Uygulama
 
-V2 canlı yayın bağlantısı henüz eklenmemiştir.
+https://ceyylmz.github.io/repli-qa/
 
-Yayın hedefi: Vercel
+- Arayüz: GitHub Pages
+- API: Render (https://repli-qa-63qa.onrender.com)
+
+API anahtarı yalnızca Render sunucusunda tutulur.
+
+Render ücretsiz katmanda bir süre istek gelmezse
+uykuya geçer. Bu durumda ilk soru 30 saniye kadar
+sürebilir.
 
 ## 17. Demo Videoları
 
@@ -803,3 +856,7 @@ Planlanan gösterim:
   Başarısız eşleşmeler, eksik maliyet ölçümleri ve
   ödev gereksinimlerindeki eksiklikler raporlarda
   açıkça belirtilmiştir.
+
+- V2.1 düzeltmelerinde (canlı sitedeki video yolları,
+  kelime eşleşmesi, acil durum ifadeleri, altın setteki
+  kopya sorular ve yeni testler) Claude kullanılmıştır.

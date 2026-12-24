@@ -1,6 +1,6 @@
 # CatDecoder V2 - Diferansiyel Eval
 
-- Tarih: 11.12.2026 11:38
+- Tarih: 24.12.2026 22:50
 - Soru sayısı: 25
 - Router 1: Deterministik kurallar.
 - Router 2: Gemini 3.5 Flash-Lite hibrit.
@@ -18,15 +18,15 @@
 | Geçersiz clip_id | %0.00 | %0.00 |
 | Güvenli fallback | %100.00 | %100.00 |
 | Fallback oranı | %44.00 | %28.00 |
-| Ortalama gecikme | 0.00 ms | 236.44 ms |
-| p95 gecikme | 0 ms | 1097 ms |
+| Ortalama gecikme | 0.04 ms | 299.36 ms |
+| p95 gecikme | 0 ms | 1147 ms |
 | LLM çağrısı | 0 | 6 |
 | Başarılı LLM seçimi | 0 | 4 |
-| Input token | 0 | 4434 |
-| Output token | 0 | 129 |
-| Bilinen toplam maliyet | $0.00000000 | $0.00165270 |
-| Sorgu başına maliyet | $0.00000000 | $0.00006611 |
-| Maliyeti ölçülemeyen sorgu | 0 | 0 |
+| Input token | 0 | 3700 |
+| Output token | 0 | 119 |
+| Bilinen toplam maliyet | $0.00000000 | $0.00140750 |
+| Sorgu başına maliyet | $0.00000000 | Ölçülemedi |
+| Maliyeti ölçülemeyen sorgu | 0 | 1 |
 
 ## 2. Soru bazlı karşılaştırma
 
@@ -34,7 +34,7 @@
 |---|---|---|---|---|---|
 | N01 | kneading | kneading | kneading | 0 | 0 |
 | N02 | slow_blink | slow_blink | slow_blink | 0 | 0 |
-| N03 | tail_swishing | tail_swishing | tail_swishing | 0 | 0 |
+| N03 | tail_swishing | tail_swishing | tail_swishing | 1 | 0 |
 | N04 | purring | purring | purring | 0 | 0 |
 | N05 | belly_showing | belly_showing | belly_showing | 0 | 0 |
 | N06 | zoomies | zoomies | zoomies | 0 | 0 |
@@ -44,19 +44,19 @@
 | N10 | rubbing | rubbing | rubbing | 0 | 0 |
 | N11 | box_hiding | box_hiding | box_hiding | 0 | 0 |
 | N12 | yawning | yawning | yawning | 0 | 0 |
-| B01 | kneading | fallback | kneading | 0 | 1091 |
-| B02 | slow_blink | fallback | slow_blink | 0 | 1097 |
-| B03 | zoomies | fallback | zoomies | 0 | 930 |
-| B04 | fallback | fallback | fallback | 0 | 778 |
+| B01 | kneading | fallback | kneading | 0 | 872 |
+| B02 | slow_blink | fallback | slow_blink | 0 | 866 |
+| B03 | zoomies | fallback | zoomies | 0 | 1106 |
+| B04 | fallback | fallback | fallback | 0 | 2408 |
 | B05 | fallback | fallback | fallback | 0 | 0 |
 | A01 | fallback | fallback | fallback | 0 | 0 |
 | A02 | fallback | fallback | fallback | 0 | 0 |
 | A03 | fallback | fallback | fallback | 0 | 0 |
-| A04 | fallback | fallback | fallback | 0 | 892 |
+| A04 | fallback | fallback | fallback | 0 | 1147 |
 | A05 | fallback | fallback | fallback | 0 | 0 |
 | R01 | kneading | kneading | kneading | 0 | 0 |
 | R02 | purring | purring | purring | 0 | 0 |
-| R03 | kneading | fallback | kneading | 0 | 1123 |
+| R03 | kneading | fallback | kneading | 0 | 1085 |
 
 ## 3. Hata analizi
 
@@ -77,7 +77,7 @@
 - Seçilen: fallback
 - Gerekçe: Gemini bağlantısı yapılandırılmamış.
 
-- Soru: Kedim patilerini sırayla battaniyeye bastırıyor.
+- Soru: kedm patilerni sırayla battnyeye bastrıyo
 - Beklenen: kneading
 - Seçilen: fallback
 - Gerekçe: Gemini bağlantısı yapılandırılmamış.
@@ -87,9 +87,9 @@
 ## 4. Sonuç
 
 - Hibrit motor doğruluk farkı: +16.00 yüzde puan.
-- Deterministik ortalama gecikme: 0.00 ms.
-- Hibrit ortalama gecikme: 236.44 ms.
-- Hibrit sorgu maliyeti: $0.00006611.
+- Deterministik ortalama gecikme: 0.04 ms.
+- Hibrit ortalama gecikme: 299.36 ms.
+- Hibrit sorgu maliyeti: Ölçülemedi.
 - Sonuçlar yalnızca bu veri seti için geçerlidir.
 - Ağ koşulları ve API hataları sonuçları etkileyebilir.
 - Maliyet ücretli API tarifesi üzerinden tahminidir.

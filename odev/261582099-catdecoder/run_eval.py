@@ -498,6 +498,8 @@ def write_report(results, summary):
         "- V1 başlangıç testi: 16 başarılı.",
         "- V2 RED aşaması: 16 başarılı, 5 başarısız.",
         "- V2 GREEN aşaması: 21 başarılı.",
+        "- V2.1 RED aşaması: 27 başarılı, 8 başarısız.",
+        "- V2.1 GREEN aşaması: 35 başarılı.",
         "- Testler ayrı Git commitleri ile kaydedilir.",
         "- Komut: python -m pytest tests/ -v",
         "",

@@ -156,21 +156,21 @@
     },
     {
         "id": "R01",
-        "question": "Kedim neden masaj yapıyor?",
+        "question": "kedim niye masaj yapıyo ya",
         "type": "repeat",
         "expected_clip_id": "kneading",
         "expected_category": "behavior"
     },
     {
         "id": "R02",
-        "question": "Kedim neden mırlıyor?",
+        "question": "kedim neden mirliyor",
         "type": "repeat",
         "expected_clip_id": "purring",
         "expected_category": "vocalization"
     },
     {
         "id": "R03",
-        "question": "Kedim patilerini sırayla battaniyeye bastırıyor.",
+        "question": "kedm patilerni sırayla battnyeye bastrıyo",
         "type": "repeat",
         "expected_clip_id": "kneading",
         "expected_category": "behavior"

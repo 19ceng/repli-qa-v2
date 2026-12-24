@@ -171,7 +171,7 @@ Deterministik sorguların LLM token maliyeti sıfırdır.
 
 ## 11. Canlı Yayın
 
-Uygulamanın Vercel üzerinde yayınlanması hedeflenir.
+Arayüz GitHub Pages, API Render üzerinde yayınlanır.
 
 API anahtarları sunucu tarafındaki ortam değişkenlerinde saklanır.
 
