@@ -2,3 +2,6 @@
 .env
 __pycache__/
 *.pyc
+
+# Vercel CLI yerel bağlantı klasörü
+.vercel

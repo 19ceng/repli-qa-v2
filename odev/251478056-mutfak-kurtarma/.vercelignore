@@ -1,0 +1,6 @@
+.env
+.vercel
+eval/
+tests/
+hooks/
+*.md

@@ -27,6 +27,8 @@ export function createGeminiModel({ apiKey = process.env.GEMINI_API_KEY, model =
           properties: { clip_id: { type: 'STRING', enum: options }, confidence: { type: 'NUMBER' } },
           required: ['clip_id', 'confidence'],
         },
+        // Seçim işi düşünme gerektirmez: Gemini 3 ailesinde "minimal" düşünme gecikmeyi ~2,5 sn'den ~0,8 sn'ye indirdi.
+        ...(model.startsWith('gemini-3') ? { thinkingConfig: { thinkingLevel: 'minimal' } } : {}),
       },
     };
     const res = await fetch(url, {
