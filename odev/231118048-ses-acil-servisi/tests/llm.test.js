@@ -27,7 +27,7 @@ beforeEach(() => {
 const istemci = async (ek = {}) => (await import("../src/llm.js")).llmIstemcisi({ url, key: "test", model: "sahte", ...ek });
 const SORU = "davulun tınısı garip";
 
-test("istem yalnızca soru ile clip_id, title ve tags içerir; çıktı enum ile sınırlıdır", { todo: true }, async () => {
+test("istem yalnızca soru ile clip_id, title ve tags içerir; çıktı enum ile sınırlıdır", async () => {
   const s = await (await istemci())(SORU);
   assert.equal(s.clip_id, "FAZ_TERS_01");
   assert.deepEqual(gelen.response_format.json_schema.schema.properties.clip_id.enum, [...byId.keys()]);
@@ -39,13 +39,13 @@ test("istem yalnızca soru ile clip_id, title ve tags içerir; çıktı enum ile
   }
 });
 
-test("token sayısı ve maliyet ölçülür", { todo: true }, async () => {
+test("token sayısı ve maliyet ölçülür", async () => {
   const s = await (await istemci({ fiyat: [0.1, 0.3] }))(SORU);
   assert.deepEqual([s.usage.tokens_in, s.usage.tokens_out], [1700, 20]);
   assert.ok(Math.abs(s.usage.cost_usd - 0.000176) < 1e-9);
 });
 
-test("HTTP hatası, bozuk JSON ve zaman aşımı yedek klibe düşer", { todo: true }, async () => {
+test("HTTP hatası, bozuk JSON ve zaman aşımı yedek klibe düşer", async () => {
   const llm = await istemci({ timeoutMs: 150 });
   const durumlar = [
     [(res) => { res.statusCode = 429; res.end("{}"); }, /HTTP 429/],
@@ -62,7 +62,7 @@ test("HTTP hatası, bozuk JSON ve zaman aşımı yedek klibe düşer", { todo: t
   }
 });
 
-test("anahtar yoksa istemci kurulmaz", { todo: true }, async () => {
+test("anahtar yoksa istemci kurulmaz", async () => {
   const { ortamdan } = await import("../src/llm.js");
   assert.equal(ortamdan({}), undefined);
   assert.equal(typeof ortamdan({ OPENROUTER_API_KEY: "x" }), "function");
