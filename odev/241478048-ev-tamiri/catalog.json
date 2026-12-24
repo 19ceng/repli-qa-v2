@@ -154,11 +154,10 @@
       ],
       "keywords": [
         "petek hava",
-        "petegin hava",
         "purjor",
         "petek yarisi",
         "petek ustu soguk",
-        "petegin ustu soguk",
+        "petek ust soguk",
         "ustu soguk",
         "radyator hava"
       ]
@@ -184,8 +183,7 @@
         "petek alti",
         "alt kismi isinmiyor",
         "petek temizl",
-        "alti soguk",
-        "petegin alti"
+        "alti soguk"
       ]
     },
     {
@@ -234,6 +232,7 @@
         "kombi su almiyor",
         "su almiyor",
         "bar yukselmiyor",
+        "ibre yukselmiyor",
         "doldurma muslugu"
       ]
     },
@@ -281,6 +280,7 @@
       ],
       "keywords": [
         "sigorta at",
+        "sigorta surekli at",
         "salter at",
         "sigorta tutmuyor",
         "sigorta kalkmiyor",
@@ -356,6 +356,7 @@
         "priz kablo",
         "topraklama",
         "sari kablo",
+        "sari yesil kablo",
         "kablo renk",
         "faz notr"
       ]
@@ -457,7 +458,7 @@
       "keywords": [
         "delik kapat",
         "duvardaki delik",
-        "dubel deligi",
+        "dubel delik",
         "civi deligi",
         "delik doldur"
       ]

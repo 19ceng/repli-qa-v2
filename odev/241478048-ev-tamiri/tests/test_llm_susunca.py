@@ -15,7 +15,7 @@ CAT = json.loads((Path(__file__).resolve().parent.parent / "catalog.json").read_
     ("peteğimin üst kısmı soğuk", "PETEK_HAVA_01"),                  # k -> ğ yumuşaması
     ("musluğumuz damlatıyor", "MUSLUK_CONTA_01"),
     ("duvardaki dübel deliklerini kapatmak istiyorum", "DUVAR_DELIK_01"),
-    ("kombiye su basıyorum ibre yükselmiyor", "KOMBI_SU_ALMIYOR_01"),
+    ("kombiyi doldurmaya çalışıyorum ama ibre yükselmiyor", "KOMBI_SU_ALMIYOR_01"),
     ("prizdeki sarı yeşil kablo nereye bağlanır", "PRIZ_KABLO_01"),
     ("sigortam sürekli atıyor", "SIGORTA_ATIYOR_01"),
 ])
@@ -34,3 +34,9 @@ def test_spor_sorusu_llmsiz_konu_disi(q, fake_llm):
 def test_nereden_sizdigi_belli_degilse_sorulur(q, fake_llm):
     d = router.route(q, CAT, llm=fake_llm({"clip_id": "KOMBI_BASINC_01", "confidence": 0.85, "reason": "tahmin"}))
     assert d["clip_id"] == "FALLBACK_BELIRSIZ", d
+
+
+@pytest.mark.parametrize("q,tehlike", [("kombiye su basıyorum ama düşüyor", False), ("kombiye su bastım yine düştü", False),
+                                       ("evi su basıyor", True), ("bodrumu su bastı", True)])
+def test_kombiye_su_basmak_su_baskini_degildir(q, tehlike):
+    assert router.route(q, CAT)["reason"].startswith("Tehlikeli durum (su)") is tehlike

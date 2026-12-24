@@ -89,7 +89,7 @@ DANGER = [(kind, re.compile(p)) for kind, p in [
     ("yangin", r"yangin|alev al|alevler"),
     ("elektrik", r"(kablo|priz|sigorta|pano|fis)\w* .*(yaniyor|duman|alev|kivilcim|yanik koku|eriy)"),
     ("elektrik", r"(elektrik|akim) (carpti|carpmasi|carpiyor)|beni carpti"),
-    ("su", r"boru\w* patla|su bas(ti|iyor)|tavandan su (akiyor|fiskir|bosal)|su fiskiriyor"),
+    ("su", r"boru\w* patla|su bas(ti|iyor)\b|tavandan su (akiyor|fiskir|bosal)|su fiskiriyor"),
     ("yapi", r"tavan\w* (cokuyor|coktu|cokecek|sarkiyor|sarkma)"),
     ("yapi", r"(kolon|kiris|tasiyici)\w* .*catla|deprem\w* .*(catla|hasar|yikil)"),
 ]]
@@ -109,7 +109,7 @@ MODEL_REASON = "Modele özel tamir/kurulum: bu iş için katalogda yalnızca {} 
 # Bariz konu dışı (LLM'e gitmeden; ücretsiz model 429 verse de doğru yanıt) -> video açılmaz, usta "alanım değil" der
 OFFTOPIC = [(k, re.compile(p)) for k, p in [
     ("yemek", r"\b(tarif\w*|yemek tarif\w*|kek|pasta\w*|kurabiye\w*|borek\w*|corba\w*|pilav\w*|makarna\w*|ekmek\w*|menemen|ne pisir\w*)\b"),
-    ("spor", r"\b(mac|maci\w*|macta|maclar\w*|futbol\w*|basketbol\w*|skor\w*|super lig\w*)\b"),
+    ("spor", r"\b(mac|maci\w*|macta|maclar\w*|futbol\w*|basketbol\w*|skor\w*|super lig\w*|galatasaray\w*|fenerbahce\w*|besiktas\w*|trabzonspor\w*|kac kac)\b"),
     ("saglik", r"\b(bas\w* agri\w*|ilac\w*|doktor\w*|hastalik\w*|grip\w*)\b"),
     ("ders", r"\b(odev\w*|matematik\w*|sinav\w*|kod yaz\w*|python\w*)\b"),
     ("hava", r"\b(hava durumu\w*|yagmur yagacak\w*)\b"),
@@ -120,6 +120,7 @@ OFFTOPIC_REASON = "Konu dışı ({}): ev tamiri değil; video açılmadı."
 VAGUE = [re.compile(p) for p in [
     r"^(evde |evimde )?(bir ?seyler?|bir ?sey|bir sorun|sorun|ariza|bir ariza)( var| ters gidiyor| bozuldu| oldu| cikti)\b",
     r"^(evde |evimde )?(bir ?seyler?|bir ?sey) (ters|bozuk|calismiyor)",
+    r"^su (sizdir|siziyor|akit|kacir)\w*$",   # neyin sızdırdığı yazılmamış
 ]]
 
 # Yalnızca yer/cihaz adı + dolgu sözcükleri ("banyoda sorun var", "kombi") -> triyaj o odadan başlar
@@ -170,14 +171,19 @@ def guard(norm: str, catalog: dict) -> Optional[tuple[str, str]]:
 MAX_GAP = 1  # çok kelimeli anahtar ifadede araya en fazla 1 kelime girebilir
 
 
+def _stem(tok: str, w: str) -> bool:
+    """Kelime başı eşleşmesi; sondaki k ek alınca ğ olur (petek -> peteği, musluk -> musluğu)."""
+    return tok.startswith(w) or (len(w) > 3 and w[-1] == "k" and tok.startswith(w[:-1] + "g"))
+
+
 def keyword_hit(kw: str, toks: list[str]) -> bool:
     words = kw.split()
     for i, t in enumerate(toks):
-        if not t.startswith(words[0]):
+        if not _stem(t, words[0]):
             continue
         pos, ok = i, True
         for w in words[1:]:
-            nxt = next((j for j in range(pos + 1, min(len(toks), pos + 2 + MAX_GAP)) if toks[j].startswith(w)), None)
+            nxt = next((j for j in range(pos + 1, min(len(toks), pos + 2 + MAX_GAP)) if _stem(toks[j], w)), None)
             if nxt is None:
                 ok = False
                 break
