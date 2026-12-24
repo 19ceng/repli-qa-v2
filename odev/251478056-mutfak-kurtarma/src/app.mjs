@@ -26,7 +26,11 @@ const EXAMPLES = ['Pilavım lapa oldu', 'Yemeğe fazla tuz kaçtı', 'Kekim hiç
 
 const catalog = await (await fetch('catalog.json')).json();
 const router = createRouter(catalog);
-const API = window.MUTFAK_API ?? (location.hostname.endsWith('.vercel.app') ? '/api/route' : null);
+// Vercel'de aynı alan adındaki fonksiyon; GitHub Pages kopyasında Vercel fonksiyonu çapraz kaynaktan çağrılır.
+// (*.vercel.app bazı Türkiye ağlarında erişime kapalı; o zaman karar tarayıcıda Aşama 1 ile verilir.)
+const API = window.MUTFAK_API ?? (location.hostname.endsWith('.vercel.app') ? '/api/route'
+  : location.hostname.endsWith('github.io') ? 'https://mutfak-kurtarma.vercel.app/api/route' : null);
+const API_TIMEOUT_MS = 3500;
 
 // ---------- YouTube oynatıcı ----------
 let player;
@@ -50,7 +54,10 @@ const fmt = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 async function decide(query) {
   if (API) {
     try {
-      const res = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ query }) });
+      const res = await fetch(API, {
+        method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ query }),
+        signal: AbortSignal.timeout(API_TIMEOUT_MS),
+      });
       if (res.ok) return { ...(await res.json()), via: 'sunucu' };
     } catch { /* sunucuya ulaşılamadı → tarayıcıda Aşama 1 */ }
   }

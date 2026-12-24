@@ -5,3 +5,5 @@ __pycache__/
 
 # Vercel CLI yerel bağlantı klasörü
 .vercel
+
+.env.local
