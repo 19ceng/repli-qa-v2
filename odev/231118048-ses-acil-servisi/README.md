@@ -20,7 +20,7 @@ npm start              # http://localhost:3000
 | `npm run eval` | Altın ve ayrılmış seti ölçer, `eval_report.md` yazar |
 | `npm run eval -- --compare google/gemini-2.5-flash-lite` | İkinci modeli aynı setlerde kıyaslar |
 
-Ücretsiz Gemini katmanında dakika sınırına takılmamak için ölçümden önce `EVAL_DELAY_MS=5000` verin.
+Ücretsiz bir OpenRouter modeli için `.env` dosyasında `LLM_MODEL=nvidia/nemotron-3.5-super-vl:free` yazın. Ücretsiz katmanlarda dakika sınırına takılmamak için ölçümden önce `EVAL_DELAY_MS=2500` verin.
 
 ## Nasıl çalışır?
 
@@ -56,11 +56,12 @@ git config core.hooksPath odev/231118048-ses-acil-servisi/tools/hooks
 
 ## Yayınlama (Vercel)
 
-Bu klasörde `npx vercel --prod` çalıştırın, sonra Vercel projesinin ortam değişkenlerine `OPENROUTER_API_KEY` ya da `GEMINI_API_KEY` ekleyip yeniden yayınlayın. Anahtar yalnızca sunucu fonksiyonunda okunur, tarayıcıya gitmez. Uç nokta herkese açık olduğu için anahtara düşük bir harcama sınırı koyun.
+Bu klasörde `npx vercel --prod` çalıştırın, sonra Vercel projesinin ortam değişkenlerine `OPENROUTER_API_KEY` ya da `GEMINI_API_KEY` ekleyip (ücretsiz model için `LLM_MODEL` de) yeniden yayınlayın. Anahtar yalnızca sunucu fonksiyonunda okunur, tarayıcıya gitmez. Uç nokta herkese açık olduğu için anahtara düşük bir harcama sınırı koyun.
 
 ## Bilinen sınırlar
 
-- **LLM katmanı gerçek bir modelle henüz ölçülmedi.** Yalnızca yerel sahte sağlayıcıyla (başarılı yanıt, 429, bozuk JSON, zaman aşımı) test edildi.
+- LLM katmanı tek bir ücretsiz modelle (`nvidia/nemotron-3.5-super-vl:free`) ve bir kez ölçüldü: ayrılmış sette doğruluk %54'ten %96'ya çıktı (23/24). Varsayılan ücretli model (`qwen/qwen3-30b-a3b-instruct-2507`) ölçülmedi.
+- Ücretsiz model yavaşlayabiliyor: 18 çağrının 3'ü 2 saniyelik sınırı aştı ve yedek klibe düştü. Günlük ücretsiz istek sınırı dolunca da kararsız sorular yedeğe düşer.
 - Yalnız anahtar kelimeyle altın sette %100, ayrılmış sette %54 doğruluk var. İlk sayı iyimserdir: kurallar o set görülerek yazıldı. Ayrılmış sette kaçan 11 sorunun hepsi yedek klibe düştü, yanlış klip oynamadı. Ayrıntı: [eval_report.md](eval_report.md).
 - Anahtar kelime katmanındaki `confidence` (0,9) sabit bir değerdir, ölçülmüş olasılık değildir.
 - Video sahibi videoyu siler ya da gömmeyi kapatırsa klip açılmaz; arayüz kaynak bağlantısına yönlendirir.
