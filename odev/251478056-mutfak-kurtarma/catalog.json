@@ -1,0 +1,385 @@
+{
+  "domain": "Mutfak Acil Servisi v2 — bozulan yemeği kurtarma",
+  "language": "tr",
+  "transcript_note": "YouTube Türkçe otomatik altyazısından (MAK_01: kanalın kendi altyazısı) klip aralığına göre kesildi; noktalama yok, küçük tanıma hataları olabilir.",
+  "clips": [
+    {
+      "clip_id": "TUZ_01",
+      "category": "tuz",
+      "title": "Sulu yemeğe tuz kaçtı: içine soyulmuş patates at",
+      "source_url": "https://www.youtube.com/watch?v=ftH6UuC00bM&t=2s",
+      "video_id": "ftH6UuC00bM",
+      "channel": "24Kitchen Türkiye",
+      "start_s": 2,
+      "end_s": 27,
+      "transcript": "evinizde pişirdiğiniz çorbaları ya da herhangi bir sulu yemeği çok tuzlu yaptığınızı düşünüyorsanız yapabileceğiniz çok kolay bir şey var Bir tane patates alıp onu güzelce Soyun ve yemeğinizin veya çorbanız içerisine bırakın birkaç dakika orada dinlendirdikten sonra içerisinden çıkartın patatesin yapacağı şey o fazla attığınız tuzu kendi içerisine çekecek ve tekrar yemeğinizi istediğiniz leziz noktaya taşıyabileceğiniz",
+      "tags": [
+        "tuzlu",
+        "tuz kaçtı",
+        "patates",
+        "sulu yemek",
+        "çorba"
+      ]
+    },
+    {
+      "clip_id": "TUZ_02",
+      "category": "tuz",
+      "title": "Zeytinyağlı ya da pilav tuzlu oldu: kesme şeker; çorbada süt",
+      "source_url": "https://www.youtube.com/watch?v=eCyELudg12E&t=48s",
+      "video_id": "eCyELudg12E",
+      "channel": "yemektarifi.com",
+      "start_s": 48,
+      "end_s": 85,
+      "transcript": "kesme şeker zeytinyağlı yemeklerin ve pilavların kurtarıcısı olan bu yöntem tam anlamıyla tadı dengelemek için birebir eklenen tuz oranıyla doğru orantılı olarak tadı nötralize etme Garanti Ayrıca tadını değiştireceğini düşünüyorsanız en güzel zeytinyağlı yemeklerin hafif tatlı tadının damakta bıraktığı güzelliği düşünüp bu fikirden vazgeçebilirsiniz süt Bu yöntem için en uygun yemek turu çorbalarda su eklemek tuz yoğunluğunu seyrel tebil ancak aynı oranda yemeğin tadını da etkileyeceği için daha yoğun kıvamlı süte şans vermek kolayca sorununuzun çözülmesine yardımcı",
+      "tags": [
+        "tuzlu",
+        "zeytinyağlı",
+        "pilav",
+        "kesme şeker",
+        "süt"
+      ]
+    },
+    {
+      "clip_id": "TUZ_03",
+      "category": "tuz",
+      "title": "Çorba tuzlu oldu: patates, pirinç ya da süt ekle",
+      "source_url": "https://www.youtube.com/watch?v=FD9wOdNYZSo&t=27s",
+      "video_id": "FD9wOdNYZSo",
+      "channel": "Lezzet",
+      "start_s": 27,
+      "end_s": 76,
+      "transcript": "sadece tuzu biraz fazla kaçırdınız bu yapmanız gereken üç yöntemden bahsedeceğim ilk olarak yaptığınız çorba bir sebze çorbası İsa ya da mercimek gibi işin sonunda blenderdan geçecek bir çorbaya patates Bu yöntem için mükemmeldir patates fazla tuzu çekecektir ve bu sayede çorbanız Fazla tuzlu olmayacaktır ikinci yöntem ise pirinç yöntemi Eğer bir yoğurt çorbası yapıyorsanız ya da karışık bir bakliyat çorbanız varsa ekleyeceğiniz pirinç fazla tuzu çekecektir size önereceğimiz üncü yöntem ise süt yöntemi süt Hem çorbanıza kremamsı bir tat katacak hem de fazla tuzu alacaktır Tabii bu yöntemlerin yanı sıra çorbanıza ekstra su ekleyebilir ya da içerisinde kullandığınız ana malzemelerden birinin miktarını artırabilirsiniz Bu sayede çorbanızı çöpe dökmeye gerek yok hepiniz",
+      "tags": [
+        "tuzlu çorba",
+        "mercimek",
+        "yoğurt çorbası",
+        "pirinç",
+        "süt"
+      ]
+    },
+    {
+      "clip_id": "PLV_01",
+      "category": "pilav_makarna",
+      "title": "Pilav lapa oluyor: karıştırmayı bırak, kağıt havlu ve kısık ateş",
+      "source_url": "https://www.youtube.com/watch?v=A9_qKLGTNh8&t=113s",
+      "video_id": "A9_qKLGTNh8",
+      "channel": "FİSUN YILMAZ",
+      "start_s": 113,
+      "end_s": 143,
+      "transcript": "aşamasında lapa olacağını fark ederseniz kurtarma şansı oldukça yüksektir. Yani pilavın suyunun fazla kaçtığını anladığınız an karıştırmayı bırakın ve üzerine kağıt havlu koyup tencerenin kapağını kapatın ve ocağın altını en kısığa getirin. Bu şekilde kapağını bir daha hiç açmayarak suyunu azar azar çekmesini sağlayın. Ardından yine kapağını hiç açmayarak oda sıcaklığında dinlendirin. İşte bu birkaç",
+      "tags": [
+        "lapa pilav",
+        "suyu fazla",
+        "pirinç",
+        "kurtarma"
+      ]
+    },
+    {
+      "clip_id": "PLV_02",
+      "category": "pilav_makarna",
+      "title": "Pilav neden lapa olur: ölçü ve bekletme süresi",
+      "source_url": "https://www.youtube.com/watch?v=A9_qKLGTNh8&t=49s",
+      "video_id": "A9_qKLGTNh8",
+      "channel": "FİSUN YILMAZ",
+      "start_s": 49,
+      "end_s": 83,
+      "transcript": "Pilav yaparken ölçü kullanmak şart. Aksi takdirde pilavın lapa olması kaçınılmaz. Bu kesin ölçü pirincin türüne göre bir bardak pirince 1,5 bardak ya da 2 bardak su miktarındadır. Pirinç i pişirmeden önce tuzlu suyun içerisinde bekletiriz. [müzik] Bu yöntem pirinçlerin kırılmamasını ve pilavın daha kolay pişmesini sağlar. Ancak pirinçleri suda uzun süre tutmak da pilavın lapa olmasını sağlayan başka",
+      "tags": [
+        "lapa pilav",
+        "ölçü",
+        "pirinç",
+        "neden"
+      ]
+    },
+    {
+      "clip_id": "MAK_01",
+      "category": "pilav_makarna",
+      "title": "Makarna birbirine yapıştı: süzünce soğuk su ya da tereyağı",
+      "source_url": "https://www.youtube.com/watch?v=dEVKXhNU6As&t=132s",
+      "video_id": "dEVKXhNU6As",
+      "channel": "Serkan'ın Mutfağı",
+      "start_s": 132,
+      "end_s": 191,
+      "transcript": "bekleyeceksiniz soğuk sudan diye benim bekleme sürem olmadığı için e tencerem 2 yemek kaşığı tereyağı şimdi ilave ediyorum margarin de yağı en sağlıklısı Şu an için tereyağı gözüküyor makarnamı da ilave ettim şimdi güzelce karıştırıyorum sade güzel Ocağımı da en kısık ateşe aldım karıştırdıktan sonra hazır hale hiçbir şekilde birbirine yapışmadı çünkü",
+      "tags": [
+        "makarna",
+        "yapıştı",
+        "haşlama",
+        "tereyağı"
+      ]
+    },
+    {
+      "clip_id": "KEK_01",
+      "category": "kek",
+      "title": "Kekin ortası çöktü: kabartıcı fazla geldi",
+      "source_url": "https://www.youtube.com/watch?v=vY1doDdCRM4&t=10s",
+      "video_id": "vY1doDdCRM4",
+      "channel": "Şef Özge Köse",
+      "start_s": 10,
+      "end_s": 61,
+      "transcript": "konuşacağız. Bir kek yaptınız veya bir pandispanya yaptınız ve fırına attınız. Her şey yolunda gidiyordu. Tam fırından çıkarmaya yakın veya fırından çıkardığınız anda kekinizin veya pandispanyanızın ortası çöktü. Bu çok olan bir şey ve bunun tek bir sebebi var. O da kabartma elemanı diye yazacağım ama bunun ne demek olduğunu anlatacağım şimdi. Elemanı fazla geliyor. Kabartma elemanı dediğim şey karbonat olabilir, kabartma tozu olabilir veya çırpma işlemi olabilir. Bunlardan birinin fazlalığıdır bu deformasyonu yapacak olan şey. Reçetenizi tekrar bir gözden geçirin.",
+      "tags": [
+        "kek",
+        "ortası çöktü",
+        "pandispanya",
+        "kabartma tozu",
+        "karbonat"
+      ]
+    },
+    {
+      "clip_id": "KEK_02",
+      "category": "kek",
+      "title": "Kek fırından çıkınca söndü: soğuk fırın, soğuk malzeme, kapak",
+      "source_url": "https://www.youtube.com/watch?v=QsGKH3wdmTA&t=14s",
+      "video_id": "QsGKH3wdmTA",
+      "channel": "yemektarifi.com",
+      "start_s": 14,
+      "end_s": 58,
+      "transcript": "Keki fırından aldıktan sonra çökmemesi için kek tarifini uygularken dikkat etmeniz gereken önemli püf noktaları Bugün sizlerle paylaşıyoruz Öncelikle kek tarifinizi hazırlamaya başlamadan önce mutlaka fırınınızı tarihte belirtilen derecede ısıtmaya başlayın soğuk fırına kek pişirmeye çalıştığınızda kekin sönmesi gibi bir durumla karşılaşabilirsiniz mutlaka kullanacağınız tüm malzemelerin oda sıcaklığında kullanılmasına dikkat edin özellikle sıvıların çok soğuk kullanılması Kekin sönmesine neden olabilir kekin içinin pişip pişmediğini anlayabilmek için içerisine çatal ya da bıçak batırıldığında Kekin sönmesine neden olabilirsiniz Bu nedenle kürdan testi uygulamanız öneririz kek pişerken sık sık kapağını açmayın ve ısı değişikliği nedeniyle kekinizi söndürmeyin kekiniz fırında tam",
+      "tags": [
+        "kek",
+        "söndü",
+        "fırın",
+        "kapak açmak"
+      ]
+    },
+    {
+      "clip_id": "KEK_03",
+      "category": "kek",
+      "title": "Kek kabarmadı: oda sıcaklığı, çırpma, eleme, ısıtılmış fırın",
+      "source_url": "https://www.youtube.com/watch?v=2fAu-e7ZJvc&t=17s",
+      "video_id": "2fAu-e7ZJvc",
+      "channel": "Merhaba Hayat Kanal 7",
+      "start_s": 17,
+      "end_s": 57,
+      "transcript": "çok kolay püf noktaları vereceğim size. Birincisi bütün malzemeler oda sıcaklığında olmalı. Koyacağınız yağ, koyacağınız yumurta, içine ilave edeceğiniz kuru meyveler kadar hepsi oda sıcaklığında olmalı. Bu birinci kural. İkincisi yumurta ile şekeri çok güzel çırpmanız lazım ki kekiniz kabarsın. Üçüncüsü muhakkak unu, kabartma tozunu, vanilyayı, kakaoyu muhakkak elemelisiniz. Elerseniz gözenekleri havalanır, çok daha güzel kabarır kekiniz. Eee, bir de önceden ısıtılmış bir fırında pişirmek de keke önemlidir.",
+      "tags": [
+        "kek",
+        "kabarmadı",
+        "çırpma",
+        "un eleme"
+      ]
+    },
+    {
+      "clip_id": "YAN_01",
+      "category": "yanik",
+      "title": "Yemeğe yanık tadı sindi: yanık kısmı ayır, sos ya da su ekle",
+      "source_url": "https://www.youtube.com/watch?v=Lp-8ber15vE&t=0s",
+      "video_id": "Lp-8ber15vE",
+      "channel": "Kocakarı TV",
+      "start_s": 0,
+      "end_s": 30,
+      "transcript": "Yemeğin yanık kısmını kaşıkla çıkararak yanık tadını hafifletebilirsiniz. Bu yöntemle yanık tadı diğer malzemelerle karışmaz ve yemeğin lezzeti korunur. Yanık tadını maskelemek için yemeğe baharat veya sos ekleyebilirsiniz. Örneğin biraz acı veya tatlı sos eklemek yanık tadını gizleyebilir ve yemeğin lezzetini artırabilir. Yemeğe biraz su veya tavuk suyu ekleyerek yanık tadını hafifletebilirsiniz. Bu yöntemle yemeğin suyunun tadı diğer malzemelerle karışarak lezzetlenir ve yanık tadı azalır. Yanık tadını",
+      "tags": [
+        "yanık tadı",
+        "yemek yandı",
+        "dibi tuttu",
+        "koku"
+      ]
+    },
+    {
+      "clip_id": "YAN_02",
+      "category": "yanik",
+      "title": "Tencerenin dibi yandı: sirke ve karbonatla kaynat",
+      "source_url": "https://www.youtube.com/watch?v=5xxuGhz2mLc&t=14s",
+      "video_id": "5xxuGhz2mLc",
+      "channel": "Sevilay ile Pratik Bilgiler",
+      "start_s": 14,
+      "end_s": 62,
+      "transcript": "Dün kızıma buhar sepetinde meyve haşlamıştım. Buhar sepetine çok az koyduğunuz için suyu eğer unutursanız böyle dibi hemen tutuyor. O yüzden dikkatli olmak gerekiyor. Şimdi dibinin şöyle yanıkların üstünü kaplayacak kadar sirke döküyorum. Elma, üzüm fark etmez. Karbonat dökeceğim. Limon tuzu koyanlar da oluyormuş. Ben karbonatla yapıyorum bu işlemi. Şöyle karbonatını da şöyle bir kaşık karbonat. Geri kalan kısmına da şöyle su koyuyorum birazcık. Ve açıyorum altını güzelce kaynamaya",
+      "tags": [
+        "tencere",
+        "dibi tuttu",
+        "yanmış tencere",
+        "temizlik"
+      ]
+    },
+    {
+      "clip_id": "YGT_01",
+      "category": "yogurt",
+      "title": "Yoğurt çorbası kesildi: un ve yoğurtla yeniden bağla",
+      "source_url": "https://www.youtube.com/watch?v=i9hTX7mUl7A&t=9s",
+      "video_id": "i9hTX7mUl7A",
+      "channel": "Arzu",
+      "start_s": 9,
+      "end_s": 60,
+      "transcript": "yayla çorbası. Eee kesildi çorbam. Biraz fazla kaynattım. Eee çorbam kesildi. Şimdi bunun eee kurtarmasını yapacağız. Bununla ilgili de sizlere bir video çekmek istedim. Eee içerisine ben eee kesme eee hamur koymuştum. Onu süzdüm. Eee şu anda o eee süzekte bekliyor. Şu an sadece sıvı olan eee karışım tencerenin içerisinde. Şimdi devam edelim. Arkadaşlar şöyle derin bir kaba eee bir yemek kaşığı un aldım. Ardından da şöyle iki kaşık yoğurt ekleyeceğim. Şimdi bunu güzelce homojen bir şekilde karıştıracağım arkadaşlar. Arkadaşlar şu şekilde gördüğünüz gibi",
+      "tags": [
+        "yoğurt çorbası",
+        "yayla",
+        "kesildi",
+        "kurtarma"
+      ]
+    },
+    {
+      "clip_id": "YGT_02",
+      "category": "yogurt",
+      "title": "Yoğurt kesilmesin: karışımı sıcak suyla ılıtarak ekle",
+      "source_url": "https://www.youtube.com/watch?v=ZIaOsa3TXOU&t=64s",
+      "video_id": "ZIaOsa3TXOU",
+      "channel": "Hobbyolog ",
+      "start_s": 64,
+      "end_s": 105,
+      "transcript": "Hepsini tencerede karıştırıp koyulaşıncaya kadar pişirdiklerini görüyorum ama yoğurdun kesilme riski de var o şekilde. Çünkü pirinci falan içine şey olarak atıyoruz. Kaynama aşamasında yoğurt kesilebilir. Ben bu şekilde yapıyorum. Daha iyi oluyor. Şimdi yoğurdu, unu, yumurtayı karıştırdığım kaba bir miktar haşlanmış pirincin suyundan alıyorum tenceredeki sudan. Biraz ılıtacağım yoğurdu. Daha sonra içine ekleyeceğim. Eğer soğuk halde direkt tencerenin içine dökerseniz yoğurt yine kesilebilir. Şimdi karışımı yavaş yavaş tencereye",
+      "tags": [
+        "yoğurt",
+        "kesilmesin",
+        "ılıtma",
+        "terbiye"
+      ]
+    },
+    {
+      "clip_id": "SUL_01",
+      "category": "kivam",
+      "title": "Çorba sulu oldu: uzun kaynatma yerine blender",
+      "source_url": "https://www.youtube.com/watch?v=_NHmPKpuViw&t=27s",
+      "video_id": "_NHmPKpuViw",
+      "channel": "FİSUN YILMAZ",
+      "start_s": 27,
+      "end_s": 66,
+      "transcript": "gerektiğinden daha sulu olduysa ne yapmalıyız? Öncelikle panik yapmıyoruz ve birkaç püf noktasıyla sulu olmuş çorbayı tam kıvamında koyulaştırıyoruz. Tabii ki ilk akla gelen çorbayı bir süre daha kaynatarak koyulaştırmak. Ama bu çözümde çorbanın içerisindeki bazı malzemelerin fazla pişmesine ve besin değerini kaybetmesine neden olacaktır. Bunun yerine çorbayı blenderla çırparak koyulaşmasını sağlayabilirsiniz. Biraz taneli kalmasını istiyorsanız çorbanın yarısını blenderdan geçirmeniz",
+      "tags": [
+        "sulu çorba",
+        "kıvam",
+        "blender",
+        "koyulaştırma"
+      ]
+    },
+    {
+      "clip_id": "SUL_02",
+      "category": "kivam",
+      "title": "Sulu yemeği koyulaştır: pirinç, patates, nişasta ya da meyane",
+      "source_url": "https://www.youtube.com/watch?v=_NHmPKpuViw&t=66s",
+      "video_id": "_NHmPKpuViw",
+      "channel": "FİSUN YILMAZ",
+      "start_s": 66,
+      "end_s": 101,
+      "transcript": "yeterli olacaktır. Uygulayacağınız bir diğer yöntem ise pirinç, şehriye, nohut, mercimek gibi ürünleri başka bir yerde haşlayıp çorbaya ekleyerek de kıvamının koyulaşmasını sağlayabilirsiniz. Patatesleri ufak parçalar halinde doğrayıp çorbanıza ekledikten sonra 20 dakika kadar kısık ateşte pişirmek de başka bir seçenek olabilir. Soğuk suda azıcık nişasta eriterek çorbaya ilave edebilir ya da un ve yağ ile meyan yaparak çorbaya ekleyebilir ve bu şekilde de kıvamını koyulaştırabilirsiniz.",
+      "tags": [
+        "sulu",
+        "kıvam",
+        "nişasta",
+        "un",
+        "meyane"
+      ]
+    },
+    {
+      "clip_id": "ACI_01",
+      "category": "aci",
+      "title": "Yemeğin acısı kaçtı: yağ, limon ya da patates",
+      "source_url": "https://www.youtube.com/watch?v=0SYJpiRK2Hk&t=43s",
+      "video_id": "0SYJpiRK2Hk",
+      "channel": "yemektarifi.com",
+      "start_s": 43,
+      "end_s": 94,
+      "transcript": "acı olan çorbayı kurtarmanın yolu sıvı yağdan geçiyor Bir bardağın yarısını sıvı yağ ile doldurun ve çorbayı ekleyin şimdi yağın çorbanın yüzeyine çıkmasını bekleyin yağ yüzeye çıktığında bir kaşık yardımıyla onu alın acı tat yağla birlikte gitmiş olacak acısı fazla kaçmış yemeğin tadını dengelemek ve acıyı azaltmak için limondan da yardım alabilirsiniz Çay bardağının dörtte birine denk gelen limon suyu bu noktada yeterli olacaktır pişen yemeğinizde Limon suyunu ekledikten sonra artık içinizi rahatlayabilir tuzlu ve yağlı yemekleri kurtarma görevini üstlenen patates söz konusu fazla acı yemekleri olduğunda da iş başında bir patatesi ya da tencerenin büyüklüğüne göre birkaç patatesi parçalara bölün ve yemeğin içine atın patates acıyı içine hapsedecektir yemek piştikten sonra patatesleri Dilerseniz içinden alabilirsiniz",
+      "tags": [
+        "acı",
+        "pul biber",
+        "acısı fazla",
+        "limon",
+        "patates"
+      ]
+    },
+    {
+      "clip_id": "ACI_02",
+      "category": "aci",
+      "title": "Acıyı azalt: pirinç, krema ya da havuç",
+      "source_url": "https://www.youtube.com/watch?v=0SYJpiRK2Hk&t=94s",
+      "video_id": "0SYJpiRK2Hk",
+      "channel": "yemektarifi.com",
+      "start_s": 94,
+      "end_s": 130,
+      "transcript": "bir diğer kurtarıcımız ise pirinç sıcak suda 10 dakika kadar bekletilmiş bir fincan pirinci yemeği ya da çorbaya katarak acılığını çekmesini sağlayabilirsiniz terbiyeli yemekler içinse krema ön planda Eğer yemeğiniz terbiyeli soslar yapılan bir yemekse içine krema ya da krem şanti ekleyebilirsiniz bu miktarın yemeğin tadını bozmayacak kıvamda olmasına dikkat edin yemeğin uygunluğuna göre havucu da acılığı azaltmak için kullanabilirsiniz şekerli bir sebze olan havucu küp küp doğrayıp yemeye eklediğinizde içindeki acı tadı dengeleyecektir",
+      "tags": [
+        "acı",
+        "krema",
+        "havuç",
+        "pirinç"
+      ]
+    },
+    {
+      "clip_id": "YUM_01",
+      "category": "yumurta",
+      "title": "Haşlanmış yumurta soyulmuyor: karbonat, tuz ve soğuk su",
+      "source_url": "https://www.youtube.com/watch?v=Bzr0TZSbq4w&t=23s",
+      "video_id": "Bzr0TZSbq4w",
+      "channel": "Sevilay ile Pratik Bilgiler",
+      "start_s": 23,
+      "end_s": 72,
+      "transcript": "kabuklarını kolay soymak için içine şöyle bir yarım kaşık yarım çay kaşığı kadar karbonat ekleyeceğim şöyle karbonatlı suyu da kaşıkla karıştırıyorum yavaşça bu şekilde karbonat koyarsanız yumurtalarınız kabukları kolay bir şekilde soyulur yumurtalarım kabukları çatlamasın diye üzerine şöyle bir Fiske tuz ekliyorum ve tam 12 dakika bekliyorum Tam 12 dakika oldu ocağımın altını kapatıyorum bir kabın içine soğuk su koydum yine yumurtaların kabuklarının kolay so için soğuk suyun içine atmanız gerekiyor hem kabuklarını kolay bir şekilde soymak için hem de Elimizin yanmaması için şöyle bir dakika kadar soğuk suun içinde bekletiyorum şimdi",
+      "tags": [
+        "yumurta",
+        "soyulmuyor",
+        "kabuk",
+        "haşlama"
+      ]
+    },
+    {
+      "clip_id": "YAG_01",
+      "category": "kizartma",
+      "title": "Kızartırken yağ sıçrıyor: bir tutam tuz ya da ekmek",
+      "source_url": "https://www.youtube.com/watch?v=ZZ4xzMwXBj4&t=66s",
+      "video_id": "ZZ4xzMwXBj4",
+      "channel": "Merhaba Hayat Kanal 7",
+      "start_s": 66,
+      "end_s": 104,
+      "transcript": "Onun haricinde de olur ya işte biberin içinde biraz su kalmıştır ya da patlıcan iyice suyu sıkılmamıştır. Kızartırken pat pat pat diye patlar kaşığınıza, gözünüze, yüzünüze, ağzınıza gelir. Hatta ufak mutfak yaralanmalarına söz konusu olabilir. İçindeki sebzeyi alıyorsunuz bunu önlemek için. Bir tutam tuz. Ya da şöyle hemen bir parça ekmek kopartıyorsunuz. Yağın içine ekmeği atıyorsunuz ve bütün o cısırtyı, bütün suyu ekmek toparlayıveriyor. Efendim bu da mutfakta hayatınızı kolaylaştıracak güzel bir püf",
+      "tags": [
+        "yağ sıçradı",
+        "kızartma",
+        "patlıyor",
+        "ekmek"
+      ]
+    },
+    {
+      "clip_id": "YAG_02",
+      "category": "kizartma",
+      "title": "Yağ patlıyor: ıslak malzemeyi kurulamadan atma",
+      "source_url": "https://www.youtube.com/watch?v=2ezcQ5LiX9g&t=92s",
+      "video_id": "2ezcQ5LiX9g",
+      "channel": "yemektarifi.com",
+      "start_s": 92,
+      "end_s": 117,
+      "transcript": "son püf noktası da en önemli püf noktalarından biri aynı zamanda yağ ıslak bir malzeme atmamaya Özen gösterin Örneğin sebze kızartmak istiyorsunuz sebzeleri yıkayıp pişirmeye hazır hale getirdikten sonra bir kağıt havlu yardımıyla fazla sularından arındırın düzelecek kurutmadan ya atmamaya Özen gösterin aksi taktirde sular yalnızca buluştuğunda patlar ve sıçrar chıllı püf",
+      "tags": [
+        "yağ patladı",
+        "ıslak",
+        "sebze",
+        "kızartma"
+      ]
+    },
+    {
+      "clip_id": "YAG_03",
+      "category": "kizartma",
+      "title": "Kızartma çok yağ çekti: yağ kızmadan atma, tahta kaşık testi",
+      "source_url": "https://www.youtube.com/watch?v=ZZ4xzMwXBj4&t=21s",
+      "video_id": "ZZ4xzMwXBj4",
+      "channel": "Merhaba Hayat Kanal 7",
+      "start_s": 21,
+      "end_s": 64,
+      "transcript": "etrafa sıçrıyor. Mesela onu önlemenin bir püf noktası var ama kızartmayı yapmadan önce yağın kızıp kızmadığı konusunda nasıl bir deneme yapıyorsunuz elinizi yakmadan? Ben kendimle alakalı denediğim ve çok başarılı bulduğum bir püf noktasından bahsetmek istiyorum. Bir tahta kaşık alıyorum. Tahta kaşığı koyduğum tavaya koyduğum yağın ortasına koyuyorum. Böyle bakın böyle minik minik baloncuklar çıkıyorsa artık yağım bir şey kızartmaya hazır anlamına geliyor. Dolayısıyla da mesela bazen biber oluyor, içine biber atıyorsun. Yağ kızmamış yağı emiyor ya da patlıcan bütün yağı emiyor. En kolay formül tahta kaşığı şöyle batırıp evet benim yağım artık kızartma",
+      "tags": [
+        "yağ çekti",
+        "kızartma",
+        "patlıcan",
+        "biber",
+        "yağ kızdı mı"
+      ]
+    }
+  ],
+  "fallback": {
+    "clip_id": "FALLBACK_01",
+    "category": "fallback",
+    "title": "Panik yok: çoğu hatanın bir kurtarma yolu var",
+    "source_url": "https://www.youtube.com/watch?v=i9hTX7mUl7A&t=170s",
+    "video_id": "i9hTX7mUl7A",
+    "channel": "Arzu",
+    "start_s": 170,
+    "end_s": 186,
+    "transcript": "Yani açıkçası kesilince de üzüldüm ama kurtarma yöntemleri var arkadaşlar. Bu şekilde siz de değerlendirebilirsiniz. Dökmek gibi bir durum asla zaten olmasın hayatımızda.",
+    "tags": [
+      "fallback"
+    ]
+  }
+}

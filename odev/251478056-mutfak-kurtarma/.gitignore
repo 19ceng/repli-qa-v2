@@ -1,0 +1,9 @@
+# Gerçek API anahtarı içeren dosya ASLA commit edilmez
+.env
+__pycache__/
+*.pyc
+
+# Vercel CLI yerel bağlantı klasörü
+.vercel
+
+.env.local
