@@ -31,6 +31,10 @@ const router = createRouter(catalog);
 const API = window.MUTFAK_API ?? (location.hostname.endsWith('.vercel.app') ? '/api/route'
   : location.hostname.endsWith('github.io') ? 'https://mutfak-kurtarma.vercel.app/api/route' : null);
 const API_TIMEOUT_MS = 3500;
+// Sunucuya bir kez yoklama: ulaşılamıyorsa (ör. vercel.app engelli ağ) oturum boyunca hiç beklemeden tarayıcıda karar verilir.
+const apiReachable = API
+  ? fetch(`${API}?q=`, { signal: AbortSignal.timeout(3000) }).then((r) => r.ok, () => false)
+  : Promise.resolve(false);
 
 // ---------- YouTube oynatıcı ----------
 let player;
@@ -52,7 +56,7 @@ function show(screen) {
 const fmt = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
 async function decide(query) {
-  if (API) {
+  if (API && await apiReachable) {
     try {
       const res = await fetch(API, {
         method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ query }),
@@ -114,7 +118,7 @@ for (const c of catalog.clips) {
   $('list').append(li);
 }
 $('ask').addEventListener('submit', (e) => { e.preventDefault(); ask($('q').value); });
-window.mutfak = { ask, router };
+window.mutfak = { ask, router, get player() { return player; } };
 
 const pre = new URLSearchParams(location.search).get('q');
 if (pre) { $('q').value = pre; ask(pre); }
