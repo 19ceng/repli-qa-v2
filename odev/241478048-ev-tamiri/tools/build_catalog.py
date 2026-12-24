@@ -35,6 +35,7 @@ VIDEOS = {
     "IJaNXxPu1rc": ("Benim Evim", "Dübel Deliği Kapatma. Duvardaki Büyük Delikler Nasıl Kapatılır?"),
     "RuEnSpt3544": ("RS DekoR", "Duvardaki Çatlak Nasıl Tamir Edilir?"),
     "UtlyMYznDWg": ("KanalD", "Boya yaparken rulo fırça nasıl kullanılmalı? | Ebru Ener ile Yeni Gibi"),
+    "ADX0H8mRApc": ("Hypermiler", "Arçelik 7103 DY Çamaşır Makinesi Pompa Filtresi Kapağı Nasıl Açılır? Su Tahliyesi Nasıl Yapılır?"),
     "gf547BKQnbE": ("nasil.com", "DUVARDAKİ KÜF NASIL GEÇER? KÜF NEDEN OLUR? NASIL TEMİZLENİR?"),
 }
 
@@ -87,6 +88,10 @@ SEGMENTS = [
      ["küf", "rutubet", "çamaşır suyu", "duvar"], ["kuf temizl", "kuf nasil", "kuf gecmiyor", "duvarda kuf", "kararma", "siyah leke"]),
     ("KUF_NEDEN_01", "duvar", "gf547BKQnbE", 14, 59, "Küf neden olur: nem, terleme ve havalandırma",
      ["küf", "nem", "terleme", "havalandırma"], ["kuf neden", "rutubet neden", "duvar terli", "nem", "kuf olusuyor"]),
+    # --- beyaz eşya (modele özel)
+    ("ARCELIK_7103DY_POMPA_01", "beyaz-esya", "ADX0H8mRApc", 15, 67, "Arçelik 7103 DY çamaşır makinesi su boşaltmıyor: pompa filtresini açma",
+     ["Arçelik 7103 DY", "çamaşır makinesi", "pompa filtresi", "su tahliyesi"],
+     ["pompa filtre", "pompa temizl", "pompa kapag", "tahliye filtre", "tahliye pompa", "su bosalt", "su atmiyor", "su tahliye", "alt kapak", "filtre temizl"]),
     # --- fallback (katalogdaki gerçek parçalar)
     ("FALLBACK_BELIRSIZ", "sistem", "z7-5906HO54", 0, 28, "Önce arızanın şeklini tespit etmek gerekir",
      ["belirsiz"], []),
@@ -94,6 +99,15 @@ SEGMENTS = [
      ["kapsam dışı", "uzman"], []),
 ]
 
+
+# Modele özel klipler: yalnızca sorudaki model kodu desenle tutarsa oynar (router.model_ok).
+# "7103" ya da "7103 DY" kabul; ardından gelen başka kısa kod (7103 H, 7103 YD...) farklı modeldir, reddedilir.
+MODELS = {
+    "ARCELIK_7103DY_POMPA_01": {
+        "label": "Arçelik 7103 DY",
+        "pattern": r"\b7103 ?dy\b|\b7103\b(?! (?!(?:su|ne|de|da|te|mi|ve|bu|cok|alt|var)\b)[a-z]{1,3}\b)",
+    },
+}
 
 # Belirsiz sorularda gösterilen SABİT triyaj ağacı (önceden yazıldı; soru anında üretilmez)
 TRIAGE = {
@@ -172,6 +186,8 @@ def main():
                 "source_url": f"https://www.youtube.com/watch?v={vid}", "video_id": vid,
                 "channel": ch, "video_title": vt, "start_s": s, "end_s": e,
                 "transcript": cut(fetch(vid), s, e), "tags": tags, "keywords": kws}
+        if cid in MODELS:
+            clip["model"] = MODELS[cid]
         if cid.startswith("FALLBACK_"):
             clip["fallback"] = True
         clips.append(clip)

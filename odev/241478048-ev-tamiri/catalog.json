@@ -564,6 +564,40 @@
       ]
     },
     {
+      "clip_id": "ARCELIK_7103DY_POMPA_01",
+      "category": "beyaz-esya",
+      "title": "Arçelik 7103 DY çamaşır makinesi su boşaltmıyor: pompa filtresini açma",
+      "source_url": "https://www.youtube.com/watch?v=ADX0H8mRApc",
+      "video_id": "ADX0H8mRApc",
+      "channel": "Hypermiler",
+      "video_title": "Arçelik 7103 DY Çamaşır Makinesi Pompa Filtresi Kapağı Nasıl Açılır? Su Tahliyesi Nasıl Yapılır?",
+      "start_s": 15,
+      "end_s": 67,
+      "transcript": "Öncelikle ilk işimiz fişi prizden çekmek olacak. Fişi prizden çekmeden bu işe başlamayın. Makinenin sağ alt köşesinde bir kapak var. Kapağı açıyoruz. Kapağı açtığımızda bir pompanın koruma kapağı ile karşılaşıyoruz. Saat yönünün tersine doğru şöyle de yapayım, çevirdiğimizde çevirerek kapak bu şekilde açılmış oluyor. Kapağı yavaş açıyoruz çünkü içinden su akıyor. Yavaşça açtıktan sonra görüldüğü gibi kapağı çıkartmış oluyoruz.",
+      "tags": [
+        "Arçelik 7103 DY",
+        "çamaşır makinesi",
+        "pompa filtresi",
+        "su tahliyesi"
+      ],
+      "keywords": [
+        "pompa filtre",
+        "pompa temizl",
+        "pompa kapag",
+        "tahliye filtre",
+        "tahliye pompa",
+        "su bosalt",
+        "su atmiyor",
+        "su tahliye",
+        "alt kapak",
+        "filtre temizl"
+      ],
+      "model": {
+        "label": "Arçelik 7103 DY",
+        "pattern": "\\b7103 ?dy\\b|\\b7103\\b(?! (?!(?:su|ne|de|da|te|mi|ve|bu|cok|alt|var)\\b)[a-z]{1,3}\\b)"
+      }
+    },
+    {
       "clip_id": "FALLBACK_BELIRSIZ",
       "category": "sistem",
       "title": "Önce arızanın şeklini tespit etmek gerekir",

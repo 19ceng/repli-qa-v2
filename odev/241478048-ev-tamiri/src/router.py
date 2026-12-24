@@ -102,6 +102,11 @@ INSTALL_OBJ = re.compile(r"\b(dolab\w*|dolap\w*|gardirob\w*|gardirop\w*|mobilya\
 SYMPTOM = re.compile(r"\b(kacir\w*|sizdir\w*|akit\w*|damla\w*|calismi\w*|calismaz\w*|tikan\w*|isitmi\w*|sogutmu\w*|atiyor|atti|yanmiyor|ses yapiyor|titre\w*|bozul\w*|ariza\w*|lamba\w*|avize\w*|priz\w*)\b")
 INSTALL_REASON = "Modele özel kurulum: her ürünün montajı farklı; video açılmadı, kurulum kılavuzu/üretici videosu önerildi."
 
+# Modele özel tamir klibi (katalogda "model" alanı olan): yalnızca sorudaki model tutuyorsa oynar.
+# Model yazılmamış ya da başka bir modelse yanlış videoyu açmak yerine modeli/kılavuzu soran sabit yanıt verilir.
+MODEL_DEVICE = re.compile(r"\bmakine|\bmakina")
+MODEL_REASON = "Modele özel tamir: bu iş için katalogda yalnızca {} var; sorudaki model bununla eşleşmedi, video açılmadı."
+
 # Bariz konu dışı (LLM'e gitmeden; ücretsiz model 429 verse de doğru yanıt) -> video açılmaz, usta "alanım değil" der
 OFFTOPIC = [(k, re.compile(p)) for k, p in [
     ("yemek", r"\b(tarif\w*|yemek tarif\w*|kek|pasta\w*|kurabiye\w*|borek\w*|corba\w*|pilav\w*|makarna\w*|ekmek\w*|menemen|ne pisir\w*)\b"),
@@ -183,10 +188,19 @@ def keyword_hit(kw: str, toks: list[str]) -> bool:
     return False
 
 
-def keyword_scores(norm: str, catalog: dict) -> list[tuple[str, int, list[str]]]:
+def model_ok(clip: dict, norm: str) -> bool:
+    """Klip bir modele özelse sorudaki model kodu tutmalı; genel kliplerde her zaman doğru."""
+    m = clip.get("model")
+    return not m or bool(re.search(m["pattern"], " ".join(tokens(norm))))
+
+
+def keyword_scores(norm: str, catalog: dict, other_models: bool = False) -> list[tuple[str, int, list[str]]]:
+    """other_models=True: modele özel olup sorudaki modelle TUTMAYAN klipleri puanlar (video açmak için değil)."""
     toks = tokens(norm)
     out = []
     for c in answer_clips(catalog):
+        if model_ok(c, norm) == other_models:
+            continue
         hits = [k for k in c.get("keywords", []) if keyword_hit(normalize(k), toks)]
         score = sum(len(normalize(k).split()) for k in hits)
         if score:
@@ -286,6 +300,11 @@ def _decision(cid, conf, reason, layer, t0, catalog, tokens_=None, cost=0.0) -> 
             "tokens": tokens_ or {"prompt": 0, "completion": 0}, "cost_usd": round(cost, 8)}
 
 
+def _model_miss(cid: str, layer: str, t0, catalog, usage=None, cost=0.0) -> dict:
+    label = next(c for c in catalog["clips"] if c["clip_id"] == cid)["model"]["label"]
+    return _decision(catalog["fallbacks"]["offtopic"], 1.0, MODEL_REASON.format(label), layer, t0, catalog, usage, cost)
+
+
 def route(text: str, catalog: dict, llm=None, timeout_ms: int = DEFAULT_TIMEOUT_MS) -> dict:
     """Asla istisna fırlatmaz; her zaman sözleşmeye uyan bir karar döner."""
     t0 = time.perf_counter()
@@ -303,6 +322,11 @@ def route(text: str, catalog: dict, llm=None, timeout_ms: int = DEFAULT_TIMEOUT_
         if top >= KEYWORD_MIN_SCORE and top - second >= KEYWORD_MIN_MARGIN:
             conf = min(0.95, 0.6 + 0.1 * top)
             return _decision(top_id, conf, "Anahtar kelime: " + ", ".join(hits), "keyword", t0, catalog)
+
+    if MODEL_DEVICE.search(norm):
+        miss = keyword_scores(norm, catalog, other_models=True)
+        if miss and miss[0][1] >= KEYWORD_MIN_SCORE:
+            return _model_miss(miss[0][0], "keyword", t0, catalog)
 
     if llm is None:
         if scores and (len(scores) == 1 or scores[0][1] > scores[1][1]):
@@ -323,6 +347,8 @@ def route(text: str, catalog: dict, llm=None, timeout_ms: int = DEFAULT_TIMEOUT_
     except Exception as e:  # noqa: BLE001 - sistem asla çökmez
         return _decision(fb["unsure"], 0.0, f"LLM çıktısı reddedildi: {e}"[:REASON_MAX], "fallback", t0, catalog, usage, cost)
 
+    if not model_ok(next(c for c in catalog["clips"] if c["clip_id"] == cid), norm):
+        return _model_miss(cid, "llm", t0, catalog, usage, cost)
     if conf < LLM_MIN_CONFIDENCE and cid not in fb.values():
         return _decision(fb["unsure"], conf, f"LLM emin değil ({conf:.2f} < {LLM_MIN_CONFIDENCE}): {cid}", "fallback",
                          t0, catalog, usage, cost)
