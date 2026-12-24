@@ -68,3 +68,17 @@ test("anahtar yoksa istemci kurulmaz", async () => {
   assert.equal(typeof ortamdan({ OPENROUTER_API_KEY: "x" }), "function");
   assert.equal(typeof ortamdan({ GEMINI_API_KEY: "x" }), "function");
 });
+
+test("OpenRouter'da düşünme kapatılır, Gemini'ye bu alan gönderilmez", { todo: true }, async (t) => {
+  const { ortamdan } = await import("../src/llm.js");
+  const govdeler = [];
+  t.mock.method(globalThis, "fetch", async (_, o) => {
+    govdeler.push(JSON.parse(o.body));
+    return Response.json(icerik({ clip_id: "FAZ_TERS_01", confidence: 0.8 }));
+  });
+  await ortamdan({ OPENROUTER_API_KEY: "x" })(SORU);
+  await ortamdan({ GEMINI_API_KEY: "x" })(SORU);
+  // Düşünen modeller 100 token'lık sınırı düşünmeye harcayıp boş yanıt dönüyordu.
+  assert.deepEqual(govdeler[0].reasoning, { enabled: false });
+  assert.ok(!("reasoning" in govdeler[1]));
+});
