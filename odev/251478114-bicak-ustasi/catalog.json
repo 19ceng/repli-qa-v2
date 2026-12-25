@@ -1,0 +1,465 @@
+{
+ "kaynak": "YouTube, Temel Mutfak Teknikleri kanalı (İstanbul Gelişim Üniversitesi)",
+ "not": "transcript alanı, konuşmanın birebir dökümü değil kısa özetidir.",
+ "clips": [
+  {
+   "clip_id": "SOGAN_BRUNOISE",
+   "source_url": "https://www.youtube.com/watch?v=lNHS6u32yN8",
+   "start_s": 0,
+   "end_s": 59,
+   "title": "Yemeklik küp soğan doğrama (brunoise)",
+   "transcript": "Soğan ikiye bölünür, uç kısmı kopmadan çizilir, sonra pençe tutuşuyla küçük küp doğranır.",
+   "tags": [
+    "soğan",
+    "brunoise",
+    "yemeklik",
+    "küp",
+    "ince",
+    "menemen"
+   ]
+  },
+  {
+   "clip_id": "SOGAN_PIYAZLIK",
+   "source_url": "https://www.youtube.com/watch?v=WoHLhsnF46w",
+   "start_s": 0,
+   "end_s": 53,
+   "title": "Piyazlık soğan doğrama (slice)",
+   "transcript": "İkiye kesilen soğan ay şeklinde dilimlenir; ortaya gelince yan çevrilip devam edilir.",
+   "tags": [
+    "soğan",
+    "piyazlık",
+    "piyaz",
+    "slice",
+    "dilim",
+    "halka",
+    "salata"
+   ]
+  },
+  {
+   "clip_id": "SARIMSAK_KIYMA",
+   "source_url": "https://www.youtube.com/watch?v=rRncRtHYP7s",
+   "start_s": 0,
+   "end_s": 36,
+   "title": "Sarımsağı bıçakla kıyma (mince)",
+   "transcript": "Sarımsak önce şeritlenir, sonra üzerinden bıçak tekrar tekrar geçirilerek kıyılır.",
+   "tags": [
+    "sarımsak",
+    "mince",
+    "kıyma",
+    "kıyılmış",
+    "ezme"
+   ]
+  },
+  {
+   "clip_id": "JULIENNE_HAVUC",
+   "source_url": "https://www.youtube.com/watch?v=FTZ5fbo78Eo",
+   "start_s": 0,
+   "end_s": 38,
+   "title": "Havuçtan jülyen kesme",
+   "transcript": "Havuç yaklaşık 10 cm boyunda kesilir, 1 mm dilimlenir, dilimler üst üste konup 1 mm şerit yapılır.",
+   "tags": [
+    "jülyen",
+    "julienne",
+    "havuç",
+    "ince",
+    "şerit",
+    "kibrit"
+   ]
+  },
+  {
+   "clip_id": "BATONNET_HAVUC",
+   "source_url": "https://www.youtube.com/watch?v=SQohNgUapys",
+   "start_s": 0,
+   "end_s": 47,
+   "title": "Havuçtan parmak kesim (batonnet)",
+   "transcript": "8-10 cm havucun altı düzeltilir, 8 mm dilimlenir ve 8 mm çubuklar çıkarılır.",
+   "tags": [
+    "batonnet",
+    "baton",
+    "parmak",
+    "havuç",
+    "çubuk",
+    "kalın"
+   ]
+  },
+  {
+   "clip_id": "KUP_HAVUC",
+   "source_url": "https://www.youtube.com/watch?v=7VD3K1UC__4",
+   "start_s": 3,
+   "end_s": 63,
+   "title": "Havuçtan küp kesme (dice)",
+   "transcript": "Önce çubuk kesilir, sonra çubuklar aynı kalınlıkta doğranarak küçük ve orta boy küp elde edilir.",
+   "tags": [
+    "küp",
+    "dice",
+    "havuç",
+    "kare",
+    "küçük",
+    "orta"
+   ]
+  },
+  {
+   "clip_id": "CHIFFONADE",
+   "source_url": "https://www.youtube.com/watch?v=6dn_yp3QQUw",
+   "start_s": 0,
+   "end_s": 33,
+   "title": "Yeşillikte tütün kıyımı (chiffonade)",
+   "transcript": "Yapraklar kalını alta gelecek şekilde sarılır ve ince ince dilimlenir.",
+   "tags": [
+    "chiffonade",
+    "şifonat",
+    "tütün",
+    "yeşillik",
+    "marul",
+    "fesleğen",
+    "ıspanak",
+    "yaprak",
+    "roka"
+   ]
+  },
+  {
+   "clip_id": "KESKIN_BICAK",
+   "source_url": "https://www.youtube.com/watch?v=6dn_yp3QQUw",
+   "start_s": 33,
+   "end_s": 47,
+   "title": "Yeşillik neden kararır? Kör bıçak",
+   "transcript": "Keskin bıçak yaprağı keser, kör bıçak ezer; ezilen yeşillik çabuk kararır.",
+   "tags": [
+    "keskin",
+    "kör",
+    "kararma",
+    "kararıyor",
+    "ezilme",
+    "bileme"
+   ]
+  },
+  {
+   "clip_id": "PORTAKAL_ZEST",
+   "source_url": "https://www.youtube.com/watch?v=b6K47yJo6QM",
+   "start_s": 0,
+   "end_s": 34,
+   "title": "Portakal kabuğu rendesi (zest)",
+   "transcript": "Aletin ucuyla yalnızca turuncu kısım alınır, acı olan beyaz kısma inilmez.",
+   "tags": [
+    "portakal",
+    "zest",
+    "kabuk",
+    "rende",
+    "turuncu"
+   ]
+  },
+  {
+   "clip_id": "PORTAKAL_FILETO",
+   "source_url": "https://www.youtube.com/watch?v=b6K47yJo6QM",
+   "start_s": 73,
+   "end_s": 104,
+   "title": "Portakaldan zarsız dilim çıkarma (segment)",
+   "transcript": "Soyulmuş portakalda bıçak zarların arasına girer, üçgen biçimde zarsız dilimler çıkar.",
+   "tags": [
+    "portakal",
+    "fileto",
+    "segment",
+    "zarsız",
+    "dilim",
+    "zar"
+   ]
+  },
+  {
+   "clip_id": "PORTAKAL_SOYMA",
+   "source_url": "https://www.youtube.com/watch?v=b6K47yJo6QM",
+   "start_s": 30,
+   "end_s": 75,
+   "title": "Portakalı bıçakla soyma",
+   "transcript": "İki ucu kesilen portakalın kabuğu yuvarlak hatla yavaş yavaş alınır.",
+   "tags": [
+    "portakal",
+    "soyma",
+    "soyulur",
+    "bıçakla"
+   ]
+  },
+  {
+   "clip_id": "DOMATES_SOYMA",
+   "source_url": "https://www.youtube.com/watch?v=cG9j-PsG_w4",
+   "start_s": 0,
+   "end_s": 39,
+   "title": "Domatesi bıçakla soyma",
+   "transcript": "Sap kısmı huni biçiminde çıkarılır, bıçak ileri geri giderken domates çevrilir.",
+   "tags": [
+    "domates",
+    "soyma",
+    "soyulur",
+    "kabuk"
+   ]
+  },
+  {
+   "clip_id": "DOMATES_KONKASE",
+   "source_url": "https://www.youtube.com/watch?v=cG9j-PsG_w4",
+   "start_s": 65,
+   "end_s": 125,
+   "title": "Domates küp doğrama (concassé)",
+   "transcript": "Çekirdeği alınmış etli parçalar 3-4 mm şerit, ardından küp yapılır.",
+   "tags": [
+    "domates",
+    "konkase",
+    "concasse",
+    "küp",
+    "çekirdek"
+   ]
+  },
+  {
+   "clip_id": "LIMON_CICEK",
+   "source_url": "https://www.youtube.com/watch?v=46l4mlyh0OE",
+   "start_s": 0,
+   "end_s": 58,
+   "title": "Çiçek desenli limon dilimi",
+   "transcript": "Kabuğa boydan oluklar açılır, limon halka kesilince kenarı çiçek gibi görünür.",
+   "tags": [
+    "limon",
+    "çiçek",
+    "süs",
+    "dekor",
+    "halka",
+    "oluk"
+   ]
+  },
+  {
+   "clip_id": "BOUQUET_GARNI",
+   "source_url": "https://www.youtube.com/watch?v=tuEGDxqnjw4",
+   "start_s": 0,
+   "end_s": 55,
+   "title": "Bouquet garni hazırlama",
+   "transcript": "Maydanoz sapı, taze kekik, defne ve tane karabiber tülbente sarılıp bağlanır.",
+   "tags": [
+    "bouquet",
+    "garni",
+    "buke",
+    "defne",
+    "kekik",
+    "tülbent",
+    "demet",
+    "otlar"
+   ]
+  },
+  {
+   "clip_id": "ASYA_GARNI",
+   "source_url": "https://www.youtube.com/watch?v=XJkrNDZPtDk",
+   "start_s": 0,
+   "end_s": 34,
+   "title": "Uzak Doğu usulü koku karışımı",
+   "transcript": "Et suyuna limon otu, sarımsak ve zencefil eklenir.",
+   "tags": [
+    "asya",
+    "uzakdoğu",
+    "zencefil",
+    "limonotu",
+    "garni"
+   ]
+  },
+  {
+   "clip_id": "MIREPOIX",
+   "source_url": "https://www.youtube.com/watch?v=7vzpgFCa9IY",
+   "start_s": 0,
+   "end_s": 57,
+   "title": "Mirepoix nedir, nasıl doğranır",
+   "transcript": "Soğan, havuç, pırasa ve kereviz iri doğranarak yemeğe tat veren bir karışım hazırlanır.",
+   "tags": [
+    "mirepoix",
+    "mirpoa",
+    "sebze",
+    "karışım",
+    "pırasa",
+    "kereviz",
+    "iri"
+   ]
+  },
+  {
+   "clip_id": "MIREPOIX_OLCU",
+   "source_url": "https://www.youtube.com/watch?v=7vzpgFCa9IY",
+   "start_s": 65,
+   "end_s": 92,
+   "title": "Mirepoix ölçüleri",
+   "transcript": "4 ölçü soğana karşılık 3, 2 ve 1 ölçü diğer sebzeler; kereviz baskın olduğu için en az konur.",
+   "tags": [
+    "mirepoix",
+    "mirpoa",
+    "ölçü",
+    "oran",
+    "kaç",
+    "miktar"
+   ]
+  },
+  {
+   "clip_id": "PATATES_KIZARTMALIK",
+   "source_url": "https://www.youtube.com/watch?v=ykuXJ4ZP5kA",
+   "start_s": 0,
+   "end_s": 60,
+   "title": "Kızartmalık parmak patates",
+   "transcript": "Kenarları düzeltilen patates 6 mm dilimlenir, sonra 6 mm çubuk kesilir.",
+   "tags": [
+    "patates",
+    "kızartma",
+    "kızartmalık",
+    "parmak",
+    "batonnet",
+    "çubuk"
+   ]
+  },
+  {
+   "clip_id": "PATATES_STEAK",
+   "source_url": "https://www.youtube.com/watch?v=ykuXJ4ZP5kA",
+   "start_s": 80,
+   "end_s": 115,
+   "title": "Et yanına kalın patates (pont neuf)",
+   "transcript": "Patates 2 cm kalın çubuk kesilir, ön pişirmeden sonra kızartılır.",
+   "tags": [
+    "patates",
+    "kalın",
+    "steak",
+    "biftek",
+    "pont",
+    "neuf"
+   ]
+  },
+  {
+   "clip_id": "PATATES_CIPS",
+   "source_url": "https://www.youtube.com/watch?v=RpOea6FV46I",
+   "start_s": 0,
+   "end_s": 41,
+   "title": "Mandolinle cips doğrama",
+   "transcript": "Mandolinin düz bıçağı ayarlanır, patates koruyucuyla tutulup itilir.",
+   "tags": [
+    "patates",
+    "cips",
+    "chips",
+    "mandolin",
+    "incecik"
+   ]
+  },
+  {
+   "clip_id": "PATATES_DALGALI",
+   "source_url": "https://www.youtube.com/watch?v=T_Rv6T0c8gI",
+   "start_s": 0,
+   "end_s": 55,
+   "title": "Dalgalı cips ve mandolin güvenliği",
+   "transcript": "Tırtıklı bıçak takılır; koruyucu kullanılmazsa el kesilme riski yüksektir.",
+   "tags": [
+    "patates",
+    "dalgalı",
+    "tırtıklı",
+    "mandolin",
+    "koruyucu",
+    "güvenlik",
+    "wave"
+   ]
+  },
+  {
+   "clip_id": "PATATES_HASSELBACK",
+   "source_url": "https://www.youtube.com/watch?v=T-yFYr4wK-E",
+   "start_s": 0,
+   "end_s": 39,
+   "title": "Yelpaze patates (hasselback)",
+   "transcript": "Patatese dibine kadar kesmeden 3-4 mm arayla çizik atılır, fırında tereyağı sürülür.",
+   "tags": [
+    "patates",
+    "hasselback",
+    "yelpaze",
+    "akordeon",
+    "fırın",
+    "çizik"
+   ]
+  },
+  {
+   "clip_id": "PATATES_ELMA",
+   "source_url": "https://www.youtube.com/watch?v=IgoZ9xLORSU",
+   "start_s": 0,
+   "end_s": 35,
+   "title": "Elma dilim patates (wedges)",
+   "transcript": "İkiye bölünen patates merkezden kabuğa doğru 3-5 dilime ayrılır.",
+   "tags": [
+    "patates",
+    "elma",
+    "dilim",
+    "wedges",
+    "kabuklu"
+   ]
+  },
+  {
+   "clip_id": "PATATES_SAMAN",
+   "source_url": "https://www.youtube.com/watch?v=DR-q0I5ynb8",
+   "start_s": 0,
+   "end_s": 35,
+   "title": "Saman patates (pommes pailles)",
+   "transcript": "İnce dilimler bıçakla çok ince doğranır; kızarırken çabuk yanar.",
+   "tags": [
+    "patates",
+    "saman",
+    "pailles",
+    "çöp",
+    "incecik"
+   ]
+  },
+  {
+   "clip_id": "PATATES_TURNE",
+   "source_url": "https://www.youtube.com/watch?v=UwpGc6SuMxI",
+   "start_s": 0,
+   "end_s": 60,
+   "title": "Fıçı şeklinde patates (tourné)",
+   "transcript": "Bıçak uçtan uca 8 kez çekilerek patates fıçı biçimine getirilir.",
+   "tags": [
+    "patates",
+    "turne",
+    "tourne",
+    "fıçı",
+    "balık",
+    "şekilli"
+   ]
+  },
+  {
+   "clip_id": "KURE_PARISIENNE",
+   "source_url": "https://www.youtube.com/watch?v=uLDA-irnAWk",
+   "start_s": 0,
+   "end_s": 50,
+   "title": "Sebzeden küre çıkarma (parisienne)",
+   "transcript": "Oyma kaşığı sebzeye bastırılıp kendi ekseninde çevrilir.",
+   "tags": [
+    "küre",
+    "parisienne",
+    "parizyen",
+    "top",
+    "yuvarlak",
+    "oyma",
+    "kaşık",
+    "zeytin"
+   ]
+  },
+  {
+   "clip_id": "UZAKDOGU_BICAK",
+   "source_url": "https://www.youtube.com/watch?v=rRUfBOU3lS8",
+   "start_s": 7,
+   "end_s": 60,
+   "title": "Uzak Doğu bıçakları: deba, santoku",
+   "transcript": "Kalın deba kemikli ürünlere, santoku genel kullanıma, yanagiba sushi kesimine uygundur.",
+   "tags": [
+    "bıçak",
+    "santoku",
+    "deba",
+    "japon",
+    "sushi",
+    "suşi",
+    "uzakdoğu",
+    "türleri"
+   ]
+  },
+  {
+   "clip_id": "YEDEK",
+   "source_url": "https://www.youtube.com/watch?v=6dn_yp3QQUw",
+   "start_s": 33,
+   "end_s": 47,
+   "title": "Buna klibim yok, ama şu ipucu hep işe yarar",
+   "transcript": "Keskin bıçak ürünü keser, kör bıçak ezer.",
+   "tags": [],
+   "fallback": true
+  }
+ ]
+}
