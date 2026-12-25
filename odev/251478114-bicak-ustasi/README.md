@@ -3,7 +3,7 @@
 Kesim sorunu yaz, videonun tam o anını izle. Metin, ses veya görüntü **üretmez**: 28 kliplik katalogdan birini **seçer**.
 
 - **Canlı link:** https://sponys41.github.io/repli-qa-v2/odev/251478114-bicak-ustasi/
-- **Demo videosu:** _(eklenecek)_
+- **Demo videosu:** yok
 
 ![Klip ekranı](ekranlar/klip.png)
 _Ekran görüntüsü testten alındı, YouTube oynatıcısının yerinde test kutusu var._
